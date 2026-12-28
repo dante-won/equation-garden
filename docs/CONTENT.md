@@ -174,7 +174,7 @@
 - 수학 용어를 쓴다: 양변, 일치한다, 성립한다, 모순. 조사는 글말로 쓴다("a와 b", "무엇이든", "것은").
 - 오류 문구는 무엇이 맞지 않는지, 그 택틱이 통하는 조건이 무엇인지 순서로 적는다. 프로그램을 사람처럼 말하지 않는다("Lean 검사를 통과하지 못했습니다").
 - 단추와 이름표는 명사나 명사형으로 끝낸다("확인", "불러오는 중").
-- 월드와 판의 이름, 정해 둔 용어(택틱, 가정, 목표, 바꿔 쓰기, 조립대, 적용, 판, 월드, 「정돈」)는 그대로 둔다.
+- 월드와 판의 이름, 정해 둔 용어(택틱, 가정, 목표, 바꿔 쓰기, 조립대, 적용, 판, 월드, 정돈)는 그대로 둔다.
 
 영어도 같은 기준이다. 부가 의문문("right?", "aren't they?")과 "Let's", 달래는 말을 쓰지 않고 "identical", "holds", "Find …", "Show that …" 처럼 적는다.
 다른 여덟 언어의 힌트와 설명은 아직 예전 말투(아래의 친근한 반말)다.
@@ -201,7 +201,7 @@
 | 바꿔 쓰기 | rewrite | 書き換え | 改写 | reescribir |
 | 조립대 / 적용 | tray / Apply | 組み立て台 / 適用 | 组装台 / 应用 | bandeja / Aplicar |
 | 판 / 월드 | level / world | ステージ / ワールド | 关卡 / 世界 | nivel / mundo |
-| 「정돈」 | Tidy | 「整頓」 | “整理” | «Ordenar» |
+| 정돈 | Tidy | 「整頓」 | “整理” | «Ordenar» |
 | 지우개 카드 | eraser card | 消しゴムカード | 橡皮卡 | carta borrador |
 | 내놓다 (use) / 꺼내다 (obtain) | provide / take out | 出す / 取り出す | 给出 / 取出 | dar / sacar |
 
@@ -216,7 +216,7 @@
 | 바꿔 쓰기 | umschreiben | réécrire | reescrever | переписать | tulis ulang |
 | 조립대 / 적용 | Ablage / Anwenden | plateau / Appliquer | bandeja / Aplicar | лоток / Применить | baki / Terapkan |
 | 판 / 월드 | Level / Welt | niveau / monde | fase / mundo | уровень / мир | level / dunia |
-| 「정돈」 | Aufräumen | Ranger | Arrumar | Уборка | Rapikan |
+| 정돈 | Aufräumen | Ranger | Arrumar | Уборка | Rapikan |
 | 지우개 카드 | Radierer | carte gomme | borracha | ластик | penghapus |
 | 내놓다 (use) / 꺼내다 (obtain) | angeben / herausholen | fournir / sortir | fornecer / tirar | предъявить / достать | berikan / keluarkan |
 
@@ -241,7 +241,7 @@
   그래서 번역을 넣거나 고쳐도 저장된 증명은 낡은 것으로 바뀌지 않는다.
 - 힌트는 단계 수가 원문과 같아야 쓰인다. 스테이지 이름 앞의 종류 표시(`보스: `)는 지도에서 떼어 보이는데,
   그 목록은 `game.properties` 의 `map.name_prefixes` 다. 번역 이름에 쓴 표시도 그 언어 파일에 적는다.
-- 「정돈」 카드만 이름이 Lean 이름이 아니라서, 번역 파일의 `cards.tidy.name` 으로 이름을 바꾼다. 인벤토리에서 이름을 감싸는 낫표는 `game.properties` 의 `tidy.card_name` 이다.
+- 정돈 카드만 이름이 Lean 이름이 아니라서, 번역 파일의 `cards.tidy.name` 으로 이름을 바꾼다. 인벤토리의 카드 이름은 어느 언어에서도 따옴표로 감싸지 않는다.
 - 테스트는 한국어 문구로 기대값을 적었다. JVM 테스트는 루트 `build.gradle.kts` 가 언어를 한국어로 못 박고, 계측 테스트는 러너 `KoreanTestRunner` 가 못 박는다(`docs/WINDOWS-VERIFY.md`).
 - 번역 파일은 원문의 문구를 빠짐없이 가져야 하고 한글이 남아 있으면 안 된다. `GameTextTest`, `ContentTextTest`, `StringsTranslationTest`(앱 모듈)가 본다.
   문구를 새로 넣으면 모든 언어를 함께 넣는다. `strings.xml` 은 출시 빌드의 lint 도 빠진 번역을 막는다.

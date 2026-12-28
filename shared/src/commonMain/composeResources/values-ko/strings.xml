@@ -58,11 +58,11 @@
     <string name="coach_intro4_reverse">이제 ← 를 누르세요. h1을 거꾸로, 오른쪽에서 왼쪽으로 쓰겠다는 뜻입니다.</string>
     <string name="coach_intro4_apply">rw [← h1] 이 됐습니다. 적용을 누르면 목표의 b가 a로 바뀝니다.</string>
     <string name="coach_intro4_rest">목표가 a = c 가 됐습니다. 이제 h2를 쓸 수 있습니다. 나머지는 배운 대로 끝내 보세요.</string>
-    <string name="coach_tidy">「정돈」을 쓸 수 있습니다. 끼워 둔 카드로 식을 한 번에 정리합니다.</string>
-    <string name="coach_addtidy_board">방금 손으로 6수에 푼 뒤엉킨 덩굴입니다. 이번에는 보스를 깨고 받은 「정돈」으로 한 수에 끝냅니다.</string>
-    <string name="coach_addtidy_equip">「정돈」은 끼워 둔 카드로 일합니다. 먼저 「정돈」을 열고 덧셈 자리 맞추기 묶음을 끼워 주세요.</string>
-    <string name="coach_addtidy_open">「정돈」 열기</string>
-    <string name="coach_addtidy_tidy">세 장이 끼워졌습니다. 이제 택틱 줄의 「정돈」을 누르세요.</string>
+    <string name="coach_tidy">정돈을 쓸 수 있습니다. 끼워 둔 카드로 식을 한 번에 정리합니다.</string>
+    <string name="coach_addtidy_board">방금 손으로 6수에 푼 뒤엉킨 덩굴입니다. 이번에는 보스를 깨고 받은 정돈으로 한 수에 끝냅니다.</string>
+    <string name="coach_addtidy_equip">정돈은 끼워 둔 카드로 일합니다. 먼저 정돈을 열고 덧셈 자리 맞추기 묶음을 끼워 주세요.</string>
+    <string name="coach_addtidy_open">정돈 열기</string>
+    <string name="coach_addtidy_tidy">세 장이 끼워졌습니다. 이제 택틱 줄의 정돈을 누르세요.</string>
     <string name="coach_addtidy_apply">끼운 세 장을 더 바꿀 곳이 없을 때까지 되풀이해 쓰는 한 줄이 조립됐습니다. 적용을 누르면 양변이 같은 모양으로 줄 서서 끝납니다.</string>
     <string name="coach_brackets">a + b + c 는 (a + b) + c 를 줄여 쓴 것입니다. 칠판의 식을 길게 누르고 있으면 생략된 괄호가 보입니다.</string>
     <string name="garden_sheet_title">%1$s 월드 · %2$s</string>
@@ -230,8 +230,8 @@
     <string name="clear_next_world">다음 월드: %1$s</string>
     <string name="proof_world_banner">새 월드</string>
     <string name="clear_challenge_opened">도전 판이 열렸습니다</string>
-    <string name="clear_tidy_title">「정돈」을 얻었습니다</string>
-    <string name="clear_tidy_note">카드를 끼워 두면 단추 하나로 식을 한 번에 정리해 줍니다. 인벤토리 탭의 「정돈」에서 카드를 끼워 보세요.</string>
+    <string name="clear_tidy_title">정돈을 얻었습니다</string>
+    <string name="clear_tidy_note">카드를 끼워 두면 단추 하나로 식을 한 번에 정리해 줍니다. 인벤토리 탭의 정돈에서 카드를 끼워 보세요.</string>
     <string name="clear_see_challenges">도전 판 보기</string>
     <string name="clear_again">다시 하기</string>
     <string name="reveal_rule">새 규칙</string>
@@ -334,12 +334,12 @@
     <string name="inventory_unknown_card">아직 얻지 못한 카드, %1$s</string>
     <string name="card_kind_tactic">택틱</string>
     <string name="card_kind_tidy">자동</string>
-    <!-- 「정돈」 슬롯 장착 -->
-    <string name="tidy_open">「정돈」 %1$d/%2$d</string>
-    <string name="tidy_title">「정돈」 장착</string>
+    <!-- 정돈 슬롯 장착 -->
+    <string name="tidy_open">정돈 %1$d/%2$d</string>
+    <string name="tidy_title">정돈 장착</string>
     <string name="tidy_slots_used">슬롯 %1$s</string>
     <string name="tidy_back">인벤토리로 돌아가기</string>
-    <string name="tidy_explain">슬롯에 끼운 카드를 더 바꿀 곳이 없을 때까지 되풀이해 씁니다. 증명 화면의 택틱 줄에서 「정돈」을 누르면 아래 한 줄이 그대로 쓰입니다.</string>
+    <string name="tidy_explain">슬롯에 끼운 카드를 더 바꿀 곳이 없을 때까지 되풀이해 씁니다. 증명 화면의 택틱 줄에서 정돈을 누르면 아래 한 줄이 그대로 쓰입니다.</string>
     <string name="tidy_slot_empty">빈 슬롯 · 아래에서 카드를 눌러 끼우세요</string>
     <string name="tidy_slot_empty_description">슬롯 %1$d, 비어 있음</string>
     <string name="tidy_slot_filled_description">슬롯 %1$d, %2$s</string>
@@ -350,18 +350,18 @@
     <string name="tidy_equipped">장착됨</string>
     <string name="tidy_not_equipped">장착 안 됨</string>
     <string name="tidy_equip">카드 장착하기</string>
-    <string name="tidy_guide_title">「정돈」 쓰는 법</string>
+    <string name="tidy_guide_title">정돈 쓰는 법</string>
     <string name="tidy_guide_step1">① 아래에서 자주 쓰는 등식 카드를 눌러 슬롯 %1$d칸에 끼웁니다.</string>
-    <string name="tidy_guide_step2">② 증명 화면의 택틱 줄에서 「정돈」을 누르고 적용합니다.</string>
+    <string name="tidy_guide_step2">② 증명 화면의 택틱 줄에서 정돈을 누르고 적용합니다.</string>
     <string name="tidy_guide_step3">③ 끼운 카드를 모두 써서 식이 한 번에 정리됩니다. 손으로 여러 번 하던 바꿔 쓰기가 한 수가 됩니다.</string>
     <string name="tidy_example_title">예: add_comm, add_assoc, add_left_comm 세 장을 끼우면</string>
-    <string name="tidy_example_step">↓ 「정돈」 한 수</string>
+    <string name="tidy_example_step">↓ 정돈 한 수</string>
     <string name="tidy_example_note">양변이 같은 모양으로 줄 서서 판이 끝납니다.</string>
     <string name="tidy_bundles_title">한 번에 끼우기</string>
     <string name="tidy_bundle_note">세 장을 한 번에 끼웁니다(슬롯 3칸). 괄호와 순서를 한 가지 모양으로 줄 세웁니다.</string>
     <string name="tidy_bundle_equip">끼우기</string>
-    <string name="tidy_coach_bundle">%1$s 묶음을 눌러 세 장을 한 번에 끼우세요.\n\n이 화면은 평소에는 인벤토리 탭의 「정돈」에서 엽니다.</string>
-    <string name="tidy_coach_done">세 장이 끼워졌습니다. 판으로 돌아가서 「정돈」을 쓰세요.</string>
+    <string name="tidy_coach_bundle">%1$s 묶음을 눌러 세 장을 한 번에 끼우세요.\n\n이 화면은 평소에는 인벤토리 탭의 정돈에서 엽니다.</string>
+    <string name="tidy_coach_done">세 장이 끼워졌습니다. 판으로 돌아가서 정돈을 쓰세요.</string>
     <string name="tidy_coach_return">판으로 돌아가기</string>
     <string name="tray_tidy">정돈</string>
     <!-- 카드 뒷면 -->
@@ -374,7 +374,7 @@
     <!-- 제한 모드 (docs/RESTRICTED-MODE-DESIGN.md) -->
     <string name="restricted_mode">제한 모드</string>
     <string name="restricted_mode_short">제한 모드</string>
-    <string name="restricted_intro_rules">이 판에 처음 왔을 때의 카드와 택틱만 씁니다. 「정돈」과 내 정리, 뒤에서 얻은 카드는 쓰지 않습니다.</string>
+    <string name="restricted_intro_rules">이 판에 처음 왔을 때의 카드와 택틱만 씁니다. 정돈과 내 정리, 뒤에서 얻은 카드는 쓰지 않습니다.</string>
     <string name="restricted_intro_marks">기준 수 안에 힌트 없이 풀면 ◆, 깨기만 해도 ◇ 를 받습니다. 표시는 월드 지도의 판 등불에 달립니다.</string>
     <string name="restricted_intro_off">언제든 다시 눌러 끌 수 있습니다.</string>
     <string name="restricted_intro_ok">확인</string>

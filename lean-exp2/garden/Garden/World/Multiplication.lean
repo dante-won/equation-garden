@@ -175,10 +175,10 @@ Stage "pow.11" "연습: 가운데 둘 바꾸기" practice par: 4
     rfl
 
 Stage "mul.vine" "연습: 곱셈에도 덩굴이" practice par: 6
-  teaches: "자리 바꾸기는 「정돈」에 맡긴다: mul_comm, mul_assoc, mul_left_comm 세 장"
-  hints: "덧셈 보스였던 뒤엉킨 덩굴과 같은 모양입니다. 그때는 손으로 풀었지만 이젠 「정돈」이 있습니다."
-         "인벤토리 탭의 「정돈」에 mul_comm, mul_assoc, mul_left_comm 세 장을 끼우고 「정돈」을 한 번 쓰면, 양변이 같은 순서로 정리돼서 끝납니다. 손으로 풀고 싶으면 mul_comm으로 통째로 뒤집고 mul_assoc로 괄호를 뒤로 몬 다음, a와 b를 바꾸고 d * b를 묶어서 mul_left_comm으로 앞에 꺼내 주세요."
-         "「정돈」 한 수. 손으로는 rw [mul_comm], rw [mul_assoc], rw [mul_comm a b], rw [← mul_assoc d b a], rw [mul_left_comm], rfl"
+  teaches: "자리 바꾸기는 정돈에 맡긴다: mul_comm, mul_assoc, mul_left_comm 세 장"
+  hints: "덧셈 보스였던 뒤엉킨 덩굴과 같은 모양입니다. 그때는 손으로 풀었지만 이젠 정돈이 있습니다."
+         "인벤토리 탭의 정돈에 mul_comm, mul_assoc, mul_left_comm 세 장을 끼우고 정돈을 한 번 쓰면, 양변이 같은 순서로 정리돼서 끝납니다. 손으로 풀고 싶으면 mul_comm으로 통째로 뒤집고 mul_assoc로 괄호를 뒤로 몬 다음, a와 b를 바꾸고 d * b를 묶어서 mul_left_comm으로 앞에 꺼내 주세요."
+         "정돈 한 수. 손으로는 rw [mul_comm], rw [mul_assoc], rw [mul_comm a b], rw [← mul_assoc d b a], rw [mul_left_comm], rfl"
   no_card
   theorem tangled_vine_mul (a b c d : MyNat) : a * b * (c * d) = d * b * (c * a) := by
     rw [mul_comm]

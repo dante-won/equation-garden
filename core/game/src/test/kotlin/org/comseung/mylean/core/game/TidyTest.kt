@@ -57,7 +57,7 @@ class TidyTest {
         assertEquals(listOf("mul_zero", "mul_succ"), view.groups.first().cards.map { it.card.name })
         val names = view.groups.flatMap { it.cards }.map { it.card.name }
         assertTrue("add_zero" in names && "add_assoc" in names && "five_eq_succ_four" in names)
-        assertFalse(names.any { it == "rw" || it == "rfl" || it == "「정돈」" })
+        assertFalse(names.any { it == "rw" || it == "rfl" || it == "정돈" })
         assertEquals(listOf("add_comm"), view.groups.flatMap { it.cards }.filter { it.equipped }.map { it.card.name })
     }
 
@@ -327,14 +327,14 @@ class TidyTest {
         session.submit("simp only [add_comm]")
         val message = session.state.value.message
         assertTrue(message!!.bad)
-        assertEquals("add_comm 카드는 「정돈」에 끼워져 있지 않습니다. 인벤토리 탭에서 장착해 주세요.", message.text)
+        assertEquals("add_comm 카드는 정돈에 끼워져 있지 않습니다. 인벤토리 탭에서 장착해 주세요.", message.text)
         assertTrue(session.state.value.log.isEmpty())
 
         // 끼운 카드로 바꿀 곳이 없으면 수로 세지 않는다.
         session.clearDraft()
         session.selectTactic(Tidy.ID)
         session.apply()
-        assertEquals("「정돈」으로 더 정리할 곳이 없습니다. 장착한 카드로 바꿀 수 있는 모양이 목표에 없습니다.", session.state.value.message?.text)
+        assertEquals("정돈으로 더 정리할 곳이 없습니다. 장착한 카드로 바꿀 수 있는 모양이 목표에 없습니다.", session.state.value.message?.text)
         assertTrue(session.state.value.log.isEmpty())
         assertNull(session.state.value.clear)
     }

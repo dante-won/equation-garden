@@ -108,7 +108,7 @@ object Inventory {
     fun toCard(owned: OwnedCard): InventoryCard = InventoryCard(
         id = owned.card.id,
         kind = owned.card.kind,
-        name = if (owned.card.kind == CardKind.TIDY) GameText["tidy.card_name", owned.card.name] else owned.card.name,
+        name = owned.card.name,
         statement = owned.card.statement,
         origin = owned.origin,
         source = owned.source,
@@ -138,7 +138,7 @@ object Inventory {
                 GameText["origin.stage", world, numbers[s.id] ?: s.id.substringAfter('.')]
             } ?: ""
             return DexEntry(
-                InventoryCard(card.id, card.kind, if (card.kind == CardKind.TIDY) GameText["tidy.card_name", card.name] else card.name, card.statement, origin, stage?.id),
+                InventoryCard(card.id, card.kind, card.name, card.statement, origin, stage?.id),
                 owned = owned != null,
             )
         }
