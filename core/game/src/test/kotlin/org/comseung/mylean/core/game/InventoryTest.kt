@@ -78,7 +78,7 @@ class InventoryTest {
             listOf("zero_add", "succ_add", "one_add", "three_eq_succ_two", "four_eq_succ_three", "add_comm", "add_assoc", "add_right_comm", "add_left_comm", "five_eq_succ_four"),
             group("덧셈").cards.map { it.name },
         )
-        assertEquals(listOf("rfl", "rw", "induction", "nth_rw", "「정돈」", "exact", "rw … at", "intro", "apply", "contradiction", "cases", "set", "use", "left", "right", "obtain", "have", "cases h", "cases h ∧", "constructor"), group("택틱").cards.map { it.name })
+        assertEquals(listOf("rfl", "rw", "induction", "nth_rw", "정돈", "exact", "rw … at", "intro", "apply", "contradiction", "cases", "set", "use", "left", "right", "obtain", "have", "cases h", "cases h ∧", "constructor"), group("택틱").cards.map { it.name })
         assertEquals("덧셈 6", group("덧셈").cards.first { it.id == "MyNat.add_comm" }.origin)
         assertEquals("곱셈 5", group("곱셈").cards.first { it.name == "mul_comm" }.origin)
         // 화면 번호는 자리에서 센다. 지수 더하기(pow.6)는 선택 판 하나 뒤라 일곱째다.
@@ -176,7 +176,7 @@ class InventoryTest {
         val tactic = Inventory.back(cards.first { it.name == "induction" }, worlds, progress)
         assertTrue(tactic.subtitle.startsWith("택틱 · 덧셈 1"))
         val tidy = Inventory.back(cards.first { it.kind == CardKind.TIDY }, worlds, progress)
-        assertEquals("「정돈」 · 슬롯 3칸", tidy.subtitle)
+        assertEquals("정돈 · 슬롯 3칸", tidy.subtitle)
 
         val custom = Inventory.groups(SampleInventory.worlds, SampleInventory.progress).last().cards.first()
         val back = Inventory.back(custom, SampleInventory.worlds, SampleInventory.progress, SampleInventory.customTheorems)

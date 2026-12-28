@@ -157,10 +157,10 @@ Stage "add.9" "보스: 뒤엉킨 덩굴" boss par: 6
     rfl
 
 Stage "add.tidy" "연습: 덩굴을 한 번에" practice par: 6
-  teaches: "자리 바꾸기는 「정돈」에 맡긴다: add_comm, add_assoc, add_left_comm 세 장"
-  hints: "방금 손으로 6수 만에 푼 보스와 같은 식입니다. 이번에는 보스를 깨고 받은 「정돈」으로 한 수에 끝내 보세요."
-         "인벤토리 탭의 「정돈」에서 '덧셈 자리 맞추기' 묶음을 누르면 add_comm, add_assoc, add_left_comm 세 장이 끼워집니다. 판으로 돌아와서 「정돈」을 한 번 쓰면 양변이 같은 순서로 줄 서서 끝납니다. 손으로 풀고 싶으면 보스 때처럼 add_right_comm으로 b를 맨 뒤로 보내고, add_left_comm과 add_comm으로 a와 d를 바꿔 주세요."
-         "「정돈」 한 수. 손으로는 rw [add_right_comm], rw [add_left_comm a c d], rw [add_comm a d], rw [add_left_comm c d a], rw [add_right_comm], rfl"
+  teaches: "자리 바꾸기는 정돈에 맡긴다: add_comm, add_assoc, add_left_comm 세 장"
+  hints: "방금 손으로 6수 만에 푼 보스와 같은 식입니다. 이번에는 보스를 깨고 받은 정돈으로 한 수에 끝내 보세요."
+         "인벤토리 탭의 정돈에서 '덧셈 자리 맞추기' 묶음을 누르면 add_comm, add_assoc, add_left_comm 세 장이 끼워집니다. 판으로 돌아와서 정돈을 한 번 쓰면 양변이 같은 순서로 줄 서서 끝납니다. 손으로 풀고 싶으면 보스 때처럼 add_right_comm으로 b를 맨 뒤로 보내고, add_left_comm과 add_comm으로 a와 d를 바꿔 주세요."
+         "정돈 한 수. 손으로는 rw [add_right_comm], rw [add_left_comm a c d], rw [add_comm a d], rw [add_left_comm c d a], rw [add_right_comm], rfl"
   no_card
   theorem tangled_vine_tidy (a b c d : MyNat) : a + b + (c + d) = d + b + (c + a) := by
     rw [add_right_comm]
