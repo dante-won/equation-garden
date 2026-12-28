@@ -4,11 +4,14 @@ Lean 4 증명을 카드 게임처럼 푸는 안드로이드 앱이다. 폰 안�
 
 ## 꼭 지킬 것
 
-- 이 저장소는 `dante-won/MyLean-KMP` 다. 안드로이드 저장소 `dante-won/MyLean` 을 2026-12-22 에 기록째 복사해 만들었고, 여기서 KMP 로 바꿔 iOS 를 더했다(`docs/IOS-PORT-PLAN.md`). 2026-12-23 부터 안드로이드와 iOS 의 모든 작업과 출시를 여기서 한다.
-- `MyLean` 은 2026-12-23 에 보관 상태(읽기 전용)로 바꿨다. 거기에는 커밋하지 않고, 가져올 수정도 없다. 원격은 `origin` 하나면 된다.
+- 이 저장소는 `dante-won/equation-garden` 이고 공개 저장소다(코드와 판은 Apache 2.0, 빼는 것은 `NOTICE`). 2026-12-28 에 비공개 저장소 `MyLean-KMP` 의 내용을 기록 없이 옮겨 만들었고, 버전 1.26 을 낸 뒤부터 안드로이드와 iOS 의 모든 작업과 출시를 여기서 한다.
+- `MyLean-KMP` 와 그 전의 `MyLean` 은 보관 상태다. 거기에는 커밋하지 않고, 가져올 수정도 없다. 원격은 `origin` 하나면 된다.
+- 공개 저장소이므로 키, 서명 파일, `local.properties`, 개인 이메일, 내 컴퓨터의 경로와 사용자 이름은 파일에도 커밋 글에도 PR 글에도 넣지 않는다. 문서에는 남이 열 수 없는 링크(claude.ai 문서 같은 것)를 넣지 않는다. 커밋 작성자 이메일은 GitHub 의 noreply 주소를 쓴다. 푸시와 PR 마다 비밀 검사(`.github/workflows/secrets.yml`)가 돈다.
+- 확인 기록과 캡처는 저장소에 넣지 않는다. 남길 것은 PR 글에 적는다.
+- 바깥 사람의 기여는 `CONTRIBUTING.md` 를 따른다.
 - 푸시해도 된다. `origin` 의 `master` 로 바로 올려도 된다.
 - iOS 빌드와 확인은 Mac 에서 한다(`native/ios/README.md`).
-- 안드로이드의 빌드와 화면 확인은 Windows PC 에서 끝까지 한다(WSL 에서 빌드, Android 에뮬레이터에서 확인). 맥, Codex, 실기기를 거치는 예전 절차는 쓰지 않는다. 인수인계 문서는 필요할 때만 쓴다.
+- 안드로이드의 빌드와 화면 확인은 Windows PC 에서 끝까지 한다(WSL 에서 빌드, Android 에뮬레이터에서 확인). 맥, Codex, 실기기를 거치는 예전 절차는 쓰지 않는다.
 - 스테이지 id 는 바꾸지 않는다. 콘텐츠 규칙은 `docs/CONTENT.md` 에 있다.
 - 스테이지를 고치면 `lake exe export-content` 를 다시 돌려 `export/worlds.json`, `export/REPORT.md` 를 함께 커밋한다.
 
@@ -27,7 +30,7 @@ Lean 4 증명을 카드 게임처럼 푸는 안드로이드 앱이다. 폰 안�
 | `tools/windows/` | Windows PC 에서 빌드하고 에뮬레이터로 확인할 때 쓰는 스크립트 |
 | `tools/play/` | Google Play 에 명령줄로 올리는 스크립트(`docs/WINDOWS-VERIFY.md` 의 "Play 에 올리기") |
 | `store/` | 스토어 등록 자료. `listing/` 은 언어별 문구, `ads/` 는 Google Ads 용 이미지, `raw/` 는 캡처와 영상의 원본(`raw/README.md` 에 찍는 방법) |
-| `docs/` | 설계 문서와 단계별 인수인계 |
+| `docs/` | 설계 문서 |
 
 ## 먼저 읽을 문서
 
