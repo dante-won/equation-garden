@@ -1,0 +1,5 @@
+Jardin des équations est maintenant disponible en français.
+- Nouvelles langues : allemand, français, portugais (Brésil), russe, indonésien.
+- Les paramètres commencent désormais par l'option Langue, pour choisir vous-même la langue de l'appli.
+- Si la langue de votre téléphone n'est pas prise en charge, l'appli s'affiche maintenant en anglais (auparavant en coréen).
+- Correction d'un blocage que la musique et les effets sonores pouvaient provoquer.

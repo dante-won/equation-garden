@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>org.comseung.mylean</string>
+  <key>CFBundleExecutable</key><string>EquationGarden</string>
+  <key>CFBundleName</key><string>Equation Garden</string>
+  <key>CFBundleDisplayName</key><string>Equation Garden</string>
+  <key>CFBundleIcons</key>
+  <dict>
+    <key>CFBundlePrimaryIcon</key>
+    <dict>
+      <key>CFBundleIconFiles</key><array><string>AppIcon60x60</string></array>
+      <key>CFBundleIconName</key><string>AppIcon</string>
+    </dict>
+  </dict>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleVersion</key><string>@VERSION_CODE@</string>
+  <key>CFBundleShortVersionString</key><string>@VERSION_NAME@</string>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleLocalizations</key>
+  <array>
+    <string>en</string><string>ko</string><string>es</string><string>ja</string><string>zh-Hans</string>
+    <string>de</string><string>fr</string><string>pt-BR</string><string>ru</string><string>id</string>
+  </array>
+  <key>MinimumOSVersion</key><string>16.0</string>
+  <key>LSRequiresIPhoneOS</key><true/>
+  <key>UIDeviceFamily</key><array><integer>1</integer></array>
+  <key>CFBundleSupportedPlatforms</key><array><string>@PLATFORM@</string></array>
+  <!-- 빈 실행 화면. 이것이 없으면 iOS 가 앱을 옛 화면 크기로 띄운다. -->
+  <key>UILaunchScreen</key><dict/>
+  <key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string></array>
+  <!-- 상태 표시줄의 글자색을 화면(뷰 컨트롤러)이 정한다. -->
+  <key>UIViewControllerBasedStatusBarAppearance</key><true/>
+  <!-- 120Hz 화면에서 Compose 가 제 속도로 그리게 한다(Compose Multiplatform 이 요구한다). -->
+  <key>CADisableMinimumFrameDurationOnPhone</key><true/>
+  <!-- 앱은 네트워크를 쓰지 않고, 표준 암호화 말고는 쓰지 않는다. -->
+  <key>ITSAppUsesNonExemptEncryption</key><false/>
+</dict>
+</plist>

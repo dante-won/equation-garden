@@ -1,0 +1,17 @@
+{"constants":0,"event":"ready","lean":"4.33.0","us":0}
+{"cmd":"start","contentVersion":"<contentVersion>","customTheorems":[],"id":0}
+{"contentVersion":"<contentVersion>","failedTheorems":[],"id":0,"lean":"4.33.0","ok":true,"protocol":1,"us":0}
+{"cards":[],"cmd":"openLevel","id":1,"tactics":["rfl"],"theorem":"MyNat.same_is_same","tidy":[]}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"}],"target":"a + b = a + b","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"b","var":"b"}],"op":"+","path":[0],"str":"a + b"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"path":[1,1],"str":"b","var":"b"}],"op":"+","path":[1],"str":"a + b"}],"op":"=","path":[],"str":"a + b = a + b"}}],"id":1,"ok":true,"stateId":0,"us":0}
+{"cmd":"runTactic","id":2,"stateId":0,"tactic":"rw ["}
+{"error":{"kind":"parse","message":"<garden>:1:4: unexpected end of input; expected ']'","pos":4},"id":2,"ok":false,"us":0}
+{"cmd":"runTactic","id":3,"stateId":0,"tactic":"decide"}
+{"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `decide` 를 쓸 수 없습니다","name":"decide","pos":0},"id":3,"ok":false,"us":0}
+{"cmd":"runTactic","id":4,"stateId":0,"tactic":"induction a"}
+{"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `induction` 를 쓸 수 없습니다","name":"induction","pos":0},"id":4,"ok":false,"us":0}
+{"cmd":"applicableCards","goal":0,"id":5,"stateId":0}
+{"cards":[],"id":5,"ok":true,"us":0}
+{"cmd":"runTactic","id":6,"stateId":0,"tactic":"rfl"}
+{"done":true,"goals":[],"id":6,"ok":true,"proofOk":true,"stateId":1,"us":0,"uses":["MyNat","Eq.refl","HAdd.hAdd","instHAdd","MyNat.instAdd"]}
+{"cmd":"release","id":7}
+{"id":7,"ok":true,"states":0,"us":0}

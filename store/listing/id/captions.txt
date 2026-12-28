@@ -1,0 +1,6 @@
+Bukti matematika, dimainkan sebagai puzzle kartu
+Diperiksa Lean 4, pemeriksa bukti sungguhan
+Teorema yang kamu buktikan menjadi kartumu
+25 dunia, 384 level
+Dipandu selangkah demi selangkah di awal
+Kumpulkan semua 221 kartu

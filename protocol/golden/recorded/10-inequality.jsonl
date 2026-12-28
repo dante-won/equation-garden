@@ -1,0 +1,33 @@
+{"constants":0,"event":"ready","lean":"4.33.0","us":0}
+{"cmd":"start","contentVersion":"<contentVersion>","customTheorems":[],"id":0}
+{"contentVersion":"<contentVersion>","failedTheorems":[],"id":0,"lean":"4.33.0","ok":true,"protocol":1,"us":0}
+{"cards":["MyNat.add_zero"],"cmd":"openLevel","id":1,"tactics":["rfl","rw","exact","at","apply","obtain","left","right"],"theorem":"MyNat.le_antisymm","tidy":[]}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"h1","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"path":[1],"str":"b","var":"b"}],"op":"≤","path":[],"str":"a ≤ b"},"type":"a ≤ b"},{"name":"h2","tree":{"args":[{"path":[0],"str":"b","var":"b"},{"path":[1],"str":"a","var":"a"}],"op":"≤","path":[],"str":"b ≤ a"},"type":"b ≤ a"}],"target":"a = b","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"path":[1],"str":"b","var":"b"}],"op":"=","path":[],"str":"a = b"}}],"id":1,"ok":true,"stateId":0,"us":0}
+{"cmd":"runTactic","id":2,"stateId":0,"tactic":"obtain a"}
+{"error":{"kind":"other","message":"가정 a 에는 꺼낼 수가 없습니다. obtain 은 a ≤ b 처럼 \"어떤 수를 더하면\"이라는 가정에 씁니다","pos":7},"id":2,"ok":false,"us":0}
+{"cmd":"runTactic","id":3,"stateId":0,"tactic":"obtain h3"}
+{"error":{"kind":"other","message":"`h3` 이라는 가정은 없습니다","pos":7},"id":3,"ok":false,"us":0}
+{"cmd":"runTactic","id":4,"stateId":0,"tactic":"obtain ⟨c, hc⟩ := h1"}
+{"error":{"kind":"parse","message":"<garden>:1:7: expected identifier","pos":7},"id":4,"ok":false,"us":0}
+{"cmd":"runTactic","id":5,"stateId":0,"tactic":"left"}
+{"error":{"kind":"other","message":"지금 목표는 \"또는\"이 아니라서 고를 쪽이 없습니다","name":"left","pos":0},"id":5,"ok":false,"us":0}
+{"cmd":"runTactic","id":6,"stateId":0,"tactic":"obtain h1"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"h2","tree":{"args":[{"path":[0],"str":"b","var":"b"},{"path":[1],"str":"a","var":"a"}],"op":"≤","path":[],"str":"b ≤ a"},"type":"b ≤ a"},{"name":"c","type":"MyNat"},{"name":"hc","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"c","var":"c"}],"op":"+","path":[0],"str":"a + c"},{"path":[1],"str":"b","var":"b"}],"op":"=","path":[],"str":"a + c = b"},"type":"a + c = b"}],"target":"a = b","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"path":[1],"str":"b","var":"b"}],"op":"=","path":[],"str":"a = b"}}],"id":6,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":7,"stateId":1,"tactic":"obtain h2"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"},{"name":"hc","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"c","var":"c"}],"op":"+","path":[0],"str":"a + c"},{"path":[1],"str":"b","var":"b"}],"op":"=","path":[],"str":"a + c = b"},"type":"a + c = b"},{"name":"d","type":"MyNat"},{"name":"hd","tree":{"args":[{"args":[{"path":[0,0],"str":"b","var":"b"},{"path":[0,1],"str":"d","var":"d"}],"op":"+","path":[0],"str":"b + d"},{"path":[1],"str":"a","var":"a"}],"op":"=","path":[],"str":"b + d = a"},"type":"b + d = a"}],"target":"a = b","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"path":[1],"str":"b","var":"b"}],"op":"=","path":[],"str":"a = b"}}],"id":7,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":8,"stateId":2,"tactic":"obtain hc"}
+{"error":{"kind":"other","message":"가정 hc 에는 꺼낼 수가 없습니다. obtain 은 a ≤ b 처럼 \"어떤 수를 더하면\"이라는 가정에 씁니다","pos":7},"id":8,"ok":false,"us":0}
+{"cards":["MyNat.le_add_right"],"cmd":"openLevel","id":9,"tactics":["rfl","rw","exact","apply","left","right"],"theorem":"MyNat.fork","tidy":[]}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"}],"target":"a + b ≤ a ∨ a ≤ a + b","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"a","var":"a"},{"path":[0,0,1],"str":"b","var":"b"}],"op":"+","path":[0,0],"str":"a + b"},{"path":[0,1],"str":"a","var":"a"}],"op":"≤","path":[0],"str":"a + b ≤ a"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"args":[{"path":[1,1,0],"str":"a","var":"a"},{"path":[1,1,1],"str":"b","var":"b"}],"op":"+","path":[1,1],"str":"a + b"}],"op":"≤","path":[1],"str":"a ≤ a + b"}],"op":"∨","path":[],"str":"a + b ≤ a ∨ a ≤ a + b"}}],"id":9,"ok":true,"stateId":3,"us":0}
+{"cmd":"runTactic","id":10,"stateId":3,"tactic":"constructor"}
+{"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `constructor` 를 쓸 수 없습니다","name":"constructor","pos":0},"id":10,"ok":false,"us":0}
+{"cmd":"runTactic","id":11,"stateId":3,"tactic":"left"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"}],"target":"a + b ≤ a","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"b","var":"b"}],"op":"+","path":[0],"str":"a + b"},{"path":[1],"str":"a","var":"a"}],"op":"≤","path":[],"str":"a + b ≤ a"}}],"id":11,"ok":true,"stateId":4,"us":0}
+{"cmd":"runTactic","id":12,"stateId":3,"tactic":"right"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"}],"target":"a ≤ a + b","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"path":[1,1],"str":"b","var":"b"}],"op":"+","path":[1],"str":"a + b"}],"op":"≤","path":[],"str":"a ≤ a + b"}}],"id":12,"ok":true,"stateId":5,"us":0}
+{"cmd":"runTactic","id":13,"stateId":5,"tactic":"apply le_add_right"}
+{"done":true,"goals":[],"id":13,"ok":true,"proofOk":true,"stateId":6,"us":0,"uses":["MyNat","Or.inr","LE.le","MyNat.instLE","HAdd.hAdd","instHAdd","MyNat.instAdd","MyNat.le_add_right"]}
+{"cmd":"applicableCards","goal":0,"id":14,"stateId":3}
+{"cards":[],"id":14,"moves":["left","right"],"ok":true,"us":0}
+{"cmd":"release","id":15}
+{"id":15,"ok":true,"states":0,"us":0}

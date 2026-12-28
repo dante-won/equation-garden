@@ -1,0 +1,5 @@
+A Greenhouse fix and a choice of background music.
+- Fixed: the Greenhouse rejected statements that contain a power (^).
+- In Settings you can now choose the music for the proof screen: automatic, calm tracks only, or a single track.
+- The boss tracks are calmer.
+- Four new calm tracks for the proof screen.

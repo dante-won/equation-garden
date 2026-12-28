@@ -1,0 +1,5 @@
+Bilangan Asli+ mendapat teorema terkenal pertamanya.
+- Level baru "√2 irasional" (☠, tingkat kesulitan 5): panjang dan sulit. Lebih mudah jika kamu membuat teorema bantu di Rumah Kaca dulu.
+- Setelah menyelesaikan level Bilangan Asli+, tombol "Berikutnya" langsung membawamu ke level berikutnya yang belum selesai.
+- Penjelasan f di "Si Kembar" lebih jelas, dan rumus kini ditulis f(ab) = f(a)f(b).
+- Saat hipotesis menumpuk, baris target bisa digeser ke samping.

@@ -1,0 +1,1 @@
+Rewrite the goal one card at a time until the proof is done. The Lean 4 theorem prover checks every move on your device. 26 worlds, 518 levels. No internet, no account.

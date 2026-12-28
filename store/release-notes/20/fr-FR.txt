@@ -1,0 +1,5 @@
+Naturels+ reçoit son premier théorème célèbre.
+- Nouveau niveau « √2 est irrationnel » (☠, difficulté 5) : long et difficile. Des théorèmes auxiliaires créés dans la Serre le rendent plus abordable.
+- Après un niveau de Naturels+, le bouton « Suivant » mène directement au prochain niveau non résolu.
+- L'explication de f dans « Sosies » est plus claire, et les formules s'écrivent f(ab) = f(a)f(b).
+- Quand les hypothèses s'accumulent, la rangée des cibles défile sur le côté.

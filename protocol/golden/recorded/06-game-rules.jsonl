@@ -1,0 +1,25 @@
+{"constants":0,"event":"ready","lean":"4.33.0","us":0}
+{"cmd":"start","contentVersion":"<contentVersion>","customTheorems":[{"name":"Garden.Custom.«내_덧셈_마법»","script":["rw [add_comm]","rfl"],"statement":"∀ (a b : MyNat), a + b = b + a"},{"name":"Garden.Custom.«깨진_정리»","script":["rw [add_zeroo]"],"statement":"∀ (a : MyNat), a + 0 = a"}],"id":0}
+{"contentVersion":"<contentVersion>","failedTheorems":[{"error":{"kind":"unknown_name","message":"Unknown identifier `add_zeroo`","name":"add_zeroo","pos":4},"name":"Garden.Custom.«깨진_정리»"}],"id":0,"lean":"4.33.0","ok":true,"protocol":1,"us":0}
+{"cards":["MyNat.add_zero","MyNat.add_succ"],"cmd":"openLevel","id":1,"tactics":["rfl","rw","induction"],"theorem":"MyNat.zero_add","tidy":[]}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"n","type":"MyNat"}],"target":"0 + n = n","tree":{"args":[{"args":[{"lit":"0","path":[0,0],"str":"0"},{"path":[0,1],"str":"n","var":"n"}],"op":"+","path":[0],"str":"0 + n"},{"path":[1],"str":"n","var":"n"}],"op":"=","path":[],"str":"0 + n = n"}}],"id":1,"ok":true,"stateId":0,"us":0}
+{"cmd":"runTactic","id":2,"stateId":0,"tactic":"rw [add_comm]"}
+{"error":{"kind":"card_not_owned","message":"`add_comm` 카드를 아직 가지고 있지 않습니다","name":"MyNat.add_comm","pos":4},"id":2,"ok":false,"us":0}
+{"cmd":"runTactic","id":3,"stateId":0,"tactic":"simp only [add_zero]"}
+{"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `simp only` 를 쓸 수 없습니다","name":"simp only","pos":0},"id":3,"ok":false,"us":0}
+{"cmd":"runTactic","id":4,"stateId":0,"tactic":"induction n"}
+{"done":false,"goals":[{"case":"zero","hyps":[],"target":"0 + 0 = 0","tree":{"args":[{"args":[{"lit":"0","path":[0,0],"str":"0"},{"lit":"0","path":[0,1],"str":"0"}],"op":"+","path":[0],"str":"0 + 0"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"0 + 0 = 0"}},{"case":"succ","hyps":[{"name":"k","type":"MyNat"},{"name":"ih","tree":{"args":[{"args":[{"lit":"0","path":[0,0],"str":"0"},{"path":[0,1],"str":"k","var":"k"}],"op":"+","path":[0],"str":"0 + k"},{"path":[1],"str":"k","var":"k"}],"op":"=","path":[],"str":"0 + k = k"},"type":"0 + k = k"}],"target":"0 + succ k = succ k","tree":{"args":[{"args":[{"lit":"0","path":[0,0],"str":"0"},{"args":[{"path":[0,1,0],"str":"k","var":"k"}],"op":"succ","path":[0,1],"str":"succ k"}],"op":"+","path":[0],"str":"0 + succ k"},{"args":[{"path":[1,0],"str":"k","var":"k"}],"op":"succ","path":[1],"str":"succ k"}],"op":"=","path":[],"str":"0 + succ k = succ k"}}],"id":4,"ok":true,"stateId":1,"us":0}
+{"cmd":"applicableCards","goal":0,"id":5,"stateId":1}
+{"cards":["MyNat.add_zero"],"id":5,"ok":true,"us":0}
+{"cmd":"applicableCards","goal":1,"id":6,"stateId":1}
+{"cards":["MyNat.add_succ"],"id":6,"ok":true,"us":0}
+{"cmd":"checkStatement","id":7,"statement":"a + b = b + a"}
+{"card":{"op":"add","rewritable":true,"slots":{"hyps":[],"nums":["a","b"]},"statement":"a + b = b + a"},"id":7,"ok":true,"statement":"∀ (a b : MyNat), a + b = b + a","us":0}
+{"cmd":"checkStatement","id":8,"statement":"a + = a"}
+{"error":{"kind":"parse","message":"<garden>:1:4: expected term","pos":4},"id":8,"ok":false,"us":0}
+{"cmd":"registerTheorem","id":9,"name":"Garden.Custom.«영_더하기»","script":["rw [add_zero]","rfl"],"statement":"∀ (a : MyNat), a + 0 = a"}
+{"card":{"op":"add","rewritable":true,"slots":{"hyps":[],"nums":["a"]},"statement":"a + 0 = a"},"id":9,"name":"Garden.Custom.«영_더하기»","ok":true,"us":0,"uses":["MyNat.add_zero"],"written":"«영_더하기»"}
+{"cmd":"registerTheorem","id":10,"name":"Garden.Custom.«거짓»","script":["sorry"],"statement":"∀ (a : MyNat), a + 0 = 0"}
+{"error":{"kind":"name_invalid","message":"이름은 세 글자 이상이어야 합니다 (a, h2 같은 이름은 화면의 수와 가정이 씁니다)"},"id":10,"ok":false,"us":0}
+{"cmd":"release","id":11,"stateIds":[0,1]}
+{"id":11,"ok":true,"states":0,"us":0}

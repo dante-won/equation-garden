@@ -1,0 +1,38 @@
+# 거듭제곱 18판: 기준 수보다 짧은 풀이 탐색 (저장소의 tools/par_search.py)
+# 시도하는 수: rfl, induction, rw, nth_rw, 수 인자를 준 rw. 「정돈」과 식 인자는 시도하지 않음.
+# 'no shorter proof' = 끝까지 탐색해서 없음. 'cut off' = 시간 제한까지 봤고 그때까지 없음.
+
+## 최종 초안(Power.lean)의 id 로 한 번에 돌린 것. 판마다 60초, 프로세스 셋을 동시에 돌림
+pow.1: par 2, no shorter proof (10 states searched)
+pow.2: par 5, cut off after 60 s (1937 states searched, none shorter so far)
+pow.3: par 4, cut off after 60 s (2082 states searched, none shorter so far)
+pow.4: par 7, cut off after 60 s (1655 states searched, none shorter so far)
+pow.5: par 3, no shorter proof (385 states searched)
+pow.two_pow_succ: par 4, cut off after 60 s (1787 states searched, none shorter so far)
+pow.6: par 11, cut off after 60 s (1394 states searched, none shorter so far)
+pow.7: par 3, cut off after 60 s (826 states searched, none shorter so far)
+pow.sq_tower: par 3, no shorter proof (433 states searched)
+pow.8: par 10, cut off after 60 s (1358 states searched, none shorter so far)
+pow.9: par 4, cut off after 60 s (1366 states searched, none shorter so far)
+pow.two_roads: par 3, cut off after 60 s (783 states searched, none shorter so far)
+pow.10: par 4, cut off after 60 s (1388 states searched, none shorter so far)
+pow.11: par 4, cut off after 60 s (903 states searched, none shorter so far)
+pow.12: par 14, cut off after 60 s (1235 states searched, none shorter so far)
+pow.13: par 5, cut off after 60 s (761 states searched, none shorter so far)
+pow.14: par 6, cut off after 60 s (754 states searched, none shorter so far)
+pow.c1: par 13, cut off after 60 s (1217 states searched, none shorter so far)
+
+## 설계 도중에 한 판씩 더 길게 돌린 것 (같은 정리, 같은 손패. id 는 당시 초안의 것)
+## 당시 id -> 최종 id: pow.3 -> pow.3, pow.5 -> pow.5, pow.5b -> pow.two_pow_succ, pow.7 -> pow.7, pow.8 -> pow.sq_tower,
+##   pow.10 -> pow.9, pow.11 -> pow.two_roads, pow.12 -> pow.10, pow.13 -> pow.11, pow.15 -> pow.13, pow.16 -> pow.14
+pow.3: par 4, no shorter proof (3093 states searched)
+pow.5: par 3, no shorter proof (385 states searched)
+pow.5b: par 4, cut off after 150 s (4776 states searched, none shorter so far)
+pow.7: par 3, no shorter proof (1275 states searched)
+pow.8: par 3, no shorter proof (433 states searched)
+pow.10: par 4, cut off after 100 s (2654 states searched, none shorter so far)
+pow.11: par 3, cut off after 100 s (1188 states searched, none shorter so far)
+pow.12: par 4, cut off after 100 s (2639 states searched, none shorter so far)
+pow.13: par 4, cut off after 100 s (1213 states searched, none shorter so far)
+pow.15: par 5, cut off after 100 s (1013 states searched, none shorter so far)
+pow.16: par 6, cut off after 100 s (1008 states searched, none shorter so far)

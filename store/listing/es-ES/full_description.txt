@@ -1,0 +1,38 @@
+En 2022, una nueva demostración de un ganador de la Medalla Fields fue comprobada línea a línea por un programa llamado Lean. En 2024, una IA escribió en Lean sus soluciones a problemas de la Olimpiada Internacional de Matemáticas. Ese mismo demostrador de teoremas, Lean 4, funciona dentro de este juego, en tu teléfono.
+
+Jardín de Ecuaciones convierte las demostraciones matemáticas en un puzle de cartas.
+
+Mira el objetivo en la pizarra y usa las cartas de tu mano para reescribirlo paso a paso. Cuando los dos lados coinciden, la demostración está terminada. No hace falta que se te den bien las matemáticas. Empezamos por 1 + 1 = 2 y subimos poco a poco.
+
+■ El árbitro es un verificador de demostraciones de verdad
+Cada jugada la comprueba Lean 4, que funciona dentro de tu teléfono. Lean (a menudo escrito lean4) es un demostrador de teoremas (Lean theorem prover, un asistente de demostración) que usan los matemáticos para asegurarse de que una demostración es realmente correcta. Por eso cada nivel que superas aquí es una demostración auténtica.
+
+■ Los teoremas que demuestras se convierten en tus cartas
+Supera un nivel y el teorema que acabas de demostrar llega a tu mano como carta, lista para el siguiente nivel. Empiezas con unas pocas reglas como «sumar 0 no cambia nada» y construyes todo lo demás: la conmutatividad de la suma, la distributividad, las leyes de los exponentes.
+
+■ 3 árboles, 25 mundos, 384 niveles
+· Inicio y Semilla: reescribir, y las reglas de los números
+· Suma, Resta, Multiplicación, Potencias: demuestra leyes conocidas por inducción
+· Bosque de la Implicación y Cancelación: «si … entonces …» y contradicción
+· Desigualdades, Orden, Resta y orden: comparar números y manejar desigualdades
+· Divisibilidad, Pares e impares, Copa del árbol: divisores y múltiplos, números pares e impares
+· El árbol «Álgebra»: Grupos, Parecidos, Cambio de sitio, Sumas y restas, Anillos, Desarrollar y agrupar. De los inversos a desarrollar paréntesis en un anillo
+· El árbol «Lógica»: Y, O, No, Verdadero o falso, Conjuntos
+
+■ Pensado para que no te atasques al empezar
+· Los primeros niveles te indican dónde tocar, paso a paso.
+· Palabras nuevas como táctica, hipótesis o inducción se explican cuando aparecen por primera vez.
+· ¿Te atascas? Hay tres niveles de pistas. Supera un nivel sin pistas para ganar una estrella.
+· Si haces una jugada incorrecta, te explica con palabras sencillas por qué no funciona.
+
+■ Cuando ya te manejes
+· Escribe las tácticas tú mismo.
+· Equipa tus teoremas favoritos en «Ordenar» para simplificar una expresión de una vez.
+· Busca demostraciones más cortas en los niveles de desafío.
+
+■ Tranquilo y sin conexión
+Todo funciona en tu teléfono sin conexión a internet. No necesitas cuenta y tu progreso se guarda solo en tu dispositivo.
+
+Disponible en Español, 한국어, English, 日本語 y 简体中文.
+
+Esta aplicación incluye Lean 4, un verificador de demostraciones de código abierto (lean-lang.org). Jardín de Ecuaciones no está afiliada al proyecto Lean ni cuenta con su respaldo.

@@ -1,0 +1,5 @@
+Naturais+ ganha seu primeiro teorema famoso.
+- Nova fase "√2 é irracional" (☠, dificuldade 5): longa e difícil. Fica mais fácil se você criar teoremas auxiliares na Estufa antes.
+- Ao concluir uma fase de Naturais+, o botão "Próxima" leva direto à próxima fase ainda não resolvida.
+- A explicação de f em "Sósias" está mais clara, e as fórmulas agora aparecem como f(ab) = f(a)f(b).
+- Quando há muitas hipóteses, dá para deslizar a linha de alvos para os lados.

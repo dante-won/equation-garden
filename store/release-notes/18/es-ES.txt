@@ -1,0 +1,5 @@
+Más idiomas y un ajuste de idioma.
+- Nuevos idiomas: alemán, francés, portugués (Brasil), ruso e indonesio.
+- Ajustes empieza ahora con la opción Idioma, para que elijas el idioma de la app.
+- Si el idioma de tu teléfono no está disponible, la app aparece ahora en inglés (antes aparecía en coreano).
+- Corregido un bloqueo que podían causar la música y los efectos de sonido.

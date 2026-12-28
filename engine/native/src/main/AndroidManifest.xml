@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- Lean 은 UI 와 다른 프로세스에서 돈다. Lean 이 메모리를 많이 쓰거나 멈춰도 화면은 살아 있다. -->
+        <service
+            android:name=".LeanService"
+            android:exported="false"
+            android:process=":lean" />
+    </application>
+
+</manifest>

@@ -1,0 +1,5 @@
+Natürliche Zahlen+ bekommt den ersten berühmten Satz.
+- Neues Level „√2 ist irrational“ (☠, Schwierigkeit 5): lang und schwer. Mit Hilfssätzen aus dem Gewächshaus wird es leichter.
+- Nach einem gelösten Level in Natürliche Zahlen+ führt „Weiter“ direkt zum nächsten ungelösten.
+- Die Erklärung von f in „Doppelgänger“ ist klarer, und Formeln stehen jetzt als f(ab) = f(a)f(b).
+- Bei vielen Voraussetzungen lässt sich die Zielzeile seitlich schieben.

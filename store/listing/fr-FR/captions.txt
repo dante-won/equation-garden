@@ -1,0 +1,6 @@
+Des preuves de maths en puzzle de cartes
+Vérifié par Lean 4, un vrai vérificateur de preuves
+Les théorèmes prouvés deviennent tes cartes
+25 mondes, 384 niveaux
+Guidé pas à pas au début
+Collectionne les 221 cartes

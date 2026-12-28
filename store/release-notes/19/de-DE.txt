@@ -1,0 +1,4 @@
+Klarere Texte in der ganzen App.
+- Hinweise, Kartenbeschreibungen und Meldungen sind jetzt präziser und sachlicher formuliert, wie in einem Mathematikbuch.
+- Die koreanischen und englischen Texte wurden durchgehend überarbeitet.
+- Level, Lösungen und dein Fortschritt bleiben unverändert.

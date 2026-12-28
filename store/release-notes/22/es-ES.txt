@@ -1,0 +1,6 @@
+Mejoras tras probar el juego y nuevos niveles.
+- Asigna una categoría (add, mul, ...) a tus teoremas del Invernadero y aparecerán en esa pestaña de tu mano.
+- Tres teoremas famosos en Naturales+: el sueño del novato, la desigualdad del reordenamiento y la desigualdad de las medias (☠).
+- Tras elegir cases, tocar una carta de hipótesis mantiene cases.
+- El nivel «subconjunto» ahora explica intro.
+- Escucha una pista antes de elegirla.

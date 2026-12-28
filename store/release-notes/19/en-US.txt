@@ -1,0 +1,4 @@
+Clearer wording throughout the app.
+- Hints, card descriptions and messages are rewritten in a more precise, matter-of-fact style, as in a math textbook.
+- The Korean and English text has been revised throughout.
+- Levels, solutions and your progress are unchanged.

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- 측정용 실험 화면. 개발자 메뉴에서만 열고, 출시판에는 들어가지 않는다. -->
+        <activity
+            android:name=".GardenExpActivity"
+            android:exported="true"
+            android:label="실험 2: 상주 Lean" />
+    </application>
+
+</manifest>

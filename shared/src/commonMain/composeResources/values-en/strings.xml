@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Equation Garden</string>
+    <string name="text_language">en</string>
+    <!-- Garden (tree map) -->
+    <string name="garden_no_worlds">There are no worlds yet.</string>
+    <string name="garden_locked">Locked</string>
+    <!-- Proof screen -->
+    <string name="proof_tactics">Tactics</string>
+    <string name="proof_type_open">Type it</string>
+    <string name="proof_tactic_list">Show all tactics</string>
+    <string name="proof_tactic_list_note">Tap to pick. Long-press for the explanation.</string>
+    <string name="proof_type_close">Close input</string>
+    <string name="proof_tray_clear">Clear the tray</string>
+    <string name="proof_hint_close">Close the hint</string>
+    <!-- Garden screen -->
+    <string name="garden_title">My Garden</string>
+    <string name="garden_cards">Cards %1$d</string>
+    <string name="garden_intro">The game</string>
+    <string name="garden_tree_title">%1$s tree</string>
+    <string name="garden_map_title">Garden map</string>
+    <string name="garden_map_here">You are here</string>
+    <string name="garden_map_progress">Worlds %1$d / %2$d · ★ %3$d</string>
+    <string name="garden_map_hint">Pick a tree to open its worlds.</string>
+    <string name="garden_map_new_tree">A new tree has opened: %1$s</string>
+    <string-array name="game_intro_titles">
+        <item>About Equation Garden</item>
+        <item>The referee is Lean, running on your phone</item>
+    </string-array>
+    <string-array name="game_intro_bodies">
+        <item>A puzzle in which you complete proofs by rewriting an expression one card at a time. No prior knowledge is required. The first proof is 1 + 1 = 2.</item>
+        <item>Lean is a program mathematicians use to check that a proof is really correct. Lean checks every move you make, so every level you clear here is a real proof.\n\nThe first few levels show where to tap, one step at a time.</item>
+    </string-array>
+    <string name="game_intro_page">%1$d / %2$d</string>
+    <string name="game_intro_next">Next</string>
+    <string name="game_intro_start">Start</string>
+    <!-- Coach: Intro levels 1 to 4 -->
+    <string name="coach_count">%1$d / %2$d</string>
+    <string name="coach_next">Next</string>
+    <string name="coach_intro1_goal">The statement on this board is the goal. Show that it is true and you clear the level. Showing that is called a proof.</string>
+    <string name="coach_intro1_rfl">The buttons below are tactics. A tactic is one step of a proof.\n\nBoth sides of the goal are identical. The tactic for this case is rfl. Tap it.</string>
+    <string name="coach_intro1_apply">rfl is now on the tray. Tap Apply and Lean will check this move.</string>
+    <string name="coach_intro2_hyp">The big statement at the top of the board is the goal. This time the two sides differ, so rfl can't finish it right away.\n\nBelow it, h : a = b is a hypothesis. A hypothesis is a fact you are given as true in this level.</string>
+    <string name="coach_intro2_rw">rw is the rewrite tactic. If you know a = b, you can rewrite a in the goal as b. Tap rw.</string>
+    <string name="coach_intro2_card">Now choose what to rewrite with. Tap the hypothesis card h.</string>
+    <string name="coach_intro2_apply">You've built rw [h]. It means: rewrite the goal using h. Tap Apply.</string>
+    <string name="coach_intro2_rfl">The a in the goal became b, so both sides are identical. Now tap rfl.</string>
+    <string name="coach_intro2_finish">Tap Apply to finish the proof. Hint is at the top right.</string>
+    <string name="coach_intro3_two">This time there are two hypotheses, h1 and h2. Use them one at a time. First, use h1 to rewrite a in the goal as b.</string>
+    <string name="coach_intro3_rw">Tap the rewrite tactic rw.</string>
+    <string name="coach_intro3_card">Tap the hypothesis card h1.</string>
+    <string name="coach_intro3_apply">Tap Apply and watch how the goal changes.</string>
+    <string name="coach_intro3_rest">The goal is now b = c. The rest works the same way. Rewrite once more with h2 and finish with rfl.</string>
+    <string name="coach_intro4_why">h1 : a = b turns a into b. But the goal b = c has no a, only b.\n\nIn that case, use h1 backwards to turn b into a.</string>
+    <string name="coach_intro4_rw">First, tap rw.</string>
+    <string name="coach_intro4_card">Tap the hypothesis card h1.</string>
+    <string name="coach_intro4_reverse">Now tap ←. It means: use h1 backwards, from right to left.</string>
+    <string name="coach_intro4_apply">You now have rw [← h1]. Tap Apply and the b in the goal becomes a.</string>
+    <string name="coach_intro4_rest">The goal is now a = c. Now h2 can be used. Finish the rest the way you learned.</string>
+    <string name="coach_tidy">Tidy is ready. It tidies the expression in one move with the cards you slotted in.</string>
+    <string name="coach_addtidy_board">These are the tangled vines you just untangled by hand in 6 moves. This time, finish in one move with Tidy, your reward for beating the boss.</string>
+    <string name="coach_addtidy_equip">Tidy works with the cards you slot into it. First open Tidy and slot in the Addition reorder set.</string>
+    <string name="coach_addtidy_open">Open Tidy</string>
+    <string name="coach_addtidy_tidy">The three cards are in. Now tap Tidy in the tactic row.</string>
+    <string name="coach_addtidy_apply">This one line uses the three cards again and again until there is nothing left to rewrite. Tap Apply: both sides line up in the same shape and the level is done.</string>
+    <string name="coach_brackets">a + b + c is short for (a + b) + c. Press and hold the expression on the board to see the omitted brackets.</string>
+    <string name="garden_sheet_title">%1$s World · %2$s</string>
+    <string name="garden_next">Next: %1$s</string>
+    <string name="garden_open_map">Open map</string>
+    <string name="garden_map">Map</string>
+    <string name="garden_start">Start</string>
+    <string name="garden_continue">Continue</string>
+    <plurals name="garden_all_cleared">
+        <item quantity="one">You cleared the only level</item>
+        <item quantity="other">You cleared all %1$d levels</item>
+    </plurals>
+    <plurals name="garden_challenges_left">
+        <item quantity="one">%1$d challenge level left</item>
+        <item quantity="other">%1$d challenge levels left</item>
+    </plurals>
+    <plurals name="garden_new_stages">
+        <item quantity="one">%1$d new level added</item>
+        <item quantity="other">%1$d new levels added</item>
+    </plurals>
+    <!-- Garden tree -->
+    <string name="tree_greenhouse">Greenhouse</string>
+    <string name="tree_world_description">%1$s World, %2$s, %3$s</string>
+    <string name="tree_greenhouse_open">Greenhouse, open</string>
+    <string name="tree_greenhouse_locked">Greenhouse, locked</string>
+    <string name="state_done">Done</string>
+    <string name="state_now">In progress</string>
+    <string name="state_open">Open</string>
+    <string name="state_locked">Locked</string>
+    <!-- World map -->
+    <string name="action_back">Back</string>
+    <string name="map_title">%1$s World</string>
+    <string name="map_progress">%1$d / %2$d · Stars %3$d</string>
+    <string name="map_no_stages">This world has no levels yet.</string>
+    <string name="map_action_resume">Continue</string>
+    <string name="map_action_restart">Start over</string>
+    <string name="map_action_proof">My proof</string>
+    <string name="map_kind_boss">Boss</string>
+    <string name="map_kind_practice">Practice %1$s</string>
+    <string name="map_kind_challenge_level">Challenge, difficulty %1$d</string>
+    <string name="map_kind_stage">Level %1$s</string>
+    <string name="map_stage_description">%1$s, %2$s, %3$s</string>
+    <string name="map_stage_description_stars">%1$s, %2$s, %3$s, star earned for solving without hints</string>
+    <!-- Bottom tabs and placeholders -->
+    <string name="tab_garden">Garden</string>
+    <string name="tab_inventory">Cards</string>
+    <string name="tab_greenhouse">Greenhouse</string>
+    <string name="tab_settings">Settings</string>
+    <string name="content_loading">Loading</string>
+    <!-- 온실 -->
+    <string name="greenhouse_locked">Beat the boss of the Addition world to open the greenhouse. There you write a statement yourself, prove it, and keep it as your own card.</string>
+    <string name="greenhouse_summary">My theorems %1$d / %2$d</string>
+    <string name="greenhouse_intro">Write a statement and prove it to make your own card. You can use the card in other levels too.</string>
+    <string name="greenhouse_full">You can keep up to %1$d theorems. Delete one to make a new one.</string>
+    <string name="greenhouse_new">+ New theorem</string>
+    <string name="greenhouse_step_write">Write a statement with the chips below, or type it.</string>
+    <string name="greenhouse_step_prove">Prove it with cards, just like a level.</string>
+    <string name="greenhouse_step_use">A proved statement becomes a purple card that joins your hand in other levels.</string>
+    <string name="greenhouse_empty_slot">+ Make your first theorem</string>
+    <string name="greenhouse_section_waiting">To prove %1$d</string>
+    <string name="greenhouse_section_cards">My cards %1$d</string>
+    <string name="greenhouse_row_atoms">Numbers</string>
+    <string name="greenhouse_row_ops">Operations</string>
+    <string name="greenhouse_row_relations">Relations</string>
+    <string name="greenhouse_row_sorts">Kinds of letters</string>
+    <string name="greenhouse_kind_conjecture">Conjecture</string>
+    <string name="greenhouse_kind_failed">Prove again</string>
+    <string name="greenhouse_prove">Go prove it</string>
+    <string name="greenhouse_delete">Delete</string>
+    <string name="greenhouse_delete_confirm">Really delete (cannot be undone)</string>
+    <string name="greenhouse_category">Category</string>
+    <string name="greenhouse_category_note">In a proof, this card sits in that tab of your hand with the other cards.</string>
+    <string name="greenhouse_new_title">New theorem</string>
+    <string name="greenhouse_name_label">Name</string>
+    <string name="greenhouse_statement_label">Statement</string>
+    <string name="greenhouse_statement_hint">Tap the chips below to write a statement</string>
+    <string name="greenhouse_keyboard">Type it</string>
+    <string name="greenhouse_chips">Use chips</string>
+    <string name="greenhouse_backspace">Remove the last piece</string>
+    <string name="greenhouse_statement_bad">This is not a statement yet. Write something that is either true or false, like a + b = b + a.</string>
+    <string name="greenhouse_arrow_tip">When the theorem itself says an arrow, put that arrow in parentheses: a = b → (b = c → a = c). Only what stands before the parentheses becomes a hypothesis.</string>
+    <string name="greenhouse_name_taken">That name is already used. Pick another one.</string>
+    <string name="greenhouse_name_invalid">Use letters, digits and _ for the name, three characters or more.</string>
+    <string name="greenhouse_no_engine">The statement cannot be checked right now. Try again in a moment.</string>
+    <string name="greenhouse_preview">It will make this card</string>
+    <string name="greenhouse_cleared_title">Your theorem is now a card</string>
+    <string name="greenhouse_cleared_moves">Proved in %1$d moves</string>
+    <string name="greenhouse_cleared_note">It shows up under "My theorems" in your hand in levels where every card its proof used is allowed.</string>
+    <string name="greenhouse_to_greenhouse">To the greenhouse</string>
+    <string name="greenhouse_theorem_missing">This theorem could not be found.</string>
+    <!-- Routes -->
+    <string name="route_world_missing">World not found</string>
+    <string name="route_world_missing_body">worlds.json has no %1$s.</string>
+    <string name="route_stage_missing">Level not found</string>
+    <string name="route_stage_missing_body">worlds.json has no %1$s.</string>
+    <!-- About -->
+    <string name="about_tagline">A Lean 4 proof puzzle</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_body">A puzzle where you put math proofs together with cards. Every move is checked by Lean 4, a proof checker running on your phone. It needs no internet connection, and your progress is stored only on this phone.</string>
+    <string name="about_privacy">Privacy policy</string>
+    <string name="about_privacy_note">This app collects no personal data. Tap to open in your browser.</string>
+    <string name="about_source">Source code</string>
+    <string name="about_source_note">This app is open source, and anyone can contribute. Tap to open GitHub in your browser.</string>
+    <string name="leave_app_title">Leave the app?</string>
+    <string name="leave_app_body">This opens %1$s in your browser.</string>
+    <string name="leave_app_open">Open</string>
+    <string name="about_licenses">Open source licenses</string>
+    <string name="about_licenses_note">This app includes the open source software below.</string>
+    <string-array name="about_license_notes">
+        <item>Apache License 2.0 · lean-lang.org</item>
+        <item>GNU LGPL v3 or GNU GPL v2 · gmplib.org</item>
+        <item>MIT License · libuv.org</item>
+        <item>Apache License 2.0 · openssl.org</item>
+        <item>Apache License 2.0 · Android Open Source Project</item>
+        <item>Apache License 2.0 · JetBrains</item>
+    </string-array>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_system">System default</string>
+    <string name="settings_sound">Sound</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_music_note">Plays in the garden and during proofs</string>
+    <string name="settings_tracks">Proof music</string>
+    <string name="settings_tracks_auto">Automatic (boss tracks on boss levels)</string>
+    <string name="settings_tracks_calm">Calm tracks only, even on boss levels</string>
+    <string name="settings_tracks_note">Tap a track to hear it. Your choice is saved when you press OK.</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_sfx_note">Sounds for placing a card and for a move that works</string>
+    <string name="settings_math">Math</string>
+    <string name="settings_math_note">Raise exponents (x²) and write products of letters side by side (2ab). Applies to the board and to every card.</string>
+    <string name="settings_help">Help</string>
+    <string name="settings_tactic_notes">Show tactic hints</string>
+    <string name="settings_tactic_notes_note">Writes what each tactic button (rfl, rw…) does in a few words. At first they show until you beat the Addition world boss.</string>
+    <string name="tactic_note_rfl">same? done</string>
+    <string name="tactic_note_rw">rewrite</string>
+    <string name="tactic_note_induction">step by step</string>
+    <string name="tactic_note_use">plug in</string>
+    <string name="tactic_note_exact">exact fit</string>
+    <string name="tactic_note_intro">take out</string>
+    <string name="tactic_note_apply">work back</string>
+    <string name="tactic_note_contradiction">find a clash</string>
+    <string name="tactic_note_cases">split cases</string>
+    <string name="tactic_note_obtain">unpack</string>
+    <string name="tactic_note_left">pick left</string>
+    <string name="tactic_note_right">pick right</string>
+    <string name="tactic_note_constructor">split in two</string>
+    <string name="tactic_note_have">middle step</string>
+    <string name="tactic_note_set">name it</string>
+    <string name="settings_dev_menu">Developer menu</string>
+    <string name="settings_dev_menu_note">Lean experiment screens and engine checks</string>
+    <!-- Loading content -->
+    <string name="content_missing">worlds.json is not in the app yet.</string>
+    <string name="content_broken">Could not read worlds.json: %1$s</string>
+    <!-- Clear screen -->
+    <string name="clear_new_card">Proof complete · New theorem card</string>
+    <string name="clear_done">Proof complete · %1$s</string>
+    <string name="card_kind_rule">Rule</string>
+    <string name="card_kind_theorem">Theorem</string>
+    <string name="clear_star_earned">You earned a star for solving without hints</string>
+    <string name="clear_star_missed">Hint used · No star</string>
+    <string name="clear_next">Next: %1$s</string>
+    <string name="clear_to_garden">To the garden</string>
+    <string name="clear_world_opened">A new world has opened</string>
+    <string name="clear_world_opened_named">A new world has opened: %1$s</string>
+    <string name="clear_world_done">%1$s World complete</string>
+    <string name="clear_next_world">Next world: %1$s</string>
+    <string name="proof_world_banner">New world</string>
+    <string name="clear_challenge_opened">A challenge level has opened</string>
+    <string name="clear_tidy_title">You got Tidy</string>
+    <string name="clear_tidy_note">Put cards in its slots and one button tidies the whole expression. Try it under Tidy in the Cards tab.</string>
+    <string name="clear_see_challenges">See the challenge levels</string>
+    <string name="clear_again">Play again</string>
+    <string name="reveal_rule">New rule</string>
+    <string name="reveal_theorem">A theorem you proved</string>
+    <string name="reveal_dismiss">A new card was added to your collection · Tap to close</string>
+    <!-- Command line -->
+    <string name="command_input">Command input</string>
+    <string name="command_placeholder">Type a tactic</string>
+    <string name="command_run">Run</string>
+    <!-- Hand -->
+    <string name="card_kind_hyp">Hypothesis</string>
+    <string name="card_kind_custom">My theorem</string>
+    <string name="hand_pick">Pick</string>
+    <string name="hand_view_compact">Compact</string>
+    <string name="hand_view_large">Large</string>
+    <string name="math_view_pretty">Show pretty math</string>
+    <string name="math_view_plain">Show plain math</string>
+    <string name="hand_show_info">Show explanation</string>
+    <string name="hand_tactic_locked">%1$s locked</string>
+    <string name="hand_empty_hyp">This goal has no hypotheses</string>
+    <string name="hand_empty_here">No cards from this world yet. Check the other tabs</string>
+    <string name="drawer_open">Open the card drawer</string>
+    <string name="drawer_cards">Cards</string>
+    <string name="drawer_total">All %1$d ⌃</string>
+    <string name="card_show_page">Show card explanation</string>
+    <!-- Card drawer -->
+    <string name="drawer_close">Close the card drawer</string>
+    <string name="drawer_foot_all">All cards: %1$d · Long-press a card to see what it does</string>
+    <string name="drawer_foot_some">%2$d of %1$d cards</string>
+    <string name="state_expanded">Expanded</string>
+    <string name="state_collapsed">Collapsed</string>
+    <string name="drawer_pinned">Pinned</string>
+    <!-- Top bar and guidance -->
+    <string name="pin_on">Pin</string>
+    <string name="pin_off">Unpin</string>
+    <string name="hint">Hint</string>
+    <string name="hint_level">Hint %1$d/%2$d</string>
+    <string name="undo">Undo</string>
+    <string name="log_clear">Clear all</string>
+    <string name="log_clear_confirm">Tap again to clear</string>
+    <string name="message_more">More ⌄</string>
+    <string name="message_less">Less ⌃</string>
+    <string name="intro_new_rules">New rule cards</string>
+    <string name="intro_new_feature">New feature</string>
+    <string name="intro_new_symbol">New symbol</string>
+    <string name="intro_new_concept">New idea</string>
+    <string name="intro_grand">Hard level</string>
+    <string name="intro_new_tactic">New tactic</string>
+    <string name="intro_rules_note">Rule cards are definitions set by the game. You get them without proving them, and every other theorem grows out of these rules.</string>
+    <string name="intro_long_press">Long-press a card or a tactic button to see this explanation again at any time.</string>
+    <string name="intro_review">Used in this level</string>
+    <string name="review">Explain</string>
+    <string name="intro_ok">OK</string>
+    <!-- Goal board -->
+    <string name="goal_none">No goal</string>
+    <string name="goal_place">Place %1$d · %2$s</string>
+    <string name="board_goal_label">To prove</string>
+    <string name="board_hyps_label">Given</string>
+    <string name="goal_natural">natural number</string>
+    <string name="goal_group_element">group element</string>
+    <string name="goal_ring_element">ring element</string>
+    <string name="goal_proposition">proposition</string>
+    <string name="goal_set_element">element</string>
+    <string name="goal_set">set</string>
+    <string name="goal_false">False</string>
+    <string name="goal_tab">Goal %1$d</string>
+    <string name="goal_tab_closed">Goal %1$d ✓</string>
+    <!-- Tray -->
+    <string name="tray_raw">Typed</string>
+    <string name="tray_drop_card">Tap a card to add it</string>
+    <string name="tray_pick_variable">Pick a variable</string>
+    <string name="tray_pick_expression">Pick an expression</string>
+    <string name="goal_set_more">%1$d more</string>
+    <string name="goal_set_less">Fewer</string>
+    <string name="tray_pick_variable_or_hyp">Pick a variable or a hypothesis</string>
+    <string name="tray_empty">Tap a tactic card to build a move</string>
+    <string name="tray_goal">Goal</string>
+    <string name="tray_apply">Apply</string>
+    <string name="tray_use_value">Value %1$s</string>
+    <string name="tray_have_preview">After applying: %1$s : %2$s</string>
+    <string name="tray_have_shape">You will make: %1$s</string>
+    <string name="tray_use_atoms">Pieces</string>
+    <string name="tray_use_ops">Ops</string>
+    <string name="tray_use_back">Delete one chip</string>
+    <string name="goal_use_blank">Choose the number to put in for %1$s</string>
+    <string name="goal_use_preview">After applying</string>
+    <!-- Card search -->
+    <string name="search_field">Find a card</string>
+    <string name="search_placeholder">Search by name or shape · e.g. comm, □ * □</string>
+    <string name="search_clear">Clear the search text</string>
+    <string name="search_insert_blank">Insert a blank</string>
+    <string name="search_insert">Insert %1$s</string>
+    <!-- Inventory -->
+    <string name="inventory_summary">Cards: %1$d · ★ %2$d</string>
+    <string name="action_close">Close</string>
+    <string name="inventory_dex">Collection %1$d / %2$d</string>
+    <string name="inventory_no_match">No card matches '%1$s'</string>
+    <string name="inventory_empty">No cards yet. Solve the first level in the garden.</string>
+    <string name="inventory_group_count">%1$s · %2$d</string>
+    <string name="inventory_unknown_card">Card not earned yet, %1$s</string>
+    <string name="card_kind_tactic">Tactic</string>
+    <string name="card_kind_tidy">Auto</string>
+    <!-- Tidy loadout -->
+    <string name="tidy_open">Tidy %1$d/%2$d</string>
+    <string name="tidy_title">Tidy loadout</string>
+    <string name="tidy_slots_used">Slots %1$s</string>
+    <string name="tidy_back">Back to cards</string>
+    <string name="tidy_explain">Tidy uses the cards in its slots again and again until there is nothing left to rewrite. Tap Tidy in the tactic row of the proof screen and the line below is used as is.</string>
+    <string name="tidy_slot_empty">Empty slot · Tap a card below to equip it</string>
+    <string name="tidy_slot_empty_description">Slot %1$d, empty</string>
+    <string name="tidy_slot_filled_description">Slot %1$d, %2$s</string>
+    <string name="tidy_remove">Remove</string>
+    <string name="tidy_preview_empty">No cards equipped yet</string>
+    <string name="tidy_full">The slots are full. Tap an equipped card to remove it first.</string>
+    <string name="tidy_no_cards">No equation cards to equip yet.</string>
+    <string name="tidy_equipped">Equipped</string>
+    <string name="tidy_not_equipped">Not equipped</string>
+    <string name="tidy_equip">Equip cards</string>
+    <string name="tidy_guide_title">How to use Tidy</string>
+    <string name="tidy_guide_step1">① Tap the equation cards you use most below to put them in the %1$d slots.</string>
+    <string name="tidy_guide_step2">② In a proof, tap Tidy in the tactic row and apply it.</string>
+    <string name="tidy_guide_step3">③ Every card in the slots is used at once to tidy the expression. Many rewrites by hand become one move.</string>
+    <string name="tidy_example_title">Example: with add_comm, add_assoc and add_left_comm slotted in</string>
+    <string name="tidy_example_step">↓ One move with Tidy</string>
+    <string name="tidy_example_note">Both sides line up in the same shape, and the level is done.</string>
+    <string name="tidy_bundles_title">Slot in at once</string>
+    <string name="tidy_bundle_note">Slots in three cards at once (3 slots). Lines up parentheses and order in one shape.</string>
+    <string name="tidy_bundle_equip">Equip</string>
+    <string name="tidy_coach_bundle">Tap %1$s to slot in all three cards at once.\n\nYou normally open this screen from Tidy in the Cards tab.</string>
+    <string name="tidy_coach_done">The three cards are in. Go back to the level and use Tidy.</string>
+    <string name="tidy_coach_return">Back to the level</string>
+    <string name="tray_tidy">Tidy</string>
+    <!-- Card back -->
+    <string name="back_close">Close card back</string>
+    <string name="back_replay">Solve again</string>
+    <string name="back_replay_stale">Try solving again</string>
+    <string name="example_title">Example</string>
+    <string name="back_with_title">Goes with it</string>
+    <string name="example_done">Proof done ✓</string>
+    <!-- 제한 모드 (docs/RESTRICTED-MODE-DESIGN.md) -->
+    <string name="restricted_mode">Restricted mode</string>
+    <string name="restricted_mode_short">Restricted</string>
+    <string name="restricted_intro_rules">You use only the cards and tactics you had when you first reached the level. Tidy, your own theorems, and cards earned later take a rest.</string>
+    <string name="restricted_intro_marks">Solve it within the target without hints to earn ◆; any clear earns ◇. The marks appear on the level lanterns in the world map.</string>
+    <string name="restricted_intro_off">Tap again any time to turn it off.</string>
+    <string name="restricted_intro_ok">OK</string>
+    <string name="restricted_help">About Restricted mode</string>
+    <string name="restricted_mark_par">restricted mode target reached</string>
+    <string name="restricted_mark_cleared">cleared in restricted mode</string>
+    <!-- 자연수+ (표 월드) -->
+    <string name="garden_map_new_board">Now open: %1$s</string>
+    <string name="garden_map_board_note">Pick any level from a table</string>
+    <string name="garden_map_board_progress">%1$d / %2$d levels · ★ %3$d</string>
+    <string name="garden_map_board_locked">Natural bosses %1$d / %2$d</string>
+    <string name="board_filter_all">All</string>
+    <string name="board_filter_level">Difficulty %1$d, %2$d of %3$d cleared</string>
+    <string name="board_filter_unsolved">Unsolved</string>
+    <string name="board_empty">No levels match.</string>
+    <string name="board_pick_hint">There is no order. Pick any level.</string>
+    <string name="board_random">Any level</string>
+    <string name="board_row_par">Target %1$d</string>
+    <string name="board_locked_note">Opens when you beat every boss of the natural-number worlds (%1$d / %2$d). Left: %3$s</string>
+    <string name="clear_to_board">Back to the table</string>
+    <!-- iOS only: Lean stopped answering and cannot be restarted inside the running app (docs/IOS-PORT-PLAN.md). -->
+    <string name="engine_stuck_title">The proof checker stopped</string>
+    <string name="engine_stuck_body">Lean stopped answering while checking your last move, and on iPhone it can only be restarted with the app. Close the app completely and open it again: swipe up from the bottom of the screen, then flick Equation Garden away. Your moves in this level are saved, so you can pick up where you left off.</string>
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Cancel</string>
+</resources>

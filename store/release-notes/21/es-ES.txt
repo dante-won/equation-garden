@@ -1,0 +1,5 @@
+Una corrección en el Invernadero y música de fondo a elegir.
+- Corregido: el Invernadero rechazaba los enunciados con una potencia (^).
+- En Ajustes puedes elegir la música de la pantalla de demostración: automática, solo pistas tranquilas o una sola pista.
+- Las pistas de los jefes son más tranquilas.
+- Cuatro nuevas pistas tranquilas para la pantalla de demostración.

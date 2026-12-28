@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Taman Persamaan</string>
+    <!-- 이 파일의 언어 코드. 번역하지 않고 폴더의 언어를 적는다(values-ko 이면 ko). core 의 문장과 콘텐츠 문구가 이 언어를 따른다. -->
+    <string name="text_language">id</string>
+    <!-- Garden (tree map) -->
+    <string name="garden_no_worlds">Belum ada dunia.</string>
+    <string name="garden_locked">Terkunci</string>
+    <!-- Proof screen -->
+    <string name="proof_tactics">Taktik</string>
+    <string name="proof_type_open">Ketik</string>
+    <string name="proof_tactic_list">Tampilkan semua taktik</string>
+    <string name="proof_tactic_list_note">Ketuk untuk memilih. Tekan lama untuk penjelasan.</string>
+    <string name="proof_type_close">Tutup input</string>
+    <string name="proof_tray_clear">Kosongkan baki</string>
+    <string name="proof_hint_close">Tutup petunjuk</string>
+    <!-- Garden screen -->
+    <string name="garden_title">Tamanku</string>
+    <string name="garden_cards">Kartu %1$d</string>
+    <string name="garden_intro">Permainan ini</string>
+    <string name="garden_tree_title">Pohon %1$s</string>
+    <string name="garden_map_title">Peta taman</string>
+    <string name="garden_map_here">Kamu di sini</string>
+    <string name="garden_map_progress">Dunia %1$d / %2$d · ★ %3$d</string>
+    <string name="garden_map_hint">Pilih pohon untuk membuka dunianya.</string>
+    <string name="garden_map_new_tree">Pohon baru terbuka: %1$s</string>
+    <string-array name="game_intro_titles">
+        <item>Tentang Taman Persamaan</item>
+        <item>Wasitnya adalah Lean, berjalan di ponselmu</item>
+    </string-array>
+    <string-array name="game_intro_bodies">
+        <item>Ini teka-teki tempat kamu menyelesaikan bukti matematika dengan menulis ulang ekspresi, satu kartu setiap kali. Kamu tidak perlu jago matematika. Kita mulai dari 1 + 1 = 2 dan naik pelan-pelan.</item>
+        <item>Lean adalah program yang dipakai matematikawan untuk memeriksa apakah sebuah bukti benar-benar tepat. Lean memeriksa setiap langkahmu, jadi setiap level yang kamu selesaikan di sini adalah bukti sungguhan.\n\nDi beberapa level pertama, kami tunjukkan tempat mengetuk, selangkah demi selangkah.</item>
+    </string-array>
+    <string name="game_intro_page">%1$d / %2$d</string>
+    <string name="game_intro_next">Lanjut</string>
+    <string name="game_intro_start">Mulai</string>
+    <!-- Coach: Intro levels 1 to 4 -->
+    <string name="coach_count">%1$d / %2$d</string>
+    <string name="coach_next">Lanjut</string>
+    <string name="coach_intro1_goal">Pernyataan di papan ini adalah tujuan. Tunjukkan bahwa ia benar dan levelnya selesai. Menunjukkan hal itu disebut bukti.</string>
+    <string name="coach_intro1_rfl">Tombol di bawah adalah taktik. Taktik adalah satu langkah dalam bukti.\n\nSisi kiri dan kanan tujuan persis sama, kan? Taktik untuk itu adalah rfl. Ketuk taktik itu.</string>
+    <string name="coach_intro1_apply">rfl sekarang ada di baki. Ketuk Terapkan dan Lean akan memeriksa langkah ini.</string>
+    <string name="coach_intro2_hyp">Pernyataan besar di atas papan adalah tujuan. Kali ini kedua sisinya berbeda, jadi rfl tidak bisa langsung menyelesaikannya.\n\nDi bawahnya, h : a = b adalah hipotesis. Hipotesis adalah fakta yang diberikan kepadamu sebagai benar di level ini.</string>
+    <string name="coach_intro2_rw">rw adalah taktik tulis ulang. Jika kamu tahu a = b, kamu bisa menulis ulang a di tujuan menjadi b. Ketuk rw.</string>
+    <string name="coach_intro2_card">Sekarang pilih dengan apa menulis ulang. Ketuk kartu hipotesis h.</string>
+    <string name="coach_intro2_apply">Kamu sudah menyusun rw [h]. Artinya: tulis ulang tujuan memakai h. Ketuk Terapkan.</string>
+    <string name="coach_intro2_rfl">a di tujuan menjadi b, jadi kedua sisi sama. Sekarang ketuk rfl.</string>
+    <string name="coach_intro2_finish">Ketuk Terapkan untuk menyelesaikan bukti. Kalau buntu, ketuk Petunjuk di kanan atas kapan saja.</string>
+    <string name="coach_intro3_two">Kali ini ada dua hipotesis, h1 dan h2. Pakai satu per satu. Pertama, pakai h1 untuk menulis ulang a di tujuan menjadi b.</string>
+    <string name="coach_intro3_rw">Ketuk taktik tulis ulang rw.</string>
+    <string name="coach_intro3_card">Ketuk kartu hipotesis h1.</string>
+    <string name="coach_intro3_apply">Ketuk Terapkan dan lihat bagaimana tujuan berubah.</string>
+    <string name="coach_intro3_rest">Tujuannya sekarang b = c. Sisanya sama caranya. Tulis ulang sekali lagi dengan h2 dan selesaikan dengan rfl.</string>
+    <string name="coach_intro4_why">h1 : a = b mengubah a menjadi b. Tapi tujuan b = c tidak punya a, hanya b.\n\nKalau begitu, pakai h1 secara terbalik untuk mengubah b menjadi a.</string>
+    <string name="coach_intro4_rw">Pertama, ketuk rw.</string>
+    <string name="coach_intro4_card">Ketuk kartu hipotesis h1.</string>
+    <string name="coach_intro4_reverse">Sekarang ketuk ←. Artinya: pakai h1 secara terbalik, dari kanan ke kiri.</string>
+    <string name="coach_intro4_apply">Sekarang kamu punya rw [← h1]. Ketuk Terapkan dan b di tujuan menjadi a.</string>
+    <string name="coach_intro4_rest">Tujuannya sekarang a = c. Sekarang kamu bisa memakai h2, kan? Selesaikan sisanya seperti yang sudah kamu pelajari.</string>
+    <string name="coach_tidy">Rapikan sudah siap. Ia merapikan ekspresi dalam satu langkah dengan kartu yang kamu pasang.</string>
+    <string name="coach_addtidy_board">Ini sulur kusut yang baru saja kamu urai dengan tangan dalam 6 langkah. Kali ini, selesaikan dalam satu langkah dengan Rapikan, hadiahmu karena mengalahkan bos.</string>
+    <string name="coach_addtidy_equip">Rapikan bekerja dengan kartu yang kamu pasang padanya. Pertama buka Rapikan dan pasang set susun ulang penjumlahan.</string>
+    <string name="coach_addtidy_open">Buka Rapikan</string>
+    <string name="coach_addtidy_tidy">Ketiga kartu sudah terpasang. Sekarang ketuk Rapikan di baris taktik.</string>
+    <string name="coach_addtidy_apply">Satu baris ini memakai ketiga kartu berulang-ulang sampai tidak ada lagi yang bisa ditulis ulang. Ketuk Terapkan: kedua sisi berbentuk sama dan level selesai.</string>
+    <string name="coach_brackets">a + b + c adalah singkatan dari (a + b) + c. Tekan dan tahan ekspresi di papan untuk melihat kurung yang dihilangkan.</string>
+    <string name="garden_sheet_title">Dunia %1$s · %2$s</string>
+    <string name="garden_next">Berikutnya: %1$s</string>
+    <string name="garden_open_map">Buka peta</string>
+    <string name="garden_map">Peta</string>
+    <string name="garden_start">Mulai</string>
+    <string name="garden_continue">Lanjutkan</string>
+    <plurals name="garden_all_cleared">
+        <item quantity="other">Kamu menyelesaikan semua level (%1$d)</item>
+    </plurals>
+    <plurals name="garden_challenges_left">
+        <item quantity="other">Level tantangan tersisa: %1$d</item>
+    </plurals>
+    <plurals name="garden_new_stages">
+        <item quantity="other">Level baru ditambahkan: %1$d</item>
+    </plurals>
+    <!-- Garden tree -->
+    <string name="tree_greenhouse">Rumah Kaca</string>
+    <string name="tree_world_description">Dunia %1$s, %2$s, %3$s</string>
+    <string name="tree_greenhouse_open">Rumah Kaca, terbuka</string>
+    <string name="tree_greenhouse_locked">Rumah Kaca, terkunci</string>
+    <string name="state_done">Selesai</string>
+    <string name="state_now">Sedang jalan</string>
+    <string name="state_open">Terbuka</string>
+    <string name="state_locked">Terkunci</string>
+    <!-- World map -->
+    <string name="action_back">Kembali</string>
+    <string name="map_title">Dunia %1$s</string>
+    <string name="map_progress">%1$d / %2$d · Bintang %3$d</string>
+    <string name="map_no_stages">Dunia ini belum punya level.</string>
+    <string name="map_action_resume">Lanjutkan</string>
+    <string name="map_action_restart">Mulai ulang</string>
+    <string name="map_action_proof">Buktiku</string>
+    <string name="map_kind_boss">Bos</string>
+    <string name="map_kind_practice">Latihan %1$s</string>
+    <string name="map_kind_challenge_level">Tantangan, kesulitan %1$d</string>
+    <string name="map_kind_stage">Level %1$s</string>
+    <string name="map_stage_description">%1$s, %2$s, %3$s</string>
+    <string name="map_stage_description_stars">%1$s, %2$s, %3$s, bintang diraih karena menyelesaikan tanpa petunjuk</string>
+    <!-- Bottom tabs and placeholders -->
+    <string name="tab_garden">Taman</string>
+    <string name="tab_inventory">Kartu</string>
+    <string name="tab_greenhouse">Rumah Kaca</string>
+    <string name="tab_settings">Setelan</string>
+    <string name="content_loading">Memuat</string>
+    <!-- 온실 -->
+    <string name="greenhouse_locked">Kalahkan bos dunia Penjumlahan untuk membuka rumah kaca. Di sana kamu menulis sendiri sebuah pernyataan, membuktikannya, dan menyimpannya sebagai kartumu sendiri.</string>
+    <string name="greenhouse_summary">Teoremaku %1$d / %2$d</string>
+    <string name="greenhouse_intro">Tulis sebuah pernyataan dan buktikan untuk membuat kartumu sendiri. Kartu itu juga bisa kamu pakai di level lain.</string>
+    <string name="greenhouse_full">Kamu bisa menyimpan sampai %1$d teorema. Hapus satu untuk membuat yang baru.</string>
+    <string name="greenhouse_new">+ Teorema baru</string>
+    <string name="greenhouse_step_write">Tulis pernyataan dengan keping di bawah, atau ketik.</string>
+    <string name="greenhouse_step_prove">Buktikan dengan kartu, sama seperti level.</string>
+    <string name="greenhouse_step_use">Pernyataan yang terbukti menjadi kartu ungu yang masuk ke tanganmu di level lain.</string>
+    <string name="greenhouse_empty_slot">+ Buat teorema pertamamu</string>
+    <string name="greenhouse_section_waiting">Untuk dibuktikan %1$d</string>
+    <string name="greenhouse_section_cards">Kartuku %1$d</string>
+    <string name="greenhouse_row_atoms">Bilangan</string>
+    <string name="greenhouse_row_ops">Operasi</string>
+    <string name="greenhouse_row_relations">Relasi</string>
+    <string name="greenhouse_row_sorts">Jenis huruf</string>
+    <string name="greenhouse_kind_conjecture">Konjektur</string>
+    <string name="greenhouse_kind_failed">Buktikan lagi</string>
+    <string name="greenhouse_prove">Buktikan</string>
+    <string name="greenhouse_delete">Hapus</string>
+    <string name="greenhouse_delete_confirm">Benar-benar hapus (tidak bisa dibatalkan)</string>
+    <string name="greenhouse_category">Kategori</string>
+    <string name="greenhouse_category_note">Saat membuktikan, kartu ini ada di tab itu di tanganmu bersama kartu lain.</string>
+    <string name="greenhouse_new_title">Teorema baru</string>
+    <string name="greenhouse_name_label">Nama</string>
+    <string name="greenhouse_statement_label">Pernyataan</string>
+    <string name="greenhouse_statement_hint">Ketuk keping di bawah untuk menulis pernyataan</string>
+    <string name="greenhouse_keyboard">Ketik</string>
+    <string name="greenhouse_chips">Pakai keping</string>
+    <string name="greenhouse_backspace">Hapus potongan terakhir</string>
+    <string name="greenhouse_statement_bad">Ini belum berupa pernyataan. Tulis sesuatu yang benar atau salah, seperti a + b = b + a.</string>
+    <string name="greenhouse_arrow_tip">Kalau teoremanya sendiri menyatakan sebuah panah, beri tanda kurung pada panah itu: a = b → (b = c → a = c). Hanya yang ada sebelum tanda kurung yang menjadi hipotesis.</string>
+    <string name="greenhouse_name_taken">Nama itu sudah dipakai. Pilih yang lain.</string>
+    <string name="greenhouse_name_invalid">Pakai huruf, angka, dan _ untuk nama, tiga karakter atau lebih.</string>
+    <string name="greenhouse_no_engine">Pernyataan belum bisa diperiksa sekarang. Coba lagi sebentar lagi.</string>
+    <string name="greenhouse_preview">Ini akan menjadi kartu berikut</string>
+    <string name="greenhouse_cleared_title">Teoremamu sekarang menjadi kartu</string>
+    <string name="greenhouse_cleared_moves">Terbukti, jumlah langkah: %1$d</string>
+    <string name="greenhouse_cleared_note">Ia muncul di bawah "Teoremaku" di tanganmu pada level yang mengizinkan semua kartu yang dipakai buktinya.</string>
+    <string name="greenhouse_to_greenhouse">Ke rumah kaca</string>
+    <string name="greenhouse_theorem_missing">Teorema ini tidak ditemukan.</string>
+    <!-- Routes -->
+    <string name="route_world_missing">Dunia tidak ditemukan</string>
+    <string name="route_world_missing_body">worlds.json tidak memuat %1$s.</string>
+    <string name="route_stage_missing">Level tidak ditemukan</string>
+    <string name="route_stage_missing_body">worlds.json tidak memuat %1$s.</string>
+    <!-- About -->
+    <string name="about_tagline">Teka-teki bukti Lean 4</string>
+    <string name="about_version">Versi %1$s</string>
+    <string name="about_body">Teka-teki tempat kamu merangkai bukti matematika dengan kartu. Setiap langkah diperiksa oleh Lean 4, pemeriksa bukti yang berjalan di ponselmu. Tidak perlu koneksi internet, dan kemajuanmu hanya disimpan di ponsel ini.</string>
+    <string name="about_privacy">Kebijakan privasi</string>
+    <string name="about_privacy_note">Aplikasi ini tidak mengumpulkan data pribadi. Ketuk untuk membuka di browser.</string>
+    <string name="about_source">Kode sumber</string>
+    <string name="about_source_note">Aplikasi ini bersumber terbuka dan siapa pun boleh berkontribusi. Ketuk untuk membuka GitHub di browser.</string>
+    <string name="leave_app_title">Keluar dari aplikasi?</string>
+    <string name="leave_app_body">%1$s akan dibuka di browser.</string>
+    <string name="leave_app_open">Buka</string>
+    <string name="about_licenses">Lisensi sumber terbuka</string>
+    <string name="about_licenses_note">Aplikasi ini menyertakan perangkat lunak sumber terbuka di bawah ini.</string>
+    <string-array name="about_license_names">
+        <item>Lean 4</item>
+        <item>GNU MP (GMP)</item>
+        <item>libuv</item>
+        <item>OpenSSL</item>
+        <item>AndroidX, Jetpack Compose</item>
+        <item>Kotlin, kotlinx</item>
+    </string-array>
+    <string-array name="about_license_notes">
+        <item>Apache License 2.0 · lean-lang.org</item>
+        <item>GNU LGPL v3 atau GNU GPL v2 · gmplib.org</item>
+        <item>MIT License · libuv.org</item>
+        <item>Apache License 2.0 · openssl.org</item>
+        <item>Apache License 2.0 · Android Open Source Project</item>
+        <item>Apache License 2.0 · JetBrains</item>
+    </string-array>
+    <string name="settings_language">Bahasa</string>
+    <string name="settings_language_system">Bawaan sistem</string>
+    <string name="settings_sound">Suara</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_music_note">Diputar di taman dan saat membuktikan</string>
+    <string name="settings_tracks">Musik saat membuktikan</string>
+    <string name="settings_tracks_auto">Otomatis (lagu bos di level bos)</string>
+    <string name="settings_tracks_calm">Hanya lagu tenang, juga di level bos</string>
+    <string name="settings_tracks_note">Ketuk lagu untuk mendengarnya. Pilihanmu disimpan saat kamu menekan OK.</string>
+    <string name="settings_sfx">Efek suara</string>
+    <string name="settings_sfx_note">Suara saat menaruh kartu dan saat langkah berhasil</string>
+    <string name="settings_math">Matematika</string>
+    <string name="settings_math_note">Menaikkan eksponen (x²) dan menulis hasil kali huruf berdampingan (2ab). Berlaku untuk papan dan semua kartu.</string>
+    <string name="settings_help">Bantuan</string>
+    <string name="settings_tactic_notes">Tampilkan keterangan taktik</string>
+    <string name="settings_tactic_notes_note">Menuliskan dalam beberapa kata apa yang dilakukan tiap tombol taktik (rfl, rw…). Awalnya keterangan tampil sampai kamu mengalahkan bos dunia Penjumlahan.</string>
+    <string name="tactic_note_rfl">sama? selesai</string>
+    <string name="tactic_note_rw">tulis ulang</string>
+    <string name="tactic_note_induction">selangkah-selangkah</string>
+    <string name="tactic_note_use">berikan nilai</string>
+    <string name="tactic_note_exact">pas persis</string>
+    <string name="tactic_note_intro">ambil</string>
+    <string name="tactic_note_apply">mundur</string>
+    <string name="tactic_note_contradiction">cari benturan</string>
+    <string name="tactic_note_cases">per kasus</string>
+    <string name="tactic_note_obtain">bongkar</string>
+    <string name="tactic_note_left">pilih kiri</string>
+    <string name="tactic_note_right">pilih kanan</string>
+    <string name="tactic_note_constructor">belah dua</string>
+    <string name="tactic_note_have">langkah antara</string>
+    <string name="tactic_note_set">beri nama</string>
+    <string name="settings_dev_menu">Menu pengembang</string>
+    <string name="settings_dev_menu_note">Layar eksperimen Lean dan pemeriksaan mesin</string>
+    <!-- Loading content -->
+    <string name="content_missing">worlds.json belum ada di aplikasi.</string>
+    <string name="content_broken">Tidak bisa membaca worlds.json: %1$s</string>
+    <!-- Clear screen -->
+    <string name="clear_new_card">Bukti selesai · Kartu teorema baru</string>
+    <string name="clear_done">Bukti selesai · %1$s</string>
+    <string name="card_kind_rule">Aturan</string>
+    <string name="card_kind_theorem">Teorema</string>
+    <string name="clear_star_earned">Kamu meraih bintang karena menyelesaikan tanpa petunjuk</string>
+    <string name="clear_star_missed">Petunjuk dipakai · Tanpa bintang</string>
+    <string name="clear_next">Berikutnya: %1$s</string>
+    <string name="clear_to_garden">Ke taman</string>
+    <string name="clear_world_opened">Dunia baru terbuka</string>
+    <string name="clear_world_opened_named">Dunia baru terbuka: %1$s</string>
+    <string name="clear_world_done">Dunia %1$s selesai</string>
+    <string name="clear_next_world">Dunia berikutnya: %1$s</string>
+    <string name="proof_world_banner">Dunia baru</string>
+    <string name="clear_challenge_opened">Level tantangan terbuka</string>
+    <string name="clear_tidy_title">Kamu mendapat Rapikan</string>
+    <string name="clear_tidy_note">Taruh kartu di slotnya dan satu tombol merapikan seluruh ekspresi. Coba di Rapikan pada tab Kartu.</string>
+    <string name="clear_see_challenges">Lihat level tantangan</string>
+    <string name="clear_again">Main lagi</string>
+    <string name="reveal_rule">Aturan baru</string>
+    <string name="reveal_theorem">Teorema yang kamu buktikan</string>
+    <string name="reveal_dismiss">Kartu baru masuk ke koleksimu · Ketuk untuk menutup</string>
+    <!-- Command line -->
+    <string name="command_input">Input perintah</string>
+    <string name="command_placeholder">Ketik taktik</string>
+    <string name="command_run">Jalankan</string>
+    <!-- Hand -->
+    <string name="card_kind_hyp">Hipotesis</string>
+    <string name="card_kind_custom">Teoremaku</string>
+    <string name="hand_pick">Pilih</string>
+    <string name="hand_view_compact">Ringkas</string>
+    <string name="hand_view_large">Besar</string>
+    <string name="math_view_pretty">Tampilkan matematika rapi</string>
+    <string name="math_view_plain">Tampilkan matematika polos</string>
+    <string name="hand_show_info">Tampilkan penjelasan</string>
+    <string name="hand_tactic_locked">%1$s terkunci</string>
+    <string name="hand_empty_hyp">Tujuan ini tidak punya hipotesis</string>
+    <string name="hand_empty_here">Belum ada kartu dunia ini. Cek tab lain</string>
+    <string name="drawer_open">Buka laci kartu</string>
+    <string name="drawer_cards">Kartu</string>
+    <string name="drawer_total">Semua %1$d ⌃</string>
+    <string name="card_show_page">Tampilkan penjelasan kartu</string>
+    <!-- Card drawer -->
+    <string name="drawer_close">Tutup laci kartu</string>
+    <string name="drawer_foot_all">Semua kartu: %1$d · Tekan lama kartu untuk melihat kegunaannya</string>
+    <string name="drawer_foot_some">%2$d dari %1$d kartu</string>
+    <string name="state_expanded">Dibentangkan</string>
+    <string name="state_collapsed">Diciutkan</string>
+    <string name="drawer_pinned">Disematkan</string>
+    <!-- Top bar and guidance -->
+    <string name="pin_on">Sematkan</string>
+    <string name="pin_off">Lepas</string>
+    <string name="hint">Petunjuk</string>
+    <string name="hint_level">Petunjuk %1$d/%2$d</string>
+    <string name="undo">Urungkan</string>
+    <string name="log_clear">Hapus semua</string>
+    <string name="log_clear_confirm">Ketuk lagi untuk menghapus</string>
+    <string name="message_more">Lagi ⌄</string>
+    <string name="message_less">Ringkas ⌃</string>
+    <string name="intro_new_rules">Kartu aturan baru</string>
+    <string name="intro_new_feature">Fitur baru</string>
+    <string name="intro_new_symbol">Simbol baru</string>
+    <string name="intro_new_concept">Gagasan baru</string>
+    <string name="intro_grand">Level sulit</string>
+    <string name="intro_new_tactic">Taktik baru</string>
+    <string name="intro_rules_note">Kartu aturan adalah definisi yang ditetapkan permainan. Kamu mendapatkannya tanpa membuktikan, dan semua teorema lain tumbuh dari aturan-aturan ini.</string>
+    <string name="intro_long_press">Tekan lama kartu atau tombol taktik untuk melihat penjelasan ini lagi kapan saja.</string>
+    <string name="intro_review">Dipakai di level ini</string>
+    <string name="review">Jelaskan</string>
+    <string name="intro_ok">OK</string>
+    <!-- Goal board -->
+    <string name="goal_none">Tidak ada tujuan</string>
+    <string name="goal_place">Tempat %1$d · %2$s</string>
+    <string name="board_goal_label">Buktikan</string>
+    <string name="board_hyps_label">Diketahui</string>
+    <string name="goal_natural">bilangan asli</string>
+    <string name="goal_group_element">elemen grup</string>
+    <string name="goal_ring_element">elemen gelanggang</string>
+    <string name="goal_proposition">proposisi</string>
+    <string name="goal_set_element">elemen</string>
+    <string name="goal_set">himpunan</string>
+    <string name="goal_false">False</string>
+    <string name="goal_tab">Tujuan %1$d</string>
+    <string name="goal_tab_closed">Tujuan %1$d ✓</string>
+    <!-- Tray -->
+    <string name="tray_raw">Diketik</string>
+    <string name="tray_drop_card">Ketuk kartu untuk menambahkannya</string>
+    <string name="tray_pick_variable">Pilih variabel</string>
+    <string name="tray_pick_expression">Pilih ekspresi</string>
+    <string name="goal_set_more">%1$d lagi</string>
+    <string name="goal_set_less">Lebih sedikit</string>
+    <string name="tray_pick_variable_or_hyp">Pilih variabel atau hipotesis</string>
+    <string name="tray_empty">Ketuk kartu taktik untuk menyusun langkah</string>
+    <string name="tray_goal">Tujuan</string>
+    <string name="tray_apply">Terapkan</string>
+    <string name="tray_use_value">Nilai %1$s</string>
+    <string name="tray_have_preview">Setelah diterapkan: %1$s : %2$s</string>
+    <string name="tray_have_shape">Kamu akan membuat: %1$s</string>
+    <string name="tray_use_atoms">Keping</string>
+    <string name="tray_use_ops">Op.</string>
+    <string name="tray_use_back">Hapus satu keping</string>
+    <string name="goal_use_blank">Pilih bilangan yang dimasukkan untuk %1$s</string>
+    <string name="goal_use_preview">Setelah diterapkan</string>
+    <!-- Card search -->
+    <string name="search_field">Cari kartu</string>
+    <string name="search_placeholder">Cari menurut nama atau bentuk · mis. comm, □ * □</string>
+    <string name="search_clear">Hapus teks pencarian</string>
+    <string name="search_insert_blank">Sisipkan tempat kosong</string>
+    <string name="search_insert">Sisipkan %1$s</string>
+    <!-- Inventory -->
+    <string name="inventory_summary">Kartu: %1$d · ★ %2$d</string>
+    <string name="action_close">Tutup</string>
+    <string name="inventory_dex">Koleksi %1$d / %2$d</string>
+    <string name="inventory_no_match">Tidak ada kartu yang cocok dengan '%1$s'</string>
+    <string name="inventory_empty">Belum ada kartu. Selesaikan level pertama di taman.</string>
+    <string name="inventory_group_count">%1$s · %2$d</string>
+    <string name="inventory_unknown_card">Kartu belum diraih, %1$s</string>
+    <string name="card_kind_tactic">Taktik</string>
+    <string name="card_kind_tidy">Otomatis</string>
+    <!-- Tidy loadout -->
+    <string name="tidy_open">Rapikan %1$d/%2$d</string>
+    <string name="tidy_title">Perlengkapan Rapikan</string>
+    <string name="tidy_slots_used">Slot %1$s</string>
+    <string name="tidy_back">Kembali ke kartu</string>
+    <string name="tidy_explain">Rapikan memakai kartu di slotnya berulang-ulang sampai tidak ada lagi yang bisa ditulis ulang. Ketuk Rapikan di baris taktik pada layar bukti dan baris di bawah dipakai apa adanya.</string>
+    <string name="tidy_slot_empty">Slot kosong · Ketuk kartu di bawah untuk memasangnya</string>
+    <string name="tidy_slot_empty_description">Slot %1$d, kosong</string>
+    <string name="tidy_slot_filled_description">Slot %1$d, %2$s</string>
+    <string name="tidy_remove">Lepas</string>
+    <string name="tidy_preview_empty">Belum ada kartu terpasang</string>
+    <string name="tidy_full">Slot sudah penuh. Ketuk dulu kartu yang terpasang untuk melepasnya.</string>
+    <string name="tidy_no_cards">Belum ada kartu persamaan untuk dipasang.</string>
+    <string name="tidy_equipped">Terpasang</string>
+    <string name="tidy_not_equipped">Belum terpasang</string>
+    <string name="tidy_equip">Pasang kartu</string>
+    <string name="tidy_guide_title">Cara memakai Rapikan</string>
+    <string name="tidy_guide_step1">① Ketuk kartu persamaan yang paling sering kamu pakai di bawah untuk menaruhnya di %1$d slot.</string>
+    <string name="tidy_guide_step2">② Dalam bukti, ketuk Rapikan di baris taktik dan terapkan.</string>
+    <string name="tidy_guide_step3">③ Semua kartu di slot dipakai sekaligus untuk merapikan ekspresi. Banyak tulis ulang dengan tangan menjadi satu langkah.</string>
+    <string name="tidy_example_title">Contoh: dengan add_comm, add_assoc, dan add_left_comm terpasang</string>
+    <string name="tidy_example_step">↓ Satu langkah dengan Rapikan</string>
+    <string name="tidy_example_note">Kedua sisi berbentuk sama, dan level selesai.</string>
+    <string name="tidy_bundles_title">Pasang sekaligus</string>
+    <string name="tidy_bundle_note">Memasang tiga kartu sekaligus (3 slot). Menyamakan kurung dan urutan dalam satu bentuk.</string>
+    <string name="tidy_bundle_equip">Pasang</string>
+    <string name="tidy_coach_bundle">Ketuk %1$s untuk memasang ketiga kartu sekaligus.\n\nBiasanya kamu membuka layar ini dari Rapikan pada tab Kartu.</string>
+    <string name="tidy_coach_done">Ketiga kartu sudah terpasang. Kembali ke level dan pakai Rapikan.</string>
+    <string name="tidy_coach_return">Kembali ke level</string>
+    <string name="tray_tidy">Rapikan</string>
+    <!-- Card back -->
+    <string name="back_close">Tutup sisi belakang kartu</string>
+    <string name="back_replay">Selesaikan lagi</string>
+    <string name="back_replay_stale">Coba selesaikan lagi</string>
+    <string name="example_title">Contoh</string>
+    <string name="back_with_title">Cocok dengannya</string>
+    <string name="example_done">Bukti selesai ✓</string>
+    <!-- 제한 모드 (docs/RESTRICTED-MODE-DESIGN.md) -->
+    <string name="restricted_mode">Mode terbatas</string>
+    <string name="restricted_mode_short">Terbatas</string>
+    <string name="restricted_intro_rules">Kamu hanya memakai kartu dan taktik yang kamu punya saat pertama kali sampai di level itu. Rapikan, teoremamu sendiri, dan kartu yang diraih belakangan beristirahat.</string>
+    <string name="restricted_intro_marks">Selesaikan dalam target tanpa petunjuk untuk meraih ◆; setiap penyelesaian meraih ◇. Tandanya muncul di lentera level pada peta dunia.</string>
+    <string name="restricted_intro_off">Ketuk lagi kapan saja untuk mematikannya.</string>
+    <string name="restricted_intro_ok">OK</string>
+    <string name="restricted_help">Tentang mode terbatas</string>
+    <string name="restricted_mark_par">target mode terbatas tercapai</string>
+    <string name="restricted_mark_cleared">selesai dalam mode terbatas</string>
+    <!-- 자연수+ (표 월드) -->
+    <string name="garden_map_new_board">Sekarang terbuka: %1$s</string>
+    <string name="garden_map_board_note">Pilih level mana pun dari tabel</string>
+    <string name="garden_map_board_progress">%1$d / %2$d level · ★ %3$d</string>
+    <string name="garden_map_board_locked">Bos %1$d / %2$d</string>
+    <string name="board_filter_all">Semua</string>
+    <string name="board_filter_level">Kesulitan %1$d, %2$d dari %3$d selesai</string>
+    <string name="board_filter_unsolved">Belum selesai</string>
+    <string name="board_empty">Tidak ada level yang cocok.</string>
+    <string name="board_pick_hint">Di sini tidak ada urutan. Pilih level mana pun yang kamu suka.</string>
+    <string name="board_random">Level acak</string>
+    <string name="board_row_par">Target %1$d</string>
+    <string name="board_locked_note">Terbuka saat kamu mengalahkan semua bos dunia bilangan asli (%1$d / %2$d). Tersisa: %3$s</string>
+    <string name="clear_to_board">Kembali ke tabel</string>
+    <!-- iOS only: Lean stopped answering and cannot be restarted inside the running app (docs/IOS-PORT-PLAN.md). -->
+    <string name="engine_stuck_title">Pemeriksa bukti berhenti</string>
+    <string name="engine_stuck_body">Lean tidak menjawab saat memeriksa langkah terakhirmu. Di iPhone, pemeriksa hanya bisa dinyalakan ulang bersama aplikasinya. Tutup aplikasi sepenuhnya lalu buka lagi: usap ke atas dari tepi bawah layar, lalu geser Taman Persamaan ke atas. Langkahmu di level ini tersimpan, jadi kamu bisa melanjutkan dari tempat tadi.</string>
+    <string name="common_ok">Oke</string>
+    <string name="common_cancel">Batal</string>
+</resources>

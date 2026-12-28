@@ -1,0 +1,3 @@
+Una pequeña actualización para quienes empiezan.
+Hasta superar el mundo de la Suma, cada botón de táctica (rfl, rw…) muestra una pista corta sobre lo que hace.
+Puedes activar o desactivar las pistas en Ajustes, en «Ayuda > Ver pistas de tácticas».

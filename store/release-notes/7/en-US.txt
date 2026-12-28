@@ -1,0 +1,6 @@
+Two new worlds. The game now has 202 levels, up from 176.
+Even and Odd: 1 is not even, and if a square is even, so is the number. Opens after the Number Theory boss and Order 9.
+Minus and Order: subtraction when there is enough to subtract. Opens after the Subtraction boss and Order 9.
+New card eq_symm flips the two sides of an equation.
+Pretty math now puts a dot after an exponent in a product (aᵐ·aⁿ).
+Your progress carries over.

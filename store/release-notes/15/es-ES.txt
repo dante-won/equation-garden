@@ -1,0 +1,3 @@
+Respuesta más rápida en las fases con pistas activadas.
+- Con las pistas activadas, el resultado de una jugada aparece al instante. Las cartas que encajan se iluminan un momento después.
+- Mientras se iluminan las cartas, se aceptan al momento deshacer y tus siguientes toques.

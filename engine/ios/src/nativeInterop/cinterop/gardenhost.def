@@ -1,0 +1,38 @@
+package = org.comseung.mylean.engine.ios.host
+---
+#include <pthread.h>
+#include <signal.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+// The `main` of lean-exp2/garden/Embedded.lean, renamed when its C file is compiled
+// (native/ios/build-garden.sh). It is in libgardenserver.a, which the app links.
+int garden_main(int argc, char **argv);
+
+static char *garden_host_args[10];
+static int garden_host_argc;
+
+static void *garden_host_thread(void *unused) {
+  (void)unused;
+  garden_main(garden_host_argc, garden_host_args);
+  return NULL;
+}
+
+// Starts the Lean server on a thread of its own. Call it once per process: the Lean runtime
+// cannot be initialized twice. Returns 0, or the error of pthread_create.
+static int garden_host_start(const char *pipes, const char *root, int timeout_ms, int stack_mb) {
+  static char timeout[16];
+  snprintf(timeout, sizeof timeout, "%d", timeout_ms);
+  char *args[] = {"garden-embedded", "--pipes", strdup(pipes), "--root", strdup(root),
+                  "--ir", "sig", "--timeout-ms", timeout};
+  garden_host_argc = 9;
+  memcpy(garden_host_args, args, sizeof args);
+  // A write to a pipe whose reader is gone must be an error, not the end of the app.
+  signal(SIGPIPE, SIG_IGN);
+  pthread_attr_t attr;
+  pthread_attr_init(&attr);
+  pthread_attr_setstacksize(&attr, (size_t)stack_mb << 20);
+  pthread_t thread;
+  return pthread_create(&thread, &attr, garden_host_thread, NULL);
+}

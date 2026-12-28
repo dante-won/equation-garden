@@ -1,0 +1,5 @@
+Uma correção na Estufa e música de fundo à sua escolha.
+- Corrigido: a Estufa recusava enunciados com uma potência (^).
+- Nas Configurações, você pode escolher a música da tela de prova: automática, só faixas calmas ou uma única faixa.
+- As faixas dos chefes estão mais calmas.
+- Quatro novas faixas calmas para a tela de prova.

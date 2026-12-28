@@ -1,0 +1,33 @@
+{"constants":0,"event":"ready","lean":"4.33.0","us":0}
+{"cmd":"start","contentVersion":"<contentVersion>","customTheorems":[],"id":0}
+{"contentVersion":"<contentVersion>","failedTheorems":[],"id":0,"lean":"4.33.0","ok":true,"protocol":1,"us":0}
+{"cards":["Grp.mul_assoc","Grp.mul_inv","Grp.mul_one","Grp.mul_inv_cancel_right","Grp.inv_mul","Grp.one_mul","Grp.inv_mul_cancel_left","Grp.mul_left_cancel","Grp.mul_right_cancel","Grp.one_unique","Grp.inv_unique","Grp.inv_inv","Grp.inv_one","Grp.mul_inv_rev","Grp.mul_eq_one_comm","Grp.inv_inj","Grp.map_mul","Grp.eq_one_of_mul_self","Grp.map_one","Grp.map_inv","Grp.ker_mul","Grp.ker_inv","Grp.ker_of_map_eq"],"cmd":"openLevel","id":1,"tactics":["rfl","rw","nth_rw","exact","at","intro","apply","contradiction","cases","set","have","use"],"theorem":"Grp.one_comm","tidy":[]}
+{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":["a"]},"hyps":[{"name":"a","type":"G"}],"set":[{"count":1,"hyp":"hc","line":"set c := a * 1","name":"c","str":"a * 1","top":false},{"count":1,"hyp":"hc","line":"set c := 1 * a","name":"c","str":"1 * a","top":false}],"target":"a * 1 = 1 * a","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"lit":"1","path":[0,1],"str":"1"}],"op":"*","path":[0],"str":"a * 1"},{"args":[{"lit":"1","path":[1,0],"str":"1"},{"path":[1,1],"str":"a","var":"a"}],"op":"*","path":[1],"str":"1 * a"}],"op":"=","path":[],"str":"a * 1 = 1 * a"}}],"id":1,"ok":true,"stateId":0,"us":0}
+{"cmd":"runTactic","id":2,"stateId":0,"tactic":"rw ["}
+{"error":{"kind":"parse","message":"<garden>:1:4: unexpected end of input; expected ']'","pos":4},"id":2,"ok":false,"us":0}
+{"cmd":"runTactic","id":3,"stateId":0,"tactic":"decide"}
+{"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `decide` 를 쓸 수 없습니다","name":"decide","pos":0},"id":3,"ok":false,"us":0}
+{"cmd":"runTactic","id":4,"stateId":0,"tactic":"rw [add_zeroo]"}
+{"error":{"kind":"unknown_name","message":"Unknown identifier `add_zeroo`","name":"add_zeroo","pos":4},"id":4,"ok":false,"us":0}
+{"cmd":"runTactic","id":5,"stateId":0,"tactic":"rw [one_eq_succ_zero]"}
+{"error":{"kind":"unknown_name","message":"Unknown identifier `one_eq_succ_zero`","name":"one_eq_succ_zero","pos":4},"id":5,"ok":false,"us":0}
+{"cmd":"runTactic","id":6,"stateId":0,"tactic":"rw [← ker_of_map_eq]"}
+{"error":{"kind":"value_needed","message":"이 카드를 어느 수에 쓸지 정해지지 않았습니다. 카드에 수를 적어 주세요 (예: rw [← mul_zero a])"},"id":6,"ok":false,"us":0}
+{"cmd":"runTactic","id":7,"stateId":0,"tactic":"induction a"}
+{"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `induction` 를 쓸 수 없습니다","name":"induction","pos":0},"id":7,"ok":false,"us":0}
+{"cmd":"runTactic","id":8,"stateId":0,"tactic":"exact a"}
+{"error":{"kind":"mismatch","message":"Type mismatch\n  a\nhas type\n  Grp.G\nof sort `Type` but is expected to have type\n  a * 1 = 1 * a\nof sort `Prop`","pos":0},"id":8,"ok":false,"us":0}
+{"cmd":"applicableCards","goal":0,"id":9,"stateId":0}
+{"cards":["Grp.mul_one","Grp.one_mul","Grp.mul_eq_one_comm"],"id":9,"moves":["apply inv_inj"],"ok":true,"us":0}
+{"cmd":"runTactic","id":10,"stateId":0,"tactic":"rw [mul_one]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":["a"]},"hyps":[{"name":"a","type":"G"}],"set":[{"count":1,"hyp":"hc","line":"set c := 1 * a","name":"c","str":"1 * a","top":false}],"target":"a = 1 * a","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"args":[{"lit":"1","path":[1,0],"str":"1"},{"path":[1,1],"str":"a","var":"a"}],"op":"*","path":[1],"str":"1 * a"}],"op":"=","path":[],"str":"a = 1 * a"}}],"id":10,"ok":true,"stateId":1,"us":0}
+{"cmd":"applicableCards","goal":0,"id":11,"stateId":1}
+{"cards":["Grp.one_mul","Grp.mul_eq_one_comm"],"id":11,"moves":["apply inv_inj"],"ok":true,"us":0}
+{"cmd":"runTactic","id":12,"stateId":1,"tactic":"rw [one_mul]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":["a"]},"hyps":[{"name":"a","type":"G"}],"set":[],"target":"a = a","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"path":[1],"str":"a","var":"a"}],"op":"=","path":[],"str":"a = a"}}],"id":12,"ok":true,"stateId":2,"us":0}
+{"cmd":"applicableCards","goal":0,"id":13,"stateId":2}
+{"cards":[],"id":13,"moves":["apply inv_inj"],"ok":true,"us":0}
+{"cmd":"runTactic","id":14,"stateId":2,"tactic":"rfl"}
+{"done":true,"goals":[],"id":14,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["Grp.G","Eq.mpr","Eq","HMul.hMul","instHMul","Grp.instMul","OfNat.ofNat","Grp.instOfNatOne","id","congrArg","Grp.mul_one","Grp.one_mul","Eq.refl"]}
+{"cmd":"release","id":15}
+{"id":15,"ok":true,"states":0,"us":0}

@@ -1,0 +1,6 @@
+Demostraciones matemáticas como un puzle de cartas
+Comprobadas por Lean 4, un verificador real
+Los teoremas que demuestras son tus cartas
+25 mundos, 384 niveles
+Guiado paso a paso al empezar
+Colecciona las 221 cartas

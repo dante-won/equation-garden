@@ -1,0 +1,5 @@
+Une correction dans la Serre et le choix de la musique de fond.
+- Corrigé : la Serre refusait les énoncés contenant une puissance (^).
+- Dans les réglages, vous pouvez choisir la musique de l'écran de preuve : automatique, morceaux calmes uniquement ou un seul morceau.
+- Les morceaux de boss sont plus calmes.
+- Quatre nouveaux morceaux calmes pour l'écran de preuve.

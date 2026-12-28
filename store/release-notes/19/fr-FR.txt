@@ -1,0 +1,4 @@
+Des textes plus clairs dans toute l'appli.
+- Les indices, les descriptions des cartes et les messages adoptent un style plus précis et plus sobre, comme dans un manuel de mathématiques.
+- Les textes coréens et anglais ont été entièrement revus.
+- Les niveaux, les solutions et votre progression ne changent pas.

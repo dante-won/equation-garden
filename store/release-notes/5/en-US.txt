@@ -1,0 +1,7 @@
+The game grows from 144 to 176 levels.
+New world, Subtraction: opens left of Addition once you beat its boss.
+New world, Order: chain ≤ facts into new ones. Opens after the Inequalities boss and Powers 2.
+New tactic, have: put hypotheses and numbers into a card to make a new hypothesis, with a preview.
+cases can now split an "or" hypothesis.
+Learning Tidy: reorder sets, an explanation, and a guided practice level after the Addition boss.
+Your progress carries over.

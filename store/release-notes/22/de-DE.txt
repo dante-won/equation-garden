@@ -1,0 +1,6 @@
+Verbesserungen aus dem Probespielen und neue Level.
+- Gib deinen Sätzen im Gewächshaus eine Kategorie (add, mul, ...), dann liegen sie im passenden Tab deiner Hand.
+- Drei berühmte Sätze in Natürliche Zahlen+: der Traum des Erstsemesters, die Umordnungsungleichung und die AM-GM-Ungleichung (☠).
+- Nach der Wahl von cases bleibt cases beim Antippen einer Annahmekarte erhalten.
+- Das Level „Teilmenge“ erklärt jetzt intro.
+- Höre ein Stück an, bevor du es auswählst.

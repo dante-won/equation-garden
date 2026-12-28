@@ -1,0 +1,5 @@
+Naturals+ gets its first famous theorem.
+- New level "√2 is irrational" (☠, difficulty 5): long and hard. Building helper theorems in the Greenhouse first makes it easier.
+- After clearing a Naturals+ level, the "Next" button takes you straight to the next unsolved one.
+- The explanation of f in "Look-alikes" is clearer, and formulas now read f(ab) = f(a)f(b).
+- When many hypotheses pile up, you can scroll the target row sideways to pick one.

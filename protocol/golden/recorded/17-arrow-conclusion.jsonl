@@ -1,0 +1,47 @@
+{"constants":0,"event":"ready","lean":"4.33.0","us":0}
+{"cmd":"start","contentVersion":"<contentVersion>","customTheorems":[],"id":0}
+{"contentVersion":"<contentVersion>","failedTheorems":[],"id":0,"lean":"4.33.0","ok":true,"protocol":1,"us":0}
+{"cmd":"checkStatement","id":1,"name":"거짓에서","statement":"∀ (P Q : Prop), ¬P → P → Q"}
+{"card":{"op":"logic","rewritable":false,"slots":{"hyps":["¬P","P"],"nums":["Q"]},"statement":"¬P → P → Q"},"id":1,"name":"Garden.Custom.«거짓에서»","ok":true,"statement":"∀ (P Q : Prop), ¬P → P → Q","us":0,"written":"«거짓에서»"}
+{"cmd":"checkStatement","id":2,"name":"거짓에서","statement":"∀ (P Q : Prop), ¬P → (P → Q)"}
+{"card":{"op":"logic","rewritable":false,"slots":{"hyps":["¬P"],"nums":["Q"]},"statement":"¬P → (P → Q)"},"id":2,"name":"Garden.Custom.«거짓에서»","ok":true,"statement":"∀ (P Q : Prop), ¬P → P → Q","us":0,"written":"«거짓에서»"}
+{"cmd":"checkStatement","id":3,"statement":"a = b → (b = c → c = d → a = d)"}
+{"card":{"op":"logic","rewritable":false,"slots":{"hyps":["a = b"],"nums":["c","d"]},"statement":"a = b → (b = c → c = d → a = d)"},"id":3,"ok":true,"statement":"∀ (a b c d : MyNat), a = b → b = c → c = d → a = d","us":0}
+{"cmd":"checkStatement","id":4,"statement":"∀ (P Q R : Prop), (P → Q) → ((Q → R) → (P → R))"}
+{"card":{"op":"logic","rewritable":false,"slots":{"hyps":["P → Q"],"nums":["R"]},"statement":"(P → Q) → ((Q → R) → P → R)"},"id":4,"ok":true,"statement":"∀ (P Q R : Prop), (P → Q) → (Q → R) → P → R","us":0}
+{"cmd":"checkStatement","id":5,"statement":"(a = b → b = c) → a = b → a = c"}
+{"card":{"op":"logic","rewritable":false,"slots":{"hyps":["a = b → b = c","a = b"],"nums":[]},"statement":"(a = b → b = c) → a = b → a = c"},"id":5,"ok":true,"statement":"∀ (a b c : MyNat), (a = b → b = c) → a = b → a = c","us":0}
+{"cmd":"checkStatement","id":6,"statement":"(a = b → b = a)"}
+{"card":{"op":"logic","rewritable":false,"slots":{"hyps":["a = b"],"nums":[]},"statement":"a = b → b = a"},"id":6,"ok":true,"statement":"∀ (a b : MyNat), a = b → b = a","us":0}
+{"cards":[],"cmd":"openLevel","id":7,"statement":"∀ (P Q : Prop), ¬P → (P → Q)","tactics":["intro","apply","at","contradiction"],"tidy":[]}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"P","type":"Prop"},{"name":"Q","type":"Prop"},{"name":"h","tree":{"args":[{"path":[0],"str":"P","var":"P"}],"op":"¬","path":[],"str":"¬P"},"type":"¬P"}],"target":"P → Q","tree":{"args":[{"path":[0],"str":"P","var":"P"},{"path":[1],"str":"Q","var":"Q"}],"op":"→","path":[],"str":"P → Q"}}],"id":7,"ok":true,"stateId":0,"us":0}
+{"cmd":"runTactic","id":8,"stateId":0,"tactic":"intro"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"P","type":"Prop"},{"name":"Q","type":"Prop"},{"name":"h","tree":{"args":[{"path":[0],"str":"P","var":"P"}],"op":"¬","path":[],"str":"¬P"},"type":"¬P"},{"name":"h2","tree":{"path":[],"str":"P","var":"P"},"type":"P"}],"target":"Q","tree":{"path":[],"str":"Q","var":"Q"}}],"id":8,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":9,"stateId":1,"tactic":"apply h at h2"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"P","type":"Prop"},{"name":"Q","type":"Prop"},{"name":"h","tree":{"args":[{"path":[0],"str":"P","var":"P"}],"op":"¬","path":[],"str":"¬P"},"type":"¬P"},{"name":"h2","tree":{"args":[],"op":"False","path":[],"str":"False"},"type":"False"}],"target":"Q","tree":{"path":[],"str":"Q","var":"Q"}}],"id":9,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":10,"stateId":2,"tactic":"contradiction"}
+{"done":true,"goals":[],"id":10,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["Not","False.elim"]}
+{"cards":[],"cmd":"registerTheorem","id":11,"name":"Garden.Custom.«거짓에서»","script":["intro","apply h at h2","contradiction"],"statement":"∀ (P Q : Prop), ¬P → (P → Q)","tactics":["intro","apply","at","contradiction"],"tidy":[]}
+{"card":{"op":"logic","rewritable":false,"slots":{"hyps":["¬P"],"nums":["Q"]},"statement":"¬P → (P → Q)"},"id":11,"name":"Garden.Custom.«거짓에서»","ok":true,"us":0,"uses":[],"written":"«거짓에서»"}
+{"cards":[],"cmd":"registerTheorem","id":12,"name":"Garden.Custom.«옛_방식»","script":["apply h at h2","contradiction"],"statement":"∀ (P Q : Prop), ¬P → (P → Q)","tactics":["intro","apply","at","contradiction"],"tidy":[]}
+{"error":{"kind":"unknown_name","message":"Unknown identifier `h2`","name":"h2","pos":11},"id":12,"ok":false,"us":0}
+{"cards":["Garden.Custom.«거짓에서»"],"cmd":"openLevel","id":13,"statement":"∀ (R S : Prop), ¬R → (R → S)","tactics":["exact","apply","have"],"tidy":[]}
+{"done":false,"goals":[{"case":"","chips":{"nums":["0","1","2"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"*"},{"kind":"prefix","text":"succ"}],"vars":["R","S"]},"hyps":[{"name":"R","type":"Prop"},{"name":"S","type":"Prop"},{"name":"h","tree":{"args":[{"path":[0],"str":"R","var":"R"}],"op":"¬","path":[],"str":"¬R"},"type":"¬R"}],"target":"R → S","tree":{"args":[{"path":[0],"str":"R","var":"R"},{"path":[1],"str":"S","var":"S"}],"op":"→","path":[],"str":"R → S"}}],"id":13,"ok":true,"stateId":4,"us":0}
+{"cmd":"runTactic","id":14,"stateId":4,"tactic":"apply «거짓에서»"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["0","1","2"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"*"},{"kind":"prefix","text":"succ"}],"vars":["R","S"]},"hyps":[{"name":"R","type":"Prop"},{"name":"S","type":"Prop"},{"name":"h","tree":{"args":[{"path":[0],"str":"R","var":"R"}],"op":"¬","path":[],"str":"¬R"},"type":"¬R"}],"target":"¬R","tree":{"args":[{"path":[0],"str":"R","var":"R"}],"op":"¬","path":[],"str":"¬R"}}],"id":14,"ok":true,"stateId":5,"us":0}
+{"cmd":"runTactic","id":15,"stateId":5,"tactic":"exact h"}
+{"done":true,"goals":[],"id":15,"ok":true,"proofOk":true,"stateId":6,"us":0,"uses":["Not","Garden.Custom.«거짓에서»"]}
+{"cmd":"runTactic","id":16,"stateId":4,"tactic":"have h2 := «거짓에서» h"}
+{"error":{"kind":"other","message":"«거짓에서» 의 수 칸이 비어 있습니다. 넣은 가정만으로는 정해지지 않는 수를 적어 주세요"},"id":16,"ok":false,"us":0}
+{"cmd":"runTactic","id":17,"stateId":4,"tactic":"have h2 := «거짓에서» h S"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["0","1","2"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"*"},{"kind":"prefix","text":"succ"}],"vars":["R","S"]},"hyps":[{"name":"R","type":"Prop"},{"name":"S","type":"Prop"},{"name":"h","tree":{"args":[{"path":[0],"str":"R","var":"R"}],"op":"¬","path":[],"str":"¬R"},"type":"¬R"},{"name":"h2","tree":{"args":[{"path":[0],"str":"R","var":"R"},{"path":[1],"str":"S","var":"S"}],"op":"→","path":[],"str":"R → S"},"type":"R → S"}],"target":"R → S","tree":{"args":[{"path":[0],"str":"R","var":"R"},{"path":[1],"str":"S","var":"S"}],"op":"→","path":[],"str":"R → S"}}],"id":17,"ok":true,"stateId":7,"us":0}
+{"cmd":"runTactic","id":18,"stateId":7,"tactic":"exact h2"}
+{"done":true,"goals":[],"id":18,"ok":true,"proofOk":true,"stateId":8,"us":0,"uses":["Not","Garden.Custom.«거짓에서»"]}
+{"cmd":"start","contentVersion":"<contentVersion>","customTheorems":[{"name":"Garden.Custom.«옛_방식»","script":["apply h at h2","contradiction"],"statement":"∀ (P Q : Prop), ¬P → (P → Q)"},{"name":"Garden.Custom.«거짓에서»","script":["intro","apply h at h2","contradiction"],"statement":"∀ (P Q : Prop), ¬P → (P → Q)"},{"name":"Garden.Custom.«틀린_것»","script":["contradiction"],"statement":"∀ (P Q : Prop), ¬P → (P → Q)"}],"id":19}
+{"contentVersion":"<contentVersion>","failedTheorems":[{"error":{"kind":"other","message":"가정 가운데 False(거짓)가 없습니다. 말이 안 되는 가정을 먼저 규칙 카드에 넣어 False 로 바꾸세요"},"name":"Garden.Custom.«틀린_것»"}],"id":19,"lean":"4.33.0","ok":true,"protocol":1,"us":0}
+{"cards":["Garden.Custom.«옛_방식»"],"cmd":"openLevel","id":20,"statement":"∀ (R S : Prop), ¬R → (R → S)","tactics":["exact","apply","have"],"tidy":[]}
+{"done":false,"goals":[{"case":"","chips":{"nums":["0","1","2"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"*"},{"kind":"prefix","text":"succ"}],"vars":["R","S"]},"hyps":[{"name":"R","type":"Prop"},{"name":"S","type":"Prop"},{"name":"h","tree":{"args":[{"path":[0],"str":"R","var":"R"}],"op":"¬","path":[],"str":"¬R"},"type":"¬R"}],"target":"R → S","tree":{"args":[{"path":[0],"str":"R","var":"R"},{"path":[1],"str":"S","var":"S"}],"op":"→","path":[],"str":"R → S"}}],"id":20,"ok":true,"stateId":9,"us":0}
+{"cmd":"runTactic","id":21,"stateId":9,"tactic":"apply «옛_방식»"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["0","1","2"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"*"},{"kind":"prefix","text":"succ"}],"vars":["R","S"]},"hyps":[{"name":"R","type":"Prop"},{"name":"S","type":"Prop"},{"name":"h","tree":{"args":[{"path":[0],"str":"R","var":"R"}],"op":"¬","path":[],"str":"¬R"},"type":"¬R"}],"target":"¬R","tree":{"args":[{"path":[0],"str":"R","var":"R"}],"op":"¬","path":[],"str":"¬R"}}],"id":21,"ok":true,"stateId":10,"us":0}
+{"cmd":"release","id":22}
+{"id":22,"ok":true,"states":0,"us":0}

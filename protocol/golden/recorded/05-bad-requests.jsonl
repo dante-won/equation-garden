@@ -1,0 +1,15 @@
+{"constants":0,"event":"ready","lean":"4.33.0","us":0}
+{"cmd":"openLevel","id":0,"theorem":"MyNat.no_such_theorem"}
+{"error":{"kind":"unknown_name","message":"Unknown constant `MyNat.no_such_theorem`","name":"MyNat.no_such_theorem"},"id":0,"ok":false,"us":0}
+{"cmd":"openLevel","id":1,"statement":"∀ (a : MyNat), a + = a"}
+{"error":{"kind":"parse","message":"<garden>:1:19: expected term","pos":19},"id":1,"ok":false,"us":0}
+{"cmd":"runTactic","id":2,"stateId":99,"tactic":"rfl"}
+{"error":{"kind":"other","message":"unknown stateId 99"},"id":2,"ok":false,"us":0}
+{"cmd":"openLevel","id":3,"statement":"∀ (a : MyNat), a = a"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"target":"a = a","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"path":[1],"str":"a","var":"a"}],"op":"=","path":[],"str":"a = a"}}],"id":3,"ok":true,"stateId":0,"us":0}
+{"cmd":"runTactic","id":4,"stateId":0,"tactic":"with_reducible rfl"}
+{"done":true,"goals":[],"id":4,"ok":true,"proofOk":true,"stateId":1,"us":0,"uses":["MyNat","Eq.refl"]}
+{"cmd":"runTactic","id":5,"stateId":1,"tactic":"with_reducible rfl"}
+{"error":{"kind":"other","message":"no goals left"},"id":5,"ok":false,"us":0}
+{"cmd":"shutdown","id":6}
+{"id":6,"ok":true,"us":0}

@@ -1,0 +1,19 @@
+{"constants":0,"event":"ready","lean":"4.33.0","us":0}
+{"cmd":"start","contentVersion":"<contentVersion>","customTheorems":[],"id":0}
+{"contentVersion":"<contentVersion>","failedTheorems":[],"id":0,"lean":"4.33.0","ok":true,"protocol":1,"us":0}
+{"cards":["MyNat.mul_zero","MyNat.pow_zero","MyNat.dvd_mul_right"],"cmd":"openLevel","id":1,"tactics":["rfl","rw","apply","use"],"theorem":"MyNat.dvd_zero","tidy":[]}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"target":"a ∣ 0","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"0","path":[1],"str":"0"}],"op":"dvd","path":[],"str":"a ∣ 0"},"witness":{"body":"a * ☐ = 0","nums":["0","1","2"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"*"},{"kind":"prefix","text":"succ"}],"tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"☐","var":"☐"}],"op":"*","path":[0],"str":"a * ☐"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a * ☐ = 0"},"var":"☐","vars":["a"]}}],"id":1,"ok":true,"stateId":0,"us":0}
+{"cmd":"runTactic","id":2,"stateId":0,"tactic":"rw [← mul_zero]"}
+{"error":{"kind":"value_needed","message":"이 카드를 어느 수에 쓸지 정해지지 않았습니다. 카드에 수를 적어 주세요 (예: rw [← mul_zero a])"},"id":2,"ok":false,"us":0}
+{"cmd":"runTactic","id":3,"stateId":0,"tactic":"rw [← mul_zero a]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"target":"a ∣ a * 0","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"lit":"0","path":[1,1],"str":"0"}],"op":"*","path":[1],"str":"a * 0"}],"op":"dvd","path":[],"str":"a ∣ a * 0"},"witness":{"body":"a * ☐ = a * 0","nums":["0","1","2"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"*"},{"kind":"prefix","text":"succ"}],"tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"☐","var":"☐"}],"op":"*","path":[0],"str":"a * ☐"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"lit":"0","path":[1,1],"str":"0"}],"op":"*","path":[1],"str":"a * 0"}],"op":"=","path":[],"str":"a * ☐ = a * 0"},"var":"☐","vars":["a"]}}],"id":3,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":4,"stateId":1,"tactic":"apply dvd_mul_right"}
+{"done":true,"goals":[],"id":4,"ok":true,"proofOk":true,"stateId":2,"us":0,"uses":["MyNat","Eq.mpr","Dvd.dvd","MyNat.instDvd","OfNat.ofNat","MyNat.instOfNat","HMul.hMul","instHMul","MyNat.instMul","id","Eq","congrArg","Eq.symm","MyNat.mul_zero","MyNat.dvd_mul_right"]}
+{"cards":["MyNat.pow_zero"],"cmd":"openLevel","id":5,"statement":"∀ (a : MyNat), a ^ 0 = 1","tactics":["rfl","rw"],"tidy":[]}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"target":"a ^ 0 = 1","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"lit":"0","path":[0,1],"str":"0"}],"op":"^","path":[0],"str":"a ^ 0"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"a ^ 0 = 1"}}],"id":5,"ok":true,"stateId":3,"us":0}
+{"cmd":"runTactic","id":6,"stateId":3,"tactic":"rw [← pow_zero]"}
+{"error":{"kind":"value_needed","message":"이 카드를 어느 수에 쓸지 정해지지 않았습니다. 카드에 수를 적어 주세요 (예: rw [← mul_zero a])"},"id":6,"ok":false,"us":0}
+{"cmd":"runTactic","id":7,"stateId":3,"tactic":"rw [← pow_zero a]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"target":"a ^ 0 = a ^ 0","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"lit":"0","path":[0,1],"str":"0"}],"op":"^","path":[0],"str":"a ^ 0"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"lit":"0","path":[1,1],"str":"0"}],"op":"^","path":[1],"str":"a ^ 0"}],"op":"=","path":[],"str":"a ^ 0 = a ^ 0"}}],"id":7,"ok":true,"stateId":4,"us":0}
+{"cmd":"release","id":8}
+{"id":8,"ok":true,"states":0,"us":0}

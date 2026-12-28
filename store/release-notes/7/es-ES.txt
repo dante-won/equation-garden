@@ -1,0 +1,6 @@
+Dos mundos nuevos. El juego pasa de 176 a 202 niveles.
+Pares e impares: 1 no es par, y si un cuadrado es par, el número también. Se abre tras el jefe de Teoría de números y Orden 9.
+Resta y orden: la resta cuando hay suficiente para restar. Se abre tras el jefe de Resta y Orden 9.
+Nueva carta eq_symm: da la vuelta a los dos lados de una igualdad.
+La vista bonita pone un punto tras un exponente en un producto (aᵐ·aⁿ).
+Tu progreso se conserva.

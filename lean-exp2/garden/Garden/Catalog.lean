@@ -1,0 +1,850 @@
+import Lean
+import Garden.Content
+import Garden.Server
+
+/-!
+# Garden.Catalog
+
+Turns the stages written with `Stage` into the catalog the app reads
+(`worlds.json`), and checks every stage on the way:
+
+* the model proof is replayed line by line through the same code path the server
+  uses for `runTactic`, in an environment loaded the way the server loads it;
+* each line runs under the rules of `Garden.Server.Rules`, with the tactic cards
+  and theorem cards the player owns at that point of the main line;
+* the finished proof must pass the kernel;
+* the number of moves must equal `par`.
+
+This module imports `Lean`, so it is compiled into executables only. It is not
+part of the data the app ships.
+-/
+
+open Lean Elab Meta
+
+namespace Garden.Catalog
+
+open Garden.Server (runElab openState runStep checkProof goalJson parseName parseCategory moveCount Rules ppShown)
+
+/-- What the player holds when a stage starts, after its own hand-outs. -/
+structure Hand where
+  tactics : List String := []
+  cards : List String := []
+
+structure Checked where
+  stage : StageData
+  world : String
+  hand : Hand
+  statement : String
+  goal : Json
+  moves : Nat
+  /-- Constants of the finished proof. -/
+  uses : Array Name
+  problems : List String
+
+/-- The statement of a card and whether it is an equation (`Server.cardStatementOf`). -/
+def cardStatement (n : Name) : MetaM (String × Bool) := do
+  Server.cardStatementOf (← getConstInfo n).type
+
+/-- The `have` slots of a card (`Server.cardSlotsOf`). -/
+def cardSlots (n : Name) : MetaM (List String × List String) := do
+  Server.cardSlotsOf (← getConstInfo n).type
+
+/-- Replays one stage through the server, under the rules the app will send for it:
+the tactic cards and theorem cards in `hand`. A line the server rejects
+(`tactic_locked`, `card_not_owned`, a Lean error) is a problem of the stage. -/
+def checkStage (env : Environment) (cfg : Server.Config) (world : String) (st : StageData) (hand : Hand) :
+    IO Checked := do
+  let thm := parseName st.thm
+  let fail (msg : String) : Checked :=
+    { stage := st, world, hand, statement := "", goal := Json.null, moves := 0, uses := #[], problems := [msg] }
+  unless env.contains thm do
+    return fail s!"theorem {thm} is not in the environment"
+  -- `useChipsOnly`: a model proof may only give values the chips of the stage can build.
+  let rules : Rules := ({ cards := some (hand.cards.map parseName), tactics := some hand.tactics,
+                          useChipsOnly := true } : Rules).withWorldOf thm
+  let .ok st0 ← openState cfg env (.thm thm) rules
+    | return fail "could not open the goal"
+  let described ← runElab cfg "" st0.core st0.metaSt st0.term (ns := rules.ns) do
+    let statement := (← ppShown (← getConstInfo thm).type)
+    let goal ← goalJson st0.goals.head!
+    return (statement, goal)
+  let .ok ((statement, goal), _, _, _) := described
+    | return fail "could not describe the goal"
+  let mut cur := st0
+  let mut moves := 0
+  let mut problems : List String := []
+  for line in st.solution do
+    if cur.goals.isEmpty then
+      problems := problems ++ [s!"`{line}`: no goals left"]
+      break
+    match ← runStep cfg cur line with
+    | .error f =>
+      problems := problems ++ [s!"`{line}` failed ({f.kind}): {f.message}"]
+      break
+    | .ok next =>
+      -- The game's `rw` only rewrites: the player closes the goal with `rfl`.
+      if (line.startsWith "rw " || line.startsWith "nth_rw ") && next.goals.length < cur.goals.length then
+        problems := problems ++ [s!"`{line}` closed a goal; the game's rw must leave it for rfl"]
+      -- The game's `use` only puts the value in: the claim about it stays as the goal.
+      if line.startsWith "use " && next.goals.length < cur.goals.length then
+        problems := problems ++ [s!"`{line}` closed a goal; the game's use must leave the claim open"]
+      cur := next
+      moves := moves + (match parseCategory env `tactic line with
+        | .ok stx => moveCount stx
+        | .error _ => 1)
+  let mut uses : Array Name := #[]
+  if problems.isEmpty then
+    if !cur.goals.isEmpty then
+      problems := problems ++ [s!"the model proof leaves {cur.goals.length} goal(s) open"]
+    else
+      match ← runElab cfg "" cur.core cur.metaSt cur.term (checkProof cur.root) with
+      | .error f => problems := problems ++ [s!"kernel check failed: {f.message}"]
+      | .ok ((some err, _), _, _, _) => problems := problems ++ [s!"kernel check failed: {err}"]
+      | .ok ((none, used), _, _, _) => uses := used
+  if problems.isEmpty && moves != st.par then
+    problems := problems ++ [s!"the model proof takes {moves} moves but par is {st.par}"]
+  if st.hints.length != 3 || st.hints.any (·.isEmpty) then
+    problems := problems ++ ["a stage needs three hints"]
+  if st.kind == "challenge" && (st.difficulty < 1 || st.difficulty > 5) then
+    problems := problems ++ ["a challenge stage needs `difficulty: 1`, `2` or `3` after its par (a board stage may have 4 or 5)"]
+  if st.kind != "challenge" && st.difficulty != 0 then
+    problems := problems ++ ["only a challenge stage has a difficulty"]
+  return { stage := st, world, hand, statement, goal, moves, uses, problems }
+
+/-- Statements the game's `rfl` must not close, with the tactics to try on them.
+If any of these goes through, early stages can be skipped in one move. -/
+def rflGuards : List (String × List String) := [
+  ("∀ (a : MyNat), a + 0 = a", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a : MyNat), 0 + a = a", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a b : MyNat), a + succ b = succ (a + b)", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("(1 : MyNat) = succ 0", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("(2 : MyNat) = succ 1", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("succ (succ 0) = succ 1", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("(1 : MyNat) + 1 = 2", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("(2 : MyNat) + 2 = 4", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a : MyNat), a * 0 = 0", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a b : MyNat), a * succ b = a * b + a", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a : MyNat), a * 1 = a", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("(2 : MyNat) * 2 = 4", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a : MyNat), a ^ 0 = 1", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a b : MyNat), a ^ succ b = a ^ b * a", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a : MyNat), a ^ 1 = a", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("(2 : MyNat) ^ 2 = 4", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a : MyNat), a - 0 = a", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a b : MyNat), a - succ b = a - b - 1", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a : MyNat), succ a - 1 = a", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("(0 : MyNat) - 1 = 0", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("(3 : MyNat) - 1 = 2", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a : MyNat), a - a = 0", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a : MyNat), a ≤ a", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a b : MyNat), a ≤ a + b", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  -- the group: nothing is known about it but the rule cards
+  ("∀ (a b c : Grp.G), a * b * c = a * (b * c)", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a : Grp.G), 1 * a = a", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a : Grp.G), a * 1 = a", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a : Grp.G), a⁻¹ * a = 1", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a : Grp.G), a * a⁻¹ = 1", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a b : Grp.G), a * b = b * a", ["rfl", "with_reducible rfl", "exact rfl", "decide"]),
+  ("∀ (a b : Grp.G), a = b", ["rfl", "with_reducible rfl", "exact rfl", "decide"])]
+
+/-- Returns one line per guard that failed to hold. The guards run without level
+rules, so what stops these tactics is the content itself and not a rule check. -/
+def checkRflGuards (env : Environment) (cfg : Server.Config) : IO (List String) := do
+  let mut bad : List String := []
+  for (statement, tactics) in rflGuards do
+    let .ok st ← openState cfg env (.statement statement false false)
+      | bad := bad ++ [s!"rfl guard `{statement}` does not elaborate"]
+    for tac in tactics do
+      match ← runStep cfg st tac with
+      | .error f =>
+        if f.kind == "parse" then bad := bad ++ [s!"rfl guard tactic `{tac}` does not parse"]
+      | .ok next =>
+        if next.goals.isEmpty then bad := bad ++ [s!"`{tac}` closes `{statement}`"]
+  return bad
+
+/-! ## worlds.json -/
+
+private def strs (l : List String) : Json := Json.arr (l.toArray.map Json.str)
+
+/-- The catalog shows hypotheses as text. The trees are for the proof screen and
+come from the server when a level is opened. -/
+private def plainHyps : Json → Json
+  | .arr hs => Json.arr <| hs.map fun h => Json.mkObj [
+      ("name", (h.getObjVal? "name").toOption.getD ""),
+      ("type", (h.getObjVal? "type").toOption.getD "")]
+  | j => j
+
+def stageJson (c : Checked) : Json :=
+  let st := c.stage
+  let goal := match c.goal with
+    | .obj _ => Json.mkObj [
+        ("hyps", plainHyps ((c.goal.getObjVal? "hyps").toOption.getD (Json.arr #[]))),
+        ("target", (c.goal.getObjVal? "target").toOption.getD "")]
+    | _ => Json.mkObj [("hyps", Json.arr #[]), ("target", "")]
+  Json.mkObj [
+    ("id", st.id), ("world", c.world), ("name", st.name), ("kind", st.kind),
+    ("theorem", st.thm), ("statement", c.statement), ("goal", goal),
+    ("par", st.par), ("difficulty", st.difficulty), ("teaches", st.teaches), ("hints", strs st.hints),
+    ("given", Json.mkObj [("cards", strs st.givenCards), ("tactics", strs st.givenTactics)]),
+    ("tactics", strs c.hand.tactics), ("cards", strs c.hand.cards),
+    ("tidyLocked", st.tidyLocked),
+    ("solution", strs st.solution),
+    ("reward", Json.mkObj [
+      ("cards", strs (if st.rewardCard then [st.thm] else [])),
+      ("tidySlots", st.tidySlots),
+      ("worlds", strs st.unlocks)])]
+
+def worldJson (w : WorldData) : Json :=
+  Json.mkObj [
+    ("id", w.id), ("name", w.name), ("tree", w.tree), ("board", w.board), ("requires", strs w.requires),
+    ("seedCards", strs (w.stages.flatMap (·.givenCards)).eraseDups),
+    ("stages", strs (w.stages.map (·.id)))]
+
+/-- A card's page in the card dictionary: a plain explanation and one worked example.
+The example is a goal (with an optional hypothesis `h`), the move, and the goal after
+it (`""` when the move ends the proof; several goals are joined with ` / `).
+`export-content` plays every example through the server and checks the result. -/
+structure CardPage where
+  about : String
+  hyp : String := ""
+  /-- A second hypothesis, called `h2`, for the cards that take two (`have h3 := le_trans h h2`). -/
+  hyp2 : String := ""
+  before : String
+  tactic : String
+  after : String
+  /-- What the hypothesis `h` says after the move, for the moves that work on a
+  hypothesis (`rw … at h`, `apply … at h`) or bring one in (`intro`). `""` when
+  the example is about the goal only. -/
+  hypAfter : String := ""
+  /-- The name of the hypothesis `hypAfter` is about, when the move gives it a new one
+  (`obtain h` leaves `he`). -/
+  hypAfterName : String := "h"
+  /-- The numbers on screen in the example. `obtain` names its new number after the
+  first letter that is not there, so its page keeps `c` free. -/
+  vars : List String := ["a", "b", "c", "d", "n"]
+  /-- The binders the example is read under, when the letters are not all numbers of the
+  world (`(A B C : Set U) (x : U)` in the set world). `vars` then only counts them. -/
+  binders : String := ""
+
+/-- Every card in the game has a page. Rule cards (kind `seed`) and tactic cards say
+in `about` what they are; theorem cards say it in plain words. -/
+def cardPages : List (String × CardPage) := [
+  ("rfl", { about := "양변이 일치할 때 증명을 끝냅니다. 모양이 다르면 같은 값이어도 통과하지 않습니다. 그럴 때는 rw로 먼저 모양을 맞추세요.",
+            before := "a + b = a + b", tactic := "rfl", after := "" }),
+  ("rw", { about := "등식 카드나 가정을 끼워, 목표에서 등식 왼쪽 모양을 오른쪽 모양으로 바꿔 씁니다. ←를 켜면 거꾸로 바꿉니다. 바꾸기만 하고 끝내지는 않으니, 양변이 같아지면 rfl로 닫으세요.",
+           hyp := "a = b", before := "a + c = b + c", tactic := "rw [h]", after := "b + c = b + c" }),
+  ("nth_rw", { about := "rw처럼 바꿔 쓰지만, 맞는 자리가 여러 곳일 때 그중 한 곳만 바꿉니다. rw 카드에 등식을 넣고 빛나는 자리 하나를 탭하면 됩니다. 직접 칠 때는 몇 번째 자리인지 숫자로 씁니다.",
+               before := "(2 : MyNat) + 2 = 4", tactic := "nth_rw 2 [two_eq_succ_one]", after := "2 + succ 1 = 4" }),
+  ("induction", { about := "수 하나를 골라 0일 때와 다음 수(succ k)일 때로 나눠 증명합니다. 두 번째 목표에서는 k일 때 이미 성립한다는 가정 ih를 쓸 수 있습니다.",
+                  before := "0 + n = n", tactic := "induction n", after := "0 + 0 = 0 / 0 + succ k = succ k" }),
+  ("use", { about := "'어떤 수가 있다'는 목표에 그 수를 직접 내놓습니다. a ≤ b 는 'a에 어떤 수를 더하면 b가 된다'는 뜻이라, 더할 수를 내놓으면 등식 하나가 남습니다. 틀린 수도 받아 주지만 그러면 맞출 수 없는 식이 남습니다.",
+            before := "a ≤ a + b", tactic := "use b", after := "a + b = a + b" }),
+  ("tidy", { about := "장착한 정리를 모두 써서 식을 한 번에 정리합니다. 손으로 하던 바꿔 쓰기를 대신해 줍니다.",
+             before := "a + 0 + (0 + b) = a + b", tactic := "simp only [add_zero, zero_add]", after := "" }),
+  ("exact", { about := "가정이나 카드가 목표와 일치할 때, 그것을 내밀어 증명을 끝냅니다. 모양이 조금이라도 다르면 통과하지 않습니다. 그럴 때는 목표나 가정을 먼저 같은 모양으로 맞추세요.",
+              hyp := "a + b = c", before := "a + b = c", tactic := "exact h", after := "" }),
+  ("at", { about := "rw를 목표가 아니라 가정에 씁니다. rw에 카드를 끼우고 대상을 가정으로 고르면 그 가정이 바뀝니다. 목표에 고칠 곳이 없을 때 가정 쪽을 다듬습니다.",
+           hyp := "a + 0 = b", before := "a = b", tactic := "rw [add_zero] at h", after := "a = b", hypAfter := "a = b" }),
+  ("intro", { about := "목표가 \"…이면 …이다\"(→) 모양일 때, 화살표의 왼쪽을 가정 h로 받아 둡니다. 그러면 오른쪽만 목표로 남습니다. ≠도 \"같다고 치면 모순이다\"는 화살표라서 받을 수 있고, 그때 남는 목표는 False(거짓)입니다.",
+              before := "a = b → a + 0 = b", tactic := "intro", after := "a + 0 = b", hypAfter := "a = b" }),
+  ("apply", { about := "화살표(→) 모양의 카드나 가정을 씁니다. 가정에 대면 그 가정이 화살표의 오른쪽으로 바뀌고(앞으로 한 칸), 목표에 대면 목표가 화살표의 왼쪽으로 바뀝니다(뒤로 한 칸).",
+              hyp := "succ a = succ b", before := "a = b", tactic := "apply succ_inj at h", after := "a = b", hypAfter := "a = b" }),
+  ("MyNat.succ_inj", { about := "수의 규칙: 다음 수가 같으면 원래 수도 같습니다. 양변의 succ를 한 겹 벗겨 주는 화살표 카드입니다. 수의 생김새에서 나오는 사실이라 증명하지 않고 받아들입니다.",
+                       before := "a = b", tactic := "apply succ_inj", after := "succ a = succ b" }),
+  ("MyNat.zero_ne_succ", { about := "수의 규칙: 0은 어떤 수의 다음 수도 아닙니다. 가정이 0 = succ a 모양이면 이 카드에 넣어 False(거짓)로 바꿀 수 있습니다. succ_ne_zero와 같은 규칙을 좌우만 뒤집어 적은 것이라, 가정의 모양에 맞는 쪽을 쓰면 됩니다. 수의 생김새에서 나오는 사실이라 증명하지 않고 받아들입니다.",
+                                            hyp := "0 = succ a", before := "False", tactic := "apply zero_ne_succ at h", after := "False", hypAfter := "False" }),
+  ("MyNat.zero_ne_one", { about := "0과 1은 다릅니다. 목표가 0 ≠ 1이면 이 카드를 대서 바로 끝냅니다. ≠ 카드는 \"같다고 치면 모순이다\"는 화살표이기도 해서, 0 = 1이라는 가정을 넣으면 False(거짓)가 됩니다.",
+                          before := "(0 : MyNat) ≠ 1", tactic := "apply zero_ne_one", after := "" }),
+  ("MyNat.ne_succ_self", { about := "어떤 수도 자기 다음 수와는 다릅니다. 2 = 3 같은 가정을 False(거짓)로 바꾸는 데 씁니다.",
+                           before := "a ≠ succ a", tactic := "apply ne_succ_self", after := "" }),
+  ("contradiction", { about := "가정 가운데 False(거짓)가 있으면 목표가 무엇이든 증명을 끝냅니다. 있을 수 없는 일을 가정했다면 그 뒤는 무엇이든 따라 나오기 때문입니다. 모순인 가정은 먼저 규칙 카드에 넣어 False로 바꾸세요.",
+                      hyp := "False", before := "(0 : MyNat) = 1", tactic := "contradiction", after := "" }),
+  ("cases", { about := "수 하나를 골라 0일 때와 다음 수(succ d)일 때, 두 경우로 나눠 증명합니다. 그 수가 들어 있는 가정도 따라 바뀝니다. 경우마다 답이 달라지는 목표(…이거나 …이다)는 먼저 이 카드로 나눠 보세요. induction과 달리 귀납 가정은 없습니다.",
+              hyp := "a + b = 0", before := "b = 0", tactic := "cases b", after := "0 = 0 / succ d = 0", hypAfter := "a + 0 = 0" }),
+  ("MyNat.succ_ne_zero", { about := "수의 규칙: 어떤 수의 다음 수도 0이 아닙니다. 가정이 succ a = 0 모양이면 이 카드에 넣어 False(거짓)로 바꿀 수 있습니다. zero_ne_succ와 같은 규칙을 좌우만 뒤집어 적은 것이라, 가정의 모양에 맞는 쪽을 쓰면 됩니다. 수의 생김새에서 나오는 사실이라 증명하지 않고 받아들입니다.",
+                                            hyp := "succ a = 0", before := "a = b", tactic := "apply succ_ne_zero at h", after := "a = b", hypAfter := "False" }),
+  ("MyNat.eq_zero_of_add_eq_zero", { about := "두 수를 더해 0이면 앞의 수는 0입니다. 가정 a + b = 0을 넣으면 a = 0이 나오는 화살표 카드입니다.",
+                                            hyp := "a + b = 0", before := "a = 0", tactic := "apply eq_zero_of_add_eq_zero at h", after := "a = 0", hypAfter := "a = 0" }),
+  ("MyNat.add_right_cancel", { about := "지우개: 등식의 양변 끝에 같은 수가 더해져 있으면 지울 수 있습니다. 가정 a + n = b + n을 넣으면 a = b가 나옵니다. 양변의 맨 뒤가 글자 그대로 같아야 하니, 필요하면 add_comm으로 자리를 먼저 맞추세요.",
+                                            hyp := "a + n = b + n", before := "a = b", tactic := "apply add_right_cancel at h", after := "a = b", hypAfter := "a = b" }),
+  ("MyNat.add_left_cancel", { about := "지우개: 등식의 양변이 같은 수로 시작하면 그 수를 지울 수 있습니다. 가정 n + a = n + b를 넣으면 a = b가 나옵니다. add_right_cancel의 짝입니다.",
+                                            hyp := "n + a = n + b", before := "a = b", tactic := "apply add_left_cancel at h", after := "a = b", hypAfter := "a = b" }),
+  ("MyNat.add_right_eq_self", { about := "어떤 수에 더했는데 그대로라면, 더한 수는 0입니다. 가정 a + b = a를 넣으면 b = 0이 나옵니다.",
+                                            hyp := "a + b = a", before := "b = 0", tactic := "apply add_right_eq_self at h", after := "b = 0", hypAfter := "b = 0" }),
+  ("obtain", { about := "\"어떤 수가 있다\"는 가정에서 그 수를 꺼냅니다. a ≤ b 는 'a에 어떤 수를 더하면 b가 된다'는 뜻이라, 펼치면 더한 수와 등식 하나가 나옵니다. 새 수의 이름은 화면에 없는 첫 글자(c, d, e, …)로, 등식의 이름은 거기에 h를 붙여 게임이 정합니다.",
+               hyp := "a ≤ b", before := "a ≤ succ b", tactic := "obtain h", after := "a ≤ succ b", hypAfter := "a + c = b", hypAfterName := "hc", vars := ["a", "b"] }),
+  ("left", { about := "목표가 \"…이거나 …이다\"(∨) 모양일 때 왼쪽을 증명하겠다고 고릅니다. 둘 중 하나만 증명하면 되니, 고르기 전에 어느 쪽이 참인지 먼저 보세요. 틀린 쪽을 골랐다면 되돌리면 됩니다.",
+             before := "a = a ∨ a = succ a", tactic := "left", after := "a = a" }),
+  ("right", { about := "목표가 \"…이거나 …이다\"(∨) 모양일 때 오른쪽을 증명하겠다고 고릅니다. left의 짝입니다.",
+              before := "a = succ a ∨ a = a", tactic := "right", after := "a = a" }),
+  ("MyNat.le_add_right", { about := "어떤 수에 무엇을 더하든 원래 수보다 작아지지 않습니다. 목표가 a ≤ a + b 모양이면 apply로 대서 바로 끝냅니다.",
+                           before := "a ≤ a + b", tactic := "apply le_add_right", after := "" }),
+  ("MyNat.le_refl", { about := "모든 수는 자기 자신 이하입니다. 0을 더하면 그대로이기 때문입니다.",
+                      before := "a ≤ a", tactic := "apply le_refl", after := "" }),
+  ("MyNat.zero_le", { about := "0은 모든 수 이하입니다. 0에 a를 더하면 a가 되기 때문입니다.",
+                      before := "0 ≤ a", tactic := "apply zero_le", after := "" }),
+  ("MyNat.le_succ_of_le", { about := "a ≤ b이면 a ≤ succ b이기도 합니다. 가정 a ≤ b를 넣으면 오른쪽이 하나 커져서 나오는 화살표 카드입니다.",
+                            hyp := "a ≤ b", before := "a ≤ succ b", tactic := "apply le_succ_of_le at h", after := "a ≤ succ b", hypAfter := "a ≤ succ b" }),
+  ("MyNat.add_le_add_right", { about := "양변에 같은 수를 더해도 순서는 그대로입니다. 목표가 a + c ≤ b + c 모양이면 이 카드를 대서 a ≤ b로 줄일 수 있습니다.",
+                               before := "a + c ≤ b + c", tactic := "apply add_le_add_right", after := "a ≤ b" }),
+  ("MyNat.eq_zero_or_one_le", { about := "모든 수는 0이거나 1 이상입니다. 목표가 a = 0 ∨ 1 ≤ a 모양이면 apply로 대서 바로 끝냅니다.",
+                                before := "a = 0 ∨ 1 ≤ a", tactic := "apply eq_zero_or_one_le", after := "" }),
+  ("MyNat.le_zero", { about := "0 이하인 수는 0뿐입니다. 가정 a ≤ 0을 넣으면 a = 0이 나오는 화살표 카드입니다.",
+                      hyp := "a ≤ 0", before := "a = 0", tactic := "apply le_zero at h", after := "a = 0", hypAfter := "a = 0" }),
+  ("MyNat.le_antisymm", { about := "a ≤ b이고 b ≤ a이면 a = b입니다. 가정 a ≤ b를 넣으면 \"b ≤ a이면 a = b\"라는 화살표가 남고, 그 화살표에 반대쪽 가정을 넣으면 등식이 나옵니다.",
+                          hyp := "a ≤ b", before := "a = b", tactic := "apply le_antisymm at h", after := "a = b", hypAfter := "b ≤ a → a = b" }),
+  ("MyNat.dvd_mul_right", { about := "어떤 수에 무엇을 곱하든 그 수의 배수입니다. 목표가 a ∣ a * b 모양이면 apply로 대서 바로 끝냅니다.",
+                            before := "a ∣ a * b", tactic := "apply dvd_mul_right", after := "" }),
+  ("MyNat.dvd_zero", { about := "0은 모든 수의 배수입니다. 무엇에든 0을 곱하면 0이기 때문입니다.",
+                       before := "a ∣ 0", tactic := "apply dvd_zero", after := "" }),
+  ("MyNat.even_add_self", { about := "같은 수를 두 번 더하면 짝수입니다. 짝수는 2 ∣ n, 곧 2에 무언가를 곱한 수입니다.",
+                            before := "2 ∣ a + a", tactic := "apply even_add_self", after := "" }),
+  ("MyNat.dvd_mul_of_dvd_left", { about := "a의 배수에 무엇을 곱해도 a의 배수입니다. 목표가 a ∣ b * c 모양이면 이 카드를 대서 a ∣ b로 줄일 수 있습니다. 짝수에 무엇을 곱해도 짝수인 까닭입니다.",
+                                  before := "a ∣ b * c", tactic := "apply dvd_mul_of_dvd_left", after := "a ∣ b" }),
+  ("MyNat.dvd_mul_of_dvd_right", { about := "곱의 뒤쪽이 a의 배수여도 곱은 a의 배수입니다. 목표가 a ∣ b * c 모양이면 이 카드를 대서 a ∣ c로 줄일 수 있습니다. dvd_mul_of_dvd_left의 짝입니다.",
+                                   before := "a ∣ b * c", tactic := "apply dvd_mul_of_dvd_right", after := "a ∣ c" }),
+  ("MyNat.dvd_add", { about := "a의 배수 둘을 더하면 a의 배수입니다. 가정이 둘인 카드라서, 목표 a ∣ b + c에 대면 목표가 a ∣ b와 a ∣ c 두 조각으로 나뉩니다. 짝수 더하기 짝수가 짝수인 까닭입니다.",
+                      before := "a ∣ b + c", tactic := "apply dvd_add", after := "a ∣ b / a ∣ c" }),
+  ("MyNat.even_mul_succ", { about := "이웃한 두 수의 곱은 짝수입니다. 둘 중 하나는 짝수이기 때문입니다.",
+                            before := "2 ∣ n * succ n", tactic := "apply even_mul_succ", after := "" }),
+  ("MyNat.le_of_dvd_succ", { about := "0이 아닌 수의 약수는 그 수보다 크지 않습니다. 가정 a ∣ succ b를 넣으면 a ≤ succ b가 나오는 화살표 카드입니다.",
+                             hyp := "a ∣ succ b", before := "a ≤ succ b", tactic := "apply le_of_dvd_succ at h", after := "a ≤ succ b", hypAfter := "a ≤ succ b" }),
+  ("have", { about := "카드에 가정과 수를 넣어 새 가정을 한 줄 만듭니다. 카드를 올리면 카드가 받는 만큼 칸이 생깁니다. 가정 칸에는 칠판의 가정을, 수 칸에는 수를 넣습니다. 넣은 가정의 모양으로 정해지는 수는 저절로 차고, 넣은 가정은 사라지지 않습니다. 화살표(→) 모양의 가정도 카드처럼 올릴 수 있습니다.",
+             hyp := "a ≤ b", hyp2 := "b ≤ c", before := "a ≤ c", tactic := "have h3 := le_trans h h2", after := "a ≤ c", hypAfter := "a ≤ c", hypAfterName := "h3" }),
+  ("set", { about := "긴 식에 이름을 붙여 한 글자로 치환합니다. 칠판에 보이는 식 덩어리를 고르면 새 글자 c와 가정 hc : (고른 식) = c가 생깁니다. 칠판은 바로 바뀌지 않습니다. rw에 hc를 넣으면 그 식이 c로 바뀌고, 거꾸로 넣으면 원래 식으로 돌아옵니다. 글자의 이름은 화면에 없는 첫 글자로 게임이 정합니다.",
+            hyp := "a + (b + n) = b + n", before := "a = 0", tactic := "set c := b + n", after := "a = 0", hypAfter := "b + n = c", hypAfterName := "hc", vars := ["a", "b", "n"] }),
+  ("cases_or", { about := "\"…이거나 …이다\"(∨) 모양의 가정을 두 갈래로 가릅니다. 어느 쪽이 참인지 모르니 두 경우를 모두 증명해야 합니다. 갈래마다 성립하는 쪽이 같은 이름의 가정으로 남습니다. cases 카드를 고르고 가정을 탭하세요.",
+                 hyp := "a = 0 ∨ a = 1", before := "a ≤ 1", tactic := "cases h", after := "a ≤ 1 / a ≤ 1", hypAfter := "a = 0" }),
+  ("constructor", { about := "목표가 \"…이고 …이다\"(∧) 모양일 때 둘로 나눕니다. 왼쪽과 오른쪽을 따로 증명하면 됩니다. \"…일 때, 그리고 그때만\"(↔) 모양의 목표는 화살표 둘로 나뉩니다.",
+                    before := "a = a ∧ b = b", tactic := "constructor", after := "a = a / b = b" }),
+  ("cases_and", { about := "\"…이고 …이다\"(∧) 모양의 가정을 두 줄로 가릅니다. 왼쪽은 원래 이름으로 남고, 오른쪽은 새 이름으로 바로 아래에 생깁니다. 둘 다 참이니 목표는 나뉘지 않습니다. \"…일 때, 그리고 그때만\"(↔) 가정은 화살표 둘이 됩니다. cases 카드를 고르고 가정을 탭하세요.",
+                  hyp := "a = 0 ∧ b = 0", before := "a + b = 0", tactic := "cases h", after := "a + b = 0", hypAfter := "b = 0", hypAfterName := "h2" }),
+  ("Logic.and_left", { about := "\"P이고 Q\"에서 왼쪽 P만 남깁니다. apply로 가정에 대면 그 가정이 P가 됩니다. 오른쪽도 쓸 일이 있으면 cases로 가르세요.", hyp := "P ∧ Q", before := "P", tactic := "apply and_left at h", after := "P", hypAfter := "P", vars := ["P", "Q", "R"] }),
+  ("Logic.and_right", { about := "\"P이고 Q\"에서 오른쪽 Q만 남깁니다. apply로 가정에 대면 그 가정이 Q가 됩니다.", hyp := "P ∧ Q", before := "Q", tactic := "apply and_right at h", after := "Q", hypAfter := "Q", vars := ["P", "Q", "R"] }),
+  ("Logic.and_intro", { about := "P와 Q를 받아 \"P이고 Q\"를 만듭니다. 가정 둘을 받는 카드라서 have로 씁니다. 목표가 \"그리고\"일 때는 constructor로 나누는 쪽이 빠릅니다.", hyp := "P", hyp2 := "Q", before := "P ∧ Q", tactic := "have h3 := and_intro h h2", after := "P ∧ Q", hypAfter := "P ∧ Q", hypAfterName := "h3", vars := ["P", "Q", "R"] }),
+  ("Logic.and_swap", { about := "\"그리고\"의 순서를 바꿉니다. apply로 가정 P ∧ Q에 대면 Q ∧ P가 됩니다.", hyp := "P ∧ Q", before := "Q ∧ P", tactic := "apply and_swap at h", after := "Q ∧ P", hypAfter := "Q ∧ P", vars := ["P", "Q", "R"] }),
+  ("Logic.and_regroup", { about := "\"그리고\"의 괄호를 앞에서 뒤로 옮깁니다. apply로 가정 (P ∧ Q) ∧ R에 대면 P ∧ Q ∧ R이 됩니다.", hyp := "(P ∧ Q) ∧ R", before := "P", tactic := "apply and_regroup at h", after := "P", hypAfter := "P ∧ Q ∧ R", vars := ["P", "Q", "R"] }),
+  ("Logic.or_swap", { about := "\"또는\"의 순서를 바꿉니다. apply로 가정 P ∨ Q에 대면 Q ∨ P가 됩니다.", hyp := "P ∨ Q", before := "Q ∨ P", tactic := "apply or_swap at h", after := "Q ∨ P", hypAfter := "Q ∨ P", vars := ["P", "Q", "R"] }),
+  ("Logic.or_regroup", { about := "\"또는\"의 괄호를 앞에서 뒤로 옮깁니다. apply로 가정 (P ∨ Q) ∨ R에 대면 P ∨ Q ∨ R이 됩니다.", hyp := "(P ∨ Q) ∨ R", before := "P ∨ Q ∨ R", tactic := "apply or_regroup at h", after := "P ∨ Q ∨ R", hypAfter := "P ∨ Q ∨ R", vars := ["P", "Q", "R"] }),
+  ("Logic.and_or_distrib", { about := "\"그리고\"를 \"또는\" 위로 나눠 줍니다. apply로 가정 P ∧ (Q ∨ R)에 대면 P ∧ Q ∨ P ∧ R이 됩니다.", hyp := "P ∧ (Q ∨ R)", before := "P", tactic := "apply and_or_distrib at h", after := "P", hypAfter := "P ∧ Q ∨ P ∧ R", vars := ["P", "Q", "R"] }),
+  ("Logic.not_not_in", { about := "P이면 \"P가 아닌 것은 아니다\"(¬¬P)입니다. apply로 가정 P에 대면 ¬¬P가 됩니다. 거꾸로 두 겹을 지우는 것은 이 카드로 할 수 없습니다.", hyp := "P", before := "¬¬P", tactic := "apply not_not_in at h", after := "¬¬P", hypAfter := "¬¬P", vars := ["P", "Q", "R"] }),
+  ("Logic.not_or_split", { about := "드모르간: \"P이거나 Q\"가 아니면 P도 아니고 Q도 아닙니다. apply로 가정 ¬(P ∨ Q)에 대면 ¬P ∧ ¬Q가 됩니다.", hyp := "¬(P ∨ Q)", before := "¬P", tactic := "apply not_or_split at h", after := "¬P", hypAfter := "¬P ∧ ¬Q", vars := ["P", "Q", "R"] }),
+  ("Logic.or_resolve", { about := "\"P이거나 Q\"인데 P가 아니면 Q입니다. 가정 둘(P ∨ Q와 ¬P)을 받는 카드라서 have로 씁니다.", hyp := "P ∨ Q", hyp2 := "¬P", before := "Q", tactic := "have h3 := or_resolve h h2", after := "Q", hypAfter := "Q", hypAfterName := "h3", vars := ["P", "Q", "R"] }),
+  ("Sets.subset_antisymm", { about := "집합의 규칙: 서로가 서로의 부분집합이면 두 집합은 같습니다. apply로 목표 A = B에 대면 목표가 A ⊆ B와 B ⊆ A 둘로 나뉩니다. 집합이 같다는 것은 원소가 같다는 뜻이라서 증명하지 않고 받아들입니다.", before := "A ∩ B = B ∩ A", tactic := "apply subset_antisymm", after := "A ∩ B ⊆ B ∩ A / B ∩ A ⊆ A ∩ B", binders := "(A B C : Set U) (x : U)", vars := ["A", "B", "C", "x"] }),
+  ("Sets.inter_subset_left", { about := "교집합은 왼쪽 집합의 부분집합입니다. apply로 가정 x ∈ A ∩ B에 대면 그 가정이 x ∈ A가 됩니다.", hyp := "x ∈ A ∩ B", before := "x ∈ A", tactic := "apply inter_subset_left at h", after := "x ∈ A", hypAfter := "x ∈ A", binders := "(A B C : Set U) (x : U)", vars := ["A", "B", "C", "x"] }),
+  ("Sets.subset_trans", { about := "A가 B의 부분집합이고 B가 C의 부분집합이면 A는 C의 부분집합입니다. 가정 둘을 받는 카드라서 have로 씁니다.", hyp := "A ⊆ B", hyp2 := "B ⊆ C", before := "A ⊆ C", tactic := "have h3 := subset_trans h h2", after := "A ⊆ C", hypAfter := "A ⊆ C", hypAfterName := "h3", binders := "(A B C : Set U) (x : U)", vars := ["A", "B", "C", "x"] }),
+  ("Sets.subset_union_left", { about := "집합은 자기와 다른 집합을 합친 것의 부분집합입니다. 목표 A ⊆ A ∪ B에 apply로 대면 바로 끝납니다. 가정 x ∈ A에 대면 무엇과 합친 것인지 정할 수 없어서 가정에는 쓰지 않습니다.", before := "A ⊆ A ∪ B", tactic := "apply subset_union_left", after := "", binders := "(A B C : Set U) (x : U)", vars := ["A", "B", "C", "x"] }),
+  ("Sets.inter_swap", { about := "교집합의 순서를 바꿉니다. apply로 가정 x ∈ A ∩ B에 대면 그 가정이 x ∈ B ∩ A가 됩니다.", hyp := "x ∈ A ∩ B", before := "x ∈ B ∩ A", tactic := "apply inter_swap at h", after := "x ∈ B ∩ A", hypAfter := "x ∈ B ∩ A", binders := "(A B C : Set U) (x : U)", vars := ["A", "B", "C", "x"] }),
+  ("Sets.compl_union_sub", { about := "드모르간: 합집합 밖에 있으면 두 집합 모두의 밖에 있습니다. apply로 가정 x ∈ (A ∪ B)ᶜ에 대면 x ∈ Aᶜ ∩ Bᶜ가 됩니다.", hyp := "x ∈ (A ∪ B)ᶜ", before := "x ∈ Aᶜ ∩ Bᶜ", tactic := "apply compl_union_sub at h", after := "x ∈ Aᶜ ∩ Bᶜ", hypAfter := "x ∈ Aᶜ ∩ Bᶜ", binders := "(A B C : Set U) (x : U)", vars := ["A", "B", "C", "x"] }),
+  ("Sets.union_compl_sub", { about := "드모르간의 반대쪽: 두 집합 모두의 밖에 있으면 합집합 밖에 있습니다. apply로 가정 x ∈ Aᶜ ∩ Bᶜ에 대면 x ∈ (A ∪ B)ᶜ가 됩니다.", hyp := "x ∈ Aᶜ ∩ Bᶜ", before := "x ∈ (A ∪ B)ᶜ", tactic := "apply union_compl_sub at h", after := "x ∈ (A ∪ B)ᶜ", hypAfter := "x ∈ (A ∪ B)ᶜ", binders := "(A B C : Set U) (x : U)", vars := ["A", "B", "C", "x"] }),
+  ("Sets.inter_union_sub", { about := "교집합을 합집합 위로 나눠 줍니다. apply로 가정 x ∈ A ∩ (B ∪ C)에 대면 x ∈ A ∩ B ∪ A ∩ C가 됩니다.", hyp := "x ∈ A ∩ (B ∪ C)", before := "x ∈ A ∩ B ∪ A ∩ C", tactic := "apply inter_union_sub at h", after := "x ∈ A ∩ B ∪ A ∩ C", hypAfter := "x ∈ A ∩ B ∪ A ∩ C", binders := "(A B C : Set U) (x : U)", vars := ["A", "B", "C", "x"] }),
+  ("Logic.em", { about := "어떤 명제든 참이거나 거짓이거나 둘 중 하나입니다. have에 올리고 명제 칸에 P를 넣으면 가정 P ∨ ¬P가 생깁니다. 그 가정을 cases로 가르면 P일 때와 P가 아닐 때로 나눠 증명할 수 있습니다.", before := "Q", tactic := "have h := em P", after := "Q", hypAfter := "P ∨ ¬P", vars := ["P", "Q", "R"] }),
+  ("Logic.not_not_out", { about := "\"P가 아닌 것은 아니다\"(¬¬P)이면 P입니다. apply로 가정 ¬¬P에 대면 P가 됩니다. 목표 P에 대면 목표가 ¬¬P로 바뀝니다. 그러면 intro로 ¬P를 받아 모순임을 보이면 됩니다(거꾸로 증명하기).", hyp := "¬¬P", before := "P", tactic := "apply not_not_out at h", after := "P", hypAfter := "P", vars := ["P", "Q", "R"] }),
+  ("Logic.not_and_split", { about := "드모르간의 남은 쪽: \"P이고 Q\"가 아니면, P가 아니거나 Q가 아닙니다. apply로 가정 ¬(P ∧ Q)에 대면 ¬P ∨ ¬Q가 됩니다.", hyp := "¬(P ∧ Q)", before := "¬P ∨ ¬Q", tactic := "apply not_and_split at h", after := "¬P ∨ ¬Q", hypAfter := "¬P ∨ ¬Q", vars := ["P", "Q", "R"] }),
+  ("Logic.not_imp_split", { about := "\"P이면 Q\"가 아니면, P인데 Q가 아닙니다. apply로 가정 ¬(P → Q)에 대면 P ∧ ¬Q가 됩니다.", hyp := "¬(P → Q)", before := "P", tactic := "apply not_imp_split at h", after := "P", hypAfter := "P ∧ ¬Q", vars := ["P", "Q", "R"] }),
+  ("MyNat.le_trans", { about := "a ≤ b이고 b ≤ c이면 a ≤ c입니다(이어 붙이기). 가정 둘을 받는 카드라서 have로 씁니다. 가운데 수는 넣은 가정의 모양이 정해 줍니다.",
+                       hyp := "a ≤ b", hyp2 := "b ≤ c", before := "a ≤ c", tactic := "have h3 := le_trans h h2", after := "a ≤ c", hypAfter := "a ≤ c", hypAfterName := "h3" }),
+  ("MyNat.dvd_trans", { about := "a가 b의 약수이고 b가 c의 약수이면 a는 c의 약수입니다. 가정 둘을 받는 카드라서 have로 씁니다.",
+                        hyp := "a ∣ b", hyp2 := "b ∣ c", before := "a ∣ c", tactic := "have h3 := dvd_trans h h2", after := "a ∣ c", hypAfter := "a ∣ c", hypAfterName := "h3" }),
+  ("MyNat.succ_sub_one", { about := "뺄셈의 규칙 1: 다음 수에서 하나를 빼면 원래 수입니다. 뺄셈은 이 카드와 sub_succ, sub_zero, zero_sub_one 넉 장으로 정해집니다. 정의라서 증명하지 않고 받아들입니다.",
+                           before := "succ a - 1 + b = c", tactic := "rw [succ_sub_one]", after := "a + b = c" }),
+  ("MyNat.sub_succ", { about := "뺄셈의 규칙 2: 다음 수(succ b)를 빼는 것은 b를 빼고 나서 하나를 더 빼는 것입니다. 정의라서 증명하지 않고 받아들입니다.",
+                       before := "a - succ b = c", tactic := "rw [sub_succ]", after := "a - b - 1 = c" }),
+  ("MyNat.sub_zero", { about := "뺄셈의 규칙 3: 0을 빼면 그 수 그대로입니다. 정의라서 증명하지 않고 받아들입니다.",
+                       before := "a - 0 + b = c", tactic := "rw [sub_zero]", after := "a + b = c" }),
+  ("MyNat.zero_sub_one", { about := "뺄셈의 규칙 4: 0에서 하나를 빼도 0입니다. 이 게임의 수에는 0 아래가 없어서, 뺄 것이 모자라면 0에서 멈춥니다. 학교의 뺄셈과 갈리는 곳이 이 한 장입니다. 정의라서 증명하지 않고 받아들입니다.",
+                           before := "(0 : MyNat) - 1 + a = b", tactic := "rw [zero_sub_one]", after := "0 + a = b" }),
+  ("MyNat.zero_sub", { about := "0에서는 무엇을 빼든 0입니다. 바닥에서는 더 내려가지 않습니다.",
+                       before := "0 - a + b = c", tactic := "rw [zero_sub]", after := "0 + b = c" }),
+  ("MyNat.succ_sub_succ", { about := "양변이 모두 다음 수이면 succ를 한 겹씩 벗겨도 차는 같습니다. 뺄셈 월드에서 가장 자주 쓰는 카드입니다.",
+                            before := "succ a - succ b = c", tactic := "rw [succ_sub_succ]", after := "a - b = c" }),
+  ("MyNat.sub_self", { about := "자기 자신을 빼면 0입니다.",
+                       before := "a - a + b = c", tactic := "rw [sub_self]", after := "0 + b = c" }),
+  ("MyNat.add_sub_cancel", { about := "더한 것을 빼면 처음으로 돌아옵니다. 거꾸로 뺀 것을 더하는 쪽은 언제나 돌아오지는 않습니다. 2 - 3 + 3은 3이라서 2로 돌아오지 않습니다.",
+                             before := "a + b - b = c", tactic := "rw [add_sub_cancel]", after := "a = c" }),
+  ("MyNat.add_sub_cancel_left", { about := "더한 뒤 앞의 수를 빼면 뒤의 수가 남습니다. add_sub_cancel의 짝입니다.",
+                                  before := "a + b - a = c", tactic := "rw [add_sub_cancel_left]", after := "b = c" }),
+  ("MyNat.sub_sub", { about := "두 번 빼는 것은 합을 한 번에 빼는 것과 같습니다. ←로 쓰면 합을 빼는 것을 차례로 빼는 것으로 가릅니다.",
+                      before := "a - b - c = d", tactic := "rw [sub_sub]", after := "a - (b + c) = d" }),
+  ("MyNat.sub_right_comm", { about := "두 번 뺄 때 빼는 순서를 바꿔도 같습니다.",
+                             before := "a - b - c = d", tactic := "rw [sub_right_comm]", after := "a - c - b = d" }),
+  ("MyNat.add_sub_add_right", { about := "양변에 같은 수를 더해도 차는 그대로입니다. 빼어지는 쪽과 빼는 쪽의 맨 뒤가 같은 수이면 함께 지웁니다.",
+                                before := "a + c - (b + c) = d", tactic := "rw [add_sub_add_right]", after := "a - b = d" }),
+  ("MyNat.le_succ_self", { about := "어떤 수든 자기 다음 수 이하입니다.",
+                           before := "a ≤ succ a", tactic := "apply le_succ_self", after := "" }),
+  ("MyNat.succ_le_succ", { about := "양변을 한 칸씩 올려도 순서는 그대로입니다. 목표가 succ a ≤ succ b 모양이면 이 카드를 대서 a ≤ b로 줄일 수 있습니다.",
+                           before := "succ a ≤ succ b", tactic := "apply succ_le_succ", after := "a ≤ b" }),
+  ("MyNat.not_succ_le", { about := "다음 수가 원래 수 이하일 수는 없습니다. 가정 succ a ≤ a를 넣으면 False(거짓)가 나오는 화살표 카드입니다.",
+                          hyp := "succ a ≤ a", before := "a = b", tactic := "apply not_succ_le at h", after := "a = b", hypAfter := "False" }),
+  ("MyNat.le_succ_split", { about := "a ≤ succ b이면 a는 b 이하이거나 정확히 succ b입니다. 가정을 넣으면 \"또는\" 가정이 나오고, 그것은 cases로 가를 수 있습니다.",
+                            hyp := "a ≤ succ b", before := "c = d", tactic := "apply le_succ_split at h", after := "c = d", hypAfter := "a ≤ b ∨ a = succ b" }),
+  ("MyNat.eq_or_succ_le", { about := "a ≤ b이면 둘이 같거나, b가 a보다 한 칸 이상 위입니다(succ a ≤ b, 곧 a < b). 가정을 넣으면 \"또는\" 가정이 나옵니다.",
+                            hyp := "a ≤ b", before := "c = d", tactic := "apply eq_or_succ_le at h", after := "c = d", hypAfter := "a = b ∨ succ a ≤ b" }),
+  ("MyNat.le_total", { about := "어느 두 수든 견줄 수 있습니다: a ≤ b이거나 b ≤ a입니다. have로 꺼내 놓고 cases로 가르면, 크기에 따라 경우를 나눠 증명할 수 있습니다.",
+                       before := "c = d", tactic := "have h := le_total a b", after := "c = d", hypAfter := "a ≤ b ∨ b ≤ a" }),
+  ("MyNat.le_or_lt", { about := "두 수 a, b는 a ≤ b이거나 b < a(succ b ≤ a)입니다. 두 경우가 겹치지 않게 나뉩니다.",
+                       before := "c = d", tactic := "have h := le_or_lt a b", after := "c = d", hypAfter := "a ≤ b ∨ succ b ≤ a" }),
+  ("MyNat.add_le_add_both", { about := "작은 것끼리 더하면 큰 것끼리 더한 것 이하입니다. 가정이 둘인 카드라서, 목표 a + c ≤ b + d에 대면 목표가 a ≤ b와 c ≤ d 두 조각으로 나뉩니다.",
+                              before := "a + c ≤ b + d", tactic := "apply add_le_add_both", after := "a ≤ b / c ≤ d" }),
+  ("MyNat.one_le_succ", { about := "다음 수는 모두 1 이상입니다.",
+                          before := "1 ≤ succ a", tactic := "apply one_le_succ", after := "" }),
+  ("MyNat.eq_symm", { about := "등식은 좌우를 뒤집어도 같은 말입니다. 가정 a = b를 넣으면 b = a가 나옵니다. 카드가 받는 모양과 가정의 좌우가 반대일 때 먼저 뒤집습니다.",
+                      hyp := "a = b", before := "b = a", tactic := "apply eq_symm at h", after := "b = a", hypAfter := "b = a" }),
+  ("MyNat.dvd_cancel_ge", { about := "a의 n배가 a의 d배에 c를 더한 것이고 d ≤ n이면, c는 a의 배수입니다. 양변에서 a * d를 지우고 남는 것이 c이기 때문입니다. 가정 둘을 받는 카드라서 have로 씁니다.",
+                            hyp := "a * n = a * d + c", hyp2 := "d ≤ n", before := "a ∣ c", tactic := "have h3 := dvd_cancel_ge h h2", after := "a ∣ c", hypAfter := "a ∣ c", hypAfterName := "h3" }),
+  ("MyNat.dvd_cancel_le", { about := "a의 n배가 a의 d배에 c를 더한 것인데 n ≤ d이면, c는 0일 수밖에 없습니다. 작은 쪽이 큰 쪽에 무언가를 더한 것일 수는 없기 때문입니다. 가정 둘을 받는 카드라서 have로 씁니다.",
+                            hyp := "a * n = a * d + c", hyp2 := "n ≤ d", before := "c = 0", tactic := "have h3 := dvd_cancel_le h h2", after := "c = 0", hypAfter := "c = 0", hypAfterName := "h3" }),
+  ("MyNat.dvd_cancel", { about := "b도 b + c도 a의 배수이면 c도 a의 배수입니다(나누어떨어짐에서 지우기). 가정 둘을 받는 카드라서 have로 씁니다. 짝수에서 짝수인 조각을 지우면 남는 것도 짝수입니다.",
+                         hyp := "a ∣ b", hyp2 := "a ∣ b + c", before := "a ∣ c", tactic := "have h3 := dvd_cancel h h2", after := "a ∣ c", hypAfter := "a ∣ c", hypAfterName := "h3" }),
+  ("MyNat.dvd_one_of_dvd_succ", { about := "이웃한 두 수 b와 succ b를 모두 나누는 수는 1도 나눕니다. 가정 둘을 받는 카드라서 have로 씁니다.",
+                                  hyp := "a ∣ b", hyp2 := "a ∣ succ b", before := "a ∣ 1", tactic := "have h3 := dvd_one_of_dvd_succ h h2", after := "a ∣ 1", hypAfter := "a ∣ 1", hypAfterName := "h3" }),
+  ("MyNat.not_even_one", { about := "1은 짝수가 아닙니다. 가정 2 ∣ 1을 넣으면 False(거짓)가 나오는 화살표 카드입니다.",
+                           hyp := "(2 : MyNat) ∣ 1", before := "a = b", tactic := "apply not_even_one at h", after := "a = b", hypAfter := "False" }),
+  ("MyNat.even_or_succ_even", { about := "어느 수든 짝수이거나 홀수입니다. 홀수는 \"다음 수가 짝수인 수\"(2 ∣ succ n)로 적습니다. have로 꺼내 놓고 cases로 가르면, 짝인지 홀인지에 따라 경우를 나눠 증명할 수 있습니다.",
+                                before := "c = d", tactic := "have h := even_or_succ_even n", after := "c = d", hypAfter := "2 ∣ n ∨ 2 ∣ succ n" }),
+  ("MyNat.not_even_and_odd", { about := "한 수가 짝수이면서 홀수일 수는 없습니다. 가정 2 ∣ n과 2 ∣ succ n을 넣으면 False(거짓)가 나옵니다. 경우를 나눈 뒤 있을 수 없는 갈래를 닫을 때 씁니다.",
+                               hyp := "2 ∣ n", hyp2 := "2 ∣ succ n", before := "a = b", tactic := "have h3 := not_even_and_odd h h2", after := "a = b", hypAfter := "False", hypAfterName := "h3" }),
+  ("MyNat.even_mul_add_three", { about := "세 칸 떨어진 두 수의 곱은 짝수입니다. n과 n + 3 가운데 하나는 짝수이기 때문입니다.",
+                                 before := "2 ∣ n * (n + 3)", tactic := "apply even_mul_add_three", after := "" }),
+  ("MyNat.even_of_even_sq", { about := "제곱이 짝수이면 그 수도 짝수입니다. 가정 2 ∣ n * n을 넣으면 2 ∣ n이 나옵니다. √2가 유리수가 아니라는 증명의 첫 걸음입니다.",
+                              hyp := "2 ∣ n * n", before := "2 ∣ n", tactic := "apply even_of_even_sq at h", after := "2 ∣ n", hypAfter := "2 ∣ n" }),
+  ("MyNat.sub_add_cancel", { about := "뺄 것이 넉넉하면(b ≤ a) 뺐다가 더했을 때 제자리로 돌아옵니다. 가정 b ≤ a를 넣으면 a - b + b = a가 나옵니다. 가정이 없으면 돌아오지 않을 수 있습니다. 2 - 3 + 3은 3이라서 2로 돌아오지 않습니다.",
+                             hyp := "b ≤ a", before := "c = d", tactic := "have h2 := sub_add_cancel h", after := "c = d", hypAfter := "a - b + b = a", hypAfterName := "h2" }),
+  ("MyNat.sub_eq_zero_of_le", { about := "작은 수에서 큰 수를 빼면 0입니다. 가정 a ≤ b를 넣으면 a - b = 0이 나옵니다.",
+                                hyp := "a ≤ b", before := "c = d", tactic := "have h2 := sub_eq_zero_of_le h", after := "c = d", hypAfter := "a - b = 0", hypAfterName := "h2" }),
+  ("MyNat.sub_sub_self", { about := "a에서 b를 뺀 나머지를 a에서 다시 빼면 b가 돌아옵니다. b ≤ a일 때만 그렇습니다. 가정 b ≤ a를 넣으면 a - (a - b) = b가 나옵니다.",
+                           hyp := "b ≤ a", before := "c = d", tactic := "have h2 := sub_sub_self h", after := "c = d", hypAfter := "a - (a - b) = b", hypAfterName := "h2" }),
+  ("MyNat.sub_one_le", { about := "하나를 뺀 수는 원래 수보다 크지 않습니다. 0에서는 그대로 0이고, 그 밖에는 한 칸 아래입니다.",
+                         before := "a - 1 ≤ a", tactic := "apply sub_one_le", after := "" }),
+  ("MyNat.sub_le", { about := "무엇을 빼든 원래 수보다 커지지 않습니다.",
+                     before := "a - b ≤ a", tactic := "apply sub_le", after := "" }),
+  ("MyNat.le_sub_add", { about := "뺐다가 더한 수는 원래 수보다 작지 않습니다. 넉넉했으면 제자리이고, 모자랐으면 더 커집니다.",
+                         before := "a ≤ a - b + b", tactic := "apply le_sub_add", after := "" }),
+  ("MyNat.le_of_sub_eq_zero", { about := "차가 0이면 앞의 수가 뒤의 수 이하입니다. 가정 a - b = 0을 넣으면 a ≤ b가 나옵니다. sub_eq_zero_of_le의 역입니다.",
+                                hyp := "a - b = 0", before := "a ≤ b", tactic := "apply le_of_sub_eq_zero at h", after := "a ≤ b", hypAfter := "a ≤ b" }),
+  ("MyNat.one_eq_succ_zero", { about := "숫자의 규칙: 1은 succ 0, 곧 0의 다음 수를 줄여 쓴 이름입니다. 정의라서 증명하지 않고 받아들입니다.",
+                                   before := "1 + a = b", tactic := "rw [one_eq_succ_zero]", after := "succ 0 + a = b" }),
+  ("MyNat.two_eq_succ_one", { about := "숫자의 규칙: 2는 succ 1, 곧 1의 다음 수를 줄여 쓴 이름입니다. 정의라서 증명하지 않고 받아들입니다.",
+                                   before := "2 + a = b", tactic := "rw [two_eq_succ_one]", after := "succ 1 + a = b" }),
+  ("MyNat.three_eq_succ_two", { about := "숫자의 규칙: 3은 succ 2, 곧 2의 다음 수를 줄여 쓴 이름입니다. 정의라서 증명하지 않고 받아들입니다.",
+                                   before := "3 + a = b", tactic := "rw [three_eq_succ_two]", after := "succ 2 + a = b" }),
+  ("MyNat.four_eq_succ_three", { about := "숫자의 규칙: 4는 succ 3, 곧 3의 다음 수를 줄여 쓴 이름입니다. 정의라서 증명하지 않고 받아들입니다.",
+                                   before := "4 + a = b", tactic := "rw [four_eq_succ_three]", after := "succ 3 + a = b" }),
+  ("MyNat.five_eq_succ_four", { about := "숫자의 규칙: 5는 succ 4, 곧 4의 다음 수를 줄여 쓴 이름입니다. 정의라서 증명하지 않고 받아들입니다.",
+                                   before := "5 + a = b", tactic := "rw [five_eq_succ_four]", after := "succ 4 + a = b" }),
+  ("MyNat.add_zero", { about := "덧셈의 규칙 1: 어떤 수에 0을 더하면 그 수 그대로입니다. 덧셈은 이 규칙과 add_succ 두 장으로 정해집니다. 정의라서 증명하지 않고 받아들입니다.",
+                                   before := "a + 0 + b = c", tactic := "rw [add_zero]", after := "a + b = c" }),
+  ("MyNat.add_succ", { about := "덧셈의 규칙 2: a에 다음 수(succ b)를 더하면 a + b의 다음 수입니다. 덧셈은 이 규칙과 add_zero 두 장으로 정해집니다. 정의라서 증명하지 않고 받아들입니다.",
+                                   before := "a + succ b = c", tactic := "rw [add_succ]", after := "succ (a + b) = c" }),
+  ("MyNat.add_one", { about := "어떤 수에 1을 더하면 그 수의 다음 수입니다.",
+                                   before := "a + 1 = b", tactic := "rw [add_one]", after := "succ a = b" }),
+  ("MyNat.zero_add", { about := "0을 앞에 더해도 그 수 그대로입니다. add_zero와 달리 0이 앞에 있어도 쓸 수 있습니다.",
+                                   before := "0 + a = b", tactic := "rw [zero_add]", after := "a = b" }),
+  ("MyNat.succ_add", { about := "앞쪽 수에 붙은 succ도 밖으로 꺼낼 수 있습니다. add_succ의 짝입니다.",
+                                   before := "succ a + b = c", tactic := "rw [succ_add]", after := "succ (a + b) = c" }),
+  ("MyNat.one_add", { about := "1을 앞에 더해도 그 수의 다음 수입니다.",
+                                   before := "1 + a = b", tactic := "rw [one_add]", after := "succ a = b" }),
+  ("MyNat.add_comm", { about := "더하는 두 수의 순서를 바꿔도 같습니다(교환 법칙). 인자를 지정하면 원하는 두 수만 바꿉니다.",
+                                   before := "a + b = c", tactic := "rw [add_comm]", after := "b + a = c" }),
+  ("MyNat.add_assoc", { about := "세 수를 더할 때 괄호를 앞에서 뒤로 옮겨도 같습니다(결합 법칙). ←로 쓰면 뒤에서 앞으로 옮깁니다.",
+                                   before := "a + b + c = d", tactic := "rw [add_assoc]", after := "a + (b + c) = d" }),
+  ("MyNat.add_right_comm", { about := "세 수의 합에서 뒤의 두 수의 순서를 바꿉니다.",
+                                   before := "a + b + c = d", tactic := "rw [add_right_comm]", after := "a + c + b = d" }),
+  ("MyNat.add_left_comm", { about := "세 수의 합에서 앞의 두 수의 순서를 바꿉니다.",
+                                   before := "a + (b + c) = d", tactic := "rw [add_left_comm]", after := "b + (a + c) = d" }),
+  ("MyNat.mul_zero", { about := "곱셈의 규칙 1: 어떤 수에 0을 곱하면 0입니다. 곱셈은 이 규칙과 mul_succ 두 장으로 정해집니다. 정의라서 증명하지 않고 받아들입니다.",
+                                   before := "a * 0 + b = c", tactic := "rw [mul_zero]", after := "0 + b = c" }),
+  ("MyNat.mul_succ", { about := "곱셈의 규칙 2: a에 다음 수(succ b)를 곱하면 a * b에 a를 한 번 더 더한 것입니다. 곱셈은 이 규칙과 mul_zero 두 장으로 정해집니다. 정의라서 증명하지 않고 받아들입니다.",
+                                   before := "a * succ b = c", tactic := "rw [mul_succ]", after := "a * b + a = c" }),
+  ("MyNat.mul_one", { about := "어떤 수에 1을 곱하면 그 수 그대로입니다.",
+                                   before := "a * 1 + b = c", tactic := "rw [mul_one]", after := "a + b = c" }),
+  ("MyNat.zero_mul", { about := "0에 어떤 수를 곱해도 0입니다. mul_zero와 달리 0이 앞에 있어도 쓸 수 있습니다.",
+                                   before := "0 * a + b = c", tactic := "rw [zero_mul]", after := "0 + b = c" }),
+  ("MyNat.succ_mul", { about := "앞쪽 수에 붙은 succ도 펼칠 수 있습니다. mul_succ의 짝입니다.",
+                                   before := "succ a * b = c", tactic := "rw [succ_mul]", after := "a * b + b = c" }),
+  ("MyNat.mul_two", { about := "어떤 수에 2를 곱하면 그 수를 두 번 더한 것입니다.",
+                                   before := "a * 2 = b", tactic := "rw [mul_two]", after := "a + a = b" }),
+  ("MyNat.mul_comm", { about := "곱하는 두 수의 순서를 바꿔도 같습니다(교환 법칙). 인자를 지정하면 원하는 두 수만 바꿉니다.",
+                                   before := "a * b = c", tactic := "rw [mul_comm]", after := "b * a = c" }),
+  ("MyNat.one_mul", { about := "1에 어떤 수를 곱해도 그 수 그대로입니다. mul_one과 달리 1이 앞에 있어도 쓸 수 있습니다.",
+                                   before := "1 * a + b = c", tactic := "rw [one_mul]", after := "a + b = c" }),
+  ("MyNat.mul_add", { about := "괄호 안의 합에 곱한 것을 하나씩 곱해 더한 것으로 펼칩니다(분배 법칙). ←로 쓰면 공통으로 곱한 수를 묶어 냅니다.",
+                                   before := "a * (b + c) = d", tactic := "rw [mul_add]", after := "a * b + a * c = d" }),
+  ("MyNat.add_mul", { about := "괄호가 앞에 있을 때의 분배 법칙입니다. 합에 수를 곱한 것을 하나씩 곱해 더한 것으로 펼칩니다.",
+                                   before := "(a + b) * c = d", tactic := "rw [add_mul]", after := "a * c + b * c = d" }),
+  ("MyNat.mul_assoc", { about := "세 수를 곱할 때 괄호를 앞에서 뒤로 옮겨도 같습니다(결합 법칙). ←로 쓰면 뒤에서 앞으로 옮깁니다.",
+                                   before := "a * b * c = d", tactic := "rw [mul_assoc]", after := "a * (b * c) = d" }),
+  ("MyNat.pow_zero", { about := "거듭제곱의 규칙 1: 어떤 수든 0번 곱한 것은 1입니다. 거듭제곱은 이 규칙과 pow_succ 두 장으로 정해집니다. 정의라서 증명하지 않고 받아들입니다.",
+                                   before := "a ^ 0 * b = c", tactic := "rw [pow_zero]", after := "1 * b = c" }),
+  ("MyNat.pow_succ", { about := "거듭제곱의 규칙 2: a를 다음 수(succ b)번 곱한 것은 a ^ b에 a를 한 번 더 곱한 것입니다. 거듭제곱은 이 규칙과 pow_zero 두 장으로 정해집니다. 정의라서 증명하지 않고 받아들입니다.",
+                                   before := "a ^ succ b = c", tactic := "rw [pow_succ]", after := "a ^ b * a = c" }),
+  ("MyNat.pow_one", { about := "어떤 수를 한 번 곱한 것은 그 수 그대로입니다.",
+                                   before := "a ^ 1 * b = c", tactic := "rw [pow_one]", after := "a * b = c" }),
+  ("MyNat.pow_two", { about := "제곱은 같은 수를 두 번 곱한 것입니다.",
+                                   before := "a ^ 2 = b", tactic := "rw [pow_two]", after := "a * a = b" }),
+  ("MyNat.one_pow", { about := "1은 몇 번을 곱해도 1입니다.",
+                                   before := "1 ^ n * a = b", tactic := "rw [one_pow]", after := "1 * a = b" }),
+  ("MyNat.zero_pow_succ", { about := "0을 한 번이라도 곱하면 0입니다. 지수가 다음 수(succ n) 모양일 때 쓸 수 있습니다. 0 ^ 0은 1이라서 여기에 들지 않습니다.",
+                                   before := "0 ^ succ n + a = b", tactic := "rw [zero_pow_succ]", after := "0 + a = b" }),
+  ("MyNat.pow_add", { about := "지수의 덧셈을 곱으로 가릅니다(지수 더하기). ←로 쓰면 밑이 같은 두 거듭제곱의 곱을 하나로 모읍니다.",
+                                   before := "a ^ (b + c) = d", tactic := "rw [pow_add]", after := "a ^ b * a ^ c = d" }),
+  ("MyNat.pow_mul", { about := "지수의 곱셈을 거듭제곱의 탑으로 세웁니다(지수 곱하기). ←로 쓰면 탑을 한 층으로 접습니다.",
+                                   before := "a ^ (b * c) = d", tactic := "rw [pow_mul]", after := "(a ^ b) ^ c = d" }),
+  ("MyNat.mul_left_comm", { about := "세 수의 곱에서 앞의 두 수의 순서를 바꿉니다. 덧셈의 add_left_comm과 짝입니다.",
+                                   before := "a * (b * c) = d", tactic := "rw [mul_left_comm]", after := "b * (a * c) = d" }),
+  ("MyNat.mul_pow", { about := "곱의 거듭제곱을 하나씩 거듭제곱한 것의 곱으로 펼칩니다. ←로 쓰면 지수가 같은 두 거듭제곱을 하나로 묶습니다.",
+                                   before := "(a * b) ^ n = c", tactic := "rw [mul_pow]", after := "a ^ n * b ^ n = c" }),
+  ("MyNat.dvd_pow_succ", { about := "한 번 이상 거듭제곱한 수는 밑의 배수입니다. a ^ succ n은 a ^ n에 a를 한 번 더 곱한 수이기 때문입니다.",
+                           before := "a ∣ a ^ succ n", tactic := "apply dvd_pow_succ", after := "" }),
+  ("MyNat.pow_dvd_pow", { about := "a가 b의 약수이면 a ^ n도 b ^ n의 약수입니다. 목표가 a ^ n ∣ b ^ n 모양이면 이 카드를 대서 a ∣ b로 줄일 수 있습니다.",
+                          before := "a ^ n ∣ b ^ n", tactic := "apply pow_dvd_pow", after := "a ∣ b" }),
+  ("MyNat.mul_le_mul_right", { about := "양변에 같은 수를 곱해도 순서는 그대로입니다. 목표가 a * c ≤ b * c 모양이면 이 카드를 대서 a ≤ b로 줄일 수 있습니다.",
+                               before := "a * c ≤ b * c", tactic := "apply mul_le_mul_right", after := "a ≤ b" }),
+  ("MyNat.mul_le_mul_left", { about := "같은 수를 앞에 곱해도 순서는 그대로입니다. 목표가 c * a ≤ c * b 모양이면 이 카드를 대서 a ≤ b로 줄일 수 있습니다.",
+                              before := "c * a ≤ c * b", tactic := "apply mul_le_mul_left", after := "a ≤ b" }),
+  ("MyNat.le_mul_of_one_le", { about := "1 이상인 수를 곱하면 줄지 않습니다. 목표가 a ≤ a * b 모양이면 이 카드를 대서 1 ≤ b로 줄일 수 있습니다.",
+                               before := "a ≤ a * b", tactic := "apply le_mul_of_one_le", after := "1 ≤ b" }),
+  ("MyNat.one_le_two_pow", { about := "2를 몇 번 곱해도 1 이상입니다. 2의 거듭제곱은 0이 되지 않습니다.",
+                             before := "1 ≤ 2 ^ n", tactic := "apply one_le_two_pow", after := "" }),
+  ("Grp.mul_assoc", { about := "군의 규칙 1: 세 수를 곱할 때 괄호를 앞에서 뒤로 옮겨도 같습니다(결합 법칙). ←로 쓰면 뒤에서 앞으로 옮깁니다. 이 나무의 수는 곱하는 순서를 바꿀 수 없어서, 괄호 옮기기가 가장 자주 쓰는 수입니다. 군이라면 지키는 규칙이라 증명하지 않고 받아들입니다.",
+                      before := "a * b * c = d", tactic := "rw [mul_assoc]", after := "a * (b * c) = d" }),
+  ("Grp.mul_inv", { about := "군의 규칙 2: 어떤 수에 그 역원(⁻¹, 뒤집은 것)을 뒤에 곱하면 1입니다. 군이라면 지키는 규칙이라 증명하지 않고 받아들입니다.",
+                    before := "a * a⁻¹ * b = c", tactic := "rw [mul_inv]", after := "1 * b = c" }),
+  ("Grp.mul_one", { about := "군의 규칙 3: 어떤 수에 1을 뒤에 곱하면 그 수 그대로입니다. 군이라면 지키는 규칙이라 증명하지 않고 받아들입니다.",
+                    before := "a * 1 * b = c", tactic := "rw [mul_one]", after := "a * b = c" }),
+  ("Grp.inv_mul", { about := "군의 규칙 4: 역원을 앞에 곱해도 1입니다. 순서를 바꿀 수 없어서 mul_inv와 따로 받는 카드입니다. 군이라면 지키는 규칙이라 증명하지 않고 받아들입니다.",
+                    before := "a⁻¹ * a * b = c", tactic := "rw [inv_mul]", after := "1 * b = c" }),
+  ("Grp.one_mul", { about := "군의 규칙 5: 1을 앞에 곱해도 그 수 그대로입니다. mul_one의 짝입니다. 군이라면 지키는 규칙이라 증명하지 않고 받아들입니다.",
+                    before := "1 * a * b = c", tactic := "rw [one_mul]", after := "a * b = c" }),
+  ("Grp.mul_inv_cancel_right", { about := "뒤에 곱했다가 그 역원을 곱하면 제자리로 돌아옵니다. ←로 쓰면 수 하나를 a * b * b⁻¹로 부풀려, 가정이 들어갈 자리를 만들 수 있습니다.",
+                                 before := "a * b * b⁻¹ = c", tactic := "rw [mul_inv_cancel_right]", after := "a = c" }),
+  ("Grp.inv_mul_cancel_left", { about := "앞에 곱한 것을 그 역원으로 앞에서 되돌립니다. mul_inv_cancel_right의 짝입니다.",
+                                before := "a⁻¹ * (a * b) = c", tactic := "rw [inv_mul_cancel_left]", after := "b = c" }),
+  ("Grp.mul_left_cancel", { about := "지우개: 등식의 양변이 같은 수로 시작하면 그 수를 지울 수 있습니다. 가정 a * b = a * c를 넣으면 b = c가 나옵니다.",
+                            hyp := "a * b = a * c", before := "b = c", tactic := "apply mul_left_cancel at h", after := "b = c", hypAfter := "b = c" }),
+  ("Grp.mul_right_cancel", { about := "지우개: 등식의 양변이 같은 수로 끝나면 그 수를 지울 수 있습니다. 가정 b * a = c * a를 넣으면 b = c가 나옵니다. mul_left_cancel의 짝입니다.",
+                             hyp := "b * a = c * a", before := "b = c", tactic := "apply mul_right_cancel at h", after := "b = c", hypAfter := "b = c" }),
+  ("Grp.one_unique", { about := "곱했는데 그대로라면 곱한 것은 1입니다. 가정 a * b = a를 넣으면 b = 1이 나옵니다. 1 노릇을 하는 수는 1 하나뿐입니다.",
+                       hyp := "a * b = a", before := "b = 1", tactic := "apply one_unique at h", after := "b = 1", hypAfter := "b = 1" }),
+  ("Grp.inv_unique", { about := "a에 곱해서 1이 되는 수는 a⁻¹ 하나뿐입니다. 가정 a * b = 1을 넣으면 a⁻¹ = b가 나옵니다. 목표가 (무엇)⁻¹ = (무엇) 모양일 때 대면 \"둘을 곱하면 1인가\"로 바뀝니다.",
+                       before := "a⁻¹ = b", tactic := "apply inv_unique", after := "a * b = 1" }),
+  ("Grp.inv_inv", { about := "두 번 뒤집으면 제자리입니다. ←로 쓰면 a를 a⁻¹⁻¹로 적어 a⁻¹에 대한 가정이 들어갈 자리를 만듭니다.",
+                    before := "a⁻¹⁻¹ * b = c", tactic := "rw [inv_inv]", after := "a * b = c" }),
+  ("Grp.inv_one", { about := "1의 역원은 1입니다.",
+                    before := "1⁻¹ * a = b", tactic := "rw [inv_one]", after := "1 * a = b" }),
+  ("Grp.mul_inv_rev", { about := "양말과 신발: 곱의 역원은 역원을 거꾸로 곱한 것입니다. 신은 순서의 반대로 벗는 것과 같습니다.",
+                        before := "(a * b)⁻¹ = c", tactic := "rw [mul_inv_rev]", after := "b⁻¹ * a⁻¹ = c" }),
+  ("Grp.mul_eq_one_comm", { about := "한쪽에서 곱해 1이면 반대쪽에서 곱해도 1입니다. 가정 a * b = 1을 넣으면 b * a = 1이 나옵니다.",
+                            hyp := "a * b = 1", before := "b * a = 1", tactic := "apply mul_eq_one_comm at h", after := "b * a = 1", hypAfter := "b * a = 1" }),
+  ("Grp.inv_inj", { about := "역원이 같으면 원래 수도 같습니다. 가정 a⁻¹ = b⁻¹를 넣으면 a = b가 나옵니다.",
+                    hyp := "a⁻¹ = b⁻¹", before := "a = b", tactic := "apply inv_inj at h", after := "a = b", hypAfter := "a = b" }),
+  ("Grp.map_mul", { about := "함수 f의 규칙입니다. 두 수를 곱한 다음 f로 보낸 것은, 각각 f로 보낸 다음 곱한 것과 같습니다. ←로 쓰면 f a * f b를 f (a * b)로 묶습니다. f에 대해 아는 것은 이 규칙 하나뿐이고, 증명 없이 받아들입니다.",
+                    before := "f (a * b) = c", tactic := "rw [map_mul]", after := "f a * f b = c" }),
+  ("Grp.eq_one_of_mul_self", { about := "제곱해도 그대로인 수는 1뿐입니다. 가정 a * a = a를 넣으면 a = 1이 나옵니다. 목표가 (무엇) = 1일 때 apply로 대면 \"제곱해도 그대로인가\"로 바뀝니다.",
+                               hyp := "a * a = a", before := "a = 1", tactic := "apply eq_one_of_mul_self at h", after := "a = 1", hypAfter := "a = 1" }),
+  ("Grp.map_one", { about := "f는 1을 1로 보냅니다. ←로 쓰면 1을 f 1로 적어 f에 대한 가정이 들어갈 자리를 만들 수 있습니다.",
+                    before := "f 1 * a = b", tactic := "rw [map_one]", after := "1 * a = b" }),
+  ("Grp.map_inv", { about := "f는 역원을 역원으로 보냅니다. 보낸 것의 역원 (f a)⁻¹를 역원을 보낸 것 f a⁻¹로 바꿉니다. ←로 쓰면 반대로 바꿉니다.",
+                    before := "(f a)⁻¹ = b", tactic := "rw [map_inv]", after := "f a⁻¹ = b" }),
+  ("Grp.ker_mul", { about := "1로 가는 수끼리 곱해도 1로 갑니다. 가정 둘을 받는 카드라서 have로 씁니다.",
+                    hyp := "f a = 1", hyp2 := "f b = 1", before := "f (a * b) = 1", tactic := "have h3 := ker_mul h h2", after := "f (a * b) = 1", hypAfter := "f (a * b) = 1", hypAfterName := "h3" }),
+  ("Grp.ker_inv", { about := "1로 가는 수의 역원도 1로 갑니다. 가정 f a = 1을 넣으면 f a⁻¹ = 1이 나옵니다.",
+                    hyp := "f a = 1", before := "f a⁻¹ = 1", tactic := "apply ker_inv at h", after := "f a⁻¹ = 1", hypAfter := "f a⁻¹ = 1" }),
+  ("Grp.ker_of_map_eq", { about := "a와 b가 같은 곳으로 가면 a⁻¹ * b는 1로 갑니다. 가정 f a = f b를 넣으면 f (a⁻¹ * b) = 1이 나옵니다.",
+                          hyp := "f a = f b", before := "a = b", tactic := "apply ker_of_map_eq at h", after := "a = b", hypAfter := "f (a⁻¹ * b) = 1" }),
+  ("Grp.mul_inv_of_comm", { about := "바꿔도 되는 둘이면 곱의 역원을 순서대로 나눠 줘도 됩니다. 가정 a * b = b * a를 넣으면 (a * b)⁻¹ = a⁻¹ * b⁻¹가 나옵니다.",
+                            hyp := "a * b = b * a", before := "c = d", tactic := "apply mul_inv_of_comm at h", after := "c = d", hypAfter := "(a * b)⁻¹ = a⁻¹ * b⁻¹" }),
+  ("Grp.inv_comm_inv", { about := "바꿔도 되는 둘은 역원끼리도 바꿔도 됩니다. 가정 a * b = b * a를 넣으면 a⁻¹ * b⁻¹ = b⁻¹ * a⁻¹가 나옵니다.",
+                         hyp := "a * b = b * a", before := "c = d", tactic := "apply inv_comm_inv at h", after := "c = d", hypAfter := "a⁻¹ * b⁻¹ = b⁻¹ * a⁻¹" }),
+  ("Grp.inv_comm_of_comm", { about := "바꿔도 되는 둘은 한쪽만 뒤집어도 바꿔도 됩니다. 가정 a * b = b * a를 넣으면 a⁻¹ * b = b * a⁻¹가 나옵니다.",
+                             hyp := "a * b = b * a", before := "c = d", tactic := "apply inv_comm_of_comm at h", after := "c = d", hypAfter := "a⁻¹ * b = b * a⁻¹" }),
+  ("Grp.comm_mul", { about := "a가 b와도 c와도 바꿔도 되는 사이면 b * c와도 그렇습니다. 가정 둘을 받는 카드라서 have로 씁니다.",
+                     hyp := "a * b = b * a", hyp2 := "a * c = c * a", before := "c = d", tactic := "have h3 := comm_mul h h2", after := "c = d", hypAfter := "a * (b * c) = b * c * a", hypAfterName := "h3" }),
+  ("Grp.conj_eq_of_comm", { about := "바꿔도 되는 사이면 켤레는 제자리입니다. 가정 a * b = b * a를 넣으면 a * b * a⁻¹ = b가 나옵니다.",
+                            hyp := "a * b = b * a", before := "c = d", tactic := "apply conj_eq_of_comm at h", after := "c = d", hypAfter := "a * b * a⁻¹ = b" }),
+  ("Grp.comm_of_conj_eq", { about := "켤레가 제자리면 바꿔도 되는 사이입니다. 가정 a * b * a⁻¹ = b를 넣으면 a * b = b * a가 나옵니다.",
+                            hyp := "a * b * a⁻¹ = b", before := "a * b = b * a", tactic := "apply comm_of_conj_eq at h", after := "a * b = b * a", hypAfter := "a * b = b * a" }),
+  ("Grp.comm_of_commutator", { about := "교환자가 1이면 바꿔도 되는 사이입니다. 가정 a * b * a⁻¹ * b⁻¹ = 1을 넣으면 a * b = b * a가 나옵니다.",
+                               hyp := "a * b * a⁻¹ * b⁻¹ = 1", before := "a * b = b * a", tactic := "apply comm_of_commutator at h", after := "a * b = b * a", hypAfter := "a * b = b * a" }),
+  ("Grp.conj_inv", { about := "켤레의 역원은 역원의 켤레입니다. 감싼 a는 그대로 두고 가운데만 뒤집습니다.",
+                     before := "(a * b * a⁻¹)⁻¹ = c", tactic := "rw [conj_inv]", after := "a * b⁻¹ * a⁻¹ = c" }),
+  ("Rng.add_comm", { about := "환의 규칙: 더하는 순서는 바꿔도 됩니다. 맞는 곳이 여럿이면 바꿀 곳을 골라 주세요. 환이라면 지키는 규칙이라 증명하지 않고 받아들입니다.", before := "a + b = c", tactic := "rw [add_comm]", after := "b + a = c" }),
+  ("Rng.add_zero", { about := "환의 규칙: 0을 뒤에 더하면 그 수 그대로입니다. ←로 쓰면 a를 a + 0으로 적어 지우개가 받는 모양을 만들 수 있습니다. 환이라면 지키는 규칙이라 증명하지 않고 받아들입니다.", before := "a + 0 + b = c", tactic := "rw [add_zero]", after := "a + b = c" }),
+  ("Rng.add_neg", { about := "환의 규칙: 어떤 수에 그 반대수(-)를 더하면 0입니다. 환이라면 지키는 규칙이라 증명하지 않고 받아들입니다.", before := "a + -a + b = c", tactic := "rw [add_neg]", after := "0 + b = c" }),
+  ("Rng.add_assoc", { about := "환의 규칙: 세 수를 더할 때 괄호를 앞에서 뒤로 옮겨도 같습니다. ←로 쓰면 뒤에서 앞으로 옮깁니다. 환이라면 지키는 규칙이라 증명하지 않고 받아들입니다.", before := "a + b + c = d", tactic := "rw [add_assoc]", after := "a + (b + c) = d" }),
+  ("Rng.sub_def", { about := "빼기의 뜻: a - b는 a에 b의 반대수를 더한 것의 줄임말입니다. ←로 쓰면 a + -b를 a - b로 줄여 적습니다.", before := "a - b = c", tactic := "rw [sub_def]", after := "a + -b = c" }),
+  ("Rng.zero_add", { about := "0을 앞에 더해도 그 수 그대로입니다. add_zero의 짝입니다.", before := "0 + a + b = c", tactic := "rw [zero_add]", after := "a + b = c" }),
+  ("Rng.neg_add", { about := "반대수를 앞에 더해도 0입니다. add_neg의 짝입니다.", before := "-a + a + b = c", tactic := "rw [neg_add]", after := "0 + b = c" }),
+  ("Rng.add_neg_cancel_right", { about := "더했다가 그 반대수를 더하면 제자리로 돌아옵니다.", before := "a + b + -b = c", tactic := "rw [add_neg_cancel_right]", after := "a = c" }),
+  ("Rng.neg_add_cancel_left", { about := "앞에 더한 것을 그 반대수로 앞에서 되돌립니다. have로 꺼내 쓰면 지우개를 만드는 재료가 됩니다.", before := "-a + (a + b) = c", tactic := "rw [neg_add_cancel_left]", after := "b = c" }),
+  ("Rng.add_left_cancel", { about := "지우개: 등식의 양변이 같은 수로 시작하면 그 수를 지울 수 있습니다. 가정 a + b = a + c를 넣으면 b = c가 나옵니다.", hyp := "a + b = a + c", before := "b = c", tactic := "apply add_left_cancel at h", after := "b = c", hypAfter := "b = c" }),
+  ("Rng.add_right_cancel", { about := "지우개: 등식의 양변이 같은 수로 끝나면 그 수를 지울 수 있습니다. 가정 b + a = c + a를 넣으면 b = c가 나옵니다.", hyp := "b + a = c + a", before := "b = c", tactic := "apply add_right_cancel at h", after := "b = c", hypAfter := "b = c" }),
+  ("Rng.neg_unique", { about := "a에 더해서 0이 되는 수는 -a 하나뿐입니다. 가정 a + b = 0을 넣으면 -a = b가 나옵니다. 목표가 -(무엇) = (무엇) 모양일 때 대면 \"둘을 더하면 0인가\"로 바뀝니다.", before := "-a = b", tactic := "apply neg_unique", after := "a + b = 0" }),
+  ("Rng.neg_neg", { about := "반대수의 반대수는 제자리입니다. ←로 쓰면 a를 - -a로 적어 -a에 대한 가정이 들어갈 자리를 만듭니다.", before := "- -a + b = c", tactic := "rw [neg_neg]", after := "a + b = c" }),
+  ("Rng.neg_zero", { about := "0의 반대수는 0입니다.", before := "-0 + a = b", tactic := "rw [neg_zero]", after := "0 + a = b" }),
+  ("Rng.neg_inj", { about := "반대수가 같으면 원래 수도 같습니다. 가정 -a = -b를 넣으면 a = b가 나옵니다.", hyp := "-a = -b", before := "a = b", tactic := "apply neg_inj at h", after := "a = b", hypAfter := "a = b" }),
+  ("Rng.neg_add_distrib", { about := "합의 반대수는 반대수의 합입니다. 군의 양말과 신발과 달리 순서가 뒤집히지 않습니다.", before := "-(a + b) = c", tactic := "rw [neg_add_distrib]", after := "-a + -b = c" }),
+  ("Rng.sub_self", { about := "같은 수를 빼면 0입니다.", before := "a - a + b = c", tactic := "rw [sub_self]", after := "0 + b = c" }),
+  ("Rng.sub_add_cancel", { about := "뺐다가 같은 수를 더하면 제자리입니다.", before := "a - b + b = c", tactic := "rw [sub_add_cancel]", after := "a = c" }),
+  ("Rng.add_sub_cancel", { about := "더했다가 같은 수를 빼면 제자리입니다.", before := "a + b - b = c", tactic := "rw [add_sub_cancel]", after := "a = c" }),
+  ("Rng.eq_of_sub_eq_zero", { about := "빼서 0이면 같은 수입니다. 가정 a - b = 0을 넣으면 a = b가 나옵니다.", hyp := "a - b = 0", before := "a = b", tactic := "apply eq_of_sub_eq_zero at h", after := "a = b", hypAfter := "a = b" }),
+  ("Rng.neg_sub", { about := "a - b의 반대수는 거꾸로 뺀 b - a입니다.", before := "-(a - b) = c", tactic := "rw [neg_sub]", after := "b - a = c" }),
+  ("Rng.sub_add_sub", { about := "징검다리: a - b와 b - c를 더하면 가운데의 b가 사라지고 a - c가 남습니다.", before := "a - b + (b - c) = d", tactic := "rw [sub_add_sub]", after := "a - c = d" }),
+  ("Rng.add_mul", { about := "환의 규칙: 앞쪽의 합에 곱한 것은 하나씩 곱해 더한 것과 같습니다(나눠 주기). ←로 쓰면 묶습니다. 환이라면 지키는 규칙이라 증명하지 않고 받아들입니다.", before := "(a + b) * c = d", tactic := "rw [add_mul]", after := "a * c + b * c = d" }),
+  ("Rng.one_mul", { about := "환의 규칙: 1을 앞에 곱해도 그 수 그대로입니다. 환이라면 지키는 규칙이라 증명하지 않고 받아들입니다.", before := "1 * a + b = c", tactic := "rw [one_mul]", after := "a + b = c" }),
+  ("Rng.mul_add", { about := "환의 규칙: 뒤쪽의 합에 곱한 것도 나눠 줍니다. ←로 쓰면 묶습니다. 환이라면 지키는 규칙이라 증명하지 않고 받아들입니다.", before := "a * (b + c) = d", tactic := "rw [mul_add]", after := "a * b + a * c = d" }),
+  ("Rng.mul_one", { about := "환의 규칙: 1을 뒤에 곱하면 그 수 그대로입니다. 환이라면 지키는 규칙이라 증명하지 않고 받아들입니다.", before := "a * 1 + b = c", tactic := "rw [mul_one]", after := "a + b = c" }),
+  ("Rng.eq_zero_of_add_self", { about := "자기를 더해도 그대로인 수는 0뿐입니다. 가정 a + a = a를 넣으면 a = 0이 나옵니다. 목표가 (무엇) = 0일 때 apply로 대면 \"자기를 더해도 그대로인가\"로 바뀝니다.", hyp := "a + a = a", before := "a = 0", tactic := "apply eq_zero_of_add_self at h", after := "a = 0", hypAfter := "a = 0" }),
+  ("Rng.mul_zero", { about := "0을 곱하면 0입니다. 규칙이 아니라 나눠 주는 규칙에서 나온 정리입니다.", before := "a * 0 + b = c", tactic := "rw [mul_zero]", after := "0 + b = c" }),
+  ("Rng.zero_mul", { about := "0에 무엇을 곱해도 0입니다. mul_zero의 짝입니다.", before := "0 * a + b = c", tactic := "rw [zero_mul]", after := "0 + b = c" }),
+  ("Rng.eq_neg_of_add_eq_zero", { about := "더해서 0이면 반대수입니다. 가정 a + b = 0을 넣으면 b = -a가 나옵니다. 목표가 (무엇) = -(무엇) 모양일 때 apply로 대면 \"둘을 더하면 0인가\"로 바뀝니다.", hyp := "a + b = 0", before := "b = -a", tactic := "apply eq_neg_of_add_eq_zero at h", after := "b = -a", hypAfter := "b = -a" }),
+  ("Rng.mul_neg", { about := "곱 안의 반대수는 밖으로 나옵니다.", before := "a * -b = c", tactic := "rw [mul_neg]", after := "-(a * b) = c" }),
+  ("Rng.neg_mul", { about := "앞쪽의 반대수도 밖으로 나옵니다. mul_neg의 짝입니다.", before := "-a * b = c", tactic := "rw [neg_mul]", after := "-(a * b) = c" }),
+  ("Rng.neg_mul_neg", { about := "반대수끼리 곱하면 반대수가 사라집니다. \"음수 곱하기 음수는 양수\"입니다.", before := "-a * -b = c", tactic := "rw [neg_mul_neg]", after := "a * b = c" }),
+  ("Rng.mul_sub", { about := "차에 곱한 것도 나눠 줍니다.", before := "a * (b - c) = d", tactic := "rw [mul_sub]", after := "a * b - a * c = d" }),
+  ("Rng.sub_mul", { about := "앞쪽의 차에 곱한 것도 나눠 줍니다. mul_sub의 짝입니다.", before := "(a - b) * c = d", tactic := "rw [sub_mul]", after := "a * c - b * c = d" }),
+  ("Rng.mul_comm", { about := "순서를 바꿔도 되는 환의 규칙: 곱하는 순서는 바꿔도 됩니다. 맞는 곳이 여럿이면 바꿀 곳을 골라 주세요. 환이라면 지키는 규칙이라 증명하지 않고 받아들입니다.", before := "a * b = c", tactic := "rw [mul_comm]", after := "b * a = c" }),
+  ("Rng.mul_assoc", { about := "환의 규칙: 세 수를 곱할 때 괄호를 앞에서 뒤로 옮겨도 같습니다. ←로 쓰면 뒤에서 앞으로 옮깁니다. 환이라면 지키는 규칙이라 증명하지 않고 받아들입니다.", before := "a * b * c = d", tactic := "rw [mul_assoc]", after := "a * (b * c) = d" }),
+  ("Rng.mul_left_comm", { about := "괄호 밖의 수와 괄호 안의 앞 수를 바꿉니다. 긴 곱에서 같은 것끼리 모을 때 씁니다.", before := "a * (b * c) = d", tactic := "rw [mul_left_comm]", after := "b * (a * c) = d" }),
+  ("Rng.mul_mul_self", { about := "곱의 제곱은 제곱의 곱입니다.", before := "a * b * (a * b) = c", tactic := "rw [mul_mul_self]", after := "a * a * (b * b) = c" }),
+  ("Rng.inv_unique", { about := "곱해서 1이 되는 짝(역수)은 하나뿐입니다. 가정 둘을 받는 카드라서 have로 씁니다.", hyp := "a * b = 1", hyp2 := "a * c = 1", before := "b = c", tactic := "have h3 := inv_unique h h2", after := "b = c", hypAfter := "b = c", hypAfterName := "h3" }),
+  ("Rng.add_mul_sub", { about := "합과 차의 곱은 제곱의 차입니다.", before := "(a + b) * (a - b) = c", tactic := "rw [add_mul_sub]", after := "a * a - b * b = c" })]
+
+private def page? (id : String) : Option CardPage :=
+  (cardPages.find? (·.1 == id)).map (·.2)
+
+/-- A hypothesis of a page as the screen shows it: a numeral that had to be written with its
+type (`(2 : MyNat) ∣ 1`, where no letter says which numbers these are) loses the annotation. -/
+private def shownHyp (hyp : String) : String :=
+  ["0", "1", "2", "3", "4", "5"].foldl (fun s n => (s.replace s!"({n} : MyNat)" n).replace s!"({n} : G)" n) hyp
+
+/-- The page fields of a card in `worlds.json`. `before` is the goal as Lean prints it. -/
+private def pageFields (p : CardPage) (before : String) : List (String × Json) :=
+  let second : List (String × Json) := if p.hyp2.isEmpty then [] else [("hyp2", Json.str (shownHyp p.hyp2))]
+  let shownExample : List (String × Json) :=
+    [("hyp", Json.str (shownHyp p.hyp))] ++ second ++
+    [("before", Json.str before), ("tactic", Json.str p.tactic), ("after", Json.str p.after)]
+  let hypAfter : List (String × Json) := if p.hypAfter.isEmpty then [] else
+    [("hypAfter", Json.str p.hypAfter)] ++ (if p.hypAfterName == "h" then [] else [("hypAfterName", Json.str p.hypAfterName)])
+  [("about", p.about), ("example", Json.mkObj (shownExample ++ hypAfter))]
+
+/-- Plays the example of a card page through the server and checks the goals after it.
+Returns the goal before the move as Lean prints it. -/
+def checkPage (env : Environment) (cfg : Server.Config) (id : String) (p : CardPage) :
+    IO (Except String String) := do
+  -- The hypothesis is written as a premise, so that its numerals are read together with
+  -- the rest (a binder `(h : 0 = 1)` on its own would be about Lean's `Nat`).
+  let hyp := (if p.hyp.isEmpty then "" else s!"{p.hyp} → ") ++ (if p.hyp2.isEmpty then "" else s!"{p.hyp2} → ")
+  -- The page of a card is read in the world the card comes from: its namespace is open
+  -- and the letters are its numbers.
+  let rules := ({} : Rules).withWorldOfCard (parseName id)
+  let ns := rules.ns
+  let text := if p.binders.isEmpty then s!"∀ ({" ".intercalate p.vars} : {rules.carrier}), {hyp}{p.before}"
+    else s!"∀ {p.binders}, {hyp}{p.before}"
+  let .ok st ← openState cfg env (.shown text (p.vars.length + (if p.hyp.isEmpty then 0 else 1) + (if p.hyp2.isEmpty then 0 else 1))) rules
+    | return .error s!"card page `{id}`: `{text}` does not open"
+  let hypShown (gs : List MVarId) : MetaM String := do
+    let some g := gs.head? | return ""
+    g.withContext do
+      match (← getLCtx).findFromUserName? (Name.mkSimple p.hypAfterName) with
+      | some d => return (← ppShown (← instantiateMVars d.type))
+      | none => return ""
+  let targets (gs : List MVarId) : MetaM (List String) := gs.mapM fun g => g.withContext do
+    return (← ppShown (← instantiateMVars (← g.getType)))
+  let .ok (shown, _, _, _) ← runElab cfg "" st.core st.metaSt st.term (targets st.goals) (ns := ns)
+    | return .error s!"card page `{id}`: could not print the goal"
+  match ← runStep cfg st p.tactic with
+  | .error f => return .error s!"card page `{id}`: `{p.tactic}` failed ({f.kind}): {f.message}"
+  | .ok next =>
+    match ← runElab cfg "" next.core next.metaSt next.term (targets next.goals) (ns := ns) with
+    | .error f => return .error s!"card page `{id}`: {f.message}"
+    | .ok (after, _, _, _) =>
+      let got := " / ".intercalate after
+      if got != p.after then
+        return .error s!"card page `{id}`: after `{p.tactic}` the goal is `{got}`, the page says `{p.after}`"
+      if !p.hypAfter.isEmpty then
+        match ← runElab cfg "" next.core next.metaSt next.term (hypShown next.goals) (ns := ns) with
+        | .error f => return .error s!"card page `{id}`: {f.message}"
+        | .ok (h, _, _, _) =>
+          if h != p.hypAfter then
+            return .error s!"card page `{id}`: after `{p.tactic}` {p.hypAfterName} is `{h}`, the page says `{p.hypAfter}`"
+      return .ok (" / ".intercalate shown)
+
+private def shortName (full : String) : String :=
+  match full.toName with
+  | .str _ s => s
+  | _ => full
+
+def cardsJson (env : Environment) (cfg : Server.Config) (worlds : List WorldData) : IO (Array Json × List String) := do
+  let core : Core.State := { env, infoState := { enabled := false } }
+  let mut out : Array Json := #[]
+  let mut problems : List String := []
+  let mut seen : List String := []
+  let mut tidy := false
+  let theoremCard (id kind : String) : IO (Except String Json) := do
+    unless env.contains (parseName id) do return .error s!"card `{id}` is not in the environment"
+    let described : MetaM _ := do
+      return (← cardStatement (parseName id), ← cardSlots (parseName id))
+    match ← runElab cfg "" core {} {} described (ns := (parseName id).getPrefix) with
+    | .error f => return .error s!"card `{id}`: {f.message}"
+    | .ok (((statement, eq), (hyps, nums)), _, _, _) =>
+      return .ok <| Json.mkObj ([("id", Json.str id), ("name", Json.str (shortName id)), ("kind", Json.str kind),
+        ("statement", Json.str statement), ("rewritable", Json.bool eq), ("op", Json.str (Server.cardOp statement)),
+        ("slots", Json.mkObj [("hyps", strs hyps), ("nums", strs nums)])])
+  for w in worlds do
+    for st in w.stages do
+      for t in st.givenTactics do
+        unless seen.contains t do
+          seen := t :: seen
+          -- `at` is not a tactic of its own: the card is `rw` pointed at a hypothesis.
+          -- Nor is `cases_or`: the card is `cases` pointed at a hypothesis that says "this or that".
+          -- `cases_and` likewise, for a hypothesis that says "this and that".
+          let name := if t == "at" then "rw … at" else if t == "cases_or" then "cases h" else if t == "cases_and" then "cases h ∧" else t
+          out := out.push <| Json.mkObj ([("id", Json.str t), ("name", Json.str name), ("kind", Json.str "tactic"),
+            ("statement", Json.str ""), ("rewritable", Json.bool false), ("op", Json.str ""),
+            ("slots", Json.mkObj [("hyps", strs []), ("nums", strs [])])])
+      let mut entries : List (String × String) := st.givenCards.map (·, "seed")
+      if st.rewardCard then entries := entries ++ [(st.thm, "theorem")]
+      for (id, kind) in entries do
+        unless seen.contains id do
+          seen := id :: seen
+          match ← theoremCard id kind with
+          | .ok j => out := out.push j
+          | .error e => problems := problems ++ [e]
+      if st.tidySlots > 0 && !tidy then
+        tidy := true
+        out := out.push <| Json.mkObj ([("id", Json.str "tidy"), ("name", Json.str "정돈"), ("kind", Json.str "tidy"),
+          ("statement", Json.str ""), ("rewritable", Json.bool false), ("op", Json.str ""),
+            ("slots", Json.mkObj [("hyps", strs []), ("nums", strs [])])])
+  let mut paged : Array Json := #[]
+  for j in out do
+    let id := (j.getObjValAs? String "id").toOption.getD ""
+    match page? id with
+    | none => problems := problems ++ [s!"card `{id}` has no page in cardPages"]
+    | some p =>
+      match ← checkPage env cfg id p with
+      | .error e => problems := problems ++ [e]
+      | .ok before =>
+        let fields := match j with
+          | .obj kvs => kvs.toList
+          | _ => []
+        paged := paged.push (Json.mkObj (fields ++ pageFields p before))
+  return (paged, problems)
+
+/-- FNV-1a, 64 bit, over the UTF-8 bytes. Written out here so that the value does
+not depend on the platform or the Lean version. -/
+def fnv1a64 (s : String) : UInt64 :=
+  s.toUTF8.foldl (fun h b => (h ^^^ b.toUInt64) * 1099511628211) 14695981039346656037
+
+def hex16 (n : UInt64) : String :=
+  let digits := (Nat.toDigits 16 n.toNat)
+  String.ofList (List.replicate (16 - digits.length) '0' ++ digits)
+
+/-- The two ends of a world link must agree. A world's `requires` names the stages
+that open it, and each of those stages names the world in its `unlocks`; editing
+only one end would open the world in one place and not the other. `unlocks` may
+name a world that has no content yet (`integer`, `custom`); that is not a problem.
+A board (`WorldData.board`) is named by no `unlocks`: its `requires` is the only end. -/
+def checkLinks (worlds : List WorldData) : List String := Id.run do
+  let stages := worlds.flatMap (·.stages)
+  let mut problems : List String := []
+  for w in worlds do
+    for r in w.requires do
+      match stages.find? (·.id == r) with
+      | none => problems := problems ++ [s!"world {w.id}: requires `{r}`, which is not a stage"]
+      | some st =>
+        unless w.board || st.unlocks.contains w.id do
+          problems := problems ++ [s!"world {w.id}: requires `{r}`, but `{r}` does not unlock {w.id}"]
+  for st in stages do
+    for u in st.unlocks do
+      if let some w := worlds.find? (·.id == u) then
+        unless w.requires.contains st.id do
+          problems := problems ++ [s!"{st.id}: unlocks {u}, but world {u} does not require `{st.id}`"]
+  return problems
+
+structure Result where
+  json : Json
+  contentVersion : String
+  checked : List Checked
+  problems : List String
+
+/-- A board holds challenge stages only, and they give nothing: no card, no tactic, no world.
+The fourth and fifth difficulties are for boards alone (the lanterns of a world map draw at most three ✦).
+The fifth is a famous theorem: the board marks it with ☠ and the app advises the greenhouse on entering. -/
+def checkBoards (worlds : List WorldData) : List String := Id.run do
+  let mut problems : List String := []
+  for w in worlds do
+    for st in w.stages do
+      if w.board then
+        if st.kind != "challenge" then
+          problems := problems ++ [s!"{st.id}: a board stage is a challenge stage"]
+        if st.rewardCard || !st.givenCards.isEmpty || !st.givenTactics.isEmpty || !st.unlocks.isEmpty || st.tidySlots != 0 then
+          problems := problems ++ [s!"{st.id}: a board stage gives nothing"]
+      else if st.difficulty > 3 then
+        problems := problems ++ [s!"{st.id}: `difficulty: 4` and `5` are for a board stage"]
+  return problems
+
+/-- Every world hangs on a tree of `trees`, and every tree has a world. -/
+def checkTrees (worlds : List WorldData) (trees : List TreeData) : List String :=
+  (worlds.filter fun w => !trees.any (·.id == w.tree)).map (fun w => s!"world {w.id}: `{w.tree}` is not a tree")
+    ++ (trees.filter fun t => !worlds.any (·.tree == t.id)).map (fun t => s!"tree {t.id} has no world")
+
+/-- The tree every world hangs on unless it says otherwise. -/
+def natTree : String := "nat"
+
+/-- Tactic cards that only mean something for natural numbers. A tree other than the first
+does not carry them over: `induction` on a group element is an error, not a move. -/
+def natOnlyTactics : List String := ["induction"]
+
+/-- Checks every stage of `worlds` and builds the catalog.
+
+Hands pile up tree by tree. Theorem cards stay inside their tree: a stage holds the cards
+of its own tree only, and of those the ones in its world's namespace (`WorldData.ns`). Tactic cards are what the player has learned, so a tree other than the
+first starts with the tactic cards held after the stages that open its first world, without
+`natOnlyTactics`. 「정돈」 is switched off outside the natural number tree. -/
+def build (env : Environment) (cfg : Server.Config) (worlds : List WorldData)
+    (trees : List TreeData := Garden.trees) : IO Result := do
+  let mut hands : List (String × Hand) := []
+  /- The tactic cards held after each stage of the main line. -/
+  let mut tacticsAfter : List (String × List String) := []
+  let mut checked : List Checked := []
+  let mut problems : List String := []
+  let mut ids : List String := []
+  for w in worlds do
+    let mut hand : Hand := match hands.lookup w.tree with
+      | some h => h
+      | none => { tactics := ((w.requires.flatMap fun r => (tacticsAfter.lookup r).getD []).eraseDups).filter
+                    (!natOnlyTactics.contains ·) }
+    for st in w.stages do
+      if ids.contains st.id then problems := problems ++ [s!"{st.id}: duplicate stage id"]
+      ids := st.id :: ids
+      hand := { tactics := (hand.tactics ++ st.givenTactics).eraseDups,
+                cards := (hand.cards ++ st.givenCards).eraseDups }
+      -- 「정돈」 belongs to the natural number tree for now: its loadout holds that tree's cards.
+      let st := if w.tree == natTree then st else { st with tidyLocked := true }
+      -- A tree may hold more than one kind of number (the group `G` and the ring `R` of the
+      -- algebra tree). A stage holds the cards about its own: the ones in its world's namespace.
+      let c ← checkStage env cfg w.id st { hand with cards := hand.cards.filter ((w.ns ++ ".").isPrefixOf ·) }
+      checked := checked ++ [c]
+      problems := problems ++ c.problems.map (s!"{st.id}: " ++ ·)
+      -- A challenge stage is off the main line: the card it gives (`integer.c2`) is not in the hand
+      -- that later stages are checked with, so no stage can lean on a card the player may not have.
+      if st.rewardCard && st.kind != "challenge" then
+        hand := { hand with cards := (hand.cards ++ [st.thm]).eraseDups }
+      tacticsAfter := (st.id, hand.tactics) :: tacticsAfter
+    hands := (w.tree, hand) :: hands.filter (·.1 != w.tree)
+  problems := problems ++ checkLinks worlds ++ checkBoards worlds ++ checkTrees worlds trees
+  problems := problems ++ (← checkRflGuards env cfg)
+  let (cards, cardProblems) ← cardsJson env cfg worlds
+  problems := problems ++ cardProblems
+  let body := [
+    ("schema", (1 : Json)), ("lean", Json.str Lean.versionString),
+    ("trees", Json.arr (trees.toArray.map fun t => Json.mkObj [("id", t.id), ("name", t.name)])),
+    ("worlds", Json.arr (worlds.toArray.map worldJson)),
+    ("stages", Json.arr (checked.toArray.map stageJson)),
+    ("cards", Json.arr cards)]
+  let contentVersion := hex16 (fnv1a64 (Json.mkObj body).compress)
+  let json := Json.mkObj (("contentVersion", Json.str contentVersion) :: body)
+  return { json, contentVersion, checked, problems }
+
+end Garden.Catalog

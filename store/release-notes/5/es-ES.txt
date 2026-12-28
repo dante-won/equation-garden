@@ -1,0 +1,7 @@
+El juego pasa de 144 a 176 niveles.
+Nuevo mundo, Resta: se abre a la izquierda de Suma al vencer a su jefe.
+Nuevo mundo, Orden: encadena hechos con ≤. Se abre tras el jefe de Desigualdades y Potencias 2.
+Nueva táctica, have: mete hipótesis y números en una carta para crear una hipótesis nueva, con vista previa.
+cases ahora separa una hipótesis con "o".
+Aprender Ordenar: conjuntos de reordenación, una explicación y un nivel de práctica guiado.
+Tu progreso se conserva.

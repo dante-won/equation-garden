@@ -1,0 +1,5 @@
+Nueva pestaña, Invernadero: escribe tus propios teoremas y úsalos como cartas. Se abre al vencer al jefe de Suma.
+Arma el enunciado tocando fichas o escribiéndolo. Lean te dice al instante si tiene sentido y muestra la carta.
+Demuéstralo en la misma pantalla de los niveles. Al terminar se convierte en una carta morada en tu mano.
+Usar tus teoremas en un nivel no te quita estrellas.
+Tu progreso se conserva.

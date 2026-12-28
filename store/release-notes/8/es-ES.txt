@@ -1,0 +1,4 @@
+Un árbol nuevo: Álgebra. El juego pasa de 202 a 219 niveles.
+Mapa del jardín: toca el nombre del árbol, arriba en el jardín, para elegir árbol. Se abre solo una vez cuando se abre un árbol nuevo.
+Mundo Grupos, 17 niveles: demuestra solo con el producto, los inversos (⁻¹) y el 1. No puedes cambiar el orden de un producto, solo mover los paréntesis. Se abre tras el jefe de Cancelación.
+Tu progreso se conserva.

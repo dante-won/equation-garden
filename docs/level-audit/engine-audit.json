@@ -1,0 +1,1312 @@
+{
+ "contentVersion": "4088af8d4980ea30",
+ "stages": [
+  {
+   "id": "implication.1",
+   "name": "이미 가진 것",
+   "kind": "theorem",
+   "par": 1,
+   "start": "h1 : a = b, h2 : a + b = c ⊢ a + b = c",
+   "positions": 10,
+   "searchSeconds": 0.0,
+   "min": 1,
+   "shortest": [
+    "exact h2"
+   ],
+   "shortestCount": 1,
+   "steps": [
+    {
+     "goal": "h1 : a = b, h2 : a + b = c ⊢ a + b = c",
+     "played": "exact h2",
+     "moves": 10,
+     "lit": 2,
+     "good": 1,
+     "goodMoves": [
+      "exact h2"
+     ],
+     "allMoves": [
+      "exact h2",
+      "rw [add_comm]",
+      "rw [h1]",
+      "rw [h2]",
+      "rw [← add_comm]",
+      "rw [← h1]",
+      "rw [← h2]",
+      "induction a",
+      "induction b",
+      "induction c"
+     ]
+    }
+   ],
+   "bots": {
+    "first": {
+     "verdict": "gave up",
+     "played": [
+      "rw [add_comm]",
+      "rw [add_comm]",
+      "rw [add_comm]",
+      "rw [add_comm]"
+     ]
+    },
+    "last": {
+     "verdict": "within par",
+     "played": [
+      "exact h2"
+     ]
+    }
+   },
+   "tidy": {
+    "slots": 3,
+    "tried": 2951,
+    "closes": []
+   }
+  },
+  {
+   "id": "implication.2",
+   "name": "가정을 다듬기",
+   "kind": "theorem",
+   "par": 2,
+   "start": "h : a + 0 = b ⊢ a = b",
+   "positions": 66,
+   "searchSeconds": 0.7,
+   "min": 2,
+   "shortest": [
+    "rw [add_zero] at h",
+    "exact h"
+   ],
+   "shortestCount": 1,
+   "steps": [
+    {
+     "goal": "h : a + 0 = b ⊢ a = b",
+     "played": "rw [add_zero] at h",
+     "moves": 8,
+     "lit": 2,
+     "good": 1,
+     "goodMoves": [
+      "rw [add_zero] at h"
+     ],
+     "allMoves": [
+      "rw [add_zero] at h",
+      "rw [add_comm] at h",
+      "rw [← add_comm] at h",
+      "rw [← mul_zero] at h",
+      "rw [← zero_mul] at h",
+      "rw [← h]",
+      "induction a",
+      "induction b"
+     ]
+    },
+    {
+     "goal": "h : a = b ⊢ a = b",
+     "played": "exact h",
+     "moves": 5,
+     "lit": 1,
+     "good": 1,
+     "goodMoves": [
+      "exact h"
+     ],
+     "allMoves": [
+      "exact h",
+      "rw [h]",
+      "rw [← h]",
+      "induction a",
+      "induction b"
+     ]
+    }
+   ],
+   "bots": {
+    "first": {
+     "verdict": "within par",
+     "played": [
+      "rw [add_zero] at h",
+      "exact h"
+     ]
+    },
+    "last": {
+     "verdict": "gave up",
+     "played": [
+      "rw [add_comm] at h",
+      "rw [add_comm] at h",
+      "rw [add_comm] at h",
+      "rw [add_comm] at h",
+      "rw [add_comm] at h"
+     ]
+    }
+   },
+   "tidy": {
+    "slots": 3,
+    "tried": 5902,
+    "closes": []
+   }
+  },
+  {
+   "id": "implication.chain",
+   "name": "연습: 가정끼리 잇기",
+   "kind": "practice",
+   "par": 2,
+   "start": "h1 : a = b, h2 : b = c ⊢ a = c",
+   "positions": 64,
+   "searchSeconds": 0.5,
+   "min": 2,
+   "shortest": [
+    "rw [h2] at h1",
+    "exact h1"
+   ],
+   "shortestCount": 4,
+   "steps": [
+    {
+     "goal": "h1 : a = b, h2 : b = c ⊢ a = c",
+     "played": "rw [h1]",
+     "moves": 7,
+     "lit": 1,
+     "good": 4,
+     "goodMoves": [
+      "rw [h2] at h1",
+      "rw [← h1] at h2",
+      "rw [h1]",
+      "rw [← h2]"
+     ],
+     "allMoves": [
+      "rw [h2] at h1",
+      "rw [← h1] at h2",
+      "rw [h1]",
+      "rw [← h2]",
+      "induction a",
+      "induction b",
+      "induction c"
+     ]
+    },
+    {
+     "goal": "h1 : a = b, h2 : b = c ⊢ b = c",
+     "played": "exact h2",
+     "moves": 9,
+     "lit": 2,
+     "good": 1,
+     "goodMoves": [
+      "exact h2"
+     ],
+     "allMoves": [
+      "exact h2",
+      "rw [h2] at h1",
+      "rw [← h1] at h2",
+      "rw [h2]",
+      "rw [← h1]",
+      "rw [← h2]",
+      "induction a",
+      "induction b",
+      "induction c"
+     ]
+    }
+   ],
+   "bots": {
+    "first": {
+     "verdict": "within par",
+     "played": [
+      "rw [h2] at h1",
+      "exact h1"
+     ]
+    },
+    "last": {
+     "verdict": "within par",
+     "played": [
+      "rw [h2] at h1",
+      "exact h1"
+     ]
+    }
+   },
+   "tidy": {
+    "slots": 3,
+    "tried": 5902,
+    "closes": []
+   }
+  },
+  {
+   "id": "implication.3",
+   "name": "화살표 받기",
+   "kind": "theorem",
+   "par": 3,
+   "start": "⊢ a = b → a + 0 = b",
+   "positions": 511,
+   "searchSeconds": 4.4,
+   "min": 3,
+   "shortest": [
+    "intro",
+    "rw [add_zero]",
+    "exact h"
+   ],
+   "shortestCount": 2,
+   "steps": [
+    {
+     "goal": "⊢ a = b → a + 0 = b",
+     "played": "intro",
+     "moves": 8,
+     "lit": 3,
+     "good": 2,
+     "goodMoves": [
+      "intro",
+      "rw [add_zero]"
+     ],
+     "allMoves": [
+      "intro",
+      "rw [add_zero]",
+      "rw [add_comm]",
+      "rw [← add_comm]",
+      "rw [← mul_zero]",
+      "rw [← zero_mul]",
+      "induction a",
+      "induction b"
+     ]
+    },
+    {
+     "goal": "h : a = b ⊢ a + 0 = b",
+     "played": "rw [add_zero]",
+     "moves": 9,
+     "lit": 2,
+     "good": 1,
+     "goodMoves": [
+      "rw [add_zero]"
+     ],
+     "allMoves": [
+      "rw [add_zero]",
+      "rw [add_comm]",
+      "rw [h]",
+      "rw [← add_comm]",
+      "rw [← mul_zero]",
+      "rw [← zero_mul]",
+      "rw [← h]",
+      "induction a",
+      "induction b"
+     ]
+    },
+    {
+     "goal": "h : a = b ⊢ a = b",
+     "played": "exact h",
+     "moves": 5,
+     "lit": 1,
+     "good": 1,
+     "goodMoves": [
+      "exact h"
+     ],
+     "allMoves": [
+      "exact h",
+      "rw [h]",
+      "rw [← h]",
+      "induction a",
+      "induction b"
+     ]
+    }
+   ],
+   "bots": {
+    "first": {
+     "verdict": "within par",
+     "played": [
+      "rw [add_zero]",
+      "intro",
+      "exact h"
+     ]
+    },
+    "last": {
+     "verdict": "gave up",
+     "played": [
+      "intro",
+      "rw [add_comm]",
+      "rw [add_comm]",
+      "rw [add_comm]",
+      "rw [add_comm]",
+      "rw [add_comm]"
+     ]
+    }
+   },
+   "tidy": {
+    "slots": 3,
+    "tried": 8853,
+    "closes": []
+   }
+  },
+  {
+   "id": "implication.4",
+   "name": "다음 수 벗기기",
+   "kind": "theorem",
+   "par": 2,
+   "start": "h : succ a = succ b ⊢ a = b",
+   "positions": 52,
+   "searchSeconds": 0.4,
+   "min": 2,
+   "shortest": [
+    "apply succ_inj",
+    "exact h"
+   ],
+   "shortestCount": 4,
+   "steps": [
+    {
+     "goal": "h : succ a = succ b ⊢ a = b",
+     "played": "apply succ_inj at h",
+     "moves": 6,
+     "lit": 2,
+     "good": 2,
+     "goodMoves": [
+      "apply succ_inj",
+      "apply succ_inj at h"
+     ],
+     "allMoves": [
+      "apply succ_inj",
+      "apply succ_inj at h",
+      "rw [← add_one] at h",
+      "rw [← one_add] at h",
+      "induction a",
+      "induction b"
+     ]
+    },
+    {
+     "goal": "h : a = b ⊢ a = b",
+     "played": "exact h",
+     "moves": 7,
+     "lit": 3,
+     "good": 2,
+     "goodMoves": [
+      "exact h",
+      "apply h"
+     ],
+     "allMoves": [
+      "exact h",
+      "apply h",
+      "apply succ_inj",
+      "rw [h]",
+      "rw [← h]",
+      "induction a",
+      "induction b"
+     ]
+    }
+   ],
+   "bots": {
+    "first": {
+     "verdict": "within par",
+     "played": [
+      "apply succ_inj",
+      "exact h"
+     ]
+    },
+    "last": {
+     "verdict": "gave up",
+     "played": [
+      "apply succ_inj at h",
+      "apply succ_inj",
+      "apply succ_inj",
+      "apply succ_inj",
+      "apply succ_inj"
+     ]
+    }
+   },
+   "tidy": {
+    "slots": 3,
+    "tried": 5902,
+    "closes": []
+   }
+  },
+  {
+   "id": "implication.sub_one",
+   "name": "연습: 양쪽에서 1 덜기",
+   "kind": "practice",
+   "par": 4,
+   "start": "h : a + 1 = b + 1 ⊢ a = b",
+   "positions": 5726,
+   "searchSeconds": 102.4,
+   "min": 4,
+   "shortest": [
+    "apply succ_inj",
+    "rw [add_one] at h",
+    "rw [add_one] at h",
+    "exact h"
+   ],
+   "shortestCount": 13,
+   "steps": [
+    {
+     "goal": "h : a + 1 = b + 1 ⊢ a = b",
+     "played": "rw [add_one] at h",
+     "moves": 7,
+     "lit": 4,
+     "good": 2,
+     "goodMoves": [
+      "apply succ_inj",
+      "rw [add_one] at h"
+     ],
+     "allMoves": [
+      "apply succ_inj",
+      "rw [one_eq_succ_zero] at h",
+      "rw [add_one] at h",
+      "rw [add_comm] at h",
+      "rw [← add_comm] at h",
+      "induction a",
+      "induction b"
+     ]
+    },
+    {
+     "goal": "h : succ a = b + 1 ⊢ a = b",
+     "played": "rw [add_one] at h",
+     "moves": 9,
+     "lit": 4,
+     "good": 2,
+     "goodMoves": [
+      "apply succ_inj",
+      "rw [add_one] at h"
+     ],
+     "allMoves": [
+      "apply succ_inj",
+      "rw [one_eq_succ_zero] at h",
+      "rw [add_one] at h",
+      "rw [add_comm] at h",
+      "rw [← add_one] at h",
+      "rw [← one_add] at h",
+      "rw [← add_comm] at h",
+      "induction a",
+      "induction b"
+     ]
+    },
+    {
+     "goal": "h : succ a = succ b ⊢ a = b",
+     "played": "apply succ_inj at h",
+     "moves": 6,
+     "lit": 2,
+     "good": 2,
+     "goodMoves": [
+      "apply succ_inj",
+      "apply succ_inj at h"
+     ],
+     "allMoves": [
+      "apply succ_inj",
+      "apply succ_inj at h",
+      "rw [← add_one] at h",
+      "rw [← one_add] at h",
+      "induction a",
+      "induction b"
+     ]
+    },
+    {
+     "goal": "h : a = b ⊢ a = b",
+     "played": "exact h",
+     "moves": 7,
+     "lit": 3,
+     "good": 2,
+     "goodMoves": [
+      "exact h",
+      "apply h"
+     ],
+     "allMoves": [
+      "exact h",
+      "apply h",
+      "apply succ_inj",
+      "rw [h]",
+      "rw [← h]",
+      "induction a",
+      "induction b"
+     ]
+    }
+   ],
+   "bots": {
+    "first": {
+     "verdict": "gave up",
+     "played": [
+      "apply succ_inj",
+      "apply succ_inj",
+      "apply succ_inj",
+      "apply succ_inj",
+      "apply succ_inj",
+      "apply succ_inj",
+      "apply succ_inj"
+     ]
+    },
+    "last": {
+     "verdict": "gave up",
+     "played": [
+      "rw [add_comm] at h",
+      "rw [add_comm] at h",
+      "rw [add_comm] at h",
+      "rw [add_comm] at h",
+      "rw [add_comm] at h",
+      "rw [add_comm] at h",
+      "rw [add_comm] at h"
+     ]
+    }
+   },
+   "tidy": {
+    "slots": 3,
+    "tried": 11804,
+    "closes": []
+   }
+  },
+  {
+   "id": "implication.5",
+   "name": "방정식 풀기",
+   "kind": "theorem",
+   "par": 4,
+   "start": "h : x + 1 = 2 ⊢ x = 1",
+   "positions": 4805,
+   "searchSeconds": 69.0,
+   "min": 4,
+   "shortest": [
+    "apply succ_inj",
+    "rw [two_eq_succ_one] at h",
+    "rw [add_one] at h",
+    "exact h"
+   ],
+   "shortestCount": 38,
+   "steps": [
+    {
+     "goal": "h : x + 1 = 2 ⊢ x = 1",
+     "played": "rw [two_eq_succ_one] at h",
+     "moves": 8,
+     "lit": 6,
+     "good": 3,
+     "goodMoves": [
+      "apply succ_inj",
+      "rw [two_eq_succ_one] at h",
+      "rw [add_one] at h"
+     ],
+     "allMoves": [
+      "apply succ_inj",
+      "rw [one_eq_succ_zero] at h",
+      "rw [two_eq_succ_one] at h",
+      "rw [add_one] at h",
+      "rw [add_comm] at h",
+      "rw [← add_comm] at h",
+      "rw [one_eq_succ_zero]",
+      "induction x"
+     ]
+    },
+    {
+     "goal": "h : x + 1 = succ 1 ⊢ x = 1",
+     "played": "rw [add_one] at h",
+     "moves": 10,
+     "lit": 5,
+     "good": 2,
+     "goodMoves": [
+      "apply succ_inj",
+      "rw [add_one] at h"
+     ],
+     "allMoves": [
+      "apply succ_inj",
+      "rw [one_eq_succ_zero] at h",
+      "rw [add_one] at h",
+      "rw [add_comm] at h",
+      "rw [← two_eq_succ_one] at h",
+      "rw [← add_one] at h",
+      "rw [← one_add] at h",
+      "rw [← add_comm] at h",
+      "rw [one_eq_succ_zero]",
+      "induction x"
+     ]
+    },
+    {
+     "goal": "h : succ x = succ 1 ⊢ x = 1",
+     "played": "apply succ_inj at h",
+     "moves": 8,
+     "lit": 4,
+     "good": 2,
+     "goodMoves": [
+      "apply succ_inj",
+      "apply succ_inj at h"
+     ],
+     "allMoves": [
+      "apply succ_inj",
+      "apply succ_inj at h",
+      "rw [one_eq_succ_zero] at h",
+      "rw [← two_eq_succ_one] at h",
+      "rw [← add_one] at h",
+      "rw [← one_add] at h",
+      "rw [one_eq_succ_zero]",
+      "induction x"
+     ]
+    },
+    {
+     "goal": "h : x = 1 ⊢ x = 1",
+     "played": "exact h",
+     "moves": 8,
+     "lit": 5,
+     "good": 2,
+     "goodMoves": [
+      "exact h",
+      "apply h"
+     ],
+     "allMoves": [
+      "exact h",
+      "apply h",
+      "apply succ_inj",
+      "rw [one_eq_succ_zero] at h",
+      "rw [one_eq_succ_zero]",
+      "rw [h]",
+      "rw [← h]",
+      "induction x"
+     ]
+    }
+   ],
+   "bots": {
+    "first": {
+     "verdict": "gave up",
+     "played": [
+      "rw [one_eq_succ_zero]",
+      "apply succ_inj",
+      "apply succ_inj",
+      "apply succ_inj",
+      "apply succ_inj",
+      "apply succ_inj",
+      "apply succ_inj"
+     ]
+    },
+    "last": {
+     "verdict": "gave up",
+     "played": [
+      "rw [add_comm] at h",
+      "rw [add_comm] at h",
+      "rw [add_comm] at h",
+      "rw [add_comm] at h",
+      "rw [add_comm] at h",
+      "rw [add_comm] at h",
+      "rw [add_comm] at h"
+     ]
+    }
+   },
+   "tidy": {
+    "slots": 3,
+    "tried": 11804,
+    "closes": []
+   }
+  },
+  {
+   "id": "implication.6",
+   "name": "숲길",
+   "kind": "theorem",
+   "par": 3,
+   "start": "h1 : a = 0 → b = 0, h2 : b = 0 → c = 0, h : a = 0 ⊢ c = 0",
+   "positions": 14037,
+   "searchSeconds": 213.4,
+   "min": 3,
+   "shortest": [
+    "apply h2",
+    "apply h1",
+    "exact h"
+   ],
+   "shortestCount": 8,
+   "steps": [
+    {
+     "goal": "h1 : a = 0 → b = 0, h2 : b = 0 → c = 0, h : a = 0 ⊢ c = 0",
+     "played": "apply h1 at h",
+     "moves": 26,
+     "lit": 5,
+     "good": 2,
+     "goodMoves": [
+      "apply h2",
+      "apply h1 at h"
+     ],
+     "allMoves": [
+      "apply h2",
+      "apply succ_inj",
+      "apply h1 at h",
+      "rw [h] at h1",
+      "rw [← mul_zero] at h1",
+      "rw [← zero_mul] at h1",
+      "rw [← h2] at h1",
+      "rw [← h] at h1",
+      "rw [h1] at h2",
+      "rw [← mul_zero] at h2",
+      "rw [← zero_mul] at h2",
+      "rw [← h1] at h2",
+      "rw [← h] at h2",
+      "rw [← mul_zero] at h",
+      "rw [← zero_mul] at h",
+      "rw [← h1] at h",
+      "rw [← h2] at h",
+      "rw [h2]",
+      "rw [← mul_zero]",
+      "rw [← zero_mul]",
+      "rw [← h1]",
+      "rw [← h2]",
+      "rw [← h]",
+      "induction a",
+      "induction b",
+      "induction c"
+     ]
+    },
+    {
+     "goal": "h1 : a = 0 → b = 0, h2 : b = 0 → c = 0, h : b = 0 ⊢ c = 0",
+     "played": "apply h2 at h",
+     "moves": 28,
+     "lit": 7,
+     "good": 2,
+     "goodMoves": [
+      "apply h2",
+      "apply h2 at h"
+     ],
+     "allMoves": [
+      "apply h2",
+      "apply succ_inj",
+      "apply h2 at h",
+      "rw [h] at h1",
+      "rw [← mul_zero] at h1",
+      "rw [← zero_mul] at h1",
+      "rw [← h2] at h1",
+      "rw [← h] at h1",
+      "rw [h1] at h2",
+      "rw [h] at h2",
+      "rw [← mul_zero] at h2",
+      "rw [← zero_mul] at h2",
+      "rw [← h1] at h2",
+      "rw [← h] at h2",
+      "rw [h1] at h",
+      "rw [← mul_zero] at h",
+      "rw [← zero_mul] at h",
+      "rw [← h1] at h",
+      "rw [← h2] at h",
+      "rw [h2]",
+      "rw [← mul_zero]",
+      "rw [← zero_mul]",
+      "rw [← h1]",
+      "rw [← h2]",
+      "rw [← h]",
+      "induction a",
+      "induction b",
+      "induction c"
+     ]
+    },
+    {
+     "goal": "h1 : a = 0 → b = 0, h2 : b = 0 → c = 0, h : c = 0 ⊢ c = 0",
+     "played": "exact h",
+     "moves": 29,
+     "lit": 7,
+     "good": 2,
+     "goodMoves": [
+      "exact h",
+      "apply h"
+     ],
+     "allMoves": [
+      "exact h",
+      "apply h2",
+      "apply h",
+      "apply succ_inj",
+      "rw [← mul_zero] at h1",
+      "rw [← zero_mul] at h1",
+      "rw [← h2] at h1",
+      "rw [← h] at h1",
+      "rw [h1] at h2",
+      "rw [h] at h2",
+      "rw [← mul_zero] at h2",
+      "rw [← zero_mul] at h2",
+      "rw [← h1] at h2",
+      "rw [← h] at h2",
+      "rw [h2] at h",
+      "rw [← mul_zero] at h",
+      "rw [← zero_mul] at h",
+      "rw [← h1] at h",
+      "rw [← h2] at h",
+      "rw [h2]",
+      "rw [h]",
+      "rw [← mul_zero]",
+      "rw [← zero_mul]",
+      "rw [← h1]",
+      "rw [← h2]",
+      "rw [← h]",
+      "induction a",
+      "induction b",
+      "induction c"
+     ]
+    }
+   ],
+   "bots": {
+    "first": {
+     "verdict": "within par",
+     "played": [
+      "apply h2",
+      "apply h1",
+      "exact h"
+     ]
+    },
+    "last": {
+     "verdict": "gave up",
+     "played": [
+      "rw [h1] at h2",
+      "rw [h] at h1",
+      "apply succ_inj",
+      "apply succ_inj",
+      "apply succ_inj",
+      "apply succ_inj"
+     ]
+    }
+   },
+   "tidy": {
+    "slots": 3,
+    "tried": 8853,
+    "closes": []
+   }
+  },
+  {
+   "id": "implication.7",
+   "name": "막다른 길",
+   "kind": "theorem",
+   "par": 3,
+   "start": "h1 : a = 0 → b = 0, h2 : a = 0 → c = 0, h3 : c = 0 → d = 0, h : a = 0 ⊢ d = 0",
+   "positions": 39733,
+   "searchSeconds": 614.0,
+   "min": 3,
+   "shortest": [
+    "apply h3",
+    "apply h2",
+    "exact h"
+   ],
+   "shortestCount": 8,
+   "steps": [
+    {
+     "goal": "h1 : a = 0 → b = 0, h2 : a = 0 → c = 0, h3 : c = 0 → d = 0, h : a = 0 ⊢ d = 0",
+     "played": "apply h3",
+     "moves": 38,
+     "lit": 7,
+     "good": 2,
+     "goodMoves": [
+      "apply h3",
+      "apply h2 at h"
+     ],
+     "allMoves": [
+      "apply h3",
+      "apply succ_inj",
+      "apply h1 at h",
+      "apply h2 at h",
+      "rw [h] at h1",
+      "rw [← mul_zero] at h1",
+      "rw [← zero_mul] at h1",
+      "rw [← h2] at h1",
+      "rw [← h3] at h1",
+      "rw [← h] at h1",
+      "rw [h] at h2",
+      "rw [← mul_zero] at h2",
+      "rw [← zero_mul] at h2",
+      "rw [← h1] at h2",
+      "rw [← h3] at h2",
+      "rw [← h] at h2",
+      "rw [h2] at h3",
+      "rw [← mul_zero] at h3",
+      "rw [← zero_mul] at h3",
+      "rw [← h1] at h3",
+      "rw [← h2] at h3",
+      "rw [← h] at h3",
+      "rw [← mul_zero] at h",
+      "rw [← zero_mul] at h",
+      "rw [← h1] at h",
+      "rw [← h2] at h",
+      "rw [← h3] at h",
+      "rw [h3]",
+      "rw [← mul_zero]",
+      "rw [← zero_mul]",
+      "rw [← h1]",
+      "rw [← h2]",
+      "rw [← h3]",
+      "rw [← h]",
+      "induction a",
+      "induction b",
+      "induction c",
+      "induction d"
+     ]
+    },
+    {
+     "goal": "h1 : a = 0 → b = 0, h2 : a = 0 → c = 0, h3 : c = 0 → d = 0, h : a = 0 ⊢ c = 0",
+     "played": "apply h2",
+     "moves": 38,
+     "lit": 7,
+     "good": 2,
+     "goodMoves": [
+      "apply h2",
+      "apply h2 at h"
+     ],
+     "allMoves": [
+      "apply h2",
+      "apply succ_inj",
+      "apply h1 at h",
+      "apply h2 at h",
+      "rw [h] at h1",
+      "rw [← mul_zero] at h1",
+      "rw [← zero_mul] at h1",
+      "rw [← h2] at h1",
+      "rw [← h3] at h1",
+      "rw [← h] at h1",
+      "rw [h] at h2",
+      "rw [← mul_zero] at h2",
+      "rw [← zero_mul] at h2",
+      "rw [← h1] at h2",
+      "rw [← h3] at h2",
+      "rw [← h] at h2",
+      "rw [h2] at h3",
+      "rw [← mul_zero] at h3",
+      "rw [← zero_mul] at h3",
+      "rw [← h1] at h3",
+      "rw [← h2] at h3",
+      "rw [← h] at h3",
+      "rw [← mul_zero] at h",
+      "rw [← zero_mul] at h",
+      "rw [← h1] at h",
+      "rw [← h2] at h",
+      "rw [← h3] at h",
+      "rw [h2]",
+      "rw [← mul_zero]",
+      "rw [← zero_mul]",
+      "rw [← h1]",
+      "rw [← h2]",
+      "rw [← h3]",
+      "rw [← h]",
+      "induction a",
+      "induction b",
+      "induction c",
+      "induction d"
+     ]
+    },
+    {
+     "goal": "h1 : a = 0 → b = 0, h2 : a = 0 → c = 0, h3 : c = 0 → d = 0, h : a = 0 ⊢ a = 0",
+     "played": "exact h",
+     "moves": 39,
+     "lit": 8,
+     "good": 2,
+     "goodMoves": [
+      "exact h",
+      "apply h"
+     ],
+     "allMoves": [
+      "exact h",
+      "apply h",
+      "apply succ_inj",
+      "apply h1 at h",
+      "apply h2 at h",
+      "rw [h] at h1",
+      "rw [← mul_zero] at h1",
+      "rw [← zero_mul] at h1",
+      "rw [← h2] at h1",
+      "rw [← h3] at h1",
+      "rw [← h] at h1",
+      "rw [h] at h2",
+      "rw [← mul_zero] at h2",
+      "rw [← zero_mul] at h2",
+      "rw [← h1] at h2",
+      "rw [← h3] at h2",
+      "rw [← h] at h2",
+      "rw [h2] at h3",
+      "rw [← mul_zero] at h3",
+      "rw [← zero_mul] at h3",
+      "rw [← h1] at h3",
+      "rw [← h2] at h3",
+      "rw [← h] at h3",
+      "rw [← mul_zero] at h",
+      "rw [← zero_mul] at h",
+      "rw [← h1] at h",
+      "rw [← h2] at h",
+      "rw [← h3] at h",
+      "rw [h]",
+      "rw [← mul_zero]",
+      "rw [← zero_mul]",
+      "rw [← h1]",
+      "rw [← h2]",
+      "rw [← h3]",
+      "rw [← h]",
+      "induction a",
+      "induction b",
+      "induction c",
+      "induction d"
+     ]
+    }
+   ],
+   "bots": {
+    "first": {
+     "verdict": "within par",
+     "played": [
+      "apply h3",
+      "apply h2",
+      "exact h"
+     ]
+    },
+    "last": {
+     "verdict": "gave up",
+     "played": [
+      "rw [h2] at h3",
+      "rw [h] at h2",
+      "rw [h] at h1",
+      "apply succ_inj",
+      "apply succ_inj",
+      "apply succ_inj"
+     ]
+    }
+   },
+   "tidy": {
+    "slots": 3,
+    "tried": 8853,
+    "closes": []
+   }
+  },
+  {
+   "id": "implication.8",
+   "name": "0은 1이 아니다",
+   "kind": "theorem",
+   "par": 4,
+   "start": "⊢ 0 ≠ 1",
+   "positions": 2273,
+   "searchSeconds": 17.7,
+   "min": 2,
+   "shortest": [
+    "rw [one_eq_succ_zero]",
+    "apply zero_ne_succ"
+   ],
+   "shortestCount": 1,
+   "steps": [
+    {
+     "goal": "⊢ 0 ≠ 1",
+     "played": "intro",
+     "moves": 4,
+     "lit": 2,
+     "good": 4,
+     "goodMoves": [
+      "intro",
+      "rw [one_eq_succ_zero]",
+      "rw [← mul_zero]",
+      "rw [← zero_mul]"
+     ],
+     "allMoves": [
+      "intro",
+      "rw [one_eq_succ_zero]",
+      "rw [← mul_zero]",
+      "rw [← zero_mul]"
+     ]
+    },
+    {
+     "goal": "h : 0 = 1 ⊢ False",
+     "played": "rw [one_eq_succ_zero] at h",
+     "moves": 3,
+     "lit": 1,
+     "good": 1,
+     "goodMoves": [
+      "rw [one_eq_succ_zero] at h"
+     ],
+     "allMoves": [
+      "rw [one_eq_succ_zero] at h",
+      "rw [← mul_zero] at h",
+      "rw [← zero_mul] at h"
+     ]
+    },
+    {
+     "goal": "h : 0 = succ 0 ⊢ False",
+     "played": "apply zero_ne_succ at h",
+     "moves": 6,
+     "lit": 1,
+     "good": 1,
+     "goodMoves": [
+      "apply zero_ne_succ at h"
+     ],
+     "allMoves": [
+      "apply zero_ne_succ at h",
+      "rw [← one_eq_succ_zero] at h",
+      "rw [← add_one] at h",
+      "rw [← one_add] at h",
+      "rw [← mul_zero] at h",
+      "rw [← zero_mul] at h"
+     ]
+    },
+    {
+     "goal": "h : False ⊢ False",
+     "played": "exact h",
+     "moves": 2,
+     "lit": 2,
+     "good": 2,
+     "goodMoves": [
+      "exact h",
+      "apply h"
+     ],
+     "allMoves": [
+      "exact h",
+      "apply h"
+     ]
+    }
+   ],
+   "bots": {
+    "first": {
+     "verdict": "within par",
+     "played": [
+      "rw [one_eq_succ_zero]",
+      "intro",
+      "apply zero_ne_succ at h",
+      "exact h"
+     ]
+    },
+    "last": {
+     "verdict": "within par",
+     "played": [
+      "intro",
+      "rw [one_eq_succ_zero] at h",
+      "apply zero_ne_succ at h",
+      "apply h"
+     ]
+    }
+   },
+   "tidy": {
+    "slots": 3,
+    "tried": 11804,
+    "closes": []
+   }
+  },
+  {
+   "id": "implication.9",
+   "name": "보스: 자기 다음 수와는 다르다",
+   "kind": "boss",
+   "par": 6,
+   "start": "⊢ a ≠ succ a",
+   "positions": 42691,
+   "searchSeconds": 798.0,
+   "min": 6,
+   "shortest": [
+    "induction a",
+    "apply zero_ne_succ",
+    "intro",
+    "apply succ_inj at h",
+    "apply ih at h",
+    "exact h"
+   ],
+   "shortestCount": 2,
+   "steps": [
+    {
+     "goal": "⊢ a ≠ succ a",
+     "played": "induction a",
+     "moves": 4,
+     "lit": 1,
+     "good": 1,
+     "goodMoves": [
+      "induction a"
+     ],
+     "allMoves": [
+      "intro",
+      "rw [← add_one]",
+      "rw [← one_add]",
+      "induction a"
+     ]
+    },
+    {
+     "goal": "⊢ 0 ≠ succ 0",
+     "played": "apply zero_ne_succ",
+     "moves": 7,
+     "lit": 2,
+     "good": 1,
+     "goodMoves": [
+      "apply zero_ne_succ"
+     ],
+     "allMoves": [
+      "intro",
+      "apply zero_ne_succ",
+      "rw [← one_eq_succ_zero]",
+      "rw [← add_one]",
+      "rw [← one_add]",
+      "rw [← mul_zero]",
+      "rw [← zero_mul]"
+     ]
+    },
+    {
+     "goal": "ih : k ≠ succ k ⊢ succ k ≠ succ (succ k)",
+     "played": "intro",
+     "moves": 6,
+     "lit": 1,
+     "good": 1,
+     "goodMoves": [
+      "intro"
+     ],
+     "allMoves": [
+      "intro",
+      "rw [← add_one] at ih",
+      "rw [← one_add] at ih",
+      "rw [← add_one]",
+      "rw [← one_add]",
+      "induction k"
+     ]
+    },
+    {
+     "goal": "ih : k ≠ succ k, h : succ k = succ (succ k) ⊢ False",
+     "played": "apply succ_inj at h",
+     "moves": 7,
+     "lit": 2,
+     "good": 1,
+     "goodMoves": [
+      "apply succ_inj at h"
+     ],
+     "allMoves": [
+      "apply succ_inj at h",
+      "rw [h] at ih",
+      "rw [← add_one] at ih",
+      "rw [← one_add] at ih",
+      "rw [← add_one] at h",
+      "rw [← one_add] at h",
+      "induction k"
+     ]
+    },
+    {
+     "goal": "ih : k ≠ succ k, h : k = succ k ⊢ False",
+     "played": "apply ih at h",
+     "moves": 8,
+     "lit": 2,
+     "good": 1,
+     "goodMoves": [
+      "apply ih at h"
+     ],
+     "allMoves": [
+      "apply ih at h",
+      "rw [h] at ih",
+      "rw [← add_one] at ih",
+      "rw [← one_add] at ih",
+      "rw [← h] at ih",
+      "rw [← add_one] at h",
+      "rw [← one_add] at h",
+      "induction k"
+     ]
+    },
+    {
+     "goal": "ih : k ≠ succ k, h : False ⊢ False",
+     "played": "exact h",
+     "moves": 5,
+     "lit": 2,
+     "good": 2,
+     "goodMoves": [
+      "exact h",
+      "apply h"
+     ],
+     "allMoves": [
+      "exact h",
+      "apply h",
+      "rw [← add_one] at ih",
+      "rw [← one_add] at ih",
+      "induction k"
+     ]
+    }
+   ],
+   "bots": {
+    "first": {
+     "verdict": "over par",
+     "played": [
+      "intro",
+      "induction a",
+      "apply zero_ne_succ at h",
+      "exact h",
+      "apply ih",
+      "apply succ_inj",
+      "exact h"
+     ]
+    },
+    "last": {
+     "verdict": "gave up",
+     "played": [
+      "intro",
+      "induction a",
+      "apply zero_ne_succ at h",
+      "apply h",
+      "rw [h] at ih",
+      "rw [h] at ih",
+      "rw [h] at ih",
+      "rw [h] at ih",
+      "rw [h] at ih"
+     ]
+    }
+   },
+   "tidy": {
+    "slots": 3,
+    "tried": 17706,
+    "closes": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "P0 start": [],
+ "P1 gather left": ["rw [← mul_pow]"],
+ "P2a gather left, fold left": ["rw [← mul_pow]", "rw [← pow_mul]"],
+ "P2b gather both": ["rw [← mul_pow]", "rw [← mul_pow]"],
+ "P3a model up to the flip": ["rw [← mul_pow]", "rw [← pow_mul]", "rw [mul_comm m n]"],
+ "P3b gather both, fold left": ["rw [← mul_pow]", "rw [← mul_pow]", "rw [← pow_mul]"],
+ "P3c gather both, fold right": ["rw [← mul_pow]", "rw [← mul_pow]", "rw [← pow_mul (a * b) n m]"],
+ "P4a model up to the last unfold": ["rw [← mul_pow]", "rw [← pow_mul]", "rw [mul_comm m n]", "rw [pow_mul]"],
+ "P4b gather both, fold both": ["rw [← mul_pow]", "rw [← mul_pow]", "rw [← pow_mul]", "rw [← pow_mul]"],
+ "N1 naive: split first": ["rw [mul_pow]"],
+ "N2 naive: split both": ["rw [mul_pow]", "rw [mul_pow]"]
+}

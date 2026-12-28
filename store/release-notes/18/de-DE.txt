@@ -1,0 +1,5 @@
+Gleichungsgarten gibt es jetzt auf Deutsch.
+- Neue Sprachen: Deutsch, Französisch, Portugiesisch (Brasilien), Russisch, Indonesisch.
+- Die Einstellungen beginnen jetzt mit der Option Sprache, damit du die Sprache der App selbst wählen kannst.
+- Wird die Sprache deines Handys nicht unterstützt, erscheint die App jetzt auf Englisch (früher auf Koreanisch).
+- Ein Einfrieren behoben, das Musik und Soundeffekte auslösen konnten.

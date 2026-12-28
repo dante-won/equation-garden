@@ -1,0 +1,4 @@
+Textos mais claros em todo o app.
+- As dicas, as descrições das cartas e as mensagens agora têm um estilo mais preciso e objetivo, como em um livro de matemática.
+- Os textos em coreano e em inglês foram revisados por completo.
+- As fases, as soluções e o seu progresso continuam iguais.

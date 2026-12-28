@@ -1,0 +1,29 @@
+{"constants":0,"event":"ready","lean":"4.33.0","us":0}
+{"cmd":"start","contentVersion":"<contentVersion>","customTheorems":[],"id":0}
+{"contentVersion":"<contentVersion>","failedTheorems":[],"id":0,"lean":"4.33.0","ok":true,"protocol":1,"us":0}
+{"cards":["Grp.mul_assoc","Grp.mul_inv","Grp.mul_one","Grp.mul_inv_cancel_right","Grp.inv_mul","Grp.one_mul","Grp.inv_mul_cancel_left","Grp.mul_left_cancel","Grp.mul_right_cancel","Grp.one_unique","Grp.inv_unique","Grp.inv_inv","Grp.inv_one","Grp.mul_inv_rev","Grp.mul_eq_one_comm","Grp.inv_inj","Grp.map_mul"],"cmd":"openLevel","id":1,"tactics":["rfl","rw","nth_rw","exact","at","intro","apply","contradiction","cases","set","have","use"],"theorem":"Grp.eq_one_of_mul_self","tidy":[]}
+{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":["a"]},"hyps":[{"name":"a","type":"G"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"a","var":"a"}],"op":"*","path":[0],"str":"a * a"},{"path":[1],"str":"a","var":"a"}],"op":"=","path":[],"str":"a * a = a"},"type":"a * a = a"}],"set":[],"target":"a = 1","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"a = 1"}}],"id":1,"ok":true,"stateId":0,"us":0}
+{"cmd":"runTactic","id":2,"stateId":0,"tactic":"rw ["}
+{"error":{"kind":"parse","message":"<garden>:1:4: unexpected end of input; expected ']'","pos":4},"id":2,"ok":false,"us":0}
+{"cmd":"runTactic","id":3,"stateId":0,"tactic":"decide"}
+{"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `decide` 를 쓸 수 없습니다","name":"decide","pos":0},"id":3,"ok":false,"us":0}
+{"cmd":"runTactic","id":4,"stateId":0,"tactic":"rw [add_zeroo]"}
+{"error":{"kind":"unknown_name","message":"Unknown identifier `add_zeroo`","name":"add_zeroo","pos":4},"id":4,"ok":false,"us":0}
+{"cmd":"runTactic","id":5,"stateId":0,"tactic":"rw [one_eq_succ_zero]"}
+{"error":{"kind":"unknown_name","message":"Unknown identifier `one_eq_succ_zero`","name":"one_eq_succ_zero","pos":4},"id":5,"ok":false,"us":0}
+{"cmd":"runTactic","id":6,"stateId":0,"tactic":"rw [← map_mul]"}
+{"error":{"kind":"rewrite_no_match","message":"Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  Grp.f ?a * Grp.f ?b\nin the target expression\n  a = 1\n\na : Grp.G\nh : a * a = a\n⊢ a = 1","pos":4},"id":6,"ok":false,"us":0}
+{"cmd":"runTactic","id":7,"stateId":0,"tactic":"induction a"}
+{"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `induction` 를 쓸 수 없습니다","name":"induction","pos":0},"id":7,"ok":false,"us":0}
+{"cmd":"runTactic","id":8,"stateId":0,"tactic":"exact a"}
+{"error":{"kind":"mismatch","message":"Type mismatch\n  a\nhas type\n  Grp.G\nof sort `Type` but is expected to have type\n  a = 1\nof sort `Prop`","pos":0},"id":8,"ok":false,"us":0}
+{"cmd":"applicableCards","goal":0,"id":9,"stateId":0}
+{"cards":[],"id":9,"moves":["apply inv_inj","apply one_unique at h","rw [mul_eq_one_comm] at h"],"ok":true,"us":0}
+{"cmd":"runTactic","id":10,"stateId":0,"tactic":"apply one_unique at h"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":["a"]},"hyps":[{"name":"a","type":"G"},{"name":"h","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"a = 1"},"type":"a = 1"}],"set":[],"target":"a = 1","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"a = 1"}}],"id":10,"ok":true,"stateId":1,"us":0}
+{"cmd":"applicableCards","goal":0,"id":11,"stateId":1}
+{"cards":[],"id":11,"moves":["exact h","apply h","apply inv_inj"],"ok":true,"us":0}
+{"cmd":"runTactic","id":12,"stateId":1,"tactic":"exact h"}
+{"done":true,"goals":[],"id":12,"ok":true,"proofOk":true,"stateId":2,"us":0,"uses":["Grp.G","Eq","HMul.hMul","instHMul","Grp.instMul","Grp.one_unique"]}
+{"cmd":"release","id":13}
+{"id":13,"ok":true,"states":0,"us":0}

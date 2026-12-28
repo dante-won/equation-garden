@@ -1,0 +1,6 @@
+Des améliorations issues de nos parties et de nouveaux niveaux.
+- Donnez une catégorie (add, mul, ...) à vos théorèmes de la Serre : ils se rangent dans cet onglet de votre main.
+- Trois théorèmes célèbres dans Naturels+ : le rêve du débutant, l'inégalité de réarrangement et l'inégalité arithmético-géométrique (☠).
+- Après avoir choisi cases, toucher une carte d'hypothèse conserve cases.
+- Le niveau « sous-ensemble » explique maintenant intro.
+- Écoutez un morceau avant de le choisir.

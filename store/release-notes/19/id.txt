@@ -1,0 +1,4 @@
+Teks di seluruh aplikasi kini lebih jelas.
+- Petunjuk, deskripsi kartu, dan pesan kini memakai gaya yang lebih tepat dan lugas, seperti buku pelajaran matematika.
+- Teks bahasa Korea dan Inggris direvisi secara menyeluruh.
+- Level, solusi, dan progresmu tidak berubah.

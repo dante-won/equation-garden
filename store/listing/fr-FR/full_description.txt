@@ -1,0 +1,38 @@
+En 2022, une nouvelle preuve d'un lauréat de la médaille Fields a été vérifiée ligne par ligne par un programme appelé Lean. En 2024, une IA a rédigé en Lean ses solutions à des problèmes des Olympiades internationales de mathématiques. Ce même assistant de preuve, Lean 4, tourne dans ce jeu, sur ton téléphone.
+
+Jardin des équations transforme les preuves mathématiques en puzzle de cartes.
+
+Regarde le but au tableau, puis réécris-le pas à pas avec les cartes de ta main. Quand les deux côtés sont identiques, la preuve est terminée. Pas besoin d'être bon en maths. On part de 1 + 1 = 2 et on monte doucement.
+
+■ L'arbitre est un vrai vérificateur de preuves
+Chacun de tes coups est vérifié par Lean 4, directement sur ton téléphone. Lean (souvent écrit lean4) est un assistant de preuve que les mathématiciens utilisent pour s'assurer qu'une preuve est vraiment correcte. Chaque niveau que tu réussis ici est donc une vraie preuve, pas une imitation.
+
+■ Les théorèmes que tu prouves deviennent tes cartes
+Réussis un niveau et le théorème que tu viens de prouver arrive dans ta main sous forme de carte, prêt pour le niveau suivant. Tu commences avec quelques règles comme « ajouter 0 ne change rien » et tu construis tout le reste toi-même : la commutativité de l'addition, la distributivité, les règles des puissances.
+
+■ 3 arbres, 25 mondes, 384 niveaux
+· Introduction et Graine : la réécriture et les règles des nombres
+· Addition, Soustraction, Multiplication, Puissances : prouver des lois familières par récurrence
+· Forêt de l'implication et Simplification : « si … alors … » et la contradiction
+· Inégalités, Ordre, Moins et ordre : comparer des nombres et manier les inégalités
+· Arithmétique, Pair et impair, Cime : diviseurs et multiples, nombres pairs et impairs
+· L'arbre de l'Algèbre : Groupes, Sosies, Échange de places, Plus et moins, Anneaux, Développer et factoriser. Des inverses jusqu'au développement de parenthèses dans un anneau
+· L'arbre de la Logique : Et, Ou, Non, Vrai ou faux, Ensembles
+
+■ Conçu pour que les débutants ne restent pas bloqués
+· Les premiers niveaux montrent où toucher, une étape à la fois.
+· Les mots nouveaux comme tactique, hypothèse et récurrence sont expliqués à leur première apparition.
+· Bloqué ? Il y a trois niveaux d'indices. Réussis un niveau sans indice pour gagner une étoile.
+· Un coup incorrect reçoit une explication simple de ce qui ne va pas.
+
+■ Quand tu es à l'aise
+· Saisis les tactiques toi-même.
+· Équipe tes théorèmes préférés dans Ranger pour simplifier une expression d'un seul coup.
+· Cherche des preuves plus courtes dans les niveaux de défi.
+
+■ Calme et hors ligne
+Tout fonctionne sur ton téléphone, sans connexion internet. Aucun compte n'est nécessaire, et ta progression n'est enregistrée que sur ton appareil.
+
+Disponible en English, 한국어, 日本語, 简体中文, Español, Deutsch, Français, Português, Русский, Bahasa Indonesia.
+
+Cette application inclut Lean 4, un vérificateur de preuves open source (lean-lang.org). Jardin des équations n'est ni affilié au projet Lean ni approuvé par lui.

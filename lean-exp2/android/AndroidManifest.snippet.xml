@@ -1,0 +1,7 @@
+<!-- app/src/main/AndroidManifest.xml 의 <application> 안, MainActivity 아래에 추가.
+     exported="true" 는 adb 로 바로 띄우기 위한 것이다:
+       adb shell am start -n org.comseung.mylean/.GardenExpActivity -->
+<activity
+    android:name=".GardenExpActivity"
+    android:exported="true"
+    android:label="실험 2: 상주 Lean" />

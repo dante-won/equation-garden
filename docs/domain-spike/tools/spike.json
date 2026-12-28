@@ -1,0 +1,8863 @@
+[
+ {
+  "file": "Algebra.lean",
+  "world": "1 group",
+  "name": "zero_add",
+  "statement": "(a : α) : 0 + a = a",
+  "moves": [
+   [
+    "rw [add_comm]",
+    "rw"
+   ],
+   [
+    "rw [add_zero]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "0 + a = a",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a + 0 = a",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a = a",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 3,
+  "kinds": {
+   "rw": 2,
+   "rfl": 1
+  },
+  "widestTarget": 9,
+  "widestTargetText": "0 + a = a",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "0 + a = a",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 group",
+  "name": "neg_add",
+  "statement": "(a : α) : -a + a = 0",
+  "moves": [
+   [
+    "rw [add_comm]",
+    "rw"
+   ],
+   [
+    "rw [add_neg]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "-a + a = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a + -a = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "0 = 0",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 3,
+  "kinds": {
+   "rw": 2,
+   "rfl": 1
+  },
+  "widestTarget": 10,
+  "widestTargetText": "-a + a = 0",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "-a + a = 0",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 group",
+  "name": "add_left_cancel",
+  "statement": "{a b c : α} (h : a + b = a + c) : b = c",
+  "moves": [
+   [
+    "rw [← zero_add b]",
+    "rw"
+   ],
+   [
+    "rw [← neg_add a]",
+    "rw"
+   ],
+   [
+    "rw [add_assoc]",
+    "rw"
+   ],
+   [
+    "rw [h]",
+    "rw"
+   ],
+   [
+    "rw [← add_assoc]",
+    "rw"
+   ],
+   [
+    "rw [neg_add]",
+    "rw"
+   ],
+   [
+    "rw [zero_add]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "b = c",
+    "hyps": [
+     "h : a + b = a + c"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 + b = c",
+    "hyps": [
+     "h : a + b = a + c"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "-a + a + b = c",
+    "hyps": [
+     "h : a + b = a + c"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "-a + (a + b) = c",
+    "hyps": [
+     "h : a + b = a + c"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "-a + (a + c) = c",
+    "hyps": [
+     "h : a + b = a + c"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "-a + a + c = c",
+    "hyps": [
+     "h : a + b = a + c"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 + c = c",
+    "hyps": [
+     "h : a + b = a + c"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "c = c",
+    "hyps": [
+     "h : a + b = a + c"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 8,
+  "kinds": {
+   "rw": 7,
+   "rfl": 1
+  },
+  "widestTarget": 16,
+  "widestTargetText": "-a + (a + b) = c",
+  "widestHyp": 17,
+  "maxHyps": 1,
+  "startTarget": "b = c",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 group",
+  "name": "eq_zero_of_add_self",
+  "statement": "{a : α} (h : a + a = a) : a = 0",
+  "moves": [
+   [
+    "nth_rw 3 [← add_zero a] at h",
+    "nth_rw"
+   ],
+   [
+    "apply add_left_cancel at h",
+    "apply at"
+   ],
+   [
+    "exact h",
+    "exact"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "a = 0",
+    "hyps": [
+     "h : a + a = a"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "a = 0",
+    "hyps": [
+     "h : a + a = a + 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "a = 0",
+    "hyps": [
+     "h : a = 0"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 3,
+  "kinds": {
+   "nth_rw": 1,
+   "apply at": 1,
+   "exact": 1
+  },
+  "widestTarget": 5,
+  "widestTargetText": "a = 0",
+  "widestHyp": 17,
+  "maxHyps": 1,
+  "startTarget": "a = 0",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 group",
+  "name": "neg_unique",
+  "statement": "{a b : α} (h : a + b = 0) : b = -a",
+  "moves": [
+   [
+    "rw [← add_neg a] at h",
+    "rw"
+   ],
+   [
+    "apply add_left_cancel at h",
+    "apply at"
+   ],
+   [
+    "exact h",
+    "exact"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "b = -a",
+    "hyps": [
+     "h : a + b = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "b = -a",
+    "hyps": [
+     "h : a + b = a + -a"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "b = -a",
+    "hyps": [
+     "h : b = -a"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 3,
+  "kinds": {
+   "rw": 1,
+   "apply at": 1,
+   "exact": 1
+  },
+  "widestTarget": 6,
+  "widestTargetText": "b = -a",
+  "widestHyp": 18,
+  "maxHyps": 1,
+  "startTarget": "b = -a",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 group",
+  "name": "zero_unique",
+  "statement": "{a b : α} (h : a + b = a) : b = 0",
+  "moves": [
+   [
+    "nth_rw 2 [← add_zero a] at h",
+    "nth_rw"
+   ],
+   [
+    "apply add_left_cancel at h",
+    "apply at"
+   ],
+   [
+    "exact h",
+    "exact"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "b = 0",
+    "hyps": [
+     "h : a + b = a"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "b = 0",
+    "hyps": [
+     "h : a + b = a + 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "b = 0",
+    "hyps": [
+     "h : b = 0"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 3,
+  "kinds": {
+   "nth_rw": 1,
+   "apply at": 1,
+   "exact": 1
+  },
+  "widestTarget": 5,
+  "widestTargetText": "b = 0",
+  "widestHyp": 17,
+  "maxHyps": 1,
+  "startTarget": "b = 0",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 group",
+  "name": "neg_neg",
+  "statement": "(a : α) : - -a = a",
+  "moves": [
+   [
+    "have h := neg_add a",
+    "have"
+   ],
+   [
+    "apply neg_unique at h",
+    "apply at"
+   ],
+   [
+    "rw [← h]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "- -a = a",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "- -a = a",
+    "hyps": [
+     "h : -a + a = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "- -a = a",
+    "hyps": [
+     "h : a = - -a"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "a = a",
+    "hyps": [
+     "h : a = - -a"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "have": 1,
+   "apply at": 1,
+   "rw": 1,
+   "rfl": 1
+  },
+  "widestTarget": 8,
+  "widestTargetText": "- -a = a",
+  "widestHyp": 14,
+  "maxHyps": 1,
+  "startTarget": "- -a = a",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 group",
+  "name": "sub_self",
+  "statement": "(a : α) : a - a = 0",
+  "moves": [
+   [
+    "rw [sub_eq]",
+    "rw"
+   ],
+   [
+    "rw [add_neg]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "a - a = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a + -a = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "0 = 0",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 3,
+  "kinds": {
+   "rw": 2,
+   "rfl": 1
+  },
+  "widestTarget": 10,
+  "widestTargetText": "a + -a = 0",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "a - a = 0",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 group",
+  "name": "eq_of_sub_eq_zero",
+  "statement": "{a b : α} (h : a - b = 0) : a = b",
+  "moves": [
+   [
+    "rw [← add_zero a]",
+    "rw"
+   ],
+   [
+    "rw [← neg_add b]",
+    "rw"
+   ],
+   [
+    "rw [← add_assoc]",
+    "rw"
+   ],
+   [
+    "rw [← sub_eq]",
+    "rw"
+   ],
+   [
+    "rw [h]",
+    "rw"
+   ],
+   [
+    "rw [zero_add]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "a = b",
+    "hyps": [
+     "h : a - b = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "a + 0 = b",
+    "hyps": [
+     "h : a - b = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "a + (-b + b) = b",
+    "hyps": [
+     "h : a - b = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "a + -b + b = b",
+    "hyps": [
+     "h : a - b = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "a - b + b = b",
+    "hyps": [
+     "h : a - b = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 + b = b",
+    "hyps": [
+     "h : a - b = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "b = b",
+    "hyps": [
+     "h : a - b = 0"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 7,
+  "kinds": {
+   "rw": 6,
+   "rfl": 1
+  },
+  "widestTarget": 16,
+  "widestTargetText": "a + (-b + b) = b",
+  "widestHyp": 13,
+  "maxHyps": 1,
+  "startTarget": "a = b",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 group",
+  "name": "add_left_comm",
+  "statement": "(a b c : α) : a + (b + c) = b + (a + c)",
+  "moves": [
+   [
+    "rw [← add_assoc]",
+    "rw"
+   ],
+   [
+    "rw [add_comm a b]",
+    "rw"
+   ],
+   [
+    "rw [add_assoc]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "a + (b + c) = b + (a + c)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a + b + c = b + (a + c)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "b + a + c = b + (a + c)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "b + (a + c) = b + (a + c)",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 25,
+  "widestTargetText": "a + (b + c) = b + (a + c)",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "a + (b + c) = b + (a + c)",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 group",
+  "name": "add_add_add_comm",
+  "statement": "(a b c d : α) : a + b + (c + d) = a + c + (b + d)",
+  "moves": [
+   [
+    "rw [add_assoc]",
+    "rw"
+   ],
+   [
+    "rw [add_assoc]",
+    "rw"
+   ],
+   [
+    "rw [add_left_comm b]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "a + b + (c + d) = a + c + (b + d)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a + (b + (c + d)) = a + c + (b + d)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a + (b + (c + d)) = a + (c + (b + d))",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a + (c + (b + d)) = a + (c + (b + d))",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 37,
+  "widestTargetText": "a + (b + (c + d)) = a + (c + (b + d))",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "a + b + (c + d) = a + c + (b + d)",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 group",
+  "name": "eq_sub_of_add_eq",
+  "statement": "{a b c : α} (h : a + b = c) : b = c - a",
+  "moves": [
+   [
+    "rw [← h]",
+    "rw"
+   ],
+   [
+    "rw [sub_eq]",
+    "rw"
+   ],
+   [
+    "rw [add_comm]",
+    "rw"
+   ],
+   [
+    "rw [← add_assoc]",
+    "rw"
+   ],
+   [
+    "rw [neg_add]",
+    "rw"
+   ],
+   [
+    "rw [zero_add]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "b = c - a",
+    "hyps": [
+     "h : a + b = c"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "b = a + b - a",
+    "hyps": [
+     "h : a + b = c"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "b = a + b + -a",
+    "hyps": [
+     "h : a + b = c"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "b = -a + (a + b)",
+    "hyps": [
+     "h : a + b = c"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "b = -a + a + b",
+    "hyps": [
+     "h : a + b = c"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "b = 0 + b",
+    "hyps": [
+     "h : a + b = c"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "b = b",
+    "hyps": [
+     "h : a + b = c"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 7,
+  "kinds": {
+   "rw": 6,
+   "rfl": 1
+  },
+  "widestTarget": 16,
+  "widestTargetText": "b = -a + (a + b)",
+  "widestHyp": 13,
+  "maxHyps": 1,
+  "startTarget": "b = c - a",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 group",
+  "name": "sub_zero",
+  "statement": "(a : α) : a - 0 = a",
+  "moves": [
+   [
+    "rw [← add_zero (a - 0)]",
+    "rw"
+   ],
+   [
+    "rw [sub_eq]",
+    "rw"
+   ],
+   [
+    "rw [add_assoc]",
+    "rw"
+   ],
+   [
+    "rw [neg_add]",
+    "rw"
+   ],
+   [
+    "rw [add_zero]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "a - 0 = a",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a - 0 + 0 = a",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a + -0 + 0 = a",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a + (-0 + 0) = a",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a + 0 = a",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a = a",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 6,
+  "kinds": {
+   "rw": 5,
+   "rfl": 1
+  },
+  "widestTarget": 16,
+  "widestTargetText": "a + (-0 + 0) = a",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "a - 0 = a",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 ring",
+  "name": "one_mul",
+  "statement": "(a : α) : 1 * a = a",
+  "moves": [
+   [
+    "rw [mul_comm]",
+    "rw"
+   ],
+   [
+    "rw [mul_one]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "1 * a = a",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * 1 = a",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a = a",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 3,
+  "kinds": {
+   "rw": 2,
+   "rfl": 1
+  },
+  "widestTarget": 9,
+  "widestTargetText": "1 * a = a",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "1 * a = a",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 ring",
+  "name": "add_mul",
+  "statement": "(a b c : α) : (a + b) * c = a * c + b * c",
+  "moves": [
+   [
+    "rw [mul_comm]",
+    "rw"
+   ],
+   [
+    "rw [mul_add]",
+    "rw"
+   ],
+   [
+    "rw [mul_comm c a]",
+    "rw"
+   ],
+   [
+    "rw [mul_comm c b]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "(a + b) * c = a * c + b * c",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "c * (a + b) = a * c + b * c",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "c * a + c * b = a * c + b * c",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * c + c * b = a * c + b * c",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * c + b * c = a * c + b * c",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "rw": 4,
+   "rfl": 1
+  },
+  "widestTarget": 29,
+  "widestTargetText": "c * a + c * b = a * c + b * c",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "(a + b) * c = a * c + b * c",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 ring",
+  "name": "mul_zero",
+  "statement": "(a : α) : a * 0 = 0",
+  "moves": [
+   [
+    "apply eq_zero_of_add_self",
+    "apply"
+   ],
+   [
+    "rw [← mul_add]",
+    "rw"
+   ],
+   [
+    "rw [add_zero]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "a * 0 = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * 0 + a * 0 = a * 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * (0 + 0) = a * 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * 0 = a * 0",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "apply": 1,
+   "rw": 2,
+   "rfl": 1
+  },
+  "widestTarget": 21,
+  "widestTargetText": "a * 0 + a * 0 = a * 0",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "a * 0 = 0",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 ring",
+  "name": "zero_mul",
+  "statement": "(a : α) : 0 * a = 0",
+  "moves": [
+   [
+    "rw [mul_comm]",
+    "rw"
+   ],
+   [
+    "rw [mul_zero]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "0 * a = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * 0 = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "0 = 0",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 3,
+  "kinds": {
+   "rw": 2,
+   "rfl": 1
+  },
+  "widestTarget": 9,
+  "widestTargetText": "0 * a = 0",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "0 * a = 0",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 ring",
+  "name": "mul_neg",
+  "statement": "(a b : α) : a * -b = -(a * b)",
+  "moves": [
+   [
+    "apply neg_unique",
+    "apply"
+   ],
+   [
+    "rw [← mul_add]",
+    "rw"
+   ],
+   [
+    "rw [add_neg]",
+    "rw"
+   ],
+   [
+    "rw [mul_zero]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "a * -b = -(a * b)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * b + a * -b = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * (b + -b) = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * 0 = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "0 = 0",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "apply": 1,
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 18,
+  "widestTargetText": "a * b + a * -b = 0",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "a * -b = -(a * b)",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 ring",
+  "name": "neg_mul",
+  "statement": "(a b : α) : -a * b = -(a * b)",
+  "moves": [
+   [
+    "rw [mul_comm]",
+    "rw"
+   ],
+   [
+    "rw [mul_neg]",
+    "rw"
+   ],
+   [
+    "rw [mul_comm]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "-a * b = -(a * b)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "b * -a = -(a * b)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "-(b * a) = -(a * b)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "-(a * b) = -(a * b)",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 19,
+  "widestTargetText": "-(b * a) = -(a * b)",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "-a * b = -(a * b)",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 ring",
+  "name": "two_mul",
+  "statement": "(a : α) : 2 * a = a + a",
+  "moves": [
+   [
+    "rw [two_eq]",
+    "rw"
+   ],
+   [
+    "rw [add_mul]",
+    "rw"
+   ],
+   [
+    "rw [one_mul]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "2 * a = a + a",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "(1 + 1) * a = a + a",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "1 * a + 1 * a = a + a",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a + a = a + a",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 21,
+  "widestTargetText": "1 * a + 1 * a = a + a",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "2 * a = a + a",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 ring",
+  "name": "mul_sub",
+  "statement": "(a b c : α) : a * (b - c) = a * b - a * c",
+  "moves": [
+   [
+    "rw [sub_eq]",
+    "rw"
+   ],
+   [
+    "rw [mul_add]",
+    "rw"
+   ],
+   [
+    "rw [mul_neg]",
+    "rw"
+   ],
+   [
+    "rw [← sub_eq]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "a * (b - c) = a * b - a * c",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * (b + -c) = a * b - a * c",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * b + a * -c = a * b - a * c",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * b + -(a * c) = a * b - a * c",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * b - a * c = a * b - a * c",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "rw": 4,
+   "rfl": 1
+  },
+  "widestTarget": 32,
+  "widestTargetText": "a * b + -(a * c) = a * b - a * c",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "a * (b - c) = a * b - a * c",
+  "complete": true
+ },
+ {
+  "file": "Algebra.lean",
+  "world": "1 ring",
+  "name": "neg_mul_neg",
+  "statement": "(a b : α) : -a * -b = a * b",
+  "moves": [
+   [
+    "rw [neg_mul]",
+    "rw"
+   ],
+   [
+    "rw [mul_neg]",
+    "rw"
+   ],
+   [
+    "rw [neg_neg]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "-a * -b = a * b",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "-(a * -b) = a * b",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "- -(a * b) = a * b",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * b = a * b",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 18,
+  "widestTargetText": "- -(a * b) = a * b",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "-a * -b = a * b",
+  "complete": true
+ },
+ {
+  "file": "Deriv.lean",
+  "world": "3a derivative rules",
+  "name": "D_sq",
+  "statement": ": D (X * X) = 2 * X",
+  "moves": [
+   [
+    "rw [D_mul]",
+    "rw"
+   ],
+   [
+    "rw [D_X]",
+    "rw"
+   ],
+   [
+    "rw [one_mul]",
+    "rw"
+   ],
+   [
+    "rw [mul_one]",
+    "rw"
+   ],
+   [
+    "rw [← two_mul]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "D (X * X) = 2 * X",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D X * X + X * D X = 2 * X",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "1 * X + X * 1 = 2 * X",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "X + X * 1 = 2 * X",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "X + X = 2 * X",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "2 * X = 2 * X",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 6,
+  "kinds": {
+   "rw": 5,
+   "rfl": 1
+  },
+  "widestTarget": 25,
+  "widestTargetText": "D X * X + X * D X = 2 * X",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "D (X * X) = 2 * X",
+  "complete": true
+ },
+ {
+  "file": "Deriv.lean",
+  "world": "3a derivative rules",
+  "name": "D_zero",
+  "statement": ": D (0 : F) = 0",
+  "moves": [
+   [
+    "apply eq_zero_of_add_self",
+    "apply"
+   ],
+   [
+    "rw [← D_add]",
+    "rw"
+   ],
+   [
+    "rw [add_zero]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "D 0 = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D 0 + D 0 = D 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D (0 + 0) = D 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D 0 = D 0",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "apply": 1,
+   "rw": 2,
+   "rfl": 1
+  },
+  "widestTarget": 15,
+  "widestTargetText": "D 0 + D 0 = D 0",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "D 0 = 0",
+  "complete": true
+ },
+ {
+  "file": "Deriv.lean",
+  "world": "3a derivative rules",
+  "name": "D_two",
+  "statement": ": D (2 : F) = 0",
+  "moves": [
+   [
+    "rw [two_eq]",
+    "rw"
+   ],
+   [
+    "rw [D_add]",
+    "rw"
+   ],
+   [
+    "rw [D_one]",
+    "rw"
+   ],
+   [
+    "rw [add_zero]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "D 2 = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D (1 + 1) = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D 1 + D 1 = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "0 + 0 = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "0 = 0",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "rw": 4,
+   "rfl": 1
+  },
+  "widestTarget": 13,
+  "widestTargetText": "D (1 + 1) = 0",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "D 2 = 0",
+  "complete": true
+ },
+ {
+  "file": "Deriv.lean",
+  "world": "3a derivative rules",
+  "name": "D_two_mul",
+  "statement": "(f : F) : D (2 * f) = 2 * D f",
+  "moves": [
+   [
+    "rw [D_mul]",
+    "rw"
+   ],
+   [
+    "rw [D_two]",
+    "rw"
+   ],
+   [
+    "rw [zero_mul]",
+    "rw"
+   ],
+   [
+    "rw [zero_add]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "D (2 * f) = 2 * D f",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D 2 * f + 2 * D f = 2 * D f",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "0 * f + 2 * D f = 2 * D f",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "0 + 2 * D f = 2 * D f",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "2 * D f = 2 * D f",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "rw": 4,
+   "rfl": 1
+  },
+  "widestTarget": 27,
+  "widestTargetText": "D 2 * f + 2 * D f = 2 * D f",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "D (2 * f) = 2 * D f",
+  "complete": true
+ },
+ {
+  "file": "Deriv.lean",
+  "world": "3a derivative rules",
+  "name": "D_neg",
+  "statement": "(f : F) : D (-f) = -D f",
+  "moves": [
+   [
+    "apply neg_unique",
+    "apply"
+   ],
+   [
+    "rw [← D_add]",
+    "rw"
+   ],
+   [
+    "rw [add_neg]",
+    "rw"
+   ],
+   [
+    "rw [D_zero]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "D (-f) = -D f",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D f + D (-f) = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D (f + -f) = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D 0 = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "0 = 0",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "apply": 1,
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 16,
+  "widestTargetText": "D f + D (-f) = 0",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "D (-f) = -D f",
+  "complete": true
+ },
+ {
+  "file": "Deriv.lean",
+  "world": "3a derivative rules",
+  "name": "D_sub",
+  "statement": "(f g : F) : D (f - g) = D f - D g",
+  "moves": [
+   [
+    "rw [sub_eq]",
+    "rw"
+   ],
+   [
+    "rw [D_add]",
+    "rw"
+   ],
+   [
+    "rw [D_neg]",
+    "rw"
+   ],
+   [
+    "rw [← sub_eq]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "D (f - g) = D f - D g",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D (f + -g) = D f - D g",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D f + D (-g) = D f - D g",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D f + -D g = D f - D g",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D f - D g = D f - D g",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "rw": 4,
+   "rfl": 1
+  },
+  "widestTarget": 24,
+  "widestTargetText": "D f + D (-g) = D f - D g",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "D (f - g) = D f - D g",
+  "complete": true
+ },
+ {
+  "file": "Deriv.lean",
+  "world": "3a derivative rules",
+  "name": "D_cube",
+  "statement": ": D (X * X * X) = 3 * (X * X)",
+  "moves": [
+   [
+    "rw [D_mul]",
+    "rw"
+   ],
+   [
+    "rw [D_sq]",
+    "rw"
+   ],
+   [
+    "rw [D_X]",
+    "rw"
+   ],
+   [
+    "rw [mul_one]",
+    "rw"
+   ],
+   [
+    "rw [three_eq]",
+    "rw"
+   ],
+   [
+    "rw [add_mul]",
+    "rw"
+   ],
+   [
+    "rw [one_mul]",
+    "rw"
+   ],
+   [
+    "rw [mul_assoc]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "D (X * X * X) = 3 * (X * X)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D (X * X) * X + X * X * D X = 3 * (X * X)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "2 * X * X + X * X * D X = 3 * (X * X)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "2 * X * X + X * X * 1 = 3 * (X * X)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "2 * X * X + X * X = 3 * (X * X)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "2 * X * X + X * X = (2 + 1) * (X * X)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "2 * X * X + X * X = 2 * (X * X) + 1 * (X * X)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "2 * X * X + X * X = 2 * (X * X) + X * X",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "2 * (X * X) + X * X = 2 * (X * X) + X * X",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 9,
+  "kinds": {
+   "rw": 8,
+   "rfl": 1
+  },
+  "widestTarget": 45,
+  "widestTargetText": "2 * X * X + X * X = 2 * (X * X) + 1 * (X * X)",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "D (X * X * X) = 3 * (X * X)",
+  "complete": true
+ },
+ {
+  "file": "Deriv.lean",
+  "world": "3a derivative rules",
+  "name": "D_mul3",
+  "statement": "(f g h : F) : D (f * g * h) = D f * g * h + f * D g * h + f * g * D h",
+  "moves": [
+   [
+    "rw [D_mul]",
+    "rw"
+   ],
+   [
+    "rw [D_mul]",
+    "rw"
+   ],
+   [
+    "rw [add_mul]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "D (f * g * h) = D f * g * h + f * D g * h + f * g * D h",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D (f * g) * h + f * g * D h = D f * g * h + f * D g * h + f * g * D h",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "(D f * g + f * D g) * h + f * g * D h = D f * g * h + f * D g * h + f * g * D h",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D f * g * h + f * D g * h + f * g * D h = D f * g * h + f * D g * h + f * g * D h",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 81,
+  "widestTargetText": "D f * g * h + f * D g * h + f * g * D h = D f * g * h + f * D g * h + f * g * D h",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "D (f * g * h) = D f * g * h + f * D g * h + f * g * D h",
+  "complete": true
+ },
+ {
+  "file": "Deriv.lean",
+  "world": "3a derivative rules",
+  "name": "D_sin_cos",
+  "statement": ": D (sin * cos) = cos * cos - sin * sin",
+  "moves": [
+   [
+    "rw [D_mul]",
+    "rw"
+   ],
+   [
+    "rw [D_sin]",
+    "rw"
+   ],
+   [
+    "rw [D_cos]",
+    "rw"
+   ],
+   [
+    "rw [mul_neg]",
+    "rw"
+   ],
+   [
+    "rw [← sub_eq]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "D (sin * cos) = cos * cos - sin * sin",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D sin * cos + sin * D cos = cos * cos - sin * sin",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "cos * cos + sin * D cos = cos * cos - sin * sin",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "cos * cos + sin * -sin = cos * cos - sin * sin",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "cos * cos + -(sin * sin) = cos * cos - sin * sin",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "cos * cos - sin * sin = cos * cos - sin * sin",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 6,
+  "kinds": {
+   "rw": 5,
+   "rfl": 1
+  },
+  "widestTarget": 49,
+  "widestTargetText": "D sin * cos + sin * D cos = cos * cos - sin * sin",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "D (sin * cos) = cos * cos - sin * sin",
+  "complete": true
+ },
+ {
+  "file": "Deriv.lean",
+  "world": "3a derivative rules",
+  "name": "D_sin_sq",
+  "statement": ": D (sin ⊙ (X * X)) = cos ⊙ (X * X) * (2 * X)",
+  "moves": [
+   [
+    "rw [D_comp]",
+    "rw"
+   ],
+   [
+    "rw [D_sin]",
+    "rw"
+   ],
+   [
+    "rw [D_sq]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "D (sin ⊙ (X * X)) = cos ⊙ (X * X) * (2 * X)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D sin ⊙ (X * X) * D (X * X) = cos ⊙ (X * X) * (2 * X)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "cos ⊙ (X * X) * D (X * X) = cos ⊙ (X * X) * (2 * X)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "cos ⊙ (X * X) * (2 * X) = cos ⊙ (X * X) * (2 * X)",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 53,
+  "widestTargetText": "D sin ⊙ (X * X) * D (X * X) = cos ⊙ (X * X) * (2 * X)",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "D (sin ⊙ (X * X)) = cos ⊙ (X * X) * (2 * X)",
+  "complete": true
+ },
+ {
+  "file": "Deriv.lean",
+  "world": "3a derivative rules",
+  "name": "D_exp_two",
+  "statement": ": D (exp ⊙ (2 * X)) = 2 * exp ⊙ (2 * X)",
+  "moves": [
+   [
+    "rw [D_comp]",
+    "rw"
+   ],
+   [
+    "rw [D_exp]",
+    "rw"
+   ],
+   [
+    "rw [D_two_mul]",
+    "rw"
+   ],
+   [
+    "rw [D_X]",
+    "rw"
+   ],
+   [
+    "rw [mul_one]",
+    "rw"
+   ],
+   [
+    "rw [mul_comm]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "D (exp ⊙ (2 * X)) = 2 * exp ⊙ (2 * X)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D exp ⊙ (2 * X) * D (2 * X) = 2 * exp ⊙ (2 * X)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "exp ⊙ (2 * X) * D (2 * X) = 2 * exp ⊙ (2 * X)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "exp ⊙ (2 * X) * (2 * D X) = 2 * exp ⊙ (2 * X)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "exp ⊙ (2 * X) * (2 * 1) = 2 * exp ⊙ (2 * X)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "exp ⊙ (2 * X) * 2 = 2 * exp ⊙ (2 * X)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "2 * exp ⊙ (2 * X) = 2 * exp ⊙ (2 * X)",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 7,
+  "kinds": {
+   "rw": 6,
+   "rfl": 1
+  },
+  "widestTarget": 47,
+  "widestTargetText": "D exp ⊙ (2 * X) * D (2 * X) = 2 * exp ⊙ (2 * X)",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "D (exp ⊙ (2 * X)) = 2 * exp ⊙ (2 * X)",
+  "complete": true
+ },
+ {
+  "file": "Deriv.lean",
+  "world": "3a derivative rules",
+  "name": "D_x_exp",
+  "statement": ": D (X * exp) = (1 + X) * exp",
+  "moves": [
+   [
+    "rw [D_mul]",
+    "rw"
+   ],
+   [
+    "rw [D_X]",
+    "rw"
+   ],
+   [
+    "rw [D_exp]",
+    "rw"
+   ],
+   [
+    "rw [add_mul]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "D (X * exp) = (1 + X) * exp",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D X * exp + X * D exp = (1 + X) * exp",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "1 * exp + X * D exp = (1 + X) * exp",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "1 * exp + X * exp = (1 + X) * exp",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "1 * exp + X * exp = 1 * exp + X * exp",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "rw": 4,
+   "rfl": 1
+  },
+  "widestTarget": 37,
+  "widestTargetText": "D X * exp + X * D exp = (1 + X) * exp",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "D (X * exp) = (1 + X) * exp",
+  "complete": true
+ },
+ {
+  "file": "Deriv.lean",
+  "world": "3a derivative rules",
+  "name": "D_inverse",
+  "statement": "(f g : F) (h : f * g = 1) : D f * g = -(f * D g)",
+  "moves": [
+   [
+    "apply neg_unique",
+    "apply"
+   ],
+   [
+    "rw [add_comm]",
+    "rw"
+   ],
+   [
+    "rw [← D_mul]",
+    "rw"
+   ],
+   [
+    "rw [h]",
+    "rw"
+   ],
+   [
+    "rw [D_one]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "D f * g = -(f * D g)",
+    "hyps": [
+     "h : f * g = 1"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f * D g + D f * g = 0",
+    "hyps": [
+     "h : f * g = 1"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "D f * g + f * D g = 0",
+    "hyps": [
+     "h : f * g = 1"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "D (f * g) = 0",
+    "hyps": [
+     "h : f * g = 1"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "D 1 = 0",
+    "hyps": [
+     "h : f * g = 1"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 = 0",
+    "hyps": [
+     "h : f * g = 1"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 6,
+  "kinds": {
+   "apply": 1,
+   "rw": 4,
+   "rfl": 1
+  },
+  "widestTarget": 21,
+  "widestTargetText": "f * D g + D f * g = 0",
+  "widestHyp": 13,
+  "maxHyps": 1,
+  "startTarget": "D f * g = -(f * D g)",
+  "complete": true
+ },
+ {
+  "file": "Deriv.lean",
+  "world": "3a derivative rules",
+  "name": "D_pow",
+  "statement": "(n : MyNat) : D (X ^ succ n) = num (succ n) * X ^ n",
+  "moves": [
+   [
+    "induction n",
+    "induction"
+   ],
+   [
+    "rw [pow_succ]",
+    "rw"
+   ],
+   [
+    "rw [pow_zero]",
+    "rw"
+   ],
+   [
+    "rw [one_mul]",
+    "rw"
+   ],
+   [
+    "rw [D_X]",
+    "rw"
+   ],
+   [
+    "rw [num_succ]",
+    "rw"
+   ],
+   [
+    "rw [num_zero]",
+    "rw"
+   ],
+   [
+    "rw [zero_add]",
+    "rw"
+   ],
+   [
+    "rw [mul_one]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ],
+   [
+    "rw [pow_succ]",
+    "rw"
+   ],
+   [
+    "rw [D_mul]",
+    "rw"
+   ],
+   [
+    "rw [ih]",
+    "rw"
+   ],
+   [
+    "rw [D_X]",
+    "rw"
+   ],
+   [
+    "rw [mul_one]",
+    "rw"
+   ],
+   [
+    "rw [mul_assoc]",
+    "rw"
+   ],
+   [
+    "rw [← pow_succ]",
+    "rw"
+   ],
+   [
+    "rw [num_succ (succ k)]",
+    "rw"
+   ],
+   [
+    "rw [add_mul]",
+    "rw"
+   ],
+   [
+    "rw [one_mul]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "D (X ^ n.succ) = num n.succ * X ^ n",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "D (X ^ succ 0) = num (succ 0) * X ^ 0",
+    "hyps": [],
+    "ngoals": 2
+   },
+   {
+    "target": "D (X ^ 0 * X) = num (succ 0) * X ^ 0",
+    "hyps": [],
+    "ngoals": 2
+   },
+   {
+    "target": "D (1 * X) = num (succ 0) * 1",
+    "hyps": [],
+    "ngoals": 2
+   },
+   {
+    "target": "D X = num (succ 0) * 1",
+    "hyps": [],
+    "ngoals": 2
+   },
+   {
+    "target": "1 = num (succ 0) * 1",
+    "hyps": [],
+    "ngoals": 2
+   },
+   {
+    "target": "1 = (num 0 + 1) * 1",
+    "hyps": [],
+    "ngoals": 2
+   },
+   {
+    "target": "1 = (0 + 1) * 1",
+    "hyps": [],
+    "ngoals": 2
+   },
+   {
+    "target": "1 = 1 * 1",
+    "hyps": [],
+    "ngoals": 2
+   },
+   {
+    "target": "1 = 1",
+    "hyps": [],
+    "ngoals": 2
+   },
+   {
+    "target": "D (X ^ k.succ.succ) = num k.succ.succ * X ^ k.succ",
+    "hyps": [
+     "ih : D (X ^ k.succ) = num k.succ * X ^ k"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "D (X ^ k.succ * X) = num k.succ.succ * X ^ k.succ",
+    "hyps": [
+     "ih : D (X ^ k.succ) = num k.succ * X ^ k"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "D (X ^ k.succ) * X + X ^ k.succ * D X = num k.succ.succ * X ^ k.succ",
+    "hyps": [
+     "ih : D (X ^ k.succ) = num k.succ * X ^ k"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "num k.succ * X ^ k * X + X ^ k.succ * D X = num k.succ.succ * X ^ k.succ",
+    "hyps": [
+     "ih : D (X ^ k.succ) = num k.succ * X ^ k"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "num k.succ * X ^ k * X + X ^ k.succ * 1 = num k.succ.succ * X ^ k.succ",
+    "hyps": [
+     "ih : D (X ^ k.succ) = num k.succ * X ^ k"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "num k.succ * X ^ k * X + X ^ k.succ = num k.succ.succ * X ^ k.succ",
+    "hyps": [
+     "ih : D (X ^ k.succ) = num k.succ * X ^ k"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "num k.succ * (X ^ k * X) + X ^ k.succ = num k.succ.succ * X ^ k.succ",
+    "hyps": [
+     "ih : D (X ^ k.succ) = num k.succ * X ^ k"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "num k.succ * X ^ k.succ + X ^ k.succ = num k.succ.succ * X ^ k.succ",
+    "hyps": [
+     "ih : D (X ^ k.succ) = num k.succ * X ^ k"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "num k.succ * X ^ k.succ + X ^ k.succ = (num k.succ + 1) * X ^ k.succ",
+    "hyps": [
+     "ih : D (X ^ k.succ) = num k.succ * X ^ k"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "num k.succ * X ^ k.succ + X ^ k.succ = num k.succ * X ^ k.succ + 1 * X ^ k.succ",
+    "hyps": [
+     "ih : D (X ^ k.succ) = num k.succ * X ^ k"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "num k.succ * X ^ k.succ + X ^ k.succ = num k.succ * X ^ k.succ + X ^ k.succ",
+    "hyps": [
+     "ih : D (X ^ k.succ) = num k.succ * X ^ k"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 21,
+  "kinds": {
+   "induction": 1,
+   "rw": 18,
+   "rfl": 2
+  },
+  "widestTarget": 79,
+  "widestTargetText": "num k.succ * X ^ k.succ + X ^ k.succ = num k.succ * X ^ k.succ + 1 * X ^ k.succ",
+  "widestHyp": 40,
+  "maxHyps": 1,
+  "startTarget": "D (X ^ n.succ) = num n.succ * X ^ n",
+  "complete": true
+ },
+ {
+  "file": "Dim.lean",
+  "world": "2e dimension",
+  "name": "dim_im_of_ker_zero",
+  "statement": "(f : Lin) (h : dim (ker f) = 0) : dim (im f) = dim whole",
+  "moves": [
+   [
+    "rw [← rank_nullity f]",
+    "rw"
+   ],
+   [
+    "rw [h]",
+    "rw"
+   ],
+   [
+    "rw [MyNat.zero_add]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "dim (im f) = dim whole",
+    "hyps": [
+     "h : dim (ker f) = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "dim (im f) = dim (ker f) + dim (im f)",
+    "hyps": [
+     "h : dim (ker f) = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "dim (im f) = 0 + dim (im f)",
+    "hyps": [
+     "h : dim (ker f) = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "dim (im f) = dim (im f)",
+    "hyps": [
+     "h : dim (ker f) = 0"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 37,
+  "widestTargetText": "dim (im f) = dim (ker f) + dim (im f)",
+  "widestHyp": 19,
+  "maxHyps": 1,
+  "startTarget": "dim (im f) = dim whole",
+  "complete": true
+ },
+ {
+  "file": "Dim.lean",
+  "world": "2e dimension",
+  "name": "onto_of_ker_zero",
+  "statement": "(f : Lin) (h : dim (ker f) = 0) : Onto f",
+  "moves": [
+   [
+    "apply onto_of_dim",
+    "apply"
+   ],
+   [
+    "rw [← rank_nullity f]",
+    "rw"
+   ],
+   [
+    "rw [h]",
+    "rw"
+   ],
+   [
+    "rw [MyNat.zero_add]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Onto f",
+    "hyps": [
+     "h : dim (ker f) = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "dim (im f) = dim whole",
+    "hyps": [
+     "h : dim (ker f) = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "dim (im f) = dim (ker f) + dim (im f)",
+    "hyps": [
+     "h : dim (ker f) = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "dim (im f) = 0 + dim (im f)",
+    "hyps": [
+     "h : dim (ker f) = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "dim (im f) = dim (im f)",
+    "hyps": [
+     "h : dim (ker f) = 0"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "apply": 1,
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 37,
+  "widestTargetText": "dim (im f) = dim (ker f) + dim (im f)",
+  "widestHyp": 19,
+  "maxHyps": 1,
+  "startTarget": "Onto f",
+  "complete": true
+ },
+ {
+  "file": "Dim.lean",
+  "world": "2e dimension",
+  "name": "dim_direct_sum",
+  "statement": "(S T : Subsp) (h : dim (S ∩ T) = 0) : dim (S + T) = dim S + dim T",
+  "moves": [
+   [
+    "rw [← dim_sum]",
+    "rw"
+   ],
+   [
+    "rw [h]",
+    "rw"
+   ],
+   [
+    "rw [MyNat.add_zero]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "dim (S + T) = dim S + dim T",
+    "hyps": [
+     "h : dim (S ∩ T) = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "dim (S + T) = dim (S + T) + dim (S ∩ T)",
+    "hyps": [
+     "h : dim (S ∩ T) = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "dim (S + T) = dim (S + T) + 0",
+    "hyps": [
+     "h : dim (S ∩ T) = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "dim (S + T) = dim (S + T)",
+    "hyps": [
+     "h : dim (S ∩ T) = 0"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 39,
+  "widestTargetText": "dim (S + T) = dim (S + T) + dim (S ∩ T)",
+  "widestHyp": 19,
+  "maxHyps": 1,
+  "startTarget": "dim (S + T) = dim S + dim T",
+  "complete": true
+ },
+ {
+  "file": "Dim.lean",
+  "world": "2e dimension",
+  "name": "planes_meet",
+  "statement": "(S T : Subsp) (h3 : dim whole = 3) (hS : dim S = 2) (hT : dim T = 2) : dim (S ∩ T) ≠ 0",
+  "moves": [
+   [
+    "intro h",
+    "intro"
+   ],
+   [
+    "have h1 := dim_sum S T",
+    "have"
+   ],
+   [
+    "rw [h] at h1",
+    "rw"
+   ],
+   [
+    "rw [MyNat.add_zero] at h1",
+    "rw"
+   ],
+   [
+    "rw [hS] at h1",
+    "rw"
+   ],
+   [
+    "rw [hT] at h1",
+    "rw"
+   ],
+   [
+    "rw [two_add_two] at h1",
+    "rw"
+   ],
+   [
+    "have h2 := dim_le_whole (S + T)",
+    "have"
+   ],
+   [
+    "rw [h1] at h2",
+    "rw"
+   ],
+   [
+    "rw [h3] at h2",
+    "rw"
+   ],
+   [
+    "apply four_not_le_three at h2",
+    "apply at"
+   ],
+   [
+    "contradiction",
+    "contradiction"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "dim (S ∩ T) ≠ 0",
+    "hyps": [
+     "h3 : dim whole = 3",
+     "hS : dim S = 2",
+     "hT : dim T = 2"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "False",
+    "hyps": [
+     "h3 : dim whole = 3",
+     "hS : dim S = 2",
+     "hT : dim T = 2",
+     "h : dim (S ∩ T) = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "False",
+    "hyps": [
+     "h3 : dim whole = 3",
+     "hS : dim S = 2",
+     "hT : dim T = 2",
+     "h : dim (S ∩ T) = 0",
+     "h1 : dim (S + T) + dim (S ∩ T) = dim S + dim T"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "False",
+    "hyps": [
+     "h3 : dim whole = 3",
+     "hS : dim S = 2",
+     "hT : dim T = 2",
+     "h : dim (S ∩ T) = 0",
+     "h1 : dim (S + T) + 0 = dim S + dim T"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "False",
+    "hyps": [
+     "h3 : dim whole = 3",
+     "hS : dim S = 2",
+     "hT : dim T = 2",
+     "h : dim (S ∩ T) = 0",
+     "h1 : dim (S + T) = dim S + dim T"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "False",
+    "hyps": [
+     "h3 : dim whole = 3",
+     "hS : dim S = 2",
+     "hT : dim T = 2",
+     "h : dim (S ∩ T) = 0",
+     "h1 : dim (S + T) = 2 + dim T"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "False",
+    "hyps": [
+     "h3 : dim whole = 3",
+     "hS : dim S = 2",
+     "hT : dim T = 2",
+     "h : dim (S ∩ T) = 0",
+     "h1 : dim (S + T) = 2 + 2"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "False",
+    "hyps": [
+     "h3 : dim whole = 3",
+     "hS : dim S = 2",
+     "hT : dim T = 2",
+     "h : dim (S ∩ T) = 0",
+     "h1 : dim (S + T) = 4"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "False",
+    "hyps": [
+     "h3 : dim whole = 3",
+     "hS : dim S = 2",
+     "hT : dim T = 2",
+     "h : dim (S ∩ T) = 0",
+     "h1 : dim (S + T) = 4",
+     "h2 : dim (S + T) ≤ dim whole"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "False",
+    "hyps": [
+     "h3 : dim whole = 3",
+     "hS : dim S = 2",
+     "hT : dim T = 2",
+     "h : dim (S ∩ T) = 0",
+     "h1 : dim (S + T) = 4",
+     "h2 : 4 ≤ dim whole"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "False",
+    "hyps": [
+     "h3 : dim whole = 3",
+     "hS : dim S = 2",
+     "hT : dim T = 2",
+     "h : dim (S ∩ T) = 0",
+     "h1 : dim (S + T) = 4",
+     "h2 : 4 ≤ 3"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "False",
+    "hyps": [
+     "h3 : dim whole = 3",
+     "hS : dim S = 2",
+     "hT : dim T = 2",
+     "h : dim (S ∩ T) = 0",
+     "h1 : dim (S + T) = 4",
+     "h2 : False"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 12,
+  "kinds": {
+   "intro": 1,
+   "have": 2,
+   "rw": 7,
+   "apply at": 1,
+   "contradiction": 1
+  },
+  "widestTarget": 15,
+  "widestTargetText": "dim (S ∩ T) ≠ 0",
+  "widestHyp": 46,
+  "maxHyps": 6,
+  "startTarget": "dim (S ∩ T) ≠ 0",
+  "complete": true
+ },
+ {
+  "file": "Hard.lean",
+  "world": "X needs a new move",
+  "name": "inj_iff_ker",
+  "statement": "{f : V → V} (hf : Additive f) : Inj f ↔ ∀ v, f v = 0 → v = 0",
+  "moves": [
+   [
+    "constructor",
+    "OUTSIDE"
+   ],
+   [
+    "intro hi",
+    "intro"
+   ],
+   [
+    "intro v",
+    "intro"
+   ],
+   [
+    "intro h",
+    "intro"
+   ],
+   [
+    "rw [← map_zero hf] at h",
+    "rw"
+   ],
+   [
+    "apply hi at h",
+    "apply at"
+   ],
+   [
+    "exact h",
+    "exact"
+   ],
+   [
+    "intro hk",
+    "intro"
+   ],
+   [
+    "intro u",
+    "intro"
+   ],
+   [
+    "intro v",
+    "intro"
+   ],
+   [
+    "intro h",
+    "intro"
+   ],
+   [
+    "apply eq_of_sub_eq_zero",
+    "apply"
+   ],
+   [
+    "apply hk",
+    "apply"
+   ],
+   [
+    "rw [map_sub hf]",
+    "rw"
+   ],
+   [
+    "rw [h]",
+    "rw"
+   ],
+   [
+    "rw [sub_self]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Inj f ↔ ∀ (v : V), f v = 0 → v = 0",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "Inj f → ∀ (v : V), f v = 0 → v = 0",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 2
+   },
+   {
+    "target": "∀ (v : V), f v = 0 → v = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hi : Inj f"
+    ],
+    "ngoals": 2
+   },
+   {
+    "target": "f v = 0 → v = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hi : Inj f"
+    ],
+    "ngoals": 2
+   },
+   {
+    "target": "v = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hi : Inj f",
+     "h : f v = 0"
+    ],
+    "ngoals": 2
+   },
+   {
+    "target": "v = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hi : Inj f",
+     "h : f v = f 0"
+    ],
+    "ngoals": 2
+   },
+   {
+    "target": "v = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hi : Inj f",
+     "h : v = 0"
+    ],
+    "ngoals": 2
+   },
+   {
+    "target": "(∀ (v : V), f v = 0 → v = 0) → Inj f",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "Inj f",
+    "hyps": [
+     "hf : Additive f",
+     "hk : ∀ (v : V), f v = 0 → v = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∀ (v : V), f u = f v → u = v",
+    "hyps": [
+     "hf : Additive f",
+     "hk : ∀ (v : V), f v = 0 → v = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f u = f v → u = v",
+    "hyps": [
+     "hf : Additive f",
+     "hk : ∀ (v : V), f v = 0 → v = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "u = v",
+    "hyps": [
+     "hf : Additive f",
+     "hk : ∀ (v : V), f v = 0 → v = 0",
+     "h : f u = f v"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "u - v = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hk : ∀ (v : V), f v = 0 → v = 0",
+     "h : f u = f v"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (u - v) = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hk : ∀ (v : V), f v = 0 → v = 0",
+     "h : f u = f v"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f u - f v = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hk : ∀ (v : V), f v = 0 → v = 0",
+     "h : f u = f v"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f v - f v = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hk : ∀ (v : V), f v = 0 → v = 0",
+     "h : f u = f v"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hk : ∀ (v : V), f v = 0 → v = 0",
+     "h : f u = f v"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [
+   "constructor"
+  ],
+  "n": 17,
+  "kinds": {
+   "OUTSIDE": 1,
+   "intro": 7,
+   "rw": 4,
+   "apply at": 1,
+   "exact": 1,
+   "apply": 2,
+   "rfl": 1
+  },
+  "widestTarget": 36,
+  "widestTargetText": "(∀ (v : V), f v = 0 → v = 0) → Inj f",
+  "widestHyp": 31,
+  "maxHyps": 3,
+  "startTarget": "Inj f ↔ ∀ (v : V), f v = 0 → v = 0",
+  "complete": true
+ },
+ {
+  "file": "Hard.lean",
+  "world": "X needs a new move",
+  "name": "comp_linear",
+  "statement": "{f g : V → V} (hf : Linear f) (hg : Linear g) : Linear (f ⊚ g)",
+  "moves": [
+   [
+    "cases hf with | intro hf1 hf2 => ?_",
+    "OUTSIDE"
+   ],
+   [
+    "cases hg with | intro hg1 hg2 => ?_",
+    "OUTSIDE"
+   ],
+   [
+    "constructor",
+    "OUTSIDE"
+   ],
+   [
+    "apply comp_additive hf1 hg1",
+    "apply"
+   ],
+   [
+    "apply comp_scaling hf2 hg2",
+    "apply"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Linear (f ⊚ g)",
+    "hyps": [
+     "hf : Linear f",
+     "hg : Linear g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "Linear (f ⊚ g)",
+    "hyps": [
+     "hg : Linear g",
+     "hf1 : Additive f",
+     "hf2 : Scaling f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "Linear (f ⊚ g)",
+    "hyps": [
+     "hf1 : Additive f",
+     "hf2 : Scaling f",
+     "hg1 : Additive g",
+     "hg2 : Scaling g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "Additive (f ⊚ g)",
+    "hyps": [
+     "hf1 : Additive f",
+     "hf2 : Scaling f",
+     "hg1 : Additive g",
+     "hg2 : Scaling g"
+    ],
+    "ngoals": 2
+   },
+   {
+    "target": "Scaling (f ⊚ g)",
+    "hyps": [
+     "hf1 : Additive f",
+     "hf2 : Scaling f",
+     "hg1 : Additive g",
+     "hg2 : Scaling g"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [
+   "cases hf with | intro hf1 hf2 => ?_",
+   "cases hg with | intro hg1 hg2 => ?_",
+   "constructor"
+  ],
+  "n": 5,
+  "kinds": {
+   "OUTSIDE": 3,
+   "apply": 2
+  },
+  "widestTarget": 16,
+  "widestTargetText": "Additive (f ⊚ g)",
+  "widestHyp": 16,
+  "maxHyps": 4,
+  "startTarget": "Linear (f ⊚ g)",
+  "complete": true
+ },
+ {
+  "file": "Hard.lean",
+  "world": "X needs a new move",
+  "name": "indep_compl_def",
+  "statement": "(A B : Ev) (h : Indep A B) : Indep A Bᶜ",
+  "moves": [
+   [
+    "unfold Indep",
+    "OUTSIDE"
+   ],
+   [
+    "have h1 := split_disj A B",
+    "have"
+   ],
+   [
+    "apply P_add at h1",
+    "apply at"
+   ],
+   [
+    "rw [split] at h1",
+    "rw"
+   ],
+   [
+    "rw [P_compl]",
+    "rw"
+   ],
+   [
+    "rw [mul_sub]",
+    "rw"
+   ],
+   [
+    "rw [mul_one]",
+    "rw"
+   ],
+   [
+    "rw [← h]",
+    "rw"
+   ],
+   [
+    "apply eq_sub_of_add_eq",
+    "apply"
+   ],
+   [
+    "rw [← h1]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Indep A Bᶜ",
+    "hyps": [
+     "h : Indep A B"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∩ Bᶜ) = P A * P Bᶜ",
+    "hyps": [
+     "h : Indep A B"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∩ Bᶜ) = P A * P Bᶜ",
+    "hyps": [
+     "h : Indep A B",
+     "h1 : A ∩ B ∩ (A ∩ Bᶜ) = ∅"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∩ Bᶜ) = P A * P Bᶜ",
+    "hyps": [
+     "h : Indep A B",
+     "h1 : P (A ∩ B ∪ A ∩ Bᶜ) = P (A ∩ B) + P (A ∩ Bᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∩ Bᶜ) = P A * P Bᶜ",
+    "hyps": [
+     "h : Indep A B",
+     "h1 : P A = P (A ∩ B) + P (A ∩ Bᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∩ Bᶜ) = P A * (1 - P B)",
+    "hyps": [
+     "h : Indep A B",
+     "h1 : P A = P (A ∩ B) + P (A ∩ Bᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∩ Bᶜ) = P A * 1 - P A * P B",
+    "hyps": [
+     "h : Indep A B",
+     "h1 : P A = P (A ∩ B) + P (A ∩ Bᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∩ Bᶜ) = P A - P A * P B",
+    "hyps": [
+     "h : Indep A B",
+     "h1 : P A = P (A ∩ B) + P (A ∩ Bᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∩ Bᶜ) = P A - P (A ∩ B)",
+    "hyps": [
+     "h : Indep A B",
+     "h1 : P A = P (A ∩ B) + P (A ∩ Bᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∩ B) + P (A ∩ Bᶜ) = P A",
+    "hyps": [
+     "h : Indep A B",
+     "h1 : P A = P (A ∩ B) + P (A ∩ Bᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P A = P A",
+    "hyps": [
+     "h : Indep A B",
+     "h1 : P A = P (A ∩ B) + P (A ∩ Bᶜ)"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [
+   "unfold Indep"
+  ],
+  "n": 11,
+  "kinds": {
+   "OUTSIDE": 1,
+   "have": 1,
+   "apply at": 1,
+   "rw": 6,
+   "apply": 1,
+   "rfl": 1
+  },
+  "widestTarget": 32,
+  "widestTargetText": "P (A ∩ Bᶜ) = P A * 1 - P A * P B",
+  "widestHyp": 48,
+  "maxHyps": 2,
+  "startTarget": "Indep A Bᶜ",
+  "complete": true
+ },
+ {
+  "file": "Limit.lean",
+  "world": "3b limits",
+  "name": "lim_const",
+  "statement": "(c : K) : Lim (const c) c",
+  "moves": [
+   [
+    "intro ε",
+    "intro"
+   ],
+   [
+    "intro h",
+    "intro"
+   ],
+   [
+    "use 0",
+    "use"
+   ],
+   [
+    "intro n",
+    "intro"
+   ],
+   [
+    "intro hn",
+    "intro"
+   ],
+   [
+    "rw [const_apply]",
+    "rw"
+   ],
+   [
+    "rw [sub_self]",
+    "rw"
+   ],
+   [
+    "rw [abs_zero]",
+    "rw"
+   ],
+   [
+    "exact h",
+    "exact"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Lim (const c) c",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "0 < ε → ∃ N, ∀ (n : MyNat), N ≤ n → abs (const c n - c) < ε",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "∃ N, ∀ (n : MyNat), N ≤ n → abs (const c n - c) < ε",
+    "hyps": [
+     "h : 0 < ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∀ (n : MyNat), 0 ≤ n → abs (const c n - c) < ε",
+    "hyps": [
+     "h : 0 < ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 ≤ n → abs (const c n - c) < ε",
+    "hyps": [
+     "h : 0 < ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (const c n - c) < ε",
+    "hyps": [
+     "h : 0 < ε",
+     "hn : 0 ≤ n"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (c - c) < ε",
+    "hyps": [
+     "h : 0 < ε",
+     "hn : 0 ≤ n"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs 0 < ε",
+    "hyps": [
+     "h : 0 < ε",
+     "hn : 0 ≤ n"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 < ε",
+    "hyps": [
+     "h : 0 < ε",
+     "hn : 0 ≤ n"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 9,
+  "kinds": {
+   "intro": 4,
+   "use": 1,
+   "rw": 3,
+   "exact": 1
+  },
+  "widestTarget": 59,
+  "widestTargetText": "0 < ε → ∃ N, ∀ (n : MyNat), N ≤ n → abs (const c n - c) < ε",
+  "widestHyp": 10,
+  "maxHyps": 2,
+  "startTarget": "Lim (const c) c",
+  "complete": true
+ },
+ {
+  "file": "Limit.lean",
+  "world": "3b limits",
+  "name": "lim_shift",
+  "statement": "(s : MyNat → K) (L : K) (h : Lim s L) : Lim (shift s) L",
+  "moves": [
+   [
+    "intro ε",
+    "intro"
+   ],
+   [
+    "intro hε",
+    "intro"
+   ],
+   [
+    "have h1 := h ε hε",
+    "have"
+   ],
+   [
+    "obtain h1",
+    "obtain"
+   ],
+   [
+    "use c",
+    "use"
+   ],
+   [
+    "intro n",
+    "intro"
+   ],
+   [
+    "intro hn",
+    "intro"
+   ],
+   [
+    "rw [shift_apply]",
+    "rw"
+   ],
+   [
+    "apply hc",
+    "apply"
+   ],
+   [
+    "apply MyNat.le_succ_of_le",
+    "apply"
+   ],
+   [
+    "exact hn",
+    "exact"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Lim (shift s) L",
+    "hyps": [
+     "h : Lim s L"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 < ε → ∃ N, ∀ (n : MyNat), N ≤ n → abs (shift s n - L) < ε",
+    "hyps": [
+     "h : Lim s L"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∃ N, ∀ (n : MyNat), N ≤ n → abs (shift s n - L) < ε",
+    "hyps": [
+     "h : Lim s L",
+     "hε : 0 < ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∃ N, ∀ (n : MyNat), N ≤ n → abs (shift s n - L) < ε",
+    "hyps": [
+     "h : Lim s L",
+     "hε : 0 < ε",
+     "h1 : ∃ N, ∀ (n : MyNat), N ≤ n → abs (s n - L) < ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∃ N, ∀ (n : MyNat), N ≤ n → abs (shift s n - L) < ε",
+    "hyps": [
+     "h : Lim s L",
+     "hε : 0 < ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∀ (n : MyNat), c ≤ n → abs (shift s n - L) < ε",
+    "hyps": [
+     "h : Lim s L",
+     "hε : 0 < ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "c ≤ n → abs (shift s n - L) < ε",
+    "hyps": [
+     "h : Lim s L",
+     "hε : 0 < ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (shift s n - L) < ε",
+    "hyps": [
+     "h : Lim s L",
+     "hε : 0 < ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < ε",
+     "hn : c ≤ n"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (s n.succ - L) < ε",
+    "hyps": [
+     "h : Lim s L",
+     "hε : 0 < ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < ε",
+     "hn : c ≤ n"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "c ≤ n.succ",
+    "hyps": [
+     "h : Lim s L",
+     "hε : 0 < ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < ε",
+     "hn : c ≤ n"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "c ≤ n",
+    "hyps": [
+     "h : Lim s L",
+     "hε : 0 < ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < ε",
+     "hn : c ≤ n"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 11,
+  "kinds": {
+   "intro": 4,
+   "have": 1,
+   "obtain": 1,
+   "use": 1,
+   "rw": 1,
+   "apply": 2,
+   "exact": 1
+  },
+  "widestTarget": 59,
+  "widestTargetText": "0 < ε → ∃ N, ∀ (n : MyNat), N ≤ n → abs (shift s n - L) < ε",
+  "widestHyp": 50,
+  "maxHyps": 4,
+  "startTarget": "Lim (shift s) L",
+  "complete": true
+ },
+ {
+  "file": "Limit.lean",
+  "world": "3b limits",
+  "name": "lim_neg",
+  "statement": "(s : MyNat → K) (L : K) (h : Lim s L) : Lim (-s) (-L)",
+  "moves": [
+   [
+    "intro ε",
+    "intro"
+   ],
+   [
+    "intro hε",
+    "intro"
+   ],
+   [
+    "have h1 := h ε hε",
+    "have"
+   ],
+   [
+    "obtain h1",
+    "obtain"
+   ],
+   [
+    "use c",
+    "use"
+   ],
+   [
+    "intro n",
+    "intro"
+   ],
+   [
+    "intro hn",
+    "intro"
+   ],
+   [
+    "rw [neg_apply]",
+    "rw"
+   ],
+   [
+    "rw [abs_neg_sub_neg]",
+    "rw"
+   ],
+   [
+    "apply hc",
+    "apply"
+   ],
+   [
+    "exact hn",
+    "exact"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Lim (-s) (-L)",
+    "hyps": [
+     "h : Lim s L"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 < ε → ∃ N, ∀ (n : MyNat), N ≤ n → abs ((-s) n - -L) < ε",
+    "hyps": [
+     "h : Lim s L"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∃ N, ∀ (n : MyNat), N ≤ n → abs ((-s) n - -L) < ε",
+    "hyps": [
+     "h : Lim s L",
+     "hε : 0 < ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∃ N, ∀ (n : MyNat), N ≤ n → abs ((-s) n - -L) < ε",
+    "hyps": [
+     "h : Lim s L",
+     "hε : 0 < ε",
+     "h1 : ∃ N, ∀ (n : MyNat), N ≤ n → abs (s n - L) < ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∃ N, ∀ (n : MyNat), N ≤ n → abs ((-s) n - -L) < ε",
+    "hyps": [
+     "h : Lim s L",
+     "hε : 0 < ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∀ (n : MyNat), c ≤ n → abs ((-s) n - -L) < ε",
+    "hyps": [
+     "h : Lim s L",
+     "hε : 0 < ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "c ≤ n → abs ((-s) n - -L) < ε",
+    "hyps": [
+     "h : Lim s L",
+     "hε : 0 < ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs ((-s) n - -L) < ε",
+    "hyps": [
+     "h : Lim s L",
+     "hε : 0 < ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < ε",
+     "hn : c ≤ n"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (-s n - -L) < ε",
+    "hyps": [
+     "h : Lim s L",
+     "hε : 0 < ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < ε",
+     "hn : c ≤ n"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (s n - L) < ε",
+    "hyps": [
+     "h : Lim s L",
+     "hε : 0 < ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < ε",
+     "hn : c ≤ n"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "c ≤ n",
+    "hyps": [
+     "h : Lim s L",
+     "hε : 0 < ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < ε",
+     "hn : c ≤ n"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 11,
+  "kinds": {
+   "intro": 4,
+   "have": 1,
+   "obtain": 1,
+   "use": 1,
+   "rw": 2,
+   "apply": 1,
+   "exact": 1
+  },
+  "widestTarget": 57,
+  "widestTargetText": "0 < ε → ∃ N, ∀ (n : MyNat), N ≤ n → abs ((-s) n - -L) < ε",
+  "widestHyp": 50,
+  "maxHyps": 4,
+  "startTarget": "Lim (-s) (-L)",
+  "complete": true
+ },
+ {
+  "file": "Limit.lean",
+  "world": "3b limits",
+  "name": "lim_add",
+  "statement": "(s t : MyNat → K) (L M : K) (hs : Lim s L) (ht : Lim t M) : Lim (s + t) (L + M)",
+  "moves": [
+   [
+    "intro ε",
+    "intro"
+   ],
+   [
+    "intro hε",
+    "intro"
+   ],
+   [
+    "have h0 := half_pos hε",
+    "have"
+   ],
+   [
+    "have h1 := hs (half ε) h0",
+    "have"
+   ],
+   [
+    "have h2 := ht (half ε) h0",
+    "have"
+   ],
+   [
+    "obtain h1",
+    "obtain"
+   ],
+   [
+    "obtain h2",
+    "obtain"
+   ],
+   [
+    "use max c d",
+    "use"
+   ],
+   [
+    "intro n",
+    "intro"
+   ],
+   [
+    "intro hn",
+    "intro"
+   ],
+   [
+    "have h3 := le_of_max_le_left hn",
+    "have"
+   ],
+   [
+    "have h4 := le_of_max_le_right hn",
+    "have"
+   ],
+   [
+    "rw [add_apply]",
+    "rw"
+   ],
+   [
+    "rw [← half_add_half ε]",
+    "rw"
+   ],
+   [
+    "apply abs_add_lt",
+    "apply"
+   ],
+   [
+    "apply hc",
+    "apply"
+   ],
+   [
+    "exact h3",
+    "exact"
+   ],
+   [
+    "apply hd",
+    "apply"
+   ],
+   [
+    "exact h4",
+    "exact"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Lim (s + t) (L + M)",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 < ε → ∃ N, ∀ (n : MyNat), N ≤ n → abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∃ N, ∀ (n : MyNat), N ≤ n → abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∃ N, ∀ (n : MyNat), N ≤ n → abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∃ N, ∀ (n : MyNat), N ≤ n → abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "h1 : ∃ N, ∀ (n : MyNat), N ≤ n → abs (s n - L) < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∃ N, ∀ (n : MyNat), N ≤ n → abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "h1 : ∃ N, ∀ (n : MyNat), N ≤ n → abs (s n - L) < half ε",
+     "h2 : ∃ N, ∀ (n : MyNat), N ≤ n → abs (t n - M) < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∃ N, ∀ (n : MyNat), N ≤ n → abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "h2 : ∃ N, ∀ (n : MyNat), N ≤ n → abs (t n - M) < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∃ N, ∀ (n : MyNat), N ≤ n → abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∀ (n : MyNat), max c d ≤ n → abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "max c d ≤ n → abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n",
+     "h3 : c ≤ n"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n",
+     "h3 : c ≤ n",
+     "h4 : d ≤ n"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (s n + t n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n",
+     "h3 : c ≤ n",
+     "h4 : d ≤ n"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (s n + t n - (L + M)) < half ε + half ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n",
+     "h3 : c ≤ n",
+     "h4 : d ≤ n"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (s n - L) < half ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n",
+     "h3 : c ≤ n",
+     "h4 : d ≤ n"
+    ],
+    "ngoals": 2
+   },
+   {
+    "target": "c ≤ n",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n",
+     "h3 : c ≤ n",
+     "h4 : d ≤ n"
+    ],
+    "ngoals": 2
+   },
+   {
+    "target": "abs (t n - M) < half ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n",
+     "h3 : c ≤ n",
+     "h4 : d ≤ n"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "d ≤ n",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n",
+     "h3 : c ≤ n",
+     "h4 : d ≤ n"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 19,
+  "kinds": {
+   "intro": 4,
+   "have": 5,
+   "obtain": 2,
+   "use": 1,
+   "rw": 2,
+   "apply": 3,
+   "exact": 2
+  },
+  "widestTarget": 65,
+  "widestTargetText": "0 < ε → ∃ N, ∀ (n : MyNat), N ≤ n → abs ((s + t) n - (L + M)) < ε",
+  "widestHyp": 55,
+  "maxHyps": 9,
+  "startTarget": "Lim (s + t) (L + M)",
+  "complete": true
+ },
+ {
+  "file": "Limit.lean",
+  "world": "3b limits",
+  "name": "lim_add_raw",
+  "statement": "(s t : MyNat → K) (L M : K) (hs : Lim s L) (ht : Lim t M) : Lim (s + t) (L + M)",
+  "moves": [
+   [
+    "intro ε",
+    "intro"
+   ],
+   [
+    "intro hε",
+    "intro"
+   ],
+   [
+    "have h0 := half_pos hε",
+    "have"
+   ],
+   [
+    "have h1 := hs (half ε) h0",
+    "have"
+   ],
+   [
+    "have h2 := ht (half ε) h0",
+    "have"
+   ],
+   [
+    "obtain h1",
+    "obtain"
+   ],
+   [
+    "obtain h2",
+    "obtain"
+   ],
+   [
+    "use max c d",
+    "use"
+   ],
+   [
+    "intro n",
+    "intro"
+   ],
+   [
+    "intro hn",
+    "intro"
+   ],
+   [
+    "have h3 := le_of_max_le_left hn",
+    "have"
+   ],
+   [
+    "have h4 := le_of_max_le_right hn",
+    "have"
+   ],
+   [
+    "apply hc at h3",
+    "apply at"
+   ],
+   [
+    "apply hd at h4",
+    "apply at"
+   ],
+   [
+    "have h5 := add_lt_add h3 h4",
+    "have"
+   ],
+   [
+    "rw [half_add_half] at h5",
+    "rw"
+   ],
+   [
+    "have h6 := abs_add (s n - L) (t n - M)",
+    "have"
+   ],
+   [
+    "rw [add_apply]",
+    "rw"
+   ],
+   [
+    "rw [add_sub_add_comm]",
+    "rw"
+   ],
+   [
+    "have h7 := lt_of_le_of_lt h6 h5",
+    "have"
+   ],
+   [
+    "exact h7",
+    "exact"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Lim (s + t) (L + M)",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 < ε → ∃ N, ∀ (n : MyNat), N ≤ n → abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∃ N, ∀ (n : MyNat), N ≤ n → abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∃ N, ∀ (n : MyNat), N ≤ n → abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∃ N, ∀ (n : MyNat), N ≤ n → abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "h1 : ∃ N, ∀ (n : MyNat), N ≤ n → abs (s n - L) < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∃ N, ∀ (n : MyNat), N ≤ n → abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "h1 : ∃ N, ∀ (n : MyNat), N ≤ n → abs (s n - L) < half ε",
+     "h2 : ∃ N, ∀ (n : MyNat), N ≤ n → abs (t n - M) < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∃ N, ∀ (n : MyNat), N ≤ n → abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "h2 : ∃ N, ∀ (n : MyNat), N ≤ n → abs (t n - M) < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∃ N, ∀ (n : MyNat), N ≤ n → abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∀ (n : MyNat), max c d ≤ n → abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "max c d ≤ n → abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n",
+     "h3 : c ≤ n"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n",
+     "h3 : c ≤ n",
+     "h4 : d ≤ n"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n",
+     "h3 : abs (s n - L) < half ε",
+     "h4 : d ≤ n"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n",
+     "h3 : abs (s n - L) < half ε",
+     "h4 : abs (t n - M) < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n",
+     "h3 : abs (s n - L) < half ε",
+     "h4 : abs (t n - M) < half ε",
+     "h5 : abs (s n - L) + abs (t n - M) < half ε + half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n",
+     "h3 : abs (s n - L) < half ε",
+     "h4 : abs (t n - M) < half ε",
+     "h5 : abs (s n - L) + abs (t n - M) < ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs ((s + t) n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n",
+     "h3 : abs (s n - L) < half ε",
+     "h4 : abs (t n - M) < half ε",
+     "h5 : abs (s n - L) + abs (t n - M) < ε",
+     "h6 : abs (s n - L + (t n - M)) ≤ abs (s n - L) + abs (t n - M)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (s n + t n - (L + M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n",
+     "h3 : abs (s n - L) < half ε",
+     "h4 : abs (t n - M) < half ε",
+     "h5 : abs (s n - L) + abs (t n - M) < ε",
+     "h6 : abs (s n - L + (t n - M)) ≤ abs (s n - L) + abs (t n - M)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (s n - L + (t n - M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n",
+     "h3 : abs (s n - L) < half ε",
+     "h4 : abs (t n - M) < half ε",
+     "h5 : abs (s n - L) + abs (t n - M) < ε",
+     "h6 : abs (s n - L + (t n - M)) ≤ abs (s n - L) + abs (t n - M)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (s n - L + (t n - M)) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim t M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (t n - M) < half ε",
+     "hn : max c d ≤ n",
+     "h3 : abs (s n - L) < half ε",
+     "h4 : abs (t n - M) < half ε",
+     "h5 : abs (s n - L) + abs (t n - M) < ε",
+     "h6 : abs (s n - L + (t n - M)) ≤ abs (s n - L) + abs (t n - M)",
+     "h7 : abs (s n - L + (t n - M)) < ε"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 21,
+  "kinds": {
+   "intro": 4,
+   "have": 8,
+   "obtain": 2,
+   "use": 1,
+   "apply at": 2,
+   "rw": 3,
+   "exact": 1
+  },
+  "widestTarget": 65,
+  "widestTargetText": "0 < ε → ∃ N, ∀ (n : MyNat), N ≤ n → abs ((s + t) n - (L + M)) < ε",
+  "widestHyp": 62,
+  "maxHyps": 12,
+  "startTarget": "Lim (s + t) (L + M)",
+  "complete": true
+ },
+ {
+  "file": "Limit.lean",
+  "world": "3b limits",
+  "name": "lim_unique",
+  "statement": "(s : MyNat → K) (L M : K) (hs : Lim s L) (ht : Lim s M) : L = M",
+  "moves": [
+   [
+    "apply eq_of_forall_abs_lt",
+    "apply"
+   ],
+   [
+    "intro ε",
+    "intro"
+   ],
+   [
+    "intro hε",
+    "intro"
+   ],
+   [
+    "have h0 := half_pos hε",
+    "have"
+   ],
+   [
+    "have h1 := hs (half ε) h0",
+    "have"
+   ],
+   [
+    "have h2 := ht (half ε) h0",
+    "have"
+   ],
+   [
+    "obtain h1",
+    "obtain"
+   ],
+   [
+    "obtain h2",
+    "obtain"
+   ],
+   [
+    "have h3 := le_max_left c d",
+    "have"
+   ],
+   [
+    "have h4 := le_max_right c d",
+    "have"
+   ],
+   [
+    "apply hc at h3",
+    "apply at"
+   ],
+   [
+    "apply hd at h4",
+    "apply at"
+   ],
+   [
+    "have h5 := abs_sub_lt h3 h4",
+    "have"
+   ],
+   [
+    "rw [half_add_half] at h5",
+    "rw"
+   ],
+   [
+    "exact h5",
+    "exact"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "L = M",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim s M"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∀ (ε : K), 0 < ε → abs (L - M) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim s M"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 < ε → abs (L - M) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim s M"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (L - M) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim s M",
+     "hε : 0 < ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (L - M) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim s M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (L - M) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim s M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "h1 : ∃ N, ∀ (n : MyNat), N ≤ n → abs (s n - L) < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (L - M) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim s M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "h1 : ∃ N, ∀ (n : MyNat), N ≤ n → abs (s n - L) < half ε",
+     "h2 : ∃ N, ∀ (n : MyNat), N ≤ n → abs (s n - M) < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (L - M) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim s M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "h2 : ∃ N, ∀ (n : MyNat), N ≤ n → abs (s n - M) < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (L - M) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim s M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (s n - M) < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (L - M) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim s M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (s n - M) < half ε",
+     "h3 : c ≤ max c d"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (L - M) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim s M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (s n - M) < half ε",
+     "h3 : c ≤ max c d",
+     "h4 : d ≤ max c d"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (L - M) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim s M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (s n - M) < half ε",
+     "h3 : abs (s (max c d) - L) < half ε",
+     "h4 : d ≤ max c d"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (L - M) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim s M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (s n - M) < half ε",
+     "h3 : abs (s (max c d) - L) < half ε",
+     "h4 : abs (s (max c d) - M) < half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (L - M) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim s M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (s n - M) < half ε",
+     "h3 : abs (s (max c d) - L) < half ε",
+     "h4 : abs (s (max c d) - M) < half ε",
+     "h5 : abs (L - M) < half ε + half ε"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "abs (L - M) < ε",
+    "hyps": [
+     "hs : Lim s L",
+     "ht : Lim s M",
+     "hε : 0 < ε",
+     "h0 : 0 < half ε",
+     "hc : ∀ (n : MyNat), c ≤ n → abs (s n - L) < half ε",
+     "hd : ∀ (n : MyNat), d ≤ n → abs (s n - M) < half ε",
+     "h3 : abs (s (max c d) - L) < half ε",
+     "h4 : abs (s (max c d) - M) < half ε",
+     "h5 : abs (L - M) < ε"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 15,
+  "kinds": {
+   "apply": 1,
+   "intro": 2,
+   "have": 6,
+   "obtain": 2,
+   "apply at": 2,
+   "rw": 1,
+   "exact": 1
+  },
+  "widestTarget": 34,
+  "widestTargetText": "∀ (ε : K), 0 < ε → abs (L - M) < ε",
+  "widestHyp": 55,
+  "maxHyps": 9,
+  "startTarget": "L = M",
+  "complete": true
+ },
+ {
+  "file": "LinMap.lean",
+  "world": "2b linear maps",
+  "name": "map_zero",
+  "statement": "{f : V → V} (hf : Additive f) : f 0 = 0",
+  "moves": [
+   [
+    "apply eq_zero_of_add_self",
+    "apply"
+   ],
+   [
+    "rw [← hf]",
+    "rw"
+   ],
+   [
+    "rw [add_zero]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "f 0 = 0",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f 0 + f 0 = f 0",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (0 + 0) = f 0",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f 0 = f 0",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "apply": 1,
+   "rw": 2,
+   "rfl": 1
+  },
+  "widestTarget": 15,
+  "widestTargetText": "f 0 + f 0 = f 0",
+  "widestHyp": 15,
+  "maxHyps": 1,
+  "startTarget": "f 0 = 0",
+  "complete": true
+ },
+ {
+  "file": "LinMap.lean",
+  "world": "2b linear maps",
+  "name": "map_neg",
+  "statement": "{f : V → V} (hf : Additive f) (v : V) : f (-v) = -f v",
+  "moves": [
+   [
+    "apply neg_unique",
+    "apply"
+   ],
+   [
+    "rw [← hf]",
+    "rw"
+   ],
+   [
+    "rw [add_neg]",
+    "rw"
+   ],
+   [
+    "rw [map_zero hf]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "f (-v) = -f v",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f v + f (-v) = 0",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (v + -v) = 0",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f 0 = 0",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 = 0",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "apply": 1,
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 16,
+  "widestTargetText": "f v + f (-v) = 0",
+  "widestHyp": 15,
+  "maxHyps": 1,
+  "startTarget": "f (-v) = -f v",
+  "complete": true
+ },
+ {
+  "file": "LinMap.lean",
+  "world": "2b linear maps",
+  "name": "map_sub",
+  "statement": "{f : V → V} (hf : Additive f) (u v : V) : f (u - v) = f u - f v",
+  "moves": [
+   [
+    "rw [sub_eq]",
+    "rw"
+   ],
+   [
+    "rw [hf]",
+    "rw"
+   ],
+   [
+    "rw [map_neg hf]",
+    "rw"
+   ],
+   [
+    "rw [← sub_eq]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "f (u - v) = f u - f v",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (u + -v) = f u - f v",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f u + f (-v) = f u - f v",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f u + -f v = f u - f v",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f u - f v = f u - f v",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "rw": 4,
+   "rfl": 1
+  },
+  "widestTarget": 24,
+  "widestTargetText": "f u + f (-v) = f u - f v",
+  "widestHyp": 15,
+  "maxHyps": 1,
+  "startTarget": "f (u - v) = f u - f v",
+  "complete": true
+ },
+ {
+  "file": "LinMap.lean",
+  "world": "2b linear maps",
+  "name": "map_two",
+  "statement": "{f : V → V} (hf : Additive f) (v : V) : f ((2 : K) • v) = f v + f v",
+  "moves": [
+   [
+    "rw [two_smul]",
+    "rw"
+   ],
+   [
+    "rw [hf]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "f (2 • v) = f v + f v",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (v + v) = f v + f v",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f v + f v = f v + f v",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 3,
+  "kinds": {
+   "rw": 2,
+   "rfl": 1
+  },
+  "widestTarget": 21,
+  "widestTargetText": "f (2 • v) = f v + f v",
+  "widestHyp": 15,
+  "maxHyps": 1,
+  "startTarget": "f (2 • v) = f v + f v",
+  "complete": true
+ },
+ {
+  "file": "LinMap.lean",
+  "world": "2b linear maps",
+  "name": "map_comb",
+  "statement": "{f : V → V} (hf : Additive f) (hs : Scaling f) (a b : K) (u v : V) : f (a • u + b • v) = a • f u + b • f v",
+  "moves": [
+   [
+    "rw [hf]",
+    "rw"
+   ],
+   [
+    "rw [hs]",
+    "rw"
+   ],
+   [
+    "rw [hs]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "f (a • u + b • v) = a • f u + b • f v",
+    "hyps": [
+     "hf : Additive f",
+     "hs : Scaling f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (a • u) + f (b • v) = a • f u + b • f v",
+    "hyps": [
+     "hf : Additive f",
+     "hs : Scaling f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "a • f u + f (b • v) = a • f u + b • f v",
+    "hyps": [
+     "hf : Additive f",
+     "hs : Scaling f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "a • f u + b • f v = a • f u + b • f v",
+    "hyps": [
+     "hf : Additive f",
+     "hs : Scaling f"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 41,
+  "widestTargetText": "f (a • u) + f (b • v) = a • f u + b • f v",
+  "widestHyp": 15,
+  "maxHyps": 2,
+  "startTarget": "f (a • u + b • v) = a • f u + b • f v",
+  "complete": true
+ },
+ {
+  "file": "LinMap.lean",
+  "world": "2b linear maps",
+  "name": "idm_additive",
+  "statement": ": Additive idm",
+  "moves": [
+   [
+    "intro u",
+    "intro"
+   ],
+   [
+    "intro v",
+    "intro"
+   ],
+   [
+    "simp only [idm_apply]",
+    "tidy"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Additive idm",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "∀ (v : V), idm (u + v) = idm u + idm v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "idm (u + v) = idm u + idm v",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 3,
+  "kinds": {
+   "intro": 2,
+   "tidy": 1
+  },
+  "widestTarget": 38,
+  "widestTargetText": "∀ (v : V), idm (u + v) = idm u + idm v",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "Additive idm",
+  "complete": true
+ },
+ {
+  "file": "LinMap.lean",
+  "world": "2b linear maps",
+  "name": "comp_additive",
+  "statement": "{f g : V → V} (hf : Additive f) (hg : Additive g) : Additive (f ⊚ g)",
+  "moves": [
+   [
+    "intro u",
+    "intro"
+   ],
+   [
+    "intro v",
+    "intro"
+   ],
+   [
+    "simp only [comp_apply]",
+    "tidy"
+   ],
+   [
+    "rw [hg]",
+    "rw"
+   ],
+   [
+    "rw [hf]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Additive (f ⊚ g)",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∀ (v : V), (f ⊚ g) (u + v) = (f ⊚ g) u + (f ⊚ g) v",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "(f ⊚ g) (u + v) = (f ⊚ g) u + (f ⊚ g) v",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (g (u + v)) = f (g u) + f (g v)",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (g u + g v) = f (g u) + f (g v)",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (g u) + f (g v) = f (g u) + f (g v)",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 6,
+  "kinds": {
+   "intro": 2,
+   "tidy": 1,
+   "rw": 2,
+   "rfl": 1
+  },
+  "widestTarget": 50,
+  "widestTargetText": "∀ (v : V), (f ⊚ g) (u + v) = (f ⊚ g) u + (f ⊚ g) v",
+  "widestHyp": 15,
+  "maxHyps": 2,
+  "startTarget": "Additive (f ⊚ g)",
+  "complete": true
+ },
+ {
+  "file": "LinMap.lean",
+  "world": "2b linear maps",
+  "name": "comp_additive_by_hand",
+  "statement": "{f g : V → V} (hf : Additive f) (hg : Additive g) : Additive (f ⊚ g)",
+  "moves": [
+   [
+    "intro u",
+    "intro"
+   ],
+   [
+    "intro v",
+    "intro"
+   ],
+   [
+    "rw [comp_apply]",
+    "rw"
+   ],
+   [
+    "rw [comp_apply]",
+    "rw"
+   ],
+   [
+    "rw [comp_apply]",
+    "rw"
+   ],
+   [
+    "rw [hg]",
+    "rw"
+   ],
+   [
+    "rw [hf]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Additive (f ⊚ g)",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∀ (v : V), (f ⊚ g) (u + v) = (f ⊚ g) u + (f ⊚ g) v",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "(f ⊚ g) (u + v) = (f ⊚ g) u + (f ⊚ g) v",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (g (u + v)) = (f ⊚ g) u + (f ⊚ g) v",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (g (u + v)) = f (g u) + (f ⊚ g) v",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (g (u + v)) = f (g u) + f (g v)",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (g u + g v) = f (g u) + f (g v)",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (g u) + f (g v) = f (g u) + f (g v)",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 8,
+  "kinds": {
+   "intro": 2,
+   "rw": 5,
+   "rfl": 1
+  },
+  "widestTarget": 50,
+  "widestTargetText": "∀ (v : V), (f ⊚ g) (u + v) = (f ⊚ g) u + (f ⊚ g) v",
+  "widestHyp": 15,
+  "maxHyps": 2,
+  "startTarget": "Additive (f ⊚ g)",
+  "complete": true
+ },
+ {
+  "file": "LinMap.lean",
+  "world": "2b linear maps",
+  "name": "comp_scaling",
+  "statement": "{f g : V → V} (hf : Scaling f) (hg : Scaling g) : Scaling (f ⊚ g)",
+  "moves": [
+   [
+    "intro a",
+    "intro"
+   ],
+   [
+    "intro v",
+    "intro"
+   ],
+   [
+    "simp only [comp_apply]",
+    "tidy"
+   ],
+   [
+    "rw [hg]",
+    "rw"
+   ],
+   [
+    "rw [hf]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Scaling (f ⊚ g)",
+    "hyps": [
+     "hf : Scaling f",
+     "hg : Scaling g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∀ (v : V), (f ⊚ g) (a • v) = a • (f ⊚ g) v",
+    "hyps": [
+     "hf : Scaling f",
+     "hg : Scaling g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "(f ⊚ g) (a • v) = a • (f ⊚ g) v",
+    "hyps": [
+     "hf : Scaling f",
+     "hg : Scaling g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (g (a • v)) = a • f (g v)",
+    "hyps": [
+     "hf : Scaling f",
+     "hg : Scaling g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (a • g v) = a • f (g v)",
+    "hyps": [
+     "hf : Scaling f",
+     "hg : Scaling g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "a • f (g v) = a • f (g v)",
+    "hyps": [
+     "hf : Scaling f",
+     "hg : Scaling g"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 6,
+  "kinds": {
+   "intro": 2,
+   "tidy": 1,
+   "rw": 2,
+   "rfl": 1
+  },
+  "widestTarget": 42,
+  "widestTargetText": "∀ (v : V), (f ⊚ g) (a • v) = a • (f ⊚ g) v",
+  "widestHyp": 14,
+  "maxHyps": 2,
+  "startTarget": "Scaling (f ⊚ g)",
+  "complete": true
+ },
+ {
+  "file": "LinMap.lean",
+  "world": "2b linear maps",
+  "name": "add_additive",
+  "statement": "{f g : V → V} (hf : Additive f) (hg : Additive g) : Additive (f + g)",
+  "moves": [
+   [
+    "intro u",
+    "intro"
+   ],
+   [
+    "intro v",
+    "intro"
+   ],
+   [
+    "simp only [add_apply]",
+    "tidy"
+   ],
+   [
+    "rw [hf]",
+    "rw"
+   ],
+   [
+    "rw [hg]",
+    "rw"
+   ],
+   [
+    "rw [add_add_add_comm]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Additive (f + g)",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∀ (v : V), (f + g) (u + v) = (f + g) u + (f + g) v",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "(f + g) (u + v) = (f + g) u + (f + g) v",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (u + v) + g (u + v) = f u + g u + (f v + g v)",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f u + f v + g (u + v) = f u + g u + (f v + g v)",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f u + f v + (g u + g v) = f u + g u + (f v + g v)",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f u + g u + (f v + g v) = f u + g u + (f v + g v)",
+    "hyps": [
+     "hf : Additive f",
+     "hg : Additive g"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 7,
+  "kinds": {
+   "intro": 2,
+   "tidy": 1,
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 50,
+  "widestTargetText": "∀ (v : V), (f + g) (u + v) = (f + g) u + (f + g) v",
+  "widestHyp": 15,
+  "maxHyps": 2,
+  "startTarget": "Additive (f + g)",
+  "complete": true
+ },
+ {
+  "file": "LinMap.lean",
+  "world": "2b linear maps",
+  "name": "add_scaling",
+  "statement": "{f g : V → V} (hf : Scaling f) (hg : Scaling g) : Scaling (f + g)",
+  "moves": [
+   [
+    "intro a",
+    "intro"
+   ],
+   [
+    "intro v",
+    "intro"
+   ],
+   [
+    "simp only [add_apply]",
+    "tidy"
+   ],
+   [
+    "rw [hf]",
+    "rw"
+   ],
+   [
+    "rw [hg]",
+    "rw"
+   ],
+   [
+    "rw [smul_add]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Scaling (f + g)",
+    "hyps": [
+     "hf : Scaling f",
+     "hg : Scaling g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∀ (v : V), (f + g) (a • v) = a • (f + g) v",
+    "hyps": [
+     "hf : Scaling f",
+     "hg : Scaling g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "(f + g) (a • v) = a • (f + g) v",
+    "hyps": [
+     "hf : Scaling f",
+     "hg : Scaling g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (a • v) + g (a • v) = a • (f v + g v)",
+    "hyps": [
+     "hf : Scaling f",
+     "hg : Scaling g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "a • f v + g (a • v) = a • (f v + g v)",
+    "hyps": [
+     "hf : Scaling f",
+     "hg : Scaling g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "a • f v + a • g v = a • (f v + g v)",
+    "hyps": [
+     "hf : Scaling f",
+     "hg : Scaling g"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "a • f v + a • g v = a • f v + a • g v",
+    "hyps": [
+     "hf : Scaling f",
+     "hg : Scaling g"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 7,
+  "kinds": {
+   "intro": 2,
+   "tidy": 1,
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 42,
+  "widestTargetText": "∀ (v : V), (f + g) (a • v) = a • (f + g) v",
+  "widestHyp": 14,
+  "maxHyps": 2,
+  "startTarget": "Scaling (f + g)",
+  "complete": true
+ },
+ {
+  "file": "LinMap.lean",
+  "world": "2b linear maps",
+  "name": "comp_idm",
+  "statement": "(f : V → V) (v : V) : (f ⊚ idm) v = f v",
+  "moves": [
+   [
+    "rw [comp_apply]",
+    "rw"
+   ],
+   [
+    "rw [idm_apply]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "(f ⊚ idm) v = f v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "f (idm v) = f v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "f v = f v",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 3,
+  "kinds": {
+   "rw": 2,
+   "rfl": 1
+  },
+  "widestTarget": 17,
+  "widestTargetText": "(f ⊚ idm) v = f v",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "(f ⊚ idm) v = f v",
+  "complete": true
+ },
+ {
+  "file": "LinMap.lean",
+  "world": "2c kernel",
+  "name": "ker_add",
+  "statement": "{f : V → V} (hf : Additive f) (u v : V) (hu : f u = 0) (hv : f v = 0) : f (u + v) = 0",
+  "moves": [
+   [
+    "rw [hf]",
+    "rw"
+   ],
+   [
+    "rw [hu]",
+    "rw"
+   ],
+   [
+    "rw [hv]",
+    "rw"
+   ],
+   [
+    "rw [add_zero]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "f (u + v) = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hu : f u = 0",
+     "hv : f v = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f u + f v = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hu : f u = 0",
+     "hv : f v = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 + f v = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hu : f u = 0",
+     "hv : f v = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 + 0 = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hu : f u = 0",
+     "hv : f v = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hu : f u = 0",
+     "hv : f v = 0"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "rw": 4,
+   "rfl": 1
+  },
+  "widestTarget": 13,
+  "widestTargetText": "f (u + v) = 0",
+  "widestHyp": 15,
+  "maxHyps": 3,
+  "startTarget": "f (u + v) = 0",
+  "complete": true
+ },
+ {
+  "file": "LinMap.lean",
+  "world": "2c kernel",
+  "name": "ker_smul",
+  "statement": "{f : V → V} (hs : Scaling f) (a : K) (v : V) (hv : f v = 0) : f (a • v) = 0",
+  "moves": [
+   [
+    "rw [hs]",
+    "rw"
+   ],
+   [
+    "rw [hv]",
+    "rw"
+   ],
+   [
+    "rw [smul_zero]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "f (a • v) = 0",
+    "hyps": [
+     "hs : Scaling f",
+     "hv : f v = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "a • f v = 0",
+    "hyps": [
+     "hs : Scaling f",
+     "hv : f v = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "a • 0 = 0",
+    "hyps": [
+     "hs : Scaling f",
+     "hv : f v = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 = 0",
+    "hyps": [
+     "hs : Scaling f",
+     "hv : f v = 0"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 13,
+  "widestTargetText": "f (a • v) = 0",
+  "widestHyp": 14,
+  "maxHyps": 2,
+  "startTarget": "f (a • v) = 0",
+  "complete": true
+ },
+ {
+  "file": "LinMap.lean",
+  "world": "2c kernel",
+  "name": "ker_trivial_of_inj",
+  "statement": "{f : V → V} (hf : Additive f) (hi : Inj f) (v : V) (h : f v = 0) : v = 0",
+  "moves": [
+   [
+    "rw [← map_zero hf] at h",
+    "rw"
+   ],
+   [
+    "apply hi at h",
+    "apply at"
+   ],
+   [
+    "exact h",
+    "exact"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "v = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hi : Inj f",
+     "h : f v = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "v = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hi : Inj f",
+     "h : f v = f 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "v = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hi : Inj f",
+     "h : v = 0"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 3,
+  "kinds": {
+   "rw": 1,
+   "apply at": 1,
+   "exact": 1
+  },
+  "widestTarget": 5,
+  "widestTargetText": "v = 0",
+  "widestHyp": 15,
+  "maxHyps": 3,
+  "startTarget": "v = 0",
+  "complete": true
+ },
+ {
+  "file": "LinMap.lean",
+  "world": "2c kernel",
+  "name": "inj_of_ker_trivial",
+  "statement": "{f : V → V} (hf : Additive f) (hk : ∀ v, f v = 0 → v = 0) : Inj f",
+  "moves": [
+   [
+    "intro u",
+    "intro"
+   ],
+   [
+    "intro v",
+    "intro"
+   ],
+   [
+    "intro h",
+    "intro"
+   ],
+   [
+    "apply eq_of_sub_eq_zero",
+    "apply"
+   ],
+   [
+    "apply hk",
+    "apply"
+   ],
+   [
+    "rw [map_sub hf]",
+    "rw"
+   ],
+   [
+    "rw [h]",
+    "rw"
+   ],
+   [
+    "rw [sub_self]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Inj f",
+    "hyps": [
+     "hf : Additive f",
+     "hk : ∀ (v : V), f v = 0 → v = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "∀ (v : V), f u = f v → u = v",
+    "hyps": [
+     "hf : Additive f",
+     "hk : ∀ (v : V), f v = 0 → v = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f u = f v → u = v",
+    "hyps": [
+     "hf : Additive f",
+     "hk : ∀ (v : V), f v = 0 → v = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "u = v",
+    "hyps": [
+     "hf : Additive f",
+     "hk : ∀ (v : V), f v = 0 → v = 0",
+     "h : f u = f v"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "u - v = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hk : ∀ (v : V), f v = 0 → v = 0",
+     "h : f u = f v"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (u - v) = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hk : ∀ (v : V), f v = 0 → v = 0",
+     "h : f u = f v"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f u - f v = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hk : ∀ (v : V), f v = 0 → v = 0",
+     "h : f u = f v"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f v - f v = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hk : ∀ (v : V), f v = 0 → v = 0",
+     "h : f u = f v"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 = 0",
+    "hyps": [
+     "hf : Additive f",
+     "hk : ∀ (v : V), f v = 0 → v = 0",
+     "h : f u = f v"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 9,
+  "kinds": {
+   "intro": 3,
+   "apply": 2,
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 28,
+  "widestTargetText": "∀ (v : V), f u = f v → u = v",
+  "widestHyp": 31,
+  "maxHyps": 3,
+  "startTarget": "Inj f",
+  "complete": true
+ },
+ {
+  "file": "LinMap.lean",
+  "world": "2c kernel",
+  "name": "image_add",
+  "statement": "{f : V → V} (hf : Additive f) (u v : V) : ∃ w, f w = f u + f v",
+  "moves": [
+   [
+    "use u + v",
+    "use"
+   ],
+   [
+    "rw [hf]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "∃ w, f w = f u + f v",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f (u + v) = f u + f v",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f u + f v = f u + f v",
+    "hyps": [
+     "hf : Additive f"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 3,
+  "kinds": {
+   "use": 1,
+   "rw": 1,
+   "rfl": 1
+  },
+  "widestTarget": 21,
+  "widestTargetText": "f (u + v) = f u + f v",
+  "widestHyp": 15,
+  "maxHyps": 1,
+  "startTarget": "∃ w, f w = f u + f v",
+  "complete": true
+ },
+ {
+  "file": "LinMap.lean",
+  "world": "2c kernel",
+  "name": "ker_of_both",
+  "statement": "{f g : V → V} (u : V) (hu : f u = 0) (hv : g u = 0) : (f + g) u = 0",
+  "moves": [
+   [
+    "rw [add_apply]",
+    "rw"
+   ],
+   [
+    "rw [hu]",
+    "rw"
+   ],
+   [
+    "rw [hv]",
+    "rw"
+   ],
+   [
+    "rw [add_zero]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "(f + g) u = 0",
+    "hyps": [
+     "hu : f u = 0",
+     "hv : g u = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "f u + g u = 0",
+    "hyps": [
+     "hu : f u = 0",
+     "hv : g u = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 + g u = 0",
+    "hyps": [
+     "hu : f u = 0",
+     "hv : g u = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 + 0 = 0",
+    "hyps": [
+     "hu : f u = 0",
+     "hv : g u = 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 = 0",
+    "hyps": [
+     "hu : f u = 0",
+     "hv : g u = 0"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "rw": 4,
+   "rfl": 1
+  },
+  "widestTarget": 13,
+  "widestTargetText": "(f + g) u = 0",
+  "widestHyp": 12,
+  "maxHyps": 2,
+  "startTarget": "(f + g) u = 0",
+  "complete": true
+ },
+ {
+  "file": "Matrix.lean",
+  "world": "2d matrices",
+  "name": "mat_add_comm",
+  "statement": "(a b c d e f g h : K) : mat a b c d + mat e f g h = mat e f g h + mat a b c d",
+  "moves": [
+   [
+    "rw [add_mat]",
+    "rw"
+   ],
+   [
+    "rw [add_mat]",
+    "rw"
+   ],
+   [
+    "rw [add_comm a]",
+    "rw"
+   ],
+   [
+    "rw [add_comm b]",
+    "rw"
+   ],
+   [
+    "rw [add_comm c]",
+    "rw"
+   ],
+   [
+    "rw [add_comm d]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "mat a b c d + mat e f g h = mat e f g h + mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat (a + e) (b + f) (c + g) (d + h) = mat e f g h + mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat (a + e) (b + f) (c + g) (d + h) = mat (e + a) (f + b) (g + c) (h + d)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat (e + a) (b + f) (c + g) (d + h) = mat (e + a) (f + b) (g + c) (h + d)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat (e + a) (f + b) (c + g) (d + h) = mat (e + a) (f + b) (g + c) (h + d)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat (e + a) (f + b) (g + c) (d + h) = mat (e + a) (f + b) (g + c) (h + d)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat (e + a) (f + b) (g + c) (h + d) = mat (e + a) (f + b) (g + c) (h + d)",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 7,
+  "kinds": {
+   "rw": 6,
+   "rfl": 1
+  },
+  "widestTarget": 73,
+  "widestTargetText": "mat (a + e) (b + f) (c + g) (d + h) = mat (e + a) (f + b) (g + c) (h + d)",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "mat a b c d + mat e f g h = mat e f g h + mat a b c d",
+  "complete": true
+ },
+ {
+  "file": "Matrix.lean",
+  "world": "2d matrices",
+  "name": "mat_mul_one",
+  "statement": "(a b c d : K) : mat a b c d * 1 = mat a b c d",
+  "moves": [
+   [
+    "rw [one_mat]",
+    "rw"
+   ],
+   [
+    "rw [mul_mat]",
+    "rw"
+   ],
+   [
+    "simp only [mul_one, mul_zero, add_zero, zero_add]",
+    "tidy"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "mat a b c d * 1 = mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat a b c d * mat 1 0 0 1 = mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat (a * 1 + b * 0) (a * 0 + b * 1) (c * 1 + d * 0) (c * 0 + d * 1) = mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 3,
+  "kinds": {
+   "rw": 2,
+   "tidy": 1
+  },
+  "widestTarget": 81,
+  "widestTargetText": "mat (a * 1 + b * 0) (a * 0 + b * 1) (c * 1 + d * 0) (c * 0 + d * 1) = mat a b c d",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "mat a b c d * 1 = mat a b c d",
+  "complete": true
+ },
+ {
+  "file": "Matrix.lean",
+  "world": "2d matrices",
+  "name": "mat_mul_one_by_hand",
+  "statement": "(a b c d : K) : mat a b c d * 1 = mat a b c d",
+  "moves": [
+   [
+    "rw [one_mat]",
+    "rw"
+   ],
+   [
+    "rw [mul_mat]",
+    "rw"
+   ],
+   [
+    "rw [mul_one]",
+    "rw"
+   ],
+   [
+    "rw [mul_zero]",
+    "rw"
+   ],
+   [
+    "rw [mul_zero]",
+    "rw"
+   ],
+   [
+    "rw [mul_one]",
+    "rw"
+   ],
+   [
+    "rw [mul_one]",
+    "rw"
+   ],
+   [
+    "rw [mul_zero]",
+    "rw"
+   ],
+   [
+    "rw [mul_zero]",
+    "rw"
+   ],
+   [
+    "rw [mul_one]",
+    "rw"
+   ],
+   [
+    "rw [add_zero]",
+    "rw"
+   ],
+   [
+    "rw [zero_add]",
+    "rw"
+   ],
+   [
+    "rw [add_zero]",
+    "rw"
+   ],
+   [
+    "rw [zero_add]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "mat a b c d * 1 = mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat a b c d * mat 1 0 0 1 = mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat (a * 1 + b * 0) (a * 0 + b * 1) (c * 1 + d * 0) (c * 0 + d * 1) = mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat (a + b * 0) (a * 0 + b * 1) (c * 1 + d * 0) (c * 0 + d * 1) = mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat (a + 0) (a * 0 + b * 1) (c * 1 + d * 0) (c * 0 + d * 1) = mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat (a + 0) (0 + b * 1) (c * 1 + d * 0) (c * 0 + d * 1) = mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat (a + 0) (0 + b) (c * 1 + d * 0) (c * 0 + d * 1) = mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat (a + 0) (0 + b) (c + d * 0) (c * 0 + d * 1) = mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat (a + 0) (0 + b) (c + 0) (c * 0 + d * 1) = mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat (a + 0) (0 + b) (c + 0) (0 + d * 1) = mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat (a + 0) (0 + b) (c + 0) (0 + d) = mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat a (0 + b) (c + 0) (0 + d) = mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat a b (c + 0) (0 + d) = mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat a b c (0 + d) = mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "mat a b c d = mat a b c d",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 15,
+  "kinds": {
+   "rw": 14,
+   "rfl": 1
+  },
+  "widestTarget": 81,
+  "widestTargetText": "mat (a * 1 + b * 0) (a * 0 + b * 1) (c * 1 + d * 0) (c * 0 + d * 1) = mat a b c d",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "mat a b c d * 1 = mat a b c d",
+  "complete": true
+ },
+ {
+  "file": "Matrix.lean",
+  "world": "2d matrices",
+  "name": "det_one",
+  "statement": ": det 1 = (1 : K)",
+  "moves": [
+   [
+    "rw [one_mat]",
+    "rw"
+   ],
+   [
+    "rw [det_mat]",
+    "rw"
+   ],
+   [
+    "rw [mul_one]",
+    "rw"
+   ],
+   [
+    "rw [mul_zero]",
+    "rw"
+   ],
+   [
+    "rw [sub_zero]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "det 1 = 1",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "det (mat 1 0 0 1) = 1",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "1 * 1 - 0 * 0 = 1",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "1 - 0 * 0 = 1",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "1 - 0 = 1",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "1 = 1",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 6,
+  "kinds": {
+   "rw": 5,
+   "rfl": 1
+  },
+  "widestTarget": 21,
+  "widestTargetText": "det (mat 1 0 0 1) = 1",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "det 1 = 1",
+  "complete": true
+ },
+ {
+  "file": "Matrix.lean",
+  "world": "2d matrices",
+  "name": "det_tp",
+  "statement": "(a b c d : K) : det (tp (mat a b c d)) = det (mat a b c d)",
+  "moves": [
+   [
+    "rw [tp_mat]",
+    "rw"
+   ],
+   [
+    "rw [det_mat]",
+    "rw"
+   ],
+   [
+    "rw [det_mat]",
+    "rw"
+   ],
+   [
+    "rw [mul_comm c]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "det (tp (mat a b c d)) = det (mat a b c d)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "det (mat a c b d) = det (mat a b c d)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * d - c * b = det (mat a b c d)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * d - c * b = a * d - b * c",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * d - b * c = a * d - b * c",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "rw": 4,
+   "rfl": 1
+  },
+  "widestTarget": 42,
+  "widestTargetText": "det (tp (mat a b c d)) = det (mat a b c d)",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "det (tp (mat a b c d)) = det (mat a b c d)",
+  "complete": true
+ },
+ {
+  "file": "Matrix.lean",
+  "world": "2d matrices",
+  "name": "tr_mul_comm",
+  "statement": "(a b c d e f g h : K) : tr (mat a b c d * mat e f g h) = tr (mat e f g h * mat a b c d)",
+  "moves": [
+   [
+    "rw [mul_mat]",
+    "rw"
+   ],
+   [
+    "rw [mul_mat]",
+    "rw"
+   ],
+   [
+    "rw [tr_mat]",
+    "rw"
+   ],
+   [
+    "rw [tr_mat]",
+    "rw"
+   ],
+   [
+    "simp only [mul_comm, add_comm, add_left_comm, add_assoc]",
+    "tidy"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "tr (mat a b c d * mat e f g h) = tr (mat e f g h * mat a b c d)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "tr (mat (a * e + b * g) (a * f + b * h) (c * e + d * g) (c * f + d * h)) = tr (mat e f g h * mat a b c d)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "tr (mat (a * e + b * g) (a * f + b * h) (c * e + d * g) (c * f + d * h)) = tr (mat (e * a + f * c) (e * b + f * d) (g * a + h * c) (g * b + h * d))",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * e + b * g + (c * f + d * h) = tr (mat (e * a + f * c) (e * b + f * d) (g * a + h * c) (g * b + h * d))",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * e + b * g + (c * f + d * h) = e * a + f * c + (g * b + h * d)",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "rw": 4,
+   "tidy": 1
+  },
+  "widestTarget": 147,
+  "widestTargetText": "tr (mat (a * e + b * g) (a * f + b * h) (c * e + d * g) (c * f + d * h)) = tr (mat (e * a + f * c) (e * b + f * d) (g * a + h * c) (g * b + h * d))",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "tr (mat a b c d * mat e f g h) = tr (mat e f g h * mat a b c d)",
+  "complete": true
+ },
+ {
+  "file": "Prob.lean",
+  "world": "4 probability",
+  "name": "P_compl_add",
+  "statement": "(A : Ev) : P A + P Aᶜ = 1",
+  "moves": [
+   [
+    "have h := inter_compl A",
+    "have"
+   ],
+   [
+    "apply P_add at h",
+    "apply at"
+   ],
+   [
+    "rw [union_compl] at h",
+    "rw"
+   ],
+   [
+    "rw [P_univ] at h",
+    "rw"
+   ],
+   [
+    "rw [← h]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "P A + P Aᶜ = 1",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "P A + P Aᶜ = 1",
+    "hyps": [
+     "h : A ∩ Aᶜ = ∅"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P A + P Aᶜ = 1",
+    "hyps": [
+     "h : P (A ∪ Aᶜ) = P A + P Aᶜ"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P A + P Aᶜ = 1",
+    "hyps": [
+     "h : P Ω = P A + P Aᶜ"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P A + P Aᶜ = 1",
+    "hyps": [
+     "h : 1 = P A + P Aᶜ"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "1 = 1",
+    "hyps": [
+     "h : 1 = P A + P Aᶜ"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 6,
+  "kinds": {
+   "have": 1,
+   "apply at": 1,
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 14,
+  "widestTargetText": "P A + P Aᶜ = 1",
+  "widestHyp": 27,
+  "maxHyps": 1,
+  "startTarget": "P A + P Aᶜ = 1",
+  "complete": true
+ },
+ {
+  "file": "Prob.lean",
+  "world": "4 probability",
+  "name": "P_compl",
+  "statement": "(A : Ev) : P Aᶜ = 1 - P A",
+  "moves": [
+   [
+    "apply eq_sub_of_add_eq",
+    "apply"
+   ],
+   [
+    "apply P_compl_add",
+    "apply"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "P Aᶜ = 1 - P A",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "P A + P Aᶜ = 1",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 2,
+  "kinds": {
+   "apply": 2
+  },
+  "widestTarget": 14,
+  "widestTargetText": "P Aᶜ = 1 - P A",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "P Aᶜ = 1 - P A",
+  "complete": true
+ },
+ {
+  "file": "Prob.lean",
+  "world": "4 probability",
+  "name": "P_empty",
+  "statement": ": P ∅ = 0",
+  "moves": [
+   [
+    "have h := P_compl_add Ω",
+    "have"
+   ],
+   [
+    "rw [P_univ] at h",
+    "rw"
+   ],
+   [
+    "rw [compl_univ] at h",
+    "rw"
+   ],
+   [
+    "apply zero_unique at h",
+    "apply at"
+   ],
+   [
+    "exact h",
+    "exact"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "P ∅ = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "P ∅ = 0",
+    "hyps": [
+     "h : P Ω + P Ωᶜ = 1"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P ∅ = 0",
+    "hyps": [
+     "h : 1 + P Ωᶜ = 1"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P ∅ = 0",
+    "hyps": [
+     "h : 1 + P ∅ = 1"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P ∅ = 0",
+    "hyps": [
+     "h : P ∅ = 0"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "have": 1,
+   "rw": 2,
+   "apply at": 1,
+   "exact": 1
+  },
+  "widestTarget": 7,
+  "widestTargetText": "P ∅ = 0",
+  "widestHyp": 18,
+  "maxHyps": 1,
+  "startTarget": "P ∅ = 0",
+  "complete": true
+ },
+ {
+  "file": "Prob.lean",
+  "world": "4 probability",
+  "name": "P_le_one",
+  "statement": "(A : Ev) : P A ≤ 1",
+  "moves": [
+   [
+    "rw [← P_compl_add A]",
+    "rw"
+   ],
+   [
+    "apply le_add_of_nonneg",
+    "apply"
+   ],
+   [
+    "apply P_nonneg",
+    "apply"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "P A ≤ 1",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "P A ≤ P A + P Aᶜ",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "0 ≤ P Aᶜ",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 3,
+  "kinds": {
+   "rw": 1,
+   "apply": 2
+  },
+  "widestTarget": 16,
+  "widestTargetText": "P A ≤ P A + P Aᶜ",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "P A ≤ 1",
+  "complete": true
+ },
+ {
+  "file": "Prob.lean",
+  "world": "4 probability",
+  "name": "P_mono",
+  "statement": "(A B : Ev) (h : A ⊆ B) : P A ≤ P B",
+  "moves": [
+   [
+    "apply rest_of_subset at h",
+    "apply at"
+   ],
+   [
+    "rw [← h]",
+    "rw"
+   ],
+   [
+    "have h2 := rest_disj A B",
+    "have"
+   ],
+   [
+    "apply P_add at h2",
+    "apply at"
+   ],
+   [
+    "rw [h2]",
+    "rw"
+   ],
+   [
+    "apply le_add_of_nonneg",
+    "apply"
+   ],
+   [
+    "apply P_nonneg",
+    "apply"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "P A ≤ P B",
+    "hyps": [
+     "h : A ⊆ B"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P A ≤ P B",
+    "hyps": [
+     "h : A ∪ B ∩ Aᶜ = B"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P A ≤ P (A ∪ B ∩ Aᶜ)",
+    "hyps": [
+     "h : A ∪ B ∩ Aᶜ = B"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P A ≤ P (A ∪ B ∩ Aᶜ)",
+    "hyps": [
+     "h : A ∪ B ∩ Aᶜ = B",
+     "h2 : A ∩ (B ∩ Aᶜ) = ∅"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P A ≤ P (A ∪ B ∩ Aᶜ)",
+    "hyps": [
+     "h : A ∪ B ∩ Aᶜ = B",
+     "h2 : P (A ∪ B ∩ Aᶜ) = P A + P (B ∩ Aᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P A ≤ P A + P (B ∩ Aᶜ)",
+    "hyps": [
+     "h : A ∪ B ∩ Aᶜ = B",
+     "h2 : P (A ∪ B ∩ Aᶜ) = P A + P (B ∩ Aᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 ≤ P (B ∩ Aᶜ)",
+    "hyps": [
+     "h : A ∪ B ∩ Aᶜ = B",
+     "h2 : P (A ∪ B ∩ Aᶜ) = P A + P (B ∩ Aᶜ)"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 7,
+  "kinds": {
+   "apply at": 2,
+   "rw": 2,
+   "have": 1,
+   "apply": 2
+  },
+  "widestTarget": 22,
+  "widestTargetText": "P A ≤ P A + P (B ∩ Aᶜ)",
+  "widestHyp": 38,
+  "maxHyps": 2,
+  "startTarget": "P A ≤ P B",
+  "complete": true
+ },
+ {
+  "file": "Prob.lean",
+  "world": "4 probability",
+  "name": "P_union",
+  "statement": "(A B : Ev) : P (A ∪ B) + P (A ∩ B) = P A + P B",
+  "moves": [
+   [
+    "have h1 := rest_disj A B",
+    "have"
+   ],
+   [
+    "apply P_add at h1",
+    "apply at"
+   ],
+   [
+    "rw [union_rest] at h1",
+    "rw"
+   ],
+   [
+    "have h2 := split_disj B A",
+    "have"
+   ],
+   [
+    "apply P_add at h2",
+    "apply at"
+   ],
+   [
+    "rw [split] at h2",
+    "rw"
+   ],
+   [
+    "rw [h1]",
+    "rw"
+   ],
+   [
+    "rw [h2]",
+    "rw"
+   ],
+   [
+    "rw [inter_comm B A]",
+    "rw"
+   ],
+   [
+    "rw [add_assoc]",
+    "rw"
+   ],
+   [
+    "rw [add_comm (P (B ∩ Aᶜ))]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "P (A ∪ B) + P (A ∩ B) = P A + P B",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∪ B) + P (A ∩ B) = P A + P B",
+    "hyps": [
+     "h1 : A ∩ (B ∩ Aᶜ) = ∅"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∪ B) + P (A ∩ B) = P A + P B",
+    "hyps": [
+     "h1 : P (A ∪ B ∩ Aᶜ) = P A + P (B ∩ Aᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∪ B) + P (A ∩ B) = P A + P B",
+    "hyps": [
+     "h1 : P (A ∪ B) = P A + P (B ∩ Aᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∪ B) + P (A ∩ B) = P A + P B",
+    "hyps": [
+     "h1 : P (A ∪ B) = P A + P (B ∩ Aᶜ)",
+     "h2 : B ∩ A ∩ (B ∩ Aᶜ) = ∅"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∪ B) + P (A ∩ B) = P A + P B",
+    "hyps": [
+     "h1 : P (A ∪ B) = P A + P (B ∩ Aᶜ)",
+     "h2 : P (B ∩ A ∪ B ∩ Aᶜ) = P (B ∩ A) + P (B ∩ Aᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∪ B) + P (A ∩ B) = P A + P B",
+    "hyps": [
+     "h1 : P (A ∪ B) = P A + P (B ∩ Aᶜ)",
+     "h2 : P B = P (B ∩ A) + P (B ∩ Aᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P A + P (B ∩ Aᶜ) + P (A ∩ B) = P A + P B",
+    "hyps": [
+     "h1 : P (A ∪ B) = P A + P (B ∩ Aᶜ)",
+     "h2 : P B = P (B ∩ A) + P (B ∩ Aᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P A + P (B ∩ Aᶜ) + P (A ∩ B) = P A + (P (B ∩ A) + P (B ∩ Aᶜ))",
+    "hyps": [
+     "h1 : P (A ∪ B) = P A + P (B ∩ Aᶜ)",
+     "h2 : P B = P (B ∩ A) + P (B ∩ Aᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P A + P (B ∩ Aᶜ) + P (A ∩ B) = P A + (P (A ∩ B) + P (B ∩ Aᶜ))",
+    "hyps": [
+     "h1 : P (A ∪ B) = P A + P (B ∩ Aᶜ)",
+     "h2 : P B = P (B ∩ A) + P (B ∩ Aᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P A + (P (B ∩ Aᶜ) + P (A ∩ B)) = P A + (P (A ∩ B) + P (B ∩ Aᶜ))",
+    "hyps": [
+     "h1 : P (A ∪ B) = P A + P (B ∩ Aᶜ)",
+     "h2 : P B = P (B ∩ A) + P (B ∩ Aᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P A + (P (A ∩ B) + P (B ∩ Aᶜ)) = P A + (P (A ∩ B) + P (B ∩ Aᶜ))",
+    "hyps": [
+     "h1 : P (A ∪ B) = P A + P (B ∩ Aᶜ)",
+     "h2 : P B = P (B ∩ A) + P (B ∩ Aᶜ)"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 12,
+  "kinds": {
+   "have": 2,
+   "apply at": 2,
+   "rw": 7,
+   "rfl": 1
+  },
+  "widestTarget": 63,
+  "widestTargetText": "P A + (P (B ∩ Aᶜ) + P (A ∩ B)) = P A + (P (A ∩ B) + P (B ∩ Aᶜ))",
+  "widestHyp": 48,
+  "maxHyps": 2,
+  "startTarget": "P (A ∪ B) + P (A ∩ B) = P A + P B",
+  "complete": true
+ },
+ {
+  "file": "Prob.lean",
+  "world": "4 probability",
+  "name": "bayes_mul",
+  "statement": "(A B : Ev) : Pc A B * P B = Pc B A * P A",
+  "moves": [
+   [
+    "rw [mul_rule]",
+    "rw"
+   ],
+   [
+    "rw [mul_rule]",
+    "rw"
+   ],
+   [
+    "rw [inter_comm]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Pc A B * P B = Pc B A * P A",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∩ B) = Pc B A * P A",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∩ B) = P (B ∩ A)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "P (B ∩ A) = P (B ∩ A)",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 27,
+  "widestTargetText": "Pc A B * P B = Pc B A * P A",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "Pc A B * P B = Pc B A * P A",
+  "complete": true
+ },
+ {
+  "file": "Prob.lean",
+  "world": "4 probability",
+  "name": "bayes",
+  "statement": "(A B : Ev) (h : P B ≠ 0) : Pc A B = Pc B A * P A / P B",
+  "moves": [
+   [
+    "apply eq_div_of_mul_eq",
+    "apply"
+   ],
+   [
+    "exact h",
+    "exact"
+   ],
+   [
+    "apply bayes_mul",
+    "apply"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Pc A B = Pc B A * P A / P B",
+    "hyps": [
+     "h : P B ≠ 0"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P B ≠ 0",
+    "hyps": [
+     "h : P B ≠ 0"
+    ],
+    "ngoals": 2
+   },
+   {
+    "target": "Pc A B * P B = Pc B A * P A",
+    "hyps": [
+     "h : P B ≠ 0"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 3,
+  "kinds": {
+   "apply": 2,
+   "exact": 1
+  },
+  "widestTarget": 27,
+  "widestTargetText": "Pc A B = Pc B A * P A / P B",
+  "widestHyp": 11,
+  "maxHyps": 1,
+  "startTarget": "Pc A B = Pc B A * P A / P B",
+  "complete": true
+ },
+ {
+  "file": "Prob.lean",
+  "world": "4 probability",
+  "name": "total_prob",
+  "statement": "(A B : Ev) : P A = Pc A B * P B + Pc A Bᶜ * P Bᶜ",
+  "moves": [
+   [
+    "rw [mul_rule]",
+    "rw"
+   ],
+   [
+    "rw [mul_rule]",
+    "rw"
+   ],
+   [
+    "have h := split_disj A B",
+    "have"
+   ],
+   [
+    "apply P_add at h",
+    "apply at"
+   ],
+   [
+    "rw [split] at h",
+    "rw"
+   ],
+   [
+    "exact h",
+    "exact"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "P A = Pc A B * P B + Pc A Bᶜ * P Bᶜ",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "P A = P (A ∩ B) + Pc A Bᶜ * P Bᶜ",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "P A = P (A ∩ B) + P (A ∩ Bᶜ)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "P A = P (A ∩ B) + P (A ∩ Bᶜ)",
+    "hyps": [
+     "h : A ∩ B ∩ (A ∩ Bᶜ) = ∅"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P A = P (A ∩ B) + P (A ∩ Bᶜ)",
+    "hyps": [
+     "h : P (A ∩ B ∪ A ∩ Bᶜ) = P (A ∩ B) + P (A ∩ Bᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P A = P (A ∩ B) + P (A ∩ Bᶜ)",
+    "hyps": [
+     "h : P A = P (A ∩ B) + P (A ∩ Bᶜ)"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 6,
+  "kinds": {
+   "rw": 3,
+   "have": 1,
+   "apply at": 1,
+   "exact": 1
+  },
+  "widestTarget": 35,
+  "widestTargetText": "P A = Pc A B * P B + Pc A Bᶜ * P Bᶜ",
+  "widestHyp": 47,
+  "maxHyps": 1,
+  "startTarget": "P A = Pc A B * P B + Pc A Bᶜ * P Bᶜ",
+  "complete": true
+ },
+ {
+  "file": "Prob.lean",
+  "world": "4 probability",
+  "name": "indep_compl",
+  "statement": "(A B : Ev) (h : P (A ∩ B) = P A * P B) : P (A ∩ Bᶜ) = P A * P Bᶜ",
+  "moves": [
+   [
+    "have h1 := split_disj A B",
+    "have"
+   ],
+   [
+    "apply P_add at h1",
+    "apply at"
+   ],
+   [
+    "rw [split] at h1",
+    "rw"
+   ],
+   [
+    "rw [P_compl]",
+    "rw"
+   ],
+   [
+    "rw [mul_sub]",
+    "rw"
+   ],
+   [
+    "rw [mul_one]",
+    "rw"
+   ],
+   [
+    "rw [← h]",
+    "rw"
+   ],
+   [
+    "apply eq_sub_of_add_eq",
+    "apply"
+   ],
+   [
+    "rw [← h1]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "P (A ∩ Bᶜ) = P A * P Bᶜ",
+    "hyps": [
+     "h : P (A ∩ B) = P A * P B"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∩ Bᶜ) = P A * P Bᶜ",
+    "hyps": [
+     "h : P (A ∩ B) = P A * P B",
+     "h1 : A ∩ B ∩ (A ∩ Bᶜ) = ∅"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∩ Bᶜ) = P A * P Bᶜ",
+    "hyps": [
+     "h : P (A ∩ B) = P A * P B",
+     "h1 : P (A ∩ B ∪ A ∩ Bᶜ) = P (A ∩ B) + P (A ∩ Bᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∩ Bᶜ) = P A * P Bᶜ",
+    "hyps": [
+     "h : P (A ∩ B) = P A * P B",
+     "h1 : P A = P (A ∩ B) + P (A ∩ Bᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∩ Bᶜ) = P A * (1 - P B)",
+    "hyps": [
+     "h : P (A ∩ B) = P A * P B",
+     "h1 : P A = P (A ∩ B) + P (A ∩ Bᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∩ Bᶜ) = P A * 1 - P A * P B",
+    "hyps": [
+     "h : P (A ∩ B) = P A * P B",
+     "h1 : P A = P (A ∩ B) + P (A ∩ Bᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∩ Bᶜ) = P A - P A * P B",
+    "hyps": [
+     "h : P (A ∩ B) = P A * P B",
+     "h1 : P A = P (A ∩ B) + P (A ∩ Bᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∩ Bᶜ) = P A - P (A ∩ B)",
+    "hyps": [
+     "h : P (A ∩ B) = P A * P B",
+     "h1 : P A = P (A ∩ B) + P (A ∩ Bᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P (A ∩ B) + P (A ∩ Bᶜ) = P A",
+    "hyps": [
+     "h : P (A ∩ B) = P A * P B",
+     "h1 : P A = P (A ∩ B) + P (A ∩ Bᶜ)"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "P A = P A",
+    "hyps": [
+     "h : P (A ∩ B) = P A * P B",
+     "h1 : P A = P (A ∩ B) + P (A ∩ Bᶜ)"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 10,
+  "kinds": {
+   "have": 1,
+   "apply at": 1,
+   "rw": 6,
+   "apply": 1,
+   "rfl": 1
+  },
+  "widestTarget": 32,
+  "widestTargetText": "P (A ∩ Bᶜ) = P A * 1 - P A * P B",
+  "widestHyp": 48,
+  "maxHyps": 2,
+  "startTarget": "P (A ∩ Bᶜ) = P A * P Bᶜ",
+  "complete": true
+ },
+ {
+  "file": "Prob.lean",
+  "world": "4b expectation",
+  "name": "E_zero",
+  "statement": ": E 0 = 0",
+  "moves": [
+   [
+    "apply eq_zero_of_add_self",
+    "apply"
+   ],
+   [
+    "rw [← E_add]",
+    "rw"
+   ],
+   [
+    "rw [add_zero]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "E 0 = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "E 0 + E 0 = E 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "E (0 + 0) = E 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "E 0 = E 0",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "apply": 1,
+   "rw": 2,
+   "rfl": 1
+  },
+  "widestTarget": 15,
+  "widestTargetText": "E 0 + E 0 = E 0",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "E 0 = 0",
+  "complete": true
+ },
+ {
+  "file": "Prob.lean",
+  "world": "4b expectation",
+  "name": "E_neg",
+  "statement": "(X : RV) : E (-X) = -E X",
+  "moves": [
+   [
+    "apply neg_unique",
+    "apply"
+   ],
+   [
+    "rw [← E_add]",
+    "rw"
+   ],
+   [
+    "rw [add_neg]",
+    "rw"
+   ],
+   [
+    "rw [E_zero]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "E (-X) = -E X",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "E X + E (-X) = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "E (X + -X) = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "E 0 = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "0 = 0",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "apply": 1,
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 16,
+  "widestTargetText": "E X + E (-X) = 0",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "E (-X) = -E X",
+  "complete": true
+ },
+ {
+  "file": "Prob.lean",
+  "world": "4b expectation",
+  "name": "E_affine",
+  "statement": "(a b : K) (X : RV) : E (a • X + b • 1) = a * E X + b",
+  "moves": [
+   [
+    "rw [E_add]",
+    "rw"
+   ],
+   [
+    "rw [E_smul]",
+    "rw"
+   ],
+   [
+    "rw [E_smul]",
+    "rw"
+   ],
+   [
+    "rw [E_one]",
+    "rw"
+   ],
+   [
+    "rw [mul_one]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "E (a • X + b • 1) = a * E X + b",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "E (a • X) + E (b • 1) = a * E X + b",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * E X + E (b • 1) = a * E X + b",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * E X + b * E 1 = a * E X + b",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * E X + b * 1 = a * E X + b",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a * E X + b = a * E X + b",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 6,
+  "kinds": {
+   "rw": 5,
+   "rfl": 1
+  },
+  "widestTarget": 35,
+  "widestTargetText": "E (a • X) + E (b • 1) = a * E X + b",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "E (a • X + b • 1) = a * E X + b",
+  "complete": true
+ },
+ {
+  "file": "Prob.lean",
+  "world": "4b expectation",
+  "name": "cov_self",
+  "statement": "(X : RV) : Cov X X = Var X",
+  "moves": [
+   [
+    "rw [cov_eq]",
+    "rw"
+   ],
+   [
+    "rw [var_eq]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Cov X X = Var X",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "E (X * X) - E X * E X = Var X",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "E (X * X) - E X * E X = E (X * X) - E X * E X",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 3,
+  "kinds": {
+   "rw": 2,
+   "rfl": 1
+  },
+  "widestTarget": 45,
+  "widestTargetText": "E (X * X) - E X * E X = E (X * X) - E X * E X",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "Cov X X = Var X",
+  "complete": true
+ },
+ {
+  "file": "Prob.lean",
+  "world": "4b expectation",
+  "name": "cov_comm",
+  "statement": "(X Y : RV) : Cov X Y = Cov Y X",
+  "moves": [
+   [
+    "rw [cov_eq]",
+    "rw"
+   ],
+   [
+    "rw [cov_eq]",
+    "rw"
+   ],
+   [
+    "rw [mul_comm X]",
+    "rw"
+   ],
+   [
+    "rw [mul_comm (E X)]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Cov X Y = Cov Y X",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "E (X * Y) - E X * E Y = Cov Y X",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "E (X * Y) - E X * E Y = E (Y * X) - E Y * E X",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "E (Y * X) - E X * E Y = E (Y * X) - E Y * E X",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "E (Y * X) - E Y * E X = E (Y * X) - E Y * E X",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "rw": 4,
+   "rfl": 1
+  },
+  "widestTarget": 45,
+  "widestTargetText": "E (X * Y) - E X * E Y = E (Y * X) - E Y * E X",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "Cov X Y = Cov Y X",
+  "complete": true
+ },
+ {
+  "file": "Prob.lean",
+  "world": "4b expectation",
+  "name": "cov_of_indep",
+  "statement": "(X Y : RV) (h : E (X * Y) = E X * E Y) : Cov X Y = 0",
+  "moves": [
+   [
+    "rw [cov_eq]",
+    "rw"
+   ],
+   [
+    "rw [h]",
+    "rw"
+   ],
+   [
+    "rw [sub_self]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "Cov X Y = 0",
+    "hyps": [
+     "h : E (X * Y) = E X * E Y"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "E (X * Y) - E X * E Y = 0",
+    "hyps": [
+     "h : E (X * Y) = E X * E Y"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "E X * E Y - E X * E Y = 0",
+    "hyps": [
+     "h : E (X * Y) = E X * E Y"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 = 0",
+    "hyps": [
+     "h : E (X * Y) = E X * E Y"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 25,
+  "widestTargetText": "E (X * Y) - E X * E Y = 0",
+  "widestHyp": 25,
+  "maxHyps": 1,
+  "startTarget": "Cov X Y = 0",
+  "complete": true
+ },
+ {
+  "file": "VecSpace.lean",
+  "world": "2a vector space",
+  "name": "zero_smul",
+  "statement": "(v : V) : (0 : K) • v = 0",
+  "moves": [
+   [
+    "apply eq_zero_of_add_self",
+    "apply"
+   ],
+   [
+    "rw [← add_smul]",
+    "rw"
+   ],
+   [
+    "rw [add_zero]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "0 • v = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "0 • v + 0 • v = 0 • v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "(0 + 0) • v = 0 • v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "0 • v = 0 • v",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "apply": 1,
+   "rw": 2,
+   "rfl": 1
+  },
+  "widestTarget": 21,
+  "widestTargetText": "0 • v + 0 • v = 0 • v",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "0 • v = 0",
+  "complete": true
+ },
+ {
+  "file": "VecSpace.lean",
+  "world": "2a vector space",
+  "name": "smul_zero",
+  "statement": "(a : K) : a • (0 : V) = 0",
+  "moves": [
+   [
+    "apply eq_zero_of_add_self",
+    "apply"
+   ],
+   [
+    "rw [← smul_add]",
+    "rw"
+   ],
+   [
+    "rw [add_zero]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "a • 0 = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a • 0 + a • 0 = a • 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a • (0 + 0) = a • 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a • 0 = a • 0",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "apply": 1,
+   "rw": 2,
+   "rfl": 1
+  },
+  "widestTarget": 21,
+  "widestTargetText": "a • 0 + a • 0 = a • 0",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "a • 0 = 0",
+  "complete": true
+ },
+ {
+  "file": "VecSpace.lean",
+  "world": "2a vector space",
+  "name": "neg_smul",
+  "statement": "(a : K) (v : V) : -a • v = -(a • v)",
+  "moves": [
+   [
+    "apply neg_unique",
+    "apply"
+   ],
+   [
+    "rw [← add_smul]",
+    "rw"
+   ],
+   [
+    "rw [add_neg]",
+    "rw"
+   ],
+   [
+    "rw [zero_smul]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "-a • v = -(a • v)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a • v + -a • v = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "(a + -a) • v = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "0 • v = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "0 = 0",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "apply": 1,
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 18,
+  "widestTargetText": "a • v + -a • v = 0",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "-a • v = -(a • v)",
+  "complete": true
+ },
+ {
+  "file": "VecSpace.lean",
+  "world": "2a vector space",
+  "name": "neg_one_smul",
+  "statement": "(v : V) : (-1 : K) • v = -v",
+  "moves": [
+   [
+    "rw [neg_smul]",
+    "rw"
+   ],
+   [
+    "rw [one_smul]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "-1 • v = -v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "-(1 • v) = -v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "-v = -v",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 3,
+  "kinds": {
+   "rw": 2,
+   "rfl": 1
+  },
+  "widestTarget": 13,
+  "widestTargetText": "-(1 • v) = -v",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "-1 • v = -v",
+  "complete": true
+ },
+ {
+  "file": "VecSpace.lean",
+  "world": "2a vector space",
+  "name": "smul_neg",
+  "statement": "(a : K) (v : V) : a • -v = -(a • v)",
+  "moves": [
+   [
+    "apply neg_unique",
+    "apply"
+   ],
+   [
+    "rw [← smul_add]",
+    "rw"
+   ],
+   [
+    "rw [add_neg]",
+    "rw"
+   ],
+   [
+    "rw [smul_zero]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "a • -v = -(a • v)",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a • v + a • -v = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a • (v + -v) = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a • 0 = 0",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "0 = 0",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "apply": 1,
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 18,
+  "widestTargetText": "a • v + a • -v = 0",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "a • -v = -(a • v)",
+  "complete": true
+ },
+ {
+  "file": "VecSpace.lean",
+  "world": "2a vector space",
+  "name": "two_smul",
+  "statement": "(v : V) : (2 : K) • v = v + v",
+  "moves": [
+   [
+    "rw [two_eq]",
+    "rw"
+   ],
+   [
+    "rw [add_smul]",
+    "rw"
+   ],
+   [
+    "rw [one_smul]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "2 • v = v + v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "(1 + 1) • v = v + v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "1 • v + 1 • v = v + v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "v + v = v + v",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 21,
+  "widestTargetText": "1 • v + 1 • v = v + v",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "2 • v = v + v",
+  "complete": true
+ },
+ {
+  "file": "VecSpace.lean",
+  "world": "2a vector space",
+  "name": "smul_sub",
+  "statement": "(a : K) (u v : V) : a • (u - v) = a • u - a • v",
+  "moves": [
+   [
+    "rw [sub_eq]",
+    "rw"
+   ],
+   [
+    "rw [smul_add]",
+    "rw"
+   ],
+   [
+    "rw [smul_neg]",
+    "rw"
+   ],
+   [
+    "rw [← sub_eq]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "a • (u - v) = a • u - a • v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a • (u + -v) = a • u - a • v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a • u + a • -v = a • u - a • v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a • u + -(a • v) = a • u - a • v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a • u - a • v = a • u - a • v",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "rw": 4,
+   "rfl": 1
+  },
+  "widestTarget": 32,
+  "widestTargetText": "a • u + -(a • v) = a • u - a • v",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "a • (u - v) = a • u - a • v",
+  "complete": true
+ },
+ {
+  "file": "VecSpace.lean",
+  "world": "2a vector space",
+  "name": "neg_smul_neg",
+  "statement": "(a : K) (v : V) : -a • -v = a • v",
+  "moves": [
+   [
+    "rw [neg_smul]",
+    "rw"
+   ],
+   [
+    "rw [smul_neg]",
+    "rw"
+   ],
+   [
+    "rw [neg_neg]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "-a • -v = a • v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "-(a • -v) = a • v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "- -(a • v) = a • v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a • v = a • v",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 18,
+  "widestTargetText": "- -(a • v) = a • v",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "-a • -v = a • v",
+  "complete": true
+ },
+ {
+  "file": "VecSpace.lean",
+  "world": "2a vector space",
+  "name": "smul_comm",
+  "statement": "(a b : K) (v : V) : a • b • v = b • a • v",
+  "moves": [
+   [
+    "rw [← mul_smul]",
+    "rw"
+   ],
+   [
+    "rw [mul_comm]",
+    "rw"
+   ],
+   [
+    "rw [mul_smul]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "a • b • v = b • a • v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "(a * b) • v = b • a • v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "(b * a) • v = b • a • v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "b • a • v = b • a • v",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 4,
+  "kinds": {
+   "rw": 3,
+   "rfl": 1
+  },
+  "widestTarget": 23,
+  "widestTargetText": "(a * b) • v = b • a • v",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "a • b • v = b • a • v",
+  "complete": true
+ },
+ {
+  "file": "VecSpace.lean",
+  "world": "2a vector space",
+  "name": "sub_smul",
+  "statement": "(a b : K) (v : V) : (a - b) • v = a • v - b • v",
+  "moves": [
+   [
+    "rw [sub_eq]",
+    "rw"
+   ],
+   [
+    "rw [add_smul]",
+    "rw"
+   ],
+   [
+    "rw [neg_smul]",
+    "rw"
+   ],
+   [
+    "rw [← sub_eq]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "(a - b) • v = a • v - b • v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "(a + -b) • v = a • v - b • v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a • v + -b • v = a • v - b • v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a • v + -(b • v) = a • v - b • v",
+    "hyps": [],
+    "ngoals": 1
+   },
+   {
+    "target": "a • v - b • v = a • v - b • v",
+    "hyps": [],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 5,
+  "kinds": {
+   "rw": 4,
+   "rfl": 1
+  },
+  "widestTarget": 32,
+  "widestTargetText": "a • v + -(b • v) = a • v - b • v",
+  "widestHyp": 0,
+  "maxHyps": 0,
+  "startTarget": "(a - b) • v = a • v - b • v",
+  "complete": true
+ },
+ {
+  "file": "VecSpace.lean",
+  "world": "2a vector space",
+  "name": "smul_cancel_two",
+  "statement": "(u v : V) (h : u + u = v + v) : (2 : K) • (u - v) = 0",
+  "moves": [
+   [
+    "rw [smul_sub]",
+    "rw"
+   ],
+   [
+    "rw [two_smul]",
+    "rw"
+   ],
+   [
+    "rw [two_smul]",
+    "rw"
+   ],
+   [
+    "rw [h]",
+    "rw"
+   ],
+   [
+    "rw [sub_self]",
+    "rw"
+   ],
+   [
+    "rfl",
+    "rfl"
+   ]
+  ],
+  "goals": [
+   {
+    "target": "2 • (u - v) = 0",
+    "hyps": [
+     "h : u + u = v + v"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "2 • u - 2 • v = 0",
+    "hyps": [
+     "h : u + u = v + v"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "u + u - 2 • v = 0",
+    "hyps": [
+     "h : u + u = v + v"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "u + u - (v + v) = 0",
+    "hyps": [
+     "h : u + u = v + v"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "v + v - (v + v) = 0",
+    "hyps": [
+     "h : u + u = v + v"
+    ],
+    "ngoals": 1
+   },
+   {
+    "target": "0 = 0",
+    "hyps": [
+     "h : u + u = v + v"
+    ],
+    "ngoals": 1
+   }
+  ],
+  "outside": [],
+  "n": 6,
+  "kinds": {
+   "rw": 5,
+   "rfl": 1
+  },
+  "widestTarget": 19,
+  "widestTargetText": "u + u - (v + v) = 0",
+  "widestHyp": 17,
+  "maxHyps": 1,
+  "startTarget": "2 • (u - v) = 0",
+  "complete": true
+ }
+]

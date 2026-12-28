@@ -1,0 +1,5 @@
+Taman Persamaan kini tersedia dalam bahasa Indonesia.
+- Bahasa baru: Jerman, Prancis, Portugis (Brasil), Rusia, Indonesia.
+- Pengaturan kini diawali dengan pilihan Bahasa, sehingga kamu bisa memilih sendiri bahasa aplikasi.
+- Jika bahasa ponselmu tidak didukung, aplikasi kini tampil dalam bahasa Inggris (sebelumnya bahasa Korea).
+- Memperbaiki aplikasi macet yang bisa disebabkan oleh musik dan efek suara.

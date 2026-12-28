@@ -1,0 +1,5 @@
+A quality-of-life update.
+The About tab is now Settings. Turn pretty math on or off there next to sound, or with the new x² button at the top of your cards.
+On levels with many tactics, the ⊞ button next to "Type it" opens them all so you can pick one right away.
+Greenhouse: "Go prove it" now stays at the bottom of the screen, and recommended cards are open from the start while you prove.
+Goals that run just past one line now fit on one line.

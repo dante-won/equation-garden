@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- GardenPalette.Night. 창이 뜨는 순간과 시스템 스플래시, 로딩 화면의 바탕. -->
+    <color name="garden_night">#FF1B1F52</color>
+</resources>

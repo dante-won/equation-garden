@@ -1,0 +1,5 @@
+El juego pasa de 91 a 144 niveles: cada mundo tiene nuevos niveles de práctica y de desafío con dificultad (✦).
+Nuevo mundo, Copa del árbol: mezcla cartas de Potencias, Desigualdades y Divisibilidad. Se abre en lo alto del árbol al vencer a esos tres jefes.
+Fórmulas compactas: el botón x² de la pizarra sube los exponentes y junta los productos de letras, también en las cartas.
+Los mundos terminados avisan en su farol cuando llegan niveles nuevos.
+Tu progreso se conserva.

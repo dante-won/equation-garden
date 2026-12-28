@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 안드로이드 12 부터의 백업과 기기 옮기기. 진행 기록(Room)만 넘기고, 풀어 둔 Lean 데이터(files/lean, 앱이 다시 푼다)는 뺀다. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="lean/" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="lean/" />
+    </device-transfer>
+</data-extraction-rules>

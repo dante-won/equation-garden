@@ -1,0 +1,33 @@
+name = "garden"
+version = "0.1.0"
+defaultTargets = ["garden-server"]
+
+[[lean_lib]]
+name = "Garden"
+
+[[lean_exe]]
+name = "garden-server"
+root = "Main"
+# The server looks up compiled parsers/macros by symbol name at run time,
+# so the executable has to export its symbols.
+supportInterpreter = true
+
+# Checks every stage and writes export/worlds.json. Run: lake exe export-content
+[[lean_exe]]
+name = "export-content"
+root = "Export"
+supportInterpreter = true
+
+# The game server for the PC, with default roots and the content version filled in.
+# Run: lake exe garden-repl
+[[lean_exe]]
+name = "garden-repl"
+root = "Repl"
+supportInterpreter = true
+
+# The server for a host that links it in and runs it on a thread (iOS): named pipes instead of
+# stdin/stdout, and a new connection instead of a restart. See Embedded.lean.
+[[lean_exe]]
+name = "garden-embedded"
+root = "Embedded"
+supportInterpreter = true

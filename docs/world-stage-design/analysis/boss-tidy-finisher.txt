@@ -1,0 +1,26 @@
+# 거듭제곱 보스 (a ^ m * b ^ m) ^ n = (a ^ n * b ^ n) ^ m : 몇 수를 둔 뒤 「정돈」으로 마무리가 되는가
+# 각 줄의 수를 둔 뒤, 관련 카드 13장(mul_comm, mul_assoc, mul_left_comm, pow_mul, mul_pow, pow_add, pow_succ, pow_zero, pow_one, pow_two, mul_one, one_mul, one_pow)의
+# 1~3장 조합 377개를 「정돈」으로 걸어 봄. 수 목록은 tools/boss_routes.json.
+
+P0 start (0 moves)
+   no tidy combo of 13 relevant cards finishes it
+P1 gather left (1 moves)
+   no tidy combo of 13 relevant cards finishes it
+P2a gather left, fold left (2 moves)
+   no tidy combo of 13 relevant cards finishes it
+P2b gather both (2 moves)
+   no tidy combo of 13 relevant cards finishes it
+P3a model up to the flip (3 moves)
+   tidy finishes it (4 moves in all): [pow_mul, mul_pow]
+P3b gather both, fold left (3 moves)
+   no tidy combo of 13 relevant cards finishes it
+P3c gather both, fold right (3 moves)
+   tidy finishes it (4 moves in all): [mul_comm, pow_mul]
+P4a model up to the last unfold (4 moves)
+   tidy finishes it (5 moves in all): [mul_pow]
+P4b gather both, fold both (4 moves)
+   tidy finishes it (5 moves in all): [mul_comm]
+N1 naive: split first (1 moves)
+   no tidy combo of 13 relevant cards finishes it
+N2 naive: split both (2 moves)
+   no tidy combo of 13 relevant cards finishes it

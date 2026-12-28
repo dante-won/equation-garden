@@ -1,0 +1,5 @@
+More languages, and a language setting.
+- New languages: Deutsch, Français, Português (Brasil), Русский, Bahasa Indonesia.
+- Settings now starts with a Language option, so you can pick the app's language yourself.
+- The app now appears in English when your phone's language isn't supported (it used to appear in Korean).
+- Fixed a freeze that music and sound effects could cause.

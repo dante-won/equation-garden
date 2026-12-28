@@ -1,0 +1,5 @@
+Jardim de Equações agora está disponível em português.
+- Novos idiomas: alemão, francês, português (Brasil), russo e indonésio.
+- As configurações agora começam com a opção Idioma, para você escolher o idioma do app.
+- Se o idioma do seu celular não for compatível, o app agora aparece em inglês (antes aparecia em coreano).
+- Corrigido um travamento que a música e os efeitos sonoros podiam causar.

@@ -1,0 +1,6 @@
+Mathe-Beweise als Kartenpuzzle
+Geprüft von Lean 4, einem echten Beweisprüfer
+Bewiesene Sätze werden zu deinen Karten
+25 Welten, 384 Level
+Am Anfang Schritt für Schritt begleitet
+Sammle alle 221 Karten

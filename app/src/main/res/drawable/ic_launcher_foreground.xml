@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 앱 아이콘: 잎 = 잎. 민트 잎 두 장 사이에 노란 등호. 양쪽이 같다는 뜻이다. 로딩 화면도 이 그림을 쓴다.
+     로딩 화면이 읽는 것은 shared/src/commonMain/composeResources/drawable 의 같은 파일이다. 고치면 둘을 함께 고친다. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!--
+        그림 전체를 가운데(54,54)에서 0.8 배로 줄이고 1.5 내렸다. 줄이기 전에는 잎 끝이 가운데에서 35.3 이라
+        런처의 원형 마스크(반지름 36)에 닿았다. 지금은 27.6 으로, 어느 마스크에도 남는 안쪽 원(반지름 33) 안에 든다.
+    -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.8"
+        android:scaleY="0.8"
+        android:translateY="1.5">
+        <!-- 왼쪽 잎 -->
+        <group
+            android:rotation="-125"
+            android:scaleX="0.72"
+            android:scaleY="0.72"
+            android:translateX="40"
+            android:translateY="60">
+            <path android:fillColor="#6EE7B7" android:pathData="M0,0C10,-14 30,-16 38,-4C28,8 10,10 0,0Z" />
+        </group>
+        <!-- 오른쪽 잎. 왼쪽 잎을 거울에 비춘 것. -->
+        <group
+            android:rotation="-55"
+            android:scaleX="0.72"
+            android:scaleY="-0.72"
+            android:translateX="68"
+            android:translateY="60">
+            <path android:fillColor="#6EE7B7" android:pathData="M0,0C10,-14 30,-16 38,-4C28,8 10,10 0,0Z" />
+        </group>
+        <!-- 등호 -->
+        <path
+            android:fillColor="#FFD25A"
+            android:pathData="M46.25,46H61.75A3.25,3.25 0,0 1,61.75 52.5H46.25A3.25,3.25 0,0 1,46.25 46ZM46.25,57H61.75A3.25,3.25 0,0 1,61.75 63.5H46.25A3.25,3.25 0,0 1,46.25 57Z" />
+    </group>
+</vector>

@@ -1,0 +1,5 @@
+Cards are easier to find. Hand tabs are now grouped by operation (add, mul, pow …), and Compact view shows cards as rows of names.
+A new tactic's button is pointed out when it first appears. Press and hold an expression to see its omitted brackets.
+Hints stay on screen so you can reread them, and Undo moved next to Apply.
+The game tells you when you get Tidy or open a challenge level. Challenge levels no longer give hints.
+Other bug fixes. Your progress carries over.

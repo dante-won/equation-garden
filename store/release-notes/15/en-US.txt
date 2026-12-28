@@ -1,0 +1,3 @@
+Faster response in stages with hints on.
+- With hints on, the result of a move now appears right away. Lighting up the cards that fit follows a moment later.
+- Undo and your next taps are accepted while the cards are being lit.

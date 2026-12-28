@@ -1,0 +1,4 @@
+A new tree: Algebra. The game now has 219 levels, up from 202.
+Garden map: tap the tree name at the top of the garden to pick a tree. It opens by itself once when a new tree opens.
+Groups world, 17 levels: prove things with only multiplication, inverses (⁻¹) and 1. You cannot swap the order of a product, only move the brackets. Opens after the Cancellation boss.
+Your progress carries over.

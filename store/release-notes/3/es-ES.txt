@@ -1,0 +1,5 @@
+Ahora es más fácil encontrar cartas. Las pestañas de la mano se agrupan por operación (add, mul, pow …) y la vista compacta muestra las cartas como filas de nombres.
+Se señala el botón de cada táctica nueva. Mantén pulsada una expresión para ver los paréntesis omitidos.
+Las pistas se quedan en pantalla y Deshacer está junto a Aplicar.
+El juego avisa cuando consigues «Ordenar» o se abre un nivel de desafío. Los niveles de desafío ya no dan pistas.
+Otras correcciones. Tu progreso se conserva.

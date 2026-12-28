@@ -1,0 +1,5 @@
+Una actualización para jugar más cómodo, ahora con ↔.
+Escribe teoremas con ↔ en el invernadero y usa cartas e hipótesis ↔ en rw, o en apply eligiendo la dirección (→ o ←).
+Al tocar una táctica bloqueada te dice en qué mundo y nivel se abre.
+La pista 1 (iluminar las cartas que sirven) ya no cuesta la estrella. Puedes cerrar una pista con ×.
+Tocar Aplicar dos veces seguidas ya no pulsa Deshacer.

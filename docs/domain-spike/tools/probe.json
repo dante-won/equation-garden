@@ -1,0 +1,4074 @@
+[
+ {
+  "name": "zero_add",
+  "world": "1 group",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "0 + a = a",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "Grp α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "neg_add",
+  "world": "1 group",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "-a + a = 0",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "Grp α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "add_left_cancel",
+  "world": "1 group",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "b = c",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "Grp α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   },
+   {
+    "name": "b",
+    "type": "α"
+   },
+   {
+    "name": "c",
+    "type": "α"
+   },
+   {
+    "name": "h",
+    "tree": {
+     "args": [
+      {
+       "args": [
+        {
+         "path": [
+          0,
+          0
+         ],
+         "str": "a",
+         "var": "a"
+        },
+        {
+         "path": [
+          0,
+          1
+         ],
+         "str": "b",
+         "var": "b"
+        }
+       ],
+       "op": "+",
+       "path": [
+        0
+       ],
+       "str": "a + b"
+      },
+      {
+       "args": [
+        {
+         "path": [
+          1,
+          0
+         ],
+         "str": "a",
+         "var": "a"
+        },
+        {
+         "path": [
+          1,
+          1
+         ],
+         "str": "c",
+         "var": "c"
+        }
+       ],
+       "op": "+",
+       "path": [
+        1
+       ],
+       "str": "a + c"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "a + b = a + c"
+    },
+    "type": "a + b = a + c"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "eq_zero_of_add_self",
+  "world": "1 group",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "a = 0",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "Grp α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   },
+   {
+    "name": "h",
+    "tree": {
+     "args": [
+      {
+       "args": [
+        {
+         "path": [
+          0,
+          0
+         ],
+         "str": "a",
+         "var": "a"
+        },
+        {
+         "path": [
+          0,
+          1
+         ],
+         "str": "a",
+         "var": "a"
+        }
+       ],
+       "op": "+",
+       "path": [
+        0
+       ],
+       "str": "a + a"
+      },
+      {
+       "path": [
+        1
+       ],
+       "str": "a",
+       "var": "a"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "a + a = a"
+    },
+    "type": "a + a = a"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "neg_unique",
+  "world": "1 group",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "b = -a",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "Grp α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   },
+   {
+    "name": "b",
+    "type": "α"
+   },
+   {
+    "name": "h",
+    "tree": {
+     "args": [
+      {
+       "args": [
+        {
+         "path": [
+          0,
+          0
+         ],
+         "str": "a",
+         "var": "a"
+        },
+        {
+         "path": [
+          0,
+          1
+         ],
+         "str": "b",
+         "var": "b"
+        }
+       ],
+       "op": "+",
+       "path": [
+        0
+       ],
+       "str": "a + b"
+      },
+      {
+       "lit": "0",
+       "path": [
+        1
+       ],
+       "str": "0"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "a + b = 0"
+    },
+    "type": "a + b = 0"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "zero_unique",
+  "world": "1 group",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "b = 0",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "Grp α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   },
+   {
+    "name": "b",
+    "type": "α"
+   },
+   {
+    "name": "h",
+    "tree": {
+     "args": [
+      {
+       "args": [
+        {
+         "path": [
+          0,
+          0
+         ],
+         "str": "a",
+         "var": "a"
+        },
+        {
+         "path": [
+          0,
+          1
+         ],
+         "str": "b",
+         "var": "b"
+        }
+       ],
+       "op": "+",
+       "path": [
+        0
+       ],
+       "str": "a + b"
+      },
+      {
+       "path": [
+        1
+       ],
+       "str": "a",
+       "var": "a"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "a + b = a"
+    },
+    "type": "a + b = a"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "neg_neg",
+  "world": "1 group",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "- -a = a",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "Grp α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "sub_self",
+  "world": "1 group",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "a - a = 0",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "Grp α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "eq_of_sub_eq_zero",
+  "world": "1 group",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "a = b",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "Grp α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   },
+   {
+    "name": "b",
+    "type": "α"
+   },
+   {
+    "name": "h",
+    "tree": {
+     "args": [
+      {
+       "args": [
+        {
+         "path": [
+          0,
+          0
+         ],
+         "str": "a",
+         "var": "a"
+        },
+        {
+         "path": [
+          0,
+          1
+         ],
+         "str": "b",
+         "var": "b"
+        }
+       ],
+       "op": "-",
+       "path": [
+        0
+       ],
+       "str": "a - b"
+      },
+      {
+       "lit": "0",
+       "path": [
+        1
+       ],
+       "str": "0"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "a - b = 0"
+    },
+    "type": "a - b = 0"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "add_left_comm",
+  "world": "1 group",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "a + (b + c) = b + (a + c)",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "Grp α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   },
+   {
+    "name": "b",
+    "type": "α"
+   },
+   {
+    "name": "c",
+    "type": "α"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "add_add_add_comm",
+  "world": "1 group",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "a + b + (c + d) = a + c + (b + d)",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "Grp α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   },
+   {
+    "name": "b",
+    "type": "α"
+   },
+   {
+    "name": "c",
+    "type": "α"
+   },
+   {
+    "name": "d",
+    "type": "α"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "eq_sub_of_add_eq",
+  "world": "1 group",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "b = c - a",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "Grp α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   },
+   {
+    "name": "b",
+    "type": "α"
+   },
+   {
+    "name": "c",
+    "type": "α"
+   },
+   {
+    "name": "h",
+    "tree": {
+     "args": [
+      {
+       "args": [
+        {
+         "path": [
+          0,
+          0
+         ],
+         "str": "a",
+         "var": "a"
+        },
+        {
+         "path": [
+          0,
+          1
+         ],
+         "str": "b",
+         "var": "b"
+        }
+       ],
+       "op": "+",
+       "path": [
+        0
+       ],
+       "str": "a + b"
+      },
+      {
+       "path": [
+        1
+       ],
+       "str": "c",
+       "var": "c"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "a + b = c"
+    },
+    "type": "a + b = c"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "sub_zero",
+  "world": "1 group",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "a - 0 = a",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "Grp α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "one_mul",
+  "world": "1 ring",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "1 * a = a",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "CRing α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "add_mul",
+  "world": "1 ring",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "(a + b) * c = a * c + b * c",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "CRing α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   },
+   {
+    "name": "b",
+    "type": "α"
+   },
+   {
+    "name": "c",
+    "type": "α"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "mul_zero",
+  "world": "1 ring",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "a * 0 = 0",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "CRing α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "zero_mul",
+  "world": "1 ring",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "0 * a = 0",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "CRing α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "mul_neg",
+  "world": "1 ring",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "a * -b = -(a * b)",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "CRing α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   },
+   {
+    "name": "b",
+    "type": "α"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "neg_mul",
+  "world": "1 ring",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "-a * b = -(a * b)",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "CRing α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   },
+   {
+    "name": "b",
+    "type": "α"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "two_mul",
+  "world": "1 ring",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "2 * a = a + a",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "CRing α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "mul_sub",
+  "world": "1 ring",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "a * (b - c) = a * b - a * c",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "CRing α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   },
+   {
+    "name": "b",
+    "type": "α"
+   },
+   {
+    "name": "c",
+    "type": "α"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "neg_mul_neg",
+  "world": "1 ring",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "-a * -b = a * b",
+  "openHyps": [
+   {
+    "name": "α",
+    "type": "Type"
+   },
+   {
+    "name": "inst✝",
+    "type": "CRing α"
+   },
+   {
+    "name": "a",
+    "type": "α"
+   },
+   {
+    "name": "b",
+    "type": "α"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "D_sq",
+  "world": "3a derivative rules",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "D (X * X) = 2 * X",
+  "openHyps": [],
+  "hasTree": true
+ },
+ {
+  "name": "D_zero",
+  "world": "3a derivative rules",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "D 0 = 0",
+  "openHyps": [],
+  "hasTree": true
+ },
+ {
+  "name": "D_two",
+  "world": "3a derivative rules",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "D 2 = 0",
+  "openHyps": [],
+  "hasTree": true
+ },
+ {
+  "name": "D_two_mul",
+  "world": "3a derivative rules",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "D (2 * f) = 2 * D f",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "F"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "D_neg",
+  "world": "3a derivative rules",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "D (-f) = -D f",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "F"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "D_sub",
+  "world": "3a derivative rules",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "D (f - g) = D f - D g",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "F"
+   },
+   {
+    "name": "g",
+    "type": "F"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "D_cube",
+  "world": "3a derivative rules",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "D (X * X * X) = 3 * (X * X)",
+  "openHyps": [],
+  "hasTree": true
+ },
+ {
+  "name": "D_mul3",
+  "world": "3a derivative rules",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "D (f * g * h) = D f * g * h + f * D g * h + f * g * D h",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "F"
+   },
+   {
+    "name": "g",
+    "type": "F"
+   },
+   {
+    "name": "h",
+    "type": "F"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "D_sin_cos",
+  "world": "3a derivative rules",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "D (sin * cos) = cos * cos - sin * sin",
+  "openHyps": [],
+  "hasTree": true
+ },
+ {
+  "name": "D_sin_sq",
+  "world": "3a derivative rules",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "D (sin ⊙ (X * X)) = cos ⊙ (X * X) * (2 * X)",
+  "openHyps": [],
+  "hasTree": true
+ },
+ {
+  "name": "D_exp_two",
+  "world": "3a derivative rules",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "D (exp ⊙ (2 * X)) = 2 * exp ⊙ (2 * X)",
+  "openHyps": [],
+  "hasTree": true
+ },
+ {
+  "name": "D_x_exp",
+  "world": "3a derivative rules",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "D (X * exp) = (1 + X) * exp",
+  "openHyps": [],
+  "hasTree": true
+ },
+ {
+  "name": "D_inverse",
+  "world": "3a derivative rules",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "D f * g = -(f * D g)",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "F"
+   },
+   {
+    "name": "g",
+    "type": "F"
+   },
+   {
+    "name": "h",
+    "tree": {
+     "args": [
+      {
+       "args": [
+        {
+         "path": [
+          0,
+          0
+         ],
+         "str": "f",
+         "var": "f"
+        },
+        {
+         "path": [
+          0,
+          1
+         ],
+         "str": "g",
+         "var": "g"
+        }
+       ],
+       "op": "*",
+       "path": [
+        0
+       ],
+       "str": "f * g"
+      },
+      {
+       "lit": "1",
+       "path": [
+        1
+       ],
+       "str": "1"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "f * g = 1"
+    },
+    "type": "f * g = 1"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "D_pow",
+  "world": "3a derivative rules",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "D (X ^ succ n) = num (succ n) * X ^ n",
+  "openHyps": [
+   {
+    "name": "n",
+    "type": "MyNat"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "dim_im_of_ker_zero",
+  "world": "2e dimension",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "dim (im f) = dim whole",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "Lin"
+   },
+   {
+    "name": "h",
+    "tree": {
+     "args": [
+      {
+       "args": [
+        {
+         "args": [
+          {
+           "path": [
+            0,
+            0,
+            0
+           ],
+           "str": "f",
+           "var": "f"
+          }
+         ],
+         "op": "ker",
+         "path": [
+          0,
+          0
+         ],
+         "str": "ker f"
+        }
+       ],
+       "op": "dim",
+       "path": [
+        0
+       ],
+       "str": "dim (ker f)"
+      },
+      {
+       "lit": "0",
+       "path": [
+        1
+       ],
+       "str": "0"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "dim (ker f) = 0"
+    },
+    "type": "dim (ker f) = 0"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "onto_of_ker_zero",
+  "world": "2e dimension",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "Onto f",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "Lin"
+   },
+   {
+    "name": "h",
+    "tree": {
+     "args": [
+      {
+       "args": [
+        {
+         "args": [
+          {
+           "path": [
+            0,
+            0,
+            0
+           ],
+           "str": "f",
+           "var": "f"
+          }
+         ],
+         "op": "ker",
+         "path": [
+          0,
+          0
+         ],
+         "str": "ker f"
+        }
+       ],
+       "op": "dim",
+       "path": [
+        0
+       ],
+       "str": "dim (ker f)"
+      },
+      {
+       "lit": "0",
+       "path": [
+        1
+       ],
+       "str": "0"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "dim (ker f) = 0"
+    },
+    "type": "dim (ker f) = 0"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "dim_direct_sum",
+  "world": "2e dimension",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "dim (S + T) = dim S + dim T",
+  "openHyps": [
+   {
+    "name": "S",
+    "type": "Subsp"
+   },
+   {
+    "name": "T",
+    "type": "Subsp"
+   },
+   {
+    "name": "h",
+    "tree": {
+     "args": [
+      {
+       "args": [
+        {
+         "args": [
+          {
+           "path": [
+            0,
+            0,
+            0
+           ],
+           "str": "S",
+           "var": "S"
+          },
+          {
+           "path": [
+            0,
+            0,
+            1
+           ],
+           "str": "T",
+           "var": "T"
+          }
+         ],
+         "op": "inter",
+         "path": [
+          0,
+          0
+         ],
+         "str": "S ∩ T"
+        }
+       ],
+       "op": "dim",
+       "path": [
+        0
+       ],
+       "str": "dim (S ∩ T)"
+      },
+      {
+       "lit": "0",
+       "path": [
+        1
+       ],
+       "str": "0"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "dim (S ∩ T) = 0"
+    },
+    "type": "dim (S ∩ T) = 0"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "planes_meet",
+  "world": "2e dimension",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "dim (S ∩ T) ≠ 0",
+  "openHyps": [
+   {
+    "name": "S",
+    "type": "Subsp"
+   },
+   {
+    "name": "T",
+    "type": "Subsp"
+   },
+   {
+    "name": "h3",
+    "tree": {
+     "args": [
+      {
+       "args": [
+        {
+         "args": [],
+         "op": "whole",
+         "path": [
+          0,
+          0
+         ],
+         "str": "whole"
+        }
+       ],
+       "op": "dim",
+       "path": [
+        0
+       ],
+       "str": "dim whole"
+      },
+      {
+       "lit": "3",
+       "path": [
+        1
+       ],
+       "str": "3"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "dim whole = 3"
+    },
+    "type": "dim whole = 3"
+   },
+   {
+    "name": "hS",
+    "tree": {
+     "args": [
+      {
+       "args": [
+        {
+         "path": [
+          0,
+          0
+         ],
+         "str": "S",
+         "var": "S"
+        }
+       ],
+       "op": "dim",
+       "path": [
+        0
+       ],
+       "str": "dim S"
+      },
+      {
+       "lit": "2",
+       "path": [
+        1
+       ],
+       "str": "2"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "dim S = 2"
+    },
+    "type": "dim S = 2"
+   },
+   {
+    "name": "hT",
+    "tree": {
+     "args": [
+      {
+       "args": [
+        {
+         "path": [
+          0,
+          0
+         ],
+         "str": "T",
+         "var": "T"
+        }
+       ],
+       "op": "dim",
+       "path": [
+        0
+       ],
+       "str": "dim T"
+      },
+      {
+       "lit": "2",
+       "path": [
+        1
+       ],
+       "str": "2"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "dim T = 2"
+    },
+    "type": "dim T = 2"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "inj_iff_ker",
+  "world": "X needs a new move",
+  "ok": false,
+  "failedAt": 0,
+  "error": {
+   "step": "constructor",
+   "kind": "card_not_owned",
+   "message": "증명에 게임 밖의 `Iff.intro` 이(가) 들어갔습니다",
+   "name": "Iff.intro"
+  },
+  "done": false,
+  "proofOk": null,
+  "openTarget": "Inj f ↔ ∀ (v : V), f v = 0 → v = 0",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "V → V"
+   },
+   {
+    "name": "hf",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "f",
+       "var": "f"
+      }
+     ],
+     "op": "Additive",
+     "path": [],
+     "str": "Additive f"
+    },
+    "type": "Additive f"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "comp_linear",
+  "world": "X needs a new move",
+  "ok": false,
+  "failedAt": 0,
+  "error": {
+   "step": "cases hf with | intro hf1 hf2 => ?_",
+   "kind": "tactic_locked",
+   "message": "`cases` 는 수 하나를 0 일 때와 다음 수일 때로 나눕니다",
+   "name": "cases",
+   "pos": 0
+  },
+  "done": false,
+  "proofOk": null,
+  "openTarget": "Linear (f ⊚ g)",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "V → V"
+   },
+   {
+    "name": "g",
+    "type": "V → V"
+   },
+   {
+    "name": "hf",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "f",
+       "var": "f"
+      }
+     ],
+     "op": "Linear",
+     "path": [],
+     "str": "Linear f"
+    },
+    "type": "Linear f"
+   },
+   {
+    "name": "hg",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "g",
+       "var": "g"
+      }
+     ],
+     "op": "Linear",
+     "path": [],
+     "str": "Linear g"
+    },
+    "type": "Linear g"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "indep_compl_def",
+  "world": "X needs a new move",
+  "ok": false,
+  "failedAt": 0,
+  "error": {
+   "step": "unfold Indep",
+   "kind": "card_not_owned",
+   "message": "`Indep` 카드를 아직 가지고 있지 않습니다",
+   "name": "Dom.Indep",
+   "pos": 7
+  },
+  "done": false,
+  "proofOk": null,
+  "openTarget": "Indep A Bᶜ",
+  "openHyps": [
+   {
+    "name": "A",
+    "type": "Ev"
+   },
+   {
+    "name": "B",
+    "type": "Ev"
+   },
+   {
+    "name": "h",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "A",
+       "var": "A"
+      },
+      {
+       "path": [
+        1
+       ],
+       "str": "B",
+       "var": "B"
+      }
+     ],
+     "op": "Indep",
+     "path": [],
+     "str": "Indep A B"
+    },
+    "type": "Indep A B"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "lim_const",
+  "world": "3b limits",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "Lim (const c) c",
+  "openHyps": [
+   {
+    "name": "c",
+    "type": "K"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "lim_shift",
+  "world": "3b limits",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "Lim (shift s) L",
+  "openHyps": [
+   {
+    "name": "s",
+    "type": "MyNat → K"
+   },
+   {
+    "name": "L",
+    "type": "K"
+   },
+   {
+    "name": "h",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "s",
+       "var": "s"
+      },
+      {
+       "path": [
+        1
+       ],
+       "str": "L",
+       "var": "L"
+      }
+     ],
+     "op": "Lim",
+     "path": [],
+     "str": "Lim s L"
+    },
+    "type": "Lim s L"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "lim_neg",
+  "world": "3b limits",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "Lim (-s) (-L)",
+  "openHyps": [
+   {
+    "name": "s",
+    "type": "MyNat → K"
+   },
+   {
+    "name": "L",
+    "type": "K"
+   },
+   {
+    "name": "h",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "s",
+       "var": "s"
+      },
+      {
+       "path": [
+        1
+       ],
+       "str": "L",
+       "var": "L"
+      }
+     ],
+     "op": "Lim",
+     "path": [],
+     "str": "Lim s L"
+    },
+    "type": "Lim s L"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "lim_add",
+  "world": "3b limits",
+  "ok": false,
+  "failedAt": 3,
+  "error": {
+   "step": "have h1 := hs (half ε) h0",
+   "kind": "card_not_owned",
+   "message": "`half` 카드를 아직 가지고 있지 않습니다",
+   "name": "Dom.half",
+   "pos": 15
+  },
+  "done": false,
+  "proofOk": null,
+  "openTarget": "Lim (s + t) (L + M)",
+  "openHyps": [
+   {
+    "name": "s",
+    "type": "MyNat → K"
+   },
+   {
+    "name": "t",
+    "type": "MyNat → K"
+   },
+   {
+    "name": "L",
+    "type": "K"
+   },
+   {
+    "name": "M",
+    "type": "K"
+   },
+   {
+    "name": "hs",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "s",
+       "var": "s"
+      },
+      {
+       "path": [
+        1
+       ],
+       "str": "L",
+       "var": "L"
+      }
+     ],
+     "op": "Lim",
+     "path": [],
+     "str": "Lim s L"
+    },
+    "type": "Lim s L"
+   },
+   {
+    "name": "ht",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "t",
+       "var": "t"
+      },
+      {
+       "path": [
+        1
+       ],
+       "str": "M",
+       "var": "M"
+      }
+     ],
+     "op": "Lim",
+     "path": [],
+     "str": "Lim t M"
+    },
+    "type": "Lim t M"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "lim_add_raw",
+  "world": "3b limits",
+  "ok": false,
+  "failedAt": 3,
+  "error": {
+   "step": "have h1 := hs (half ε) h0",
+   "kind": "card_not_owned",
+   "message": "`half` 카드를 아직 가지고 있지 않습니다",
+   "name": "Dom.half",
+   "pos": 15
+  },
+  "done": false,
+  "proofOk": null,
+  "openTarget": "Lim (s + t) (L + M)",
+  "openHyps": [
+   {
+    "name": "s",
+    "type": "MyNat → K"
+   },
+   {
+    "name": "t",
+    "type": "MyNat → K"
+   },
+   {
+    "name": "L",
+    "type": "K"
+   },
+   {
+    "name": "M",
+    "type": "K"
+   },
+   {
+    "name": "hs",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "s",
+       "var": "s"
+      },
+      {
+       "path": [
+        1
+       ],
+       "str": "L",
+       "var": "L"
+      }
+     ],
+     "op": "Lim",
+     "path": [],
+     "str": "Lim s L"
+    },
+    "type": "Lim s L"
+   },
+   {
+    "name": "ht",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "t",
+       "var": "t"
+      },
+      {
+       "path": [
+        1
+       ],
+       "str": "M",
+       "var": "M"
+      }
+     ],
+     "op": "Lim",
+     "path": [],
+     "str": "Lim t M"
+    },
+    "type": "Lim t M"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "lim_unique",
+  "world": "3b limits",
+  "ok": false,
+  "failedAt": 4,
+  "error": {
+   "step": "have h1 := hs (half ε) h0",
+   "kind": "card_not_owned",
+   "message": "`half` 카드를 아직 가지고 있지 않습니다",
+   "name": "Dom.half",
+   "pos": 15
+  },
+  "done": false,
+  "proofOk": null,
+  "openTarget": "L = M",
+  "openHyps": [
+   {
+    "name": "s",
+    "type": "MyNat → K"
+   },
+   {
+    "name": "L",
+    "type": "K"
+   },
+   {
+    "name": "M",
+    "type": "K"
+   },
+   {
+    "name": "hs",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "s",
+       "var": "s"
+      },
+      {
+       "path": [
+        1
+       ],
+       "str": "L",
+       "var": "L"
+      }
+     ],
+     "op": "Lim",
+     "path": [],
+     "str": "Lim s L"
+    },
+    "type": "Lim s L"
+   },
+   {
+    "name": "ht",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "s",
+       "var": "s"
+      },
+      {
+       "path": [
+        1
+       ],
+       "str": "M",
+       "var": "M"
+      }
+     ],
+     "op": "Lim",
+     "path": [],
+     "str": "Lim s M"
+    },
+    "type": "Lim s M"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "map_zero",
+  "world": "2b linear maps",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "f 0 = 0",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "V → V"
+   },
+   {
+    "name": "hf",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "f",
+       "var": "f"
+      }
+     ],
+     "op": "Additive",
+     "path": [],
+     "str": "Additive f"
+    },
+    "type": "Additive f"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "map_neg",
+  "world": "2b linear maps",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "f (-v) = -f v",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "V → V"
+   },
+   {
+    "name": "hf",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "f",
+       "var": "f"
+      }
+     ],
+     "op": "Additive",
+     "path": [],
+     "str": "Additive f"
+    },
+    "type": "Additive f"
+   },
+   {
+    "name": "v",
+    "type": "V"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "map_sub",
+  "world": "2b linear maps",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "f (u - v) = f u - f v",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "V → V"
+   },
+   {
+    "name": "hf",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "f",
+       "var": "f"
+      }
+     ],
+     "op": "Additive",
+     "path": [],
+     "str": "Additive f"
+    },
+    "type": "Additive f"
+   },
+   {
+    "name": "u",
+    "type": "V"
+   },
+   {
+    "name": "v",
+    "type": "V"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "map_two",
+  "world": "2b linear maps",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "f (2 • v) = f v + f v",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "V → V"
+   },
+   {
+    "name": "hf",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "f",
+       "var": "f"
+      }
+     ],
+     "op": "Additive",
+     "path": [],
+     "str": "Additive f"
+    },
+    "type": "Additive f"
+   },
+   {
+    "name": "v",
+    "type": "V"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "map_comb",
+  "world": "2b linear maps",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "f (a • u + b • v) = a • f u + b • f v",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "V → V"
+   },
+   {
+    "name": "hf",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "f",
+       "var": "f"
+      }
+     ],
+     "op": "Additive",
+     "path": [],
+     "str": "Additive f"
+    },
+    "type": "Additive f"
+   },
+   {
+    "name": "hs",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "f",
+       "var": "f"
+      }
+     ],
+     "op": "Scaling",
+     "path": [],
+     "str": "Scaling f"
+    },
+    "type": "Scaling f"
+   },
+   {
+    "name": "a",
+    "type": "K"
+   },
+   {
+    "name": "b",
+    "type": "K"
+   },
+   {
+    "name": "u",
+    "type": "V"
+   },
+   {
+    "name": "v",
+    "type": "V"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "idm_additive",
+  "world": "2b linear maps",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "Additive idm",
+  "openHyps": [],
+  "hasTree": true
+ },
+ {
+  "name": "comp_additive",
+  "world": "2b linear maps",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "Additive (f ⊚ g)",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "V → V"
+   },
+   {
+    "name": "g",
+    "type": "V → V"
+   },
+   {
+    "name": "hf",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "f",
+       "var": "f"
+      }
+     ],
+     "op": "Additive",
+     "path": [],
+     "str": "Additive f"
+    },
+    "type": "Additive f"
+   },
+   {
+    "name": "hg",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "g",
+       "var": "g"
+      }
+     ],
+     "op": "Additive",
+     "path": [],
+     "str": "Additive g"
+    },
+    "type": "Additive g"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "comp_additive_by_hand",
+  "world": "2b linear maps",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "Additive (f ⊚ g)",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "V → V"
+   },
+   {
+    "name": "g",
+    "type": "V → V"
+   },
+   {
+    "name": "hf",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "f",
+       "var": "f"
+      }
+     ],
+     "op": "Additive",
+     "path": [],
+     "str": "Additive f"
+    },
+    "type": "Additive f"
+   },
+   {
+    "name": "hg",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "g",
+       "var": "g"
+      }
+     ],
+     "op": "Additive",
+     "path": [],
+     "str": "Additive g"
+    },
+    "type": "Additive g"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "comp_scaling",
+  "world": "2b linear maps",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "Scaling (f ⊚ g)",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "V → V"
+   },
+   {
+    "name": "g",
+    "type": "V → V"
+   },
+   {
+    "name": "hf",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "f",
+       "var": "f"
+      }
+     ],
+     "op": "Scaling",
+     "path": [],
+     "str": "Scaling f"
+    },
+    "type": "Scaling f"
+   },
+   {
+    "name": "hg",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "g",
+       "var": "g"
+      }
+     ],
+     "op": "Scaling",
+     "path": [],
+     "str": "Scaling g"
+    },
+    "type": "Scaling g"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "add_additive",
+  "world": "2b linear maps",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "Additive (f + g)",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "V → V"
+   },
+   {
+    "name": "g",
+    "type": "V → V"
+   },
+   {
+    "name": "hf",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "f",
+       "var": "f"
+      }
+     ],
+     "op": "Additive",
+     "path": [],
+     "str": "Additive f"
+    },
+    "type": "Additive f"
+   },
+   {
+    "name": "hg",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "g",
+       "var": "g"
+      }
+     ],
+     "op": "Additive",
+     "path": [],
+     "str": "Additive g"
+    },
+    "type": "Additive g"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "add_scaling",
+  "world": "2b linear maps",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "Scaling (f + g)",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "V → V"
+   },
+   {
+    "name": "g",
+    "type": "V → V"
+   },
+   {
+    "name": "hf",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "f",
+       "var": "f"
+      }
+     ],
+     "op": "Scaling",
+     "path": [],
+     "str": "Scaling f"
+    },
+    "type": "Scaling f"
+   },
+   {
+    "name": "hg",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "g",
+       "var": "g"
+      }
+     ],
+     "op": "Scaling",
+     "path": [],
+     "str": "Scaling g"
+    },
+    "type": "Scaling g"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "comp_idm",
+  "world": "2b linear maps",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "(f ⊚ idm) v = f v",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "V → V"
+   },
+   {
+    "name": "v",
+    "type": "V"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "ker_add",
+  "world": "2c kernel",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "f (u + v) = 0",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "V → V"
+   },
+   {
+    "name": "hf",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "f",
+       "var": "f"
+      }
+     ],
+     "op": "Additive",
+     "path": [],
+     "str": "Additive f"
+    },
+    "type": "Additive f"
+   },
+   {
+    "name": "u",
+    "type": "V"
+   },
+   {
+    "name": "v",
+    "type": "V"
+   },
+   {
+    "name": "hu",
+    "tree": {
+     "args": [
+      {
+       "args": [],
+       "op": "f u",
+       "path": [
+        0
+       ],
+       "str": "f u"
+      },
+      {
+       "lit": "0",
+       "path": [
+        1
+       ],
+       "str": "0"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "f u = 0"
+    },
+    "type": "f u = 0"
+   },
+   {
+    "name": "hv",
+    "tree": {
+     "args": [
+      {
+       "args": [],
+       "op": "f v",
+       "path": [
+        0
+       ],
+       "str": "f v"
+      },
+      {
+       "lit": "0",
+       "path": [
+        1
+       ],
+       "str": "0"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "f v = 0"
+    },
+    "type": "f v = 0"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "ker_smul",
+  "world": "2c kernel",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "f (a • v) = 0",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "V → V"
+   },
+   {
+    "name": "hs",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "f",
+       "var": "f"
+      }
+     ],
+     "op": "Scaling",
+     "path": [],
+     "str": "Scaling f"
+    },
+    "type": "Scaling f"
+   },
+   {
+    "name": "a",
+    "type": "K"
+   },
+   {
+    "name": "v",
+    "type": "V"
+   },
+   {
+    "name": "hv",
+    "tree": {
+     "args": [
+      {
+       "args": [],
+       "op": "f v",
+       "path": [
+        0
+       ],
+       "str": "f v"
+      },
+      {
+       "lit": "0",
+       "path": [
+        1
+       ],
+       "str": "0"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "f v = 0"
+    },
+    "type": "f v = 0"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "ker_trivial_of_inj",
+  "world": "2c kernel",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "v = 0",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "V → V"
+   },
+   {
+    "name": "hf",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "f",
+       "var": "f"
+      }
+     ],
+     "op": "Additive",
+     "path": [],
+     "str": "Additive f"
+    },
+    "type": "Additive f"
+   },
+   {
+    "name": "hi",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "f",
+       "var": "f"
+      }
+     ],
+     "op": "Inj",
+     "path": [],
+     "str": "Inj f"
+    },
+    "type": "Inj f"
+   },
+   {
+    "name": "v",
+    "type": "V"
+   },
+   {
+    "name": "h",
+    "tree": {
+     "args": [
+      {
+       "args": [],
+       "op": "f v",
+       "path": [
+        0
+       ],
+       "str": "f v"
+      },
+      {
+       "lit": "0",
+       "path": [
+        1
+       ],
+       "str": "0"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "f v = 0"
+    },
+    "type": "f v = 0"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "inj_of_ker_trivial",
+  "world": "2c kernel",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "Inj f",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "V → V"
+   },
+   {
+    "name": "hf",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "f",
+       "var": "f"
+      }
+     ],
+     "op": "Additive",
+     "path": [],
+     "str": "Additive f"
+    },
+    "type": "Additive f"
+   },
+   {
+    "name": "hk",
+    "tree": {
+     "args": [
+      {
+       "args": [
+        {
+         "args": [
+          {
+           "args": [],
+           "op": "f v",
+           "path": [
+            0,
+            0,
+            0
+           ],
+           "str": "f v"
+          },
+          {
+           "lit": "0",
+           "path": [
+            0,
+            0,
+            1
+           ],
+           "str": "0"
+          }
+         ],
+         "op": "=",
+         "path": [
+          0,
+          0
+         ],
+         "str": "f v = 0"
+        },
+        {
+         "args": [
+          {
+           "path": [
+            0,
+            1,
+            0
+           ],
+           "str": "v",
+           "var": "v"
+          },
+          {
+           "lit": "0",
+           "path": [
+            0,
+            1,
+            1
+           ],
+           "str": "0"
+          }
+         ],
+         "op": "=",
+         "path": [
+          0,
+          1
+         ],
+         "str": "v = 0"
+        }
+       ],
+       "op": "→",
+       "path": [
+        0
+       ],
+       "str": "f v = 0 → v = 0"
+      }
+     ],
+     "op": "∀",
+     "path": [],
+     "str": "∀ (v : V), f v = 0 → v = 0"
+    },
+    "type": "∀ (v : V), f v = 0 → v = 0"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "image_add",
+  "world": "2c kernel",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "Exists fun w => f w = f u + f v",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "V → V"
+   },
+   {
+    "name": "hf",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "f",
+       "var": "f"
+      }
+     ],
+     "op": "Additive",
+     "path": [],
+     "str": "Additive f"
+    },
+    "type": "Additive f"
+   },
+   {
+    "name": "u",
+    "type": "V"
+   },
+   {
+    "name": "v",
+    "type": "V"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "ker_of_both",
+  "world": "2c kernel",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "(f + g) u = 0",
+  "openHyps": [
+   {
+    "name": "f",
+    "type": "V → V"
+   },
+   {
+    "name": "g",
+    "type": "V → V"
+   },
+   {
+    "name": "u",
+    "type": "V"
+   },
+   {
+    "name": "hu",
+    "tree": {
+     "args": [
+      {
+       "args": [],
+       "op": "f u",
+       "path": [
+        0
+       ],
+       "str": "f u"
+      },
+      {
+       "lit": "0",
+       "path": [
+        1
+       ],
+       "str": "0"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "f u = 0"
+    },
+    "type": "f u = 0"
+   },
+   {
+    "name": "hv",
+    "tree": {
+     "args": [
+      {
+       "args": [],
+       "op": "g u",
+       "path": [
+        0
+       ],
+       "str": "g u"
+      },
+      {
+       "lit": "0",
+       "path": [
+        1
+       ],
+       "str": "0"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "g u = 0"
+    },
+    "type": "g u = 0"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "mat_add_comm",
+  "world": "2d matrices",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "M2.mat a b c d + M2.mat e f g h = M2.mat e f g h + M2.mat a b c d",
+  "openHyps": [
+   {
+    "name": "a",
+    "type": "K"
+   },
+   {
+    "name": "b",
+    "type": "K"
+   },
+   {
+    "name": "c",
+    "type": "K"
+   },
+   {
+    "name": "d",
+    "type": "K"
+   },
+   {
+    "name": "e",
+    "type": "K"
+   },
+   {
+    "name": "f",
+    "type": "K"
+   },
+   {
+    "name": "g",
+    "type": "K"
+   },
+   {
+    "name": "h",
+    "type": "K"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "mat_mul_one",
+  "world": "2d matrices",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "M2.mat a b c d * 1 = M2.mat a b c d",
+  "openHyps": [
+   {
+    "name": "a",
+    "type": "K"
+   },
+   {
+    "name": "b",
+    "type": "K"
+   },
+   {
+    "name": "c",
+    "type": "K"
+   },
+   {
+    "name": "d",
+    "type": "K"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "mat_mul_one_by_hand",
+  "world": "2d matrices",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "M2.mat a b c d * 1 = M2.mat a b c d",
+  "openHyps": [
+   {
+    "name": "a",
+    "type": "K"
+   },
+   {
+    "name": "b",
+    "type": "K"
+   },
+   {
+    "name": "c",
+    "type": "K"
+   },
+   {
+    "name": "d",
+    "type": "K"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "det_one",
+  "world": "2d matrices",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "det 1 = 1",
+  "openHyps": [],
+  "hasTree": true
+ },
+ {
+  "name": "det_tp",
+  "world": "2d matrices",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "det (tp (M2.mat a b c d)) = det (M2.mat a b c d)",
+  "openHyps": [
+   {
+    "name": "a",
+    "type": "K"
+   },
+   {
+    "name": "b",
+    "type": "K"
+   },
+   {
+    "name": "c",
+    "type": "K"
+   },
+   {
+    "name": "d",
+    "type": "K"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "tr_mul_comm",
+  "world": "2d matrices",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "tr (M2.mat a b c d * M2.mat e f g h) = tr (M2.mat e f g h * M2.mat a b c d)",
+  "openHyps": [
+   {
+    "name": "a",
+    "type": "K"
+   },
+   {
+    "name": "b",
+    "type": "K"
+   },
+   {
+    "name": "c",
+    "type": "K"
+   },
+   {
+    "name": "d",
+    "type": "K"
+   },
+   {
+    "name": "e",
+    "type": "K"
+   },
+   {
+    "name": "f",
+    "type": "K"
+   },
+   {
+    "name": "g",
+    "type": "K"
+   },
+   {
+    "name": "h",
+    "type": "K"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "P_compl_add",
+  "world": "4 probability",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "P A + P Aᶜ = 1",
+  "openHyps": [
+   {
+    "name": "A",
+    "type": "Ev"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "P_compl",
+  "world": "4 probability",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "P Aᶜ = 1 - P A",
+  "openHyps": [
+   {
+    "name": "A",
+    "type": "Ev"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "P_empty",
+  "world": "4 probability",
+  "ok": false,
+  "failedAt": 0,
+  "error": {
+   "step": "have h := P_compl_add Ω",
+   "kind": "card_not_owned",
+   "message": "`Ω` 카드를 아직 가지고 있지 않습니다",
+   "name": "Dom.Ω",
+   "pos": 22
+  },
+  "done": false,
+  "proofOk": null,
+  "openTarget": "P ∅ = 0",
+  "openHyps": [],
+  "hasTree": true
+ },
+ {
+  "name": "P_le_one",
+  "world": "4 probability",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "P A ≤ 1",
+  "openHyps": [
+   {
+    "name": "A",
+    "type": "Ev"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "P_mono",
+  "world": "4 probability",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "P A ≤ P B",
+  "openHyps": [
+   {
+    "name": "A",
+    "type": "Ev"
+   },
+   {
+    "name": "B",
+    "type": "Ev"
+   },
+   {
+    "name": "h",
+    "tree": {
+     "args": [
+      {
+       "path": [
+        0
+       ],
+       "str": "A",
+       "var": "A"
+      },
+      {
+       "path": [
+        1
+       ],
+       "str": "B",
+       "var": "B"
+      }
+     ],
+     "op": "Subset",
+     "path": [],
+     "str": "A ⊆ B"
+    },
+    "type": "A ⊆ B"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "P_union",
+  "world": "4 probability",
+  "ok": false,
+  "failedAt": 10,
+  "error": {
+   "step": "rw [add_comm (P (B ∩ Aᶜ))]",
+   "kind": "card_not_owned",
+   "message": "`P` 카드를 아직 가지고 있지 않습니다",
+   "name": "Dom.P",
+   "pos": 14
+  },
+  "done": false,
+  "proofOk": null,
+  "openTarget": "P (A ∪ B) + P (A ∩ B) = P A + P B",
+  "openHyps": [
+   {
+    "name": "A",
+    "type": "Ev"
+   },
+   {
+    "name": "B",
+    "type": "Ev"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "bayes_mul",
+  "world": "4 probability",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "Pc A B * P B = Pc B A * P A",
+  "openHyps": [
+   {
+    "name": "A",
+    "type": "Ev"
+   },
+   {
+    "name": "B",
+    "type": "Ev"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "bayes",
+  "world": "4 probability",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "Pc A B = Pc B A * P A / P B",
+  "openHyps": [
+   {
+    "name": "A",
+    "type": "Ev"
+   },
+   {
+    "name": "B",
+    "type": "Ev"
+   },
+   {
+    "name": "h",
+    "tree": {
+     "args": [
+      {
+       "args": [
+        {
+         "path": [
+          0,
+          0
+         ],
+         "str": "B",
+         "var": "B"
+        }
+       ],
+       "op": "P",
+       "path": [
+        0
+       ],
+       "str": "P B"
+      },
+      {
+       "lit": "0",
+       "path": [
+        1
+       ],
+       "str": "0"
+      }
+     ],
+     "op": "≠",
+     "path": [],
+     "str": "P B ≠ 0"
+    },
+    "type": "P B ≠ 0"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "total_prob",
+  "world": "4 probability",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "P A = Pc A B * P B + Pc A Bᶜ * P Bᶜ",
+  "openHyps": [
+   {
+    "name": "A",
+    "type": "Ev"
+   },
+   {
+    "name": "B",
+    "type": "Ev"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "indep_compl",
+  "world": "4 probability",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "P (A ∩ Bᶜ) = P A * P Bᶜ",
+  "openHyps": [
+   {
+    "name": "A",
+    "type": "Ev"
+   },
+   {
+    "name": "B",
+    "type": "Ev"
+   },
+   {
+    "name": "h",
+    "tree": {
+     "args": [
+      {
+       "args": [
+        {
+         "args": [
+          {
+           "path": [
+            0,
+            0,
+            0
+           ],
+           "str": "A",
+           "var": "A"
+          },
+          {
+           "path": [
+            0,
+            0,
+            1
+           ],
+           "str": "B",
+           "var": "B"
+          }
+         ],
+         "op": "inter",
+         "path": [
+          0,
+          0
+         ],
+         "str": "A ∩ B"
+        }
+       ],
+       "op": "P",
+       "path": [
+        0
+       ],
+       "str": "P (A ∩ B)"
+      },
+      {
+       "args": [
+        {
+         "args": [
+          {
+           "path": [
+            1,
+            0,
+            0
+           ],
+           "str": "A",
+           "var": "A"
+          }
+         ],
+         "op": "P",
+         "path": [
+          1,
+          0
+         ],
+         "str": "P A"
+        },
+        {
+         "args": [
+          {
+           "path": [
+            1,
+            1,
+            0
+           ],
+           "str": "B",
+           "var": "B"
+          }
+         ],
+         "op": "P",
+         "path": [
+          1,
+          1
+         ],
+         "str": "P B"
+        }
+       ],
+       "op": "*",
+       "path": [
+        1
+       ],
+       "str": "P A * P B"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "P (A ∩ B) = P A * P B"
+    },
+    "type": "P (A ∩ B) = P A * P B"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "E_zero",
+  "world": "4b expectation",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "E 0 = 0",
+  "openHyps": [],
+  "hasTree": true
+ },
+ {
+  "name": "E_neg",
+  "world": "4b expectation",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "E (-X) = -E X",
+  "openHyps": [
+   {
+    "name": "X",
+    "type": "RV"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "E_affine",
+  "world": "4b expectation",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "E (a • X + b • 1) = a * E X + b",
+  "openHyps": [
+   {
+    "name": "a",
+    "type": "K"
+   },
+   {
+    "name": "b",
+    "type": "K"
+   },
+   {
+    "name": "X",
+    "type": "RV"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "cov_self",
+  "world": "4b expectation",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "Cov X X = Var X",
+  "openHyps": [
+   {
+    "name": "X",
+    "type": "RV"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "cov_comm",
+  "world": "4b expectation",
+  "ok": false,
+  "failedAt": 3,
+  "error": {
+   "step": "rw [mul_comm (E X)]",
+   "kind": "card_not_owned",
+   "message": "`E` 카드를 아직 가지고 있지 않습니다",
+   "name": "Dom.E",
+   "pos": 14
+  },
+  "done": false,
+  "proofOk": null,
+  "openTarget": "Cov X Y = Cov Y X",
+  "openHyps": [
+   {
+    "name": "X",
+    "type": "RV"
+   },
+   {
+    "name": "Y",
+    "type": "RV"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "cov_of_indep",
+  "world": "4b expectation",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "Cov X Y = 0",
+  "openHyps": [
+   {
+    "name": "X",
+    "type": "RV"
+   },
+   {
+    "name": "Y",
+    "type": "RV"
+   },
+   {
+    "name": "h",
+    "tree": {
+     "args": [
+      {
+       "args": [
+        {
+         "args": [
+          {
+           "path": [
+            0,
+            0,
+            0
+           ],
+           "str": "X",
+           "var": "X"
+          },
+          {
+           "path": [
+            0,
+            0,
+            1
+           ],
+           "str": "Y",
+           "var": "Y"
+          }
+         ],
+         "op": "*",
+         "path": [
+          0,
+          0
+         ],
+         "str": "X * Y"
+        }
+       ],
+       "op": "E",
+       "path": [
+        0
+       ],
+       "str": "E (X * Y)"
+      },
+      {
+       "args": [
+        {
+         "args": [
+          {
+           "path": [
+            1,
+            0,
+            0
+           ],
+           "str": "X",
+           "var": "X"
+          }
+         ],
+         "op": "E",
+         "path": [
+          1,
+          0
+         ],
+         "str": "E X"
+        },
+        {
+         "args": [
+          {
+           "path": [
+            1,
+            1,
+            0
+           ],
+           "str": "Y",
+           "var": "Y"
+          }
+         ],
+         "op": "E",
+         "path": [
+          1,
+          1
+         ],
+         "str": "E Y"
+        }
+       ],
+       "op": "*",
+       "path": [
+        1
+       ],
+       "str": "E X * E Y"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "E (X * Y) = E X * E Y"
+    },
+    "type": "E (X * Y) = E X * E Y"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "zero_smul",
+  "world": "2a vector space",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "0 • v = 0",
+  "openHyps": [
+   {
+    "name": "v",
+    "type": "V"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "smul_zero",
+  "world": "2a vector space",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "a • 0 = 0",
+  "openHyps": [
+   {
+    "name": "a",
+    "type": "K"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "neg_smul",
+  "world": "2a vector space",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "-a • v = -(a • v)",
+  "openHyps": [
+   {
+    "name": "a",
+    "type": "K"
+   },
+   {
+    "name": "v",
+    "type": "V"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "neg_one_smul",
+  "world": "2a vector space",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "-1 • v = -v",
+  "openHyps": [
+   {
+    "name": "v",
+    "type": "V"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "smul_neg",
+  "world": "2a vector space",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "a • -v = -(a • v)",
+  "openHyps": [
+   {
+    "name": "a",
+    "type": "K"
+   },
+   {
+    "name": "v",
+    "type": "V"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "two_smul",
+  "world": "2a vector space",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "2 • v = v + v",
+  "openHyps": [
+   {
+    "name": "v",
+    "type": "V"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "smul_sub",
+  "world": "2a vector space",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "a • (u - v) = a • u - a • v",
+  "openHyps": [
+   {
+    "name": "a",
+    "type": "K"
+   },
+   {
+    "name": "u",
+    "type": "V"
+   },
+   {
+    "name": "v",
+    "type": "V"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "neg_smul_neg",
+  "world": "2a vector space",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "-a • -v = a • v",
+  "openHyps": [
+   {
+    "name": "a",
+    "type": "K"
+   },
+   {
+    "name": "v",
+    "type": "V"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "smul_comm",
+  "world": "2a vector space",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "a • b • v = b • a • v",
+  "openHyps": [
+   {
+    "name": "a",
+    "type": "K"
+   },
+   {
+    "name": "b",
+    "type": "K"
+   },
+   {
+    "name": "v",
+    "type": "V"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "sub_smul",
+  "world": "2a vector space",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "(a - b) • v = a • v - b • v",
+  "openHyps": [
+   {
+    "name": "a",
+    "type": "K"
+   },
+   {
+    "name": "b",
+    "type": "K"
+   },
+   {
+    "name": "v",
+    "type": "V"
+   }
+  ],
+  "hasTree": true
+ },
+ {
+  "name": "smul_cancel_two",
+  "world": "2a vector space",
+  "ok": true,
+  "failedAt": null,
+  "error": null,
+  "done": true,
+  "proofOk": true,
+  "openTarget": "2 • (u - v) = 0",
+  "openHyps": [
+   {
+    "name": "u",
+    "type": "V"
+   },
+   {
+    "name": "v",
+    "type": "V"
+   },
+   {
+    "name": "h",
+    "tree": {
+     "args": [
+      {
+       "args": [
+        {
+         "path": [
+          0,
+          0
+         ],
+         "str": "u",
+         "var": "u"
+        },
+        {
+         "path": [
+          0,
+          1
+         ],
+         "str": "u",
+         "var": "u"
+        }
+       ],
+       "op": "+",
+       "path": [
+        0
+       ],
+       "str": "u + u"
+      },
+      {
+       "args": [
+        {
+         "path": [
+          1,
+          0
+         ],
+         "str": "v",
+         "var": "v"
+        },
+        {
+         "path": [
+          1,
+          1
+         ],
+         "str": "v",
+         "var": "v"
+        }
+       ],
+       "op": "+",
+       "path": [
+        1
+       ],
+       "str": "v + v"
+      }
+     ],
+     "op": "=",
+     "path": [],
+     "str": "u + u = v + v"
+    },
+    "type": "u + u = v + v"
+   }
+  ],
+  "hasTree": true
+ }
+]

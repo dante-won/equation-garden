@@ -1,0 +1,86 @@
+--- a/src/runtime/object.cpp
++++ b/src/runtime/object.cpp
+@@ -277,7 +277,23 @@
+     default:              return lean_free_small_object(o);
+     }
+ }
++
++#if defined(__ANDROID__) && defined(__aarch64__)
++// Android heap pointers can carry a per-allocation tag in their top byte.
++// Keep the original pointer and the Lean object header separate during destruction.
++using deletion_list = buffer<lean_object *>;
+ 
++static inline void push_back(deletion_list & todo, lean_object * v) { todo.push_back(v); }
++static inline bool is_empty(deletion_list const & todo) { return todo.empty(); }
++static inline lean_object * pop_back(deletion_list & todo) {
++    lean_object * v = todo.back();
++    todo.pop_back();
++    return v;
++}
++#else
++using deletion_list = lean_object *;
++static inline bool is_empty(deletion_list todo) { return todo == nullptr; }
++
+ static inline lean_object * get_next(lean_object * o) {
+     if (sizeof(void*) == 8) {
+         size_t header = ((size_t*)o)[0];
+@@ -330,8 +346,9 @@
+     todo = get_next(todo);
+     return r;
+ }
++#endif
+ 
+-static inline void dec(lean_object * o, lean_object* & todo) {
++static inline void dec(lean_object * o, deletion_list & todo) {
+     if (lean_is_scalar(o))
+         return;
+     if (LEAN_LIKELY(o->m_rc > 1)) {
+@@ -346,14 +363,14 @@
+ }
+ 
+ #ifdef LEAN_LAZY_RC
+-LEAN_THREAD_PTR(object, g_to_free);
++static LEAN_THREAD_LOCAL deletion_list g_to_free{};
+ #endif
+ 
+-static void lean_del_core(object * o, object * & todo);
++static void lean_del_core(object * o, deletion_list & todo);
+ 
+ extern "C" LEAN_EXPORT lean_object * lean_alloc_object(size_t sz) {
+ #ifdef LEAN_LAZY_RC
+-     if (g_to_free) {
++     if (!is_empty(g_to_free)) {
+          object * o = pop_back(g_to_free);
+          lean_del_core(o, g_to_free);
+      }
+@@ -375,7 +392,7 @@
+ static void deactivate_task(lean_task_object * t);
+ static void deactivate_promise(lean_promise_object * t);
+ 
+-static void lean_del_core_other(object * o, uint8 tag, object * & todo) {
++static void lean_del_core_other(object * o, uint8 tag, deletion_list & todo) {
+     switch (tag) {
+     case LeanClosure: {
+         object ** it  = lean_closure_arg_cptr(o);
+@@ -425,7 +442,7 @@
+     }
+ }
+ 
+-static void lean_del_core(object * o, object * & todo) {
++static void lean_del_core(object * o, deletion_list & todo) {
+     uint8 tag = lean_ptr_tag(o);
+     if (LEAN_LIKELY(tag <= LeanMaxCtorTag)) {
+         object ** it  = lean_ctor_obj_cptr(o);
+@@ -442,10 +459,10 @@
+ #ifdef LEAN_LAZY_RC
+         push_back(g_to_free, o);
+ #else
+-        object * todo = nullptr;
++        deletion_list todo{};
+         while (true) {
+             lean_del_core(o, todo);
+-            if (todo == nullptr)
++            if (is_empty(todo))
+                 return;
+             o = pop_back(todo);
+         }

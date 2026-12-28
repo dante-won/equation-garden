@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Сад равенств</string>
+    <!-- 이 파일의 언어 코드. 번역하지 않고 폴더의 언어를 적는다(values-ko 이면 ko). core 의 문장과 콘텐츠 문구가 이 언어를 따른다. -->
+    <string name="text_language">ru</string>
+    <!-- Garden (tree map) -->
+    <string name="garden_no_worlds">Миров пока нет.</string>
+    <string name="garden_locked">Закрыто</string>
+    <!-- Proof screen -->
+    <string name="proof_tactics">Тактики</string>
+    <string name="proof_type_open">Ввести</string>
+    <string name="proof_tactic_list">Показать все тактики</string>
+    <string name="proof_tactic_list_note">Коснись, чтобы выбрать. Долгое нажатие покажет объяснение.</string>
+    <string name="proof_type_close">Закрыть ввод</string>
+    <string name="proof_tray_clear">Очистить лоток</string>
+    <string name="proof_hint_close">Закрыть подсказку</string>
+    <!-- Garden screen -->
+    <string name="garden_title">Мой сад</string>
+    <string name="garden_cards">Карты %1$d</string>
+    <string name="garden_intro">Об игре</string>
+    <string name="garden_tree_title">Дерево «%1$s»</string>
+    <string name="garden_map_title">Карта сада</string>
+    <string name="garden_map_here">Ты здесь</string>
+    <string name="garden_map_progress">Миры %1$d / %2$d · ★ %3$d</string>
+    <string name="garden_map_hint">Выбери дерево, чтобы открыть его миры.</string>
+    <string name="garden_map_new_tree">Открылось новое дерево: %1$s</string>
+    <string-array name="game_intro_titles">
+        <item>О «Саде равенств»</item>
+        <item>Судья — Lean, прямо на твоём телефоне</item>
+    </string-array>
+    <string-array name="game_intro_bodies">
+        <item>Это головоломка, в которой ты завершаешь математические доказательства, переписывая выражение по одной карте за раз. Хорошо знать математику не нужно. Мы начнём с 1 + 1 = 2 и будем подниматься не спеша.</item>
+        <item>Lean — это программа, с помощью которой математики проверяют, что доказательство действительно верно. Lean проверяет каждый твой ход, так что каждый пройденный здесь уровень — настоящее доказательство.\n\nНа первых уровнях мы шаг за шагом покажем, куда нажимать.</item>
+    </string-array>
+    <string name="game_intro_page">%1$d / %2$d</string>
+    <string name="game_intro_next">Далее</string>
+    <string name="game_intro_start">Начать</string>
+    <!-- Coach: Intro levels 1 to 4 -->
+    <string name="coach_count">%1$d / %2$d</string>
+    <string name="coach_next">Далее</string>
+    <string name="coach_intro1_goal">Утверждение на этой доске — цель. Покажи, что оно верно, и уровень пройден. Это и называется доказательством.</string>
+    <string name="coach_intro1_rfl">Кнопки внизу — тактики. Тактика — это один ход в доказательстве.\n\nЛевая и правая части цели в точности одинаковы, правда? Для этого есть тактика rfl. Коснись её.</string>
+    <string name="coach_intro1_apply">Теперь rfl лежит в лотке. Нажми «Применить», и Lean проверит этот ход.</string>
+    <string name="coach_intro2_hyp">Большое утверждение вверху доски — цель. На этот раз две части различаются, так что rfl не закончит сразу.\n\nПод ним h : a = b — гипотеза. Гипотеза — это факт, который на этом уровне дан тебе как верный.</string>
+    <string name="coach_intro2_rw">rw — тактика переписывания. Если известно, что a = b, можно переписать a в цели как b. Коснись rw.</string>
+    <string name="coach_intro2_card">Теперь выбери, чем переписывать. Коснись карты-гипотезы h.</string>
+    <string name="coach_intro2_apply">Ты собрал rw [h]. Это значит: перепиши цель с помощью h. Нажми «Применить».</string>
+    <string name="coach_intro2_rfl">a в цели стало b, так что обе части одинаковы. Теперь коснись rfl.</string>
+    <string name="coach_intro2_finish">Нажми «Применить», чтобы закончить доказательство. Если застрянешь, в любой момент нажми «Совет» справа вверху.</string>
+    <string name="coach_intro3_two">На этот раз гипотез две, h1 и h2. Используй их по одной. Сначала перепишем a в цели как b с помощью h1.</string>
+    <string name="coach_intro3_rw">Коснись тактики переписывания rw.</string>
+    <string name="coach_intro3_card">Коснись карты-гипотезы h1.</string>
+    <string name="coach_intro3_apply">Нажми «Применить» и посмотри, как изменится цель.</string>
+    <string name="coach_intro3_rest">Теперь цель — b = c. Дальше всё так же. Перепиши ещё раз с помощью h2 и закончи с помощью rfl.</string>
+    <string name="coach_intro4_why">h1 : a = b превращает a в b. Но в цели b = c нет a, есть только b.\n\nТогда используй h1 в обратную сторону, чтобы превратить b в a.</string>
+    <string name="coach_intro4_rw">Сначала коснись rw.</string>
+    <string name="coach_intro4_card">Коснись карты-гипотезы h1.</string>
+    <string name="coach_intro4_reverse">Теперь коснись ←. Это значит: используй h1 в обратную сторону, справа налево.</string>
+    <string name="coach_intro4_apply">Теперь у тебя rw [← h1]. Нажми «Применить», и b в цели станет a.</string>
+    <string name="coach_intro4_rest">Теперь цель — a = c. Теперь можно использовать h2, верно? Закончи остальное так, как ты научился.</string>
+    <string name="coach_tidy">Уборка готова. Она приводит выражение в порядок за один ход с помощью карт, которые ты поставил в слоты.</string>
+    <string name="coach_addtidy_board">Это спутанные лозы, которые ты только что распутал вручную за 6 ходов. На этот раз закончи за один ход Уборкой, наградой за победу над боссом.</string>
+    <string name="coach_addtidy_equip">Уборка работает с картами, которые ты ставишь в её слоты. Сначала открой Уборку и поставь набор перестановки для сложения.</string>
+    <string name="coach_addtidy_open">Открыть Уборку</string>
+    <string name="coach_addtidy_tidy">Три карты на месте. Теперь коснись Уборки в ряду тактик.</string>
+    <string name="coach_addtidy_apply">Эта одна строка использует три карты снова и снова, пока переписывать станет нечего. Нажми «Применить»: обе части примут одну форму, и уровень пройден.</string>
+    <string name="coach_brackets">a + b + c — короткая запись для (a + b) + c. Нажми и удерживай выражение на доске, чтобы увидеть опущенные скобки.</string>
+    <string name="garden_sheet_title">Мир «%1$s» · %2$s</string>
+    <string name="garden_next">Далее: %1$s</string>
+    <string name="garden_open_map">Открыть карту</string>
+    <string name="garden_map">Карта</string>
+    <string name="garden_start">Начать</string>
+    <string name="garden_continue">Продолжить</string>
+    <plurals name="garden_all_cleared">
+        <item quantity="one">Все уровни пройдены: %1$d</item>
+        <item quantity="few">Все уровни пройдены: %1$d</item>
+        <item quantity="many">Все уровни пройдены: %1$d</item>
+        <item quantity="other">Все уровни пройдены: %1$d</item>
+    </plurals>
+    <plurals name="garden_challenges_left">
+        <item quantity="one">Осталось испытаний: %1$d</item>
+        <item quantity="few">Осталось испытаний: %1$d</item>
+        <item quantity="many">Осталось испытаний: %1$d</item>
+        <item quantity="other">Осталось испытаний: %1$d</item>
+    </plurals>
+    <plurals name="garden_new_stages">
+        <item quantity="one">Новых уровней: %1$d</item>
+        <item quantity="few">Новых уровней: %1$d</item>
+        <item quantity="many">Новых уровней: %1$d</item>
+        <item quantity="other">Новых уровней: %1$d</item>
+    </plurals>
+    <!-- Garden tree -->
+    <string name="tree_greenhouse">Теплица</string>
+    <string name="tree_world_description">Мир «%1$s», %2$s, %3$s</string>
+    <string name="tree_greenhouse_open">Теплица, открыта</string>
+    <string name="tree_greenhouse_locked">Теплица, закрыта</string>
+    <string name="state_done">Пройдено</string>
+    <string name="state_now">В процессе</string>
+    <string name="state_open">Открыто</string>
+    <string name="state_locked">Закрыто</string>
+    <!-- World map -->
+    <string name="action_back">Назад</string>
+    <string name="map_title">Мир «%1$s»</string>
+    <string name="map_progress">%1$d / %2$d · Звёзды %3$d</string>
+    <string name="map_no_stages">В этом мире пока нет уровней.</string>
+    <string name="map_action_resume">Продолжить</string>
+    <string name="map_action_restart">Начать заново</string>
+    <string name="map_action_proof">Моё доказательство</string>
+    <string name="map_kind_boss">Босс</string>
+    <string name="map_kind_practice">Практика %1$s</string>
+    <string name="map_kind_challenge_level">Испытание, сложность %1$d</string>
+    <string name="map_kind_stage">Уровень %1$s</string>
+    <string name="map_stage_description">%1$s, %2$s, %3$s</string>
+    <string name="map_stage_description_stars">%1$s, %2$s, %3$s, получена звезда за решение без подсказок</string>
+    <!-- Bottom tabs and placeholders -->
+    <string name="tab_garden">Сад</string>
+    <string name="tab_inventory">Карты</string>
+    <string name="tab_greenhouse">Теплица</string>
+    <string name="tab_settings">Настройки</string>
+    <string name="content_loading">Загрузка</string>
+    <!-- 온실 -->
+    <string name="greenhouse_locked">Победи босса мира Сложение, чтобы открыть теплицу. Там ты сам пишешь утверждение, доказываешь его и оставляешь себе как собственную карту.</string>
+    <string name="greenhouse_summary">Мои теоремы %1$d / %2$d</string>
+    <string name="greenhouse_intro">Напиши утверждение и докажи его, чтобы сделать собственную карту. Этой картой можно пользоваться и на других уровнях.</string>
+    <string name="greenhouse_full">Можно хранить до %1$d теорем. Удали одну, чтобы сделать новую.</string>
+    <string name="greenhouse_new">+ Новая теорема</string>
+    <string name="greenhouse_step_write">Напиши утверждение фишками внизу или набери его.</string>
+    <string name="greenhouse_step_prove">Докажи его картами, как обычный уровень.</string>
+    <string name="greenhouse_step_use">Доказанное утверждение становится фиолетовой картой, которая попадает в твою руку на других уровнях.</string>
+    <string name="greenhouse_empty_slot">+ Сделай первую теорему</string>
+    <string name="greenhouse_section_waiting">Доказать %1$d</string>
+    <string name="greenhouse_section_cards">Мои карты %1$d</string>
+    <string name="greenhouse_row_atoms">Числа</string>
+    <string name="greenhouse_row_ops">Операции</string>
+    <string name="greenhouse_row_relations">Отношения</string>
+    <string name="greenhouse_row_sorts">Виды букв</string>
+    <string name="greenhouse_kind_conjecture">Гипотеза</string>
+    <string name="greenhouse_kind_failed">Доказать снова</string>
+    <string name="greenhouse_prove">Доказывать</string>
+    <string name="greenhouse_delete">Удалить</string>
+    <string name="greenhouse_delete_confirm">Точно удалить (отменить нельзя)</string>
+    <string name="greenhouse_category">Категория</string>
+    <string name="greenhouse_category_note">В доказательстве эта карта лежит на этой вкладке руки вместе с другими.</string>
+    <string name="greenhouse_new_title">Новая теорема</string>
+    <string name="greenhouse_name_label">Имя</string>
+    <string name="greenhouse_statement_label">Утверждение</string>
+    <string name="greenhouse_statement_hint">Касайся фишек внизу, чтобы написать утверждение</string>
+    <string name="greenhouse_keyboard">Ввести</string>
+    <string name="greenhouse_chips">Фишками</string>
+    <string name="greenhouse_backspace">Убрать последний кусок</string>
+    <string name="greenhouse_statement_bad">Это ещё не утверждение. Напиши что-то, что либо истинно, либо ложно, например a + b = b + a.</string>
+    <string name="greenhouse_arrow_tip">Если теорема сама утверждает стрелку, возьми эту стрелку в скобки: a = b → (b = c → a = c). Гипотезой становится только то, что стоит перед скобками.</string>
+    <string name="greenhouse_name_taken">Это имя уже занято. Выбери другое.</string>
+    <string name="greenhouse_name_invalid">В имени используй буквы, цифры и _, не меньше трёх символов.</string>
+    <string name="greenhouse_no_engine">Сейчас утверждение нельзя проверить. Попробуй чуть позже.</string>
+    <string name="greenhouse_preview">Получится такая карта</string>
+    <string name="greenhouse_cleared_title">Твоя теорема стала картой</string>
+    <string name="greenhouse_cleared_moves">Доказано, ходов: %1$d</string>
+    <string name="greenhouse_cleared_note">Она появляется в разделе «Мои теоремы» в руке на уровнях, где разрешены все карты, использованные в её доказательстве.</string>
+    <string name="greenhouse_to_greenhouse">В теплицу</string>
+    <string name="greenhouse_theorem_missing">Эта теорема не найдена.</string>
+    <!-- Routes -->
+    <string name="route_world_missing">Мир не найден</string>
+    <string name="route_world_missing_body">В worlds.json нет %1$s.</string>
+    <string name="route_stage_missing">Уровень не найден</string>
+    <string name="route_stage_missing_body">В worlds.json нет %1$s.</string>
+    <!-- About -->
+    <string name="about_tagline">Головоломка с доказательствами на Lean 4</string>
+    <string name="about_version">Версия %1$s</string>
+    <string name="about_body">Головоломка, в которой математические доказательства собираются из карт. Каждый ход проверяет Lean 4, программа проверки доказательств, работающая на твоём телефоне. Интернет не нужен, а прогресс хранится только на этом телефоне.</string>
+    <string name="about_privacy">Политика конфиденциальности</string>
+    <string name="about_privacy_note">Приложение не собирает личные данные. Коснись, чтобы открыть в браузере.</string>
+    <string name="about_source">Исходный код</string>
+    <string name="about_source_note">Это приложение с открытым исходным кодом, и участвовать может каждый. Коснись, чтобы открыть GitHub в браузере.</string>
+    <string name="leave_app_title">Выйти из приложения?</string>
+    <string name="leave_app_body">%1$s откроется в браузере.</string>
+    <string name="leave_app_open">Открыть</string>
+    <string name="about_licenses">Лицензии открытого ПО</string>
+    <string name="about_licenses_note">В приложение входит открытое ПО, указанное ниже.</string>
+    <string-array name="about_license_names">
+        <item>Lean 4</item>
+        <item>GNU MP (GMP)</item>
+        <item>libuv</item>
+        <item>OpenSSL</item>
+        <item>AndroidX, Jetpack Compose</item>
+        <item>Kotlin, kotlinx</item>
+    </string-array>
+    <string-array name="about_license_notes">
+        <item>Apache License 2.0 · lean-lang.org</item>
+        <item>GNU LGPL v3 или GNU GPL v2 · gmplib.org</item>
+        <item>MIT License · libuv.org</item>
+        <item>Apache License 2.0 · openssl.org</item>
+        <item>Apache License 2.0 · Android Open Source Project</item>
+        <item>Apache License 2.0 · JetBrains</item>
+    </string-array>
+    <string name="settings_language">Язык</string>
+    <string name="settings_language_system">Как в системе</string>
+    <string name="settings_sound">Звук</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_music_note">Играет в саду и во время доказательств</string>
+    <string name="settings_tracks">Музыка в доказательствах</string>
+    <string name="settings_tracks_auto">Авто (на уровнях с боссом — музыка босса)</string>
+    <string name="settings_tracks_calm">Только спокойные треки, даже на уровнях с боссом</string>
+    <string name="settings_tracks_note">Нажми на трек, чтобы послушать. Выбор сохранится, когда нажмёшь OK.</string>
+    <string name="settings_sfx">Звуковые эффекты</string>
+    <string name="settings_sfx_note">Звуки при выкладывании карты и при удачном ходе</string>
+    <string name="settings_math">Формулы</string>
+    <string name="settings_math_note">Поднимает показатели степени (x²) и пишет произведения букв слитно (2ab). Действует на доске и на всех картах.</string>
+    <string name="settings_help">Помощь</string>
+    <string name="settings_tactic_notes">Показывать пояснения к тактикам</string>
+    <string name="settings_tactic_notes_note">Пишет в двух словах, что делает каждая кнопка тактики (rfl, rw…). Сначала они видны, пока ты не победишь босса мира Сложение.</string>
+    <string name="tactic_note_rfl">равны? готово</string>
+    <string name="tactic_note_rw">переписать</string>
+    <string name="tactic_note_induction">шаг за шагом</string>
+    <string name="tactic_note_use">предъявить</string>
+    <string name="tactic_note_exact">точь-в-точь</string>
+    <string name="tactic_note_intro">взять</string>
+    <string name="tactic_note_apply">от цели</string>
+    <string name="tactic_note_contradiction">противоречие</string>
+    <string name="tactic_note_cases">по случаям</string>
+    <string name="tactic_note_obtain">распаковать</string>
+    <string name="tactic_note_left">левая часть</string>
+    <string name="tactic_note_right">правая часть</string>
+    <string name="tactic_note_constructor">разбить на две</string>
+    <string name="tactic_note_have">промежут. шаг</string>
+    <string name="tactic_note_set">дать имя</string>
+    <string name="settings_dev_menu">Меню разработчика</string>
+    <string name="settings_dev_menu_note">Экраны экспериментов с Lean и проверки движка</string>
+    <!-- Loading content -->
+    <string name="content_missing">worlds.json ещё нет в приложении.</string>
+    <string name="content_broken">Не удалось прочитать worlds.json: %1$s</string>
+    <!-- Clear screen -->
+    <string name="clear_new_card">Доказано · Новая карта-теорема</string>
+    <string name="clear_done">Доказано · %1$s</string>
+    <string name="card_kind_rule">Правило</string>
+    <string name="card_kind_theorem">Теорема</string>
+    <string name="clear_star_earned">Ты получил звезду за решение без подсказок</string>
+    <string name="clear_star_missed">Подсказка использована · Без звезды</string>
+    <string name="clear_next">Далее: %1$s</string>
+    <string name="clear_to_garden">В сад</string>
+    <string name="clear_world_opened">Открылся новый мир</string>
+    <string name="clear_world_opened_named">Открылся новый мир: %1$s</string>
+    <string name="clear_world_done">Мир «%1$s» пройден</string>
+    <string name="clear_next_world">Следующий мир: %1$s</string>
+    <string name="proof_world_banner">Новый мир</string>
+    <string name="clear_challenge_opened">Открылось испытание</string>
+    <string name="clear_tidy_title">Ты получил Уборку</string>
+    <string name="clear_tidy_note">Поставь карты в её слоты, и одна кнопка приведёт в порядок всё выражение. Попробуй в разделе «Уборка» на вкладке «Карты».</string>
+    <string name="clear_see_challenges">Посмотреть испытания</string>
+    <string name="clear_again">Сыграть ещё раз</string>
+    <string name="reveal_rule">Новое правило</string>
+    <string name="reveal_theorem">Теорема, которую ты доказал</string>
+    <string name="reveal_dismiss">В коллекцию добавлена новая карта · Коснись, чтобы закрыть</string>
+    <!-- Command line -->
+    <string name="command_input">Ввод команды</string>
+    <string name="command_placeholder">Введи тактику</string>
+    <string name="command_run">Выполнить</string>
+    <!-- Hand -->
+    <string name="card_kind_hyp">Гипотеза</string>
+    <string name="card_kind_custom">Моя теорема</string>
+    <string name="hand_pick">Выбрать</string>
+    <string name="hand_view_compact">Компактно</string>
+    <string name="hand_view_large">Крупно</string>
+    <string name="math_view_pretty">Показать красивые формулы</string>
+    <string name="math_view_plain">Показать простые формулы</string>
+    <string name="hand_show_info">Показать объяснение</string>
+    <string name="hand_tactic_locked">%1$s закрыта</string>
+    <string name="hand_empty_hyp">У этой цели нет гипотез</string>
+    <string name="hand_empty_here">Карт этого мира нет. Смотри другие вкладки</string>
+    <string name="drawer_open">Открыть ящик с картами</string>
+    <string name="drawer_cards">Карты</string>
+    <string name="drawer_total">Все: %1$d ⌃</string>
+    <string name="card_show_page">Показать объяснение карты</string>
+    <!-- Card drawer -->
+    <string name="drawer_close">Закрыть ящик с картами</string>
+    <string name="drawer_foot_all">Всего карт: %1$d · Долгое нажатие на карту покажет, что она делает</string>
+    <string name="drawer_foot_some">Карт: %2$d из %1$d</string>
+    <string name="state_expanded">Развёрнуто</string>
+    <string name="state_collapsed">Свёрнуто</string>
+    <string name="drawer_pinned">Закреплено</string>
+    <!-- Top bar and guidance -->
+    <string name="pin_on">Закрепить</string>
+    <string name="pin_off">Открепить</string>
+    <string name="hint">Совет</string>
+    <string name="hint_level">Совет %1$d/%2$d</string>
+    <string name="undo">Отменить</string>
+    <string name="log_clear">Очистить всё</string>
+    <string name="log_clear_confirm">Коснись ещё раз, чтобы очистить</string>
+    <string name="message_more">Ещё ⌄</string>
+    <string name="message_less">Меньше ⌃</string>
+    <string name="intro_new_rules">Новые карты-правила</string>
+    <string name="intro_new_feature">Новая возможность</string>
+    <string name="intro_new_symbol">Новый знак</string>
+    <string name="intro_new_concept">Новая идея</string>
+    <string name="intro_grand">Трудный уровень</string>
+    <string name="intro_new_tactic">Новая тактика</string>
+    <string name="intro_rules_note">Карты-правила — это определения, заданные игрой. Ты получаешь их без доказательства, а все остальные теоремы вырастают из этих правил.</string>
+    <string name="intro_long_press">Долгое нажатие на карту или кнопку тактики в любой момент покажет это объяснение снова.</string>
+    <string name="intro_review">Используется на этом уровне</string>
+    <string name="review">Справка</string>
+    <string name="intro_ok">ОК</string>
+    <!-- Goal board -->
+    <string name="goal_none">Цели нет</string>
+    <string name="goal_place">Место %1$d · %2$s</string>
+    <string name="board_goal_label">Доказать</string>
+    <string name="board_hyps_label">Дано</string>
+    <string name="goal_natural">натуральное число</string>
+    <string name="goal_group_element">элемент группы</string>
+    <string name="goal_ring_element">элемент кольца</string>
+    <string name="goal_proposition">высказывание</string>
+    <string name="goal_set_element">элемент</string>
+    <string name="goal_set">множество</string>
+    <string name="goal_false">False</string>
+    <string name="goal_tab">Цель %1$d</string>
+    <string name="goal_tab_closed">Цель %1$d ✓</string>
+    <!-- Tray -->
+    <string name="tray_raw">Введено</string>
+    <string name="tray_drop_card">Коснись карты, чтобы добавить её</string>
+    <string name="tray_pick_variable">Выбери переменную</string>
+    <string name="tray_pick_expression">Выбери выражение</string>
+    <string name="goal_set_more">Ещё %1$d</string>
+    <string name="goal_set_less">Меньше</string>
+    <string name="tray_pick_variable_or_hyp">Выбери переменную или гипотезу</string>
+    <string name="tray_empty">Коснись карты-тактики, чтобы собрать ход</string>
+    <string name="tray_goal">Цель</string>
+    <string name="tray_apply">Применить</string>
+    <string name="tray_use_value">Значение %1$s</string>
+    <string name="tray_have_preview">После применения: %1$s : %2$s</string>
+    <string name="tray_have_shape">Получится: %1$s</string>
+    <string name="tray_use_atoms">Части</string>
+    <string name="tray_use_ops">Опер.</string>
+    <string name="tray_use_back">Удалить одну фишку</string>
+    <string name="goal_use_blank">Выбери число, которое подставить вместо %1$s</string>
+    <string name="goal_use_preview">После применения</string>
+    <!-- Card search -->
+    <string name="search_field">Найти карту</string>
+    <string name="search_placeholder">Поиск по имени или форме · напр. comm, □ * □</string>
+    <string name="search_clear">Очистить текст поиска</string>
+    <string name="search_insert_blank">Вставить пропуск</string>
+    <string name="search_insert">Вставить %1$s</string>
+    <!-- Inventory -->
+    <string name="inventory_summary">Карты: %1$d · ★ %2$d</string>
+    <string name="action_close">Закрыть</string>
+    <string name="inventory_dex">Коллекция %1$d / %2$d</string>
+    <string name="inventory_no_match">Нет карт по запросу '%1$s'</string>
+    <string name="inventory_empty">Карт пока нет. Реши первый уровень в саду.</string>
+    <string name="inventory_group_count">%1$s · %2$d</string>
+    <string name="inventory_unknown_card">Карта ещё не получена, %1$s</string>
+    <string name="card_kind_tactic">Тактика</string>
+    <string name="card_kind_tidy">Авто</string>
+    <!-- Tidy loadout -->
+    <string name="tidy_open">Уборка %1$d/%2$d</string>
+    <string name="tidy_title">Набор Уборки</string>
+    <string name="tidy_slots_used">Слоты %1$s</string>
+    <string name="tidy_back">Назад к картам</string>
+    <string name="tidy_explain">Уборка использует карты из своих слотов снова и снова, пока переписывать станет нечего. Коснись Уборки в ряду тактик на экране доказательства, и строка ниже будет использована как есть.</string>
+    <string name="tidy_slot_empty">Пустой слот · Коснись карты внизу, чтобы поставить её</string>
+    <string name="tidy_slot_empty_description">Слот %1$d, пустой</string>
+    <string name="tidy_slot_filled_description">Слот %1$d, %2$s</string>
+    <string name="tidy_remove">Убрать</string>
+    <string name="tidy_preview_empty">Карты ещё не поставлены</string>
+    <string name="tidy_full">Слоты заполнены. Сначала коснись поставленной карты, чтобы убрать её.</string>
+    <string name="tidy_no_cards">Пока нет карт-равенств, которые можно поставить.</string>
+    <string name="tidy_equipped">Поставлена</string>
+    <string name="tidy_not_equipped">Не поставлена</string>
+    <string name="tidy_equip">Поставить карты</string>
+    <string name="tidy_guide_title">Как пользоваться Уборкой</string>
+    <string name="tidy_guide_step1">① Коснись внизу карт-равенств, которыми пользуешься чаще всего, чтобы поставить их в слоты (их %1$d).</string>
+    <string name="tidy_guide_step2">② В доказательстве коснись Уборки в ряду тактик и примени её.</string>
+    <string name="tidy_guide_step3">③ Все карты из слотов используются сразу, чтобы привести выражение в порядок. Много переписываний вручную становятся одним ходом.</string>
+    <string name="tidy_example_title">Пример: в слотах add_comm, add_assoc и add_left_comm</string>
+    <string name="tidy_example_step">↓ Один ход Уборкой</string>
+    <string name="tidy_example_note">Обе части примут одну форму, и уровень пройден.</string>
+    <string name="tidy_bundles_title">Поставить сразу</string>
+    <string name="tidy_bundle_note">Ставит три карты сразу (3 слота). Приводит скобки и порядок к одной форме.</string>
+    <string name="tidy_bundle_equip">Поставить</string>
+    <string name="tidy_coach_bundle">Коснись «%1$s», чтобы поставить все три карты сразу.\n\nОбычно этот экран открывается из раздела «Уборка» на вкладке «Карты».</string>
+    <string name="tidy_coach_done">Три карты на месте. Вернись на уровень и используй Уборку.</string>
+    <string name="tidy_coach_return">Назад на уровень</string>
+    <string name="tray_tidy">Уборка</string>
+    <!-- Card back -->
+    <string name="back_close">Закрыть оборот карты</string>
+    <string name="back_replay">Решить снова</string>
+    <string name="back_replay_stale">Попробуй решить снова</string>
+    <string name="example_title">Пример</string>
+    <string name="back_with_title">Идёт в паре</string>
+    <string name="example_done">Доказано ✓</string>
+    <!-- 제한 모드 (docs/RESTRICTED-MODE-DESIGN.md) -->
+    <string name="restricted_mode">Режим ограничений</string>
+    <string name="restricted_mode_short">Ограничения</string>
+    <string name="restricted_intro_rules">Ты пользуешься только теми картами и тактиками, которые были у тебя, когда ты впервые дошёл до уровня. Уборка, твои теоремы и карты, полученные позже, отдыхают.</string>
+    <string name="restricted_intro_marks">Реши в пределах нормы без подсказок, чтобы получить ◆; любое прохождение даёт ◇. Знаки появляются на фонарях уровней на карте мира.</string>
+    <string name="restricted_intro_off">Коснись ещё раз в любой момент, чтобы выключить.</string>
+    <string name="restricted_intro_ok">ОК</string>
+    <string name="restricted_help">О режиме ограничений</string>
+    <string name="restricted_mark_par">норма режима ограничений выполнена</string>
+    <string name="restricted_mark_cleared">пройдено в режиме ограничений</string>
+    <!-- 자연수+ (표 월드) -->
+    <string name="garden_map_new_board">Теперь открыто: %1$s</string>
+    <string name="garden_map_board_note">Выбирай любой уровень из таблицы</string>
+    <string name="garden_map_board_progress">Уровни %1$d / %2$d · ★ %3$d</string>
+    <string name="garden_map_board_locked">Боссы %1$d / %2$d</string>
+    <string name="board_filter_all">Все</string>
+    <string name="board_filter_level">Сложность %1$d, пройдено %2$d из %3$d</string>
+    <string name="board_filter_unsolved">Нерешённые</string>
+    <string name="board_empty">Подходящих уровней нет.</string>
+    <string name="board_pick_hint">Здесь нет порядка. Выбирай любой уровень.</string>
+    <string name="board_random">Любой уровень</string>
+    <string name="board_row_par">Норма %1$d</string>
+    <string name="board_locked_note">Откроется, когда ты победишь всех боссов миров натуральных чисел (%1$d / %2$d). Осталось: %3$s</string>
+    <string name="clear_to_board">Назад к таблице</string>
+    <!-- iOS only: Lean stopped answering and cannot be restarted inside the running app (docs/IOS-PORT-PLAN.md). -->
+    <string name="engine_stuck_title">Проверка остановилась</string>
+    <string name="engine_stuck_body">Lean перестал отвечать, проверяя твой последний ход. На iPhone его можно перезапустить только вместе с приложением. Полностью закрой приложение и открой снова: проведи вверх от нижнего края экрана, затем смахни «Сад равенств» вверх. Твои ходы на этом уровне сохранены, так что можно продолжить с того же места.</string>
+    <string name="common_ok">ОК</string>
+    <string name="common_cancel">Отмена</string>
+</resources>

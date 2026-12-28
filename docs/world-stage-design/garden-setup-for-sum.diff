@@ -1,0 +1,71 @@
+--- a/lean-exp2/garden/Garden/Game.lean
++++ b/lean-exp2/garden/Garden/Game.lean
+@@ -53,6 +53,21 @@
+ 
+ instance instPow : HomogeneousPow MyNat := ⟨pow⟩
+ 
++/-- 1 + 2 + … + n. The body is not exposed, so the game can only use `tri_zero` and `tri_succ`. -/
++def tri : MyNat → MyNat
++  | zero => zero
++  | succ n => add (tri n) (succ n)
++
++/-- The sum of the first n odd numbers. -/
++def osum : MyNat → MyNat
++  | zero => zero
++  | succ n => add (osum n) (add (mul (succ (succ zero)) n) (succ zero))
++
++/-- 1 + 2 + 4 + … + 2 ^ (n - 1). -/
++def psum : MyNat → MyNat
++  | zero => zero
++  | succ n => add (psum n) (pow (succ (succ zero)) n)
++
+ /-! ## Rule cards
+ 
+ Definitions the player is handed instead of proving: what the numerals `1`, `2`, …
+@@ -84,6 +99,18 @@
+ 
+ theorem pow_succ (a b : MyNat) : a ^ succ b = a ^ b * a := by rfl
+ 
++theorem tri_zero : tri 0 = 0 := by rfl
++
++theorem tri_succ (n : MyNat) : tri (succ n) = tri n + succ n := by rfl
++
++theorem osum_zero : osum 0 = 0 := by rfl
++
++theorem osum_succ (n : MyNat) : osum (succ n) = osum n + (2 * n + 1) := by rfl
++
++theorem psum_zero : psum 0 = 0 := by rfl
++
++theorem psum_succ (n : MyNat) : psum (succ n) = psum n + 2 ^ n := by rfl
++
+ /-- Induction that shows `0` and `succ n` instead of the raw constructors. -/
+ @[induction_eliminator]
+ theorem induction {motive : MyNat → Prop} (zero : motive 0)
+--- a/lean-exp2/garden/Garden/Server/Rules.lean
++++ b/lean-exp2/garden/Garden/Server/Rules.lean
+@@ -30,6 +30,7 @@
+ def baseConstants : List Name := [
+   ``MyNat, ``MyNat.zero, ``MyNat.succ, ``MyNat.add, ``MyNat.ofNat, ``MyNat.instOfNat, ``MyNat.instAdd,
+   ``MyNat.mul, ``MyNat.instMul, ``HMul.hMul, ``instHMul, ``Mul.mul,
++  ``MyNat.tri, ``MyNat.osum, ``MyNat.psum,
+   ``MyNat.pow, ``MyNat.instPow, ``HPow.hPow, ``instHPow, ``Pow.pow, ``HomogeneousPow.pow, ``instPowOfHomogeneousPow,
+   ``OfNat.ofNat, ``HAdd.hAdd, ``instHAdd, ``Add.add, ``Nat, ``instOfNatNat,
+   ``Eq, ``Eq.refl, ``Eq.mpr, ``Eq.mp, ``Eq.symm, ``Eq.trans, ``Eq.ndrec, ``Eq.rec,
+--- a/lean-exp2/garden/Garden/Content.lean
++++ b/lean-exp2/garden/Garden/Content.lean
+@@ -6,6 +6,7 @@
+ public import Garden.World.Addition
+ public import Garden.World.Multiplication
+ public import Garden.World.Power
++public import Garden.World.Sums
+ 
+ /-!
+ # Garden.Content
+@@ -28,6 +29,6 @@
+ /-- All worlds, in the order they appear on the tree. -/
+ def worlds : List WorldData :=
+   List.cons World.intro <| List.cons World.seed <| List.cons World.add <|
+-    List.cons World.mul <| List.cons World.pow List.nil
++    List.cons World.mul <| List.cons World.pow <| List.cons World.sum List.nil
+ 
+ end Garden

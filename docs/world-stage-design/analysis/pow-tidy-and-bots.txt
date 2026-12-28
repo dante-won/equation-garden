@@ -1,0 +1,24 @@
+# 거듭제곱 18판: 첫 수 「정돈」 전수 검사와 추천 카드 봇 (게임 서버 garden-repl 로 실행)
+# tidy one-shot: 손패의 등식 카드 1~3장 조합 전부를 첫 수 simp only [...] 로 시도. 'N minimal combos of M' = M개 중 판을 끝내는 최소 조합 N개.
+# greedy-first: 서버가 알려 주는 맞는 카드 중 첫 장만 누르는 봇. greedy-last: 가장 새 카드만 누르는 봇. 귀납 줄은 공짜로 줌.
+# 화면 번호: pow.1~5 = 1~5번, two_pow_succ = 6, pow.6 = 7, pow.7 = 8, sq_tower = 9, pow.8 = 10, pow.9 = 11, two_roads = 12,
+#   pow.10 = 13, pow.11 = 14, pow.12 = 15, pow.13 = 16, pow.14 = 17(보스), pow.c1 = 도전
+
+pow.1    par  2 theorem   | tidy one-shot: 1 minimal combos of 3303 (6s) e.g. [pow_zero] | greedy-first: SOLVED in 4 | greedy-last: SOLVED in 2 (WITHIN PAR)
+pow.2    par  5 theorem   | tidy one-shot: 0 minimal combos of 3682 (7s) | greedy-first: stuck after 12 | greedy-last: SOLVED in 5 (WITHIN PAR)
+pow.3    par  4 practice  | tidy one-shot: 1 minimal combos of 4089 (9s) e.g. [two_eq_succ_one, pow_succ, pow_one] | greedy-first: stuck after 10 | greedy-last: SOLVED in 4 (WITHIN PAR)
+pow.4    par  7 theorem   | tidy one-shot: 0 minimal combos of 4525 (9s) | greedy-first: stuck after 16 | greedy-last: stuck after 7
+pow.5    par  3 practice  | tidy one-shot: 2 minimal combos of 4991 (11s) e.g. [mul_zero, pow_succ]; [zero_mul, mul_comm, pow_succ] | greedy-first: SOLVED in 3 (WITHIN PAR) | greedy-last: stuck after 8
+pow.two_pow_succ par  4 practice  | tidy one-shot: 1 minimal combos of 5488 (20s) e.g. [add_one, mul_two, pow_succ] | greedy-first: stuck after 10 | greedy-last: stuck after 10
+pow.6    par 11 theorem   | tidy one-shot: 0 minimal combos of 5488 (17s) | greedy-first: stuck after 24 | greedy-last: stuck after 24
+pow.7    par  3 practice  | tidy one-shot: 1 minimal combos of 6017 (26s) e.g. [pow_add] | greedy-first: stuck after 8 | greedy-last: SOLVED in 3 (WITHIN PAR)
+pow.sq_tower par  3 practice  | tidy one-shot: 1 minimal combos of 6017 (22s) e.g. [pow_two, pow_add] | greedy-first: stuck after 8 | greedy-last: SOLVED in 3 (WITHIN PAR)
+pow.8    par 10 theorem   | tidy one-shot: 0 minimal combos of 6017 (17s) | greedy-first: stuck after 22 | greedy-last: stuck after 22
+pow.9    par  4 practice  | tidy one-shot: 0 minimal combos of 6579 (18s) | greedy-first: stuck after 0 | greedy-last: stuck after 0
+pow.two_roads par  3 practice  | tidy one-shot: 1 minimal combos of 6579 (28s) e.g. [pow_add, pow_mul] | greedy-first: stuck after 8 | greedy-last: SOLVED in 3 (WITHIN PAR)
+pow.10   par  4 practice  | tidy one-shot: 0 minimal combos of 6579 (17s) | greedy-first: stuck after 10 | greedy-last: stuck after 10
+pow.11   par  4 practice  | tidy one-shot: 2 minimal combos of 7175 (24s) e.g. [mul_comm, mul_left_comm]; [mul_assoc, mul_left_comm] | greedy-first: stuck after 10 | greedy-last: stuck after 10
+pow.12   par 14 theorem   | tidy one-shot: 0 minimal combos of 7175 (22s) | greedy-first: stuck after 30 | greedy-last: stuck after 30
+pow.13   par  5 practice  | tidy one-shot: 1 minimal combos of 7806 (46s) e.g. [mul_assoc, pow_add, mul_left_comm] | greedy-first: stuck after 12 | greedy-last: stuck after 12
+pow.14   par  6 boss      | tidy one-shot: 0 minimal combos of 7806 (30s) | greedy-first: stuck after 14 | greedy-last: stuck after 14
+pow.c1   par 13 challenge | tidy one-shot: 0 minimal combos of 7806 (39s) | greedy-first: stuck after 28 | greedy-last: stuck after 28

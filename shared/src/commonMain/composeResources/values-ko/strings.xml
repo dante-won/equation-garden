@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">등식 정원</string>
+    <string name="text_language">ko</string>
+    <!-- 정원(나무 지도) -->
+    <string name="garden_no_worlds">아직 월드가 없습니다.</string>
+    <string name="garden_locked">잠김</string>
+    <!-- 증명 화면 -->
+    <string name="proof_tactics">택틱</string>
+    <string name="proof_type_open">직접 입력</string>
+    <string name="proof_tactic_list">택틱 모두 보기</string>
+    <string name="proof_tactic_list_note">누르면 고릅니다. 길게 누르면 설명을 봅니다.</string>
+    <string name="proof_type_close">입력 닫기</string>
+    <string name="proof_tray_clear">조립대 비우기</string>
+    <string name="proof_hint_close">힌트 닫기</string>
+    <!-- 정원 화면 -->
+    <string name="garden_title">나의 정원</string>
+    <string name="garden_cards">카드 %1$d</string>
+    <string name="garden_intro">게임 소개</string>
+    <string name="garden_tree_title">%1$s 나무</string>
+    <string name="garden_map_title">정원 지도</string>
+    <string name="garden_map_here">지금 여기</string>
+    <string name="garden_map_progress">월드 %1$d / %2$d · ★ %3$d</string>
+    <string name="garden_map_hint">나무를 고르면 그 나무의 월드가 열립니다.</string>
+    <string name="garden_map_new_tree">새 나무가 열렸습니다: %1$s</string>
+    <!-- 게임 소개: 처음 켰을 때 정원 위에 뜨는 작은 창. 두 배열은 쪽 수가 같아야 한다. 누르는 법은 입문 월드의 짚어 주는 안내가 맡는다. -->
+    <string-array name="game_intro_titles">
+        <item>등식 정원 소개</item>
+        <item>검증은 폰 안의 Lean이 합니다</item>
+    </string-array>
+    <string-array name="game_intro_bodies">
+        <item>카드로 식을 한 단계씩 바꿔 써서 증명을 완성하는 퍼즐입니다. 사전 지식은 필요하지 않습니다. 1 + 1 = 2 의 증명에서 시작합니다.</item>
+        <item>Lean은 수학자들이 증명이 올바른지 확인할 때 쓰는 프로그램입니다. 한 수를 둘 때마다 Lean이 검사하므로 여기서 깬 판은 모두 올바른 증명입니다.\n\n처음 몇 판은 누를 곳을 하나씩 안내합니다.</item>
+    </string-array>
+    <string name="game_intro_page">%1$d / %2$d</string>
+    <string name="game_intro_next">다음</string>
+    <string name="game_intro_start">시작하기</string>
+    <!-- 짚어 주는 안내: 입문 1~4판 -->
+    <string name="coach_count">%1$d / %2$d</string>
+    <string name="coach_next">다음</string>
+    <string name="coach_intro1_goal">이 칠판에 적힌 식이 목표입니다. 이 식이 참이라는 것을 보이면 판을 깬 것입니다. 그렇게 보이는 일을 증명이라고 합니다.</string>
+    <string name="coach_intro1_rfl">아래 단추는 택틱입니다. 택틱은 증명의 한 단계입니다.\n\n목표의 좌변과 우변이 일치합니다. 이 경우에 쓰는 택틱 rfl을 누르세요.</string>
+    <string name="coach_intro1_apply">조립대에 rfl이 올라왔습니다. 적용을 누르면 Lean이 이 수를 검사합니다.</string>
+    <string name="coach_intro2_hyp">칠판 맨 위의 큰 식이 목표입니다. 이번에는 양변이 다르므로 rfl로 바로 끝낼 수 없습니다.\n\n그 아래의 h : a = b 는 가정입니다. 가정은 이 판에서 참이라고 주어진 사실입니다.</string>
+    <string name="coach_intro2_rw">rw는 바꿔 쓰기 택틱입니다. a = b 를 알면 목표의 a를 b로 바꿔 쓸 수 있습니다. rw를 누르세요.</string>
+    <string name="coach_intro2_card">무엇으로 바꿔 쓸지 골라야 합니다. 가정 h 카드를 누르세요.</string>
+    <string name="coach_intro2_apply">rw [h] 가 조립됐습니다. h로 목표를 바꿔 쓰라는 뜻입니다. 적용을 누르세요.</string>
+    <string name="coach_intro2_rfl">목표의 a가 b로 바뀌어 양변이 일치합니다. 이제 rfl을 누르세요.</string>
+    <string name="coach_intro2_finish">적용을 누르면 증명이 끝납니다. 힌트는 오른쪽 위에 있습니다.</string>
+    <string name="coach_intro3_two">이번에는 가정이 h1, h2 두 개입니다. 한 번에 하나씩 씁니다. 먼저 h1로 목표의 a를 b로 바꿉니다.</string>
+    <string name="coach_intro3_rw">바꿔 쓰기 택틱 rw를 누르세요.</string>
+    <string name="coach_intro3_card">가정 h1 카드를 누르세요.</string>
+    <string name="coach_intro3_apply">적용을 누르고, 목표가 어떻게 바뀌는지 보세요.</string>
+    <string name="coach_intro3_rest">목표가 b = c 로 바뀌었습니다. 나머지는 같은 방법입니다. h2로 한 번 더 바꿔 쓰고 rfl로 끝내 보세요.</string>
+    <string name="coach_intro4_why">h1 : a = b 는 a를 b로 바꿉니다. 그런데 목표 b = c 에는 a가 없고 b만 있습니다.\n\n이럴 때는 h1을 거꾸로 써서 b를 a로 바꿉니다.</string>
+    <string name="coach_intro4_rw">먼저 rw를 누르세요.</string>
+    <string name="coach_intro4_card">가정 h1 카드를 누르세요.</string>
+    <string name="coach_intro4_reverse">이제 ← 를 누르세요. h1을 거꾸로, 오른쪽에서 왼쪽으로 쓰겠다는 뜻입니다.</string>
+    <string name="coach_intro4_apply">rw [← h1] 이 됐습니다. 적용을 누르면 목표의 b가 a로 바뀝니다.</string>
+    <string name="coach_intro4_rest">목표가 a = c 가 됐습니다. 이제 h2를 쓸 수 있습니다. 나머지는 배운 대로 끝내 보세요.</string>
+    <string name="coach_tidy">「정돈」을 쓸 수 있습니다. 끼워 둔 카드로 식을 한 번에 정리합니다.</string>
+    <string name="coach_addtidy_board">방금 손으로 6수에 푼 뒤엉킨 덩굴입니다. 이번에는 보스를 깨고 받은 「정돈」으로 한 수에 끝냅니다.</string>
+    <string name="coach_addtidy_equip">「정돈」은 끼워 둔 카드로 일합니다. 먼저 「정돈」을 열고 덧셈 자리 맞추기 묶음을 끼워 주세요.</string>
+    <string name="coach_addtidy_open">「정돈」 열기</string>
+    <string name="coach_addtidy_tidy">세 장이 끼워졌습니다. 이제 택틱 줄의 「정돈」을 누르세요.</string>
+    <string name="coach_addtidy_apply">끼운 세 장을 더 바꿀 곳이 없을 때까지 되풀이해 쓰는 한 줄이 조립됐습니다. 적용을 누르면 양변이 같은 모양으로 줄 서서 끝납니다.</string>
+    <string name="coach_brackets">a + b + c 는 (a + b) + c 를 줄여 쓴 것입니다. 칠판의 식을 길게 누르고 있으면 생략된 괄호가 보입니다.</string>
+    <string name="garden_sheet_title">%1$s 월드 · %2$s</string>
+    <string name="garden_next">다음: %1$s</string>
+    <string name="garden_open_map">지도 보기</string>
+    <string name="garden_map">지도</string>
+    <string name="garden_start">시작</string>
+    <string name="garden_continue">이어 하기</string>
+    <plurals name="garden_all_cleared">
+        <item quantity="one">%1$d판을 모두 깼습니다</item>
+        <item quantity="other">%1$d판을 모두 깼습니다</item>
+    </plurals>
+    <plurals name="garden_challenges_left">
+        <item quantity="one">도전 판 %1$d개가 남았습니다</item>
+        <item quantity="other">도전 판 %1$d개가 남았습니다</item>
+    </plurals>
+    <plurals name="garden_new_stages">
+        <item quantity="one">새 판이 %1$d개 생겼습니다</item>
+        <item quantity="other">새 판이 %1$d개 생겼습니다</item>
+    </plurals>
+    <!-- 정원 나무 -->
+    <string name="tree_greenhouse">온실</string>
+    <string name="tree_world_description">%1$s 월드, %2$s, %3$s</string>
+    <string name="tree_greenhouse_open">온실, 열림</string>
+    <string name="tree_greenhouse_locked">온실, 잠김</string>
+    <string name="state_done">완료</string>
+    <string name="state_now">진행 중</string>
+    <string name="state_open">열림</string>
+    <string name="state_locked">잠김</string>
+    <!-- 월드 지도 -->
+    <string name="action_back">뒤로</string>
+    <string name="map_title">%1$s 월드</string>
+    <string name="map_progress">%1$d / %2$d · 별 %3$d</string>
+    <string name="map_no_stages">이 월드에는 아직 스테이지가 없습니다.</string>
+    <string name="map_action_resume">이어 하기</string>
+    <string name="map_action_restart">처음부터</string>
+    <string name="map_action_proof">내 증명</string>
+    <string name="map_kind_boss">보스</string>
+    <string name="map_kind_practice">연습 %1$s</string>
+    <string name="map_kind_challenge_level">도전, 난이도 %1$d</string>
+    <string name="map_kind_stage">스테이지 %1$s</string>
+    <string name="map_stage_description">%1$s, %2$s, %3$s</string>
+    <string name="map_stage_description_stars">%1$s, %2$s, %3$s, 힌트 없이 풀어 별을 받음</string>
+    <!-- 아래 탭과 자리 표시 -->
+    <string name="tab_garden">정원</string>
+    <string name="tab_inventory">인벤토리</string>
+    <string name="tab_greenhouse">온실</string>
+    <string name="tab_settings">설정</string>
+    <string name="content_loading">불러오는 중</string>
+    <!-- 온실 -->
+    <string name="greenhouse_locked">덧셈 월드의 보스를 깨면 온실이 열립니다. 온실에서는 식을 직접 적고 증명해서 내 카드로 만들 수 있습니다.</string>
+    <string name="greenhouse_summary">내 정리 %1$d / %2$d</string>
+    <string name="greenhouse_intro">식을 직접 적고 증명하면 내 카드가 됩니다. 만든 카드는 다른 판에서도 쓸 수 있습니다.</string>
+    <string name="greenhouse_full">정리는 %1$d개까지 둘 수 있습니다. 하나를 지우면 새로 만들 수 있습니다.</string>
+    <string name="greenhouse_new">+ 새 정리</string>
+    <string name="greenhouse_step_write">식을 적습니다. 아래 칩을 누르거나 직접 입력합니다.</string>
+    <string name="greenhouse_step_prove">판을 풀 때처럼 카드로 증명합니다.</string>
+    <string name="greenhouse_step_use">증명한 식은 보라색 카드가 되어 다른 판의 손패에 들어옵니다.</string>
+    <string name="greenhouse_empty_slot">+ 첫 정리 만들기</string>
+    <string name="greenhouse_section_waiting">증명할 것 %1$d</string>
+    <string name="greenhouse_section_cards">내 카드 %1$d</string>
+    <string name="greenhouse_row_atoms">수</string>
+    <string name="greenhouse_row_ops">연산</string>
+    <string name="greenhouse_row_relations">관계</string>
+    <string name="greenhouse_row_sorts">글자의 종류</string>
+    <string name="greenhouse_kind_conjecture">추측</string>
+    <string name="greenhouse_kind_failed">다시 증명</string>
+    <string name="greenhouse_prove">증명하러 가기</string>
+    <string name="greenhouse_delete">지우기</string>
+    <string name="greenhouse_delete_confirm">정말 지우기 (되살릴 수 없습니다)</string>
+    <string name="greenhouse_category">카테고리</string>
+    <string name="greenhouse_category_note">증명 화면의 손패에서 이 탭에 다른 카드와 함께 놓입니다.</string>
+    <string name="greenhouse_new_title">새 정리</string>
+    <string name="greenhouse_name_label">이름</string>
+    <string name="greenhouse_statement_label">식</string>
+    <string name="greenhouse_statement_hint">아래 칩을 눌러 식을 적어 보세요</string>
+    <string name="greenhouse_keyboard">직접 입력</string>
+    <string name="greenhouse_chips">칩으로 입력</string>
+    <string name="greenhouse_backspace">마지막 조각 지우기</string>
+    <string name="greenhouse_statement_bad">아직 식이 아닙니다. a + b = b + a 처럼 참인지 거짓인지 말할 수 있는 식을 적어 주세요.</string>
+    <string name="greenhouse_arrow_tip">결론이 화살표인 정리는 그 화살표를 괄호로 묶어 주세요: a = b → (b = c → a = c). 괄호 앞에 적은 것만 가정이 됩니다.</string>
+    <string name="greenhouse_name_taken">이미 있는 이름입니다. 다른 이름을 적어 주세요.</string>
+    <string name="greenhouse_name_invalid">이름은 글자, 숫자, _ 로 세 글자 이상 적어 주세요.</string>
+    <string name="greenhouse_no_engine">지금은 식을 확인할 수 없습니다. 잠시 뒤에 다시 해 보세요.</string>
+    <string name="greenhouse_preview">이런 카드가 됩니다</string>
+    <string name="greenhouse_cleared_title">내 정리가 카드가 됐습니다</string>
+    <string name="greenhouse_cleared_moves">%1$d수에 증명했습니다</string>
+    <string name="greenhouse_cleared_note">증명에 쓴 카드를 모두 쓸 수 있는 판에서 손패의 "내 정리"에 나옵니다.</string>
+    <string name="greenhouse_to_greenhouse">온실로</string>
+    <string name="greenhouse_theorem_missing">이 정리를 찾을 수 없습니다.</string>
+    <!-- 길목 -->
+    <string name="route_world_missing">월드를 찾지 못했습니다</string>
+    <string name="route_world_missing_body">worlds.json 에 %1$s 가 없습니다.</string>
+    <string name="route_stage_missing">스테이지를 찾지 못했습니다</string>
+    <string name="route_stage_missing_body">worlds.json 에 %1$s 가 없습니다.</string>
+    <!-- 정보 -->
+    <string name="about_tagline">Lean 4 증명 퍼즐</string>
+    <string name="about_version">버전 %1$s</string>
+    <string name="about_body">카드로 수학 증명을 맞추는 퍼즐입니다. 모든 수는 폰 안에서 도는 증명 검사기 Lean 4가 직접 확인합니다. 인터넷 연결이 필요 없고, 플레이 기록은 이 폰에만 저장됩니다.</string>
+    <string name="about_privacy">개인정보처리방침</string>
+    <string name="about_privacy_note">이 앱은 개인정보를 모으지 않습니다. 누르면 브라우저에서 열립니다.</string>
+    <string name="about_source">소스 코드</string>
+    <string name="about_source_note">이 앱은 오픈소스이고 누구나 기여할 수 있습니다. 누르면 브라우저에서 GitHub 가 열립니다.</string>
+    <string name="leave_app_title">앱을 나갈까요?</string>
+    <string name="leave_app_body">브라우저에서 %1$s 페이지가 열립니다.</string>
+    <string name="leave_app_open">열기</string>
+    <string name="about_licenses">오픈소스 라이선스</string>
+    <string name="about_licenses_note">이 앱은 아래 오픈소스 소프트웨어를 담고 있습니다.</string>
+    <string-array name="about_license_notes">
+        <item>Apache License 2.0 · lean-lang.org</item>
+        <item>GNU LGPL v3 또는 GNU GPL v2 · gmplib.org</item>
+        <item>MIT License · libuv.org</item>
+        <item>Apache License 2.0 · openssl.org</item>
+        <item>Apache License 2.0 · Android Open Source Project</item>
+        <item>Apache License 2.0 · JetBrains</item>
+    </string-array>
+    <string name="settings_language">언어</string>
+    <string name="settings_language_system">시스템 기본값</string>
+    <string name="settings_sound">소리</string>
+    <string name="settings_music">배경음악</string>
+    <string name="settings_music_note">정원과 증명 화면에 깔리는 음악</string>
+    <string name="settings_tracks">증명 화면의 곡</string>
+    <string name="settings_tracks_auto">자동 (보스 판에서는 보스 곡)</string>
+    <string name="settings_tracks_calm">차분한 곡만 (보스 판에서도)</string>
+    <string name="settings_tracks_note">곡을 누르면 미리 들을 수 있습니다. 확인을 누르면 바뀝니다.</string>
+    <string name="settings_sfx">효과음</string>
+    <string name="settings_sfx_note">카드를 놓거나 수가 통했을 때 나는 소리</string>
+    <string name="settings_math">수식</string>
+    <string name="settings_math_note">지수는 올려 적고(x²) 문자 사이의 곱은 붙여 적습니다(2ab). 칠판과 카드, 인벤토리에 함께 적용됩니다.</string>
+    <string name="settings_help">도움말</string>
+    <string name="settings_tactic_notes">택틱 풀이 보기</string>
+    <string name="settings_tactic_notes_note">택틱 단추(rfl, rw…) 아래에 하는 일을 짧게 적습니다. 처음에는 덧셈 월드 보스를 깰 때까지 보입니다.</string>
+    <string name="tactic_note_rfl">같으면 끝</string>
+    <string name="tactic_note_rw">바꿔 쓰기</string>
+    <string name="tactic_note_induction">0부터 차례로</string>
+    <string name="tactic_note_use">값 넣기</string>
+    <string name="tactic_note_exact">일치하는 카드</string>
+    <string name="tactic_note_intro">가정 꺼내기</string>
+    <string name="tactic_note_apply">거꾸로 쓰기</string>
+    <string name="tactic_note_contradiction">모순 찾기</string>
+    <string name="tactic_note_cases">경우 나누기</string>
+    <string name="tactic_note_obtain">풀어 꺼내기</string>
+    <string name="tactic_note_left">왼쪽 고르기</string>
+    <string name="tactic_note_right">오른쪽 고르기</string>
+    <string name="tactic_note_constructor">둘로 나누기</string>
+    <string name="tactic_note_have">중간 단계</string>
+    <string name="tactic_note_set">이름 붙이기</string>
+    <string name="settings_dev_menu">개발자 메뉴</string>
+    <string name="settings_dev_menu_note">Lean 실험 화면과 엔진 점검</string>
+    <!-- 콘텐츠 읽기 -->
+    <string name="content_missing">아직 worlds.json 이 앱에 들어 있지 않습니다.</string>
+    <string name="content_broken">worlds.json 을 읽지 못했습니다: %1$s</string>
+    <!-- 클리어 화면 -->
+    <string name="clear_new_card">증명 완료 · 새 정리 카드</string>
+    <string name="clear_done">증명 완료 · %1$s</string>
+    <string name="card_kind_rule">규칙</string>
+    <string name="card_kind_theorem">정리</string>
+    <string name="clear_star_earned">힌트 없이 풀어 별을 받았습니다</string>
+    <string name="clear_star_missed">힌트 사용 · 별 없음</string>
+    <string name="clear_next">다음: %1$s</string>
+    <string name="clear_to_garden">정원으로</string>
+    <string name="clear_world_opened">새 월드가 열렸습니다</string>
+    <string name="clear_world_opened_named">새 월드가 열렸습니다: %1$s</string>
+    <string name="clear_world_done">%1$s 월드 완료</string>
+    <string name="clear_next_world">다음 월드: %1$s</string>
+    <string name="proof_world_banner">새 월드</string>
+    <string name="clear_challenge_opened">도전 판이 열렸습니다</string>
+    <string name="clear_tidy_title">「정돈」을 얻었습니다</string>
+    <string name="clear_tidy_note">카드를 끼워 두면 단추 하나로 식을 한 번에 정리해 줍니다. 인벤토리 탭의 「정돈」에서 카드를 끼워 보세요.</string>
+    <string name="clear_see_challenges">도전 판 보기</string>
+    <string name="clear_again">다시 하기</string>
+    <string name="reveal_rule">새 규칙</string>
+    <string name="reveal_theorem">내가 증명한 정리</string>
+    <string name="reveal_dismiss">도감에 새 카드가 채워졌습니다 · 탭해서 닫기</string>
+    <!-- 입력줄 -->
+    <string name="command_input">커맨드 입력</string>
+    <string name="command_placeholder">택틱 입력</string>
+    <string name="command_run">실행</string>
+    <!-- 손패 -->
+    <string name="card_kind_hyp">가정</string>
+    <string name="card_kind_custom">내 정리</string>
+    <string name="hand_pick">고르기</string>
+    <string name="hand_view_compact">작게 보기</string>
+    <string name="hand_view_large">크게 보기</string>
+    <string name="math_view_pretty">수식 예쁘게 보기</string>
+    <string name="math_view_plain">수식 원래대로 보기</string>
+    <string name="hand_show_info">설명 보기</string>
+    <string name="hand_tactic_locked">%1$s 잠김</string>
+    <string name="hand_empty_hyp">이 목표에는 가정이 없습니다</string>
+    <string name="hand_empty_here">이 월드에서 받은 카드가 없습니다. 다른 탭을 보세요</string>
+    <string name="drawer_open">카드 서랍 펼치기</string>
+    <string name="drawer_cards">카드</string>
+    <string name="drawer_total">전체 %1$d장 ⌃</string>
+    <string name="card_show_page">카드 설명 보기</string>
+    <!-- 카드 서랍 -->
+    <string name="drawer_close">카드 서랍 접기</string>
+    <string name="drawer_foot_all">전체 %1$d장 · 길게 누르면 카드 설명</string>
+    <string name="drawer_foot_some">%1$d장 가운데 %2$d장</string>
+    <string name="state_expanded">펼쳐짐</string>
+    <string name="state_collapsed">접힘</string>
+    <string name="drawer_pinned">고정</string>
+    <!-- 증명 화면 위 막대와 안내 -->
+    <string name="pin_on">고정하기</string>
+    <string name="pin_off">고정 풀기</string>
+    <string name="hint">힌트</string>
+    <string name="hint_level">힌트 %1$d/%2$d</string>
+    <string name="undo">되돌리기</string>
+    <string name="log_clear">모두 지우기</string>
+    <string name="log_clear_confirm">한 번 더 누르면 지웁니다</string>
+    <string name="message_more">자세히 ⌄</string>
+    <string name="message_less">접기 ⌃</string>
+    <string name="intro_new_rules">새 규칙 카드</string>
+    <string name="intro_new_feature">새 기능</string>
+    <string name="intro_new_symbol">새 기호</string>
+    <string name="intro_new_concept">새 개념</string>
+    <string name="intro_grand">어려운 판</string>
+    <string name="intro_new_tactic">새 택틱</string>
+    <string name="intro_rules_note">규칙 카드는 게임이 정한 정의입니다. 증명하지 않고 받고, 다른 정리는 모두 이 규칙에서 자랍니다.</string>
+    <string name="intro_long_press">카드나 택틱 단추를 길게 누르면 이 설명을 언제든 다시 볼 수 있습니다.</string>
+    <string name="intro_review">이 판에서 쓰는 것</string>
+    <string name="review">설명</string>
+    <string name="intro_ok">확인</string>
+    <!-- 목표 칠판 -->
+    <string name="goal_none">목표 없음</string>
+    <string name="goal_place">자리 %1$d · %2$s</string>
+    <string name="board_goal_label">보일 것</string>
+    <string name="board_hyps_label">알고 있는 것</string>
+    <string name="goal_natural">자연수</string>
+    <string name="goal_group_element">군의 원소</string>
+    <string name="goal_ring_element">환의 원소</string>
+    <string name="goal_proposition">명제</string>
+    <string name="goal_set_element">원소</string>
+    <string name="goal_set">집합</string>
+    <string name="goal_false">거짓 (False)</string>
+    <string name="goal_tab">목표 %1$d</string>
+    <string name="goal_tab_closed">목표 %1$d ✓</string>
+    <!-- 조립대 -->
+    <string name="tray_raw">직접 입력</string>
+    <string name="tray_drop_card">카드를 눌러 넣기</string>
+    <string name="tray_pick_variable">변수 고르기</string>
+    <string name="tray_pick_expression">식 고르기</string>
+    <string name="goal_set_more">더 보기 %1$d</string>
+    <string name="goal_set_less">접기</string>
+    <string name="tray_pick_variable_or_hyp">변수나 가정 고르기</string>
+    <string name="tray_empty">택틱 카드를 눌러 한 수를 조립하세요</string>
+    <string name="tray_goal">목표</string>
+    <string name="tray_apply">적용</string>
+    <string name="tray_use_value">값 %1$s</string>
+    <string name="tray_have_preview">적용하면: %1$s : %2$s</string>
+    <string name="tray_have_shape">만들 가정: %1$s</string>
+    <string name="tray_use_atoms">재료</string>
+    <string name="tray_use_ops">연산</string>
+    <string name="tray_use_back">칩 하나 지우기</string>
+    <string name="goal_use_blank">%1$s 에 넣을 수를 정하세요</string>
+    <string name="goal_use_preview">적용하면</string>
+    <!-- 카드 찾기 -->
+    <string name="search_field">카드 찾기</string>
+    <string name="search_placeholder">이름이나 모양으로 찾기 · 예: comm, □ * □</string>
+    <string name="search_clear">찾는 글자 지우기</string>
+    <string name="search_insert_blank">빈칸 넣기</string>
+    <string name="search_insert">%1$s 넣기</string>
+    <!-- 인벤토리 -->
+    <string name="inventory_summary">카드 %1$d장 · ★ %2$d</string>
+    <string name="action_close">닫기</string>
+    <string name="inventory_dex">도감 %1$d / %2$d</string>
+    <string name="inventory_no_match">'%1$s'에 맞는 카드가 없습니다</string>
+    <string name="inventory_empty">아직 카드가 없습니다. 정원에서 첫 스테이지를 풀어 보세요.</string>
+    <string name="inventory_group_count">%1$s · %2$d장</string>
+    <string name="inventory_unknown_card">아직 얻지 못한 카드, %1$s</string>
+    <string name="card_kind_tactic">택틱</string>
+    <string name="card_kind_tidy">자동</string>
+    <!-- 「정돈」 슬롯 장착 -->
+    <string name="tidy_open">「정돈」 %1$d/%2$d</string>
+    <string name="tidy_title">「정돈」 장착</string>
+    <string name="tidy_slots_used">슬롯 %1$s</string>
+    <string name="tidy_back">인벤토리로 돌아가기</string>
+    <string name="tidy_explain">슬롯에 끼운 카드를 더 바꿀 곳이 없을 때까지 되풀이해 씁니다. 증명 화면의 택틱 줄에서 「정돈」을 누르면 아래 한 줄이 그대로 쓰입니다.</string>
+    <string name="tidy_slot_empty">빈 슬롯 · 아래에서 카드를 눌러 끼우세요</string>
+    <string name="tidy_slot_empty_description">슬롯 %1$d, 비어 있음</string>
+    <string name="tidy_slot_filled_description">슬롯 %1$d, %2$s</string>
+    <string name="tidy_remove">빼기</string>
+    <string name="tidy_preview_empty">아직 끼운 카드가 없습니다</string>
+    <string name="tidy_full">슬롯이 가득 찼습니다. 끼운 카드를 눌러 먼저 빼 주세요.</string>
+    <string name="tidy_no_cards">끼울 수 있는 등식 카드가 아직 없습니다.</string>
+    <string name="tidy_equipped">장착됨</string>
+    <string name="tidy_not_equipped">장착 안 됨</string>
+    <string name="tidy_equip">카드 장착하기</string>
+    <string name="tidy_guide_title">「정돈」 쓰는 법</string>
+    <string name="tidy_guide_step1">① 아래에서 자주 쓰는 등식 카드를 눌러 슬롯 %1$d칸에 끼웁니다.</string>
+    <string name="tidy_guide_step2">② 증명 화면의 택틱 줄에서 「정돈」을 누르고 적용합니다.</string>
+    <string name="tidy_guide_step3">③ 끼운 카드를 모두 써서 식이 한 번에 정리됩니다. 손으로 여러 번 하던 바꿔 쓰기가 한 수가 됩니다.</string>
+    <string name="tidy_example_title">예: add_comm, add_assoc, add_left_comm 세 장을 끼우면</string>
+    <string name="tidy_example_step">↓ 「정돈」 한 수</string>
+    <string name="tidy_example_note">양변이 같은 모양으로 줄 서서 판이 끝납니다.</string>
+    <string name="tidy_bundles_title">한 번에 끼우기</string>
+    <string name="tidy_bundle_note">세 장을 한 번에 끼웁니다(슬롯 3칸). 괄호와 순서를 한 가지 모양으로 줄 세웁니다.</string>
+    <string name="tidy_bundle_equip">끼우기</string>
+    <string name="tidy_coach_bundle">%1$s 묶음을 눌러 세 장을 한 번에 끼우세요.\n\n이 화면은 평소에는 인벤토리 탭의 「정돈」에서 엽니다.</string>
+    <string name="tidy_coach_done">세 장이 끼워졌습니다. 판으로 돌아가서 「정돈」을 쓰세요.</string>
+    <string name="tidy_coach_return">판으로 돌아가기</string>
+    <string name="tray_tidy">정돈</string>
+    <!-- 카드 뒷면 -->
+    <string name="back_close">카드 뒷면 닫기</string>
+    <string name="back_replay">다시 풀기</string>
+    <string name="back_replay_stale">다시 풀어 보기</string>
+    <string name="example_title">예시</string>
+    <string name="back_with_title">함께 쓰는 것</string>
+    <string name="example_done">증명 끝 ✓</string>
+    <!-- 제한 모드 (docs/RESTRICTED-MODE-DESIGN.md) -->
+    <string name="restricted_mode">제한 모드</string>
+    <string name="restricted_mode_short">제한 모드</string>
+    <string name="restricted_intro_rules">이 판에 처음 왔을 때의 카드와 택틱만 씁니다. 「정돈」과 내 정리, 뒤에서 얻은 카드는 쓰지 않습니다.</string>
+    <string name="restricted_intro_marks">기준 수 안에 힌트 없이 풀면 ◆, 깨기만 해도 ◇ 를 받습니다. 표시는 월드 지도의 판 등불에 달립니다.</string>
+    <string name="restricted_intro_off">언제든 다시 눌러 끌 수 있습니다.</string>
+    <string name="restricted_intro_ok">확인</string>
+    <string name="restricted_help">제한 모드 설명</string>
+    <string name="restricted_mark_par">제한 모드 기준 수 달성</string>
+    <string name="restricted_mark_cleared">제한 모드 클리어</string>
+    <!-- 자연수+ (표 월드) -->
+    <string name="garden_map_new_board">새로 열렸습니다: %1$s</string>
+    <string name="garden_map_board_note">표에서 골라 푸는 판</string>
+    <string name="garden_map_board_progress">%1$d / %2$d판 · ★ %3$d</string>
+    <string name="garden_map_board_locked">자연수 보스 %1$d / %2$d</string>
+    <string name="board_filter_all">전체</string>
+    <string name="board_filter_level">난이도 %1$d, %3$d판 가운데 %2$d판 깸</string>
+    <string name="board_filter_unsolved">안 푼 판</string>
+    <string name="board_empty">조건에 맞는 판이 없습니다.</string>
+    <string name="board_pick_hint">순서는 없습니다. 원하는 판을 고르세요.</string>
+    <string name="board_random">아무 판이나</string>
+    <string name="board_row_par">기준 %1$d수</string>
+    <string name="board_locked_note">자연수 월드의 보스를 모두 깨면 열립니다 (%1$d / %2$d). 남은 월드: %3$s</string>
+    <string name="clear_to_board">표로 돌아가기</string>
+    <!-- iOS only: Lean stopped answering and cannot be restarted inside the running app (docs/IOS-PORT-PLAN.md). -->
+    <string name="engine_stuck_title">검사기가 멈췄습니다</string>
+    <string name="engine_stuck_body">방금 둔 수를 검사하던 Lean 이 답하지 않습니다. 아이폰에서는 앱을 다시 켜야 검사기도 다시 켜집니다. 앱을 완전히 닫았다가 다시 열어 주세요. 화면 아래에서 위로 쓸어 올린 다음 등식 정원을 위로 밀어 닫으면 됩니다. 이 판에서 둔 수는 저장되어 있어서 이어서 할 수 있습니다.</string>
+    <string name="common_ok">확인</string>
+    <string name="common_cancel">취소</string>
+</resources>

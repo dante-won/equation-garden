@@ -1,0 +1,142 @@
+ready after 50.9 ms: {"constants": 4539, "event": "ready", "lean": "4.33.0", "us": 10320}
+
+> {"id": 0, "cmd": "ping"}
+< [0.13 ms, 10 us inside the server]
+
+> {"id": 1, "cmd": "openLevel", "statement": "∀ (a b : MyNat), a + b = a + b"}
+< [2.13 ms, 1996 us inside the server]
+    case -: a : MyNat, b : MyNat ⊢ a + b = a + b
+    {"done": false, "stateId": 0}
+
+> {"id": 2, "cmd": "runTactic", "tactic": "with_reducible rfl", "stateId": 0}
+< [4.01 ms, 3852 us inside the server]
+    {"done": true, "proofOk": true, "stateId": 1, "uses": ["MyNat", "Eq.refl", "HAdd.hAdd", "instHAdd", "MyNat.instAdd"]}
+
+> {"id": 3, "cmd": "openLevel", "statement": "∀ (a : MyNat), a + 0 = a"}
+< [1.62 ms, 1470 us inside the server]
+    case -: a : MyNat ⊢ a + 0 = a
+    {"done": false, "stateId": 2}
+
+> {"id": 4, "cmd": "runTactic", "tactic": "with_reducible rfl", "stateId": 2}
+< [1.28 ms, 1069 us inside the server]
+    error {"kind": "other", "message": "Tactic `rfl` failed: The left-hand side\n  a + 0\nis not definitionally equal to the right-hand side\n  a\n\na : MyNat\n⊢ a + 0 = a"}
+
+> {"id": 5, "cmd": "runTactic", "tactic": "rfl", "stateId": 2}
+< [1.26 ms, 1152 us inside the server]
+    error {"kind": "other", "message": "Tactic `rfl` failed: The left-hand side\n  a + 0\nis not definitionally equal to the right-hand side\n  a\n\na : MyNat\n⊢ a + 0 = a"}
+
+> {"id": 6, "cmd": "runTactic", "tactic": "decide", "stateId": 2}
+< [0.42 ms, 352 us inside the server]
+    error {"kind": "other", "message": "Expected type must not contain free variables\n  a + 0 = a\n\nHint: Use the `+revert` option to automatically clean up and revert free variables"}
+
+> {"id": 7, "cmd": "runTactic", "tactic": "rw [add_zeroo]", "stateId": 2}
+< [0.33 ms, 263 us inside the server]
+    error {"kind": "unknown_name", "message": "Unknown identifier `add_zeroo`"}
+
+> {"id": 8, "cmd": "runTactic", "tactic": "rw [add_succ]", "stateId": 2}
+< [1.26 ms, 1145 us inside the server]
+    error {"kind": "rewrite_no_match", "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a + MyNat.succ ?b\nin the target expression\n  a + 0 = a\n\na : MyNat\n⊢ a + 0 = a"}
+
+> {"id": 9, "cmd": "runTactic", "tactic": "rw [", "stateId": 2}
+< [0.14 ms, 44 us inside the server]
+    error {"kind": "parse", "message": "<garden>:1:4: unexpected end of input; expected ']'"}
+
+> {"id": 10, "cmd": "runTactic", "tactic": "sorry", "stateId": 2}
+< [0.32 ms, 242 us inside the server]
+    {"done": true, "proofError": "the proof uses sorry", "proofOk": false, "stateId": 3}
+
+> {"id": 11, "cmd": "runTactic", "tactic": "rw [add_zero]", "stateId": 2}
+< [1.16 ms, 1025 us inside the server]
+    {"done": true, "proofOk": true, "stateId": 4, "uses": ["MyNat", "Eq.mpr", "Eq", "HAdd.hAdd", "instHAdd", "MyNat.instAdd", "OfNat.ofNat", "MyNat.instOfNat", "id", "congrArg", "MyNat.add_zero", "Eq.refl"]}
+
+> {"id": 12, "cmd": "runTactic", "tactic": "exact add_zero a", "stateId": 2}
+< [0.49 ms, 372 us inside the server]
+    {"done": true, "proofOk": true, "stateId": 5, "uses": ["MyNat", "MyNat.add_zero"]}
+
+> {"id": 13, "cmd": "runTactic", "tactic": "repeat rw [add_comm]", "stateId": 2}
+< [3048.91 ms, 3048559 us inside the server]
+    error {"kind": "timeout", "message": "stopped after 3000 ms"}
+
+> {"id": 14, "cmd": "runTactic", "tactic": "simp only [← add_zero a]", "stateId": 2}
+< [4.92 ms, 4667 us inside the server]
+    error {"kind": "timeout", "message": "Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information"}
+
+> {"id": 15, "cmd": "ping"}
+< [0.12 ms, 9 us inside the server]
+
+> {"id": 16, "cmd": "stats"}
+< [0.08 ms, 4 us inside the server]
+    {"heartbeats": 44885553, "states": 6}
+
+> {"id": 17, "cmd": "openLevel", "theorem": "MyNat.zero_add"}
+< [1.04 ms, 958 us inside the server]
+    case -: n : MyNat ⊢ 0 + n = n
+    {"done": false, "stateId": 6}
+
+> {"id": 18, "cmd": "runTactic", "tactic": "induction n with | zero => ?_ | succ d ih => ?_", "stateId": 6}
+< [1.85 ms, 1677 us inside the server]
+    case zero:  ⊢ 0 + 0 = 0
+    case succ: d : MyNat, ih : 0 + d = d ⊢ 0 + succ d = succ d
+    {"done": false, "stateId": 7}
+
+> {"id": 19, "cmd": "runTactic", "tactic": "rw [add_zero]", "stateId": 7}
+< [2.31 ms, 2169 us inside the server]
+    case succ: d : MyNat, ih : 0 + d = d ⊢ 0 + succ d = succ d
+    {"done": false, "stateId": 8}
+
+> {"id": 20, "cmd": "runTactic", "tactic": "rw [add_succ]", "stateId": 8}
+< [2.27 ms, 2141 us inside the server]
+    case succ: d : MyNat, ih : 0 + d = d ⊢ succ (0 + d) = succ d
+    {"done": false, "stateId": 9}
+
+> {"id": 21, "cmd": "runTactic", "tactic": "rw [ih]", "stateId": 9}
+< [1.48 ms, 1345 us inside the server]
+    {"done": true, "proofOk": true, "stateId": 10, "uses": ["MyNat", "MyNat.induction", "Eq", "HAdd.hAdd", "instHAdd", "MyNat.instAdd", "OfNat.ofNat", "MyNat.instOfNat", "Eq.mpr", "id", "congrArg", "MyNat.add_zero", "Eq.refl", "MyNat.succ", "MyNat.add_succ"]}
+
+> {"id": 22, "cmd": "openLevel", "theorem": "MyNat.add_comm"}
+< [0.76 ms, 673 us inside the server]
+    case -: a : MyNat, b : MyNat ⊢ a + b = b + a
+    {"done": false, "stateId": 11}
+
+> {"id": 23, "cmd": "runTactic", "tactic": "induction b with | zero => ?_ | succ d ih => ?_", "stateId": 11}
+< [1.78 ms, 1668 us inside the server]
+    case zero: a : MyNat ⊢ a + 0 = 0 + a
+    case succ: a : MyNat, d : MyNat, ih : a + d = d + a ⊢ a + succ d = succ d + a
+    {"done": false, "stateId": 12}
+
+> {"id": 24, "cmd": "runTactic", "tactic": "garden_tidy", "stateId": 12}
+< [2.60 ms, 2495 us inside the server]
+    case succ: a : MyNat, d : MyNat, ih : a + d = d + a ⊢ a + succ d = succ d + a
+    {"done": false, "stateId": 13}
+
+> {"id": 25, "cmd": "runTactic", "tactic": "simp only [add_succ, succ_add, ih]", "stateId": 13}
+< [2.24 ms, 2128 us inside the server]
+    {"done": true, "proofOk": true, "stateId": 14, "uses": ["MyNat", "MyNat.induction", "Eq", "HAdd.hAdd", "instHAdd", "MyNat.instAdd", "of_eq_true", "OfNat.ofNat", "MyNat.instOfNat", "Eq.trans", "True", "congr", "congrArg", "MyNat.add_zero", "MyNat.zero_add", "eq_self", "MyNat.succ", "MyNat.add_succ", "MyNat.succ_add"]}
+
+> {"id": 26, "cmd": "openLevel", "theorem": "MyNat.add_assoc"}
+< [1.12 ms, 1017 us inside the server]
+    case -: a : MyNat, b : MyNat, c : MyNat ⊢ a + b + c = a + (b + c)
+    {"done": false, "stateId": 15}
+
+> {"id": 27, "cmd": "runTactic", "tactic": "induction c with | zero => ?_ | succ d ih => ?_", "stateId": 15}
+< [2.06 ms, 1937 us inside the server]
+    case zero: a : MyNat, b : MyNat ⊢ a + b + 0 = a + (b + 0)
+    case succ: a : MyNat, b : MyNat, d : MyNat, ih : a + b + d = a + (b + d) ⊢ a + b + succ d = a + (b + succ d)
+    {"done": false, "stateId": 16}
+
+> {"id": 28, "cmd": "runTactic", "tactic": "rw [add_zero, add_zero]", "stateId": 16}
+< [3.86 ms, 3580 us inside the server]
+    case succ: a : MyNat, b : MyNat, d : MyNat, ih : a + b + d = a + (b + d) ⊢ a + b + succ d = a + (b + succ d)
+    {"done": false, "stateId": 17}
+
+> {"id": 29, "cmd": "runTactic", "tactic": "rw [add_succ, add_succ, ih, add_succ]", "stateId": 17}
+< [3.35 ms, 3199 us inside the server]
+    {"done": true, "proofOk": true, "stateId": 18, "uses": ["MyNat", "MyNat.induction", "Eq", "HAdd.hAdd", "instHAdd", "MyNat.instAdd", "Eq.mpr", "OfNat.ofNat", "MyNat.instOfNat", "id", "congrArg", "MyNat.add_zero", "Eq.refl", "MyNat.succ", "MyNat.add_succ"]}
+
+> {"id": 30, "cmd": "release"}
+< [0.34 ms, 150 us inside the server]
+    {"states": 0}
+
+bench: 20 rounds of ten tactics. first 1.62 ms, then median 1.61 ms, p90 2.48 ms, max 5.03 ms
+
+problems: 0

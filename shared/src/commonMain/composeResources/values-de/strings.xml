@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gleichungsgarten</string>
+    <!-- 이 파일의 언어 코드. 번역하지 않고 폴더의 언어를 적는다(values-ko 이면 ko). core 의 문장과 콘텐츠 문구가 이 언어를 따른다. -->
+    <string name="text_language">de</string>
+    <!-- Garden (tree map) -->
+    <string name="garden_no_worlds">Es gibt noch keine Welten.</string>
+    <string name="garden_locked">Gesperrt</string>
+    <!-- Proof screen -->
+    <string name="proof_tactics">Taktiken</string>
+    <string name="proof_type_open">Tippen</string>
+    <string name="proof_tactic_list">Alle Taktiken zeigen</string>
+    <string name="proof_tactic_list_note">Tippen zum Wählen. Lange drücken für die Erklärung.</string>
+    <string name="proof_type_close">Eingabe schließen</string>
+    <string name="proof_tray_clear">Ablage leeren</string>
+    <string name="proof_hint_close">Tipp schließen</string>
+    <!-- Garden screen -->
+    <string name="garden_title">Mein Garten</string>
+    <string name="garden_cards">Karten %1$d</string>
+    <string name="garden_intro">Das Spiel</string>
+    <string name="garden_tree_title">Baum %1$s</string>
+    <string name="garden_map_title">Gartenkarte</string>
+    <string name="garden_map_here">Du bist hier</string>
+    <string name="garden_map_progress">Welten %1$d / %2$d · ★ %3$d</string>
+    <string name="garden_map_hint">Wähle einen Baum, um seine Welten zu öffnen.</string>
+    <string name="garden_map_new_tree">Ein neuer Baum ist offen: %1$s</string>
+    <string-array name="game_intro_titles">
+        <item>Über den Gleichungsgarten</item>
+        <item>Der Schiedsrichter ist Lean, direkt auf deinem Handy</item>
+    </string-array>
+    <string-array name="game_intro_bodies">
+        <item>Das ist ein Rätselspiel, in dem du mathematische Beweise fertigstellst, indem du einen Ausdruck Karte für Karte umschreibst. Du musst nicht gut in Mathe sein. Wir beginnen bei 1 + 1 = 2 und steigen langsam auf.</item>
+        <item>Lean ist ein Programm, mit dem Mathematiker prüfen, ob ein Beweis wirklich stimmt. Lean prüft jeden deiner Züge, also ist jedes Level, das du hier schaffst, ein echter Beweis.\n\nIn den ersten Leveln zeigen wir dir Schritt für Schritt, wo du tippen musst.</item>
+    </string-array>
+    <string name="game_intro_page">%1$d / %2$d</string>
+    <string name="game_intro_next">Weiter</string>
+    <string name="game_intro_start">Start</string>
+    <!-- Coach: Intro levels 1 to 4 -->
+    <string name="coach_count">%1$d / %2$d</string>
+    <string name="coach_next">Weiter</string>
+    <string name="coach_intro1_goal">Die Aussage auf dieser Tafel ist das Ziel. Zeige, dass sie wahr ist, und du schaffst das Level. Das nennt man einen Beweis.</string>
+    <string name="coach_intro1_rfl">Die Knöpfe unten sind Taktiken. Eine Taktik ist ein Zug in einem Beweis.\n\nDie linke und die rechte Seite des Ziels sind genau gleich, oder? Die Taktik dafür ist rfl. Tippe sie an.</string>
+    <string name="coach_intro1_apply">rfl liegt jetzt auf der Ablage. Tippe auf Anwenden, und Lean prüft diesen Zug.</string>
+    <string name="coach_intro2_hyp">Die große Aussage oben auf der Tafel ist das Ziel. Diesmal sind die beiden Seiten verschieden, also kann rfl es nicht sofort beenden.\n\nDarunter steht h : a = b, eine Annahme. Eine Annahme ist eine Tatsache, die dir in diesem Level als wahr gegeben ist.</string>
+    <string name="coach_intro2_rw">rw ist die Taktik zum Umschreiben. Wenn du a = b weißt, kannst du a im Ziel zu b umschreiben. Tippe auf rw.</string>
+    <string name="coach_intro2_card">Wähle jetzt, womit umgeschrieben wird. Tippe auf die Annahmenkarte h.</string>
+    <string name="coach_intro2_apply">Du hast rw [h] gebaut. Das heißt: Schreibe das Ziel mit h um. Tippe auf Anwenden.</string>
+    <string name="coach_intro2_rfl">Das a im Ziel wurde zu b, also sind beide Seiten gleich. Tippe jetzt auf rfl.</string>
+    <string name="coach_intro2_finish">Tippe auf Anwenden, um den Beweis zu beenden. Wenn du nicht weiterkommst, tippe jederzeit oben rechts auf Tipp.</string>
+    <string name="coach_intro3_two">Diesmal gibt es zwei Annahmen, h1 und h2. Benutze sie eine nach der anderen. Schreiben wir zuerst mit h1 das a im Ziel zu b um.</string>
+    <string name="coach_intro3_rw">Tippe auf die Umschreib-Taktik rw.</string>
+    <string name="coach_intro3_card">Tippe auf die Annahmenkarte h1.</string>
+    <string name="coach_intro3_apply">Tippe auf Anwenden und sieh, wie sich das Ziel ändert.</string>
+    <string name="coach_intro3_rest">Das Ziel ist jetzt b = c. Der Rest geht genauso. Schreibe noch einmal mit h2 um und schließe mit rfl ab.</string>
+    <string name="coach_intro4_why">h1 : a = b macht aus a ein b. Aber im Ziel b = c gibt es kein a, nur b.\n\nBenutze h1 dann rückwärts, um b in a zu verwandeln.</string>
+    <string name="coach_intro4_rw">Tippe zuerst auf rw.</string>
+    <string name="coach_intro4_card">Tippe auf die Annahmenkarte h1.</string>
+    <string name="coach_intro4_reverse">Tippe jetzt auf ←. Das heißt: Benutze h1 rückwärts, von rechts nach links.</string>
+    <string name="coach_intro4_apply">Jetzt hast du rw [← h1]. Tippe auf Anwenden, und das b im Ziel wird zu a.</string>
+    <string name="coach_intro4_rest">Das Ziel ist jetzt a = c. Jetzt kannst du h2 benutzen, oder? Mach den Rest so, wie du es gelernt hast.</string>
+    <string name="coach_tidy">Aufräumen ist bereit. Es räumt den Ausdruck in einem Zug mit den Karten auf, die du eingesetzt hast.</string>
+    <string name="coach_addtidy_board">Das sind die verschlungenen Ranken, die du eben von Hand in 6 Zügen entwirrt hast. Schaffe es diesmal in einem Zug mit Aufräumen, deiner Belohnung für den Sieg über den Boss.</string>
+    <string name="coach_addtidy_equip">Aufräumen arbeitet mit den Karten, die du einsetzt. Öffne zuerst Aufräumen und setze das Additions-Umordnungsset ein.</string>
+    <string name="coach_addtidy_open">Aufräumen öffnen</string>
+    <string name="coach_addtidy_tidy">Die drei Karten sind drin. Tippe jetzt in der Taktikreihe auf Aufräumen.</string>
+    <string name="coach_addtidy_apply">Diese eine Zeile benutzt die drei Karten immer wieder, bis nichts mehr umzuschreiben ist. Tippe auf Anwenden: Beide Seiten bekommen dieselbe Form, und das Level ist geschafft.</string>
+    <string name="coach_brackets">a + b + c ist kurz für (a + b) + c. Halte den Ausdruck auf der Tafel gedrückt, um die weggelassenen Klammern zu sehen.</string>
+    <string name="garden_sheet_title">Welt %1$s · %2$s</string>
+    <string name="garden_next">Weiter: %1$s</string>
+    <string name="garden_open_map">Karte öffnen</string>
+    <string name="garden_map">Karte</string>
+    <string name="garden_start">Start</string>
+    <string name="garden_continue">Weiter</string>
+    <plurals name="garden_all_cleared">
+        <item quantity="one">Du hast das einzige Level geschafft</item>
+        <item quantity="other">Du hast alle %1$d Level geschafft</item>
+    </plurals>
+    <plurals name="garden_challenges_left">
+        <item quantity="one">Noch %1$d Herausforderung offen</item>
+        <item quantity="other">Noch %1$d Herausforderungen offen</item>
+    </plurals>
+    <plurals name="garden_new_stages">
+        <item quantity="one">%1$d neues Level dazugekommen</item>
+        <item quantity="other">%1$d neue Level dazugekommen</item>
+    </plurals>
+    <!-- Garden tree -->
+    <string name="tree_greenhouse">Gewächshaus</string>
+    <string name="tree_world_description">Welt %1$s, %2$s, %3$s</string>
+    <string name="tree_greenhouse_open">Gewächshaus, offen</string>
+    <string name="tree_greenhouse_locked">Gewächshaus, gesperrt</string>
+    <string name="state_done">Fertig</string>
+    <string name="state_now">Läuft</string>
+    <string name="state_open">Offen</string>
+    <string name="state_locked">Gesperrt</string>
+    <!-- World map -->
+    <string name="action_back">Zurück</string>
+    <string name="map_title">Welt %1$s</string>
+    <string name="map_progress">%1$d / %2$d · Sterne %3$d</string>
+    <string name="map_no_stages">Diese Welt hat noch keine Level.</string>
+    <string name="map_action_resume">Weiter</string>
+    <string name="map_action_restart">Neu beginnen</string>
+    <string name="map_action_proof">Mein Beweis</string>
+    <string name="map_kind_boss">Boss</string>
+    <string name="map_kind_practice">Übung %1$s</string>
+    <string name="map_kind_challenge_level">Herausforderung, Schwierigkeit %1$d</string>
+    <string name="map_kind_stage">Level %1$s</string>
+    <string name="map_stage_description">%1$s, %2$s, %3$s</string>
+    <string name="map_stage_description_stars">%1$s, %2$s, %3$s, Stern für das Lösen ohne Tipps erhalten</string>
+    <!-- Bottom tabs and placeholders -->
+    <string name="tab_garden">Garten</string>
+    <string name="tab_inventory">Karten</string>
+    <string name="tab_greenhouse">Gewächshaus</string>
+    <string name="tab_settings">Optionen</string>
+    <string name="content_loading">Wird geladen</string>
+    <!-- 온실 -->
+    <string name="greenhouse_locked">Besiege den Boss der Welt Addition, um das Gewächshaus zu öffnen. Dort schreibst du selbst eine Aussage, beweist sie und behältst sie als deine eigene Karte.</string>
+    <string name="greenhouse_summary">Meine Sätze %1$d / %2$d</string>
+    <string name="greenhouse_intro">Schreibe eine Aussage und beweise sie, um deine eigene Karte zu machen. Du kannst die Karte auch in anderen Leveln benutzen.</string>
+    <string name="greenhouse_full">Du kannst bis zu %1$d Sätze behalten. Lösche einen, um einen neuen zu machen.</string>
+    <string name="greenhouse_new">+ Neuer Satz</string>
+    <string name="greenhouse_step_write">Schreibe eine Aussage mit den Chips unten oder tippe sie ein.</string>
+    <string name="greenhouse_step_prove">Beweise sie mit Karten, genau wie ein Level.</string>
+    <string name="greenhouse_step_use">Eine bewiesene Aussage wird zu einer lila Karte, die in anderen Leveln auf deine Hand kommt.</string>
+    <string name="greenhouse_empty_slot">+ Mach deinen ersten Satz</string>
+    <string name="greenhouse_section_waiting">Zu beweisen %1$d</string>
+    <string name="greenhouse_section_cards">Meine Karten %1$d</string>
+    <string name="greenhouse_row_atoms">Zahlen</string>
+    <string name="greenhouse_row_ops">Operationen</string>
+    <string name="greenhouse_row_relations">Relationen</string>
+    <string name="greenhouse_row_sorts">Arten von Buchstaben</string>
+    <string name="greenhouse_kind_conjecture">Vermutung</string>
+    <string name="greenhouse_kind_failed">Neu beweisen</string>
+    <string name="greenhouse_prove">Beweisen gehen</string>
+    <string name="greenhouse_delete">Löschen</string>
+    <string name="greenhouse_delete_confirm">Wirklich löschen (nicht rückgängig zu machen)</string>
+    <string name="greenhouse_category">Kategorie</string>
+    <string name="greenhouse_category_note">Im Beweis liegt diese Karte in diesem Tab deiner Hand bei den anderen Karten.</string>
+    <string name="greenhouse_new_title">Neuer Satz</string>
+    <string name="greenhouse_name_label">Name</string>
+    <string name="greenhouse_statement_label">Aussage</string>
+    <string name="greenhouse_statement_hint">Tippe unten auf die Chips, um eine Aussage zu schreiben</string>
+    <string name="greenhouse_keyboard">Tippen</string>
+    <string name="greenhouse_chips">Chips benutzen</string>
+    <string name="greenhouse_backspace">Letztes Stück entfernen</string>
+    <string name="greenhouse_statement_bad">Das ist noch keine Aussage. Schreibe etwas, das entweder wahr oder falsch ist, wie a + b = b + a.</string>
+    <string name="greenhouse_arrow_tip">Wenn der Satz selbst einen Pfeil aussagt, setze diesen Pfeil in Klammern: a = b → (b = c → a = c). Nur was vor den Klammern steht, wird zur Voraussetzung.</string>
+    <string name="greenhouse_name_taken">Dieser Name ist schon vergeben. Wähle einen anderen.</string>
+    <string name="greenhouse_name_invalid">Benutze für den Namen Buchstaben, Ziffern und _, mindestens drei Zeichen.</string>
+    <string name="greenhouse_no_engine">Die Aussage kann gerade nicht geprüft werden. Versuch es gleich noch einmal.</string>
+    <string name="greenhouse_preview">Daraus wird diese Karte</string>
+    <string name="greenhouse_cleared_title">Dein Satz ist jetzt eine Karte</string>
+    <string name="greenhouse_cleared_moves">Bewiesen in %1$d Zügen</string>
+    <string name="greenhouse_cleared_note">Er erscheint unter "Meine Sätze" auf deiner Hand, in Leveln, in denen jede Karte aus seinem Beweis erlaubt ist.</string>
+    <string name="greenhouse_to_greenhouse">Zum Gewächshaus</string>
+    <string name="greenhouse_theorem_missing">Dieser Satz wurde nicht gefunden.</string>
+    <!-- Routes -->
+    <string name="route_world_missing">Welt nicht gefunden</string>
+    <string name="route_world_missing_body">worlds.json enthält kein %1$s.</string>
+    <string name="route_stage_missing">Level nicht gefunden</string>
+    <string name="route_stage_missing_body">worlds.json enthält kein %1$s.</string>
+    <!-- About -->
+    <string name="about_tagline">Ein Beweisrätsel mit Lean 4</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_body">Ein Rätselspiel, in dem du mathematische Beweise mit Karten zusammensetzt. Jeder Zug wird von Lean 4 geprüft, einem Beweisprüfer, der auf deinem Handy läuft. Es braucht keine Internetverbindung, und dein Fortschritt wird nur auf diesem Handy gespeichert.</string>
+    <string name="about_privacy">Datenschutzerklärung</string>
+    <string name="about_privacy_note">Diese App sammelt keine persönlichen Daten. Tippe, um sie im Browser zu öffnen.</string>
+    <string name="about_source">Quellcode</string>
+    <string name="about_source_note">Diese App ist Open Source, und alle können mitmachen. Tippe, um GitHub im Browser zu öffnen.</string>
+    <string name="leave_app_title">App verlassen?</string>
+    <string name="leave_app_body">%1$s wird im Browser geöffnet.</string>
+    <string name="leave_app_open">Öffnen</string>
+    <string name="about_licenses">Open-Source-Lizenzen</string>
+    <string name="about_licenses_note">Diese App enthält die folgende Open-Source-Software.</string>
+    <string-array name="about_license_names">
+        <item>Lean 4</item>
+        <item>GNU MP (GMP)</item>
+        <item>libuv</item>
+        <item>OpenSSL</item>
+        <item>AndroidX, Jetpack Compose</item>
+        <item>Kotlin, kotlinx</item>
+    </string-array>
+    <string-array name="about_license_notes">
+        <item>Apache License 2.0 · lean-lang.org</item>
+        <item>GNU LGPL v3 oder GNU GPL v2 · gmplib.org</item>
+        <item>MIT License · libuv.org</item>
+        <item>Apache License 2.0 · openssl.org</item>
+        <item>Apache License 2.0 · Android Open Source Project</item>
+        <item>Apache License 2.0 · JetBrains</item>
+    </string-array>
+    <string name="settings_language">Sprache</string>
+    <string name="settings_language_system">Systemstandard</string>
+    <string name="settings_sound">Ton</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_music_note">Läuft im Garten und beim Beweisen</string>
+    <string name="settings_tracks">Musik beim Beweisen</string>
+    <string name="settings_tracks_auto">Automatisch (Boss-Stücke in Boss-Leveln)</string>
+    <string name="settings_tracks_calm">Nur ruhige Stücke, auch in Boss-Leveln</string>
+    <string name="settings_tracks_note">Tippe auf ein Stück, um es anzuhören. Mit OK wird deine Wahl gespeichert.</string>
+    <string name="settings_sfx">Soundeffekte</string>
+    <string name="settings_sfx_note">Töne beim Ablegen einer Karte und bei einem gelungenen Zug</string>
+    <string name="settings_math">Mathe</string>
+    <string name="settings_math_note">Exponenten hochstellen (x²) und Produkte von Buchstaben nebeneinander schreiben (2ab). Gilt für die Tafel und für jede Karte.</string>
+    <string name="settings_help">Hilfe</string>
+    <string name="settings_tactic_notes">Taktik-Hinweise zeigen</string>
+    <string name="settings_tactic_notes_note">Schreibt in wenigen Worten dazu, was jeder Taktikknopf (rfl, rw…) tut. Anfangs sind sie zu sehen, bis du den Boss der Welt Addition besiegst.</string>
+    <string name="tactic_note_rfl">gleich? fertig</string>
+    <string name="tactic_note_rw">umschreiben</string>
+    <string name="tactic_note_induction">Schritt für Schritt</string>
+    <string name="tactic_note_use">einsetzen</string>
+    <string name="tactic_note_exact">passt genau</string>
+    <string name="tactic_note_intro">hereinnehmen</string>
+    <string name="tactic_note_apply">rückwärts</string>
+    <string name="tactic_note_contradiction">Widerspruch</string>
+    <string name="tactic_note_cases">Fälle teilen</string>
+    <string name="tactic_note_obtain">auspacken</string>
+    <string name="tactic_note_left">links wählen</string>
+    <string name="tactic_note_right">rechts wählen</string>
+    <string name="tactic_note_constructor">in zwei teilen</string>
+    <string name="tactic_note_have">Zwischenschritt</string>
+    <string name="tactic_note_set">benennen</string>
+    <string name="settings_dev_menu">Entwicklermenü</string>
+    <string name="settings_dev_menu_note">Lean-Experimentierbildschirme und Engine-Prüfungen</string>
+    <!-- Loading content -->
+    <string name="content_missing">worlds.json ist noch nicht in der App.</string>
+    <string name="content_broken">worlds.json konnte nicht gelesen werden: %1$s</string>
+    <!-- Clear screen -->
+    <string name="clear_new_card">Beweis fertig · Neue Satzkarte</string>
+    <string name="clear_done">Beweis fertig · %1$s</string>
+    <string name="card_kind_rule">Regel</string>
+    <string name="card_kind_theorem">Satz</string>
+    <string name="clear_star_earned">Du hast einen Stern für das Lösen ohne Tipps bekommen</string>
+    <string name="clear_star_missed">Tipp benutzt · Kein Stern</string>
+    <string name="clear_next">Weiter: %1$s</string>
+    <string name="clear_to_garden">Zum Garten</string>
+    <string name="clear_world_opened">Eine neue Welt ist offen</string>
+    <string name="clear_world_opened_named">Eine neue Welt ist offen: %1$s</string>
+    <string name="clear_world_done">Welt %1$s geschafft</string>
+    <string name="clear_next_world">Nächste Welt: %1$s</string>
+    <string name="proof_world_banner">Neue Welt</string>
+    <string name="clear_challenge_opened">Eine Herausforderung ist offen</string>
+    <string name="clear_tidy_title">Du hast Aufräumen bekommen</string>
+    <string name="clear_tidy_note">Lege Karten in seine Plätze, und ein Knopf räumt den ganzen Ausdruck auf. Probier es unter Aufräumen im Karten-Tab aus.</string>
+    <string name="clear_see_challenges">Herausforderungen ansehen</string>
+    <string name="clear_again">Noch einmal spielen</string>
+    <string name="reveal_rule">Neue Regel</string>
+    <string name="reveal_theorem">Ein Satz, den du bewiesen hast</string>
+    <string name="reveal_dismiss">Eine neue Karte ist in deiner Sammlung · Tippen zum Schließen</string>
+    <!-- Command line -->
+    <string name="command_input">Befehlseingabe</string>
+    <string name="command_placeholder">Taktik eintippen</string>
+    <string name="command_run">Ausführen</string>
+    <!-- Hand -->
+    <string name="card_kind_hyp">Annahme</string>
+    <string name="card_kind_custom">Mein Satz</string>
+    <string name="hand_pick">Wählen</string>
+    <string name="hand_view_compact">Kompakt</string>
+    <string name="hand_view_large">Groß</string>
+    <string name="math_view_pretty">Schöne Mathe zeigen</string>
+    <string name="math_view_plain">Einfache Mathe zeigen</string>
+    <string name="hand_show_info">Erklärung zeigen</string>
+    <string name="hand_tactic_locked">%1$s gesperrt</string>
+    <string name="hand_empty_hyp">Dieses Ziel hat keine Annahmen</string>
+    <string name="hand_empty_here">Noch keine Karten dieser Welt. Sieh in andere Tabs</string>
+    <string name="drawer_open">Kartenschublade öffnen</string>
+    <string name="drawer_cards">Karten</string>
+    <string name="drawer_total">Alle %1$d ⌃</string>
+    <string name="card_show_page">Kartenerklärung zeigen</string>
+    <!-- Card drawer -->
+    <string name="drawer_close">Kartenschublade schließen</string>
+    <string name="drawer_foot_all">Alle Karten: %1$d · Karte lange drücken, um zu sehen, was sie tut</string>
+    <string name="drawer_foot_some">%2$d von %1$d Karten</string>
+    <string name="state_expanded">Ausgeklappt</string>
+    <string name="state_collapsed">Eingeklappt</string>
+    <string name="drawer_pinned">Angeheftet</string>
+    <!-- Top bar and guidance -->
+    <string name="pin_on">Anheften</string>
+    <string name="pin_off">Lösen</string>
+    <string name="hint">Tipp</string>
+    <string name="hint_level">Tipp %1$d/%2$d</string>
+    <string name="undo">Zurück</string>
+    <string name="log_clear">Alles löschen</string>
+    <string name="log_clear_confirm">Zum Löschen noch einmal tippen</string>
+    <string name="message_more">Mehr ⌄</string>
+    <string name="message_less">Weniger ⌃</string>
+    <string name="intro_new_rules">Neue Regelkarten</string>
+    <string name="intro_new_feature">Neue Funktion</string>
+    <string name="intro_new_symbol">Neues Zeichen</string>
+    <string name="intro_new_concept">Neue Idee</string>
+    <string name="intro_grand">Schweres Level</string>
+    <string name="intro_new_tactic">Neue Taktik</string>
+    <string name="intro_rules_note">Regelkarten sind Definitionen, die das Spiel festlegt. Du bekommst sie, ohne sie zu beweisen, und jeder andere Satz wächst aus diesen Regeln.</string>
+    <string name="intro_long_press">Drücke lange auf eine Karte oder einen Taktikknopf, um diese Erklärung jederzeit wieder zu sehen.</string>
+    <string name="intro_review">In diesem Level benutzt</string>
+    <string name="review">Erklären</string>
+    <string name="intro_ok">OK</string>
+    <!-- Goal board -->
+    <string name="goal_none">Kein Ziel</string>
+    <string name="goal_place">Stelle %1$d · %2$s</string>
+    <string name="board_goal_label">Zu beweisen</string>
+    <string name="board_hyps_label">Gegeben</string>
+    <string name="goal_natural">natürliche Zahl</string>
+    <string name="goal_group_element">Gruppenelement</string>
+    <string name="goal_ring_element">Ringelement</string>
+    <string name="goal_proposition">Aussage</string>
+    <string name="goal_set_element">Element</string>
+    <string name="goal_set">Menge</string>
+    <string name="goal_false">False</string>
+    <string name="goal_tab">Ziel %1$d</string>
+    <string name="goal_tab_closed">Ziel %1$d ✓</string>
+    <!-- Tray -->
+    <string name="tray_raw">Getippt</string>
+    <string name="tray_drop_card">Tippe auf eine Karte, um sie hinzuzufügen</string>
+    <string name="tray_pick_variable">Wähle eine Variable</string>
+    <string name="tray_pick_expression">Wähle einen Ausdruck</string>
+    <string name="goal_set_more">%1$d mehr</string>
+    <string name="goal_set_less">Weniger</string>
+    <string name="tray_pick_variable_or_hyp">Wähle eine Variable oder eine Annahme</string>
+    <string name="tray_empty">Tippe auf eine Taktikkarte, um einen Zug zu bauen</string>
+    <string name="tray_goal">Ziel</string>
+    <string name="tray_apply">Anwenden</string>
+    <string name="tray_use_value">Wert %1$s</string>
+    <string name="tray_have_preview">Nach dem Anwenden: %1$s : %2$s</string>
+    <string name="tray_have_shape">Du machst: %1$s</string>
+    <string name="tray_use_atoms">Teile</string>
+    <string name="tray_use_ops">Op.</string>
+    <string name="tray_use_back">Einen Chip löschen</string>
+    <string name="goal_use_blank">Wähle die Zahl, die für %1$s eingesetzt wird</string>
+    <string name="goal_use_preview">Nach dem Anwenden</string>
+    <!-- Card search -->
+    <string name="search_field">Karte suchen</string>
+    <string name="search_placeholder">Nach Name oder Form suchen · z. B. comm, □ * □</string>
+    <string name="search_clear">Suchtext löschen</string>
+    <string name="search_insert_blank">Leerstelle einfügen</string>
+    <string name="search_insert">%1$s einfügen</string>
+    <!-- Inventory -->
+    <string name="inventory_summary">Karten: %1$d · ★ %2$d</string>
+    <string name="action_close">Schließen</string>
+    <string name="inventory_dex">Sammlung %1$d / %2$d</string>
+    <string name="inventory_no_match">Keine Karte passt zu '%1$s'</string>
+    <string name="inventory_empty">Noch keine Karten. Löse das erste Level im Garten.</string>
+    <string name="inventory_group_count">%1$s · %2$d</string>
+    <string name="inventory_unknown_card">Karte noch nicht erhalten, %1$s</string>
+    <string name="card_kind_tactic">Taktik</string>
+    <string name="card_kind_tidy">Auto</string>
+    <!-- Tidy loadout -->
+    <string name="tidy_open">Aufräumen %1$d/%2$d</string>
+    <string name="tidy_title">Aufräumen ausrüsten</string>
+    <string name="tidy_slots_used">Plätze %1$s</string>
+    <string name="tidy_back">Zurück zu den Karten</string>
+    <string name="tidy_explain">Aufräumen benutzt die Karten in seinen Plätzen immer wieder, bis nichts mehr umzuschreiben ist. Tippe im Beweisbildschirm in der Taktikreihe auf Aufräumen, und die Zeile unten wird so benutzt, wie sie ist.</string>
+    <string name="tidy_slot_empty">Leerer Platz · Tippe unten auf eine Karte, um sie einzusetzen</string>
+    <string name="tidy_slot_empty_description">Platz %1$d, leer</string>
+    <string name="tidy_slot_filled_description">Platz %1$d, %2$s</string>
+    <string name="tidy_remove">Entfernen</string>
+    <string name="tidy_preview_empty">Noch keine Karten eingesetzt</string>
+    <string name="tidy_full">Die Plätze sind voll. Tippe zuerst auf eine eingesetzte Karte, um sie zu entfernen.</string>
+    <string name="tidy_no_cards">Noch keine Gleichungskarten zum Einsetzen.</string>
+    <string name="tidy_equipped">Eingesetzt</string>
+    <string name="tidy_not_equipped">Nicht eingesetzt</string>
+    <string name="tidy_equip">Karten einsetzen</string>
+    <string name="tidy_guide_title">So benutzt du Aufräumen</string>
+    <string name="tidy_guide_step1">① Tippe unten auf die Gleichungskarten, die du am häufigsten benutzt, um sie in die %1$d Plätze zu legen.</string>
+    <string name="tidy_guide_step2">② Tippe in einem Beweis in der Taktikreihe auf Aufräumen und wende es an.</string>
+    <string name="tidy_guide_step3">③ Alle Karten in den Plätzen werden auf einmal benutzt, um den Ausdruck aufzuräumen. Aus vielen Umschreibungen von Hand wird ein Zug.</string>
+    <string name="tidy_example_title">Beispiel: mit add_comm, add_assoc und add_left_comm eingesetzt</string>
+    <string name="tidy_example_step">↓ Ein Zug mit Aufräumen</string>
+    <string name="tidy_example_note">Beide Seiten bekommen dieselbe Form, und das Level ist geschafft.</string>
+    <string name="tidy_bundles_title">Auf einmal einsetzen</string>
+    <string name="tidy_bundle_note">Setzt drei Karten auf einmal ein (3 Plätze). Bringt Klammern und Reihenfolge in eine Form.</string>
+    <string name="tidy_bundle_equip">Einsetzen</string>
+    <string name="tidy_coach_bundle">Tippe auf %1$s, um alle drei Karten auf einmal einzusetzen.\n\nNormalerweise öffnest du diesen Bildschirm über Aufräumen im Karten-Tab.</string>
+    <string name="tidy_coach_done">Die drei Karten sind drin. Geh zurück zum Level und benutze Aufräumen.</string>
+    <string name="tidy_coach_return">Zurück zum Level</string>
+    <string name="tray_tidy">Aufräumen</string>
+    <!-- Card back -->
+    <string name="back_close">Kartenrückseite schließen</string>
+    <string name="back_replay">Noch einmal lösen</string>
+    <string name="back_replay_stale">Versuch, es noch einmal zu lösen</string>
+    <string name="example_title">Beispiel</string>
+    <string name="back_with_title">Gehört dazu</string>
+    <string name="example_done">Beweis fertig ✓</string>
+    <!-- 제한 모드 (docs/RESTRICTED-MODE-DESIGN.md) -->
+    <string name="restricted_mode">Eingeschränkter Modus</string>
+    <string name="restricted_mode_short">Eingeschränkt</string>
+    <string name="restricted_intro_rules">Du benutzt nur die Karten und Taktiken, die du hattest, als du das Level zum ersten Mal erreicht hast. Aufräumen, deine eigenen Sätze und später verdiente Karten machen Pause.</string>
+    <string name="restricted_intro_marks">Löse es ohne Tipps innerhalb der Vorgabe für ◆; jedes Schaffen bringt ◇. Die Zeichen erscheinen an den Level-Laternen auf der Weltkarte.</string>
+    <string name="restricted_intro_off">Tippe jederzeit noch einmal, um ihn auszuschalten.</string>
+    <string name="restricted_intro_ok">OK</string>
+    <string name="restricted_help">Über den eingeschränkten Modus</string>
+    <string name="restricted_mark_par">Vorgabe im eingeschränkten Modus erreicht</string>
+    <string name="restricted_mark_cleared">im eingeschränkten Modus geschafft</string>
+    <!-- 자연수+ (표 월드) -->
+    <string name="garden_map_new_board">Jetzt offen: %1$s</string>
+    <string name="garden_map_board_note">Wähle ein beliebiges Level aus einer Tabelle</string>
+    <string name="garden_map_board_progress">%1$d / %2$d Level · ★ %3$d</string>
+    <string name="garden_map_board_locked">Bosse %1$d / %2$d</string>
+    <string name="board_filter_all">Alle</string>
+    <string name="board_filter_level">Schwierigkeit %1$d, %2$d von %3$d geschafft</string>
+    <string name="board_filter_unsolved">Ungelöst</string>
+    <string name="board_empty">Keine passenden Level.</string>
+    <string name="board_pick_hint">Hier gibt es keine Reihenfolge. Wähle irgendein Level.</string>
+    <string name="board_random">Beliebiges Level</string>
+    <string name="board_row_par">Vorgabe %1$d</string>
+    <string name="board_locked_note">Öffnet sich, wenn du jeden Boss der Welten der natürlichen Zahlen besiegst (%1$d / %2$d). Übrig: %3$s</string>
+    <string name="clear_to_board">Zurück zur Tabelle</string>
+    <!-- iOS only: Lean stopped answering and cannot be restarted inside the running app (docs/IOS-PORT-PLAN.md). -->
+    <string name="engine_stuck_title">Der Beweisprüfer hat angehalten</string>
+    <string name="engine_stuck_body">Lean antwortet nicht mehr, während es deinen letzten Zug geprüft hat. Auf dem iPhone lässt es sich nur zusammen mit der App neu starten. Schließe die App vollständig und öffne sie wieder: Wische vom unteren Bildschirmrand nach oben und schiebe den Gleichungsgarten weg. Deine Züge in diesem Level sind gespeichert, du kannst also dort weitermachen.</string>
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Abbrechen</string>
+</resources>

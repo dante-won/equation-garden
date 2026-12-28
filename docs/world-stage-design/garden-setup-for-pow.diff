@@ -1,0 +1,55 @@
+--- a/lean-exp2/garden/Garden/Game.lean
++++ b/lean-exp2/garden/Garden/Game.lean
+@@ -46,6 +46,13 @@
+ 
+ instance instMul : Mul MyNat := ⟨mul⟩
+ 
++/-- Power. The body is not exposed, so the game can only use `pow_zero` and `pow_succ`. -/
++def pow : MyNat → MyNat → MyNat
++  | _, zero => succ zero
++  | a, succ b => mul (pow a b) a
++
++instance instPow : HomogeneousPow MyNat := ⟨pow⟩
++
+ /-! ## Rule cards
+ 
+ Definitions the player is handed instead of proving: what the numerals `1`, `2`, …
+@@ -73,6 +80,10 @@
+ 
+ theorem mul_succ (a b : MyNat) : a * succ b = a * b + a := by rfl
+ 
++theorem pow_zero (a : MyNat) : a ^ 0 = 1 := by rfl
++
++theorem pow_succ (a b : MyNat) : a ^ succ b = a ^ b * a := by rfl
++
+ /-- Induction that shows `0` and `succ n` instead of the raw constructors. -/
+ @[induction_eliminator]
+ theorem induction {motive : MyNat → Prop} (zero : motive 0)
+--- a/lean-exp2/garden/Garden/Server/Rules.lean
++++ b/lean-exp2/garden/Garden/Server/Rules.lean
+@@ -30,6 +30,7 @@
+ def baseConstants : List Name := [
+   ``MyNat, ``MyNat.zero, ``MyNat.succ, ``MyNat.add, ``MyNat.ofNat, ``MyNat.instOfNat, ``MyNat.instAdd,
+   ``MyNat.mul, ``MyNat.instMul, ``HMul.hMul, ``instHMul, ``Mul.mul,
++  ``MyNat.pow, ``MyNat.instPow, ``HPow.hPow, ``instHPow, ``Pow.pow, ``HomogeneousPow.pow, ``instPowOfHomogeneousPow,
+   ``OfNat.ofNat, ``HAdd.hAdd, ``instHAdd, ``Add.add, ``Nat, ``instOfNatNat,
+   ``Eq, ``Eq.refl, ``Eq.mpr, ``Eq.mp, ``Eq.symm, ``Eq.trans, ``Eq.ndrec, ``Eq.rec,
+   ``congrArg, ``congrFun, ``congr, ``id, ``rfl, ``letFun, ``of_eq_true, ``eq_self, ``True, ``True.intro]
+--- a/lean-exp2/garden/Garden/Content.lean
++++ b/lean-exp2/garden/Garden/Content.lean
+@@ -5,6 +5,7 @@
+ public import Garden.World.Seed
+ public import Garden.World.Addition
+ public import Garden.World.Multiplication
++public import Garden.World.Power
+ 
+ /-!
+ # Garden.Content
+@@ -27,6 +28,6 @@
+ /-- All worlds, in the order they appear on the tree. -/
+ def worlds : List WorldData :=
+   List.cons World.intro <| List.cons World.seed <| List.cons World.add <|
+-    List.cons World.mul List.nil
++    List.cons World.mul <| List.cons World.pow List.nil
+ 
+ end Garden

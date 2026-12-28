@@ -1,0 +1,4 @@
+The greenhouse can now make theorems about groups, rings, propositions and sets.
+In a new theorem, pick each letter's kind under "Kinds of letters": natural number, group, ring, proposition, set or element. Your theorem then shows up in the hand of levels of that kind.
+New symbol chips such as ∈ ∩ ∪ ⁻¹ ¬ ∧. Tapping the ↔ chip before it opens tells you where it opens.
+The Cards tab puts the Collection first and keeps the search box always open.

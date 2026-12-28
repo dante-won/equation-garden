@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 안드로이드 11 까지의 자동 백업. 진행 기록(Room)만 올리고, 풀어 둔 Lean 데이터(files/lean, 앱이 다시 푼다)는 뺀다. -->
+<full-backup-content>
+    <exclude domain="file" path="lean/" />
+</full-backup-content>

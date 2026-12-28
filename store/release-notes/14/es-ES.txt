@@ -1,0 +1,5 @@
+Pequeñas mejoras tras jugar al juego.
+- Corregida la comprobación lenta de una jugada al volver a abrir la app.
+- Al terminar un mundo aparece «Mundo completado», y la primera fase de un mundo nuevo muestra su nombre.
+- Las pistas largas se detienen en cuatro líneas y media y se desplazan por dentro, sin tapar la pizarra.
+- Las fases de introducción muestran la guía también al repetirlas.

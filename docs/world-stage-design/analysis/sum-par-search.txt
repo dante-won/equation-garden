@@ -1,0 +1,6 @@
+sum.1: par 5, cut off after 60 s (2002 states searched, none shorter so far)
+sum.2: par 14, cut off after 60 s (1874 states searched, none shorter so far)
+sum.3: par 7, cut off after 60 s (1722 states searched, none shorter so far)
+sum.4: par 11, cut off after 60 s (1695 states searched, none shorter so far)
+sum.5: par 15, cut off after 60 s (2447 states searched, none shorter so far)
+sum.6: par 4, cut off after 60 s (1727 states searched, none shorter so far)

@@ -1,0 +1,25 @@
+{"constants":0,"event":"ready","lean":"4.33.0","us":0}
+{"cmd":"start","contentVersion":"<contentVersion>","customTheorems":[],"id":0}
+{"contentVersion":"<contentVersion>","failedTheorems":[],"id":0,"lean":"4.33.0","ok":true,"protocol":1,"us":0}
+{"cards":["MyNat.one_eq_succ_zero","MyNat.two_eq_succ_one","MyNat.add_zero","MyNat.add_succ","MyNat.add_one","MyNat.zero_add","MyNat.succ_add","MyNat.one_add","MyNat.three_eq_succ_two","MyNat.four_eq_succ_three","MyNat.add_comm","MyNat.add_assoc","MyNat.add_right_comm","MyNat.add_left_comm","MyNat.five_eq_succ_four","MyNat.succ_sub_one","MyNat.sub_succ","MyNat.sub_zero","MyNat.zero_sub_one","MyNat.zero_sub","MyNat.succ_sub_succ","MyNat.sub_self","MyNat.add_sub_cancel","MyNat.add_sub_cancel_left","MyNat.sub_sub","MyNat.sub_right_comm","MyNat.add_sub_add_right","MyNat.mul_zero","MyNat.mul_succ","MyNat.mul_one","MyNat.zero_mul","MyNat.succ_mul","MyNat.mul_two","MyNat.mul_comm","MyNat.one_mul","MyNat.mul_add","MyNat.add_mul","MyNat.mul_assoc","MyNat.mul_left_comm","MyNat.pow_zero"],"cmd":"openLevel","id":1,"tactics":["rfl","rw","induction","nth_rw"],"theorem":"MyNat.zero_pow_zero","tidy":[]}
+{"done":false,"goals":[{"case":"","hyps":[],"target":"0 ^ 0 = 1","tree":{"args":[{"args":[{"lit":"0","path":[0,0],"str":"0"},{"lit":"0","path":[0,1],"str":"0"}],"op":"^","path":[0],"str":"0 ^ 0"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"0 ^ 0 = 1"}}],"id":1,"ok":true,"stateId":0,"us":0}
+{"cmd":"runTactic","id":2,"stateId":0,"tactic":"rw ["}
+{"error":{"kind":"parse","message":"<garden>:1:4: unexpected end of input; expected ']'","pos":4},"id":2,"ok":false,"us":0}
+{"cmd":"runTactic","id":3,"stateId":0,"tactic":"decide"}
+{"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `decide` 를 쓸 수 없습니다","name":"decide","pos":0},"id":3,"ok":false,"us":0}
+{"cmd":"runTactic","id":4,"stateId":0,"tactic":"rw [add_zeroo]"}
+{"error":{"kind":"unknown_name","message":"Unknown identifier `add_zeroo`","name":"add_zeroo","pos":4},"id":4,"ok":false,"us":0}
+{"cmd":"runTactic","id":5,"stateId":0,"tactic":"rw [pow_succ]"}
+{"error":{"kind":"card_not_owned","message":"`pow_succ` 카드를 아직 가지고 있지 않습니다","name":"MyNat.pow_succ","pos":4},"id":5,"ok":false,"us":0}
+{"cmd":"runTactic","id":6,"stateId":0,"tactic":"rw [← mul_left_comm]"}
+{"error":{"kind":"rewrite_no_match","message":"Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?b * (?a * ?c)\nin the target expression\n  0 ^ 0 = 1\n\n⊢ 0 ^ 0 = 1","pos":4},"id":6,"ok":false,"us":0}
+{"cmd":"applicableCards","goal":0,"id":7,"stateId":0}
+{"cards":["MyNat.one_eq_succ_zero","MyNat.pow_zero"],"id":7,"ok":true,"us":0}
+{"cmd":"runTactic","id":8,"stateId":0,"tactic":"rw [pow_zero]"}
+{"done":false,"goals":[{"case":"","hyps":[],"target":"1 = 1","tree":{"args":[{"lit":"1","path":[0],"str":"1"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"1 = 1"}}],"id":8,"ok":true,"stateId":1,"us":0}
+{"cmd":"applicableCards","goal":0,"id":9,"stateId":1}
+{"cards":["MyNat.one_eq_succ_zero"],"id":9,"ok":true,"us":0}
+{"cmd":"runTactic","id":10,"stateId":1,"tactic":"rfl"}
+{"done":true,"goals":[],"id":10,"ok":true,"proofOk":true,"stateId":2,"us":0,"uses":["Eq.mpr","Eq","MyNat","HPow.hPow","instHPow","instPowOfHomogeneousPow","MyNat.instPow","OfNat.ofNat","MyNat.instOfNat","id","congrArg","MyNat.pow_zero","Eq.refl"]}
+{"cmd":"release","id":11}
+{"id":11,"ok":true,"states":0,"us":0}

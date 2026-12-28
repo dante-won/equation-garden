@@ -1,0 +1,25 @@
+{"constants":0,"event":"ready","lean":"4.33.0","us":0}
+{"cmd":"openLevel","id":0,"statement":"∀ (a : MyNat), a + 0 = a"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"target":"a + 0 = a","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"lit":"0","path":[0,1],"str":"0"}],"op":"+","path":[0],"str":"a + 0"},{"path":[1],"str":"a","var":"a"}],"op":"=","path":[],"str":"a + 0 = a"}}],"id":0,"ok":true,"stateId":0,"us":0}
+{"cmd":"runTactic","id":1,"stateId":0,"tactic":"with_reducible rfl"}
+{"error":{"kind":"other","message":"Tactic `rfl` failed: The left-hand side\n  a + 0\nis not definitionally equal to the right-hand side\n  a\n\na : MyNat\n⊢ a + 0 = a","pos":15},"id":1,"ok":false,"us":0}
+{"cmd":"runTactic","id":2,"stateId":0,"tactic":"decide"}
+{"error":{"kind":"other","message":"Expected type must not contain free variables\n  a + 0 = a\n\nHint: Use the `+revert` option to automatically clean up and revert free variables","pos":0},"id":2,"ok":false,"us":0}
+{"cmd":"runTactic","id":3,"stateId":0,"tactic":"rw [add_zeroo]"}
+{"error":{"kind":"unknown_name","message":"Unknown identifier `add_zeroo`","name":"add_zeroo","pos":4},"id":3,"ok":false,"us":0}
+{"cmd":"runTactic","id":4,"stateId":0,"tactic":"rw [add_succ]"}
+{"error":{"kind":"rewrite_no_match","message":"Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a + MyNat.succ ?b\nin the target expression\n  a + 0 = a\n\na : MyNat\n⊢ a + 0 = a","pos":4},"id":4,"ok":false,"us":0}
+{"cmd":"runTactic","id":5,"stateId":0,"tactic":"rw ["}
+{"error":{"kind":"parse","message":"<garden>:1:4: unexpected end of input; expected ']'","pos":4},"id":5,"ok":false,"us":0}
+{"cmd":"runTactic","id":6,"stateId":0,"tactic":"repeat rw [add_comm]"}
+{"error":{"kind":"timeout","message":"(deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (20000) has been reached","pos":0},"id":6,"ok":false,"us":0}
+{"cmd":"runTactic","id":7,"stateId":0,"tactic":"sorry"}
+{"done":true,"goals":[],"id":7,"ok":true,"proofError":"the proof uses sorry","proofOk":false,"stateId":1,"us":0}
+{"cmd":"runTactic","id":8,"stateId":0,"tactic":"rw [add_zero]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"target":"a = a","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"path":[1],"str":"a","var":"a"}],"op":"=","path":[],"str":"a = a"}}],"id":8,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":9,"stateId":0,"tactic":"exact add_zero a"}
+{"done":true,"goals":[],"id":9,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["MyNat","MyNat.add_zero"]}
+{"cmd":"stats","id":10}
+{"heartbeats":0,"id":10,"ok":true,"states":4,"us":0}
+{"cmd":"release","id":11}
+{"id":11,"ok":true,"states":0,"us":0}

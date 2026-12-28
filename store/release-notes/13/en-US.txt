@@ -1,0 +1,3 @@
+A small update for new players.
+Until you clear the Addition world, each tactic button (rfl, rw…) shows a short hint on what it does, such as "same? done" for rfl.
+Turn the hints on or off any time in Settings under "Help > Show tactic hints".

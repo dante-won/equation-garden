@@ -1,0 +1,5 @@
+Eine Korrektur im Gewächshaus und wählbare Hintergrundmusik.
+- Behoben: Das Gewächshaus lehnte Aussagen mit einer Potenz (^) ab.
+- In den Einstellungen lässt sich die Musik für den Beweisbildschirm wählen: automatisch, nur ruhige Stücke oder ein einzelnes Stück.
+- Die Boss-Stücke sind ruhiger.
+- Vier neue ruhige Stücke für den Beweisbildschirm.

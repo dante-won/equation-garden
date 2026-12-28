@@ -1,0 +1,5 @@
+Gran actualización (de la 1.9 a la 1.12 de una vez). El juego pasa de 219 a 384 niveles.
+Cinco mundos nuevos en Álgebra: Parecidos, Cambio de sitio, Sumas y restas, Anillos, Desarrollar y agrupar. Se abren tras el jefe de Grupos.
+Un tercer árbol, Lógica: Y, O, No, Verdadero o falso, Conjuntos. Se abre tras el jefe del Bosque de la Implicación. El botón constructor divide en dos un objetivo con "y".
+Con hipótesis, la pizarra muestra "Por demostrar" y "Sabemos".
+Tu progreso se conserva.

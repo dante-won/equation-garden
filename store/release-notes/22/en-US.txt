@@ -1,0 +1,6 @@
+Fixes from playtesting, and new stages.
+- Give your Greenhouse theorems a category (add, mul, ...) and they sit in that tab of your hand.
+- Three famous theorems in Naturals+: the freshman's dream, the rearrangement inequality, and the AM–GM inequality (☠).
+- After choosing cases, tapping a hypothesis card keeps cases.
+- The "subset" stage now explains intro.
+- Preview a track before you choose it.

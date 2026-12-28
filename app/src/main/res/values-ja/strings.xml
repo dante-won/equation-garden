@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 런처에 보이는 앱 이름. 화면 문구는 shared/src/commonMain/composeResources 에 있다(같은 app_name 도 거기 있다). -->
+    <string name="app_name">等式の庭</string>
+</resources>

@@ -1,0 +1,61 @@
+{"constants":0,"event":"ready","lean":"4.33.0","us":0}
+{"cmd":"start","contentVersion":"<contentVersion>","customTheorems":[],"id":0}
+{"contentVersion":"<contentVersion>","failedTheorems":[],"id":0,"lean":"4.33.0","ok":true,"protocol":1,"us":0}
+{"cmd":"checkStatement","id":1,"name":"가운데_바꾸기","statement":"a + b + c = a + c + b"}
+{"card":{"op":"add","rewritable":true,"slots":{"hyps":[],"nums":["a","b","c"]},"statement":"a + b + c = a + c + b"},"id":1,"name":"Garden.Custom.«가운데_바꾸기»","ok":true,"statement":"∀ (a b c : MyNat), a + b + c = a + c + b","us":0,"written":"«가운데_바꾸기»"}
+{"cmd":"checkStatement","id":2,"name":"lemma1","statement":"a ≤ b → a ≤ succ b"}
+{"card":{"op":"le","rewritable":false,"slots":{"hyps":["a ≤ b"],"nums":[]},"statement":"a ≤ b → a ≤ succ b"},"id":2,"name":"Garden.Custom.lemma1","ok":true,"statement":"∀ (a b : MyNat), a ≤ b → a ≤ succ b","us":0,"written":"lemma1"}
+{"cmd":"checkStatement","id":3,"statement":"a ∣ a * b"}
+{"card":{"op":"dvd","rewritable":false,"slots":{"hyps":[],"nums":["a","b"]},"statement":"a ∣ a * b"},"id":3,"ok":true,"statement":"∀ (a b : MyNat), a ∣ a * b","us":0}
+{"cmd":"checkStatement","id":4,"name":"거듭제곱_합","statement":"a ^ (b + c) = a ^ b * a ^ c"}
+{"card":{"op":"pow","rewritable":true,"slots":{"hyps":[],"nums":["a","b","c"]},"statement":"a ^ (b + c) = a ^ b * a ^ c"},"id":4,"name":"Garden.Custom.«거듭제곱_합»","ok":true,"statement":"∀ (a b c : MyNat), a ^ (b + c) = a ^ b * a ^ c","us":0,"written":"«거듭제곱_합»"}
+{"cmd":"checkStatement","id":5,"name":"add_comm","statement":"a + b = b + a"}
+{"card":{"op":"add","rewritable":true,"slots":{"hyps":[],"nums":["a","b"]},"statement":"a + b = b + a"},"id":5,"nameProblem":{"kind":"name_taken","message":"`add_comm` 은(는) 게임의 카드가 쓰는 이름입니다","name":"add_comm"},"ok":true,"statement":"∀ (a b : MyNat), a + b = b + a","us":0}
+{"cmd":"checkStatement","id":6,"name":"h2","statement":"a + b = b + a"}
+{"card":{"op":"add","rewritable":true,"slots":{"hyps":[],"nums":["a","b"]},"statement":"a + b = b + a"},"id":6,"nameProblem":{"kind":"name_invalid","message":"이름은 세 글자 이상이어야 합니다 (a, h2 같은 이름은 화면의 수와 가정이 씁니다)"},"ok":true,"statement":"∀ (a b : MyNat), a + b = b + a","us":0}
+{"cmd":"checkStatement","id":7,"name":"내 정리","statement":"a + b = b + a"}
+{"card":{"op":"add","rewritable":true,"slots":{"hyps":[],"nums":["a","b"]},"statement":"a + b = b + a"},"id":7,"nameProblem":{"kind":"name_invalid","message":"이름에는 글자, 숫자, _ 만 쓸 수 있습니다"},"ok":true,"statement":"∀ (a b : MyNat), a + b = b + a","us":0}
+{"cmd":"checkStatement","id":8,"name":"fun","statement":"a + b = b + a"}
+{"card":{"op":"add","rewritable":true,"slots":{"hyps":[],"nums":["a","b"]},"statement":"a + b = b + a"},"id":8,"nameProblem":{"kind":"name_invalid","message":"`fun` 은(는) 이름으로 쓸 수 없습니다"},"ok":true,"statement":"∀ (a b : MyNat), a + b = b + a","us":0}
+{"cmd":"checkStatement","id":9,"name":"가운데_바꾸기","statement":"a + b ="}
+{"error":{"kind":"parse","message":"<garden>:1:7: unexpected end of input","pos":7},"id":9,"ok":false,"us":0}
+{"cards":["MyNat.add_assoc","MyNat.add_comm"],"cmd":"openLevel","id":10,"statement":"a + b + c = a + c + b","tactics":["rfl","rw","induction","tidy"],"tidy":[]}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"a + b + c = a + c + b","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"a","var":"a"},{"path":[0,0,1],"str":"b","var":"b"}],"op":"+","path":[0,0],"str":"a + b"},{"path":[0,1],"str":"c","var":"c"}],"op":"+","path":[0],"str":"a + b + c"},{"args":[{"args":[{"path":[1,0,0],"str":"a","var":"a"},{"path":[1,0,1],"str":"c","var":"c"}],"op":"+","path":[1,0],"str":"a + c"},{"path":[1,1],"str":"b","var":"b"}],"op":"+","path":[1],"str":"a + c + b"}],"op":"=","path":[],"str":"a + b + c = a + c + b"}}],"id":10,"ok":true,"stateId":0,"us":0}
+{"cmd":"runTactic","id":11,"stateId":0,"tactic":"rw [add_assoc]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"a + (b + c) = a + c + b","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"args":[{"path":[0,1,0],"str":"b","var":"b"},{"path":[0,1,1],"str":"c","var":"c"}],"op":"+","path":[0,1],"str":"b + c"}],"op":"+","path":[0],"str":"a + (b + c)"},{"args":[{"args":[{"path":[1,0,0],"str":"a","var":"a"},{"path":[1,0,1],"str":"c","var":"c"}],"op":"+","path":[1,0],"str":"a + c"},{"path":[1,1],"str":"b","var":"b"}],"op":"+","path":[1],"str":"a + c + b"}],"op":"=","path":[],"str":"a + (b + c) = a + c + b"}}],"id":11,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":12,"stateId":1,"tactic":"rw [add_comm b c]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"a + (c + b) = a + c + b","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"args":[{"path":[0,1,0],"str":"c","var":"c"},{"path":[0,1,1],"str":"b","var":"b"}],"op":"+","path":[0,1],"str":"c + b"}],"op":"+","path":[0],"str":"a + (c + b)"},{"args":[{"args":[{"path":[1,0,0],"str":"a","var":"a"},{"path":[1,0,1],"str":"c","var":"c"}],"op":"+","path":[1,0],"str":"a + c"},{"path":[1,1],"str":"b","var":"b"}],"op":"+","path":[1],"str":"a + c + b"}],"op":"=","path":[],"str":"a + (c + b) = a + c + b"}}],"id":12,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":13,"stateId":2,"tactic":"rw [← add_assoc]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"a + c + b = a + c + b","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"a","var":"a"},{"path":[0,0,1],"str":"c","var":"c"}],"op":"+","path":[0,0],"str":"a + c"},{"path":[0,1],"str":"b","var":"b"}],"op":"+","path":[0],"str":"a + c + b"},{"args":[{"args":[{"path":[1,0,0],"str":"a","var":"a"},{"path":[1,0,1],"str":"c","var":"c"}],"op":"+","path":[1,0],"str":"a + c"},{"path":[1,1],"str":"b","var":"b"}],"op":"+","path":[1],"str":"a + c + b"}],"op":"=","path":[],"str":"a + c + b = a + c + b"}}],"id":13,"ok":true,"stateId":3,"us":0}
+{"cmd":"runTactic","id":14,"stateId":3,"tactic":"rfl"}
+{"done":true,"goals":[],"id":14,"ok":true,"proofOk":true,"stateId":4,"us":0,"uses":["MyNat","Eq.mpr","Eq","HAdd.hAdd","instHAdd","MyNat.instAdd","id","congrArg","MyNat.add_assoc","MyNat.add_comm","Eq.symm","Eq.refl"]}
+{"cards":["MyNat.add_assoc","MyNat.add_comm"],"cmd":"registerTheorem","id":15,"name":"Garden.Custom.«가운데_바꾸기»","script":["rw [add_assoc]","rw [add_comm b c]","rw [← add_assoc]","rfl"],"statement":"a + b + c = a + c + b","tactics":["rfl","rw","induction","tidy"],"tidy":[]}
+{"card":{"op":"add","rewritable":true,"slots":{"hyps":[],"nums":["a","b","c"]},"statement":"a + b + c = a + c + b"},"id":15,"name":"Garden.Custom.«가운데_바꾸기»","ok":true,"us":0,"uses":["MyNat.add_assoc","MyNat.add_comm"],"written":"«가운데_바꾸기»"}
+{"cmd":"registerTheorem","id":16,"name":"Garden.Custom.«가운데_바꾸기»","script":["rw [add_zero]","rfl"],"statement":"a + 0 = a"}
+{"error":{"kind":"name_taken","message":"`가운데_바꾸기` 은(는) 이미 있는 이름입니다","name":"가운데_바꾸기"},"id":16,"ok":false,"us":0}
+{"cmd":"registerTheorem","id":17,"name":"Garden.Custom.거짓말","script":["rfl"],"statement":"a + b = a"}
+{"error":{"kind":"other","message":"Tactic `rfl` failed: The left-hand side\n  a + b\nis not definitionally equal to the right-hand side\n  a\n\na b : MyNat\n⊢ a + b = a","pos":0},"id":17,"ok":false,"us":0}
+{"cmd":"registerTheorem","id":18,"name":"Garden.Custom.덜_끝남","script":["rw [add_assoc]"],"statement":"a + b + c = a + c + b"}
+{"error":{"kind":"other","message":"the proof leaves 1 goal(s) open"},"id":18,"ok":false,"us":0}
+{"cards":["MyNat.add_assoc","MyNat.add_comm"],"cmd":"registerTheorem","id":19,"name":"Garden.Custom.없는_카드","script":["rw [mul_comm]","rfl"],"statement":"a * b = b * a","tactics":["rfl","rw"],"tidy":[]}
+{"error":{"kind":"card_not_owned","message":"`mul_comm` 카드를 아직 가지고 있지 않습니다","name":"MyNat.mul_comm","pos":4},"id":19,"ok":false,"us":0}
+{"cards":["MyNat.add_zero"],"cmd":"registerTheorem","id":20,"name":"Garden.Custom.빈_정돈","script":["simp only [add_zero]"],"statement":"a + 0 + 0 = a","tactics":["rfl","rw","tidy"],"tidy":[]}
+{"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `simp only` 를 쓸 수 없습니다","name":"simp only","pos":0},"id":20,"ok":false,"us":0}
+{"cards":["MyNat.add_zero"],"cmd":"registerTheorem","id":21,"name":"Garden.Custom.영_두번","script":["simp only [add_zero]"],"statement":"a + 0 + 0 = a","tactics":["rfl","rw","tidy"],"tidy":["MyNat.add_zero"]}
+{"card":{"op":"add","rewritable":true,"slots":{"hyps":[],"nums":["a"]},"statement":"a + 0 + 0 = a"},"id":21,"name":"Garden.Custom.«영_두번»","ok":true,"us":0,"uses":["MyNat.add_zero"],"written":"«영_두번»"}
+{"cards":["Garden.Custom.«가운데_바꾸기»"],"cmd":"registerTheorem","id":22,"name":"Garden.Custom.lemma1","script":["rw [«가운데_바꾸기»]","rfl"],"statement":"a + b + 0 = a + 0 + b","tactics":["rfl","rw"],"tidy":[]}
+{"card":{"op":"add","rewritable":true,"slots":{"hyps":[],"nums":["a","b"]},"statement":"a + b + 0 = a + 0 + b"},"id":22,"name":"Garden.Custom.lemma1","ok":true,"us":0,"uses":["Garden.Custom.«가운데_바꾸기»"],"written":"lemma1"}
+{"cards":["Garden.Custom.«가운데_바꾸기»","Garden.Custom.lemma1"],"cmd":"openLevel","id":23,"tactics":["rfl","rw"],"theorem":"MyNat.add_right_comm","tidy":[]}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"a + b + c = a + c + b","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"a","var":"a"},{"path":[0,0,1],"str":"b","var":"b"}],"op":"+","path":[0,0],"str":"a + b"},{"path":[0,1],"str":"c","var":"c"}],"op":"+","path":[0],"str":"a + b + c"},{"args":[{"args":[{"path":[1,0,0],"str":"a","var":"a"},{"path":[1,0,1],"str":"c","var":"c"}],"op":"+","path":[1,0],"str":"a + c"},{"path":[1,1],"str":"b","var":"b"}],"op":"+","path":[1],"str":"a + c + b"}],"op":"=","path":[],"str":"a + b + c = a + c + b"}}],"id":23,"ok":true,"stateId":5,"us":0}
+{"cmd":"applicableCards","goal":0,"id":24,"stateId":5}
+{"cards":["Garden.Custom.«가운데_바꾸기»"],"id":24,"ok":true,"us":0}
+{"cmd":"runTactic","id":25,"stateId":5,"tactic":"rw [가운데_바꾸기]"}
+{"error":{"kind":"parse","message":"<garden>:1:4: expected token","pos":4},"id":25,"ok":false,"us":0}
+{"cmd":"runTactic","id":26,"stateId":5,"tactic":"rw [«가운데_바꾸기»]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"a + c + b = a + c + b","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"a","var":"a"},{"path":[0,0,1],"str":"c","var":"c"}],"op":"+","path":[0,0],"str":"a + c"},{"path":[0,1],"str":"b","var":"b"}],"op":"+","path":[0],"str":"a + c + b"},{"args":[{"args":[{"path":[1,0,0],"str":"a","var":"a"},{"path":[1,0,1],"str":"c","var":"c"}],"op":"+","path":[1,0],"str":"a + c"},{"path":[1,1],"str":"b","var":"b"}],"op":"+","path":[1],"str":"a + c + b"}],"op":"=","path":[],"str":"a + c + b = a + c + b"}}],"id":26,"ok":true,"stateId":6,"us":0}
+{"cmd":"runTactic","id":27,"stateId":6,"tactic":"rfl"}
+{"done":true,"goals":[],"id":27,"ok":true,"proofOk":true,"stateId":7,"us":0,"uses":["MyNat","Eq.mpr","Eq","HAdd.hAdd","instHAdd","MyNat.instAdd","id","congrArg","Garden.Custom.«가운데_바꾸기»","Eq.refl"]}
+{"cmd":"start","contentVersion":"<contentVersion>","customTheorems":[{"name":"Garden.Custom.«가운데_바꾸기»","script":["rw [add_assoc]","rw [add_comm b c]","rw [← add_assoc]","rfl"],"statement":"a + b + c = a + c + b"},{"name":"Garden.Custom.영_두번","script":["simp only [add_zero]"],"statement":"a + 0 + 0 = a"},{"name":"Garden.Custom.거짓말","script":["rfl"],"statement":"a + b = a"},{"name":"Garden.Custom.lemma1","script":["rw [«가운데_바꾸기»]","rfl"],"statement":"a + b + 0 = a + 0 + b"}],"id":28}
+{"contentVersion":"<contentVersion>","failedTheorems":[{"error":{"kind":"other","message":"Tactic `rfl` failed: The left-hand side\n  a + b\nis not definitionally equal to the right-hand side\n  a\n\na b : MyNat\n⊢ a + b = a","pos":0},"name":"Garden.Custom.거짓말"}],"id":28,"lean":"4.33.0","ok":true,"protocol":1,"us":0}
+{"cmd":"release","id":29}
+{"id":29,"ok":true,"states":0,"us":0}

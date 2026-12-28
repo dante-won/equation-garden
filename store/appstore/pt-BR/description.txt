@@ -1,0 +1,38 @@
+Em 2022, uma nova prova de um ganhador da Medalha Fields foi conferida linha por linha por um programa de computador chamado Lean. Em 2024, uma IA escreveu em Lean suas soluções para problemas da Olimpíada Internacional de Matemática. Esse mesmo provador de teoremas, o Lean 4, roda dentro deste jogo, no seu celular.
+
+Jardim de Equações transforma provas matemáticas em um puzzle de cartas.
+
+Olhe o objetivo no quadro e use as cartas da sua mão para reescrevê-lo um passo de cada vez. Quando os dois lados ficam iguais, a prova está pronta. Você não precisa ser bom em matemática. Começamos em 1 + 1 = 2 e subimos devagar.
+
+■ O juiz é um verificador de provas de verdade
+Cada jogada sua é conferida pelo Lean 4, rodando no próprio celular. O Lean (muitas vezes escrito lean4) é um provador de teoremas, também chamado de assistente de provas, que matemáticos usam para garantir que uma prova está realmente correta. Por isso, cada fase que você vence aqui é uma prova de verdade, não uma imitação.
+
+■ Os teoremas que você prova viram suas cartas
+Vença uma fase e o teorema que você acabou de provar chega à sua mão como carta, pronto para a próxima fase. Você começa com algumas regras como "somar 0 não muda nada" e constrói todo o resto: a comutatividade da adição, a distributividade, as leis das potências.
+
+■ 3 árvores, 26 mundos, 518 fases
+· Introdução e Semente: reescrever, e as regras dos números
+· Adição, Subtração, Multiplicação, Potências: prove leis conhecidas por indução
+· Floresta da implicação e Cancelamento: "se … então …" e contradição
+· Desigualdades, Ordem, Menos e ordem: comparar números e trabalhar com desigualdades
+· Teoria dos números, Par e ímpar, Copa da árvore: divisores e múltiplos, números pares e ímpares
+· A árvore da Álgebra: Grupos, Sósias, Troca de lugares, Mais e menos, Anéis, Expandir e fatorar. Dos inversos até expandir parênteses em um anel
+· A árvore da Lógica: E, Ou, Não, Verdadeiro ou falso, Conjuntos
+
+■ Feito para iniciantes não travarem
+· As primeiras fases mostram onde tocar, um passo de cada vez.
+· Palavras novas como tática, hipótese e indução são explicadas quando aparecem pela primeira vez.
+· Travou? Há três níveis de dicas. Vença uma fase sem dicas para ganhar uma estrela.
+· Uma jogada errada recebe uma explicação simples do motivo de não funcionar.
+
+■ Quando você estiver à vontade
+· Digite as táticas você mesmo.
+· Equipe seus teoremas favoritos em Arrumar para simplificar uma expressão de uma vez.
+· Procure provas mais curtas nas fases de desafio.
+
+■ Tranquilo e offline
+Tudo roda no seu celular, sem conexão com a internet. Não precisa de conta, e seu progresso fica guardado só no seu aparelho.
+
+Disponível em English, 한국어, 日本語, 简体中文, Español, Deutsch, Français, Português, Русский, Bahasa Indonesia.
+
+Este app inclui o Lean 4, um verificador de provas de código aberto (lean-lang.org). Jardim de Equações não é afiliado ao projeto Lean nem endossado por ele.

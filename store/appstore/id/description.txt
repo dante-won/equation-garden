@@ -1,0 +1,38 @@
+Pada 2022, sebuah bukti baru dari peraih Medali Fields diperiksa baris demi baris oleh program komputer bernama Lean. Pada 2024, sebuah AI menulis solusinya untuk soal Olimpiade Matematika Internasional dalam Lean. Pembukti teorema Lean 4 yang sama berjalan di dalam game ini, di ponselmu.
+
+Taman Persamaan mengubah bukti matematika menjadi puzzle kartu.
+
+Lihat tujuan di papan, lalu pakai kartu di tanganmu untuk menulis ulang selangkah demi selangkah. Saat kedua sisi sama, bukti selesai. Kamu tidak perlu jago matematika. Kita mulai dari 1 + 1 = 2 dan naik pelan-pelan.
+
+■ Wasitnya pemeriksa bukti sungguhan
+Setiap langkahmu diperiksa oleh Lean 4, langsung di ponselmu. Lean (sering ditulis lean4) adalah pembukti teorema, disebut juga asisten bukti, yang dipakai matematikawan untuk memastikan sebuah bukti benar-benar tepat. Jadi setiap level yang kamu selesaikan di sini adalah bukti sungguhan, bukan tiruan.
+
+■ Teorema yang kamu buktikan menjadi kartumu
+Selesaikan satu level dan teorema yang baru kamu buktikan masuk ke tanganmu sebagai kartu, siap untuk level berikutnya. Kamu mulai dengan beberapa aturan seperti "menambah 0 tidak mengubah apa pun" dan membangun sisanya sendiri: sifat komutatif penjumlahan, sifat distributif, aturan perpangkatan.
+
+■ 3 pohon, 26 dunia, 518 level
+· Pengantar dan Benih: menulis ulang, dan aturan bilangan
+· Penjumlahan, Pengurangan, Perkalian, Perpangkatan: buktikan hukum yang sudah akrab dengan induksi
+· Hutan Implikasi dan Pencoretan: "jika … maka …" dan kontradiksi
+· Pertidaksamaan, Urutan, Minus dan Urutan: membandingkan bilangan dan bekerja dengan pertidaksamaan
+· Teori Bilangan, Genap dan Ganjil, Pucuk Pohon: pembagi dan kelipatan, bilangan genap dan ganjil
+· Pohon Aljabar: Grup, Si Kembar, Bertukar Tempat, Plus dan Minus, Gelanggang, Jabarkan dan Faktorkan. Dari invers sampai menjabarkan kurung di dalam gelanggang
+· Pohon Logika: Dan, Atau, Bukan, Benar atau Salah, Himpunan
+
+■ Dibuat agar pemula tidak macet
+· Level-level awal menunjukkan di mana harus mengetuk, selangkah demi selangkah.
+· Kata baru seperti taktik, hipotesis, dan induksi dijelaskan saat pertama kali muncul.
+· Macet? Ada petunjuk tiga tingkat. Selesaikan level tanpa petunjuk untuk mendapat bintang.
+· Langkah yang salah mendapat penjelasan sederhana tentang mengapa tidak bisa.
+
+■ Saat kamu sudah nyaman
+· Ketik taktik sendiri.
+· Pasang teorema favoritmu di Rapikan untuk menyederhanakan ekspresi sekaligus.
+· Cari bukti yang lebih pendek di level tantangan.
+
+■ Tenang dan offline
+Semuanya berjalan di ponselmu tanpa koneksi internet. Tidak perlu akun, dan progresmu hanya disimpan di perangkatmu.
+
+Tersedia dalam English, 한국어, 日本語, 简体中文, Español, Deutsch, Français, Português, Русский, Bahasa Indonesia.
+
+Aplikasi ini memuat Lean 4, pemeriksa bukti sumber terbuka (lean-lang.org). Taman Persamaan tidak berafiliasi dengan atau didukung oleh proyek Lean.

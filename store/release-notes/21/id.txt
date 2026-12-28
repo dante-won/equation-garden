@@ -1,0 +1,5 @@
+Perbaikan di Rumah Kaca dan pilihan musik latar.
+- Diperbaiki: Rumah Kaca menolak pernyataan yang memuat pangkat (^).
+- Di Setelan, kamu bisa memilih musik untuk layar pembuktian: otomatis, hanya lagu tenang, atau satu lagu saja.
+- Lagu bos kini lebih tenang.
+- Empat lagu tenang baru untuk layar pembuktian.

@@ -1,0 +1,12 @@
+<resources>
+    <!--
+        Android 12 부터의 시스템 스플래시. 그림을 따로 정하지 않으면 시스템이 런처 아이콘을 쓰는데, 아이콘 바탕이 한 가지 색이
+        아니면(지금은 가운데가 밝은 그라데이션) 바탕까지 원으로 그린다. 그러면 로딩 화면으로 넘어갈 때 원이 사라지고 그림이 커진다.
+        앞 그림만 쓰라고 정해 두면 시스템이 로딩 화면과 같은 자리와 크기(창 한가운데, 288dp)에 바탕 없이 그린다.
+    -->
+    <style name="Theme.MyLean" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/garden_night</item>
+        <item name="android:windowSplashScreenBackground">@color/garden_night</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    </style>
+</resources>

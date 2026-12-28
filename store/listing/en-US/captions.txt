@@ -1,0 +1,6 @@
+Math proofs, played as a card puzzle
+Checked by Lean 4, a real proof checker
+Theorems you prove become your cards
+25 worlds, 384 levels
+Guided step by step at the start
+Collect all 221 cards

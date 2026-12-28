@@ -1,0 +1,5 @@
+A quality-of-life update that adds ↔.
+Write ↔ theorems in the greenhouse, and use ↔ cards and hypotheses in rw, or in apply with a direction (→ or ←).
+Tapping a locked tactic tells you which world and level opens it.
+Hint 1 (lighting the cards that fit) no longer costs the star. You can close a hint with ×.
+Tapping Apply twice in a row no longer hits Undo.

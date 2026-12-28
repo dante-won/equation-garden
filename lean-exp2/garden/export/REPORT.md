@@ -1,0 +1,558 @@
+# export-content report
+
+contentVersion `c3006c40e0a6865c`, Lean 4.33.0
+
+| stage | name | par | moves in the model proof | cards the proof uses |
+| --- | --- | --- | --- | --- |
+| intro.1 | 같은 것은 같다 | 1 | 1 |  |
+| intro.2 | 가정으로 바꿔 쓰기 | 2 | 2 |  |
+| intro.3 | 두 번 바꿔 쓰기 | 3 | 3 |  |
+| intro.4 | 거꾸로 바꿔 쓰기 | 3 | 3 |  |
+| intro.5 | 보스: 세 갈래 길 | 4 | 4 |  |
+| seed.1 | 숫자 펼치기 | 3 | 3 | two_eq_succ_one, one_eq_succ_zero |
+| seed.2 | 0을 더하면 | 3 | 3 | add_zero |
+| seed.3 | 다음 수를 더하면 | 3 | 3 | add_succ, add_zero |
+| seed.4 | 1을 더하면 | 4 | 4 | one_eq_succ_zero, add_succ, add_zero |
+| seed.5 | 보스: 1 + 1 = 2 | 3 | 3 | add_one, two_eq_succ_one |
+| add.1 | 0이 앞에 와도 | 6 | 6 | add_zero, add_succ |
+| add.2 | 앞에 있는 다음 수 | 8 | 8 | add_zero, add_succ |
+| add.3 | 연습: 1이 앞에 와도 | 4 | 4 | one_eq_succ_zero, succ_add, zero_add |
+| add.4 | 자리 골라 바꾸기 | 6 | 6 | two_eq_succ_one, add_succ, add_one, four_eq_succ_three, three_eq_succ_two |
+| add.three_add_one | 연습: 3 + 1 = 2 + 2 | 5 | 5 | three_eq_succ_two, two_eq_succ_one, add_succ, succ_add |
+| add.5 | 순서 바꾸기 | 8 | 8 | add_zero, zero_add, add_succ, succ_add |
+| add.6 | 괄호 옮기기 | 9 | 9 | add_zero, add_succ |
+| add.7 | 연습: 뒤의 둘 바꾸기 | 4 | 4 | add_assoc, add_comm |
+| add.8 | 연습: 앞의 둘 바꾸기 | 4 | 4 | add_assoc, add_comm |
+| add.9 | 보스: 뒤엉킨 덩굴 | 6 | 6 | add_right_comm, add_left_comm, add_comm |
+| add.tidy | 연습: 덩굴을 한 번에 | 6 | 6 | add_right_comm, add_left_comm, add_comm |
+| add.c1 | 도전: 2 + 3 = 5 | 6 | 6 | two_eq_succ_one, succ_add, one_add, four_eq_succ_three, five_eq_succ_four |
+| add.c2 | 도전: 2를 더하면 | 4 | 4 | two_eq_succ_one, add_succ, add_one |
+| add.c3 | 도전: 거꾸로 세우기 | 4 | 4 | add_comm, add_assoc |
+| add.c4 | 도전: 가운데 둘 바꾸기 | 4 | 4 | add_assoc, add_left_comm |
+| add.c5 | 도전: 넷을 거꾸로 | 6 | 6 | add_comm, add_assoc |
+| sub.1 | 하나 빼기 | 3 | 3 | three_eq_succ_two, succ_sub_one |
+| sub.2 | 둘 빼기 | 7 | 7 | two_eq_succ_one, sub_succ, three_eq_succ_two, succ_sub_one |
+| sub.3 | 바닥 | 7 | 7 | sub_zero, sub_succ, zero_sub_one |
+| sub.4 | 양쪽의 다음 수 벗기기 | 10 | 10 | sub_succ, sub_zero, succ_sub_one |
+| sub.5 | 자기 자신을 빼면 | 6 | 6 | sub_zero, succ_sub_succ |
+| sub.6 | 더한 것을 빼면 돌아온다 | 8 | 8 | add_zero, sub_zero, add_succ, succ_sub_succ |
+| sub.7 | 연습: 앞의 것을 빼도 | 3 | 3 | add_comm, add_sub_cancel |
+| sub.8 | 연습: 뺐다가 더하면 | 6 | 6 | three_eq_succ_two, sub_succ, sub_self, zero_sub_one, zero_add |
+| sub.9 | 두 번 빼기는 합을 빼기 | 9 | 9 | sub_zero, add_zero, sub_succ, add_succ |
+| sub.10 | 연습: 빼는 순서 바꾸기 | 4 | 4 | sub_sub, add_comm |
+| sub.11 | 양쪽에 같은 것을 더해도 | 9 | 9 | add_zero, add_succ, succ_sub_succ |
+| sub.12 | 보스: 남는 것이 없다 | 6 | 6 | add_comm, add_sub_add_right, sub_right_comm, sub_self, zero_sub |
+| sub.c1 | 도전: 5 - 2 = 3 | 8 | 8 | five_eq_succ_four, four_eq_succ_three, two_eq_succ_one, one_eq_succ_zero, succ_sub_succ, sub_zero |
+| sub.c2 | 도전: 더 큰 것을 빼면 | 4 | 4 | sub_sub, sub_self, zero_sub |
+| sub.c3 | 도전: 다음 수에서 자기를 빼면 | 3 | 3 | add_one, add_sub_cancel_left |
+| mul.1 | 1을 곱하면 | 5 | 5 | one_eq_succ_zero, mul_succ, mul_zero, zero_add |
+| mul.2 | 0이 앞에 와도 | 7 | 7 | mul_zero, mul_succ, add_zero |
+| mul.3 | 앞에 있는 다음 수 | 12 | 12 | mul_zero, add_zero, mul_succ, add_succ, add_right_comm |
+| mul.4 | 연습: 두 배 | 4 | 4 | two_eq_succ_one, mul_succ, mul_one |
+| mul.5 | 순서 바꾸기 | 8 | 8 | mul_zero, zero_mul, mul_succ, succ_mul |
+| mul.6 | 연습: 1이 앞에 와도 | 3 | 3 | mul_comm, mul_one |
+| mul.7 | 펼치기 | 11 | 11 | add_zero, mul_zero, add_succ, mul_succ, add_assoc |
+| mul.8 | 연습: 반대쪽 펼치기 | 5 | 5 | mul_comm, mul_add |
+| mul.9 | 괄호 옮기기 | 10 | 10 | mul_zero, mul_succ, mul_add |
+| pow.10 | 연습: 곱셈에서도 앞의 둘 바꾸기 | 4 | 4 | mul_assoc, mul_comm |
+| pow.11 | 연습: 가운데 둘 바꾸기 | 4 | 4 | mul_assoc, mul_left_comm |
+| mul.vine | 연습: 곱셈에도 덩굴이 | 6 | 6 | mul_comm, mul_assoc, mul_left_comm |
+| mul.10 | 보스: 네 조각 밭 | 5 | 5 | add_mul, mul_add, add_assoc |
+| mul.c1 | 도전: 세 배 | 4 | 4 | three_eq_succ_two, mul_succ, mul_two |
+| mul.c2 | 도전: 2 × 2 = 4 | 7 | 7 | mul_two, two_eq_succ_one, add_succ, add_one, four_eq_succ_three, three_eq_succ_two |
+| mul.c3 | 도전: 같은 것 둘 | 4 | 4 | mul_two, mul_comm, mul_assoc |
+| mul.c4 | 도전: 한 줄씩 넓힌 밭 | 6 | 6 | add_mul, mul_add, mul_one, one_mul, add_assoc |
+| mul.c5 | 도전: 한 칸 큰 정사각형 | 8 | 8 | mul_add, mul_one, add_mul, two_eq_succ_one, succ_mul, add_assoc |
+| pow.1 | 아무것도 안 곱하면 | 2 | 2 | pow_zero |
+| pow.2 | 한 번 곱하면 | 5 | 5 | one_eq_succ_zero, pow_succ, pow_zero, one_mul |
+| pow.3 | 연습: 제곱 | 4 | 4 | two_eq_succ_one, pow_succ, pow_one |
+| pow.4 | 1은 아무리 곱해도 | 7 | 7 | pow_zero, pow_succ, mul_one |
+| pow.5 | 연습: 0을 한 번이라도 곱하면 | 3 | 3 | pow_succ, mul_zero |
+| pow.two_pow_succ | 연습: 두 배씩 자란다 | 4 | 4 | add_one, pow_succ, mul_two |
+| pow.6 | 지수 더하기 | 11 | 11 | add_zero, pow_zero, mul_one, add_succ, pow_succ, mul_assoc |
+| pow.7 | 연습: 세 갈래 | 3 | 3 | pow_add |
+| pow.sq_tower | 연습: 제곱의 탑 | 3 | 3 | pow_two, pow_add |
+| pow.8 | 지수 곱하기 | 10 | 10 | mul_zero, pow_zero, mul_succ, pow_add, pow_succ |
+| pow.9 | 연습: 탑 뒤집기 | 4 | 4 | pow_mul, mul_comm |
+| pow.two_roads | 연습: 두 길 | 3 | 3 | pow_mul, pow_add |
+| pow.12 | 곱의 거듭제곱 | 14 | 14 | pow_zero, mul_one, pow_succ, mul_assoc, mul_left_comm |
+| pow.13 | 연습: 모았다가 펼치기 | 5 | 5 | mul_pow, pow_add |
+| pow.14 | 보스: 탑 속의 곱 | 6 | 6 | mul_pow, pow_mul, mul_comm |
+| pow.c2 | 도전: 세제곱 | 4 | 4 | three_eq_succ_two, pow_succ, pow_two |
+| pow.c3 | 도전: 지수를 두 배로 | 4 | 4 | mul_comm, mul_two, pow_add |
+| pow.c4 | 도전: 세 수의 곱을 쌓은 탑 | 4 | 4 | pow_mul, mul_pow |
+| pow.c1 | 도전: 완전제곱 | 13 | 13 | pow_two, mul_add, add_mul, add_assoc, mul_comm, mul_assoc, mul_two |
+| pow.c5 | 도전: 세 층 탑 뒤집기 | 7 | 7 | pow_mul, mul_comm |
+| implication.1 | 이미 가진 것 | 1 | 1 |  |
+| implication.2 | 가정을 다듬기 | 2 | 2 | add_zero |
+| implication.chain | 연습: 가정끼리 잇기 | 2 | 2 |  |
+| implication.3 | 화살표 받기 | 3 | 3 | add_zero |
+| implication.take_polish | 연습: 받아서 다듬기 | 3 | 3 | add_one |
+| implication.4 | 다음 수 벗기기 | 2 | 2 | succ_inj |
+| implication.sub_one | 연습: 양쪽에서 1 덜기 | 4 | 4 | succ_inj, add_one |
+| implication.5 | 방정식 풀기 | 4 | 4 | succ_inj, add_one, two_eq_succ_one |
+| implication.6 | 숲길 | 3 | 3 |  |
+| implication.7 | 막다른 길 | 3 | 3 |  |
+| implication.join | 연습: 길 잇기 | 4 | 4 |  |
+| implication.8 | 0은 1이 아니다 | 4 | 4 | zero_ne_succ, one_eq_succ_zero |
+| implication.9 | 보스: 자기 다음 수와는 다르다 | 6 | 6 | zero_ne_succ, succ_inj |
+| implication.c1 | 도전: 다음 수도 같다 | 3 | 3 |  |
+| implication.c2 | 도전: 1은 2가 아니다 | 2 | 2 | two_eq_succ_one, ne_succ_self |
+| implication.c3 | 도전: 화살표 뒤집기 | 4 | 4 |  |
+| implication.c4 | 도전: 두 겹 방정식 | 8 | 8 | succ_inj, add_one, two_eq_succ_one, three_eq_succ_two, add_succ |
+| implication.c5 | 도전: 연립방정식 | 8 | 8 | succ_inj, one_eq_succ_zero, add_one, two_eq_succ_one |
+| cancel.1 | 말이 안 되는 가정 | 2 | 2 | succ_ne_zero |
+| cancel.add_one | 연습: a + 1 = 0이라면 | 3 | 3 | succ_ne_zero, add_one |
+| cancel.2 | 합이 0이면 | 6 | 6 | add_zero, succ_ne_zero, add_succ |
+| cancel.same_sum | 연습: 합이 0이면 둘은 같다 | 6 | 6 | add_zero, succ_ne_zero, add_succ |
+| cancel.3 | 양쪽에서 같은 것 지우기 | 9 | 9 | add_zero, succ_inj, add_succ |
+| cancel.4 | 연습: 방정식에서 지우기 | 3 | 3 | add_right_cancel, add_comm |
+| cancel.set | 연습: 긴 식을 한 글자로 | 5 | 5 | add_right_cancel, add_comm |
+| cancel.5 | 연습: 앞에서도 지우기 | 4 | 4 | add_right_cancel, add_comm |
+| cancel.peel_cancel | 연습: 벗기고 지우기 | 4 | 4 | add_right_cancel, succ_inj, succ_add |
+| cancel.6 | 더해도 그대로라면 | 3 | 3 | add_left_cancel, add_zero |
+| cancel.no_growth | 연습: 더했는데 그대로일 수는 없다 | 3 | 3 | succ_ne_zero, add_right_eq_self |
+| cancel.7 | 보스: 숨은 0 찾기 | 5 | 5 | add_right_eq_self, add_comm, add_left_cancel |
+| cancel.c2 | 도전: 셋의 합이 0이면 | 3 | 3 | eq_zero_of_add_eq_zero |
+| cancel.c1 | 도전: 2 + 2 ≠ 5 | 6 | 6 | ne_succ_self, three_eq_succ_two, add_left_cancel |
+| cancel.c3 | 도전: 두 번 지우기 | 6 | 6 | add_right_cancel, add_comm, add_left_cancel, add_assoc |
+| cancel.c4 | 도전: 같은 수 둘로는 1을 못 만든다 | 9 | 9 | add_zero, succ_ne_zero, succ_add, succ_inj, one_eq_succ_zero, add_succ |
+| inequality.1 | 얼마를 더하면 | 2 | 2 |  |
+| inequality.2 | 연습: 제자리 | 3 | 3 | add_zero |
+| inequality.3 | 연습: 0에서 출발 | 3 | 3 | zero_add |
+| inequality.shape | 연습: 모양이 다른 증인 | 3 | 3 | add_right_comm |
+| inequality.4 | 갈림길: 어느 쪽이 참일까 | 2 | 2 | le_add_right |
+| inequality.left | 연습: 이번에는 왼쪽 | 4 | 4 | add_one |
+| inequality.5 | 꺼내 쓰기 | 5 | 5 | add_succ |
+| inequality.step_down | 연습: 한 칸 아래에서 출발해도 | 5 | 5 | add_succ, succ_add |
+| inequality.6 | 이어 붙이기 | 6 | 6 | add_assoc |
+| inequality.add_right | 연습: 양쪽에 같은 것을 더해도 | 5 | 5 | add_right_comm |
+| inequality.both_down | 연습: 양쪽에서 한 칸씩 내리기 | 5 | 5 | succ_inj, succ_add |
+| inequality.7 | 0이거나 1 이상이거나 | 7 | 7 | one_add |
+| inequality.8 | 연습: 0 아래는 없다 | 3 | 3 | eq_zero_of_add_eq_zero |
+| inequality.9 | 보스: 갔다가 돌아오면 | 9 | 9 | add_zero, eq_zero_of_add_eq_zero, add_right_eq_self, add_assoc |
+| inequality.c1 | 도전: 앞에 더해도 | 2 | 2 | add_comm, le_add_right |
+| inequality.c2 | 도전: 앞에 같은 것을 더해도 | 4 | 4 | add_comm, add_le_add_right |
+| inequality.c3 | 도전: 다음 수가 더 작을 수는 없다 | 6 | 6 | succ_ne_zero, add_right_eq_self, add_succ, succ_add |
+| inequality.c4 | 도전: 부등식끼리 더하기 | 9 | 9 | add_assoc, add_left_comm |
+| inequality.c5 | 도전: 1 이하의 수는 둘뿐 | 12 | 12 | eq_zero_of_add_eq_zero, succ_inj, one_eq_succ_zero, succ_add |
+| integer.1 | 나누어떨어진다는 것 | 2 | 2 |  |
+| integer.2 | 연습: 0은 누구의 배수일까 | 3 | 3 | mul_zero |
+| integer.self | 연습: 자기 자신 | 3 | 3 | mul_one |
+| integer.3 | 연습: 두 배는 짝수 | 4 | 4 | mul_comm, mul_two |
+| integer.4 | 약수의 약수 | 6 | 6 | mul_assoc |
+| integer.5 | 짝수에 무엇을 곱해도 | 5 | 5 | mul_assoc |
+| integer.6 | 연습: 반대쪽에 있어도 | 3 | 3 | mul_comm, dvd_mul_of_dvd_left |
+| integer.7 | 짝수 더하기 짝수 | 7 | 7 | mul_add |
+| integer.8 | 연습: 쪼개서 보기 | 4 | 4 | dvd_add, dvd_mul_right, dvd_mul_of_dvd_left |
+| integer.split_even | 연습: 짝수로 쪼개기 | 4 | 4 | dvd_add, dvd_mul_of_dvd_left, even_add_self |
+| integer.textbook | 연습: 교재의 그 문제 | 7 | 7 | dvd_add, dvd_mul_of_dvd_right, dvd_mul_right, dvd_mul_of_dvd_left |
+| integer.9 | 보스: 이웃한 두 수의 곱 | 9 | 9 | zero_mul, dvd_zero, mul_succ, succ_mul, add_assoc, dvd_add, even_add_self |
+| integer.c3 | 도전: 자기 자신을 더해도 | 5 | 5 | dvd_add, mul_one |
+| integer.c1 | 도전: 곱이 0이면 | 8 | 8 | eq_zero_of_add_eq_zero, add_comm, mul_succ |
+| integer.c4 | 도전: 양쪽에 같은 것을 곱해도 | 7 | 7 | mul_assoc, mul_comm |
+| integer.c5 | 도전: 홀수 더하기 홀수 | 9 | 9 | mul_succ, mul_add, succ_add, add_succ, two_eq_succ_one, add_one |
+| integer.c2 | 도전: 약수는 더 크지 않다 | 9 | 9 | zero_ne_succ, mul_zero, add_comm, mul_succ |
+| canopy.1 | 거듭제곱은 밑의 배수 | 3 | 3 | pow_succ, mul_comm, dvd_mul_right |
+| canopy.2 | 약수의 거듭제곱 | 5 | 5 | mul_pow |
+| canopy.3 | 연습: 짝수의 거듭제곱 | 3 | 3 | pow_succ, dvd_mul_of_dvd_right |
+| canopy.4 | 양쪽에 곱해도 순서가 남는다 | 5 | 5 | add_mul |
+| canopy.5 | 연습: 앞에 곱해도 | 4 | 4 | mul_comm, mul_le_mul_right |
+| canopy.6 | 1 이상을 곱하면 줄지 않는다 | 6 | 6 | mul_one, mul_add |
+| canopy.7 | 연습: 제곱하면 줄지 않는다 | 7 | 7 | zero_le, pow_two, le_mul_of_one_le, one_add |
+| canopy.8 | 2의 거듭제곱은 1 이상 | 10 | 10 | pow_zero, le_refl, pow_succ, mul_two, add_left_comm |
+| canopy.9 | 보스: 곱셈에서 지우기 | 12 | 12 | add_zero, add_left_cancel, mul_add, zero_ne_succ, add_succ, mul_succ |
+| canopy.c1 | 도전: 거듭제곱은 줄지 않는다 | 3 | 3 | pow_succ, le_mul_of_one_le |
+| canopy.c2 | 도전: 짝수의 제곱은 4의 배수 | 7 | 7 | mul_assoc, mul_left_comm |
+| canopy.c3 | 도전: 2의 거듭제곱은 0이 아니다 | 10 | 10 | pow_zero, one_eq_succ_zero, succ_ne_zero, eq_zero_of_add_eq_zero, mul_two, pow_succ |
+| order.1 | 바로 다음 수 | 2 | 2 | le_succ_of_le, le_refl |
+| order.2 | 연습: 한 칸씩 올려도 | 5 | 5 | succ_add |
+| order.3 | 다음 수가 더 작을 수는 없다 | 6 | 6 | succ_ne_zero, add_right_eq_self, add_succ, succ_add |
+| order.4 | 카드에 가정 넣기 | 3 | 3 | le_trans |
+| order.5 | 연습: 카드에 수 넣기 | 3 | 3 | le_trans, le_add_right |
+| order.6 | 가정이 갈림길일 때 | 5 | 5 | zero_le, le_refl |
+| order.7 | 한 칸 아래이거나 딱 맞거나 | 10 | 10 | add_zero, succ_inj, add_succ |
+| order.8 | 같거나, 한 칸 위부터이거나 | 10 | 10 | add_zero, succ_add, add_succ |
+| order.9 | 어느 둘이든 견줄 수 있다 | 14 | 14 | zero_le, le_succ_of_le, eq_or_succ_le, le_succ_self |
+| order.10 | 작거나 같거나, 아니면 크거나 | 11 | 11 | le_total, eq_or_succ_le, le_refl |
+| order.11 | 부등식끼리 더하기 | 9 | 9 | add_assoc, add_left_comm |
+| order.12 | 연습: 0 다음부터는 1 이상 | 3 | 3 | one_add |
+| order.13 | 보스: 거듭제곱은 앞질러 간다 | 12 | 12 | pow_zero, one_eq_succ_zero, le_refl, pow_succ, mul_two, add_one, add_le_add_both, le_trans, one_le_succ |
+| order.c1 | 도전: 작으면서 클 수는 없다 | 3 | 3 | not_succ_le, le_trans |
+| order.c2 | 도전: 이웃한 두 수 사이에는 아무것도 없다 | 8 | 8 | eq_or_succ_le, le_antisymm |
+| order.c3 | 도전: 베르누이 부등식 | 18 | 18 | zero_mul, add_zero, pow_zero, le_refl, pow_succ, mul_add, mul_one, succ_mul, add_assoc, add_le_add_both, le_add_right, add_mul, one_mul |
+| parity.1 | 뒤집어도 같은 말 | 2 | 2 |  |
+| parity.2 | 연습: 뒤집어서 넣기 | 3 | 3 | add_right_eq_self, eq_symm |
+| parity.3 | 몫이 더 클 때 | 6 | 6 | add_left_cancel, mul_add |
+| parity.4 | 몫이 더 작을 때 | 9 | 9 | eq_zero_of_add_eq_zero, add_comm, add_right_eq_self, eq_symm, add_assoc, mul_add |
+| parity.5 | 나누어떨어짐에서 지우기 | 10 | 10 | le_total, dvd_cancel_ge, dvd_cancel_le, dvd_zero |
+| parity.6 | 연습: 이웃한 두 수의 공약수 | 3 | 3 | dvd_cancel, add_one |
+| parity.7 | 1은 짝수가 아니다 | 13 | 13 | zero_ne_one, mul_zero, succ_ne_zero, add_succ, succ_inj, one_eq_succ_zero, two_eq_succ_one, mul_succ |
+| parity.8 | 짝수이거나, 다음 수가 짝수이거나 | 15 | 15 | dvd_zero, mul_succ, two_eq_succ_one, add_succ, add_one |
+| parity.9 | 연습: 짝수이면서 홀수일 수는 없다 | 3 | 3 | not_even_one, dvd_one_of_dvd_succ |
+| parity.10 | 세 칸 떨어진 수와의 곱 | 13 | 13 | even_or_succ_even, dvd_mul_of_dvd_left, dvd_mul_of_dvd_right, three_eq_succ_two, add_succ, succ_add, dvd_add, mul_one |
+| parity.11 | 제곱이 짝수면 | 4 | 4 | dvd_cancel, mul_succ, even_mul_succ |
+| parity.12 | 보스: 짝수인 제곱수는 네 배수 | 8 | 8 | even_of_even_sq, mul_assoc, mul_left_comm, dvd_mul_of_dvd_right, dvd_mul_right |
+| parity.c1 | 도전: 제곱이 홀수면 | 6 | 6 | even_or_succ_even, not_even_and_odd, dvd_mul_of_dvd_left |
+| parity.c2 | 도전: 홀수의 제곱은 홀수 | 10 | 10 | dvd_cancel, even_add_self, add_comm, succ_add, add_assoc, add_succ, mul_succ, succ_mul, dvd_mul_of_dvd_left |
+| suborder.1 | 넉넉하면 돌아온다 | 5 | 5 | add_sub_cancel_left, add_comm |
+| suborder.2 | 모자라면 0 | 6 | 6 | sub_sub, sub_self, zero_sub |
+| suborder.3 | 연습: 뺀 것을 다시 빼면 | 5 | 5 | add_sub_cancel_left, add_sub_cancel |
+| suborder.4 | 연습: 괄호를 옮기려면 | 7 | 7 | add_sub_cancel_left, add_assoc, add_right_comm, add_sub_cancel |
+| suborder.5 | 하나 빼도 넘지 않는다 | 5 | 5 | zero_sub_one, le_refl, succ_sub_one, le_succ_self |
+| suborder.6 | 빼면 커지지 않는다 | 7 | 7 | sub_zero, le_refl, sub_succ, le_trans, sub_one_le |
+| suborder.7 | 뺐다가 더하면 모자라지는 않는다 | 9 | 9 | le_total, sub_eq_zero_of_le, zero_add, sub_add_cancel, le_refl |
+| suborder.8 | 차가 0이면 | 4 | 4 | zero_add, le_sub_add |
+| suborder.9 | 연습: 양쪽 차가 모두 0이면 | 4 | 4 | le_antisymm, le_of_sub_eq_zero |
+| suborder.10 | 보스: 뺐다가 더하면 큰 쪽 | 14 | 14 | le_total, sub_eq_zero_of_le, sub_add_cancel, zero_add |
+| suborder.c1 | 도전: 세 번 빼면 한 번 뺀 것 | 3 | 3 | sub_sub_self, sub_le |
+| suborder.c2 | 도전: 같은 것을 빼도 순서는 그대로 | 13 | 13 | le_total, sub_eq_zero_of_le, zero_le, add_sub_cancel_left, add_assoc, le_add_right |
+| np.dvd_mul_left | 뒤에 곱해져 있어도 약수 | 2 | 2 | mul_comm, dvd_mul_right |
+| np.mul_le_mul_add | 곱하는 수가 크면 곱도 크다 | 2 | 2 | mul_le_mul_left, le_add_right |
+| np.even_sq_add_three | 묶으면 아는 짝수 | 2 | 2 | mul_add, even_mul_add_three |
+| np.even_or_add_one | 이웃한 둘 가운데 하나는 짝수 | 2 | 2 | add_one, even_or_succ_even |
+| np.two_dvd_two_pow | 2의 거듭제곱은 짝수 | 2 | 2 | add_one, dvd_pow_succ |
+| np.even_add_three_mul | 순서를 바꾸면 아는 짝수 | 2 | 2 | mul_comm, even_mul_add_three |
+| np.even_sq_add | 제곱에 저를 더하면 짝수 | 3 | 3 | pow_two, mul_succ, even_mul_succ |
+| np.dvd_pow_of_dvd | 약수는 거듭제곱의 약수 | 3 | 3 | dvd_trans, dvd_pow_succ |
+| np.even_of_even_pow_two | 제곱이 짝수면 저도 짝수 | 3 | 3 | even_of_even_sq, pow_two |
+| np.two_mul | 두 배는 두 번 더하기 | 3 | 3 | mul_comm, mul_two |
+| np.le_two_mul | 두 배는 줄지 않는다 | 3 | 3 | mul_comm, mul_two, le_add_right |
+| np.dvd_add_mul | 배수에 배수를 더하면 | 3 | 3 | dvd_add, dvd_mul_right |
+| np.add_left_eq_self | 더해도 그대로면 앞이 0 | 3 | 3 | add_right_eq_self, add_comm |
+| np.mul_eq_of_le_le | 서로 작거나 같으면 곱도 같다 | 3 | 3 | le_antisymm |
+| np.sub_le_of_le | 빼면 더 작다 | 3 | 3 | le_trans, sub_le |
+| np.dvd_sq_of_dvd | 약수는 제곱의 약수 | 3 | 3 | pow_two, dvd_mul_of_dvd_left |
+| np.even_mul_three | 이웃한 두 수가 곱해져 있으면 | 3 | 3 | add_one, dvd_mul_of_dvd_left, even_mul_succ |
+| np.dvd_mul_of_dvd_dvd | 약수의 약수는 곱의 약수 | 3 | 3 | dvd_mul_of_dvd_left, dvd_trans |
+| np.add_le_add_self | 두 번 더해도 순서는 그대로 | 3 | 3 | add_le_add_both |
+| np.dvd_mul_mul | 가운데 낀 약수 | 3 | 3 | dvd_mul_of_dvd_left, mul_comm, dvd_mul_right |
+| np.sq_dvd_cube | 제곱은 세제곱의 약수 | 3 | 3 | three_eq_succ_two, pow_succ, dvd_mul_right |
+| np.add_sub_sub | 더했다 빼고, 또 빼면 | 3 | 3 | add_sub_cancel, sub_self |
+| np.succ_succ_sub | 다음다음 수끼리 빼기 | 3 | 3 | succ_sub_succ |
+| np.pow_mul_two | 지수의 두 배 | 3 | 3 | mul_two, pow_add |
+| np.le_succ_succ | 두 칸 위까지 | 3 | 3 | le_succ_of_le |
+| np.le_of_le_zero | 0 이하면 무엇보다도 작다 | 3 | 3 | le_zero, zero_le |
+| np.mul_eq_of_add_eq | 앞을 지우고 곱하기 | 3 | 3 | add_left_cancel |
+| np.two_pow_le_succ | 2의 거듭제곱 한 칸 위 | 3 | 3 | pow_succ, mul_two, le_add_right |
+| np.pow_dvd_pow_add | 뒤쪽 지수만큼의 거듭제곱 | 3 | 3 | pow_add, mul_comm, dvd_mul_right |
+| np.mul_mul_two | 곱의 두 배 | 3 | 3 | mul_two, mul_comm |
+| np.two_sq | 2의 제곱 | 3 | 3 | pow_two, mul_two |
+| np.succ_le_add_one | 한 칸씩 올려도, 더하기로 적혀 있어도 | 3 | 3 | add_one, succ_le_succ |
+| np.le_mul_self | 제곱은 줄지 않는다 | 4 | 4 | zero_le, le_mul_of_one_le, one_le_succ |
+| np.sub_le_add | 빼면 작고 더하면 크다 | 4 | 4 | le_trans, sub_le, le_add_right |
+| np.sub_sub_self_zero | 빼고 또 빼면 | 4 | 4 | sub_right_comm, sub_self, zero_sub |
+| np.mul_eq_zero_of_le_zero | 0 이하면 곱도 0 | 4 | 4 | le_zero, zero_mul |
+| np.sub_add_of_le | 모자라게 빼면 남는 것이 없다 | 4 | 4 | sub_eq_zero_of_le, zero_add |
+| np.even_cube_of_even_sq | 제곱이 짝수면 세제곱도 | 4 | 4 | three_eq_succ_two, pow_succ, dvd_mul_of_dvd_left |
+| np.add_add_self | 세 번 더하면 세 배 | 4 | 4 | three_eq_succ_two, mul_succ, mul_two |
+| np.succ_mul_two | 다음 수의 두 배 | 4 | 4 | mul_two, succ_add, add_succ |
+| np.mul_eq_zero_of_add | 합이 0이면 곱도 0 | 4 | 4 | eq_zero_of_add_eq_zero, zero_mul |
+| np.add_mul_two | 합의 두 배 | 4 | 4 | add_mul, mul_two |
+| np.three_le_five | 3은 5보다 작다 | 4 | 4 | five_eq_succ_four, four_eq_succ_three, le_succ_of_le, le_succ_self |
+| np.even_mul_of_or | 하나가 짝수면 곱도 짝수 | 5 | 5 | dvd_mul_of_dvd_left, dvd_mul_of_dvd_right |
+| np.even_add_two | 짝수에 2를 더해도 짝수 | 5 | 5 | dvd_add, mul_one |
+| np.anything_of_even_odd | 짝수이면서 홀수이면 | 2 | 2 | not_even_and_odd |
+| np.one_le_two_pow_mul | 2의 거듭제곱끼리 곱해도 1 이상 | 2 | 2 | pow_add, one_le_two_pow |
+| np.sub_sub_le | 두 번 빼도 원래보다 작다 | 2 | 2 | sub_sub, sub_le |
+| np.sub_add_le_sub | 더 많이 빼면 더 작다 | 2 | 2 | sub_sub, sub_le |
+| np.even_or_add_succ | 합이거나 그다음 수가 짝수 | 2 | 2 | add_succ, even_or_succ_even |
+| np.one_le_mul | 1 이상끼리 곱하면 1 이상 | 3 | 3 | le_trans, le_mul_of_one_le |
+| np.not_lt_of_le | 크면서 작을 수는 없다 | 3 | 3 | not_succ_le, le_trans |
+| np.pow_add_self | 지수를 두 번 더하면 제곱 | 3 | 3 | mul_two, pow_mul |
+| np.add_sub_of_le | 빼고 다시 더하면, 앞에서 | 3 | 3 | add_comm, sub_add_cancel |
+| np.dvd_cancel_right | 합과 뒤쪽의 약수이면 앞쪽도 | 3 | 3 | dvd_cancel, add_comm |
+| np.eq_of_le_cycle | 돌아오는 부등식 | 3 | 3 | le_antisymm, le_trans |
+| np.even_mul_of_even_sq | 제곱이 짝수면 곱도 짝수 | 3 | 3 | dvd_mul_of_dvd_left, even_of_even_sq |
+| np.le_sq_of_one_le | 1 이상이면 제곱이 더 크다 | 3 | 3 | pow_two, le_mul_of_one_le |
+| np.dvd_mul_add_self | 묶으면 배수 | 3 | 3 | mul_succ, dvd_mul_of_dvd_left |
+| np.dvd_of_mul_dvd | 곱이 약수면 앞의 수도 약수 | 3 | 3 | dvd_trans, dvd_mul_right |
+| np.not_even_add_one | 짝수에 1을 더한 수는 짝수가 아니다 | 3 | 3 | not_even_and_odd, add_one |
+| np.le_of_le_sub_add | 뺐다 더한 것 이하면 | 3 | 3 | sub_add_cancel |
+| np.le_sub_add_of_le | 뺐다 더하면 큰 쪽 | 3 | 3 | sub_add_cancel |
+| np.pow_dvd_pow_mul | 거듭제곱의 약수, 더 곱해도 | 3 | 3 | dvd_mul_of_dvd_left, pow_dvd_pow |
+| np.ne_of_succ_le | 한 칸 위보다 작으면 같을 수 없다 | 3 | 3 | not_succ_le |
+| np.anything_of_le_lt | 작으면서 클 때 | 3 | 3 | not_succ_le, le_trans |
+| np.eq_zero_of_mul_two | 두 배가 0이면 0 | 3 | 3 | eq_zero_of_add_eq_zero, mul_two |
+| np.dvd_mul_of_dvd_add | 합에서 지우고 곱으로 넓히기 | 3 | 3 | dvd_mul_of_dvd_left, dvd_cancel |
+| np.eq_of_le_of_sub_eq_zero | 크거나 같은데 빼면 0 | 3 | 3 | le_antisymm, le_of_sub_eq_zero |
+| np.sq_dvd_sq | 약수의 제곱은 제곱의 약수 | 4 | 4 | pow_two, pow_dvd_pow |
+| np.succ_le_succ_add | 다음 수끼리, 더 얹어도 | 4 | 4 | le_trans, succ_le_succ, le_add_right |
+| np.one_le_two_pow_add | 2의 거듭제곱에 얹어도 1 이상 | 4 | 4 | le_trans, one_le_two_pow, le_add_right |
+| np.add_sub_add_left | 앞에 같은 수를 더한 뺄셈 | 4 | 4 | add_comm, add_sub_add_right |
+| np.mul_le_mul_add_right | 곱이 크고, 더 얹어도 | 4 | 4 | le_trans, mul_le_mul_right, le_add_right |
+| np.dvd_of_mul_dvd_right | 곱이 약수면 뒤의 수도 약수 | 4 | 4 | dvd_trans, dvd_mul_right, mul_comm |
+| np.le_add_of_le_le | 이어 가고, 더 얹어도 | 4 | 4 | le_trans, le_add_right |
+| np.le_of_add_le_left | 앞에 더한 것을 떼어도 | 4 | 4 | le_trans, le_add_right, add_comm |
+| np.even_succ_add | 짝수에 홀수를 더하면 홀수 | 4 | 4 | add_succ, dvd_add |
+| np.even_sq_add_two_mul | 짝수 둘의 합 | 4 | 4 | dvd_add, mul_succ, even_mul_succ, dvd_mul_right |
+| np.one_le_sq | 1 이상이면 제곱도 1 이상 | 4 | 4 | pow_two, le_trans, le_mul_of_one_le |
+| np.add_le_add_swap | 엇갈린 합 | 4 | 4 | add_comm, add_le_add_both |
+| np.add_le_add_right_add | 같이 더하고, 더 얹어도 | 4 | 4 | le_trans, add_le_add_right, le_add_right |
+| np.succ_mul_succ_ne_zero | 다음 수끼리의 곱은 0이 아니다 | 4 | 4 | succ_ne_zero, add_succ, mul_succ |
+| np.le_add_of_sub_eq_zero | 빼서 0이면 작고, 더 얹어도 | 4 | 4 | le_trans, le_of_sub_eq_zero, le_add_right |
+| np.pow_dvd_of_le | 지수가 작으면 약수 | 5 | 5 | pow_add |
+| np.two_pow_le_two_pow | 지수가 크면 2의 거듭제곱도 크다 | 5 | 5 | pow_add, le_mul_of_one_le, one_le_two_pow |
+| np.even_add_of_odd_odd | 홀수 둘을 더하면 짝수 | 5 | 5 | add_succ, succ_add, dvd_add |
+| np.mul_dvd_mul_left | 앞에 같은 수를 곱해도 약수 | 5 | 5 | mul_assoc |
+| np.dvd_sq_add_self | 약수는 제곱 더하기 저의 약수 | 5 | 5 | dvd_add, pow_two, dvd_mul_of_dvd_left |
+| np.even_two_products | 이웃한 수의 곱 둘 | 5 | 5 | add_one, dvd_add, even_mul_succ |
+| np.two_mul_le_add | 두 배는 큰 수 둘의 합 이하 | 5 | 5 | mul_comm, mul_two, add_le_add_both |
+| np.le_two_mul_of_le | 큰 수의 두 배보다 작다 | 5 | 5 | mul_comm, mul_two, le_trans, le_add_right |
+| np.le_of_add_le_add | 부등식에서 같은 수 지우기 | 5 | 5 | add_right_cancel, add_right_comm |
+| np.succ_le_two_mul | 두 배는 하나 더한 것보다 크다 | 6 | 6 | mul_comm, mul_two, add_one, add_le_add_both, le_refl |
+| np.mul_self_eq_zero | 제곱이 0이면 0 | 6 | 6 | succ_ne_zero, add_succ, mul_succ |
+| np.zero_pow_or | 0의 거듭제곱 | 6 | 6 | zero_pow_succ |
+| np.le_mul_or | 곱하면 줄지 않거나, 곱한 수가 0 | 6 | 6 | le_mul_of_one_le, one_le_succ |
+| np.one_le_pow | 1 이상이면 거듭제곱도 | 7 | 7 | pow_zero, le_refl, pow_succ, le_trans, le_mul_of_one_le |
+| np.dvd_pow_or | 거듭제곱의 약수이거나 지수가 0 | 7 | 7 | pow_succ, dvd_mul_of_dvd_right |
+| np.even_succ_succ | 짝수의 다음다음 수 | 8 | 8 | mul_succ, two_eq_succ_one, add_succ, add_one |
+| np.le_two_pow | 2의 거듭제곱은 지수보다 크다 | 8 | 8 | zero_le, pow_succ, mul_two, add_one, add_le_add_both, one_le_two_pow |
+| np.mul_dvd_mul | 약수끼리 곱하기 | 9 | 9 | mul_assoc, mul_left_comm |
+| np.sq_dvd_mul | 공통 약수의 제곱은 곱의 약수 | 10 | 10 | pow_two, mul_assoc, mul_left_comm |
+| np.dvd_of_dvd_one | 1의 약수는 모든 수의 약수 | 3 | 3 | one_mul, dvd_mul_of_dvd_left |
+| np.mul_self_le | 작은 수의 제곱이 작다 | 4 | 4 | le_trans, mul_le_mul_right, mul_le_mul_left |
+| np.dvd_one_of_dvd_succ_self | 다음 수까지 나누는 수 | 4 | 4 | dvd_one_of_dvd_succ, mul_one, dvd_mul_right |
+| np.dvd_of_dvd_succ_dvd | 이웃한 두 수의 약수는 모든 수의 약수 | 4 | 4 | one_mul, dvd_mul_of_dvd_left, dvd_one_of_dvd_succ |
+| np.add_le_of_le_sub | 뺀 것 이하면 더해도 이하 | 4 | 4 | sub_add_cancel, add_le_add_right |
+| np.mul_le_mul_both | 부등식끼리 곱하기 | 4 | 4 | le_trans, mul_le_mul_right, mul_le_mul_left |
+| np.odd_not_even | 짝수에 1을 더하면 짝수가 아니다 | 5 | 5 | not_even_one, dvd_cancel, dvd_mul_right, add_comm |
+| np.le_sub_of_add_le | 더해서 이하면 뺀 것 이하 | 5 | 5 | add_right_comm, add_sub_cancel, le_add_right |
+| np.odd_mul_odd | 홀수끼리의 곱은 짝수가 아니다 | 5 | 5 | not_even_and_odd, dvd_cancel, succ_mul, dvd_mul_of_dvd_left |
+| np.le_or_succ_le | 반대로도 되거나, 한 칸 위부터이거나 | 7 | 7 | eq_or_succ_le, le_refl |
+| np.le_one_or_two_le | 1 이하이거나 2 이상 | 7 | 7 | le_or_lt, two_eq_succ_one |
+| np.sub_eq_zero_or | 어느 한쪽 뺄셈은 0 | 8 | 8 | le_total, sub_eq_zero_of_le |
+| np.sq_add_le_sq_add | 제곱에 저를 더한 것끼리 | 8 | 8 | pow_two, add_le_add_both, le_trans, mul_le_mul_right, mul_le_mul_left |
+| np.mul_le_total | 곱해도 견줄 수 있다 | 8 | 8 | le_total, mul_le_mul_right |
+| np.even_mul_or | 이웃한 둘 가운데 하나를 곱하면 짝수 | 8 | 8 | even_or_succ_even, dvd_mul_of_dvd_left |
+| np.one_le_or_mul_zero | 1 이상이거나 곱이 0 | 8 | 8 | eq_zero_or_one_le, zero_mul |
+| np.even_or_of_even_add | 합이 짝수일 때 | 8 | 8 | even_or_succ_even, dvd_cancel, add_comm |
+| np.sq_add_sq_le | 제곱의 합은 합의 제곱 이하 | 10 | 10 | pow_two, mul_add, add_mul, add_le_add_both, le_add_right, add_comm |
+| np.sq_add_eq_sq_add_sq | 새내기의 꿈 | 14 | 14 | mul_comm, eq_zero_of_add_eq_zero, add_right_eq_self, add_comm, add_assoc, add_left_cancel, add_mul, mul_add, pow_two |
+| np.sub_le_of_le_add | 합 이하면 뺀 것은 나머지 이하 | 9 | 9 | add_sub_cancel_left, add_left_cancel, add_assoc |
+| np.two_mul_le_sq | 곱의 두 배는 합의 제곱 이하 | 9 | 9 | pow_two, mul_add, add_mul, add_le_add_both, mul_comm, add_comm, le_add_right |
+| np.even_or_of_even_mul | 곱이 짝수면 하나는 짝수 | 9 | 9 | even_or_succ_even, dvd_cancel, succ_mul, dvd_mul_of_dvd_left |
+| np.pow_le_pow_left | 밑이 크면 거듭제곱도 크다 | 10 | 10 | pow_zero, le_refl, pow_succ, le_trans, mul_le_mul_right, mul_le_mul_left |
+| np.sub_add_sub_cancel | 징검다리 뺄셈 | 10 | 10 | add_sub_cancel_left, add_assoc, add_comm |
+| np.le_of_mul_le_mul | 곱셈에서 부등식 지우기 | 12 | 12 | le_or_lt, succ_mul, le_trans, mul_le_mul_right, succ_ne_zero, succ_add, add_right_eq_self, add_assoc |
+| np.sub_le_sub_left | 더 많이 빼면 더 적게 남는다 | 14 | 14 | le_total, sub_eq_zero_of_le, zero_le, add_sub_cancel_left, add_assoc, add_comm, le_add_right |
+| np.rearrangement | 재배열 부등식 | 14 | 14 | mul_add, add_mul, add_assoc, add_left_comm |
+| np.le_of_sq_le_sq | 제곱이 작으면 저도 작다 | 17 | 17 | le_or_lt, mul_succ, succ_mul, le_trans, mul_le_mul_left, mul_le_mul_right, succ_ne_zero, add_succ, succ_add, add_right_eq_self, add_assoc |
+| np.two_mul_le_sq_add_sq | 산술·기하 평균 부등식 | 29 | 29 | le_total, mul_comm, mul_two, add_mul, mul_add, add_assoc, add_left_comm, add_right_comm |
+| np.sqrt_two | √2는 무리수 | 89 | 89 | le_zero, even_of_even_sq, dvd_mul_right, le_or_lt, add_zero, eq_zero_of_add_eq_zero, mul_two, mul_comm, add_right_eq_self, eq_symm, mul_add, mul_left_comm, mul_assoc, mul_zero, succ_ne_zero, two_eq_succ_one, add_assoc, mul_succ, le_trans |
+| group.1 | 곱했다가 되돌리기 | 4 | 4 | mul_assoc, mul_inv, mul_one |
+| group.2 | 앞에서 되돌리기 | 4 | 4 | mul_assoc, inv_mul, one_mul |
+| group.3 | 앞에서 지우기 | 5 | 5 | inv_mul_cancel_left |
+| group.4 | 뒤에서 지우기 | 5 | 5 | mul_inv_cancel_right |
+| group.5 | 1은 하나뿐 | 3 | 3 | mul_left_cancel, mul_one |
+| group.6 | 역원은 하나뿐 | 4 | 4 | mul_left_cancel, mul_inv |
+| group.7 | 역원의 역원 | 3 | 3 | inv_unique, inv_mul |
+| group.8 | 1의 역원 | 3 | 3 | inv_unique, one_mul |
+| group.9 | 양말과 신발 | 7 | 7 | inv_unique, mul_assoc, mul_inv, one_mul |
+| group.10 | 한쪽이면 반대쪽도 | 4 | 4 | inv_unique, inv_mul |
+| group.11 | 역원이 같으면 같다 | 4 | 4 | inv_inv |
+| group.12 | 방정식 풀기 | 5 | 5 | mul_assoc, mul_inv, one_mul |
+| group.13 | 연습: 켤레의 곱 | 6 | 6 | mul_assoc, inv_mul_cancel_left |
+| group.14 | 연습: 바꿔도 되는 둘의 제곱 | 6 | 6 | mul_assoc |
+| group.15 | 보스: 모두가 제 역원이면 | 11 | 11 | inv_unique, mul_inv_rev |
+| group.c1 | 도전: 제곱이 갈리면 | 8 | 8 | mul_right_cancel, mul_assoc, mul_left_cancel |
+| group.c2 | 도전: 켤레가 1이면 | 4 | 4 | one_unique, mul_right_cancel, mul_inv |
+| hom.1 | 곱을 곱으로 | 3 | 3 | map_mul |
+| hom.2 | 제곱해도 그대로면 | 2 | 2 | one_unique |
+| hom.3 | 1은 1로 | 4 | 4 | eq_one_of_mul_self, map_mul, one_mul |
+| hom.4 | 역원은 역원으로 | 5 | 5 | inv_unique, map_mul, mul_inv, map_one |
+| hom.5 | 연습: 켤레의 닮은 꼴 | 4 | 4 | map_mul, map_inv |
+| hom.6 | 1로 가는 둘의 곱 | 5 | 5 | map_mul, one_mul |
+| hom.7 | 1로 가는 수의 역원 | 4 | 4 | map_inv, inv_one |
+| hom.8 | 1로 가는 수의 켤레 | 8 | 8 | map_mul, mul_one, mul_inv, map_one |
+| hom.9 | 연습: 1로 가는 수를 곱해도 | 4 | 4 | map_mul, mul_one |
+| hom.10 | 같은 곳으로 간 둘 | 5 | 5 | map_mul, map_inv, inv_mul |
+| hom.11 | a⁻¹ * b가 1로 가면 | 5 | 5 | inv_inv, inv_unique, map_inv, map_mul |
+| hom.12 | 바꿔도 되는 사이는 옮겨도 | 4 | 4 | map_mul |
+| hom.13 | 연습: 제자리인 수 | 3 | 3 | map_inv |
+| hom.14 | f의 값으로 나오는 수 | 5 | 5 | map_mul |
+| hom.15 | 연습: f의 값의 역원 | 4 | 4 | map_inv |
+| hom.16 | 보스: 뭉개지 않는 f | 5 | 5 | inv_inv, inv_unique, ker_of_map_eq |
+| hom.c1 | 도전: 뭉개지 않으면 | 3 | 3 | map_one |
+| hom.c2 | 도전: 두 번 해도 같은 f | 6 | 6 | map_mul, inv_mul, map_one |
+| hom.c3 | 도전: 뒤집기가 닮은 꼴이면 | 8 | 8 | inv_inj, mul_inv_rev, map_mul |
+| commute.1 | 1은 누구와도 | 3 | 3 | mul_one, one_mul |
+| commute.2 | 제 역원과도 | 3 | 3 | mul_inv, inv_mul |
+| commute.3 | 양말 먼저 벗어도 | 3 | 3 | mul_inv_rev |
+| commute.4 | 역원끼리도 바꾼다 | 4 | 4 | mul_inv_rev |
+| commute.5 | 한쪽만 뒤집어도 | 6 | 6 | mul_inv_cancel_right, mul_assoc, inv_mul_cancel_left |
+| commute.6 | 곱과도 바꾼다 | 6 | 6 | mul_assoc |
+| commute.7 | 켤레가 제자리 | 3 | 3 | mul_inv_cancel_right |
+| commute.8 | 제자리면 바꿔도 된다 | 5 | 5 | mul_assoc, inv_mul, mul_one |
+| commute.9 | 교환자가 1이면 | 4 | 4 | comm_of_conj_eq, inv_inj, inv_unique |
+| commute.10 | 연습: 바꿔도 되면 교환자는 1 | 4 | 4 | mul_inv_cancel_right, mul_inv |
+| commute.11 | 켤레의 역원 | 5 | 5 | mul_inv_rev, inv_inv, mul_assoc |
+| commute.12 | 연습: 켤레 되돌리기 | 7 | 7 | mul_assoc, inv_mul_cancel_left, inv_mul, mul_one |
+| commute.13 | 모두와 바꾸는 수 | 6 | 6 | mul_assoc |
+| commute.14 | 보스: 아무렇게나 벗어도 되면 | 7 | 7 | inv_inj, mul_inv_rev, mul_inv_cancel_right, mul_inv |
+| commute.c1 | 도전: 건너면 뒤집히는 사이 | 8 | 8 | inv_mul_cancel_left, mul_assoc, inv_mul, mul_one |
+| commute.c2 | 도전: 엇갈려 곱해도 같다면 | 6 | 6 | one_unique, one_mul, mul_one |
+| plus.1 | 0을 앞에 더해도 | 3 | 3 | add_comm, add_zero |
+| plus.2 | 반대수를 앞에 더해도 | 3 | 3 | add_comm, add_neg |
+| plus.3 | 더했다가 되돌리기 | 4 | 4 | add_assoc, add_neg, add_zero |
+| plus.4 | 앞에서 되돌리기 | 4 | 4 | add_assoc, neg_add, zero_add |
+| plus.5 | 앞에서 지우기 | 5 | 5 | neg_add_cancel_left |
+| plus.6 | 뒤에서 지우기 | 4 | 4 | add_left_cancel, add_comm |
+| plus.7 | 반대수는 하나뿐 | 4 | 4 | add_left_cancel, add_neg |
+| plus.8 | 반대수의 반대수 | 3 | 3 | neg_unique, neg_add |
+| plus.9 | 0의 반대수 | 3 | 3 | neg_unique, add_zero |
+| plus.10 | 반대수가 같으면 같다 | 4 | 4 | neg_neg |
+| plus.11 | 합의 반대수 | 8 | 8 | neg_unique, add_comm, add_assoc, add_neg, zero_add |
+| plus.12 | 빼기 | 3 | 3 | sub_def, add_neg |
+| plus.13 | 뺐다가 더하기 | 5 | 5 | sub_def, add_assoc, neg_add, add_zero |
+| plus.14 | 연습: 더했다가 빼기 | 3 | 3 | sub_def, add_neg_cancel_right |
+| plus.15 | 빼서 0이면 같다 | 4 | 4 | neg_inj, neg_unique, sub_def |
+| plus.16 | 방정식 풀기 | 4 | 4 | add_comm, sub_add_cancel |
+| plus.17 | 거꾸로 빼기 | 6 | 6 | sub_def, neg_add_distrib, neg_neg, add_comm |
+| plus.18 | 보스: 징검다리 | 6 | 6 | sub_def, add_assoc, neg_add_cancel_left |
+| plus.c1 | 도전: 더해도 그대로면 | 3 | 3 | add_right_cancel, zero_add |
+| plus.c2 | 도전: 뺀 것을 빼면 | 7 | 7 | sub_def, neg_add_distrib, neg_neg, add_assoc |
+| plus.c3 | 도전: 옮겨 적기 | 3 | 3 | sub_add_cancel |
+| ring.1 | 두 배 | 3 | 3 | add_mul, one_mul |
+| ring.2 | 하나 더 곱하기 | 3 | 3 | mul_add, mul_one |
+| ring.3 | 더해도 그대로면 | 3 | 3 | add_left_cancel, add_zero |
+| ring.4 | 0을 곱하면 | 4 | 4 | eq_zero_of_add_self, mul_add, add_zero |
+| ring.5 | 0에 곱해도 | 4 | 4 | eq_zero_of_add_self, add_mul, add_zero |
+| ring.6 | 더해서 0이면 반대수 | 3 | 3 | neg_unique |
+| ring.7 | 반대수를 곱하면 | 5 | 5 | eq_neg_of_add_eq_zero, mul_add, add_neg, mul_zero |
+| ring.8 | 반대수에 곱하면 | 5 | 5 | eq_neg_of_add_eq_zero, add_mul, add_neg, zero_mul |
+| ring.9 | 음수 곱하기 음수 | 4 | 4 | neg_mul, mul_neg, neg_neg |
+| ring.10 | 연습: -1을 곱하면 | 3 | 3 | mul_neg, mul_one |
+| ring.11 | 연습: -1 곱하기 -1 | 3 | 3 | neg_mul_neg, mul_one |
+| ring.12 | 빼기에 나눠 주기 | 5 | 5 | sub_def, mul_add, mul_neg |
+| ring.13 | 앞의 빼기에도 | 5 | 5 | sub_def, add_mul, neg_mul |
+| ring.14 | 넷으로 펴기 | 4 | 4 | add_mul, mul_add |
+| ring.15 | 연습: 하나 큰 수의 제곱 | 5 | 5 | add_mul, mul_add, mul_one, one_mul |
+| ring.16 | 제곱이 0인 수 | 8 | 8 | mul_sub, mul_one, add_mul, one_mul, add_zero, add_sub_cancel |
+| ring.17 | 보스: 제곱해도 그대로인 환 | 6 | 6 | eq_zero_of_add_self, mul_add, add_mul |
+| ring.c1 | 도전: 같은 것을 빼고 곱하면 | 3 | 3 | sub_self, mul_zero |
+| ring.c2 | 도전: 그대로인 수의 짝 | 10 | 10 | mul_sub, mul_one, sub_mul, one_mul, sub_self, sub_def, neg_zero, add_zero |
+| expand.1 | 앞의 둘을 바꾸기 | 4 | 4 | mul_assoc, mul_comm |
+| expand.2 | 연습: 셋을 뒤집기 | 4 | 4 | mul_comm, mul_assoc |
+| expand.3 | 곱의 제곱 | 4 | 4 | mul_assoc, mul_left_comm |
+| expand.4 | 역수는 하나뿐 | 7 | 7 | mul_one, mul_assoc, mul_comm, one_mul |
+| expand.5 | 역수가 있으면 | 7 | 7 | one_mul, mul_comm, mul_assoc, mul_zero |
+| expand.6 | 연습: 역수끼리의 곱 | 6 | 6 | mul_assoc, mul_left_comm, mul_one |
+| expand.7 | 합과 차의 곱 | 6 | 6 | add_mul, mul_sub, mul_comm, sub_add_sub |
+| expand.8 | 연습: 제곱이 같으면 | 4 | 4 | add_mul_sub, sub_self |
+| expand.9 | 연습: 1을 뺀 제곱 | 3 | 3 | add_mul_sub, mul_one |
+| expand.10 | 같은 것 둘 | 2 | 2 | mul_comm |
+| expand.11 | 보스: 완전제곱 | 8 | 8 | add_mul, mul_add, mul_comm, add_assoc |
+| expand.c1 | 도전: 바꿔도 되는 닮은 수 | 4 | 4 | mul_mul_self |
+| expand.c2 | 도전: 차의 제곱에서 | 7 | 7 | mul_comm, add_mul_sub, sub_def, neg_zero, add_zero |
+| and.1 | 둘 가운데 왼쪽 | 2 | 2 |  |
+| and.2 | 둘 가운데 오른쪽 | 2 | 2 |  |
+| and.3 | 둘을 묶기 | 3 | 3 |  |
+| and.4 | 순서 바꾸기 | 4 | 4 |  |
+| and.5 | 셋 가운데 가운데 | 3 | 3 |  |
+| and.6 | 괄호 옮기기 | 7 | 7 |  |
+| and.7 | 한쪽만 건너기 | 5 | 5 |  |
+| and.8 | 둘을 받는 화살표 | 3 | 3 |  |
+| and.9 | 묶어서 받는 화살표 | 4 | 4 |  |
+| and.10 | 풀어서 받는 화살표 | 4 | 4 |  |
+| and.11 | 연습: 같은 것 둘 | 3 | 3 |  |
+| and.12 | 연습: 둘 다 건너기 | 6 | 6 |  |
+| and.13 | 그리고 그때만 | 3 | 3 |  |
+| and.14 | 거꾸로 가는 화살표 | 3 | 3 |  |
+| and.15 | 보스: 순서를 가리지 않는다 | 7 | 7 | and_swap |
+| and.c1 | 도전: 셋을 거꾸로 | 7 | 7 |  |
+| and.c2 | 도전: 그때만을 뒤집기 | 4 | 4 |  |
+| or.1 | 왼쪽을 고른다 | 2 | 2 |  |
+| or.2 | 오른쪽을 고른다 | 2 | 2 |  |
+| or.3 | 두 갈래 길 | 5 | 5 |  |
+| or.4 | 순서 바꾸기 | 5 | 5 |  |
+| or.5 | 연습: 같은 것 둘 | 3 | 3 |  |
+| or.6 | 둘 다면 하나는 | 3 | 3 |  |
+| or.7 | 괄호 옮기기 | 10 | 10 |  |
+| or.8 | 한쪽만 건너기 | 6 | 6 |  |
+| or.9 | 나눠 주기 | 10 | 10 |  |
+| or.10 | 묶기 | 11 | 11 |  |
+| or.11 | 또는을 받는 화살표 | 4 | 4 |  |
+| or.12 | 화살표 둘로 | 9 | 9 |  |
+| or.13 | 보스: 또는을 나눠 주기 | 12 | 12 |  |
+| or.c1 | 도전: 거꾸로 묶기 | 11 | 11 |  |
+| or.c2 | 도전: 순서를 가리지 않는다 | 7 | 7 | or_swap |
+| not.1 | 아니다는 화살표 | 2 | 2 |  |
+| not.2 | 말이 안 되면 무엇이든 | 2 | 2 |  |
+| not.3 | 아니다 만들기 | 4 | 4 |  |
+| not.4 | 아닌 것이 아니다 | 3 | 3 |  |
+| not.5 | 세 겹은 한 겹 | 4 | 4 | not_not_in |
+| not.6 | 둘 다일 수는 없다 | 4 | 4 |  |
+| not.7 | 또는이 아니면 | 4 | 4 |  |
+| not.8 | 또는의 아니다 | 9 | 9 |  |
+| not.9 | 둘 다 아니면 | 7 | 7 |  |
+| not.10 | 갈래 하나 지우기 | 4 | 4 |  |
+| not.11 | 아니거나 맞거나 | 5 | 5 |  |
+| not.12 | 그리고의 아니다 | 7 | 7 |  |
+| not.13 | 보스: 아닐 수는 없다 | 7 | 7 |  |
+| not.c1 | 도전: 제 발을 거는 화살표 | 4 | 4 |  |
+| not.c2 | 도전: 화살표가 아니면 | 4 | 4 |  |
+| set.1 | 둘 다에 있는 원소 | 2 | 2 |  |
+| set.2 | 둘 다에 넣기 | 3 | 3 |  |
+| set.3 | 어느 한쪽에 | 2 | 2 |  |
+| set.4 | 합집합 뒤집기 | 5 | 5 |  |
+| set.5 | 밖에 있는 원소 | 2 | 2 |  |
+| set.6 | 여집합에 넣기 | 4 | 4 |  |
+| set.7 | 부분집합 | 4 | 4 |  |
+| set.8 | 부분집합 쓰기 | 2 | 2 |  |
+| set.9 | 이어지는 부분집합 | 5 | 5 |  |
+| set.10 | 합쳐서 넓히기 | 4 | 4 |  |
+| set.11 | 교집합 뒤집기 | 6 | 6 |  |
+| set.12 | 같은 집합 | 3 | 3 | subset_antisymm, inter_swap |
+| set.13 | 합집합 밖 | 11 | 11 |  |
+| set.14 | 둘 다의 밖 | 9 | 9 |  |
+| set.15 | 나눠 주기 | 12 | 12 |  |
+| set.16 | 보스: 나눠 주는 등식 | 15 | 15 | subset_antisymm, inter_union_sub |
+| set.c1 | 도전: 밖과 안을 뒤집기 | 6 | 6 |  |
+| set.c2 | 도전: 겹치는 부분이 전부 | 8 | 8 | subset_antisymm, inter_subset_left |
+| em.1 | 둘 중 하나 | 6 | 6 | em |
+| em.2 | 두 겹 지우기 | 5 | 5 | em |
+| em.3 | 거꾸로 증명하기 | 5 | 5 | not_not_out |
+| em.4 | 연습: 아니라고 치면 | 5 | 5 | not_not_out |
+| em.5 | 대우를 되돌리기 | 7 | 7 | em |
+| em.6 | 화살표는 또는 | 7 | 7 | em |
+| em.7 | 연습: 아니면 저쪽 | 7 | 7 | em |
+| em.8 | 드모르간의 남은 쪽 | 10 | 10 | em |
+| em.9 | 화살표가 아니면 | 11 | 11 | not_not_out |
+| em.10 | 보스: 드모르간 | 12 | 12 | not_and_split |
+| em.c1 | 도전: 돌아오는 화살표 | 7 | 7 | em |
+| em.c2 | 도전: 어느 한쪽은 간다 | 9 | 9 | em |
+
+Game `rfl` guards (each must fail):
+
+- `∀ (a : MyNat), a + 0 = a` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a : MyNat), 0 + a = a` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a b : MyNat), a + succ b = succ (a + b)` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `(1 : MyNat) = succ 0` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `(2 : MyNat) = succ 1` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `succ (succ 0) = succ 1` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `(1 : MyNat) + 1 = 2` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `(2 : MyNat) + 2 = 4` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a : MyNat), a * 0 = 0` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a b : MyNat), a * succ b = a * b + a` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a : MyNat), a * 1 = a` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `(2 : MyNat) * 2 = 4` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a : MyNat), a ^ 0 = 1` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a b : MyNat), a ^ succ b = a ^ b * a` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a : MyNat), a ^ 1 = a` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `(2 : MyNat) ^ 2 = 4` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a : MyNat), a - 0 = a` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a b : MyNat), a - succ b = a - b - 1` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a : MyNat), succ a - 1 = a` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `(0 : MyNat) - 1 = 0` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `(3 : MyNat) - 1 = 2` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a : MyNat), a - a = 0` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a : MyNat), a ≤ a` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a b : MyNat), a ≤ a + b` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a b c : Grp.G), a * b * c = a * (b * c)` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a : Grp.G), 1 * a = a` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a : Grp.G), a * 1 = a` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a : Grp.G), a⁻¹ * a = 1` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a : Grp.G), a * a⁻¹ = 1` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a b : Grp.G), a * b = b * a` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`
+- `∀ (a b : Grp.G), a = b` is rejected by `rfl`, `with_reducible rfl`, `exact rfl`, `decide`

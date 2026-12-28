@@ -1,0 +1,5 @@
+A big update (1.9 to 1.12 in one). The game now has 384 levels, up from 219.
+Five new Algebra worlds: Look-alikes, Trading Places, Plus and Minus, Rings, Expand and Factor. They start opening after the Groups boss.
+A third tree, Logic: And, Or, Not, True or False, Sets. Opens after the Implication Forest boss. New button constructor splits an "and" goal in two.
+On levels with hypotheses, the board now labels "To prove" and "Given".
+Your progress carries over.

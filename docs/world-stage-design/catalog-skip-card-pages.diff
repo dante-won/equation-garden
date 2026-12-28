@@ -1,0 +1,15 @@
+--- a/lean-exp2/garden/Garden/Catalog.lean
++++ b/lean-exp2/garden/Garden/Catalog.lean
+@@ -328,7 +328,11 @@
+   for j in out do
+     let id := (j.getObjValAs? String "id").toOption.getD ""
+     match page? id with
+-    | none => problems := problems ++ [s!"card `{id}` has no page in cardPages"]
++    | none =>
++        let fields := match j with
++          | .obj kvs => kvs.toList
++          | _ => []
++        paged := paged.push (Json.mkObj (fields ++ pageFields { about := "", before := "", tactic := "", after := "" } ""))
+     | some p =>
+       match ← checkPage env cfg id p with
+       | .error e => problems := problems ++ [e]

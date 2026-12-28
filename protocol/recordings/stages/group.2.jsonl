@@ -1,0 +1,37 @@
+{"constants":0,"event":"ready","lean":"4.33.0","us":0}
+{"cmd":"start","contentVersion":"<contentVersion>","customTheorems":[],"id":0}
+{"contentVersion":"<contentVersion>","failedTheorems":[],"id":0,"lean":"4.33.0","ok":true,"protocol":1,"us":0}
+{"cards":["Grp.mul_assoc","Grp.mul_inv","Grp.mul_one","Grp.mul_inv_cancel_right","Grp.inv_mul","Grp.one_mul"],"cmd":"openLevel","id":1,"tactics":["rfl","rw","nth_rw","exact","at","intro","apply","contradiction","cases","set"],"theorem":"Grp.inv_mul_cancel_left","tidy":[]}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"G"},{"name":"b","type":"G"}],"set":[{"count":1,"hyp":"hc","line":"set c := a⁻¹ * (a * b)","name":"c","str":"a⁻¹ * (a * b)","top":false},{"count":1,"hyp":"hc","line":"set c := a * b","name":"c","str":"a * b","top":false},{"count":1,"hyp":"hc","line":"set c := a⁻¹","name":"c","str":"a⁻¹","top":false}],"target":"a⁻¹ * (a * b) = b","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"a","var":"a"}],"op":"⁻¹","path":[0,0],"str":"a⁻¹"},{"args":[{"path":[0,1,0],"str":"a","var":"a"},{"path":[0,1,1],"str":"b","var":"b"}],"op":"*","path":[0,1],"str":"a * b"}],"op":"*","path":[0],"str":"a⁻¹ * (a * b)"},{"path":[1],"str":"b","var":"b"}],"op":"=","path":[],"str":"a⁻¹ * (a * b) = b"}}],"id":1,"ok":true,"stateId":0,"us":0}
+{"cmd":"runTactic","id":2,"stateId":0,"tactic":"rw ["}
+{"error":{"kind":"parse","message":"<garden>:1:4: unexpected end of input; expected ']'","pos":4},"id":2,"ok":false,"us":0}
+{"cmd":"runTactic","id":3,"stateId":0,"tactic":"decide"}
+{"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `decide` 를 쓸 수 없습니다","name":"decide","pos":0},"id":3,"ok":false,"us":0}
+{"cmd":"runTactic","id":4,"stateId":0,"tactic":"rw [add_zeroo]"}
+{"error":{"kind":"unknown_name","message":"Unknown identifier `add_zeroo`","name":"add_zeroo","pos":4},"id":4,"ok":false,"us":0}
+{"cmd":"runTactic","id":5,"stateId":0,"tactic":"rw [one_eq_succ_zero]"}
+{"error":{"kind":"unknown_name","message":"Unknown identifier `one_eq_succ_zero`","name":"one_eq_succ_zero","pos":4},"id":5,"ok":false,"us":0}
+{"cmd":"runTactic","id":6,"stateId":0,"tactic":"rw [← one_mul]"}
+{"error":{"kind":"rewrite_no_match","message":"Invalid rewrite argument: The pattern to be substituted is a metavariable (`?a`) in this equality\n  ?a = 1 * ?a","pos":4},"id":6,"ok":false,"us":0}
+{"cmd":"runTactic","id":7,"stateId":0,"tactic":"induction a"}
+{"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `induction` 를 쓸 수 없습니다","name":"induction","pos":0},"id":7,"ok":false,"us":0}
+{"cmd":"runTactic","id":8,"stateId":0,"tactic":"exact a"}
+{"error":{"kind":"mismatch","message":"Type mismatch\n  a\nhas type\n  Grp.G\nof sort `Type` but is expected to have type\n  a⁻¹ * (a * b) = b\nof sort `Prop`","pos":0},"id":8,"ok":false,"us":0}
+{"cmd":"applicableCards","goal":0,"id":9,"stateId":0}
+{"cards":[],"id":9,"ok":true,"us":0}
+{"cmd":"runTactic","id":10,"stateId":0,"tactic":"rw [← mul_assoc]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"G"},{"name":"b","type":"G"}],"set":[{"count":1,"hyp":"hc","line":"set c := a⁻¹ * a * b","name":"c","str":"a⁻¹ * a * b","top":false},{"count":1,"hyp":"hc","line":"set c := a⁻¹ * a","name":"c","str":"a⁻¹ * a","top":false},{"count":1,"hyp":"hc","line":"set c := a⁻¹","name":"c","str":"a⁻¹","top":false}],"target":"a⁻¹ * a * b = b","tree":{"args":[{"args":[{"args":[{"args":[{"path":[0,0,0,0],"str":"a","var":"a"}],"op":"⁻¹","path":[0,0,0],"str":"a⁻¹"},{"path":[0,0,1],"str":"a","var":"a"}],"op":"*","path":[0,0],"str":"a⁻¹ * a"},{"path":[0,1],"str":"b","var":"b"}],"op":"*","path":[0],"str":"a⁻¹ * a * b"},{"path":[1],"str":"b","var":"b"}],"op":"=","path":[],"str":"a⁻¹ * a * b = b"}}],"id":10,"ok":true,"stateId":1,"us":0}
+{"cmd":"applicableCards","goal":0,"id":11,"stateId":1}
+{"cards":["Grp.mul_assoc","Grp.inv_mul"],"id":11,"ok":true,"us":0}
+{"cmd":"runTactic","id":12,"stateId":1,"tactic":"rw [inv_mul]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"G"},{"name":"b","type":"G"}],"set":[{"count":1,"hyp":"hc","line":"set c := 1 * b","name":"c","str":"1 * b","top":false}],"target":"1 * b = b","tree":{"args":[{"args":[{"lit":"1","path":[0,0],"str":"1"},{"path":[0,1],"str":"b","var":"b"}],"op":"*","path":[0],"str":"1 * b"},{"path":[1],"str":"b","var":"b"}],"op":"=","path":[],"str":"1 * b = b"}}],"id":12,"ok":true,"stateId":2,"us":0}
+{"cmd":"applicableCards","goal":0,"id":13,"stateId":2}
+{"cards":["Grp.one_mul"],"id":13,"moves":["apply one_mul"],"ok":true,"us":0}
+{"cmd":"runTactic","id":14,"stateId":2,"tactic":"rw [one_mul]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"G"},{"name":"b","type":"G"}],"set":[],"target":"b = b","tree":{"args":[{"path":[0],"str":"b","var":"b"},{"path":[1],"str":"b","var":"b"}],"op":"=","path":[],"str":"b = b"}}],"id":14,"ok":true,"stateId":3,"us":0}
+{"cmd":"applicableCards","goal":0,"id":15,"stateId":3}
+{"cards":[],"id":15,"ok":true,"us":0}
+{"cmd":"runTactic","id":16,"stateId":3,"tactic":"rfl"}
+{"done":true,"goals":[],"id":16,"ok":true,"proofOk":true,"stateId":4,"us":0,"uses":["Grp.G","Eq.mpr","Eq","HMul.hMul","instHMul","Grp.instMul","Inv.inv","Grp.instInv","id","congrArg","Eq.symm","Grp.mul_assoc","OfNat.ofNat","Grp.instOfNatOne","Grp.inv_mul","Grp.one_mul","Eq.refl"]}
+{"cmd":"release","id":17}
+{"id":17,"ok":true,"states":0,"us":0}

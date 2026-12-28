@@ -1,0 +1,77 @@
+diff --git a/lean-exp2/garden/Garden/Content.lean b/lean-exp2/garden/Garden/Content.lean
+index af29e0c..7fd1a72 100644
+--- a/lean-exp2/garden/Garden/Content.lean
++++ b/lean-exp2/garden/Garden/Content.lean
+@@ -11,6 +11,10 @@ public import Garden.World.Cancel
+ public import Garden.World.Inequality
+ public import Garden.World.Integer
+ public import Garden.World.Canopy
++public import Garden.Spike.Hard
++public import Garden.Spike.Deriv
++public import Garden.Spike.Limit
++public import Garden.Spike.Dim
+ 
+ /-!
+ # Garden.Content
+diff --git a/lean-exp2/garden/Garden/Server.lean b/lean-exp2/garden/Garden/Server.lean
+index 9b9f43d..f1dd8ec 100644
+--- a/lean-exp2/garden/Garden/Server.lean
++++ b/lean-exp2/garden/Garden/Server.lean
+@@ -111,7 +111,7 @@ def coreContext (input : String) (tk : IO.CancelToken) (heartbeats : Nat) : IO C
+     fileMap := FileMap.ofString input
+     options := (Elab.async.set {} false).setBool `pp.fieldNotation.generalized false
+     -- Cards are written without their namespace: `add_zero`, `«내_덧셈_마법»`.
+-    openDecls := [OpenDecl.simple `MyNat [], OpenDecl.simple `Garden.Custom []]
++    openDecls := [OpenDecl.simple `Dom [], OpenDecl.explicit `succ `MyNat.succ, OpenDecl.simple `Garden.Custom []]
+     initHeartbeats := ← IO.getNumHeartbeats
+     maxHeartbeats := heartbeats * 1000
+     cancelTk? := some tk
+diff --git a/lean-exp2/garden/Garden/Server/Rules.lean b/lean-exp2/garden/Garden/Server/Rules.lean
+index 822e848..793615b 100644
+--- a/lean-exp2/garden/Garden/Server/Rules.lean
++++ b/lean-exp2/garden/Garden/Server/Rules.lean
+@@ -43,7 +43,10 @@ def baseConstants : List Name := [
+   -- "this or that": the statements of the inequality world
+   ``Or,
+   -- what the statements of the forest are written with: `a ≠ b` is `a = b → False`
+-  ``Ne, ``Not, ``False]
++  ``Ne, ``Not, ``False,
++  -- spike: notation of the new domains
++  ``HSMul.hSMul, ``instHSMul, ``SMul.smul, ``Neg.neg, ``HSub.hSub, ``instHSub, ``Sub.sub, ``HDiv.hDiv, ``instHDiv, ``Div.div,
++  ``Union.union, ``Inter.inter, ``EmptyCollection.emptyCollection, ``HasSubset.Subset, ``LT.lt, ``Max.max, ``Iff, ``And]
+ 
+ /-- Constants a tactic card brings with it. -/
+ def tacticConstants : String → List Name
+@@ -371,6 +374,8 @@ def postCheck (rules : Rules) (root : MVarId) : MetaM (Option Failure) := do
+   if used.contains ``sorryAx then return none
+   for c in used do
+     if baseConstants.contains c || owned.contains c || fromTactics.contains c then continue
++    -- spike: types, operations and instances of a domain are not cards
++    if isGameConstant env c && !(match env.find? c with | some (.thmInfo _) => true | _ => false) then continue
+     let message :=
+       if isGameConstant env c then s!"`{shortName c}` 카드를 아직 가지고 있지 않습니다"
+       else s!"증명에 게임 밖의 `{c}` 이(가) 들어갔습니다"
+diff --git a/lean-exp2/garden/Garden/Tactic.lean b/lean-exp2/garden/Garden/Tactic.lean
+index 917da12..048b1d5 100644
+--- a/lean-exp2/garden/Garden/Tactic.lean
++++ b/lean-exp2/garden/Garden/Tactic.lean
+@@ -29,7 +29,7 @@ move of the game. `a ≠ b` is read as `a = b → False`. -/
+ meta def evalApplyAt (c : Syntax) (h : Syntax) : TacticM Unit := withMainContext do
+   let hFVar ← getFVarId h
+   let hType ← instantiateMVars (← hFVar.getType)
+-  let cExpr ← elabTerm c none
++  let cExpr ← elabTerm c none (mayPostpone := true)
+   let cType ← inferType cExpr
+   let rec go (e ty : Expr) (fuel : Nat) : TacticM Expr := do
+     match fuel with
+@@ -46,7 +46,9 @@ meta def evalApplyAt (c : Syntax) (h : Syntax) : TacticM Unit := withMainContext
+           let m ← mkFreshExprMVar d
+           go (mkApp e m) (b.instantiate1 m) fuel
+       | _ => throwError "화살표가 아닙니다: {c} 에는 가정을 넣을 입구가 없습니다"
+-  let pf ← instantiateMVars (← go cExpr cType 16)
++  let pf ← go cExpr cType 16
++  Term.synthesizeSyntheticMVarsNoPostponing
++  let pf ← instantiateMVars pf
+   let pfType ← instantiateMVars (← inferType pf)
+   if pf.hasExprMVar then
+     throwError "{c} 의 수를 {h} 의 모양만으로는 정할 수 없습니다"

@@ -1,0 +1,148 @@
+{
+ "shipped today (Garden worlds + Init pieces)": {
+  ".olean": 8380512,
+  ".ir.sig": 3344,
+  ".ir": 2813448,
+  "all": 11197304,
+  "modules": 19
+ },
+ "spike modules": {
+  "Garden.Spike.Algebra": {
+   ".olean": 101224,
+   ".ir.sig": 176,
+   ".ir": 5896
+  },
+  "Garden.Spike.Matrix": {
+   ".olean": 46936,
+   ".ir.sig": 176,
+   ".ir": 1456
+  },
+  "Garden.Spike.VecSpace": {
+   ".olean": 20400,
+   ".ir.sig": 176,
+   ".ir": 1456
+  },
+  "Garden.Spike.LinMap": {
+   ".olean": 63256,
+   ".ir.sig": 176,
+   ".ir": 22760
+  },
+  "Garden.Spike.Prob": {
+   ".olean": 69280,
+   ".ir.sig": 176,
+   ".ir": 19208
+  },
+  "Garden.Spike.Hard": {
+   ".olean": 11640,
+   ".ir.sig": 176,
+   ".ir": 1664
+  },
+  "Garden.Spike.Deriv": {
+   ".olean": 54632,
+   ".ir.sig": 176,
+   ".ir": 21312
+  },
+  "Garden.Spike.Limit": {
+   ".olean": 44320,
+   ".ir.sig": 176,
+   ".ir": 4784
+  },
+  "Garden.Spike.Dim": {
+   ".olean": 18984,
+   ".ir.sig": 176,
+   ".ir": 1456
+  }
+ },
+ "spike total": {
+  ".olean": 430672,
+  ".ir.sig": 1584,
+  ".ir": 79992,
+  "all": 512248,
+  "modules": 9
+ },
+ "existing world modules": {
+  "Garden.Game": {
+   ".olean": 250968,
+   ".ir.sig": 176,
+   ".ir": 104896
+  },
+  "Garden.World.Intro": {
+   ".olean": 11704,
+   ".ir.sig": 176,
+   ".ir": 29096
+  },
+  "Garden.World.Seed": {
+   ".olean": 10608,
+   ".ir.sig": 176,
+   ".ir": 30904
+  },
+  "Garden.World.Addition": {
+   ".olean": 21504,
+   ".ir.sig": 176,
+   ".ir": 87256
+  },
+  "Garden.World.Multiplication": {
+   ".olean": 25624,
+   ".ir.sig": 176,
+   ".ir": 103136
+  },
+  "Garden.World.Power": {
+   ".olean": 29632,
+   ".ir.sig": 176,
+   ".ir": 110120
+  },
+  "Garden.World.Implication": {
+   ".olean": 25736,
+   ".ir.sig": 176,
+   ".ir": 93424
+  },
+  "Garden.World.Cancel": {
+   ".olean": 22568,
+   ".ir.sig": 176,
+   ".ir": 82896
+  },
+  "Garden.World.Inequality": {
+   ".olean": 28696,
+   ".ir.sig": 176,
+   ".ir": 111688
+  },
+  "Garden.World.Integer": {
+   ".olean": 28488,
+   ".ir.sig": 176,
+   ".ir": 101464
+  },
+  "Garden.World.Canopy": {
+   ".olean": 20624,
+   ".ir.sig": 176,
+   ".ir": 83072
+  }
+ },
+ "added by Init.Grind": {
+  ".olean": 38408896,
+  ".ir.sig": 33440,
+  ".ir": 7070152,
+  "all": 45512488,
+  "modules": 190
+ },
+ "added by Init.Grind.Ring.Basic": {
+  ".olean": 2118616,
+  ".ir.sig": 2112,
+  ".ir": 504800,
+  "all": 2625528,
+  "modules": 12
+ },
+ "added by Init.Grind.Ring.CommSolver": {
+  ".olean": 16025744,
+  ".ir.sig": 11088,
+  ".ir": 4353040,
+  "all": 20389872,
+  "modules": 63
+ },
+ "added by Init.Grind.Ordered.Ring": {
+  ".olean": 10999648,
+  ".ir.sig": 8800,
+  ".ir": 3753696,
+  "all": 14762144,
+  "modules": 50
+ }
+}

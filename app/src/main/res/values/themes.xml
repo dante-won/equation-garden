@@ -1,0 +1,7 @@
+<resources>
+    <!-- 화면은 전부 Compose(Material 3)로 그린다. 이 테마는 창이 뜨는 순간의 바탕만 정한다. -->
+    <!-- 바탕은 로딩 화면과 같은 남보라이다. 시스템 스플래시도 이 색을 쓰므로 아이콘, 로딩 화면, 정원이 끊김 없이 이어진다. -->
+    <style name="Theme.MyLean" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/garden_night</item>
+    </style>
+</resources>

@@ -1,0 +1,6 @@
+Naturals+ and Restricted mode are here.
+- Naturals+: opens once you beat every boss of the natural-number worlds. Pick any of 129 levels from a table and mix the cards you earned (✦ to ✦✦✦✦).
+- Restricted mode: beat the target move count with only the level's original cards and tactics, without Tidy or your own theorems.
+- Cards and tactics you earned now work in earlier worlds too.
+- New tactic set: give a long expression a one-letter name.
+- Hints are now three written steps.

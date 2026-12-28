@@ -1,0 +1,38 @@
+In 2022, a new proof by a Fields Medalist was checked line by line by a computer program called Lean. In 2024, an AI wrote its solutions to International Mathematical Olympiad problems in Lean. That same Lean 4 theorem prover runs inside this game, on your phone.
+
+Equation Garden turns math proofs into a card puzzle.
+
+Look at the goal on the board, then use the cards in your hand to rewrite it one step at a time. When both sides match, the proof is done. You don't need to be good at math. We start at 1 + 1 = 2 and climb slowly.
+
+■ The referee is a real proof checker
+Every move you make is checked by Lean 4, running right on your phone. Lean (often written lean4) is a theorem prover, also called a proof assistant, that mathematicians use to make sure a proof is truly correct. So every level you clear here is a real proof, not an imitation.
+
+■ The theorems you prove become your cards
+Clear a level and the theorem you just proved lands in your hand as a card, ready for the next level. You begin with a few rules like "adding 0 changes nothing" and build everything else yourself: commutativity of addition, distributivity, the laws of exponents.
+
+■ 3 trees, 26 worlds, 518 levels
+· Intro and Seed: rewriting, and the rules of numbers
+· Addition, Subtraction, Multiplication, Powers: prove familiar laws by induction
+· Implication Forest and Cancellation: "if … then …" and contradiction
+· Inequalities, Order, Minus and Order: comparing numbers and working with inequalities
+· Number Theory, Even and Odd, Treetop: divisors and multiples, even and odd numbers
+· The Algebra tree: Groups, Look-alikes, Trading Places, Plus and Minus, Rings, Expand and Factor. From inverses to expanding brackets in a ring
+· The Logic tree: And, Or, Not, True or False, Sets
+
+■ Made so beginners don't get stuck
+· The first levels point out where to tap, one step at a time.
+· New words like tactic, hypothesis and induction are explained when they first appear.
+· Stuck? There are three levels of hints. Clear a level without hints to earn a star.
+· A wrong move gets a plain-language explanation of why it doesn't work.
+
+■ When you're comfortable
+· Type tactics yourself.
+· Equip your favorite theorems in Tidy to simplify an expression in one go.
+· Hunt for shorter proofs in the challenge levels.
+
+■ Quiet and offline
+Everything runs on your phone with no internet connection. No account is needed, and your progress is stored only on your device.
+
+Available in English, 한국어, 日本語, 简体中文, Español, Deutsch, Français, Português, Русский, Bahasa Indonesia.
+
+This app includes Lean 4, an open source proof checker (lean-lang.org). Equation Garden is not affiliated with or endorsed by the Lean project.

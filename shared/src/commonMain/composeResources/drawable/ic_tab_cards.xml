@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    아래 탭: 인벤토리(손에 펼쳐 든 카드 두 장). 색은 탭 줄이 입힌다(tint).
+    폭 8.5, 높이 12.5 의 카드 둘을 15도씩 좌우로 벌렸다. 뒤 카드(왼쪽)는 앞 카드에 가려지지 않는 곳만 그린다.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M8.85,18.38L7.65,18.7A1.7,1.7 0,0 1,5.57,17.49L3.22,8.71A1.7,1.7 0,0 1,4.42,6.62L9.35,5.3A1.7,1.7 0,0 1,10.52,5.41"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M14.65,5.3L19.58,6.62A1.7,1.7 0,0 1,20.78,8.71L18.43,17.49A1.7,1.7 0,0 1,16.35,18.7L11.42,17.38A1.7,1.7 0,0 1,10.22,15.29L12.57,6.51A1.7,1.7 0,0 1,14.65,5.3Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2" />
+</vector>

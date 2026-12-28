@@ -1,0 +1,6 @@
+Perbaikan dari hasil uji main dan level baru.
+- Beri kategori (add, mul, ...) pada teorema Rumah Kaca milikmu, lalu teorema itu muncul di tab tersebut di tanganmu.
+- Tiga teorema terkenal di Bilangan Asli+: mimpi mahasiswa baru, ketaksamaan penataan ulang, dan ketaksamaan rata-rata aritmetika-geometri (☠).
+- Setelah memilih cases, mengetuk kartu hipotesis tetap mempertahankan cases.
+- Level "himpunan bagian" kini menjelaskan intro.
+- Dengarkan lagu sebelum memilihnya.

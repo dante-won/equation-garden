@@ -1,0 +1,4 @@
+Fixed a freeze, and levels can now be restarted from the map.
+- Fixed: using induction over and over made expressions grow without end, froze the app, and kept the level from opening again. A level stuck this way opens after updating.
+- A level with saved moves now offers "Continue" and "Start over" on the map.
+- With hints on, the result of a move now appears right away.

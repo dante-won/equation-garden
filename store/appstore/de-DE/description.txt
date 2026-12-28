@@ -1,0 +1,38 @@
+2022 wurde ein neuer Beweis eines Fields-Medaillen-Trägers Zeile für Zeile von einem Computerprogramm namens Lean geprüft. 2024 schrieb eine KI ihre Lösungen zu Aufgaben der Internationalen Mathematik-Olympiade in Lean. Genau dieser Beweisprüfer Lean 4 läuft in diesem Spiel, auf deinem Handy.
+
+Gleichungsgarten macht aus Mathe-Beweisen ein Kartenpuzzle.
+
+Schau dir das Ziel auf der Tafel an und schreibe es mit den Karten in deiner Hand Schritt für Schritt um. Wenn beide Seiten gleich sind, ist der Beweis fertig. Du musst nicht gut in Mathe sein. Wir fangen bei 1 + 1 = 2 an und klettern langsam höher.
+
+■ Der Schiedsrichter ist ein echter Beweisprüfer
+Jeder deiner Züge wird von Lean 4 geprüft, direkt auf deinem Handy. Lean (oft lean4 geschrieben) ist ein Theorembeweiser, auch Beweisassistent genannt, mit dem Mathematiker sicherstellen, dass ein Beweis wirklich stimmt. Jedes Level, das du hier schaffst, ist also ein echter Beweis und keine Nachahmung.
+
+■ Bewiesene Sätze werden zu deinen Karten
+Schaffst du ein Level, landet der gerade bewiesene Satz als Karte in deiner Hand, bereit für das nächste Level. Du beginnst mit ein paar Regeln wie „0 addieren ändert nichts“ und baust alles andere selbst: das Kommutativgesetz der Addition, das Distributivgesetz, die Potenzgesetze.
+
+■ 3 Bäume, 26 Welten, 518 Level
+· Einführung und Samen: Umschreiben und die Regeln der Zahlen
+· Addition, Subtraktion, Multiplikation, Potenzen: vertraute Gesetze per Induktion beweisen
+· Wald der Implikation und Kürzen: „wenn … dann …“ und Widerspruch
+· Ungleichungen, Ordnung, Minus und Ordnung: Zahlen vergleichen und mit Ungleichungen arbeiten
+· Zahlentheorie, Gerade und ungerade, Baumkrone: Teiler und Vielfache, gerade und ungerade Zahlen
+· Der Algebra-Baum: Gruppen, Doppelgänger, Platztausch, Plus und Minus, Ringe, Ausmultiplizieren und Faktorisieren. Von Inversen bis zum Ausmultiplizieren von Klammern in einem Ring
+· Der Logik-Baum: Und, Oder, Nicht, Wahr oder falsch, Mengen
+
+■ So gemacht, dass Anfänger nicht hängen bleiben
+· Die ersten Level zeigen dir Schritt für Schritt, wohin du tippen sollst.
+· Neue Wörter wie Taktik, Annahme und Induktion werden erklärt, wenn sie zum ersten Mal auftauchen.
+· Kommst du nicht weiter? Es gibt Hinweise in drei Stufen. Schaffe ein Level ohne Hinweise und verdiene einen Stern.
+· Bei einem falschen Zug wird in einfachen Worten erklärt, warum er nicht geht.
+
+■ Wenn du dich sicher fühlst
+· Tippe Taktiken selbst ein.
+· Rüste deine Lieblingssätze in Aufräumen aus und vereinfache einen Ausdruck auf einen Schlag.
+· Suche in den Herausforderungs-Leveln nach kürzeren Beweisen.
+
+■ Ruhig und offline
+Alles läuft auf deinem Handy, ohne Internetverbindung. Du brauchst kein Konto, und dein Fortschritt wird nur auf deinem Gerät gespeichert.
+
+Verfügbar auf English, 한국어, 日本語, 简体中文, Español, Deutsch, Français, Português, Русский, Bahasa Indonesia.
+
+Diese App enthält Lean 4, einen quelloffenen Beweisprüfer (lean-lang.org). Gleichungsgarten steht in keiner Verbindung zum Lean-Projekt und wird nicht von ihm unterstützt.

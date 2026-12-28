@@ -1,0 +1,6 @@
+sum.1    par  5 practice  | tidy one-shot: 0 minimal combos of 9177 (17s) | greedy-first: SOLVED in 6 | greedy-last: stuck after 12
+sum.2    par 14 theorem   | tidy one-shot: 0 minimal combos of 9177 (29s) | greedy-first: stuck after 30 | greedy-last: stuck after 30
+sum.3    par  7 practice  | tidy one-shot: 0 minimal combos of 9919 (40s) | greedy-first: stuck after 16 | greedy-last: stuck after 16
+sum.4    par 11 theorem   | tidy one-shot: 0 minimal combos of 11521 (34s) | greedy-first: stuck after 24 | greedy-last: stuck after 24
+sum.5    par 15 theorem   | tidy one-shot: 0 minimal combos of 13287 (31s) | greedy-first: stuck after 32 | greedy-last: stuck after 32
+sum.6    par  4 practice  | tidy one-shot: 0 minimal combos of 14234 (62s) | greedy-first: stuck after 10 | greedy-last: stuck after 10

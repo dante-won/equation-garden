@@ -1,0 +1,4 @@
+Corregido un bloqueo, y ahora puedes reiniciar un nivel desde el mapa.
+- Corregido: usar inducción una y otra vez hacía crecer las expresiones sin fin, bloqueaba la app y el nivel no volvía a abrirse. Un nivel atascado así se abre tras actualizar.
+- Un nivel con jugadas guardadas ofrece ahora "Continuar" y "Reiniciar" en el mapa.
+- Con las pistas activadas, el resultado de una jugada aparece al instante.

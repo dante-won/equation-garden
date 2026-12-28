@@ -1,0 +1,6 @@
+Llegan Naturales+ y el modo restringido.
+- Naturales+: se abre al vencer a todos los jefes de los mundos de números naturales. Elige entre 129 niveles de una tabla y combina tus cartas (✦ a ✦✦✦✦).
+- Modo restringido: logra el objetivo solo con las cartas y tácticas del nivel, sin «Ordenar» ni tus teoremas.
+- Tus cartas y tácticas sirven también en mundos anteriores.
+- Nueva táctica set: da un nombre de una letra a una expresión larga.
+- Las pistas son ahora tres pasos escritos.

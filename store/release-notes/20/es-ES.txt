@@ -1,0 +1,5 @@
+Naturales+ recibe su primer teorema famoso.
+- Nuevo nivel «√2 es irracional» (☠, dificultad 5): largo y difícil. Es más fácil si antes creas teoremas auxiliares en el Invernadero.
+- Al superar un nivel de Naturales+, el botón «Siguiente» te lleva al próximo nivel sin resolver.
+- La explicación de f en «Parecidos» es más clara, y las fórmulas se escriben f(ab) = f(a)f(b).
+- Cuando se acumulan muchas hipótesis, puedes deslizar la fila de destinos hacia los lados.

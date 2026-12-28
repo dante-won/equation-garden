@@ -1,0 +1,4 @@
+Ahora el invernadero también crea teoremas sobre grupos, anillos, proposiciones y conjuntos.
+En un teorema nuevo, elige el tipo de cada letra en «Tipos de letras»: número natural, grupo, anillo, proposición, conjunto o elemento. Tu teorema aparece en la mano de los niveles de ese tipo.
+Nuevas fichas de símbolos como ∈ ∩ ∪ ⁻¹ ¬ ∧. Al tocar la ficha ↔ antes de que se abra, te dice dónde se abre.
+La pestaña Cartas pone la Colección primero y deja siempre abierto el cuadro de búsqueda.

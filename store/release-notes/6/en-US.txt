@@ -1,0 +1,5 @@
+New tab, Greenhouse: write your own theorems and use them as cards. Opens once you beat the Addition boss.
+Build a statement by tapping chips or typing it. Lean tells you right away whether it makes sense and previews the card.
+Prove it on the same screen you use for levels. Once proved, it becomes a purple card in your hand.
+Using your own theorems in a level does not cost you stars.
+Your progress carries over.

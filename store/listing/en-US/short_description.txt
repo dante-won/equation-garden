@@ -1,0 +1,1 @@
+Solve real math proofs as a card puzzle, checked by the Lean 4 theorem prover.

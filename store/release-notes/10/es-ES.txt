@@ -1,0 +1,5 @@
+Una actualización para jugar más cómodo.
+La pestaña Info ahora es Ajustes. Ahí puedes activar las fórmulas compactas junto al sonido, o con el nuevo botón x² arriba de tus cartas.
+En los niveles con muchas tácticas, el botón ⊞ junto a «Escribir» las muestra todas para elegir al instante.
+Invernadero: «Ir a demostrarlo» queda siempre abajo, y las cartas recomendadas aparecen desde el principio.
+Los objetivos que apenas pasaban de una línea ahora caben en una.

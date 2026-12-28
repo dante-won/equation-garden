@@ -1,0 +1,6 @@
+Melhorias vindas dos nossos testes e novas fases.
+- Dê uma categoria (add, mul, ...) aos seus teoremas da Estufa e eles ficam nessa aba da sua mão.
+- Três teoremas famosos em Naturais+: o sonho do calouro, a desigualdade do rearranjo e a desigualdade das médias (☠).
+- Depois de escolher cases, tocar em uma carta de hipótese mantém cases.
+- A fase "subconjunto" agora explica intro.
+- Ouça uma faixa antes de escolhê-la.

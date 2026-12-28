@@ -1,0 +1,5 @@
+The game grows from 91 to 144 levels: every world gets practice levels and challenge levels with a difficulty (✦).
+New world, Treetop, mixes cards from Powers, Inequalities and Number Theory. It opens at the top of the tree once you beat those three bosses.
+Pretty math: the x² button on the board raises exponents and writes products of letters side by side, on cards too.
+Finished worlds show "New" on their lantern when levels arrive.
+Your progress carries over.

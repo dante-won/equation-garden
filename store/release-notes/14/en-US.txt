@@ -1,0 +1,5 @@
+Small fixes from playing the game.
+- Fixed slow checking of a move after reopening the app.
+- Finishing a world now shows "World complete", and the first stage of a new world shows the world's name.
+- Long hints stop at four and a half lines and scroll inside, so the board stays visible.
+- Intro stages show the guide again when you replay them.
