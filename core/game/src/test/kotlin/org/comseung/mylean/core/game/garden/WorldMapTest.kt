@@ -51,7 +51,7 @@ class WorldMapTest {
 
         val boss = mul.preview(worlds, "mul.10")!!
         assertEquals("보스 · 완전제곱", boss.title)
-        assertEquals(listOf("8수로 풀 수 있습니다", "보상 정돈 5칸", "열림 거듭제곱"), boss.facts)
+        assertEquals(listOf("8수로 풀 수 있습니다", "정돈 보상 5칸", "열림 거듭제곱"), boss.facts)
         assertFalse(boss.canStart)
         assertEquals("앞 스테이지를 먼저 깨세요", boss.action)
 
