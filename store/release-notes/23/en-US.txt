@@ -1,0 +1,7 @@
+Changes from player feedback.
+- Tap the ? next to the Restricted mode switch to read its explanation again.
+- Tap a cleared level on the map and choose "My proof" to see your solution.
+- In the Greenhouse, put an arrow in parentheses to make a theorem whose conclusion is an arrow.
+- Keep up to 100 theorems in the Greenhouse.
+- The world you picked in the garden stands out with a ring and ripples.
+- The app is now open source. Find "Source code" in Settings to open GitHub.

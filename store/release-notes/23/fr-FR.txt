@@ -1,0 +1,7 @@
+Changements issus de vos retours.
+- Touchez le ? à côté de l'interrupteur du mode restreint pour relire l'explication.
+- Touchez un niveau réussi sur la carte et choisissez « Ma preuve » pour revoir votre solution.
+- Dans la Serre, mettez une flèche entre parenthèses et elle devient la conclusion du théorème.
+- Gardez jusqu'à 100 théorèmes dans la Serre.
+- Le monde choisi dans le jardin ressort avec un anneau et des ondes.
+- L'appli est désormais open source : « Code source » dans les Réglages.

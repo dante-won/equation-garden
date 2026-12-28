@@ -1,0 +1,7 @@
+Mudanças a partir do retorno dos jogadores.
+- Toque no ? ao lado da chave do modo restrito para ler a explicação de novo.
+- Toque em uma fase concluída no mapa e escolha "Minha prova" para ver sua solução.
+- Na Estufa, ponha uma seta entre parênteses para criar um teorema cuja conclusão é uma seta.
+- Guarde até 100 teoremas na Estufa.
+- O mundo escolhido no jardim se destaca com um anel e ondas.
+- O app agora é de código aberto: "Código-fonte" nas Configurações.

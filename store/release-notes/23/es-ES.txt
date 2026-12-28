@@ -1,0 +1,7 @@
+Cambios a partir de vuestros comentarios.
+- Toca el ? junto al interruptor del modo restringido para volver a leer su explicación.
+- Toca un nivel superado en el mapa y elige «Mi demostración» para ver tu solución.
+- En el Invernadero, pon una flecha entre paréntesis y pasará a ser la conclusión del teorema.
+- Guarda hasta 100 teoremas en el Invernadero.
+- El mundo elegido en el jardín destaca con un anillo y ondas.
+- La app ya es de código abierto: «Código fuente» en Ajustes.

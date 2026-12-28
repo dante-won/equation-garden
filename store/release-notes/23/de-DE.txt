@@ -1,0 +1,7 @@
+Änderungen nach Rückmeldungen von Spielern.
+- Tippe auf das ? neben dem Schalter für den eingeschränkten Modus, um die Erklärung erneut zu lesen.
+- Tippe auf der Karte auf ein gelöstes Level und sieh mit „Mein Beweis“ deine Lösung.
+- Im Gewächshaus: Setze einen Pfeil in Klammern, dann gehört er zur Aussage des Satzes.
+- Bis zu 100 Sätze im Gewächshaus.
+- Die gewählte Welt im Garten fällt durch Ring und Wellen besser auf.
+- Die App ist jetzt Open Source: „Quellcode“ in den Einstellungen.

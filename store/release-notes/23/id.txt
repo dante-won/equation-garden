@@ -1,0 +1,7 @@
+Perubahan dari masukan pemain.
+- Ketuk ? di samping sakelar mode terbatas untuk membaca lagi penjelasannya.
+- Ketuk level yang sudah selesai di peta, lalu pilih "Buktiku" untuk melihat solusimu.
+- Di Rumah Kaca, beri tanda kurung pada panah untuk membuat teorema yang kesimpulannya berupa panah.
+- Simpan hingga 100 teorema di Rumah Kaca.
+- Dunia yang dipilih di taman kini lebih terlihat dengan cincin dan riak.
+- Aplikasi ini kini sumber terbuka: buka "Kode sumber" di Pengaturan.
