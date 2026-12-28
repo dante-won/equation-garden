@@ -225,13 +225,15 @@ internal fun StageSheet(
         if (onShowProof != null) {
             val shape = RoundedCornerShape(50)
             // 높이는 최소값이다. 기기 글자를 키우면 알약도 따라 커진다(고정 높이에서는 글자 아래쪽이 잘렸다).
+            // 위아래 여백은 두지 않는다. 한글 한 줄의 높이가 24dp 쯤이라 여백 4dp 씩으로도 알약이 제목 줄보다 1px 커져
+            // 깬 판의 시트가 그만큼 높아졌다. 글자는 가운데에 놓이므로 여백 없이도 테두리에 닿지 않는다.
             Box(
                 modifier = Modifier
                     .heightIn(min = SheetTitleRow)
                     .clip(shape)
                     .border(1.5.dp, GardenPalette.Line, shape)
                     .clickable(role = Role.Button, onClick = onShowProof)
-                    .padding(horizontal = 12.dp, vertical = 4.dp)
+                    .padding(horizontal = 12.dp)
                     .testTag("map:proof"),
                 contentAlignment = Alignment.Center,
             ) {

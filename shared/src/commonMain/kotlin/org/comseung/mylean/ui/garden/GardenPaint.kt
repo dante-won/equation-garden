@@ -154,10 +154,11 @@ internal fun DrawScope.pickRipple(frame: Frame, x: Float, y: Float, radius: Floa
         val age = since / RIPPLE_PERIOD - wave * 0.5f
         if (age < 0f) continue
         val q = age - kotlin.math.floor(age)
-        val fade = (1f - q) * (1f - q)
+        // 낮 하늘과 나뭇잎 위에서는 옅은 물결이 묻히므로, 퍼지는 동안 거의 끝까지 또렷하다가 마지막에 사라지게 한다.
+        val fade = 1f - q * q
         val r = (radius + PICK_GAP + RIPPLE_REACH * q) * frame.scale
-        drawCircle(GardenInk.Outline.copy(alpha = 0.3f * fade), r, c, style = Stroke((4.5f - 2f * q) * frame.scale))
-        drawCircle(Color.White.copy(alpha = 0.85f * fade), r, c, style = Stroke((2.5f - 1.5f * q) * frame.scale))
+        drawCircle(GardenInk.Outline.copy(alpha = 0.4f * fade), r, c, style = Stroke((5.5f - 2f * q) * frame.scale))
+        drawCircle(Color.White.copy(alpha = 0.95f * fade), r, c, style = Stroke((3f - 1.2f * q) * frame.scale))
     }
 }
 
