@@ -137,7 +137,7 @@ val iosIconDevice = tasks.register("iosIconDevice") {
 val appVersionName = Regex("""versionName = "([^"]+)"""").find(rootProject.file("app/build.gradle.kts").readText())!!.groupValues[1]
 // App Store 에 올리는 빌드 번호(CFBundleVersion). 같은 버전으로 다시 올릴 때마다 1 씩 올린다. 안드로이드의 versionCode 와는 따로 간다
 // (첫 빌드만 그 값 22 를 썼다). 한 번만 바꿔 보려면 -Pgarden.ios.buildNumber=NN.
-val appVersionCode = providers.gradleProperty("garden.ios.buildNumber").orNull ?: "23"
+val appVersionCode = providers.gradleProperty("garden.ios.buildNumber").orNull ?: "24"
 
 val simulatorApp = tasks.register<Sync>("simulatorApp") {
     val link = tasks.named<org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink>("linkDebugExecutableIosSimulatorArm64")
@@ -157,6 +157,7 @@ val simulatorApp = tasks.register<Sync>("simulatorApp") {
     doLast {
         // 화면 문구와 그림이 빠진 묶음은 켜자마자 죽는다(MissingResourceException). 테스트는 다른 길로 읽어서 이것을 잡지 못한다.
         check(app.get().asFile.resolve("compose-resources/composeResources").isDirectory) { "앱 묶음에 compose-resources 가 없음" }
+        check(app.get().asFile.resolve("gardendata/MANIFEST.json").isFile) { "앱 묶음에 gardendata 가 없음. lean-exp2/garden/tools/make_data.py 로 build/gardendata 를 만든다(iosApp/README.md)" }
         exec.exec { commandLine("codesign", "-s", "-", "--force", app.get().asFile.absolutePath) }
     }
 }
@@ -191,6 +192,7 @@ val deviceApp = tasks.register<Sync>("deviceApp") {
     fun read(vararg command: String): String = tool.exec { commandLine(*command) }.standardOutput.asText.get().trim()
     doLast {
         check(app.get().asFile.resolve("compose-resources/composeResources").isDirectory) { "앱 묶음에 compose-resources 가 없음" }
+        check(app.get().asFile.resolve("gardendata/MANIFEST.json").isFile) { "앱 묶음에 gardendata 가 없음. lean-exp2/garden/tools/make_data.py 로 build/gardendata 를 만든다(iosApp/README.md)" }
         // App Store 가 묶음에서 찾는 값들(Xcode 가 빌드할 때 적어 넣는 것). 이 Mac 의 Xcode 와 SDK 에서 읽는다.
         val sdkVersion = read("xcrun", "--sdk", "iphoneos", "--show-sdk-version")
         val sdkBuild = read("xcrun", "--sdk", "iphoneos", "--show-sdk-build-version")

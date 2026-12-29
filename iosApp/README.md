@@ -46,6 +46,12 @@ Lean 엔진에 닿는 것은 `iosApp/src/iosMain/kotlin` 에 있습니다: 엔�
 
 먼저 Lean 서버를 iOS 용으로 묶어 둡니다(`native/ios/README.md`. 한 번만 하고, Lean 쪽을 고친 뒤에 다시 합니다).
 데이터 묶음(`lean-exp2/garden/build/gardendata`)도 있어야 합니다(`tools/make_data.py`).
+저장소를 새로 받았으면 이 폴더가 없습니다. 없으면 앱 묶음을 만드는 작업이 실패합니다.
+
+```sh
+cd lean-exp2/garden
+python3 tools/make_data.py --server .lake/build/bin/garden-server --root "$(lean --print-libdir)" --root .lake/build/lib/lean --out build --worlds export/worlds.json
+```
 
 ```sh
 ./gradlew :iosApp:simulatorApp          # iosApp/build/simulator/EquationGarden.app
