@@ -285,6 +285,7 @@
     <string name="goal_false">Falso (False)</string>
     <string name="goal_tab">Objetivo %1$d</string>
     <string name="goal_tab_closed">Objetivo %1$d ✓</string>
+    <string name="goal_viewing">Solo para mirar. Tu jugada va al objetivo %1$d.</string>
     <string name="tray_raw">Escrito</string>
     <string name="tray_drop_card">Toca una carta para ponerla</string>
     <string name="tray_pick_variable">Elige una variable</string>

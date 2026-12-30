@@ -279,6 +279,7 @@
     <string name="goal_false">偽 (False)</string>
     <string name="goal_tab">ゴール %1$d</string>
     <string name="goal_tab_closed">ゴール %1$d ✓</string>
+    <string name="goal_viewing">見るだけです。手はゴール %1$d に打ちます。</string>
     <string name="tray_raw">直接入力</string>
     <string name="tray_drop_card">カードを押して入れる</string>
     <string name="tray_pick_variable">変数を選ぶ</string>
