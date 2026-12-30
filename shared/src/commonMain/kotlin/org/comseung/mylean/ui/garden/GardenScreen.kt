@@ -1,5 +1,7 @@
 package org.comseung.mylean.ui.garden
 
+import org.comseung.mylean.ui.sideSheetWidth
+import org.comseung.mylean.ui.isLowWideWindow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -86,6 +88,9 @@ fun GardenScreen(
     // 그림이 화면을 다 차지해 나무가 크게 그려졌다가 다음 프레임에 줄었다.
     val reserved = remember { intArrayOf(0) }
     val ground = rgb(sky.hills[2])
+    // 낮고 넓은 창(눕힌 폰)에서는 시트를 그림 옆에 세운다. 아래에 붙이면 나무에 남는 높이가 150dp 쯤뿐이다.
+    val side = isLowWideWindow()
+    val sideWidth = sideSheetWidth()
     Layout(
         modifier = modifier.fillMaxSize().background(ground),
         content = {
@@ -164,6 +169,8 @@ fun GardenScreen(
         GardenSheet(
             behind = ground,
             modifier = Modifier.testTag("garden:sheet"),
+            side = side,
+            topInset = skyInset,
         ) {
             if (summary == null) {
                 // 잠긴 나무에는 고를 월드가 없다. 월드가 없는 것이 아니므로 여는 조건을 적는다.
@@ -180,6 +187,15 @@ fun GardenScreen(
         }
         },
     ) { measurables, constraints ->
+        if (side) {
+            val width = sideWidth.roundToPx().coerceAtMost(constraints.maxWidth / 2)
+            val panel = measurables[1].measure(Constraints.fixed(width, constraints.maxHeight))
+            val scene = measurables[0].measure(Constraints.fixed(constraints.maxWidth - width, constraints.maxHeight))
+            return@Layout layout(constraints.maxWidth, constraints.maxHeight) {
+                scene.place(0, 0)
+                panel.place(constraints.maxWidth - width, 0)
+            }
+        }
         val sheet = measurables[1].measure(constraints.copy(minHeight = 0))
         // 8dp 단위로 올려 잡는다. 글꼴 차이로 몇 px 높은 시트가 와도 나무 자리는 그대로다.
         val step = 8.dp.roundToPx()

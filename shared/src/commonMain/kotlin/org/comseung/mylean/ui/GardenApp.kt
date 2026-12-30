@@ -174,6 +174,8 @@ fun GardenApp() {
         MathView(pretty = mathPretty, onToggle = loadedContainer?.let { c -> { c.setMathPretty(!mathPretty) } })
     }
     Box {
+    // 큰 화면에서는 화면 전체를 키운다. 로딩 화면은 시스템 스플래시와 그림 자리를 맞춰 두었으므로 키우지 않는다.
+    ScaledToWindow {
     CompositionLocalProvider(LocalMathView provides mathView) {
     Scaffold(
         bottomBar = {
@@ -407,6 +409,7 @@ fun GardenApp() {
                 padded(Routes.DEV_SCRIPTED_ENGINE, top, bottom) { ScriptedEngineScreen() }
             }
         }
+    }
     }
     }
     // 다 읽으면 로딩 화면이 옅어지며 정원이 드러난다.

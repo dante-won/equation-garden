@@ -1,5 +1,10 @@
 package org.comseung.mylean.ui.garden
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -78,7 +83,30 @@ internal fun SkyChip(text: String, modifier: Modifier = Modifier, trailing: Stri
  * 그림 아래의 흰 시트. 윗모서리가 둥글고, 모서리 뒤로는 [behind](그림의 땅 색)이 비친다.
  */
 @Composable
-internal fun GardenSheet(behind: Color, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+internal fun GardenSheet(
+    behind: Color,
+    modifier: Modifier = Modifier,
+    /** 그림 아래가 아니라 옆에 세우는가(낮고 넓은 창). 창의 높이를 다 쓰고 내용은 세로 가운데에 둔다. 폭은 [modifier] 가 정한다. */
+    side: Boolean = false,
+    /** 옆에 세울 때 위에서 비울 높이(상태 표시줄). */
+    topInset: Dp = 0.dp,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    if (side) {
+        Box(modifier = modifier.fillMaxHeight().background(behind)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clip(RoundedCornerShape(topStart = 20.dp, bottomStart = 20.dp))
+                    .background(GardenPalette.Panel)
+                    .verticalScroll(rememberScrollState())
+                    .padding(start = 16.dp, end = 16.dp, top = 14.dp + topInset, bottom = 14.dp),
+                verticalArrangement = Arrangement.Center,
+                content = content,
+            )
+        }
+        return
+    }
     Box(modifier = modifier.fillMaxWidth().background(behind)) {
         Column(
             modifier = Modifier
