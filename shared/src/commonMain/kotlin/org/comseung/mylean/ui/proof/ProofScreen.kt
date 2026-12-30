@@ -281,32 +281,27 @@ fun ProofScreen(
         }
         // 펼친 Lean 원문이 길어도 아래를 밀어내지 않게 높이를 묶고 그 안에서 스크롤한다.
         val message: @Composable () -> Unit = {
-            MessageLine(state.message, modifier = Modifier.heightIn(max = 120.dp).verticalScroll(rememberScrollState()))
+            // 나란히 둔 높은 창(가로 태블릿)에서는 칠판 밑이 넉넉하니 더 길게 보여 준다.
+            val most = if (wide && !isShortWindow()) 280.dp else 120.dp
+            MessageLine(state.message, modifier = Modifier.heightIn(max = most).verticalScroll(rememberScrollState()))
         }
-        val lower: @Composable ColumnScope.() -> Unit = {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    stringResource(Res.string.proof_tactics),
-                    modifier = Modifier.weight(1f),
-                    color = GardenPalette.Mute,
-                    fontSize = GardenDimens.MinText,
-                )
-                CompactToggle()
-                // 택틱이 다섯 개를 넘으면 줄이 화면 밖으로 넘친다. 그때 목록 단추로 모두 펼쳐 고른다.
-                if (state.tactics.size > TACTIC_LIST_FROM) TacticListButton(onClick = { tacticList = true })
-                TypeToggle(open = typingOpen, onClick = {
-                    if (typingOpen) {
-                        closeTyping()
-                    } else {
-                        typingOpen = true
-                    }
-                })
-            }
+        // 택틱 줄 머리의 단추들: 손패 작게 보기, 택틱 목록, 입력줄 펴기.
+        val toggles: @Composable () -> Unit = {
+            CompactToggle()
+            // 택틱이 다섯 개를 넘으면 줄이 화면 밖으로 넘친다. 그때 목록 단추로 모두 펼쳐 고른다.
+            if (state.tactics.size > TACTIC_LIST_FROM) TacticListButton(onClick = { tacticList = true })
+            TypeToggle(open = typingOpen, onClick = {
+                if (typingOpen) {
+                    closeTyping()
+                } else {
+                    typingOpen = true
+                }
+            })
+        }
+        val tacticRow: @Composable (Modifier) -> Unit = { place ->
             TacticRow(
                 state.tactics,
+                modifier = place,
                 selected = state.draft.tactic,
                 onSelect = actions::selectTactic,
                 onInfo = { name -> if (worlds != null) pageTactic = name },
@@ -317,6 +312,31 @@ fun ProofScreen(
                         ?.takeIf { name -> state.tactics.indexOfFirst { it.name == name } >= ALWAYS_VISIBLE_TACTICS },
                 ),
             )
+        }
+        // 낮고 넓은 창(눕힌 폰)에서는 "택틱" 머리 줄을 두지 않고 그 단추들을 택틱 줄 끝에 붙인다. 머리 줄 한 줄(44dp)이면
+        // 손패 카드의 아랫줄이 화면 밖으로 나간다.
+        val oneLineTactics = wide && isShortWindow()
+        val lower: @Composable ColumnScope.() -> Unit = {
+            if (oneLineTactics) {
+                Row(modifier = Modifier.fillMaxWidth().padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    tacticRow(Modifier.weight(1f))
+                    toggles()
+                }
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        stringResource(Res.string.proof_tactics),
+                        modifier = Modifier.weight(1f),
+                        color = GardenPalette.Mute,
+                        fontSize = GardenDimens.MinText,
+                    )
+                    toggles()
+                }
+                tacticRow(Modifier)
+            }
             Column(modifier = Modifier.foldBy(fold)) {
                 SlowLongPress {
                 HandPanel(

@@ -302,8 +302,8 @@ internal fun CoachOverlay(
     }
 }
 
-/** 밝힌 곳의 위아래에 남은 높이가 모두 이보다 낮으면 말풍선을 옆에 세운다. 말풍선 글 서너 줄과 단추 줄의 높이다. */
-private val BubbleMinHeight = 150.dp
+/** 밝힌 곳의 위아래에 남은 높이가 모두 이보다 낮으면 말풍선을 옆에 세운다. 말풍선 글 네 줄과 단추 줄, 여백의 높이다(네 줄짜리가 180dp 에서 아랫줄이 잘렸다). */
+private val BubbleMinHeight = 200.dp
 
 /** 말풍선을 옆에 세우려면 옆에 적어도 이만큼의 폭이 있어야 한다. */
 private val BubbleMinWidth = 240.dp
