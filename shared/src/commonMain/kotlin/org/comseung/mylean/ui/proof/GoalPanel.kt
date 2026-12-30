@@ -769,6 +769,8 @@ object ProofTags {
     const val RESTRICTED = "proof-restricted"
     const val RESTRICTED_COUNT = "proof-restricted-count"
     const val TRAY = "proof-tray"
+    /** 가로로 넓은 창에서 칠판 옆에 서는 칸(조립대, 메시지, 택틱 줄, 손패). 세로로 긴 창에는 없다. */
+    const val SIDE = "proof-side"
     const val SLOT = "proof-slot"
     const val APPLY = "proof-apply"
     const val MESSAGE = "proof-message"
