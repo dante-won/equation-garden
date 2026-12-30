@@ -8,6 +8,9 @@
     },
     "logic": {
       "name": "Logika"
+    },
+    "prime": {
+      "name": "Bilangan Prima"
     }
   },
   "worlds": {
@@ -91,6 +94,12 @@
     },
     "fn": {
       "name": "Fungsi"
+    },
+    "prime": {
+      "name": "Pembagi dan Bilangan Prima"
+    },
+    "factor": {
+      "name": "Faktor Prima dan Faktorial"
     }
   },
   "stages": {
@@ -4962,6 +4971,339 @@
         "Masukkan c ke hD dengan have untuk mendapat h: c ∈ D ↔ ¬c ∈ F c. Pakai hc secara terbalik untuk mengubah D di h jadi F c, lalu bagi dengan cases: h mengatakan \"kalau c ∈ F c maka bukan c ∈ F c\", dan h2 arah sebaliknya. Pakai h pada tujuan False dan yang tersisa adalah menunjukkan c ∈ F c dua kali. Setiap kali pakai h2, lalu bawa hipotesis yang diterima dengan intro ke kontradiksi dengan h.",
         "have h := hD c, rw [← hc] at h, cases h, apply h, apply h2, intro, apply h, exact h3, exact h3, apply h2, intro, apply h, exact h3, exact h3"
       ]
+    },
+    "prime.1": {
+      "name": "Apa itu bilangan prima",
+      "teaches": "Prime p adalah nama untuk dua pernyataan yang diikat jadi satu. Pisahkan dengan cases dan jadilah dua baris",
+      "hints": [
+        "Kamu sampai di pohon baru. Pohon ini tentang bilangan prima. Prime p adalah singkatan dari \"p paling kecil 2, dan pembagi p hanyalah 1 dan p\". Keluarkan kedua pernyataan itu dari namanya.",
+        "Pilih kartu cases dan ketuk hipotesis h: ia terpisah menjadi dua baris. Pernyataan pertama, 2 ≤ p, tetap bernama h. Pernyataan kedua, \"untuk setiap d, jika d ∣ p maka d = 1 atau d = p\", muncul sebagai h2. Tujuannya persis h, jadi sodorkan dengan exact.",
+        "cases h, exact h"
+      ]
+    },
+    "prime.2": {
+      "name": "Pembagi bilangan prima",
+      "teaches": "Baris kedua setelah dipisah adalah panah: \"pembagi adalah 1 atau bilangan itu sendiri\"",
+      "hints": [
+        "Kali ini pakai separuh kedua dari sifat prima. Pembagi d dari p adalah 1 atau p sendiri.",
+        "Pisahkan h dengan cases dan h2 adalah panah \"jika d ∣ p maka d = 1 ∨ d = p\". Terapkan h2 pada hipotesis hd dan hd menjadi d = 1 ∨ d = p, yaitu tujuannya. Menyelesaikan level ini memberimu kartu dvd_prime, yang melakukan hal yang sama dalam satu langkah.",
+        "cases h, apply h2 at hd, exact hd"
+      ]
+    },
+    "prime.3": {
+      "name": "1 bukan bilangan prima",
+      "teaches": "Bilangan prima paling kecil 2, jadi 1 bukan bilangan prima",
+      "hints": [
+        "Kalau 1 bilangan prima, separuh pertama sifat prima akan berkata 2 ≤ 1. Itu tidak mungkin.",
+        "Pisahkan h dengan cases dan h adalah 2 ≤ 1. Tulis 2 sebagai succ 1 dengan two_eq_succ_one sehingga menjadi succ 1 ≤ 1, masukkan ke not_succ_le dari dunia Urutan, dan keluarlah False.",
+        "cases h, rw [two_eq_succ_one] at h, apply not_succ_le at h, exact h"
+      ]
+    },
+    "prime.4": {
+      "name": "Latihan: 0 juga bukan bilangan prima",
+      "teaches": "Gagasan yang sama untuk 0",
+      "hints": [
+        "Kalau 0 bilangan prima, 2 ≤ 0 harus berlaku. Satu-satunya bilangan yang paling besar 0 adalah 0.",
+        "Setelah dipisah dengan cases, masukkan h ke le_zero untuk mendapat 2 = 0. Tulis 2 sebagai succ 1 dan masukkan ke succ_ne_zero untuk mendapat False.",
+        "cases h, apply le_zero at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.5": {
+      "name": "2 bukan 1",
+      "teaches": "Tulis bilangan dengan succ dan kupas satu lapis: bilangan yang berbeda memperlihatkan kontradiksinya",
+      "hints": [
+        "Pembagi bilangan prima adalah 1 atau bilangan prima itu sendiri, jadi cabang seperti \"2 = 1\" akan sering muncul. Buat kartu yang menutupnya.",
+        "Tulis 2 sebagai succ 1 dan 1 sebagai succ 0 sehingga menjadi succ (succ 0) = succ 0. Kupas satu lapis dengan succ_inj menjadi succ 0 = 0, lalu succ_ne_zero mengubahnya menjadi False.",
+        "rw [two_eq_succ_one] at h, rw [one_eq_succ_zero] at h, apply succ_inj at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.6": {
+      "name": "0 hanya membagi 0",
+      "teaches": "Satu-satunya kelipatan 0 adalah 0",
+      "hints": [
+        "0 ∣ a berarti \"0 kali suatu bilangan menghasilkan a\". 0 kali apa pun adalah 0.",
+        "Pakai obtain pada h untuk mengeluarkan c dan hc : 0 * c = a. zero_mul menjadikannya 0 = a, dan setelah dibalik dengan eq_symm itulah tujuannya.",
+        "obtain h, rw [zero_mul] at hc, apply eq_symm at hc, exact hc"
+      ]
+    },
+    "prime.7": {
+      "name": "Pembagi tidak lebih besar",
+      "teaches": "Pembagi paling besar sama dengan bilangannya. Tetapi 0 adalah kelipatan semua bilangan, jadi kasus itu dipisahkan",
+      "hints": [
+        "Jika a membagi b, maka a tidak lebih besar daripada b. Ada satu pengecualian: 0 habis dibagi bilangan apa pun, jadi kalau b adalah 0, a boleh apa saja. Pisahkan menurut apakah hasil bagi yang dikeluarkan itu 0 atau bukan.",
+        "Pakai obtain untuk mengeluarkan c dan hc : a * c = b, lalu pisahkan c dengan cases. Jika c adalah 0, pilih kanan (right): mul_zero mengubah hc menjadi 0 = b, jadi balikkan dan sodorkan. Jika c adalah succ d, pilih kiri (left): tulis ulang b menjadi a * succ d dengan hc secara terbalik dan jabarkan dengan mul_succ sehingga menjadi a ≤ a * d + a. Taruh a di depan dengan add_comm dan le_add_right menutupnya.",
+        "obtain h, cases c, right, rw [mul_zero] at hc, apply eq_symm at hc, exact hc, left, rw [← hc], rw [mul_succ], rw [add_comm], apply le_add_right"
+      ]
+    },
+    "prime.8": {
+      "name": "Hanya tiga bilangan sampai 2",
+      "teaches": "Pisahkan \"paling besar\" selangkah demi selangkah dan bilangan yang mungkin bisa dihitung satu per satu",
+      "hints": [
+        "Bilangan sampai 2 adalah 0, 1, dan 2, tidak ada yang lain. le_succ_split dari dunia Urutan memisahkan a ≤ succ b menjadi \"a ≤ b atau a = succ b\". Dipakai dua kali, keluarlah tiga kasus.",
+        "Tulis 2 sebagai succ 1, masukkan ke le_succ_split, dan pisahkan dengan cases. Di cabang a ≤ 1, tulis 1 sebagai succ 0, pisahkan sekali lagi, dan pakai cases lagi. a ≤ 0 menjadi a = 0 dengan le_zero. Di tiap cabang pilih tempat yang tepat dengan left dan right. Kalau pilihannya tiga, setelah right kamu memilih left atau right lagi. Cocokkan succ 0 dan succ 1 di sisi tujuan dengan one_eq_succ_zero dan two_eq_succ_one.",
+        "rw [two_eq_succ_one] at h, apply le_succ_split at h, cases h, rw [one_eq_succ_zero] at h, apply le_succ_split at h, cases h, apply le_zero at h, left, exact h, right, left, rw [one_eq_succ_zero], exact h, right, right, rw [two_eq_succ_one], exact h"
+      ]
+    },
+    "prime.9": {
+      "name": "Pembagi 2",
+      "teaches": "Pembagi tidak lebih besar, jadi calonnya hanya beberapa. Coret satu per satu",
+      "hints": [
+        "Pembagi 2 paling besar 2. Jadi calonnya 0, 1, dan 2, dan 0 tidak membagi 2.",
+        "Taruh le_of_dvd di have dan masukkan h untuk mendapat h2 : d ≤ 2 ∨ 2 = 0. Pisahkan dengan cases. Di cabang d ≤ 2, buat tiga kasus dengan le_two dan pisahkan lagi. Jika d = 0, h menjadi 0 ∣ 2 dan eq_zero_of_zero_dvd memberi 2 = 0. Tulis 2 sebagai succ 1, buat False dengan succ_ne_zero, dan tutup dengan contradiction. Yang tersisa, d = 1 ∨ d = 2, adalah tujuannya. Tutup cabang 2 = 0 dengan cara yang sama.",
+        "have h2 := le_of_dvd h, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, contradiction, exact h2, rw [two_eq_succ_one] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.10": {
+      "name": "2 adalah bilangan prima",
+      "teaches": "constructor: untuk menunjukkan suatu bilangan prima, buktikan kedua pernyataannya satu per satu",
+      "hints": [
+        "Buat bilangan prima pertama. Untuk menunjukkan Prime 2 kamu harus menunjukkan \"2 ≤ 2\" dan juga \"pembagi 2 adalah 1 atau 2\". Kartu baru constructor membagi tujuan menjadi dua itu.",
+        "Bagi tujuan dengan constructor. Tujuan pertama, 2 ≤ 2, adalah le_refl. Tujuan kedua diawali \"untuk setiap d\", jadi terima d dengan intro, lalu terima hipotesis h : d ∣ 2 dengan satu intro lagi. Masukkan h ke dvd_two dari level sebelumnya dan ia cocok dengan tujuan.",
+        "constructor, apply le_refl, intro, intro, apply dvd_two at h, exact h"
+      ]
+    },
+    "prime.11": {
+      "name": "Latihan: Menunjukkan bahwa suatu bilangan prima",
+      "teaches": "Sodorkan yang kamu punya ke dua tujuan yang dibuat constructor",
+      "hints": [
+        "Kedua pernyataan sifat prima sudah kamu pegang sebagai hipotesis. Tinggal diikat.",
+        "Bagi tujuan menjadi dua dengan constructor, lalu sodorkan h1 ke tujuan pertama dan h2 ke tujuan kedua dengan exact.",
+        "constructor, exact h1, exact h2"
+      ]
+    },
+    "prime.12": {
+      "name": "Satu-satunya pembagi 1 adalah 1",
+      "teaches": "Pakai cara menghitung pembagi 2 untuk bilangan 1",
+      "hints": [
+        "Pembagi 1 paling besar 1, jadi 0 atau 1. 0 tidak membagi 1. Caranya sama dengan pembagi 2.",
+        "Keluarkan d ≤ 1 ∨ 1 = 0 dengan have h2 := le_of_dvd h dan pisahkan. Di cabang d ≤ 1, tulis 1 sebagai succ 0, pisahkan dengan le_succ_split, dan pakai cases lagi. Jika d ≤ 0, le_zero memberi d = 0, h menjadi 0 ∣ 1, lalu eq_zero_of_zero_dvd, one_eq_succ_zero, dan succ_ne_zero memberi False. Jika d = succ 0, tulis 1 di tujuan sebagai succ 0 agar cocok. Tutup juga cabang 1 = 0 dengan succ_ne_zero.",
+        "have h2 := le_of_dvd h, cases h2, rw [one_eq_succ_zero] at h2, apply le_succ_split at h2, cases h2, apply le_zero at h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, rw [one_eq_succ_zero], exact h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.13": {
+      "name": "Latihan: Dua tetangga hanya punya pembagi bersama 1",
+      "teaches": "Sambungkan kartu dari dunia Genap dan Ganjil dengan kartu yang baru kamu buat",
+      "hints": [
+        "Bilangan yang membagi n dan succ n juga membagi 1 (dvd_one_of_dvd_succ dari dunia Genap dan Ganjil). Dan satu-satunya bilangan yang membagi 1 adalah 1.",
+        "Taruh dvd_one_of_dvd_succ di have dan masukkan h1 dan h2 untuk mendapat h3 : d ∣ 1. Masukkan ke dvd_one dan ia menjadi d = 1.",
+        "have h3 := dvd_one_of_dvd_succ h1 h2, apply dvd_one at h3, exact h3"
+      ]
+    },
+    "prime.14": {
+      "name": "Latihan: Tidak ada bilangan prima yang membagi dua tetangga",
+      "teaches": "Satu-satunya pembagi bersama dua tetangga adalah 1, dan 1 bukan bilangan prima",
+      "hints": [
+        "Jika bilangan prima p membagi n dan succ n, maka p harus 1. Tetapi 1 bukan bilangan prima. Fakta ini adalah kunci dari \"bilangan prima tak terhingga banyaknya\".",
+        "Dapatkan p = 1 dengan have h3 := coprime_succ h1 h2. Tulis ulang p di hp menjadi 1 dengan h3 sehingga menjadi Prime 1, lalu not_prime_one mengubahnya menjadi False.",
+        "have h3 := coprime_succ h1 h2, rw [h3] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "prime.15": {
+      "name": "Satu-satunya bilangan prima genap adalah 2",
+      "teaches": "Pakai kartu pembagi bilangan prima untuk 2",
+      "hints": [
+        "Jika 2 membagi bilangan prima p, maka 2 adalah 1 atau p sendiri. 2 bukan 1.",
+        "Dapatkan 2 = 1 ∨ 2 = p dengan have h2 := dvd_prime hp h dan pisahkan. 2 = 1 menjadi False dengan two_ne_one, jadi tutup dengan contradiction. Balikkan 2 = p dengan eq_symm dan itulah tujuannya.",
+        "have h2 := dvd_prime hp h, cases h2, apply two_ne_one at h2, contradiction, apply eq_symm at h2, exact h2"
+      ]
+    },
+    "prime.16": {
+      "name": "Latihan: Ketika bilangan prima membagi bilangan prima",
+      "teaches": "Pembagi bilangan prima adalah 1 atau bilangan itu sendiri, dan bilangan prima bukan 1",
+      "hints": [
+        "Jika bilangan prima p membagi bilangan prima q, maka p adalah 1 atau q. Karena p prima, ia tidak mungkin 1.",
+        "Dapatkan p = 1 ∨ p = q dengan have h2 := dvd_prime hq h dan pisahkan. Jika p = 1, hp menjadi Prime 1 dan not_prime_one memberi False. p = q sudah merupakan tujuannya.",
+        "have h2 := dvd_prime hq h, cases h2, rw [h2] at hp, apply not_prime_one at hp, contradiction, exact h2"
+      ]
+    },
+    "prime.17": {
+      "name": "Bos: Hasil kali bukan bilangan prima",
+      "teaches": "Tidak ada yang baru. Masukkan pembagi a ke kartu pembagi bilangan prima dan tutup cabang yang tersisa lewat ukuran",
+      "hints": [
+        "Hasil kali dua bilangan yang paling kecil 2 bukan bilangan prima. a adalah pembagi a * b, jadi kalau a * b prima, a adalah 1 atau a * b sendiri. Yang pertama bertentangan dengan 2 ≤ a. Yang kedua bertentangan dengan kenyataan bahwa a * b harus lebih besar daripada a, karena b paling kecil 2.",
+        "Dapatkan a = 1 ∨ a = a * b dengan have h2 := dvd_mul_right a b dan have h3 := dvd_prime h h2, lalu pisahkan. Jika a = 1, ha menjadi 2 ≤ 1 dan not_succ_le menutupnya. Jika a = a * b, masukkan hb dan a ke mul_le_mul_left dari Pucuk Pohon untuk membuat h4 : a * 2 ≤ a * b, dan tulis ulang menjadi a * 2 ≤ a dengan h3 secara terbalik. Setelah mul_two menjadikannya a + a ≤ a, keluarkan a + a + c = a dengan obtain dan dapatkan a = 0 dengan add_assoc, add_right_eq_self, dan eq_zero_of_add_eq_zero. Maka ha menjadi 2 ≤ 0, suatu kontradiksi.",
+        "have h2 := dvd_mul_right a b, have h3 := dvd_prime h h2, cases h3, rw [h3] at ha, rw [two_eq_succ_one] at ha, apply not_succ_le at ha, exact ha, have h4 := mul_le_mul_left hb a, rw [← h3] at h4, rw [mul_two] at h4, obtain h4, rw [add_assoc] at hc, apply add_right_eq_self at hc, apply eq_zero_of_add_eq_zero at hc, rw [hc] at ha, apply le_zero at ha, rw [two_eq_succ_one] at ha, apply succ_ne_zero at ha, exact ha"
+      ]
+    },
+    "prime.c1": {
+      "name": "Tantangan: Dua bilangan yang saling membagi",
+      "teaches": "Pakai kartu \"pembagi tidak lebih besar\" ke dua arah. Cabang dengan 0 ditutup tersendiri",
+      "hints": [
+        "Jika dua bilangan saling membagi, keduanya sama. Pembagi tidak lebih besar, jadi a ≤ b dan b ≤ a. Tetapi le_of_dvd datang dengan cabang \"kalau 0\".",
+        "Pakai le_of_dvd pada h1 dan pada h2 untuk mendapat h3 : a ≤ b ∨ b = 0 dan h4 : b ≤ a ∨ a = 0, lalu pisahkan keduanya. Jika keduanya berkata \"paling besar\", itu le_antisymm. Di cabang a = 0, h1 menjadi 0 ∣ b sehingga b = 0; di cabang b = 0, h2 menjadi 0 ∣ a sehingga a = 0. Tulis ulang kedua ruas menjadi 0 dan tutup dengan rfl.",
+        "have h3 := le_of_dvd h1, have h4 := le_of_dvd h2, cases h3, cases h4, have h5 := le_antisymm h3 h4, exact h5, rw [h4] at h1, apply eq_zero_of_zero_dvd at h1, rw [h4], rw [h1], rfl, rw [h3] at h2, apply eq_zero_of_zero_dvd at h2, rw [h2], rw [h3], rfl"
+      ]
+    },
+    "prime.c2": {
+      "name": "Tantangan: Bilangan prima yang lebih dari 2 itu ganjil",
+      "teaches": "Pisahkan dengan kartu genap-atau-ganjil dan tutup cabang genap dengan \"satu-satunya bilangan prima genap adalah 2\"",
+      "hints": [
+        "Setiap bilangan prima yang paling kecil 3 itu ganjil. Di permainan ini bilangan ganjil adalah \"bilangan yang penerusnya genap\" (2 ∣ succ p). Setiap bilangan genap atau ganjil, jadi cukup tunjukkan bahwa ia tidak mungkin genap.",
+        "Keluarkan dengan have h2 := even_or_succ_even p dan pisahkan. Jika p genap, even_prime memberi p = 2. Maka h menjadi 3 ≤ 2; tulis 3 sebagai succ 2 dan buat False dengan not_succ_le. Cabang lainnya sudah merupakan tujuannya.",
+        "have h2 := even_or_succ_even p, cases h2, have h3 := even_prime hp h2, rw [h3] at h, rw [three_eq_succ_two] at h, apply not_succ_le at h, contradiction, exact h2"
+      ]
+    },
+    "prime.c3": {
+      "name": "Tantangan: Bilangan prima yang bertetangga hanya 2 dan 3",
+      "teaches": "Salah satu dari dua tetangga itu genap, dan satu-satunya bilangan prima genap adalah 2",
+      "hints": [
+        "Jika p dan succ p sama-sama prima, maka p adalah 2. Salah satu dari dua tetangga itu genap, dan satu-satunya bilangan prima genap adalah 2. Pikirkan mengapa succ p tidak bisa menjadi 2 itu.",
+        "Pisahkan dengan have h := even_or_succ_even p. Jika p genap, even_prime hp h adalah tujuannya. Jika succ p genap, even_prime hq h memberi succ p = 2. Tulis 2 sebagai succ 1 dan kupas dengan succ_inj untuk mendapat p = 1; maka hp menjadi Prime 1, kontradiksi menurut not_prime_one.",
+        "have h := even_or_succ_even p, cases h, have h2 := even_prime hp h, exact h2, have h2 := even_prime hq h, rw [two_eq_succ_one] at h2, apply succ_inj at h2, rw [h2] at hp, apply not_prime_one at hp, contradiction"
+      ]
+    },
+    "prime.c4": {
+      "name": "Tantangan: 3 adalah bilangan prima",
+      "teaches": "Periksa calon 0, 1, 2, 3 satu per satu. Mengapa 2 tidak membagi 3 adalah soal genap dan ganjil",
+      "hints": [
+        "Calon pembagi 3 adalah 0, 1, 2, dan 3. 0 tidak membagi 3, sedangkan 1 dan 3 tidak bermasalah. Tinggal 2. 3 adalah succ 2 dan 2 genap, jadi 3 ganjil. Level ini panjang, jadi kamu bisa membuat dulu \"2 tidak membagi 3\" di rumah kaca lalu membawanya.",
+        "Bagi dengan constructor. Untuk 2 ≤ 3, tulis 3 sebagai succ 2 dan itu le_succ_self. Untuk tujuan kedua, setelah dua intro keluarkan d ≤ 3 ∨ 3 = 0 dengan le_of_dvd dan pisahkan. Pisahkan d ≤ succ 2 dengan le_succ_split, dan buat tiga kasus dari d ≤ 2 dengan le_two. Tutup d = 0 dengan eq_zero_of_zero_dvd dan d = 2 dengan not_even_and_odd. Buat 2 ∣ 2 dengan have h3 := dvd_mul_right 2 1 dan mul_one. d = 1 adalah left, dan d = succ 2 adalah right.",
+        "constructor, rw [three_eq_succ_two], apply le_succ_self, intro, intro, have h2 := le_of_dvd h, cases h2, rw [three_eq_succ_two] at h2, apply le_succ_split at h2, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [three_eq_succ_two] at h, apply succ_ne_zero at h, contradiction, cases h2, left, exact h2, rw [h2] at h, rw [three_eq_succ_two] at h, have h3 := dvd_mul_right 2 1, rw [mul_one] at h3, have h4 := not_even_and_odd h3 h, contradiction, right, rw [three_eq_succ_two], exact h2, rw [three_eq_succ_two] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "factor.1": {
+      "name": "Faktorial",
+      "teaches": "Faktorial fact n: hasil kali dari 1 sampai n. Dua kartu aturan menghitungnya",
+      "hints": [
+        "Kata baru muncul: fact. fact n adalah hasil kali semua bilangan dari 1 sampai n, dan dalam matematika ditulis n!. Kamu menerima dua kartu aturan. fact_zero berkata fact 0 = 1, dan fact_succ berkata fact (succ n) = succ n * fact n. Seperti kartu aturan perpangkatan, bukalah satu lapis demi satu lapis.",
+        "Tulis 1 sebagai succ 0, lalu fact_succ membukanya menjadi succ 0 * fact 0. Ubah fact 0 menjadi 1 dengan fact_zero, rapikan dengan mul_one, dan tinggal succ 0 = succ 0.",
+        "rw [one_eq_succ_zero], rw [fact_succ], rw [fact_zero], rw [mul_one], rfl"
+      ]
+    },
+    "factor.2": {
+      "name": "Latihan: Faktorial dari 2",
+      "teaches": "Buka satu lapis dan pakai nilai yang sudah kamu temukan",
+      "hints": [
+        "2! = 2 × 1!. Nilai 1! sudah kamu temukan di level sebelumnya.",
+        "Tulis 2 sebagai succ 1 dan buka dengan fact_succ untuk mendapat succ 1 * fact 1. Ubah fact 1 menjadi 1 dengan kartu fact_one dari level sebelumnya dan pakai mul_one.",
+        "rw [two_eq_succ_one], rw [fact_succ], rw [fact_one], rw [mul_one], rfl"
+      ]
+    },
+    "factor.3": {
+      "name": "Latihan: Faktorial adalah kelipatan bilangannya",
+      "teaches": "Kalau faktorial dibuka satu lapis, ia menjadi hasil kali, dan kartu teori bilangan mengenal hasil kali",
+      "hints": [
+        "Faktorial dari succ n adalah succ n dikali sesuatu. Jadi ia kelipatan succ n.",
+        "Buka dengan fact_succ untuk mendapat succ n ∣ succ n * fact n. Itulah yang dikatakan dvd_mul_right dari level pertama teori bilangan.",
+        "rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.4": {
+      "name": "Faktorial paling sedikit 1",
+      "teaches": "Ukur faktorial dengan induksi. Keluarkan \"berapa yang harus ditambahkan\" dari asumsi induksi dan pakai",
+      "hints": [
+        "Faktorial hanya mengalikan bilangan yang paling sedikit 1, jadi ia selalu paling sedikit 1. Pakai induksi pada n. Pada langkahnya, buka fact (succ k) sampai fact k terlihat sendiri. Dengan begitu asumsi induksi bisa dipakai.",
+        "Pada 0 pakai fact_zero dan le_refl. Pada langkahnya, buat k * fact k + fact k dengan fact_succ dan succ_mul, lalu bawa fact k ke depan dengan add_comm. Keluarkan c dan hc : 1 + c = fact k dari ih dengan obtain, dan pakai hc secara terbalik untuk mengubah fact k menjadi 1 + c. Buat bentuk 1 + (…) dengan add_assoc dan le_add_right menutupnya.",
+        "induction n, rw [fact_zero], apply le_refl, rw [fact_succ], rw [succ_mul], rw [add_comm], obtain ih, rw [← hc], rw [add_assoc], apply le_add_right"
+      ]
+    },
+    "factor.5": {
+      "name": "Latihan: Faktorial bukan 0",
+      "teaches": "Keluarkan kartu yang baru kamu buat dengan have",
+      "hints": [
+        "Faktorial paling sedikit 1. Kalau ia 0, kamu mendapat 1 ≤ 0.",
+        "Keluarkan 1 ≤ fact n dengan have h2 := fact_pos n dan ubah fact n menjadi 0 dengan h. le_zero memberi 1 = 0, dan setelah 1 ditulis sebagai succ 0, succ_ne_zero mengubahnya menjadi False.",
+        "have h2 := fact_pos n, rw [h] at h2, apply le_zero at h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, exact h2"
+      ]
+    },
+    "factor.6": {
+      "name": "Latihan: Faktorial paling sedikit sebesar bilangannya",
+      "teaches": "Mengalikan dengan sesuatu yang paling sedikit 1 tidak membuat bilangan mengecil (kartu Pucuk Pohon)",
+      "hints": [
+        "n! adalah n dikali (n − 1)!, dan faktorial paling sedikit 1. Mengalikan dengan sesuatu yang paling sedikit 1 tidak membuat bilangan mengecil. Hanya 0 yang perlu dilihat tersendiri.",
+        "Pisahkan n dengan cases. Pada 0 pakai zero_le. Pada succ d, buka dengan fact_succ untuk mendapat succ d ≤ succ d * fact d. Keluarkan 1 ≤ fact d dengan have h := fact_pos d, lalu masukkan h dan succ d ke le_mul_of_one_le dari Pucuk Pohon: h2 yang keluar adalah tujuannya.",
+        "cases n, apply zero_le, rw [fact_succ], have h := fact_pos d, have h2 := le_mul_of_one_le h (succ d), exact h2"
+      ]
+    },
+    "factor.7": {
+      "name": "Bilangan sampai n membagi n!",
+      "teaches": "Lakukan induksi dengan \"untuk setiap d\" tetap di tujuan. Dengan begitu asumsi induksi juga berbicara tentang setiap d",
+      "hints": [
+        "Setiap bilangan dari 1 sampai n membagi n!. Kali ini tujuannya diawali \"untuk setiap d\". Sebelum menerima d, pakai dulu induksi pada n. Dengan begitu asumsi induksi ih juga diawali \"untuk setiap d\" dan bisa dipakai untuk d mana pun.",
+        "Setelah induction n, terima d, h : 1 ≤ d, dan h2 dengan tiga intro di tiap cabang. Pada 0, h2 : d ≤ 0 memberi d = 0, dan h menjadi 1 ≤ 0, sebuah kontradiksi. Pada langkahnya, pisahkan h2 menjadi d ≤ k dan d = succ k dengan le_succ_split. Kalau d ≤ k, buka dengan fact_succ, kecilkan tujuan menjadi d ∣ fact k dengan dvd_mul_of_dvd_right, lalu pakai apply ih. Dua tujuan yang tersisa adalah h dan h2. Kalau d = succ k, tulis ulang tujuannya dan tutup dengan fact_succ dan dvd_mul_right.",
+        "induction n, intro, intro, intro, apply le_zero at h2, rw [h2] at h, apply le_zero at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h2, cases h2, rw [fact_succ], apply dvd_mul_of_dvd_right, apply ih, exact h, exact h2, rw [h2], rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.8": {
+      "name": "Latihan: Mulai dari 2, faktorial itu genap",
+      "teaches": "Masukkan dua asumsi ke kartu dari level sebelumnya. Yang belum ada, buat dulu",
+      "hints": [
+        "dvd_fact menerima 1 ≤ d dan d ≤ n lalu memberi d ∣ fact n. Buat dulu 1 ≤ 2 yang diperlukan untuk d = 2.",
+        "Keluarkan 1 ≤ succ 1 dengan have h2 := one_le_succ 1 dan perbaiki menjadi 1 ≤ 2 dengan memakai two_eq_succ_one secara terbalik. have h3 := dvd_fact h2 h adalah tujuannya.",
+        "have h2 := one_le_succ 1, rw [← two_eq_succ_one] at h2, have h3 := dvd_fact h2 h, exact h3"
+      ]
+    },
+    "factor.9": {
+      "name": "Prima, atau punya pembagi yang lebih kecil",
+      "teaches": "Kartu yang diterima, prime_or_composite: bilangan yang paling sedikit 2 adalah bilangan prima, atau punya pembagi yang paling sedikit 2 dan lebih kecil darinya",
+      "hints": [
+        "Kamu menerima kartu baru, prime_or_composite. Bilangan n yang paling sedikit 2 adalah bilangan prima, atau punya pembagi d yang paling sedikit 2 dan lebih kecil dari n (d < n ditulis succ d ≤ n). Ini terlihat kalau pembaginya diperiksa satu per satu, tetapi langkah-langkah permainan ini tidak bisa menuliskan \"periksa satu per satu\", jadi kamu menerimanya tanpa membuktikannya.",
+        "Keluarkan dengan have h2 := prime_or_composite h dan pisahkan dengan cases. Di cabang bilangan prima, masukkan ke hn untuk mendapat False dan tutup dengan contradiction. Cabang lainnya adalah tujuan itu sendiri.",
+        "have h2 := prime_or_composite h, cases h2, apply hn at h2, contradiction, exact h2"
+      ]
+    },
+    "factor.10": {
+      "name": "Bilangan prima adalah faktor primanya sendiri",
+      "teaches": "Untuk tujuan \"ada faktor prima\", ajukan satu bilangan prima dan tunjukkan dua hal (ia prima, ia membagi)",
+      "hints": [
+        "Bilangan prima yang membagi suatu bilangan disebut faktor prima bilangan itu. \"Ada faktor prima\" ditulis ∃ q, Prime q ∧ q ∣ p. Kalau p prima, p sendiri adalah faktor prima.",
+        "Ajukan p dengan use dan tersisa Prime p ∧ p ∣ p. Pisahkan dengan constructor. Bagian pertama adalah h. Untuk bagian kedua, ajukan 1 dan tutup dengan mul_one.",
+        "use p, constructor, exact h, use 1, rw [mul_one], rfl"
+      ]
+    },
+    "factor.11": {
+      "name": "Latihan: Faktor prima bilangan genap",
+      "teaches": "Ajukan sendiri sebuah faktor prima",
+      "hints": [
+        "Satu faktor prima dari 2 * a langsung terlihat.",
+        "Ajukan 2 dengan use dan pisahkan dengan constructor. Prime 2 adalah prime_two dari dunia sebelumnya, dan 2 ∣ 2 * a adalah dvd_mul_right.",
+        "use 2, constructor, apply prime_two, apply dvd_mul_right"
+      ]
+    },
+    "factor.12": {
+      "name": "Faktor prima dari pembagi adalah faktor primaku juga",
+      "teaches": "Ajukan faktor prima yang kamu keluarkan apa adanya. Sambung hubungan membagi dengan dvd_trans",
+      "hints": [
+        "Kalau d punya faktor prima dan d membagi n, faktor prima itu juga faktor prima dari n, karena pembagi dari pembagi adalah pembagi.",
+        "Keluarkan c dan hc : Prime c ∧ c ∣ d dari h1 dengan obtain dan pisahkan dengan cases: kamu mendapat hc : Prime c dan h3 : c ∣ d. Setelah use c dan constructor, tujuan pertama adalah hc. Buat yang kedua dengan have h4 := dvd_trans h3 h2.",
+        "obtain h1, cases hc, use c, constructor, exact hc, have h4 := dvd_trans h3 h2, exact h4"
+      ]
+    },
+    "factor.13": {
+      "name": "Bos: Bilangan mulai dari 2 punya faktor prima",
+      "teaches": "Perluas pernyataannya lalu pakai induksi: \"untuk setiap m yang lebih kecil dari n\". Dengan begitu asumsi induksi menjangkau bilangan yang jauh lebih kecil juga",
+      "hints": [
+        "Bilangan m yang paling sedikit 2 punya faktor prima. Kalau m bukan prima, ia punya pembagi yang lebih kecil c, dan faktor prima dari c adalah faktor prima dari m. Tetapi c bukan bilangan tepat sebelum m. Ia bisa jauh lebih kecil, sehingga asumsi induksi biasa tidak menjangkaunya. Karena itu pernyataannya diperluas menjadi \"untuk setiap m yang lebih kecil dari n\" (succ m ≤ n), dan induksinya pada n. Dengan begitu asumsi induksi berbicara tentang setiap bilangan yang lebih kecil dari k.",
+        "Setelah induction n, terima m, h, dan h2 dengan tiga intro di tiap cabang. Pada 0, h : succ m ≤ 0 adalah kontradiksi lewat le_zero dan succ_ne_zero. Pada langkahnya, pisahkan h dengan le_succ_split. Kalau succ m ≤ k, masukkan h ke ih lalu h2 ke hasilnya, dan selesai. Kalau succ m = succ k, dapatkan m = k dengan succ_inj dan pisahkan prime_or_composite h2. Kalau prima, pakai prime_factor_self. Kalau tidak, keluarkan hc : c ∣ m, h3 : 2 ≤ c, dan h4 : succ c ≤ m dengan obtain dan dua kali cases. Ubah m di h4 menjadi k dengan h, lalu ia bisa masuk ke ih. Masukkan h3 ke situ dan keluar faktor prima dari c. prime_factor_of_dvd memindahkannya ke m.",
+        "induction n, intro, intro, intro, apply le_zero at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h, cases h, apply ih at h, apply h at h2, exact h2, apply succ_inj at h, have h3 := prime_or_composite h2, cases h3, have h4 := prime_factor_self h3, exact h4, obtain h3, cases hc, cases h3, rw [h] at h4, apply ih at h4, apply h4 at h3, have h5 := prime_factor_of_dvd h3 hc, exact h5"
+      ]
+    },
+    "factor.c1": {
+      "name": "Tantangan: Dari pernyataan yang diperluas kembali ke yang asli",
+      "teaches": "Masukkan \"n lebih kecil dari succ n\" ke kartu pernyataan yang diperluas dan pernyataan aslinya keluar",
+      "hints": [
+        "Kartu bos berkata \"kalau succ m ≤ n dan 2 ≤ m, maka m punya faktor prima\". Keluarkan dari situ apa yang sebenarnya ingin kita katakan. n lebih kecil dari succ n.",
+        "Buat succ n ≤ succ n dengan have h2 := le_refl (succ n). have h3 := exists_prime_factor_lt h2 h adalah tujuannya.",
+        "have h2 := le_refl (succ n), have h3 := exists_prime_factor_lt h2 h, exact h3"
+      ]
+    },
+    "factor.c2": {
+      "name": "Tantangan: Bilangan prima sampai n tidak membagi n! + 1",
+      "teaches": "Bilangan sampai n membagi n!, dan satu-satunya pembagi bersama dua bilangan bertetangga adalah 1",
+      "hints": [
+        "Kalau p paling banyak n, p membagi n!. Kalau p seperti itu juga membagi n! + 1 (succ (fact n)), ia membagi dua bilangan bertetangga. Itu tidak mungkin terjadi pada bilangan prima.",
+        "dvd_fact memerlukan 1 ≤ p. Buat 2 ≤ p dengan two_le_of_prime hp dan 1 ≤ 2 dengan one_le_succ 1 dan two_eq_succ_one, lalu sambung dengan le_trans. have h5 := dvd_fact h4 h adalah p ∣ fact n, dan coprime_succ h5 hd memberi p = 1. Begitu hp menjadi Prime 1, not_prime_one menyelesaikannya.",
+        "have h2 := two_le_of_prime hp, have h3 := one_le_succ 1, rw [← two_eq_succ_one] at h3, have h4 := le_trans h3 h2, have h5 := dvd_fact h4 h, have h6 := coprime_succ h5 hd, rw [h6] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "factor.c3": {
+      "name": "Tantangan: Bilangan prima tak terhingga banyaknya",
+      "teaches": "Bukti Euklides: faktor prima dari n! + 1 lebih besar dari n",
+      "hints": [
+        "Euklides membuktikan teorema ini 2300 tahun yang lalu. Bilangan n mana pun yang kamu ambil, ada bilangan prima yang lebih besar dari n. Jadi bilangan prima tidak pernah habis. Kuncinya adalah n! + 1. Bilangan ini punya faktor prima, dan faktor prima itu tidak mungkin n atau kurang: setiap bilangan sampai n membagi n!, dan bilangan prima tidak bisa membagi dua bilangan bertetangga.",
+        "Pertama buat 2 ≤ succ (fact n): kenakan succ_le_succ pada fact_pos n dan pakai two_eq_succ_one secara terbalik. Masukkan ke exists_prime_factor_lt bersama le_refl (succ (succ (fact n))) dan keluar faktor prima dari succ (fact n). Keluarkan c, hc : Prime c, dan h3 : c ∣ succ (fact n) dengan obtain dan cases, lalu use c, constructor, exact hc. Pisahkan succ n ≤ c yang tersisa dengan have h4 := le_or_lt c n. Kalau c ≤ n, buat 1 ≤ c, dapatkan c ∣ fact n dengan dvd_fact, dan coprime_succ memberi c = 1. hc menjadi Prime 1, sebuah kontradiksi. Cabang lainnya adalah tujuan itu sendiri.",
+        "have h := fact_pos n, apply succ_le_succ at h, rw [← two_eq_succ_one] at h, have h2 := le_refl (succ (succ (fact n))), have h3 := exists_prime_factor_lt h2 h, obtain h3, cases hc, use c, constructor, exact hc, have h4 := le_or_lt c n, cases h4, have h5 := two_le_of_prime hc, have h6 := one_le_succ 1, rw [← two_eq_succ_one] at h6, have h7 := le_trans h6 h5, have h8 := dvd_fact h7 h4, have h9 := coprime_succ h8 h3, rw [h9] at hc, apply not_prime_one at hc, contradiction, exact h4"
+      ]
     }
   },
   "cards": {
@@ -5631,6 +5973,69 @@
     },
     "Sets.inter_union_sub": {
       "about": "Membagi rata irisan ke gabungan. Pakai pada hipotesis x ∈ A ∩ (B ∪ C) dengan apply dan ia menjadi x ∈ A ∩ B ∪ A ∩ C."
+    },
+    "MyNat.two_le_of_prime": {
+      "about": "Bilangan prima paling kecil 2. Masukkan hipotesis Prime p dan keluarlah 2 ≤ p. Kalau separuh keduanya juga diperlukan (pembaginya hanya 1 dan dirinya sendiri), pisahkan hipotesis itu dengan cases."
+    },
+    "MyNat.dvd_prime": {
+      "about": "Pembagi bilangan prima adalah 1 atau bilangan prima itu sendiri. Kartu ini menerima hipotesis Prime p dan d ∣ p, jadi dipakai dengan have. Hipotesis \"atau\" yang keluar dipisahkan dengan cases."
+    },
+    "MyNat.not_prime_one": {
+      "about": "1 bukan bilangan prima, karena bilangan prima paling kecil 2. Masukkan hipotesis Prime 1 dan keluarlah False."
+    },
+    "MyNat.two_ne_one": {
+      "about": "2 bukan 1. Masukkan hipotesis 2 = 1 dan keluarlah False. Dipakai untuk menutup cabang \"2 = 1\" yang muncul saat pembagi bilangan prima dipisahkan."
+    },
+    "MyNat.eq_zero_of_zero_dvd": {
+      "about": "Satu-satunya bilangan yang dibagi habis oleh 0 adalah 0, karena 0 kali apa pun adalah 0. Masukkan hipotesis 0 ∣ a dan keluarlah a = 0."
+    },
+    "MyNat.le_of_dvd": {
+      "about": "Pembagi tidak lebih besar daripada bilangannya. Tetapi 0 adalah kelipatan semua bilangan, jadi a ∣ b memberi a ≤ b atau b = 0. Masukkan hipotesisnya untuk mendapat hipotesis \"atau\", lalu pisahkan dengan cases."
+    },
+    "MyNat.le_two": {
+      "about": "Bilangan yang paling besar 2 hanyalah 0, 1, dan 2. Masukkan hipotesis a ≤ 2 dan keluarlah hipotesis \"atau\" dengan tiga kasus. Dipisahkan dengan cases, hasilnya a = 0 dan sisanya (a = 1 ∨ a = 2)."
+    },
+    "MyNat.dvd_two": {
+      "about": "Pembagi 2 hanyalah 1 dan 2. Masukkan hipotesis d ∣ 2 dan keluarlah d = 1 ∨ d = 2."
+    },
+    "MyNat.prime_two": {
+      "about": "2 adalah bilangan prima. Ia bilangan prima terkecil dan satu-satunya yang genap."
+    },
+    "MyNat.dvd_one": {
+      "about": "Satu-satunya pembagi 1 adalah 1. Masukkan hipotesis d ∣ 1 dan keluarlah d = 1."
+    },
+    "MyNat.coprime_succ": {
+      "about": "Satu-satunya bilangan yang membagi dua tetangga n dan succ n adalah 1. Kartu ini menerima dua hipotesis, jadi dipakai dengan have. Bilangan prima bukan 1, jadi tidak ada bilangan prima yang membagi dua bilangan bertetangga."
+    },
+    "MyNat.even_prime": {
+      "about": "Satu-satunya bilangan prima genap adalah 2. Kartu ini menerima hipotesis Prime p dan 2 ∣ p, jadi dipakai dengan have."
+    },
+    "MyNat.fact_zero": {
+      "about": "Aturan faktorial 1: faktorial dari 0 adalah 1, karena hasil kali tanpa apa pun adalah 1. Faktorial didefinisikan oleh aturan ini dan fact_succ. Ini definisi, jadi kamu menerimanya tanpa bukti."
+    },
+    "MyNat.fact_succ": {
+      "about": "Aturan faktorial 2: faktorial dari bilangan berikutnya (succ n) adalah faktorial dari n dikali succ n. Faktorial didefinisikan oleh aturan ini dan fact_zero. Ini definisi, jadi kamu menerimanya tanpa bukti."
+    },
+    "MyNat.fact_one": {
+      "about": "Faktorial dari 1 adalah 1."
+    },
+    "MyNat.fact_pos": {
+      "about": "Faktorial selalu paling sedikit 1, karena yang dikalikan hanya bilangan yang paling sedikit 1. Saat mengeluarkannya dengan have, masukkan sebuah bilangan."
+    },
+    "MyNat.dvd_fact": {
+      "about": "Bilangan d yang paling sedikit 1 dan paling banyak n membagi faktorial dari n, karena faktorial adalah hasil kali semua bilangan dari 1 sampai n. Kartu ini menerima asumsi 1 ≤ d dan d ≤ n, jadi pakailah dengan have."
+    },
+    "MyNat.prime_or_composite": {
+      "about": "Bilangan yang paling sedikit 2 adalah bilangan prima, atau punya pembagi yang paling sedikit 2 dan lebih kecil darinya (d lebih kecil dari n ditulis succ d ≤ n). Ini terlihat kalau pembaginya diperiksa satu per satu, jadi kamu menerimanya tanpa bukti. Masukkan asumsi 2 ≤ n dan keluar asumsi \"atau\". Pisahkan dengan cases."
+    },
+    "MyNat.prime_factor_self": {
+      "about": "Faktor prima dari bilangan prima p adalah p sendiri. Masukkan asumsi Prime p dan keluar \"p punya faktor prima\"."
+    },
+    "MyNat.prime_factor_of_dvd": {
+      "about": "Kalau d punya faktor prima dan d membagi n, maka n juga punya faktor prima, karena pembagi dari pembagi adalah pembagi. Kartu ini menerima dua asumsi, jadi pakailah dengan have."
+    },
+    "MyNat.exists_prime_factor_lt": {
+      "about": "Bilangan yang paling sedikit 2 punya faktor prima. Supaya induksi bisa menjangkau, pernyataannya diperluas menjadi tentang \"m yang lebih kecil dari n\" (succ m ≤ n). Kartu ini menerima asumsi succ m ≤ n dan 2 ≤ m, jadi pakailah dengan have. Untuk memakainya pada satu m saja, taruh succ m di tempat n dan beri le_refl (succ m)."
     }
   }
 }

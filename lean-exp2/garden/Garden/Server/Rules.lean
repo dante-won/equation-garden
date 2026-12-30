@@ -42,7 +42,7 @@ def baseConstants : List Name := [
   -- "there is a number such that …" and the definitions that unfold to it
   ``Exists, ``LE.le, ``MyNat.le, ``MyNat.instLE,
   -- "divides": the number theory world's "there is a number such that a * c = b"
-  ``Dvd.dvd, ``MyNat.dvd, ``MyNat.instDvd,
+  ``Dvd.dvd, ``MyNat.dvd, ``MyNat.instDvd, ``MyNat.Prime, ``MyNat.fact,
   -- "this or that": the statements of the inequality world
   ``Or, ``And, ``Iff,
   -- a `↔` card in `rw` (`propext` turns it into an equation of statements) and in `apply`

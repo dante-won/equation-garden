@@ -56,6 +56,9 @@ object Tips {
         Concept("function", world = "fn"),
         Concept("injective", stages = setOf("fn.3"), example = CardExample(hyp = "f a = f b", before = "a = b", tactic = "apply hf at h", after = "a = b", hypAfter = "a = b")),
         Concept("surjective", stages = setOf("fn.9")),
+        // 소수 나무: Prime p 는 문장 둘을 묶은 이름이라 화면의 글만으로는 뜻을 알 수 없다. 뜻과 가르는 법을 첫 월드에서 알려 준다.
+        Concept("prime", world = "prime", example = CardExample(hyp = "Prime p", before = "2 ≤ p", tactic = "cases h", after = "2 ≤ p", hypAfter = "2 ≤ p")),
+        Concept("factorial", world = "factor", example = CardExample(before = "fact (succ n) = a", tactic = "rw [fact_succ]", after = "succ n * fact n = a")),
     )
 
     /**

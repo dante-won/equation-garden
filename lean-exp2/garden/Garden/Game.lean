@@ -66,6 +66,12 @@ def sub : MyNat → MyNat → MyNat
 
 instance instSub : Sub MyNat := ⟨sub⟩
 
+/-- Factorial: `fact n` is `n!`. The body is not exposed, so the game can only use `fact_zero`
+and `fact_succ` (the prime tree, `Garden/World/Factor.lean`). -/
+def fact : MyNat → MyNat
+  | zero => succ zero
+  | succ n => mul (succ n) (fact n)
+
 /-! ## Rule cards
 
 Definitions the player is handed instead of proving: what the numerals `1`, `2`, …
@@ -96,6 +102,10 @@ theorem mul_succ (a b : MyNat) : a * succ b = a * b + a := by rfl
 theorem pow_zero (a : MyNat) : a ^ 0 = 1 := by rfl
 
 theorem pow_succ (a b : MyNat) : a ^ succ b = a ^ b * a := by rfl
+
+theorem fact_zero : fact 0 = 1 := by rfl
+
+theorem fact_succ (n : MyNat) : fact (succ n) = succ n * fact n := by rfl
 
 theorem sub_zero (a : MyNat) : a - 0 = a := by rfl
 
@@ -296,5 +306,9 @@ in `tree`, in the order of `Garden.worlds`. -/
 structure TreeData where
   id : String
   name : String
+  /-- The tree whose hand this tree shares, when it is not its own: the prime tree (`prime`)
+  is about the natural numbers, so its stages hold the cards of the natural number tree and
+  the cards won here are held there too. Empty for a tree with a hand of its own. -/
+  hand : String := ""
 
 end Garden

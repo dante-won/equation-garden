@@ -8,6 +8,9 @@
     },
     "logic": {
       "name": "Logique"
+    },
+    "prime": {
+      "name": "Nombres premiers"
     }
   },
   "worlds": {
@@ -91,6 +94,12 @@
     },
     "fn": {
       "name": "Fonctions"
+    },
+    "prime": {
+      "name": "Diviseurs et nombres premiers"
+    },
+    "factor": {
+      "name": "Facteurs premiers et factorielles"
     }
   },
   "stages": {
@@ -4962,6 +4971,339 @@
         "Mets c dans hD avec have pour obtenir h : c ∈ D ↔ ¬c ∈ F c. Utilise hc à l'envers pour changer le D de h en F c, puis coupe avec cases : h dit « si c ∈ F c alors non c ∈ F c », et h2 est l'autre sens. Utilise h sur le but False et il reste à montrer c ∈ F c deux fois. À chaque fois utilise h2, puis mène à une contradiction avec h l'hypothèse reçue avec intro.",
         "have h := hD c, rw [← hc] at h, cases h, apply h, apply h2, intro, apply h, exact h3, exact h3, apply h2, intro, apply h, exact h3, exact h3"
       ]
+    },
+    "prime.1": {
+      "name": "Ce qu'est un nombre premier",
+      "teaches": "Prime p est un nom pour deux énoncés liés ensemble. Scinde-le avec cases et tu obtiens deux lignes",
+      "hints": [
+        "Te voilà devant un nouvel arbre. Celui-ci parle des nombres premiers. Prime p abrège « p vaut au moins 2, et les seuls diviseurs de p sont 1 et p ». Sors les deux énoncés du nom.",
+        "Choisis la carte cases et touche l'hypothèse h : elle se scinde en deux lignes. Le premier énoncé, 2 ≤ p, reste h. Le second, « pour tout d, si d ∣ p alors d = 1 ou d = p », apparaît sous le nom h2. Le but est exactement h, présente-la donc avec exact.",
+        "cases h, exact h"
+      ]
+    },
+    "prime.2": {
+      "name": "Diviseurs d'un nombre premier",
+      "teaches": "La seconde ligne après la scission est une flèche : « un diviseur vaut 1 ou le nombre lui-même »",
+      "hints": [
+        "Cette fois, utilise la seconde moitié. Un diviseur d de p vaut 1 ou p lui-même.",
+        "Scinde h avec cases : h2 est la flèche « si d ∣ p alors d = 1 ∨ d = p ». Applique h2 à l'hypothèse hd et hd devient d = 1 ∨ d = p, c'est-à-dire le but. En réussissant ce niveau, tu reçois la carte dvd_prime, qui fait la même chose en un seul coup.",
+        "cases h, apply h2 at hd, exact hd"
+      ]
+    },
+    "prime.3": {
+      "name": "1 n'est pas premier",
+      "teaches": "Un nombre premier vaut au moins 2, donc 1 n'est pas premier",
+      "hints": [
+        "Si 1 était premier, la première moitié dirait 2 ≤ 1. C'est impossible.",
+        "Scinde h avec cases : h est 2 ≤ 1. Écris 2 comme succ 1 avec two_eq_succ_one pour obtenir succ 1 ≤ 1, mets-la dans not_succ_le du monde Ordre et False en sort.",
+        "cases h, rw [two_eq_succ_one] at h, apply not_succ_le at h, exact h"
+      ]
+    },
+    "prime.4": {
+      "name": "Exercice : 0 n'est pas premier non plus",
+      "teaches": "La même idée pour 0",
+      "hints": [
+        "Si 0 était premier, il faudrait 2 ≤ 0. Le seul nombre qui vaut au plus 0 est 0.",
+        "Après la scission avec cases, mets h dans le_zero pour obtenir 2 = 0. Écris 2 comme succ 1 et mets-la dans succ_ne_zero pour obtenir False.",
+        "cases h, apply le_zero at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.5": {
+      "name": "2 n'est pas 1",
+      "teaches": "Écris les nombres avec succ et enlève une couche : des nombres différents montrent leur contradiction",
+      "hints": [
+        "Un diviseur d'un nombre premier vaut 1 ou ce nombre, donc des branches comme « 2 = 1 » reviendront souvent. Fabrique une carte qui les ferme.",
+        "Écris 2 comme succ 1 et 1 comme succ 0 pour obtenir succ (succ 0) = succ 0. Enlève une couche avec succ_inj : il reste succ 0 = 0, que succ_ne_zero change en False.",
+        "rw [two_eq_succ_one] at h, rw [one_eq_succ_zero] at h, apply succ_inj at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.6": {
+      "name": "0 ne divise que 0",
+      "teaches": "Le seul multiple de 0 est 0",
+      "hints": [
+        "0 ∣ a signifie « 0 fois un certain nombre donne a ». 0 fois n'importe quoi vaut 0.",
+        "Utilise obtain sur h pour sortir c et hc : 0 * c = a. zero_mul en fait 0 = a, et en la retournant avec eq_symm tu obtiens le but.",
+        "obtain h, rw [zero_mul] at hc, apply eq_symm at hc, exact hc"
+      ]
+    },
+    "prime.7": {
+      "name": "Un diviseur n'est pas plus grand",
+      "teaches": "Un diviseur vaut au plus le nombre. Mais 0 est multiple de tout nombre : ce cas est mis à part",
+      "hints": [
+        "Si a divise b, alors a n'est pas plus grand que b. Il y a une exception : 0 est divisible par n'importe quel nombre, donc quand b vaut 0, a peut être quelconque. Distingue selon que le quotient sorti vaut 0 ou non.",
+        "Utilise obtain pour sortir c et hc : a * c = b, puis scinde c avec cases. Si c vaut 0, va à droite (right) : mul_zero change hc en 0 = b, retourne-la et présente-la. Si c vaut succ d, va à gauche (left) : réécris b en a * succ d avec hc à l'envers et développe avec mul_succ pour obtenir a ≤ a * d + a. Mets a devant avec add_comm et le_add_right ferme.",
+        "obtain h, cases c, right, rw [mul_zero] at hc, apply eq_symm at hc, exact hc, left, rw [← hc], rw [mul_succ], rw [add_comm], apply le_add_right"
+      ]
+    },
+    "prime.8": {
+      "name": "Seulement trois nombres jusqu'à 2",
+      "teaches": "Scinde « au plus » pas à pas et tu peux compter un à un les nombres possibles",
+      "hints": [
+        "Les nombres jusqu'à 2 sont 0, 1 et 2, et aucun autre. le_succ_split du monde Ordre scinde a ≤ succ b en « a ≤ b ou a = succ b ». Utilisée deux fois, elle donne trois cas.",
+        "Écris 2 comme succ 1, mets-la dans le_succ_split et scinde avec cases. Dans la branche a ≤ 1, écris 1 comme succ 0, scinde encore et utilise de nouveau cases. a ≤ 0 devient a = 0 avec le_zero. Dans chaque branche, choisis la bonne place avec left et right. Avec trois possibilités, après right tu choisis encore left ou right. Ajuste succ 0 et succ 1 côté but avec one_eq_succ_zero et two_eq_succ_one.",
+        "rw [two_eq_succ_one] at h, apply le_succ_split at h, cases h, rw [one_eq_succ_zero] at h, apply le_succ_split at h, cases h, apply le_zero at h, left, exact h, right, left, rw [one_eq_succ_zero], exact h, right, right, rw [two_eq_succ_one], exact h"
+      ]
+    },
+    "prime.9": {
+      "name": "Diviseurs de 2",
+      "teaches": "Un diviseur n'est pas plus grand, il n'y a donc que quelques candidats. Barre-les un à un",
+      "hints": [
+        "Un diviseur de 2 vaut au plus 2. Les candidats sont donc 0, 1 et 2, et 0 ne divise pas 2.",
+        "Pose le_of_dvd sur have et mets h pour obtenir h2 : d ≤ 2 ∨ 2 = 0. Scinde-la avec cases. Dans la branche d ≤ 2, fais trois cas avec le_two et scinde encore. Si d = 0, h devient 0 ∣ 2 et eq_zero_of_zero_dvd donne 2 = 0. Écris 2 comme succ 1, obtiens False avec succ_ne_zero et ferme avec contradiction. Ce qui reste, d = 1 ∨ d = 2, est le but. Ferme la branche 2 = 0 de la même façon.",
+        "have h2 := le_of_dvd h, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, contradiction, exact h2, rw [two_eq_succ_one] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.10": {
+      "name": "2 est premier",
+      "teaches": "constructor : pour montrer qu'un nombre est premier, on démontre les deux énoncés l'un après l'autre",
+      "hints": [
+        "Fabrique le premier nombre premier. Pour montrer Prime 2, il faut montrer à la fois « 2 ≤ 2 » et « un diviseur de 2 vaut 1 ou 2 ». La nouvelle carte constructor scinde le but en ces deux parties.",
+        "Scinde le but avec constructor. Le premier but, 2 ≤ 2, c'est le_refl. Le second commence par « pour tout d » : prends d avec intro, puis l'hypothèse h : d ∣ 2 avec un autre intro. Mets h dans dvd_two du niveau précédent et elle coïncide avec le but.",
+        "constructor, apply le_refl, intro, intro, apply dvd_two at h, exact h"
+      ]
+    },
+    "prime.11": {
+      "name": "Exercice : Montrer qu'un nombre est premier",
+      "teaches": "Présente ce que tu as aux deux buts créés par constructor",
+      "hints": [
+        "Tu as déjà en hypothèses les deux énoncés d'un nombre premier. Il suffit de les lier.",
+        "Scinde le but en deux avec constructor, puis présente h1 au premier but et h2 au second avec exact.",
+        "constructor, exact h1, exact h2"
+      ]
+    },
+    "prime.12": {
+      "name": "Le seul diviseur de 1 est 1",
+      "teaches": "Utilise pour 1 la méthode qui a compté les diviseurs de 2",
+      "hints": [
+        "Un diviseur de 1 vaut au plus 1, c'est donc 0 ou 1. 0 ne divise pas 1. C'est la même méthode que pour les diviseurs de 2.",
+        "Sors d ≤ 1 ∨ 1 = 0 avec have h2 := le_of_dvd h et scinde-la. Dans la branche d ≤ 1, écris 1 comme succ 0, scinde avec le_succ_split et utilise encore cases. Si d ≤ 0, le_zero donne d = 0, h devient 0 ∣ 1, et eq_zero_of_zero_dvd, one_eq_succ_zero et succ_ne_zero donnent False. Si d = succ 0, écris le 1 du but comme succ 0. Ferme aussi la branche 1 = 0 avec succ_ne_zero.",
+        "have h2 := le_of_dvd h, cases h2, rw [one_eq_succ_zero] at h2, apply le_succ_split at h2, cases h2, apply le_zero at h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, rw [one_eq_succ_zero], exact h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.13": {
+      "name": "Exercice : Deux voisins n'ont que 1 comme diviseur commun",
+      "teaches": "Relie une carte du monde Pair et impair à celle que tu viens de fabriquer",
+      "hints": [
+        "Un nombre qui divise n et succ n divise aussi 1 (dvd_one_of_dvd_succ du monde Pair et impair). Et le seul nombre qui divise 1 est 1.",
+        "Pose dvd_one_of_dvd_succ sur have et mets h1 et h2 pour obtenir h3 : d ∣ 1. Mets-la dans dvd_one et elle devient d = 1.",
+        "have h3 := dvd_one_of_dvd_succ h1 h2, apply dvd_one at h3, exact h3"
+      ]
+    },
+    "prime.14": {
+      "name": "Exercice : Aucun nombre premier ne divise deux voisins",
+      "teaches": "Le seul diviseur commun de deux voisins est 1, et 1 n'est pas premier",
+      "hints": [
+        "Si un nombre premier p divise n et succ n, alors p doit valoir 1. Mais 1 n'est pas premier. Ce fait est la clé de « il y a une infinité de nombres premiers ».",
+        "Obtiens p = 1 avec have h3 := coprime_succ h1 h2. Réécris le p de hp en 1 avec h3 pour obtenir Prime 1, que not_prime_one change en False.",
+        "have h3 := coprime_succ h1 h2, rw [h3] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "prime.15": {
+      "name": "Le seul nombre premier pair est 2",
+      "teaches": "Utilise la carte des diviseurs d'un nombre premier pour 2",
+      "hints": [
+        "Si 2 divise un nombre premier p, alors 2 vaut 1 ou p lui-même. 2 n'est pas 1.",
+        "Obtiens 2 = 1 ∨ 2 = p avec have h2 := dvd_prime hp h et scinde-la. 2 = 1 devient False avec two_ne_one, ferme donc avec contradiction. Retourne 2 = p avec eq_symm et c'est le but.",
+        "have h2 := dvd_prime hp h, cases h2, apply two_ne_one at h2, contradiction, apply eq_symm at h2, exact h2"
+      ]
+    },
+    "prime.16": {
+      "name": "Exercice : Quand un nombre premier en divise un autre",
+      "teaches": "Un diviseur d'un nombre premier vaut 1 ou ce nombre, et un nombre premier n'est pas 1",
+      "hints": [
+        "Si un nombre premier p divise un nombre premier q, alors p vaut 1 ou q. Comme p est premier, il ne peut pas valoir 1.",
+        "Obtiens p = 1 ∨ p = q avec have h2 := dvd_prime hq h et scinde-la. Si p = 1, hp devient Prime 1 et not_prime_one donne False. p = q est le but tel quel.",
+        "have h2 := dvd_prime hq h, cases h2, rw [h2] at hp, apply not_prime_one at hp, contradiction, exact h2"
+      ]
+    },
+    "prime.17": {
+      "name": "Boss : Un produit n'est pas premier",
+      "teaches": "Rien de nouveau. Mets le diviseur a dans la carte des diviseurs d'un nombre premier et ferme la branche restante par la taille",
+      "hints": [
+        "Le produit de deux nombres valant au moins 2 n'est pas premier. a est un diviseur de a * b ; si a * b était premier, a vaudrait 1 ou a * b lui-même. Le premier cas contredit 2 ≤ a. Le second contredit le fait que a * b doit être plus grand que a, puisque b vaut au moins 2.",
+        "Obtiens a = 1 ∨ a = a * b avec have h2 := dvd_mul_right a b et have h3 := dvd_prime h h2, puis scinde-la. Si a = 1, ha devient 2 ≤ 1 et not_succ_le ferme. Si a = a * b, mets hb et a dans mul_le_mul_left de la Cime pour fabriquer h4 : a * 2 ≤ a * b, et réécris-la en a * 2 ≤ a avec h3 à l'envers. Quand mul_two en fait a + a ≤ a, sors a + a + c = a avec obtain et obtiens a = 0 avec add_assoc, add_right_eq_self et eq_zero_of_add_eq_zero. Alors ha devient 2 ≤ 0, une contradiction.",
+        "have h2 := dvd_mul_right a b, have h3 := dvd_prime h h2, cases h3, rw [h3] at ha, rw [two_eq_succ_one] at ha, apply not_succ_le at ha, exact ha, have h4 := mul_le_mul_left hb a, rw [← h3] at h4, rw [mul_two] at h4, obtain h4, rw [add_assoc] at hc, apply add_right_eq_self at hc, apply eq_zero_of_add_eq_zero at hc, rw [hc] at ha, apply le_zero at ha, rw [two_eq_succ_one] at ha, apply succ_ne_zero at ha, exact ha"
+      ]
+    },
+    "prime.c1": {
+      "name": "Défi : Deux nombres qui se divisent l'un l'autre",
+      "teaches": "Utilise la carte « un diviseur n'est pas plus grand » dans les deux sens. Ferme à part les branches avec 0",
+      "hints": [
+        "Si deux nombres se divisent l'un l'autre, ils sont égaux. Un diviseur n'est pas plus grand, donc a ≤ b et b ≤ a. Mais le_of_dvd vient avec la branche « quand c'est 0 ».",
+        "Utilise le_of_dvd sur h1 et sur h2 pour obtenir h3 : a ≤ b ∨ b = 0 et h4 : b ≤ a ∨ a = 0, et scinde les deux. Si les deux disent « au plus », c'est le_antisymm. Dans la branche a = 0, h1 devient 0 ∣ b donc b = 0 ; dans la branche b = 0, h2 devient 0 ∣ a donc a = 0. Réécris les deux côtés en 0 et ferme avec rfl.",
+        "have h3 := le_of_dvd h1, have h4 := le_of_dvd h2, cases h3, cases h4, have h5 := le_antisymm h3 h4, exact h5, rw [h4] at h1, apply eq_zero_of_zero_dvd at h1, rw [h4], rw [h1], rfl, rw [h3] at h2, apply eq_zero_of_zero_dvd at h2, rw [h2], rw [h3], rfl"
+      ]
+    },
+    "prime.c2": {
+      "name": "Défi : Un nombre premier plus grand que 2 est impair",
+      "teaches": "Scinde avec la carte pair-ou-impair et ferme la branche paire avec « le seul nombre premier pair est 2 »",
+      "hints": [
+        "Tout nombre premier valant au moins 3 est impair. Dans ce jeu, un nombre impair est « un nombre dont le suivant est pair » (2 ∣ succ p). Tout nombre est pair ou impair, il suffit donc de montrer qu'il ne peut pas être pair.",
+        "Sors-la avec have h2 := even_or_succ_even p et scinde. Si p est pair, even_prime donne p = 2. Alors h devient 3 ≤ 2 ; écris 3 comme succ 2 et obtiens False avec not_succ_le. L'autre branche est le but tel quel.",
+        "have h2 := even_or_succ_even p, cases h2, have h3 := even_prime hp h2, rw [h3] at h, rw [three_eq_succ_two] at h, apply not_succ_le at h, contradiction, exact h2"
+      ]
+    },
+    "prime.c3": {
+      "name": "Défi : Les seuls nombres premiers voisins sont 2 et 3",
+      "teaches": "L'un de deux voisins est pair, et le seul nombre premier pair est 2",
+      "hints": [
+        "Si p et succ p sont tous deux premiers, alors p vaut 2. L'un de deux voisins est pair, et le seul nombre premier pair est 2. Demande-toi pourquoi succ p ne peut pas être le 2.",
+        "Scinde avec have h := even_or_succ_even p. Si p est pair, even_prime hp h est le but. Si succ p est pair, even_prime hq h donne succ p = 2. Écris 2 comme succ 1 et enlève une couche avec succ_inj pour obtenir p = 1 ; alors hp devient Prime 1, une contradiction par not_prime_one.",
+        "have h := even_or_succ_even p, cases h, have h2 := even_prime hp h, exact h2, have h2 := even_prime hq h, rw [two_eq_succ_one] at h2, apply succ_inj at h2, rw [h2] at hp, apply not_prime_one at hp, contradiction"
+      ]
+    },
+    "prime.c4": {
+      "name": "Défi : 3 est premier",
+      "teaches": "Regarde les candidats 0, 1, 2, 3 un à un. Si 2 ne divise pas 3, c'est une affaire de pair et d'impair",
+      "hints": [
+        "Les candidats pour diviser 3 sont 0, 1, 2 et 3. 0 ne divise pas 3, et 1 et 3 conviennent. Reste 2. 3 est succ 2 et 2 est pair, donc 3 est impair. Le niveau est long : tu peux d'abord fabriquer « 2 ne divise pas 3 » dans la serre et l'apporter.",
+        "Scinde avec constructor. Pour 2 ≤ 3, écris 3 comme succ 2 et c'est le_succ_self. Pour le second but, après deux intro, sors d ≤ 3 ∨ 3 = 0 avec le_of_dvd et scinde. Scinde d ≤ succ 2 avec le_succ_split et fais trois cas de d ≤ 2 avec le_two. Ferme d = 0 avec eq_zero_of_zero_dvd et d = 2 avec not_even_and_odd. Fabrique 2 ∣ 2 avec have h3 := dvd_mul_right 2 1 et mul_one. d = 1, c'est left, et d = succ 2, c'est right.",
+        "constructor, rw [three_eq_succ_two], apply le_succ_self, intro, intro, have h2 := le_of_dvd h, cases h2, rw [three_eq_succ_two] at h2, apply le_succ_split at h2, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [three_eq_succ_two] at h, apply succ_ne_zero at h, contradiction, cases h2, left, exact h2, rw [h2] at h, rw [three_eq_succ_two] at h, have h3 := dvd_mul_right 2 1, rw [mul_one] at h3, have h4 := not_even_and_odd h3 h, contradiction, right, rw [three_eq_succ_two], exact h2, rw [three_eq_succ_two] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "factor.1": {
+      "name": "Factorielle",
+      "teaches": "La factorielle fact n : le produit de 1 jusqu'à n. Deux cartes de règle la calculent",
+      "hints": [
+        "Un nouveau mot est apparu : fact. fact n est le produit de tous les nombres de 1 à n, et en mathématiques on l'écrit n!. Tu as reçu deux cartes de règle. fact_zero dit fact 0 = 1 et fact_succ dit fact (succ n) = succ n * fact n. Comme avec les cartes de règle des puissances, on déplie une couche à la fois.",
+        "Écris 1 sous la forme succ 0 et fact_succ le déplie en succ 0 * fact 0. Change fact 0 en 1 avec fact_zero, range avec mul_one et il reste succ 0 = succ 0.",
+        "rw [one_eq_succ_zero], rw [fact_succ], rw [fact_zero], rw [mul_one], rfl"
+      ]
+    },
+    "factor.2": {
+      "name": "Exercice : La factorielle de 2",
+      "teaches": "Déplie une couche et utilise la valeur déjà trouvée",
+      "hints": [
+        "2! = 2 × 1!. Tu as trouvé 1! au niveau précédent.",
+        "Écris 2 sous la forme succ 1 et déplie avec fact_succ pour obtenir succ 1 * fact 1. Change fact 1 en 1 avec la carte fact_one du niveau précédent et utilise mul_one.",
+        "rw [two_eq_succ_one], rw [fact_succ], rw [fact_one], rw [mul_one], rfl"
+      ]
+    },
+    "factor.3": {
+      "name": "Exercice : Une factorielle est un multiple de son nombre",
+      "teaches": "Dépliée d'une couche, une factorielle est un produit, et les cartes d'arithmétique connaissent les produits",
+      "hints": [
+        "La factorielle de succ n est succ n fois quelque chose. C'est donc un multiple de succ n.",
+        "Déplie avec fact_succ pour obtenir succ n ∣ succ n * fact n. C'est exactement ce que dit dvd_mul_right, du premier niveau d'arithmétique.",
+        "rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.4": {
+      "name": "Une factorielle vaut au moins 1",
+      "teaches": "Mesure une factorielle par récurrence. Sors de l'hypothèse de récurrence « combien il faut ajouter » et utilise-le",
+      "hints": [
+        "Une factorielle ne multiplie que des nombres qui valent au moins 1, donc elle vaut toujours au moins 1. Utilise la récurrence sur n. Dans l'étape, déplie fact (succ k) jusqu'à ce que fact k apparaisse seul. L'hypothèse de récurrence peut alors servir.",
+        "En 0, ce sont fact_zero et le_refl. Dans l'étape, fabrique k * fact k + fact k avec fact_succ et succ_mul, et amène fact k devant avec add_comm. Sors c et hc : 1 + c = fact k de ih avec obtain, et utilise hc à l'envers pour changer fact k en 1 + c. Donne-lui la forme 1 + (…) avec add_assoc et le_add_right ferme le but.",
+        "induction n, rw [fact_zero], apply le_refl, rw [fact_succ], rw [succ_mul], rw [add_comm], obtain ih, rw [← hc], rw [add_assoc], apply le_add_right"
+      ]
+    },
+    "factor.5": {
+      "name": "Exercice : Une factorielle n'est pas 0",
+      "teaches": "Sors avec have la carte que tu viens de fabriquer",
+      "hints": [
+        "Une factorielle vaut au moins 1. Si elle valait 0, tu aurais 1 ≤ 0.",
+        "Sors 1 ≤ fact n avec have h2 := fact_pos n et change fact n en 0 avec h. le_zero donne 1 = 0, et une fois 1 écrit succ 0, succ_ne_zero le transforme en False.",
+        "have h2 := fact_pos n, rw [h] at h2, apply le_zero at h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, exact h2"
+      ]
+    },
+    "factor.6": {
+      "name": "Exercice : Une factorielle vaut au moins son nombre",
+      "teaches": "Multiplier par quelque chose qui vaut au moins 1 ne rend pas un nombre plus petit (une carte de la Cime)",
+      "hints": [
+        "n! est n fois (n − 1)!, et une factorielle vaut au moins 1. Multiplier par quelque chose qui vaut au moins 1 ne rend pas un nombre plus petit. Seul 0 est à regarder à part.",
+        "Sépare n avec cases. En 0, c'est zero_le. En succ d, déplie avec fact_succ pour obtenir succ d ≤ succ d * fact d. Sors 1 ≤ fact d avec have h := fact_pos d et mets h et succ d dans le_mul_of_one_le, de la Cime : le h2 qui sort est le but.",
+        "cases n, apply zero_le, rw [fact_succ], have h := fact_pos d, have h2 := le_mul_of_one_le h (succ d), exact h2"
+      ]
+    },
+    "factor.7": {
+      "name": "Les nombres jusqu'à n divisent n!",
+      "teaches": "Fais la récurrence en laissant « pour tout d » dans le but. L'hypothèse de récurrence parle alors elle aussi de tout d",
+      "hints": [
+        "Tous les nombres de 1 à n divisent n!. Cette fois, le but commence par « pour tout d ». Avant de faire entrer d, utilise d'abord la récurrence sur n. L'hypothèse de récurrence ih commence alors elle aussi par « pour tout d », et tu peux l'utiliser pour n'importe quel d.",
+        "Après induction n, fais entrer d, h : 1 ≤ d et h2 avec trois intro dans chaque branche. En 0, h2 : d ≤ 0 donne d = 0 et h devient 1 ≤ 0, une contradiction. Dans l'étape, sépare h2 en d ≤ k et d = succ k avec le_succ_split. Si d ≤ k, déplie avec fact_succ, réduis le but à d ∣ fact k avec dvd_mul_of_dvd_right et utilise apply ih. Les deux buts qui restent sont h et h2. Si d = succ k, réécris le but et ferme-le avec fact_succ et dvd_mul_right.",
+        "induction n, intro, intro, intro, apply le_zero at h2, rw [h2] at h, apply le_zero at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h2, cases h2, rw [fact_succ], apply dvd_mul_of_dvd_right, apply ih, exact h, exact h2, rw [h2], rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.8": {
+      "name": "Exercice : À partir de 2, une factorielle est paire",
+      "teaches": "Mets deux hypothèses dans la carte du niveau précédent. Fabrique d'abord celle qui manque",
+      "hints": [
+        "dvd_fact prend 1 ≤ d et d ≤ n et donne d ∣ fact n. Fabrique d'abord le 1 ≤ 2 qu'il faut pour d = 2.",
+        "Sors 1 ≤ succ 1 avec have h2 := one_le_succ 1 et corrige-le en 1 ≤ 2 en utilisant two_eq_succ_one à l'envers. have h3 := dvd_fact h2 h est le but.",
+        "have h2 := one_le_succ 1, rw [← two_eq_succ_one] at h2, have h3 := dvd_fact h2 h, exact h3"
+      ]
+    },
+    "factor.9": {
+      "name": "Premier, ou un diviseur plus petit",
+      "teaches": "Une carte reçue, prime_or_composite : un nombre qui vaut au moins 2 est premier, ou bien il a un diviseur qui vaut au moins 2 et qui est plus petit que lui",
+      "hints": [
+        "Tu as reçu une nouvelle carte, prime_or_composite. Un nombre n qui vaut au moins 2 est premier, ou bien il a un diviseur d qui vaut au moins 2 et qui est plus petit que n (d < n s'écrit succ d ≤ n). On le voit en regardant les diviseurs un par un, mais les coups de ce jeu ne savent pas écrire « les regarder un par un », donc tu la reçois sans la prouver.",
+        "Sors-la avec have h2 := prime_or_composite h et sépare-la avec cases. Dans la branche du nombre premier, mets-la dans hn pour obtenir False et ferme avec contradiction. L'autre branche est le but tel quel.",
+        "have h2 := prime_or_composite h, cases h2, apply hn at h2, contradiction, exact h2"
+      ]
+    },
+    "factor.10": {
+      "name": "Un nombre premier est son propre facteur premier",
+      "teaches": "Face à un but « il y a un facteur premier », propose un nombre premier et montre deux choses (il est premier, il divise)",
+      "hints": [
+        "Un nombre premier qui divise un nombre s'appelle un facteur premier de ce nombre. « Il y a un facteur premier » s'écrit ∃ q, Prime q ∧ q ∣ p. Si p est premier, p lui-même est un facteur premier.",
+        "Propose p avec use et il reste Prime p ∧ p ∣ p. Sépare-le avec constructor. La première partie est h. Pour la seconde, propose 1 et ferme avec mul_one.",
+        "use p, constructor, exact h, use 1, rw [mul_one], rfl"
+      ]
+    },
+    "factor.11": {
+      "name": "Exercice : Un facteur premier d'un nombre pair",
+      "teaches": "Propose toi-même un facteur premier",
+      "hints": [
+        "Un facteur premier de 2 * a saute aux yeux.",
+        "Propose 2 avec use et sépare avec constructor. Prime 2 est prime_two, du monde précédent, et 2 ∣ 2 * a est dvd_mul_right.",
+        "use 2, constructor, apply prime_two, apply dvd_mul_right"
+      ]
+    },
+    "factor.12": {
+      "name": "Un facteur premier d'un diviseur est un facteur premier à moi",
+      "teaches": "Propose tel quel le facteur premier que tu as sorti. Enchaîne les divisions avec dvd_trans",
+      "hints": [
+        "Si d a un facteur premier et que d divise n, ce facteur premier est aussi un facteur premier de n, car un diviseur d'un diviseur est un diviseur.",
+        "Sors c et hc : Prime c ∧ c ∣ d de h1 avec obtain et sépare-la avec cases : tu obtiens hc : Prime c et h3 : c ∣ d. Après use c et constructor, le premier but est hc. Fabrique le second avec have h4 := dvd_trans h3 h2.",
+        "obtain h1, cases hc, use c, constructor, exact hc, have h4 := dvd_trans h3 h2, exact h4"
+      ]
+    },
+    "factor.13": {
+      "name": "Boss : Un nombre à partir de 2 a un facteur premier",
+      "teaches": "Élargis l'énoncé, puis utilise la récurrence : « pour tout m plus petit que n ». L'hypothèse de récurrence atteint alors aussi des nombres bien plus petits",
+      "hints": [
+        "Un nombre m qui vaut au moins 2 a un facteur premier. Si m n'est pas premier, il a un diviseur plus petit c, et un facteur premier de c est un facteur premier de m. Mais c n'est pas le nombre juste avant m. Il peut être bien plus petit, donc l'hypothèse de récurrence ordinaire ne l'atteint pas. L'énoncé est donc élargi en « pour tout m plus petit que n » (succ m ≤ n), et la récurrence porte sur n. L'hypothèse de récurrence parle alors de tous les nombres plus petits que k.",
+        "Après induction n, fais entrer m, h et h2 avec trois intro dans chaque branche. En 0, h : succ m ≤ 0 est une contradiction par le_zero et succ_ne_zero. Dans l'étape, sépare h avec le_succ_split. Si succ m ≤ k, mets h dans ih puis h2 dans le résultat, et c'est fini. Si succ m = succ k, obtiens m = k avec succ_inj et sépare prime_or_composite h2. S'il est premier, utilise prime_factor_self. Sinon, sors hc : c ∣ m, h3 : 2 ≤ c et h4 : succ c ≤ m avec obtain et deux cases. Change le m de h4 en k avec h et il entre dans ih. Mets-y h3 et un facteur premier de c sort. prime_factor_of_dvd le transporte vers m.",
+        "induction n, intro, intro, intro, apply le_zero at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h, cases h, apply ih at h, apply h at h2, exact h2, apply succ_inj at h, have h3 := prime_or_composite h2, cases h3, have h4 := prime_factor_self h3, exact h4, obtain h3, cases hc, cases h3, rw [h] at h4, apply ih at h4, apply h4 at h3, have h5 := prime_factor_of_dvd h3 hc, exact h5"
+      ]
+    },
+    "factor.c1": {
+      "name": "Défi : De l'énoncé élargi à l'énoncé d'origine",
+      "teaches": "Mets « n est plus petit que succ n » dans la carte de l'énoncé élargi et l'énoncé d'origine sort",
+      "hints": [
+        "La carte du boss dit « si succ m ≤ n et 2 ≤ m, alors m a un facteur premier ». Sors-en ce que nous voulions vraiment dire. n est plus petit que succ n.",
+        "Fabrique succ n ≤ succ n avec have h2 := le_refl (succ n). have h3 := exists_prime_factor_lt h2 h est le but.",
+        "have h2 := le_refl (succ n), have h3 := exists_prime_factor_lt h2 h, exact h3"
+      ]
+    },
+    "factor.c2": {
+      "name": "Défi : Un nombre premier jusqu'à n ne divise pas n! + 1",
+      "teaches": "Les nombres jusqu'à n divisent n!, et le seul diviseur commun de deux voisins est 1",
+      "hints": [
+        "Si p vaut au plus n, p divise n!. Si un tel p divisait aussi n! + 1 (succ (fact n)), il diviserait deux nombres voisins. Cela ne peut pas arriver à un nombre premier.",
+        "dvd_fact a besoin de 1 ≤ p. Fabrique 2 ≤ p avec two_le_of_prime hp et 1 ≤ 2 avec one_le_succ 1 et two_eq_succ_one, puis relie-les avec le_trans. have h5 := dvd_fact h4 h est p ∣ fact n, et coprime_succ h5 hd donne p = 1. Une fois que hp devient Prime 1, not_prime_one termine.",
+        "have h2 := two_le_of_prime hp, have h3 := one_le_succ 1, rw [← two_eq_succ_one] at h3, have h4 := le_trans h3 h2, have h5 := dvd_fact h4 h, have h6 := coprime_succ h5 hd, rw [h6] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "factor.c3": {
+      "name": "Défi : Il y a une infinité de nombres premiers",
+      "teaches": "La preuve d'Euclide : un facteur premier de n! + 1 est plus grand que n",
+      "hints": [
+        "Euclide a démontré ce théorème il y a 2300 ans. Quel que soit le nombre n que tu prends, il y a un nombre premier plus grand que n. Les nombres premiers ne s'arrêtent donc jamais. La clé est n! + 1. Ce nombre a un facteur premier, et ce facteur premier ne peut pas valoir n ou moins : tous les nombres jusqu'à n divisent n!, et un nombre premier ne peut pas diviser deux nombres voisins.",
+        "Fabrique d'abord 2 ≤ succ (fact n) : applique succ_le_succ à fact_pos n et utilise two_eq_succ_one à l'envers. Mets-le dans exists_prime_factor_lt avec le_refl (succ (succ (fact n))) et un facteur premier de succ (fact n) sort. Sors c, hc : Prime c et h3 : c ∣ succ (fact n) avec obtain et cases, puis use c, constructor, exact hc. Sépare le succ n ≤ c qui reste avec have h4 := le_or_lt c n. Si c ≤ n, fabrique 1 ≤ c, obtiens c ∣ fact n avec dvd_fact, et coprime_succ donne c = 1. hc devient Prime 1, une contradiction. L'autre branche est le but tel quel.",
+        "have h := fact_pos n, apply succ_le_succ at h, rw [← two_eq_succ_one] at h, have h2 := le_refl (succ (succ (fact n))), have h3 := exists_prime_factor_lt h2 h, obtain h3, cases hc, use c, constructor, exact hc, have h4 := le_or_lt c n, cases h4, have h5 := two_le_of_prime hc, have h6 := one_le_succ 1, rw [← two_eq_succ_one] at h6, have h7 := le_trans h6 h5, have h8 := dvd_fact h7 h4, have h9 := coprime_succ h8 h3, rw [h9] at hc, apply not_prime_one at hc, contradiction, exact h4"
+      ]
     }
   },
   "cards": {
@@ -5631,6 +5973,69 @@
     },
     "Sets.inter_union_sub": {
       "about": "Répartit une intersection sur une réunion. Utilise-la sur l'hypothèse x ∈ A ∩ (B ∪ C) avec apply et elle devient x ∈ A ∩ B ∪ A ∩ C."
+    },
+    "MyNat.two_le_of_prime": {
+      "about": "Un nombre premier vaut au moins 2. Mets l'hypothèse Prime p et 2 ≤ p en sort. Si tu as aussi besoin de la seconde moitié (les seuls diviseurs sont 1 et lui-même), scinde l'hypothèse avec cases."
+    },
+    "MyNat.dvd_prime": {
+      "about": "Un diviseur d'un nombre premier vaut 1 ou ce nombre premier. La carte prend les hypothèses Prime p et d ∣ p, elle s'utilise donc avec have. Scinde avec cases l'hypothèse « ou » obtenue."
+    },
+    "MyNat.not_prime_one": {
+      "about": "1 n'est pas premier, car un nombre premier vaut au moins 2. Mets l'hypothèse Prime 1 et False en sort."
+    },
+    "MyNat.two_ne_one": {
+      "about": "2 n'est pas 1. Mets l'hypothèse 2 = 1 et False en sort. Sers-t'en pour fermer la branche « 2 = 1 » qui apparaît quand on scinde les diviseurs d'un nombre premier."
+    },
+    "MyNat.eq_zero_of_zero_dvd": {
+      "about": "Le seul nombre que 0 divise est 0, car 0 fois n'importe quoi vaut 0. Mets l'hypothèse 0 ∣ a et a = 0 en sort."
+    },
+    "MyNat.le_of_dvd": {
+      "about": "Un diviseur n'est pas plus grand que le nombre. Mais 0 est multiple de tout nombre, donc a ∣ b donne a ≤ b ou b = 0. Mets l'hypothèse pour obtenir une hypothèse « ou », puis scinde-la avec cases."
+    },
+    "MyNat.le_two": {
+      "about": "Les seuls nombres jusqu'à 2 sont 0, 1 et 2. Mets l'hypothèse a ≤ 2 et une hypothèse « ou » à trois cas en sort. Scindée avec cases, elle donne a = 0 et le reste (a = 1 ∨ a = 2)."
+    },
+    "MyNat.dvd_two": {
+      "about": "Les seuls diviseurs de 2 sont 1 et 2. Mets l'hypothèse d ∣ 2 et d = 1 ∨ d = 2 en sort."
+    },
+    "MyNat.prime_two": {
+      "about": "2 est premier. C'est le plus petit nombre premier et le seul qui soit pair."
+    },
+    "MyNat.dvd_one": {
+      "about": "Le seul diviseur de 1 est 1. Mets l'hypothèse d ∣ 1 et d = 1 en sort."
+    },
+    "MyNat.coprime_succ": {
+      "about": "Le seul nombre qui divise deux voisins n et succ n est 1. La carte prend deux hypothèses, elle s'utilise donc avec have. Un nombre premier n'est pas 1, donc aucun nombre premier ne divise deux nombres voisins."
+    },
+    "MyNat.even_prime": {
+      "about": "Le seul nombre premier pair est 2. La carte prend les hypothèses Prime p et 2 ∣ p, elle s'utilise donc avec have."
+    },
+    "MyNat.fact_zero": {
+      "about": "Règle de la factorielle 1 : la factorielle de 0 vaut 1, car un produit de rien vaut 1. La factorielle est définie par cette règle et fact_succ. C'est une définition, donc tu l'acceptes sans preuve."
+    },
+    "MyNat.fact_succ": {
+      "about": "Règle de la factorielle 2 : la factorielle du nombre suivant (succ n) est la factorielle de n multipliée par succ n. La factorielle est définie par cette règle et fact_zero. C'est une définition, donc tu l'acceptes sans preuve."
+    },
+    "MyNat.fact_one": {
+      "about": "La factorielle de 1 vaut 1."
+    },
+    "MyNat.fact_pos": {
+      "about": "Une factorielle vaut toujours au moins 1, car on ne multiplie que des nombres qui valent au moins 1. Quand tu la sors avec have, mets un nombre."
+    },
+    "MyNat.dvd_fact": {
+      "about": "Un nombre d qui vaut au moins 1 et au plus n divise la factorielle de n, car la factorielle est le produit de tout ce qui va de 1 à n. La carte prend les hypothèses 1 ≤ d et d ≤ n, donc elle s'utilise avec have."
+    },
+    "MyNat.prime_or_composite": {
+      "about": "Un nombre qui vaut au moins 2 est premier, ou bien il a un diviseur qui vaut au moins 2 et qui est plus petit que lui (d plus petit que n s'écrit succ d ≤ n). On le voit en regardant les diviseurs un par un, donc tu l'acceptes sans preuve. Mets l'hypothèse 2 ≤ n et une hypothèse « ou » sort. Sépare-la avec cases."
+    },
+    "MyNat.prime_factor_self": {
+      "about": "Le facteur premier d'un nombre premier p est p lui-même. Mets l'hypothèse Prime p et « p a un facteur premier » sort."
+    },
+    "MyNat.prime_factor_of_dvd": {
+      "about": "Si d a un facteur premier et que d divise n, alors n a aussi un facteur premier, car un diviseur d'un diviseur est un diviseur. La carte prend deux hypothèses, donc elle s'utilise avec have."
+    },
+    "MyNat.exists_prime_factor_lt": {
+      "about": "Un nombre qui vaut au moins 2 a un facteur premier. Pour que la récurrence puisse l'atteindre, l'énoncé est élargi : il parle de « m plus petit que n » (succ m ≤ n). La carte prend les hypothèses succ m ≤ n et 2 ≤ m, donc elle s'utilise avec have. Pour l'utiliser avec un seul m, mets succ m à la place de n et donne-lui le_refl (succ m)."
     }
   }
 }

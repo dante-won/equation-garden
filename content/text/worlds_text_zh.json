@@ -8,6 +8,9 @@
     },
     "logic": {
       "name": "逻辑"
+    },
+    "prime": {
+      "name": "素数"
     }
   },
   "worlds": {
@@ -91,6 +94,12 @@
     },
     "fn": {
       "name": "函数"
+    },
+    "prime": {
+      "name": "约数与素数"
+    },
+    "factor": {
+      "name": "素因数与阶乘"
     }
   },
   "stages": {
@@ -4962,6 +4971,339 @@
         "用 have 往 hD 里放入 c，得到 h: c ∈ D ↔ ¬c ∈ F c。反向使用 hc，把 h 里的 D 换成 F c，再用 cases 拆开：h 是“c ∈ F c 则 c ∈ F c 不成立”，h2 是反方向。把 h 用在目标 False 上，剩下的是两次证明 c ∈ F c。每次都用 h2，再把 intro 接收到的假设用 h 引向矛盾。",
         "have h := hD c, rw [← hc] at h, cases h, apply h, apply h2, intro, apply h, exact h3, exact h3, apply h2, intro, apply h, exact h3, exact h3"
       ]
+    },
+    "prime.1": {
+      "name": "什么是素数",
+      "teaches": "素数（Prime p）是把两句话捆在一起的名字。用 cases 拆开就成了两行",
+      "hints": [
+        "来到了新的树。这里研究素数。Prime p 是“p 不小于 2，并且 p 的约数只有 1 和 p”的简写。把名字里的两句话取出来看看。",
+        "选 cases 卡牌，点假设 h，h 就拆成两行。前一句 2 ≤ p 仍叫 h，后一句“对所有 d，若 d ∣ p 则 d = 1 或 d = p”成为 h2。目标和 h 一样，用 exact 交出去即可。",
+        "cases h, exact h"
+      ]
+    },
+    "prime.2": {
+      "name": "素数的约数",
+      "teaches": "拆开后的第二行是一个箭头：“是约数，就是 1 或它自身”",
+      "hints": [
+        "这次用素数的后半句。p 的约数 d 是 1 或 p 自身。",
+        "用 cases 拆开 h，h2 就是“若 d ∣ p 则 d = 1 ∨ d = p”这个箭头。用 apply 把 h2 用在假设 hd 上，hd 变成 d = 1 ∨ d = p，这就是目标。通过这一关会得到一步完成同样事情的卡牌 dvd_prime。",
+        "cases h, apply h2 at hd, exact hd"
+      ]
+    },
+    "prime.3": {
+      "name": "1 不是素数",
+      "teaches": "素数不小于 2，所以 1 不是素数",
+      "hints": [
+        "假如 1 是素数，素数的前半句就说 2 ≤ 1。这是不可能的。",
+        "用 cases 拆开 h，h 是 2 ≤ 1。用 two_eq_succ_one 把 2 写成 succ 1，得到 succ 1 ≤ 1，放进顺序世界的 not_succ_le 就得到 False。",
+        "cases h, rw [two_eq_succ_one] at h, apply not_succ_le at h, exact h"
+      ]
+    },
+    "prime.4": {
+      "name": "练习：0 也不是素数",
+      "teaches": "把同样的想法用在 0 上",
+      "hints": [
+        "如果 0 是素数，就应有 2 ≤ 0。不超过 0 的数只有 0。",
+        "用 cases 拆开后，把 h 放进 le_zero 得到 2 = 0。把 2 写成 succ 1，放进 succ_ne_zero 就是 False。",
+        "cases h, apply le_zero at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.5": {
+      "name": "2 不是 1",
+      "teaches": "把数用 succ 展开再剥一层，不同的数之间的矛盾就露出来了",
+      "hints": [
+        "素数的约数是 1 或它自身，所以今后常会出现“2 = 1”这样的分支。先做一张关闭这种分支的卡牌。",
+        "把 2 写成 succ 1，把 1 写成 succ 0，得到 succ (succ 0) = succ 0。用 succ_inj 剥一层成为 succ 0 = 0，succ_ne_zero 把它变成 False。",
+        "rw [two_eq_succ_one] at h, rw [one_eq_succ_zero] at h, apply succ_inj at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.6": {
+      "name": "0 只整除 0",
+      "teaches": "0 的倍数只有 0",
+      "hints": [
+        "0 ∣ a 的意思是“0 乘某个数得到 a”。0 乘什么都是 0。",
+        "用 obtain 从 h 中取出 c 和 hc : 0 * c = a。zero_mul 使它变成 0 = a，用 eq_symm 翻过来就是目标。",
+        "obtain h, rw [zero_mul] at hc, apply eq_symm at hc, exact hc"
+      ]
+    },
+    "prime.7": {
+      "name": "约数不会更大",
+      "teaches": "约数不超过那个数。但 0 是所有数的倍数，要单独拿出来",
+      "hints": [
+        "如果 a 整除 b，a 就不比 b 大。有一个例外：0 能被任何数整除，所以 b 是 0 时 a 是什么都行。按取出的商是不是 0 来分情况。",
+        "用 obtain 取出 c 和 hc : a * c = b，再用 cases 分 c。c 是 0 时选右边（right）：mul_zero 把 hc 变成 0 = b，翻过来交出去。c 是 succ d 时选左边（left）：反向用 hc 把 b 换成 a * succ d，用 mul_succ 展开得到 a ≤ a * d + a。用 add_comm 把 a 放到前面，le_add_right 就能关闭。",
+        "obtain h, cases c, right, rw [mul_zero] at hc, apply eq_symm at hc, exact hc, left, rw [← hc], rw [mul_succ], rw [add_comm], apply le_add_right"
+      ]
+    },
+    "prime.8": {
+      "name": "不超过 2 的数只有三个",
+      "teaches": "把“不超过”一格一格地拆开，就能把可能的数一个个数出来",
+      "hints": [
+        "不超过 2 的数只有 0、1、2。顺序世界的 le_succ_split 把 a ≤ succ b 拆成“a ≤ b 或 a = succ b”。用两次就得到三种情况。",
+        "把 2 写成 succ 1，放进 le_succ_split，再用 cases 拆开。在 a ≤ 1 的分支里把 1 写成 succ 0，再拆一次并再分。a ≤ 0 用 le_zero 变成 a = 0。每个分支用 left 和 right 选对位置。“或”有三项时，选 right 之后还要再选 left 或 right。succ 0 和 succ 1 在目标一侧用 one_eq_succ_zero、two_eq_succ_one 对齐。",
+        "rw [two_eq_succ_one] at h, apply le_succ_split at h, cases h, rw [one_eq_succ_zero] at h, apply le_succ_split at h, cases h, apply le_zero at h, left, exact h, right, left, rw [one_eq_succ_zero], exact h, right, right, rw [two_eq_succ_one], exact h"
+      ]
+    },
+    "prime.9": {
+      "name": "2 的约数",
+      "teaches": "约数不会更大，所以候选只有几个。逐个排除",
+      "hints": [
+        "2 的约数不超过 2。于是候选只有 0、1、2，而 0 不整除 2。",
+        "把 le_of_dvd 放到 have 上并放入 h，得到 h2 : d ≤ 2 ∨ 2 = 0。用 cases 拆开。在 d ≤ 2 的分支里用 le_two 得到三种情况再拆。d = 0 时 h 变成 0 ∣ 2，eq_zero_of_zero_dvd 给出 2 = 0。把 2 写成 succ 1，用 succ_ne_zero 得到 False，再用 contradiction 关闭。剩下的 d = 1 ∨ d = 2 就是目标。2 = 0 的分支用同样的办法关闭。",
+        "have h2 := le_of_dvd h, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, contradiction, exact h2, rw [two_eq_succ_one] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.10": {
+      "name": "2 是素数",
+      "teaches": "constructor：要证明是素数，就把两句话逐一证明",
+      "hints": [
+        "来造第一个素数。要证明 Prime 2，必须同时证明“2 ≤ 2”和“2 的约数是 1 或 2”。新卡牌 constructor 把目标分成这两个。",
+        "用 constructor 拆分目标。第一个目标 2 ≤ 2 用 le_refl。第二个目标以“对所有 d”开头，用 intro 接收 d，再用一次 intro 接收假设 h : d ∣ 2。把 h 放进上一关的 dvd_two，就和目标一样了。",
+        "constructor, apply le_refl, intro, intro, apply dvd_two at h, exact h"
+      ]
+    },
+    "prime.11": {
+      "name": "练习：要证明是素数",
+      "teaches": "把手里的东西交给 constructor 分出的两个目标",
+      "hints": [
+        "素数的两句话已经作为假设在手里了。只要捆起来就行。",
+        "用 constructor 把目标分成两个，第一个目标用 exact 交出 h1，第二个目标交出 h2。",
+        "constructor, exact h1, exact h2"
+      ]
+    },
+    "prime.12": {
+      "name": "1 的约数只有 1",
+      "teaches": "把数 2 的约数时的方法用在 1 上",
+      "hints": [
+        "1 的约数不超过 1，所以是 0 或 1。0 不整除 1。和找 2 的约数的方法完全一样。",
+        "用 have h2 := le_of_dvd h 取出 d ≤ 1 ∨ 1 = 0 并拆开。在 d ≤ 1 的分支里把 1 写成 succ 0，用 le_succ_split 拆开再分。d ≤ 0 时 le_zero 给出 d = 0，h 变成 0 ∣ 1，用 eq_zero_of_zero_dvd、one_eq_succ_zero、succ_ne_zero 得到 False。d = succ 0 时把目标里的 1 写成 succ 0 来对齐。1 = 0 的分支也用 succ_ne_zero 关闭。",
+        "have h2 := le_of_dvd h, cases h2, rw [one_eq_succ_zero] at h2, apply le_succ_split at h2, cases h2, apply le_zero at h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, rw [one_eq_succ_zero], exact h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.13": {
+      "name": "练习：相邻两数的公约数是 1",
+      "teaches": "把奇与偶世界的卡牌和刚做的卡牌接起来",
+      "hints": [
+        "同时整除 n 和 succ n 的数也整除 1（奇与偶世界的 dvd_one_of_dvd_succ）。而整除 1 的数只有 1。",
+        "把 dvd_one_of_dvd_succ 放到 have 上并放入 h1、h2，得到 h3 : d ∣ 1。放进 dvd_one 就变成 d = 1。",
+        "have h3 := dvd_one_of_dvd_succ h1 h2, apply dvd_one at h3, exact h3"
+      ]
+    },
+    "prime.14": {
+      "name": "练习：素数不能同时整除相邻的两个数",
+      "teaches": "相邻两数的公约数只有 1，而 1 不是素数",
+      "hints": [
+        "如果素数 p 既整除 n 又整除 succ n，p 就必须是 1。可是 1 不是素数。这个事实是“素数有无穷多个”的钥匙。",
+        "用 have h3 := coprime_succ h1 h2 得到 p = 1。用 h3 把 hp 里的 p 换成 1，成为 Prime 1，not_prime_one 把它变成 False。",
+        "have h3 := coprime_succ h1 h2, rw [h3] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "prime.15": {
+      "name": "偶素数只有 2",
+      "teaches": "把素数约数的卡牌用在 2 上",
+      "hints": [
+        "如果 2 整除素数 p，那么 2 是 1 或 p 自身。2 不是 1。",
+        "用 have h2 := dvd_prime hp h 得到 2 = 1 ∨ 2 = p 并拆开。2 = 1 用 two_ne_one 变成 False，用 contradiction 关闭。2 = p 用 eq_symm 翻过来就是目标。",
+        "have h2 := dvd_prime hp h, cases h2, apply two_ne_one at h2, contradiction, apply eq_symm at h2, exact h2"
+      ]
+    },
+    "prime.16": {
+      "name": "练习：素数整除素数时",
+      "teaches": "素数的约数是 1 或它自身，而素数不是 1",
+      "hints": [
+        "如果素数 p 整除素数 q，那么 p 是 1 或 q。p 是素数，不可能是 1。",
+        "用 have h2 := dvd_prime hq h 得到 p = 1 ∨ p = q 并拆开。p = 1 时 hp 变成 Prime 1，用 not_prime_one 得到 False。p = q 就是目标本身。",
+        "have h2 := dvd_prime hq h, cases h2, rw [h2] at hp, apply not_prime_one at hp, contradiction, exact h2"
+      ]
+    },
+    "prime.17": {
+      "name": "Boss：乘积不是素数",
+      "teaches": "没有新东西。把约数 a 放进素数约数的卡牌，剩下的分支用大小来关闭",
+      "hints": [
+        "两个不小于 2 的数的乘积不是素数。a 是 a * b 的约数，所以如果 a * b 是素数，a 就是 1 或 a * b 自身。前者与 2 ≤ a 矛盾。后者与“b 不小于 2，所以 a * b 应比 a 大”矛盾。",
+        "用 have h2 := dvd_mul_right a b 和 have h3 := dvd_prime h h2 得到 a = 1 ∨ a = a * b 并拆开。a = 1 时 ha 变成 2 ≤ 1，用 not_succ_le 关闭。a = a * b 时，把 hb 和 a 放进树梢的 mul_le_mul_left 得到 h4 : a * 2 ≤ a * b，再反向用 h3 把它变成 a * 2 ≤ a。mul_two 使它成为 a + a ≤ a 后，用 obtain 取出 a + a + c = a，再用 add_assoc、add_right_eq_self、eq_zero_of_add_eq_zero 得到 a = 0。于是 ha 变成 2 ≤ 0，矛盾。",
+        "have h2 := dvd_mul_right a b, have h3 := dvd_prime h h2, cases h3, rw [h3] at ha, rw [two_eq_succ_one] at ha, apply not_succ_le at ha, exact ha, have h4 := mul_le_mul_left hb a, rw [← h3] at h4, rw [mul_two] at h4, obtain h4, rw [add_assoc] at hc, apply add_right_eq_self at hc, apply eq_zero_of_add_eq_zero at hc, rw [hc] at ha, apply le_zero at ha, rw [two_eq_succ_one] at ha, apply succ_ne_zero at ha, exact ha"
+      ]
+    },
+    "prime.c1": {
+      "name": "挑战：互相整除的两个数",
+      "teaches": "把“约数不会更大”的卡牌朝两个方向用。是 0 的分支单独关闭",
+      "hints": [
+        "两个数互为约数，它们就相等。约数不会更大，所以 a ≤ b 且 b ≤ a。不过 le_of_dvd 带着“是 0 时”这个分支。",
+        "对 h1 和 h2 分别用 le_of_dvd，得到 h3 : a ≤ b ∨ b = 0 和 h4 : b ≤ a ∨ a = 0，两个都拆开。都是“不超过”时用 le_antisymm。a = 0 的分支里 h1 变成 0 ∣ b，所以 b = 0；b = 0 的分支里 h2 变成 0 ∣ a，所以 a = 0。把两边都换成 0，用 rfl 关闭。",
+        "have h3 := le_of_dvd h1, have h4 := le_of_dvd h2, cases h3, cases h4, have h5 := le_antisymm h3 h4, exact h5, rw [h4] at h1, apply eq_zero_of_zero_dvd at h1, rw [h4], rw [h1], rfl, rw [h3] at h2, apply eq_zero_of_zero_dvd at h2, rw [h2], rw [h3], rfl"
+      ]
+    },
+    "prime.c2": {
+      "name": "挑战：大于 2 的素数是奇数",
+      "teaches": "用“偶数或奇数”的卡牌拆开，偶数的分支用“偶素数只有 2”关闭",
+      "hints": [
+        "不小于 3 的素数都是奇数。在这个游戏里，奇数是“后继为偶数的数”（2 ∣ succ p）。任何数不是偶数就是奇数，所以只要证明它不可能是偶数。",
+        "用 have h2 := even_or_succ_even p 取出并拆开。p 是偶数时，even_prime 给出 p = 2。于是 h 变成 3 ≤ 2，把 3 写成 succ 2，用 not_succ_le 得到 False。另一个分支就是目标本身。",
+        "have h2 := even_or_succ_even p, cases h2, have h3 := even_prime hp h2, rw [h3] at h, rw [three_eq_succ_two] at h, apply not_succ_le at h, contradiction, exact h2"
+      ]
+    },
+    "prime.c3": {
+      "name": "挑战：相邻的素数只有 2 和 3",
+      "teaches": "相邻两数中有一个是偶数，而偶素数只有 2",
+      "hints": [
+        "如果 p 和 succ p 都是素数，那么 p 是 2。因为相邻两数中有一个是偶数，而偶素数只有 2。也想一想 succ p 是 2 的情况为什么不行。",
+        "用 have h := even_or_succ_even p 拆开。p 是偶数时，even_prime hp h 就是目标。succ p 是偶数时，even_prime hq h 给出 succ p = 2。把 2 写成 succ 1，用 succ_inj 剥开得到 p = 1，hp 变成 Prime 1，由 not_prime_one 得到矛盾。",
+        "have h := even_or_succ_even p, cases h, have h2 := even_prime hp h, exact h2, have h2 := even_prime hq h, rw [two_eq_succ_one] at h2, apply succ_inj at h2, rw [h2] at hp, apply not_prime_one at hp, contradiction"
+      ]
+    },
+    "prime.c4": {
+      "name": "挑战：3 是素数",
+      "teaches": "把候选 0、1、2、3 逐个检查。2 不整除 3 的原因在奇偶上",
+      "hints": [
+        "3 的约数候选是 0、1、2、3。0 不整除 3，1 和 3 没问题。剩下的是 2。3 是 succ 2，而 2 是偶数，所以 3 是奇数。这一关很长，可以先在温室里做出“2 不整除 3”再带过来。",
+        "用 constructor 拆分。2 ≤ 3：把 3 写成 succ 2 就是 le_succ_self。第二个目标在两次 intro 之后，用 le_of_dvd 取出 d ≤ 3 ∨ 3 = 0 并拆开。用 le_succ_split 拆 d ≤ succ 2，d ≤ 2 用 le_two 得到三种情况。d = 0 用 eq_zero_of_zero_dvd 关闭，d = 2 用 not_even_and_odd 关闭。2 ∣ 2 用 have h3 := dvd_mul_right 2 1 再用 mul_one 得到。d = 1 选 left，d = succ 2 选 right。",
+        "constructor, rw [three_eq_succ_two], apply le_succ_self, intro, intro, have h2 := le_of_dvd h, cases h2, rw [three_eq_succ_two] at h2, apply le_succ_split at h2, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [three_eq_succ_two] at h, apply succ_ne_zero at h, contradiction, cases h2, left, exact h2, rw [h2] at h, rw [three_eq_succ_two] at h, have h3 := dvd_mul_right 2 1, rw [mul_one] at h3, have h4 := not_even_and_odd h3 h, contradiction, right, rw [three_eq_succ_two], exact h2, rw [three_eq_succ_two] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "factor.1": {
+      "name": "阶乘",
+      "teaches": "阶乘 fact n：从 1 乘到 n 的数。用两张规则卡来计算",
+      "hints": [
+        "出现了新的字 fact。fact n 是从 1 到 n 全部相乘的数，数学里写作 n!。你得到了两张规则卡。fact_zero 是 fact 0 = 1，fact_succ 是 fact (succ n) = succ n * fact n。和乘方的规则卡一样，一层一层展开来算。",
+        "把 1 写成 succ 0，fact_succ 就把它展开成 succ 0 * fact 0。用 fact_zero 把 fact 0 变成 1，再用 mul_one 整理，就是 succ 0 = succ 0。",
+        "rw [one_eq_succ_zero], rw [fact_succ], rw [fact_zero], rw [mul_one], rfl"
+      ]
+    },
+    "factor.2": {
+      "name": "练习：2 的阶乘",
+      "teaches": "展开一层，再用前面求出的值",
+      "hints": [
+        "2! = 2 × 1!。1! 在上一关已经求出。",
+        "把 2 写成 succ 1，用 fact_succ 展开得到 succ 1 * fact 1。用上一关的卡 fact_one 把 fact 1 变成 1，再用 mul_one。",
+        "rw [two_eq_succ_one], rw [fact_succ], rw [fact_one], rw [mul_one], rfl"
+      ]
+    },
+    "factor.3": {
+      "name": "练习：阶乘是那个数的倍数",
+      "teaches": "阶乘展开一层就是乘积，而数论的卡认得乘积",
+      "hints": [
+        "succ n 的阶乘是 succ n 乘以某个数，所以是 succ n 的倍数。",
+        "用 fact_succ 展开得到 succ n ∣ succ n * fact n。数论第一关的 dvd_mul_right 说的正是这个。",
+        "rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.4": {
+      "name": "阶乘不小于 1",
+      "teaches": "用归纳法量阶乘的大小。从归纳假设里取出“要加多少”来用",
+      "hints": [
+        "阶乘只乘不小于 1 的数，所以总是不小于 1。对 n 用归纳法。在下一个数的情形，把 fact (succ k) 展开，让 fact k 单独露出来，就能用归纳假设。",
+        "0 的情形是 fact_zero 和 le_refl。下一个数的情形，用 fact_succ 和 succ_mul 得到 k * fact k + fact k，再用 add_comm 把 fact k 放到前面。用 obtain 从 ih 取出 c 和 hc : 1 + c = fact k，反向使用 hc 把 fact k 变成 1 + c。用 add_assoc 整理成 1 + (…) 的样子，le_add_right 就能关闭。",
+        "induction n, rw [fact_zero], apply le_refl, rw [fact_succ], rw [succ_mul], rw [add_comm], obtain ih, rw [← hc], rw [add_assoc], apply le_add_right"
+      ]
+    },
+    "factor.5": {
+      "name": "练习：阶乘不是 0",
+      "teaches": "用 have 取出刚做好的卡",
+      "hints": [
+        "阶乘不小于 1。如果它是 0，就会得到 1 ≤ 0。",
+        "用 have h2 := fact_pos n 取出 1 ≤ fact n，用 h 把 fact n 变成 0。le_zero 给出 1 = 0，把 1 写成 succ 0 后，succ_ne_zero 把它变成 False。",
+        "have h2 := fact_pos n, rw [h] at h2, apply le_zero at h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, exact h2"
+      ]
+    },
+    "factor.6": {
+      "name": "练习：阶乘不小于那个数",
+      "teaches": "乘以不小于 1 的数不会变小（树梢的卡）",
+      "hints": [
+        "n! 是 n 乘以 (n − 1)!，而阶乘不小于 1。乘以不小于 1 的数不会变小。只有 0 需要单独看。",
+        "用 cases 拆开 n。0 的情形是 zero_le。succ d 的情形，用 fact_succ 展开得到 succ d ≤ succ d * fact d。用 have h := fact_pos d 取出 1 ≤ fact d，把 h 和 succ d 放进树梢的 le_mul_of_one_le，得到的 h2 就是目标。",
+        "cases n, apply zero_le, rw [fact_succ], have h := fact_pos d, have h2 := le_mul_of_one_le h (succ d), exact h2"
+      ]
+    },
+    "factor.7": {
+      "name": "不大于 n 的数整除 n!",
+      "teaches": "把“对所有 d”留在目标里再归纳。这样归纳假设也是关于所有 d 的话",
+      "hints": [
+        "从 1 到 n 的数都整除 n!。这次目标以“对所有 d”开头。在接收 d 之前，先对 n 用归纳法。这样归纳假设 ih 也以“对所有 d”开头，对哪个 d 都能用。",
+        "induction n 之后，每个分支用三次 intro 接收 d、h : 1 ≤ d 和 h2。0 的情形，h2 : d ≤ 0 给出 d = 0，h 变成 1 ≤ 0，矛盾。下一个数的情形，用 le_succ_split 把 h2 拆成 d ≤ k 和 d = succ k。d ≤ k 时用 fact_succ 展开，用 dvd_mul_of_dvd_right 把目标减为 d ∣ fact k，再用 apply ih。剩下的两个目标是 h 和 h2。d = succ k 时改写目标，用 fact_succ 和 dvd_mul_right 关闭。",
+        "induction n, intro, intro, intro, apply le_zero at h2, rw [h2] at h, apply le_zero at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h2, cases h2, rw [fact_succ], apply dvd_mul_of_dvd_right, apply ih, exact h, exact h2, rw [h2], rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.8": {
+      "name": "练习：从 2 起阶乘是偶数",
+      "teaches": "把两个假设放进上一关的卡。没有的假设先做出来",
+      "hints": [
+        "dvd_fact 接收 1 ≤ d 和 d ≤ n，给出 d ∣ fact n。先做出 d 为 2 时需要的 1 ≤ 2。",
+        "用 have h2 := one_le_succ 1 取出 1 ≤ succ 1，反向使用 two_eq_succ_one 改成 1 ≤ 2。have h3 := dvd_fact h2 h 就是目标。",
+        "have h2 := one_le_succ 1, rw [← two_eq_succ_one] at h2, have h3 := dvd_fact h2 h, exact h3"
+      ]
+    },
+    "factor.9": {
+      "name": "是素数，或者有更小的约数",
+      "teaches": "得到的卡 prime_or_composite：不小于 2 的数要么是素数，要么有一个不小于 2 且比自己小的约数",
+      "hints": [
+        "你得到了新卡 prime_or_composite。不小于 2 的数 n 要么是素数，要么有一个不小于 2 且比 n 小的约数 d（d < n 写作 succ d ≤ n）。把约数一个一个看过去就能知道这件事，但这个游戏的招式写不出“一个一个看”，所以不证明就接受。",
+        "用 have h2 := prime_or_composite h 取出，再用 cases 拆开。素数的分支放进 hn 得到 False，用 contradiction 关闭。另一个分支就是目标本身。",
+        "have h2 := prime_or_composite h, cases h2, apply hn at h2, contradiction, exact h2"
+      ]
+    },
+    "factor.10": {
+      "name": "素数是自己的素因数",
+      "teaches": "面对“有素因数”的目标，给出一个素数，并证明两件事（它是素数，它整除）",
+      "hints": [
+        "整除某个数的素数叫作那个数的素因数。“有素因数”写作 ∃ q, Prime q ∧ q ∣ p。如果 p 是素数，p 自己就是素因数。",
+        "用 use 给出 p，剩下 Prime p ∧ p ∣ p。用 constructor 分开，前一个是 h。后一个给出 1，用 mul_one 关闭。",
+        "use p, constructor, exact h, use 1, rw [mul_one], rfl"
+      ]
+    },
+    "factor.11": {
+      "name": "练习：偶数的素因数",
+      "teaches": "自己给出素因数",
+      "hints": [
+        "2 * a 的一个素因数一眼就能看到。",
+        "用 use 给出 2，再用 constructor 分开。Prime 2 是上一个世界的 prime_two，2 ∣ 2 * a 是 dvd_mul_right。",
+        "use 2, constructor, apply prime_two, apply dvd_mul_right"
+      ]
+    },
+    "factor.12": {
+      "name": "约数的素因数就是我的素因数",
+      "teaches": "把取出的素因数原样给出。整除关系用 dvd_trans 接起来",
+      "hints": [
+        "如果 d 有素因数并且 d 整除 n，那个素因数也是 n 的素因数，因为约数的约数还是约数。",
+        "用 obtain 从 h1 取出 c 和 hc : Prime c ∧ c ∣ d，用 cases 拆开得到 hc : Prime c 和 h3 : c ∣ d。use c 和 constructor 之后，前一个目标是 hc。后一个目标用 have h4 := dvd_trans h3 h2 做出。",
+        "obtain h1, cases hc, use c, constructor, exact hc, have h4 := dvd_trans h3 h2, exact h4"
+      ]
+    },
+    "factor.13": {
+      "name": "Boss：不小于 2 的数有素因数",
+      "teaches": "把话放宽再归纳：“对所有比 n 小的 m”。这样归纳假设对小得多的数也能用",
+      "hints": [
+        "不小于 2 的数 m 有素因数。如果 m 不是素数，它有更小的约数 c，c 的素因数就是 m 的素因数。可是 c 不是 m 的前一个数，可能小得多，普通的归纳假设够不着。所以把话放宽成“对所有比 n 小的 m”(succ m ≤ n)，对 n 归纳。这样归纳假设说的就是所有比 k 小的数。",
+        "induction n 之后，每个分支用三次 intro 接收 m、h 和 h2。0 的情形，h : succ m ≤ 0 由 le_zero 和 succ_ne_zero 得到矛盾。下一个数的情形，用 le_succ_split 拆开 h。succ m ≤ k 时把 h 放进 ih，再把 h2 放进去就完成了。succ m = succ k 时用 succ_inj 得到 m = k，再拆开 prime_or_composite h2。是素数就用 prime_factor_self。否则用 obtain 和两次 cases 取出 hc : c ∣ m、h3 : 2 ≤ c、h4 : succ c ≤ m。用 h 把 h4 里的 m 变成 k，就能放进 ih，再放入 h3 就得到 c 的素因数。prime_factor_of_dvd 把它搬到 m 上。",
+        "induction n, intro, intro, intro, apply le_zero at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h, cases h, apply ih at h, apply h at h2, exact h2, apply succ_inj at h, have h3 := prime_or_composite h2, cases h3, have h4 := prime_factor_self h3, exact h4, obtain h3, cases hc, cases h3, rw [h] at h4, apply ih at h4, apply h4 at h3, have h5 := prime_factor_of_dvd h3 hc, exact h5"
+      ]
+    },
+    "factor.c1": {
+      "name": "挑战：从放宽的话回到原来的话",
+      "teaches": "把“n 比 succ n 小”放进放宽的那张卡，原来的话就出来了",
+      "hints": [
+        "Boss 的卡说“如果 succ m ≤ n 且 2 ≤ m，那么 m 有素因数”。从中取出我们原本想说的话。n 比 succ n 小。",
+        "用 have h2 := le_refl (succ n) 做出 succ n ≤ succ n。have h3 := exists_prime_factor_lt h2 h 就是目标。",
+        "have h2 := le_refl (succ n), have h3 := exists_prime_factor_lt h2 h, exact h3"
+      ]
+    },
+    "factor.c2": {
+      "name": "挑战：不大于 n 的素数不整除 n! + 1",
+      "teaches": "不大于 n 的数整除 n!，而相邻两数的公约数只有 1",
+      "hints": [
+        "如果 p 不大于 n，p 整除 n!。这样的 p 要是还整除 n! + 1 (succ (fact n))，就同时整除相邻的两个数。素数做不到这件事。",
+        "dvd_fact 需要 1 ≤ p。用 two_le_of_prime hp 做出 2 ≤ p，用 one_le_succ 1 和 two_eq_succ_one 做出 1 ≤ 2，再用 le_trans 接起来。have h5 := dvd_fact h4 h 是 p ∣ fact n，coprime_succ h5 hd 给出 p = 1。hp 变成 Prime 1 后，not_prime_one 就结束了。",
+        "have h2 := two_le_of_prime hp, have h3 := one_le_succ 1, rw [← two_eq_succ_one] at h3, have h4 := le_trans h3 h2, have h5 := dvd_fact h4 h, have h6 := coprime_succ h5 hd, rw [h6] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "factor.c3": {
+      "name": "挑战：素数有无穷多个",
+      "teaches": "欧几里得的证明：n! + 1 的素因数比 n 大",
+      "hints": [
+        "这是欧几里得在 2300 年前证明的定理。无论取哪个数 n，都有比 n 大的素数。所以素数没有尽头。钥匙是 n! + 1。这个数有素因数，而那个素因数不可能不大于 n：不大于 n 的数都整除 n!，而素数不能同时整除相邻的两个数。",
+        "先做出 2 ≤ succ (fact n)：对 fact_pos n 用 succ_le_succ，再反向使用 two_eq_succ_one。把它和 le_refl (succ (succ (fact n))) 一起放进 exists_prime_factor_lt，就得到 succ (fact n) 的素因数。用 obtain 和 cases 取出 c、hc : Prime c、h3 : c ∣ succ (fact n)，然后 use c、constructor、exact hc。剩下的 succ n ≤ c 用 have h4 := le_or_lt c n 拆开。c ≤ n 时做出 1 ≤ c，用 dvd_fact 得到 c ∣ fact n，coprime_succ 给出 c = 1。hc 变成 Prime 1，矛盾。另一个分支就是目标本身。",
+        "have h := fact_pos n, apply succ_le_succ at h, rw [← two_eq_succ_one] at h, have h2 := le_refl (succ (succ (fact n))), have h3 := exists_prime_factor_lt h2 h, obtain h3, cases hc, use c, constructor, exact hc, have h4 := le_or_lt c n, cases h4, have h5 := two_le_of_prime hc, have h6 := one_le_succ 1, rw [← two_eq_succ_one] at h6, have h7 := le_trans h6 h5, have h8 := dvd_fact h7 h4, have h9 := coprime_succ h8 h3, rw [h9] at hc, apply not_prime_one at hc, contradiction, exact h4"
+      ]
     }
   },
   "cards": {
@@ -5631,6 +5973,69 @@
     },
     "Sets.inter_union_sub": {
       "about": "把交集分配到并集上。用 apply 用在假设 x ∈ A ∩ (B ∪ C) 上，就变成 x ∈ A ∩ B ∪ A ∩ C。"
+    },
+    "MyNat.two_le_of_prime": {
+      "about": "素数不小于 2。放入假设 Prime p，就得到 2 ≤ p。如果还要用素数的后半句（约数只有 1 和它自身），请用 cases 拆开。"
+    },
+    "MyNat.dvd_prime": {
+      "about": "素数的约数是 1 或它自身。这张卡牌接收假设 Prime p 和 d ∣ p，所以用 have 来用。得到的“或”假设用 cases 拆开。"
+    },
+    "MyNat.not_prime_one": {
+      "about": "1 不是素数，因为素数不小于 2。放入假设 Prime 1，就得到 False（假）。"
+    },
+    "MyNat.two_ne_one": {
+      "about": "2 不是 1。放入假设 2 = 1，就得到 False（假）。拆素数的约数时出现的“2 = 1”分支用它来关闭。"
+    },
+    "MyNat.eq_zero_of_zero_dvd": {
+      "about": "0 只整除 0，因为 0 乘任何数都是 0。放入假设 0 ∣ a，就得到 a = 0。"
+    },
+    "MyNat.le_of_dvd": {
+      "about": "约数不会比那个数大。不过 0 是所有数的倍数，所以 a ∣ b 时 a ≤ b 或 b = 0。放入假设会得到“或”假设，再用 cases 拆开。"
+    },
+    "MyNat.le_two": {
+      "about": "不超过 2 的数只有 0、1、2。放入假设 a ≤ 2，就得到三种情况的“或”假设。用 cases 拆开，分成 a = 0 和其余（a = 1 ∨ a = 2）。"
+    },
+    "MyNat.dvd_two": {
+      "about": "2 的约数只有 1 和 2。放入假设 d ∣ 2，就得到 d = 1 ∨ d = 2。"
+    },
+    "MyNat.prime_two": {
+      "about": "2 是素数。它是最小的素数，也是唯一的偶素数。"
+    },
+    "MyNat.dvd_one": {
+      "about": "1 的约数只有 1。放入假设 d ∣ 1，就得到 d = 1。"
+    },
+    "MyNat.coprime_succ": {
+      "about": "同时整除相邻两数 n 和 succ n 的数只有 1。这张卡牌接收两个假设，所以用 have 来用。素数不是 1，所以没有素数能同时整除相邻的两个数。"
+    },
+    "MyNat.even_prime": {
+      "about": "偶素数只有 2。这张卡牌接收假设 Prime p 和 2 ∣ p，所以用 have 来用。"
+    },
+    "MyNat.fact_zero": {
+      "about": "阶乘规则 1：0 的阶乘是 1，因为什么都不乘的值是 1。阶乘由这条规则和 fact_succ 两张卡确定。这是定义，所以不用证明直接接受。"
+    },
+    "MyNat.fact_succ": {
+      "about": "阶乘规则 2：下一个数 (succ n) 的阶乘是 n 的阶乘乘以 succ n。阶乘由这条规则和 fact_zero 两张卡确定。这是定义，所以不用证明直接接受。"
+    },
+    "MyNat.fact_one": {
+      "about": "1 的阶乘是 1。"
+    },
+    "MyNat.fact_pos": {
+      "about": "阶乘总是不小于 1，因为乘进去的数都不小于 1。用 have 取出时要放入一个数。"
+    },
+    "MyNat.dvd_fact": {
+      "about": "不小于 1 且不大于 n 的数 d 整除 n 的阶乘，因为阶乘是从 1 到 n 全部相乘的数。这张卡接收假设 1 ≤ d 和 d ≤ n，所以用 have 来用。"
+    },
+    "MyNat.prime_or_composite": {
+      "about": "不小于 2 的数要么是素数，要么有一个不小于 2 且比自己小的约数（d 比 n 小写作 succ d ≤ n）。把约数一个一个看过去就能知道，所以不用证明直接接受。放入假设 2 ≤ n 就得到一个“或”假设，用 cases 拆开。"
+    },
+    "MyNat.prime_factor_self": {
+      "about": "素数 p 的素因数就是 p 自己。放入假设 Prime p，就得到“p 有素因数”。"
+    },
+    "MyNat.prime_factor_of_dvd": {
+      "about": "如果 d 有素因数并且 d 整除 n，那么 n 也有素因数，因为约数的约数还是约数。这张卡接收两个假设，所以用 have 来用。"
+    },
+    "MyNat.exists_prime_factor_lt": {
+      "about": "不小于 2 的数有素因数。为了让归纳法够得着，它被放宽写成关于“比 n 小的 m”(succ m ≤ n) 的话。这张卡接收假设 succ m ≤ n 和 2 ≤ m，所以用 have 来用。只对一个 m 使用时，在 n 的位置放 succ m，并放入 le_refl (succ m)。"
     }
   }
 }

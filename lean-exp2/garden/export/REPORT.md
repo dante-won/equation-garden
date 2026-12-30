@@ -1,6 +1,6 @@
 # export-content report
 
-contentVersion `ff5a77928eb0558d`, Lean 4.33.0
+contentVersion `744f9cbc3f3b3147`, Lean 4.33.0
 
 | stage | name | par | moves in the model proof | cards the proof uses |
 | --- | --- | --- | --- | --- |
@@ -545,6 +545,43 @@ contentVersion `ff5a77928eb0558d`, Lean 4.33.0
 | fn.c2 | 도전: 두 번 해도 그대로인 전사 | 6 | 6 |  |
 | fn.c3 | 도전: 앞이 전사이면 뒤가 단사 | 14 | 14 |  |
 | fn.c4 | 도전: 칸토어의 대각선 | 14 | 14 |  |
+| prime.1 | 소수라는 것 | 2 | 2 |  |
+| prime.2 | 소수의 약수 | 3 | 3 |  |
+| prime.3 | 1은 소수가 아니다 | 4 | 4 | not_succ_le, two_eq_succ_one |
+| prime.4 | 연습: 0도 소수가 아니다 | 5 | 5 | succ_ne_zero, two_eq_succ_one, le_zero |
+| prime.5 | 2는 1이 아니다 | 5 | 5 | succ_ne_zero, succ_inj, one_eq_succ_zero, two_eq_succ_one |
+| prime.6 | 0은 0만 나눈다 | 4 | 4 | eq_symm, zero_mul |
+| prime.7 | 약수는 더 크지 않다 | 11 | 11 | eq_symm, mul_zero, mul_succ, add_comm, le_add_right |
+| prime.8 | 2 이하의 수는 셋뿐 | 17 | 17 | le_succ_split, two_eq_succ_one, one_eq_succ_zero, le_zero |
+| prime.9 | 2의 약수 | 13 | 13 | le_of_dvd, le_two, succ_ne_zero, two_eq_succ_one, eq_zero_of_zero_dvd |
+| prime.10 | 2는 소수다 | 6 | 6 | le_refl, dvd_two |
+| prime.11 | 연습: 소수임을 보이려면 | 3 | 3 |  |
+| prime.12 | 1의 약수는 1뿐 | 16 | 16 | le_of_dvd, le_succ_split, one_eq_succ_zero, succ_ne_zero, eq_zero_of_zero_dvd, le_zero |
+| prime.13 | 연습: 이웃한 두 수의 공약수는 1 | 3 | 3 | dvd_one, dvd_one_of_dvd_succ |
+| prime.14 | 연습: 소수는 이웃한 두 수를 함께 나누지 못한다 | 4 | 4 | not_prime_one, coprime_succ |
+| prime.15 | 짝수인 소수는 2뿐 | 6 | 6 | dvd_prime, two_ne_one, eq_symm |
+| prime.16 | 연습: 소수가 소수를 나누면 | 6 | 6 | dvd_prime, not_prime_one |
+| prime.17 | 보스: 곱은 소수가 아니다 | 19 | 19 | dvd_prime, dvd_mul_right, not_succ_le, two_eq_succ_one, mul_two, mul_le_mul_left, succ_ne_zero, le_zero, eq_zero_of_add_eq_zero, add_right_eq_self, add_assoc |
+| prime.c1 | 도전: 서로 나누는 두 수 | 16 | 16 | le_of_dvd, le_antisymm, eq_zero_of_zero_dvd |
+| prime.c2 | 도전: 2보다 큰 소수는 홀수 | 8 | 8 | even_or_succ_even, not_succ_le, three_eq_succ_two, even_prime |
+| prime.c3 | 도전: 이웃한 소수는 2와 3뿐 | 10 | 10 | even_or_succ_even, even_prime, not_prime_one, succ_inj, two_eq_succ_one |
+| prime.c4 | 도전: 3은 소수다 | 32 | 32 | three_eq_succ_two, le_succ_self, le_of_dvd, le_succ_split, le_two, succ_ne_zero, eq_zero_of_zero_dvd, not_even_and_odd, mul_one, dvd_mul_right |
+| factor.1 | 계승 | 5 | 5 | one_eq_succ_zero, fact_succ, fact_zero, mul_one |
+| factor.2 | 연습: 2의 계승 | 5 | 5 | two_eq_succ_one, fact_succ, fact_one, mul_one |
+| factor.3 | 연습: 계승은 그 수의 배수 | 2 | 2 | fact_succ, dvd_mul_right |
+| factor.4 | 계승은 1 이상 | 10 | 10 | fact_zero, le_refl, fact_succ, succ_mul, add_comm, add_assoc, le_add_right |
+| factor.5 | 연습: 계승은 0이 아니다 | 6 | 6 | succ_ne_zero, one_eq_succ_zero, le_zero, fact_pos |
+| factor.6 | 연습: 계승은 그 수 이상 | 6 | 6 | zero_le, fact_succ, le_mul_of_one_le, fact_pos |
+| factor.7 | n 이하의 수는 n!을 나눈다 | 23 | 23 | succ_ne_zero, one_eq_succ_zero, le_zero, le_succ_split, fact_succ, dvd_mul_of_dvd_right, dvd_mul_right |
+| factor.8 | 연습: 2 이상이면 계승은 짝수 | 4 | 4 | dvd_fact, two_eq_succ_one, one_le_succ |
+| factor.9 | 소수이거나, 더 작은 약수가 있거나 | 5 | 5 | prime_or_composite |
+| factor.10 | 소수는 스스로가 소인수 | 6 | 6 | mul_one |
+| factor.11 | 연습: 짝수의 소인수 | 4 | 4 | prime_two, dvd_mul_right |
+| factor.12 | 약수의 소인수는 내 소인수 | 7 | 7 | dvd_trans |
+| factor.13 | 보스: 2 이상인 수에는 소인수가 있다 | 28 | 28 | succ_ne_zero, le_zero, le_succ_split, prime_or_composite, prime_factor_self, prime_factor_of_dvd, succ_inj |
+| factor.c1 | 도전: 넓힌 문장에서 원래 문장으로 | 3 | 3 | exists_prime_factor_lt, le_refl |
+| factor.c2 | 도전: n 이하의 소수는 n! + 1을 나누지 못한다 | 9 | 9 | not_prime_one, coprime_succ, dvd_fact, le_trans, two_eq_succ_one, one_le_succ, two_le_of_prime |
+| factor.c3 | 도전: 소수는 끝없이 많다 | 22 | 22 | exists_prime_factor_lt, le_refl, two_eq_succ_one, succ_le_succ, fact_pos, le_or_lt, not_prime_one, coprime_succ, dvd_fact, le_trans, one_le_succ, two_le_of_prime |
 
 Game `rfl` guards (each must fail):
 

@@ -73,6 +73,12 @@ data class Worlds(
     /** [stage] 가 걸린 나무의 id. */
     fun treeOf(stage: Stage): TreeId = treeOf(stage.world)
 
+    /** [tree] 가 손패를 쌓는 나무([Tree.hand]). 손패가 따로 있는 나무는 자기 자신이다. */
+    fun handOf(tree: TreeId): TreeId = trees.firstOrNull { it.id == tree }?.hand?.ifEmpty { tree } ?: tree
+
+    /** [stage] 의 손패가 쌓이는 나무. 자연수의 판인지는 이것으로 묻는다(소수 나무의 판도 자연수의 판이다). */
+    fun handOf(stage: Stage): TreeId = handOf(treeOf(stage))
+
     /** [tree] 의 월드, 목록 순서대로. */
     fun worldsOf(tree: TreeId): List<World> = worlds.filter { it.tree == tree }
 
@@ -186,6 +192,13 @@ private fun fnv1a64Hex(text: String): String {
 data class Tree(
     val id: TreeId,
     val name: String,
+    /**
+     * 손패를 함께 쓰는 나무의 id. 비어 있으면 제 손패가 따로 있다. 소수 나무(`prime`)는 자연수에 대한 나무라서
+     * `nat` 이다: 자연수 나무의 카드가 소수 나무의 판에 들고, 소수 나무에서 얻은 카드도 자연수 나무의 판에 든다.
+     */
+    @OptIn(ExperimentalSerializationApi::class)
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val hand: TreeId = "",
 ) {
     companion object {
         /** 처음부터 있는 나무. `tree` 가 적히지 않은 월드는 여기에 걸린다. */

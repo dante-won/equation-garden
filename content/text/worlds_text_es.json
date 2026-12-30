@@ -8,6 +8,9 @@
     },
     "logic": {
       "name": "Lógica"
+    },
+    "prime": {
+      "name": "Primos"
     }
   },
   "worlds": {
@@ -91,6 +94,12 @@
     },
     "fn": {
       "name": "Funciones"
+    },
+    "prime": {
+      "name": "Divisores y primos"
+    },
+    "factor": {
+      "name": "Factores primos y factoriales"
     }
   },
   "stages": {
@@ -4962,6 +4971,339 @@
         "Mete c en hD con have para obtener h: c ∈ D ↔ ¬c ∈ F c. Usa hc al revés para cambiar la D de h por F c y luego parte con cases: h dice «si c ∈ F c entonces no c ∈ F c» y h2 es la otra dirección. Usa h sobre el objetivo False y lo que queda es mostrar c ∈ F c dos veces. Cada vez usa h2 y luego lleva a una contradicción con h la hipótesis recibida con intro.",
         "have h := hD c, rw [← hc] at h, cases h, apply h, apply h2, intro, apply h, exact h3, exact h3, apply h2, intro, apply h, exact h3, exact h3"
       ]
+    },
+    "prime.1": {
+      "name": "Qué es un primo",
+      "teaches": "Prime p es un nombre para dos enunciados atados. Divídelo con cases y salen dos líneas",
+      "hints": [
+        "Has llegado a un árbol nuevo. Este trata de los números primos. Prime p abrevia \"p es al menos 2, y los únicos divisores de p son 1 y p\". Saca los dos enunciados del nombre.",
+        "Elige la carta cases y toca la hipótesis h: se divide en dos líneas. El primer enunciado, 2 ≤ p, queda como h. El segundo, \"para todo d, si d ∣ p entonces d = 1 o d = p\", aparece como h2. El objetivo es exactamente h, así que ofrécela con exact.",
+        "cases h, exact h"
+      ]
+    },
+    "prime.2": {
+      "name": "Divisores de un primo",
+      "teaches": "La segunda línea tras dividir es una flecha: \"un divisor es 1 o el propio número\"",
+      "hints": [
+        "Esta vez usa la segunda mitad de ser primo. Un divisor d de p es 1 o el propio p.",
+        "Divide h con cases y h2 es la flecha \"si d ∣ p entonces d = 1 ∨ d = p\". Aplica h2 a la hipótesis hd y hd pasa a ser d = 1 ∨ d = p, que es el objetivo. Al superar este nivel recibes la carta dvd_prime, que hace lo mismo en un solo paso.",
+        "cases h, apply h2 at hd, exact hd"
+      ]
+    },
+    "prime.3": {
+      "name": "1 no es primo",
+      "teaches": "Un primo es al menos 2, así que 1 no es primo",
+      "hints": [
+        "Si 1 fuera primo, la primera mitad de ser primo diría 2 ≤ 1. Eso no puede ser.",
+        "Divide h con cases y h es 2 ≤ 1. Escribe 2 como succ 1 con two_eq_succ_one para obtener succ 1 ≤ 1, métela en not_succ_le del mundo Orden y sale False.",
+        "cases h, rw [two_eq_succ_one] at h, apply not_succ_le at h, exact h"
+      ]
+    },
+    "prime.4": {
+      "name": "Práctica: 0 tampoco es primo",
+      "teaches": "Usa la misma idea con 0",
+      "hints": [
+        "Si 0 fuera primo, tendría que cumplirse 2 ≤ 0. El único número que es como mucho 0 es 0.",
+        "Tras dividir con cases, mete h en le_zero para obtener 2 = 0. Escribe 2 como succ 1 y métela en succ_ne_zero para obtener False.",
+        "cases h, apply le_zero at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.5": {
+      "name": "2 no es 1",
+      "teaches": "Escribe los números con succ y quita una capa: los números distintos muestran su contradicción",
+      "hints": [
+        "Un divisor de un primo es 1 o el propio primo, así que ramas como \"2 = 1\" aparecerán a menudo. Haz una carta que las cierre.",
+        "Escribe 2 como succ 1 y 1 como succ 0 para obtener succ (succ 0) = succ 0. Quita una capa con succ_inj y queda succ 0 = 0; succ_ne_zero lo convierte en False.",
+        "rw [two_eq_succ_one] at h, rw [one_eq_succ_zero] at h, apply succ_inj at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.6": {
+      "name": "0 solo divide a 0",
+      "teaches": "El único múltiplo de 0 es 0",
+      "hints": [
+        "0 ∣ a significa \"0 por algún número da a\". 0 por cualquier cosa es 0.",
+        "Usa obtain sobre h para sacar c y hc : 0 * c = a. zero_mul la convierte en 0 = a, y al darle la vuelta con eq_symm queda el objetivo.",
+        "obtain h, rw [zero_mul] at hc, apply eq_symm at hc, exact hc"
+      ]
+    },
+    "prime.7": {
+      "name": "Un divisor no es mayor",
+      "teaches": "Un divisor es como mucho el número. Pero 0 es múltiplo de todo número, así que ese caso se aparta",
+      "hints": [
+        "Si a divide a b, entonces a no es mayor que b. Hay una excepción: 0 es divisible por cualquier número, así que cuando b es 0, a puede ser cualquiera. Divide según si el cociente que sacas es 0 o no.",
+        "Usa obtain para sacar c y hc : a * c = b, y divide c con cases. Si c es 0, ve a la derecha (right): mul_zero convierte hc en 0 = b, así que dale la vuelta y ofrécela. Si c es succ d, ve a la izquierda (left): reescribe b como a * succ d con hc al revés y desarrolla con mul_succ para obtener a ≤ a * d + a. Pon a delante con add_comm y le_add_right lo cierra.",
+        "obtain h, cases c, right, rw [mul_zero] at hc, apply eq_symm at hc, exact hc, left, rw [← hc], rw [mul_succ], rw [add_comm], apply le_add_right"
+      ]
+    },
+    "prime.8": {
+      "name": "Solo tres números hasta 2",
+      "teaches": "Divide \"como mucho\" paso a paso y podrás contar uno a uno los números posibles",
+      "hints": [
+        "Los números hasta 2 son 0, 1 y 2, y ninguno más. le_succ_split del mundo Orden divide a ≤ succ b en \"a ≤ b o a = succ b\". Úsala dos veces y salen tres casos.",
+        "Escribe 2 como succ 1, métela en le_succ_split y divide con cases. En la rama a ≤ 1, escribe 1 como succ 0, divide otra vez y usa cases de nuevo. a ≤ 0 pasa a ser a = 0 con le_zero. En cada rama elige el lugar correcto con left y right. Con tres alternativas, después de right vuelves a elegir left o right. Ajusta succ 0 y succ 1 en el lado del objetivo con one_eq_succ_zero y two_eq_succ_one.",
+        "rw [two_eq_succ_one] at h, apply le_succ_split at h, cases h, rw [one_eq_succ_zero] at h, apply le_succ_split at h, cases h, apply le_zero at h, left, exact h, right, left, rw [one_eq_succ_zero], exact h, right, right, rw [two_eq_succ_one], exact h"
+      ]
+    },
+    "prime.9": {
+      "name": "Divisores de 2",
+      "teaches": "Un divisor no es mayor, así que hay pocos candidatos. Táchalos uno a uno",
+      "hints": [
+        "Un divisor de 2 es como mucho 2. Así que los candidatos son 0, 1 y 2, y 0 no divide a 2.",
+        "Pon le_of_dvd en have y mete h para obtener h2 : d ≤ 2 ∨ 2 = 0. Divídela con cases. En la rama d ≤ 2, haz tres casos con le_two y divide otra vez. Si d = 0, h pasa a ser 0 ∣ 2 y eq_zero_of_zero_dvd da 2 = 0. Escribe 2 como succ 1, obtén False con succ_ne_zero y cierra con contradiction. Lo que queda, d = 1 ∨ d = 2, es el objetivo. Cierra la rama 2 = 0 del mismo modo.",
+        "have h2 := le_of_dvd h, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, contradiction, exact h2, rw [two_eq_succ_one] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.10": {
+      "name": "2 es primo",
+      "teaches": "constructor: para mostrar que un número es primo, demuestra los dos enunciados uno a uno",
+      "hints": [
+        "Construye el primer primo. Para mostrar Prime 2 hay que mostrar tanto \"2 ≤ 2\" como \"un divisor de 2 es 1 o 2\". La nueva carta constructor divide el objetivo en esos dos.",
+        "Divide el objetivo con constructor. El primer objetivo, 2 ≤ 2, es le_refl. El segundo empieza por \"para todo d\", así que toma d con intro y toma la hipótesis h : d ∣ 2 con otro intro. Mete h en dvd_two del nivel anterior y coincide con el objetivo.",
+        "constructor, apply le_refl, intro, intro, apply dvd_two at h, exact h"
+      ]
+    },
+    "prime.11": {
+      "name": "Práctica: Para mostrar que es primo",
+      "teaches": "Ofrece lo que tienes a los dos objetivos que crea constructor",
+      "hints": [
+        "Ya tienes como hipótesis los dos enunciados de ser primo. Solo hay que atarlos.",
+        "Divide el objetivo en dos con constructor y ofrece h1 al primero y h2 al segundo con exact.",
+        "constructor, exact h1, exact h2"
+      ]
+    },
+    "prime.12": {
+      "name": "El único divisor de 1 es 1",
+      "teaches": "Usa con 1 el método que contó los divisores de 2",
+      "hints": [
+        "Un divisor de 1 es como mucho 1, así que es 0 o 1. 0 no divide a 1. Es el mismo método que con los divisores de 2.",
+        "Saca d ≤ 1 ∨ 1 = 0 con have h2 := le_of_dvd h y divídela. En la rama d ≤ 1, escribe 1 como succ 0, divide con le_succ_split y usa cases de nuevo. Si d ≤ 0, le_zero da d = 0, h pasa a ser 0 ∣ 1, y eq_zero_of_zero_dvd, one_eq_succ_zero y succ_ne_zero dan False. Si d = succ 0, escribe el 1 del objetivo como succ 0 para que coincida. Cierra también la rama 1 = 0 con succ_ne_zero.",
+        "have h2 := le_of_dvd h, cases h2, rw [one_eq_succ_zero] at h2, apply le_succ_split at h2, cases h2, apply le_zero at h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, rw [one_eq_succ_zero], exact h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.13": {
+      "name": "Práctica: Dos vecinos solo comparten el divisor 1",
+      "teaches": "Une una carta del mundo Pares e impares con la que acabas de hacer",
+      "hints": [
+        "Un número que divide a n y a succ n también divide a 1 (dvd_one_of_dvd_succ del mundo Pares e impares). Y el único número que divide a 1 es 1.",
+        "Pon dvd_one_of_dvd_succ en have y mete h1 y h2 para obtener h3 : d ∣ 1. Métela en dvd_one y pasa a ser d = 1.",
+        "have h3 := dvd_one_of_dvd_succ h1 h2, apply dvd_one at h3, exact h3"
+      ]
+    },
+    "prime.14": {
+      "name": "Práctica: Ningún primo divide a dos vecinos",
+      "teaches": "El único divisor común de dos vecinos es 1, y 1 no es primo",
+      "hints": [
+        "Si un primo p divide a n y a succ n, entonces p tiene que ser 1. Pero 1 no es primo. Este hecho es la clave de \"hay infinitos primos\".",
+        "Obtén p = 1 con have h3 := coprime_succ h1 h2. Reescribe la p de hp como 1 con h3 para obtener Prime 1, y not_prime_one lo convierte en False.",
+        "have h3 := coprime_succ h1 h2, rw [h3] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "prime.15": {
+      "name": "El único primo par es 2",
+      "teaches": "Usa la carta de los divisores de un primo con 2",
+      "hints": [
+        "Si 2 divide a un primo p, entonces 2 es 1 o el propio p. 2 no es 1.",
+        "Obtén 2 = 1 ∨ 2 = p con have h2 := dvd_prime hp h y divídela. 2 = 1 pasa a ser False con two_ne_one, así que ciérrala con contradiction. Dale la vuelta a 2 = p con eq_symm y es el objetivo.",
+        "have h2 := dvd_prime hp h, cases h2, apply two_ne_one at h2, contradiction, apply eq_symm at h2, exact h2"
+      ]
+    },
+    "prime.16": {
+      "name": "Práctica: Cuando un primo divide a un primo",
+      "teaches": "Un divisor de un primo es 1 o el propio primo, y un primo no es 1",
+      "hints": [
+        "Si un primo p divide a un primo q, entonces p es 1 o q. Como p es primo, no puede ser 1.",
+        "Obtén p = 1 ∨ p = q con have h2 := dvd_prime hq h y divídela. Si p = 1, hp pasa a ser Prime 1 y not_prime_one da False. p = q es el objetivo tal cual.",
+        "have h2 := dvd_prime hq h, cases h2, rw [h2] at hp, apply not_prime_one at hp, contradiction, exact h2"
+      ]
+    },
+    "prime.17": {
+      "name": "Jefe: Un producto no es primo",
+      "teaches": "Nada nuevo. Mete el divisor a en la carta de los divisores de un primo y cierra la rama restante por tamaño",
+      "hints": [
+        "El producto de dos números que son al menos 2 no es primo. a es divisor de a * b, así que si a * b fuera primo, a sería 1 o el propio a * b. Lo primero contradice 2 ≤ a. Lo segundo contradice que a * b debe ser mayor que a, porque b es al menos 2.",
+        "Obtén a = 1 ∨ a = a * b con have h2 := dvd_mul_right a b y have h3 := dvd_prime h h2, y divídela. Si a = 1, ha pasa a ser 2 ≤ 1 y not_succ_le la cierra. Si a = a * b, mete hb y a en mul_le_mul_left de la Copa del árbol para hacer h4 : a * 2 ≤ a * b, y reescríbela como a * 2 ≤ a con h3 al revés. Cuando mul_two la deje en a + a ≤ a, saca a + a + c = a con obtain y obtén a = 0 con add_assoc, add_right_eq_self y eq_zero_of_add_eq_zero. Entonces ha pasa a ser 2 ≤ 0, una contradicción.",
+        "have h2 := dvd_mul_right a b, have h3 := dvd_prime h h2, cases h3, rw [h3] at ha, rw [two_eq_succ_one] at ha, apply not_succ_le at ha, exact ha, have h4 := mul_le_mul_left hb a, rw [← h3] at h4, rw [mul_two] at h4, obtain h4, rw [add_assoc] at hc, apply add_right_eq_self at hc, apply eq_zero_of_add_eq_zero at hc, rw [hc] at ha, apply le_zero at ha, rw [two_eq_succ_one] at ha, apply succ_ne_zero at ha, exact ha"
+      ]
+    },
+    "prime.c1": {
+      "name": "Desafío: Dos números que se dividen mutuamente",
+      "teaches": "Usa la carta \"un divisor no es mayor\" en ambas direcciones. Cierra aparte las ramas con 0",
+      "hints": [
+        "Si cada uno de dos números divide al otro, son iguales. Un divisor no es mayor, así que a ≤ b y b ≤ a. Pero le_of_dvd viene con la rama \"cuando es 0\".",
+        "Usa le_of_dvd con h1 y con h2 para obtener h3 : a ≤ b ∨ b = 0 y h4 : b ≤ a ∨ a = 0, y divide las dos. Si ambas dicen \"como mucho\", es le_antisymm. En la rama a = 0, h1 pasa a ser 0 ∣ b, así que b = 0; en la rama b = 0, h2 pasa a ser 0 ∣ a, así que a = 0. Reescribe ambos lados como 0 y cierra con rfl.",
+        "have h3 := le_of_dvd h1, have h4 := le_of_dvd h2, cases h3, cases h4, have h5 := le_antisymm h3 h4, exact h5, rw [h4] at h1, apply eq_zero_of_zero_dvd at h1, rw [h4], rw [h1], rfl, rw [h3] at h2, apply eq_zero_of_zero_dvd at h2, rw [h2], rw [h3], rfl"
+      ]
+    },
+    "prime.c2": {
+      "name": "Desafío: Un primo mayor que 2 es impar",
+      "teaches": "Divide con la carta de par o impar y cierra la rama par con \"el único primo par es 2\"",
+      "hints": [
+        "Todo primo que es al menos 3 es impar. En este juego un número impar es \"un número cuyo siguiente es par\" (2 ∣ succ p). Todo número es par o impar, así que basta con mostrar que no puede ser par.",
+        "Sácala con have h2 := even_or_succ_even p y divide. Si p es par, even_prime da p = 2. Entonces h pasa a ser 3 ≤ 2; escribe 3 como succ 2 y obtén False con not_succ_le. La otra rama es el objetivo tal cual.",
+        "have h2 := even_or_succ_even p, cases h2, have h3 := even_prime hp h2, rw [h3] at h, rw [three_eq_succ_two] at h, apply not_succ_le at h, contradiction, exact h2"
+      ]
+    },
+    "prime.c3": {
+      "name": "Desafío: Los únicos primos vecinos son 2 y 3",
+      "teaches": "Uno de dos vecinos es par, y el único primo par es 2",
+      "hints": [
+        "Si p y succ p son ambos primos, entonces p es 2. Uno de dos vecinos es par, y el único primo par es 2. Piensa por qué succ p no puede ser el 2.",
+        "Divide con have h := even_or_succ_even p. Si p es par, even_prime hp h es el objetivo. Si succ p es par, even_prime hq h da succ p = 2. Escribe 2 como succ 1 y quita una capa con succ_inj para obtener p = 1; entonces hp pasa a ser Prime 1, una contradicción por not_prime_one.",
+        "have h := even_or_succ_even p, cases h, have h2 := even_prime hp h, exact h2, have h2 := even_prime hq h, rw [two_eq_succ_one] at h2, apply succ_inj at h2, rw [h2] at hp, apply not_prime_one at hp, contradiction"
+      ]
+    },
+    "prime.c4": {
+      "name": "Desafío: 3 es primo",
+      "teaches": "Mira los candidatos 0, 1, 2, 3 uno a uno. Por qué 2 no divide a 3 es cuestión de pares e impares",
+      "hints": [
+        "Los candidatos a divisor de 3 son 0, 1, 2 y 3. 0 no divide a 3, y 1 y 3 están bien. Queda 2. 3 es succ 2 y 2 es par, así que 3 es impar. Es un nivel largo, así que quizá quieras hacer antes \"2 no divide a 3\" en el invernadero y traerlo.",
+        "Divide con constructor. Para 2 ≤ 3, escribe 3 como succ 2 y es le_succ_self. Para el segundo objetivo, tras dos intro saca d ≤ 3 ∨ 3 = 0 con le_of_dvd y divide. Divide d ≤ succ 2 con le_succ_split, y haz tres casos de d ≤ 2 con le_two. Cierra d = 0 con eq_zero_of_zero_dvd y d = 2 con not_even_and_odd. Haz 2 ∣ 2 con have h3 := dvd_mul_right 2 1 y mul_one. d = 1 es left, y d = succ 2 es right.",
+        "constructor, rw [three_eq_succ_two], apply le_succ_self, intro, intro, have h2 := le_of_dvd h, cases h2, rw [three_eq_succ_two] at h2, apply le_succ_split at h2, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [three_eq_succ_two] at h, apply succ_ne_zero at h, contradiction, cases h2, left, exact h2, rw [h2] at h, rw [three_eq_succ_two] at h, have h3 := dvd_mul_right 2 1, rw [mul_one] at h3, have h4 := not_even_and_odd h3 h, contradiction, right, rw [three_eq_succ_two], exact h2, rw [three_eq_succ_two] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "factor.1": {
+      "name": "Factorial",
+      "teaches": "El factorial fact n: el producto de 1 hasta n. Dos cartas de regla lo calculan",
+      "hints": [
+        "Ha aparecido una palabra nueva, fact. fact n es el producto de todos los números de 1 a n, y en matemáticas se escribe n!. Has recibido dos cartas de regla. fact_zero dice fact 0 = 1 y fact_succ dice fact (succ n) = succ n * fact n. Como con las cartas de regla de las potencias, se despliega una capa cada vez.",
+        "Escribe 1 como succ 0 y fact_succ lo despliega en succ 0 * fact 0. Cambia fact 0 por 1 con fact_zero, ordena con mul_one y queda succ 0 = succ 0.",
+        "rw [one_eq_succ_zero], rw [fact_succ], rw [fact_zero], rw [mul_one], rfl"
+      ]
+    },
+    "factor.2": {
+      "name": "Práctica: El factorial de 2",
+      "teaches": "Despliega una capa y usa el valor que ya encontraste",
+      "hints": [
+        "2! = 2 × 1!. Encontraste 1! en el nivel anterior.",
+        "Escribe 2 como succ 1 y despliega con fact_succ para obtener succ 1 * fact 1. Cambia fact 1 por 1 con la carta fact_one del nivel anterior y usa mul_one.",
+        "rw [two_eq_succ_one], rw [fact_succ], rw [fact_one], rw [mul_one], rfl"
+      ]
+    },
+    "factor.3": {
+      "name": "Práctica: Un factorial es múltiplo de su número",
+      "teaches": "Al desplegar un factorial una capa queda un producto, y las cartas de teoría de números conocen los productos",
+      "hints": [
+        "El factorial de succ n es succ n por algo. Así que es múltiplo de succ n.",
+        "Despliega con fact_succ para obtener succ n ∣ succ n * fact n. Eso es justo lo que dice dvd_mul_right, del primer nivel de teoría de números.",
+        "rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.4": {
+      "name": "Un factorial es al menos 1",
+      "teaches": "Mide un factorial por inducción. Saca de la hipótesis de inducción \"cuánto hay que sumar\" y úsalo",
+      "hints": [
+        "Un factorial solo multiplica números que son al menos 1, así que siempre es al menos 1. Usa inducción sobre n. En el paso, despliega fact (succ k) hasta que fact k quede a la vista por separado. Entonces se puede usar la hipótesis de inducción.",
+        "En 0 son fact_zero y le_refl. En el paso, forma k * fact k + fact k con fact_succ y succ_mul, y lleva fact k delante con add_comm. Saca c y hc : 1 + c = fact k de ih con obtain, y usa hc al revés para cambiar fact k por 1 + c. Dale la forma 1 + (…) con add_assoc y le_add_right lo cierra.",
+        "induction n, rw [fact_zero], apply le_refl, rw [fact_succ], rw [succ_mul], rw [add_comm], obtain ih, rw [← hc], rw [add_assoc], apply le_add_right"
+      ]
+    },
+    "factor.5": {
+      "name": "Práctica: Un factorial no es 0",
+      "teaches": "Saca con have la carta que acabas de hacer",
+      "hints": [
+        "Un factorial es al menos 1. Si fuera 0, tendrías 1 ≤ 0.",
+        "Saca 1 ≤ fact n con have h2 := fact_pos n y cambia fact n por 0 con h. le_zero da 1 = 0, y al escribir 1 como succ 0, succ_ne_zero lo convierte en False.",
+        "have h2 := fact_pos n, rw [h] at h2, apply le_zero at h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, exact h2"
+      ]
+    },
+    "factor.6": {
+      "name": "Práctica: Un factorial es al menos su número",
+      "teaches": "Multiplicar por algo que es al menos 1 no hace menor un número (una carta de la Copa del árbol)",
+      "hints": [
+        "n! es n por (n − 1)!, y un factorial es al menos 1. Multiplicar por algo que es al menos 1 no hace menor un número. Solo hay que mirar aparte el 0.",
+        "Separa n con cases. En 0 es zero_le. En succ d, despliega con fact_succ para obtener succ d ≤ succ d * fact d. Saca 1 ≤ fact d con have h := fact_pos d y mete h y succ d en le_mul_of_one_le, de la Copa del árbol: la h2 que sale es el objetivo.",
+        "cases n, apply zero_le, rw [fact_succ], have h := fact_pos d, have h2 := le_mul_of_one_le h (succ d), exact h2"
+      ]
+    },
+    "factor.7": {
+      "name": "Los números hasta n dividen a n!",
+      "teaches": "Haz la inducción dejando \"para todo d\" en el objetivo. Así la hipótesis de inducción también habla de todo d",
+      "hints": [
+        "Todos los números de 1 a n dividen a n!. Esta vez el objetivo empieza con \"para todo d\". Antes de recibir d, usa primero inducción sobre n. Así la hipótesis de inducción ih también empieza con \"para todo d\" y sirve para cualquier d.",
+        "Después de induction n, recibe d, h : 1 ≤ d y h2 con tres intro en cada rama. En 0, h2 : d ≤ 0 da d = 0 y h pasa a ser 1 ≤ 0, una contradicción. En el paso, separa h2 en d ≤ k y d = succ k con le_succ_split. Si d ≤ k, despliega con fact_succ, reduce el objetivo a d ∣ fact k con dvd_mul_of_dvd_right y usa apply ih. Los dos objetivos que quedan son h y h2. Si d = succ k, reescribe el objetivo y ciérralo con fact_succ y dvd_mul_right.",
+        "induction n, intro, intro, intro, apply le_zero at h2, rw [h2] at h, apply le_zero at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h2, cases h2, rw [fact_succ], apply dvd_mul_of_dvd_right, apply ih, exact h, exact h2, rw [h2], rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.8": {
+      "name": "Práctica: Desde 2, un factorial es par",
+      "teaches": "Mete dos hipótesis en la carta del nivel anterior. La que no tienes, hazla primero",
+      "hints": [
+        "dvd_fact recibe 1 ≤ d y d ≤ n y da d ∣ fact n. Haz primero el 1 ≤ 2 que hace falta para d = 2.",
+        "Saca 1 ≤ succ 1 con have h2 := one_le_succ 1 y arréglalo a 1 ≤ 2 usando two_eq_succ_one al revés. have h3 := dvd_fact h2 h es el objetivo.",
+        "have h2 := one_le_succ 1, rw [← two_eq_succ_one] at h2, have h3 := dvd_fact h2 h, exact h3"
+      ]
+    },
+    "factor.9": {
+      "name": "Primo, o con un divisor menor",
+      "teaches": "Una carta recibida, prime_or_composite: un número que es al menos 2 es primo, o tiene un divisor que es al menos 2 y menor que él",
+      "hints": [
+        "Has recibido una carta nueva, prime_or_composite. Un número n que es al menos 2 es primo, o tiene un divisor d que es al menos 2 y menor que n (d < n se escribe succ d ≤ n). Se ve mirando los divisores uno por uno, pero las jugadas de este juego no pueden escribir \"mirarlos uno por uno\", así que la recibes sin demostrarla.",
+        "Sácala con have h2 := prime_or_composite h y sepárala con cases. En la rama del primo, métela en hn para obtener False y ciérrala con contradiction. La otra rama es el objetivo tal cual.",
+        "have h2 := prime_or_composite h, cases h2, apply hn at h2, contradiction, exact h2"
+      ]
+    },
+    "factor.10": {
+      "name": "Un primo es su propio factor primo",
+      "teaches": "Ante un objetivo \"hay un factor primo\", ofrece un primo y muestra dos cosas (es primo, divide)",
+      "hints": [
+        "Un primo que divide a un número se llama factor primo de ese número. \"Hay un factor primo\" se escribe ∃ q, Prime q ∧ q ∣ p. Si p es primo, el propio p es un factor primo.",
+        "Ofrece p con use y queda Prime p ∧ p ∣ p. Sepáralo con constructor. La primera parte es h. Para la segunda, ofrece 1 y ciérrala con mul_one.",
+        "use p, constructor, exact h, use 1, rw [mul_one], rfl"
+      ]
+    },
+    "factor.11": {
+      "name": "Práctica: Un factor primo de un número par",
+      "teaches": "Ofrece tú mismo un factor primo",
+      "hints": [
+        "Un factor primo de 2 * a está a la vista.",
+        "Ofrece 2 con use y separa con constructor. Prime 2 es prime_two, del mundo anterior, y 2 ∣ 2 * a es dvd_mul_right.",
+        "use 2, constructor, apply prime_two, apply dvd_mul_right"
+      ]
+    },
+    "factor.12": {
+      "name": "Un factor primo de un divisor es factor primo mío",
+      "teaches": "Ofrece tal cual el factor primo que sacaste. Encadena las divisiones con dvd_trans",
+      "hints": [
+        "Si d tiene un factor primo y d divide a n, ese factor primo también lo es de n, porque un divisor de un divisor es un divisor.",
+        "Saca c y hc : Prime c ∧ c ∣ d de h1 con obtain y sepárala con cases: obtienes hc : Prime c y h3 : c ∣ d. Después de use c y constructor, el primer objetivo es hc. Haz el segundo con have h4 := dvd_trans h3 h2.",
+        "obtain h1, cases hc, use c, constructor, exact hc, have h4 := dvd_trans h3 h2, exact h4"
+      ]
+    },
+    "factor.13": {
+      "name": "Jefe: Un número desde 2 tiene un factor primo",
+      "teaches": "Amplía el enunciado y luego usa inducción: \"para todo m menor que n\". Así la hipótesis de inducción alcanza también números mucho menores",
+      "hints": [
+        "Un número m que es al menos 2 tiene un factor primo. Si m no es primo, tiene un divisor menor c, y un factor primo de c es un factor primo de m. Pero c no es el número justo anterior a m. Puede ser mucho menor, así que la hipótesis de inducción corriente no llega hasta él. Por eso el enunciado se amplía a \"para todo m menor que n\" (succ m ≤ n) y la inducción es sobre n. Así la hipótesis de inducción habla de todos los números menores que k.",
+        "Después de induction n, recibe m, h y h2 con tres intro en cada rama. En 0, h : succ m ≤ 0 es una contradicción por le_zero y succ_ne_zero. En el paso, separa h con le_succ_split. Si succ m ≤ k, mete h en ih y luego h2 en eso, y has terminado. Si succ m = succ k, obtén m = k con succ_inj y separa prime_or_composite h2. Si es primo, usa prime_factor_self. Si no, saca hc : c ∣ m, h3 : 2 ≤ c y h4 : succ c ≤ m con obtain y cases dos veces. Cambia la m de h4 por k con h y ya entra en ih. Mete h3 en eso y sale un factor primo de c. prime_factor_of_dvd lo traslada a m.",
+        "induction n, intro, intro, intro, apply le_zero at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h, cases h, apply ih at h, apply h at h2, exact h2, apply succ_inj at h, have h3 := prime_or_composite h2, cases h3, have h4 := prime_factor_self h3, exact h4, obtain h3, cases hc, cases h3, rw [h] at h4, apply ih at h4, apply h4 at h3, have h5 := prime_factor_of_dvd h3 hc, exact h5"
+      ]
+    },
+    "factor.c1": {
+      "name": "Desafío: Del enunciado amplio al original",
+      "teaches": "Mete \"n es menor que succ n\" en la carta del enunciado amplio y sale el enunciado original",
+      "hints": [
+        "La carta del jefe dice \"si succ m ≤ n y 2 ≤ m, entonces m tiene un factor primo\". Saca de ella lo que queríamos decir en realidad. n es menor que succ n.",
+        "Haz succ n ≤ succ n con have h2 := le_refl (succ n). have h3 := exists_prime_factor_lt h2 h es el objetivo.",
+        "have h2 := le_refl (succ n), have h3 := exists_prime_factor_lt h2 h, exact h3"
+      ]
+    },
+    "factor.c2": {
+      "name": "Desafío: Un primo hasta n no divide a n! + 1",
+      "teaches": "Los números hasta n dividen a n!, y el único divisor común de dos vecinos es 1",
+      "hints": [
+        "Si p es como mucho n, p divide a n!. Si ese p dividiera también a n! + 1 (succ (fact n)), dividiría a dos números vecinos. Eso no le puede pasar a un primo.",
+        "dvd_fact necesita 1 ≤ p. Haz 2 ≤ p con two_le_of_prime hp y 1 ≤ 2 con one_le_succ 1 y two_eq_succ_one, y únelos con le_trans. have h5 := dvd_fact h4 h es p ∣ fact n, y coprime_succ h5 hd da p = 1. Cuando hp pasa a ser Prime 1, not_prime_one lo termina.",
+        "have h2 := two_le_of_prime hp, have h3 := one_le_succ 1, rw [← two_eq_succ_one] at h3, have h4 := le_trans h3 h2, have h5 := dvd_fact h4 h, have h6 := coprime_succ h5 hd, rw [h6] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "factor.c3": {
+      "name": "Desafío: Hay infinitos primos",
+      "teaches": "La demostración de Euclides: un factor primo de n! + 1 es mayor que n",
+      "hints": [
+        "Euclides demostró este teorema hace 2300 años. Tomes el número n que tomes, hay un primo mayor que n. Así que los primos no se acaban nunca. La clave es n! + 1. Este número tiene un factor primo, y ese factor primo no puede ser n o menos: todos los números hasta n dividen a n!, y un primo no puede dividir a dos números vecinos.",
+        "Primero haz 2 ≤ succ (fact n): aplica succ_le_succ a fact_pos n y usa two_eq_succ_one al revés. Mételo en exists_prime_factor_lt junto con le_refl (succ (succ (fact n))) y sale un factor primo de succ (fact n). Saca c, hc : Prime c y h3 : c ∣ succ (fact n) con obtain y cases, y luego use c, constructor, exact hc. Separa el succ n ≤ c que queda con have h4 := le_or_lt c n. Si c ≤ n, haz 1 ≤ c, obtén c ∣ fact n con dvd_fact, y coprime_succ da c = 1. hc pasa a ser Prime 1, una contradicción. La otra rama es el objetivo tal cual.",
+        "have h := fact_pos n, apply succ_le_succ at h, rw [← two_eq_succ_one] at h, have h2 := le_refl (succ (succ (fact n))), have h3 := exists_prime_factor_lt h2 h, obtain h3, cases hc, use c, constructor, exact hc, have h4 := le_or_lt c n, cases h4, have h5 := two_le_of_prime hc, have h6 := one_le_succ 1, rw [← two_eq_succ_one] at h6, have h7 := le_trans h6 h5, have h8 := dvd_fact h7 h4, have h9 := coprime_succ h8 h3, rw [h9] at hc, apply not_prime_one at hc, contradiction, exact h4"
+      ]
     }
   },
   "cards": {
@@ -5631,6 +5973,69 @@
     },
     "Sets.inter_union_sub": {
       "about": "Reparte una intersección sobre una unión. Usada con apply sobre la hipótesis x ∈ A ∩ (B ∪ C), pasa a ser x ∈ A ∩ B ∪ A ∩ C."
+    },
+    "MyNat.two_le_of_prime": {
+      "about": "Un primo es al menos 2. Mete la hipótesis Prime p y sale 2 ≤ p. Si también necesitas la segunda mitad de ser primo (los únicos divisores son 1 y él mismo), divide la hipótesis con cases."
+    },
+    "MyNat.dvd_prime": {
+      "about": "Un divisor de un primo es 1 o el propio primo. La carta recibe las hipótesis Prime p y d ∣ p, así que se usa con have. Divide con cases la hipótesis \"o\" que sale."
+    },
+    "MyNat.not_prime_one": {
+      "about": "1 no es primo, porque un primo es al menos 2. Mete la hipótesis Prime 1 y sale False (falso)."
+    },
+    "MyNat.two_ne_one": {
+      "about": "2 no es 1. Mete la hipótesis 2 = 1 y sale False (falso). Úsala para cerrar la rama \"2 = 1\" que aparece al dividir los divisores de un primo."
+    },
+    "MyNat.eq_zero_of_zero_dvd": {
+      "about": "El único número al que 0 divide es 0, porque 0 por cualquier cosa es 0. Mete la hipótesis 0 ∣ a y sale a = 0."
+    },
+    "MyNat.le_of_dvd": {
+      "about": "Un divisor no es mayor que el número. Pero 0 es múltiplo de todo número, así que a ∣ b da a ≤ b o b = 0. Mete la hipótesis para obtener una hipótesis \"o\" y divídela con cases."
+    },
+    "MyNat.le_two": {
+      "about": "Los únicos números hasta 2 son 0, 1 y 2. Mete la hipótesis a ≤ 2 y sale una hipótesis \"o\" con tres casos. Al dividirla con cases queda a = 0 y el resto (a = 1 ∨ a = 2)."
+    },
+    "MyNat.dvd_two": {
+      "about": "Los únicos divisores de 2 son 1 y 2. Mete la hipótesis d ∣ 2 y sale d = 1 ∨ d = 2."
+    },
+    "MyNat.prime_two": {
+      "about": "2 es primo. Es el primo más pequeño y el único par."
+    },
+    "MyNat.dvd_one": {
+      "about": "El único divisor de 1 es 1. Mete la hipótesis d ∣ 1 y sale d = 1."
+    },
+    "MyNat.coprime_succ": {
+      "about": "El único número que divide a dos vecinos n y succ n es 1. La carta recibe dos hipótesis, así que se usa con have. Un primo no es 1, así que ningún primo divide a dos números vecinos."
+    },
+    "MyNat.even_prime": {
+      "about": "El único primo par es 2. La carta recibe las hipótesis Prime p y 2 ∣ p, así que se usa con have."
+    },
+    "MyNat.fact_zero": {
+      "about": "Regla 1 del factorial: el factorial de 0 es 1, porque un producto de nada vale 1. El factorial queda definido por esta regla y fact_succ. Es una definición, así que se acepta sin demostrar."
+    },
+    "MyNat.fact_succ": {
+      "about": "Regla 2 del factorial: el factorial del número siguiente (succ n) es el factorial de n multiplicado por succ n. El factorial queda definido por esta regla y fact_zero. Es una definición, así que se acepta sin demostrar."
+    },
+    "MyNat.fact_one": {
+      "about": "El factorial de 1 es 1."
+    },
+    "MyNat.fact_pos": {
+      "about": "Un factorial siempre es al menos 1, porque solo se multiplican números que son al menos 1. Al sacarla con have, mete un número."
+    },
+    "MyNat.dvd_fact": {
+      "about": "Un número d que es al menos 1 y como mucho n divide al factorial de n, porque el factorial es el producto de todo lo que va de 1 a n. La carta recibe las hipótesis 1 ≤ d y d ≤ n, así que se usa con have."
+    },
+    "MyNat.prime_or_composite": {
+      "about": "Un número que es al menos 2 es primo, o tiene un divisor que es al menos 2 y menor que él (d menor que n se escribe succ d ≤ n). Se ve mirando los divisores uno por uno, así que se acepta sin demostrar. Mete la hipótesis 2 ≤ n y sale una hipótesis con \"o\". Sepárala con cases."
+    },
+    "MyNat.prime_factor_self": {
+      "about": "El factor primo de un primo p es el propio p. Mete la hipótesis Prime p y sale \"p tiene un factor primo\"."
+    },
+    "MyNat.prime_factor_of_dvd": {
+      "about": "Si d tiene un factor primo y d divide a n, entonces n también tiene un factor primo, porque un divisor de un divisor es un divisor. La carta recibe dos hipótesis, así que se usa con have."
+    },
+    "MyNat.exists_prime_factor_lt": {
+      "about": "Un número que es al menos 2 tiene un factor primo. Para que la inducción alcance, está enunciado de forma amplia, sobre \"m menor que n\" (succ m ≤ n). La carta recibe las hipótesis succ m ≤ n y 2 ≤ m, así que se usa con have. Para usarla con un solo m, pon succ m en el lugar de n y dale le_refl (succ m)."
     }
   }
 }

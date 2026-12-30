@@ -421,7 +421,7 @@ class ProofSession(
             // `use` 는 함의 숲의 단추보다 앞에 둔다. 줄 끝에 두면 새 단추가 생기는 판(부등식 4)에서 화면 밖으로 밀렸다.
             // 입문 월드에서는 단추에 하는 일을 함께 적는다("같으면 끝내기 · rfl").
             // 자연수 밖의 나무(군)에는 귀납이 없다. 거기서는 잠긴 단추로도 두지 않고 줄에서 뺀다.
-            tactics = TACTIC_ROW.filter { it != TacticDraft.INDUCTION || (if (custom != null) custom.namespace == "MyNat" else worlds.treeOf(stage) == Tree.NAT) }
+            tactics = TACTIC_ROW.filter { it != TacticDraft.INDUCTION || (if (custom != null) custom.namespace == "MyNat" else worlds.handOf(stage) == Tree.NAT) }
                 .map { TacticButton(it, locked = it !in allowed, label = actionLabel(stage, it)) } +
                 listOfNotNull(if (TacticDraft.USE in allowed) TacticButton(TacticDraft.USE, dim = true) else null) +
                 FOREST_ROW.filter { it in allowed }.map { TacticButton(it) } +

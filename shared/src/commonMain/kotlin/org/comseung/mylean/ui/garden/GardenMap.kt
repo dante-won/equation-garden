@@ -85,11 +85,21 @@ internal val LOGIC_FOLIAGE = Foliage(
     sunShade = 0xb8608a, sunLight = 0xe08fb0,
 )
 
+/** 소수 나무는 가을빛 잎이다. */
+internal val PRIME_FOLIAGE = Foliage(
+    shade = intArrayOf(0x6b3a14, 0x86501c, 0xa56a24), light = intArrayOf(0x86501c, 0xa56a24, 0xc78a36),
+    sunShade = 0xd09a3c, sunLight = 0xf0c868,
+)
+
 internal fun foliageOf(tree: TreeId): Foliage = when (tree) {
     "algebra" -> ALGEBRA_FOLIAGE
     "logic" -> LOGIC_FOLIAGE
+    "prime" -> PRIME_FOLIAGE
     else -> NAT_FOLIAGE
 }
+
+/** 정원 지도의 한 줄에 세우는 나무 수. 셋까지는 한 줄이고, 넷은 둘씩 나눈다. */
+internal fun treesPerRow(trees: Int): Int = if (trees == 4) 2 else 3
 
 /** 나무 이름을 화면에 적는 꼴: `자연수 나무`. 이름이 비어 있으면(견본 콘텐츠) 정원 제목을 쓴다. */
 @Composable
@@ -176,20 +186,23 @@ fun GardenMap(
                 contentAlignment = Alignment.BottomCenter,
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                // 카드의 높이는 가장 긴 카드에 맞춘다. 이름이 세 줄인 카드("Natural Numbers tree")가 있어도 나무들이 같은 높이에 선다.
-                Row(
-                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
-                ) {
-                    for (tree in trees) {
-                        TreeCard(
-                            tree = tree,
-                            here = tree.id == current,
-                            narrow = trees.size >= 3,
-                            sky = sky,
-                            onClick = { onPick(tree.id) },
-                            modifier = Modifier.weight(1f).widthIn(max = 220.dp).fillMaxHeight(),
-                        )
+                // 한 줄에 셋까지 세운다. 나무가 넷이면 둘씩 두 줄이고, 그보다 많으면 셋씩 끊는다.
+                // 카드의 높이는 그 줄의 가장 긴 카드에 맞춘다. 이름이 세 줄인 카드("Natural Numbers tree")가 있어도 나무들이 같은 높이에 선다.
+                for (row in trees.chunked(treesPerRow(trees.size))) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                    ) {
+                        for (tree in row) {
+                            TreeCard(
+                                tree = tree,
+                                here = tree.id == current,
+                                narrow = row.size >= 3,
+                                sky = sky,
+                                onClick = { onPick(tree.id) },
+                                modifier = Modifier.weight(1f).widthIn(max = 220.dp).fillMaxHeight(),
+                            )
+                        }
                     }
                 }
                 for (board in boards) BoardCard(board, fresh = board.id in fresh, onClick = { onPickBoard(board.id) })

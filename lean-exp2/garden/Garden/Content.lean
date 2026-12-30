@@ -28,6 +28,8 @@ public import Garden.World.Not
 public import Garden.World.Em
 public import Garden.World.Set
 public import Garden.World.Function
+public import Garden.World.Prime
+public import Garden.World.Factor
 
 /-!
 # Garden.Content
@@ -62,12 +64,12 @@ def worlds : List WorldData :=
     List.cons World.commute <| List.cons World.plus <| List.cons World.ring <|
     List.cons World.expand <| List.cons World.and <|
     List.cons World.or <| List.cons World.not <| List.cons World.set <| List.cons World.em <|
-    List.cons World.fn List.nil
+    List.cons World.fn <| List.cons World.prime <| List.cons World.factor List.nil
 
 /-- The trees of the garden, in the order the map shows them. Every world names one of
 them in `tree`. A tree opens when one of its worlds does. -/
 def trees : List TreeData :=
   List.cons { id := "nat", name := "자연수" } <| List.cons { id := "algebra", name := "대수" } <|
-    List.cons { id := "logic", name := "논리" } List.nil
+    List.cons { id := "logic", name := "논리" } <| List.cons { id := "prime", name := "소수", hand := "nat" } List.nil
 
 end Garden

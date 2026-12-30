@@ -8,6 +8,9 @@
     },
     "logic": {
       "name": "Logic"
+    },
+    "prime": {
+      "name": "Primes"
     }
   },
   "worlds": {
@@ -91,6 +94,12 @@
     },
     "fn": {
       "name": "Functions"
+    },
+    "prime": {
+      "name": "Divisors and Primes"
+    },
+    "factor": {
+      "name": "Prime Factors and Factorials"
     }
   },
   "stages": {
@@ -4962,6 +4971,339 @@
         "Put c into hD with have to get h: c ∈ D ↔ ¬c ∈ F c. Use hc backwards to turn the D in h into F c, then split with cases: h says \"if c ∈ F c then not c ∈ F c\", and h2 is the other direction. Use h on the goal False and what remains is to show c ∈ F c twice. Each time use h2, then lead the hypothesis taken with intro to a contradiction with h.",
         "have h := hD c, rw [← hc] at h, cases h, apply h, apply h2, intro, apply h, exact h3, exact h3, apply h2, intro, apply h, exact h3, exact h3"
       ]
+    },
+    "prime.1": {
+      "name": "What a prime is",
+      "teaches": "Prime p is a name for two statements tied together. Split it with cases and you get two lines",
+      "hints": [
+        "You have come to a new tree. This one is about prime numbers. Prime p is short for \"p is at least 2, and the only divisors of p are 1 and p\". Take the two statements out of the name.",
+        "Pick the cases card and tap the hypothesis h: it splits into two lines. The first statement, 2 ≤ p, stays as h. The second, \"for every d, if d ∣ p then d = 1 or d = p\", appears as h2. The goal is exactly h, so offer it with exact.",
+        "cases h, exact h"
+      ]
+    },
+    "prime.2": {
+      "name": "Divisors of a prime",
+      "teaches": "The second line after splitting is an arrow: \"a divisor is 1 or the number itself\"",
+      "hints": [
+        "This time use the second half of being prime. A divisor d of p is 1 or p itself.",
+        "Split h with cases and h2 is the arrow \"if d ∣ p then d = 1 ∨ d = p\". Apply h2 to the hypothesis hd and hd becomes d = 1 ∨ d = p, which is the goal. Clearing this level gives you the card dvd_prime, which does the same in one move.",
+        "cases h, apply h2 at hd, exact hd"
+      ]
+    },
+    "prime.3": {
+      "name": "1 is not a prime",
+      "teaches": "A prime is at least 2, so 1 is not a prime",
+      "hints": [
+        "If 1 were a prime, the first half of being prime would say 2 ≤ 1. That cannot be.",
+        "Split h with cases and h is 2 ≤ 1. Write 2 as succ 1 with two_eq_succ_one to get succ 1 ≤ 1, then put it into not_succ_le from the Order world and False comes out.",
+        "cases h, rw [two_eq_succ_one] at h, apply not_succ_le at h, exact h"
+      ]
+    },
+    "prime.4": {
+      "name": "Practice: 0 is not a prime either",
+      "teaches": "Use the same idea on 0",
+      "hints": [
+        "If 0 were a prime, 2 ≤ 0 would have to hold. The only number that is at most 0 is 0.",
+        "After splitting with cases, put h into le_zero to get 2 = 0. Write 2 as succ 1 and put it into succ_ne_zero to get False.",
+        "cases h, apply le_zero at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.5": {
+      "name": "2 is not 1",
+      "teaches": "Write the numbers out with succ and peel one layer: different numbers show their contradiction",
+      "hints": [
+        "A divisor of a prime is 1 or the prime itself, so branches like \"2 = 1\" will come up often. Make a card that closes them.",
+        "Write 2 as succ 1 and 1 as succ 0 to get succ (succ 0) = succ 0. Peel one layer with succ_inj to get succ 0 = 0, and succ_ne_zero turns it into False.",
+        "rw [two_eq_succ_one] at h, rw [one_eq_succ_zero] at h, apply succ_inj at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.6": {
+      "name": "0 divides only 0",
+      "teaches": "The only multiple of 0 is 0",
+      "hints": [
+        "0 ∣ a means \"0 times some number gives a\". 0 times anything is 0.",
+        "Use obtain on h to take out c and hc : 0 * c = a. zero_mul makes it 0 = a, and flipping it with eq_symm gives the goal.",
+        "obtain h, rw [zero_mul] at hc, apply eq_symm at hc, exact hc"
+      ]
+    },
+    "prime.7": {
+      "name": "A divisor is not larger",
+      "teaches": "A divisor is at most the number. But 0 is a multiple of every number, so that case is set aside",
+      "hints": [
+        "If a divides b, then a is not larger than b. There is one exception: 0 is divisible by every number, so when b is 0, a can be anything. Split on whether the quotient you take out is 0 or not.",
+        "Use obtain to take out c and hc : a * c = b, then split c with cases. If c is 0, go right: mul_zero turns hc into 0 = b, so flip it and offer it. If c is succ d, go left: rewrite b as a * succ d with hc backwards and expand with mul_succ to get a ≤ a * d + a. Put a in front with add_comm and le_add_right closes it.",
+        "obtain h, cases c, right, rw [mul_zero] at hc, apply eq_symm at hc, exact hc, left, rw [← hc], rw [mul_succ], rw [add_comm], apply le_add_right"
+      ]
+    },
+    "prime.8": {
+      "name": "Only three numbers up to 2",
+      "teaches": "Split \"at most\" one step at a time and you can count the possible numbers one by one",
+      "hints": [
+        "The numbers up to 2 are 0, 1 and 2 and no others. le_succ_split from the Order world splits a ≤ succ b into \"a ≤ b or a = succ b\". Use it twice and three cases come out.",
+        "Write 2 as succ 1, put it into le_succ_split and split with cases. In the branch a ≤ 1, write 1 as succ 0, split once more and use cases again. a ≤ 0 becomes a = 0 with le_zero. In each branch pick the right place with left and right. With three alternatives, after right you choose left or right again. Match succ 0 and succ 1 on the goal side with one_eq_succ_zero and two_eq_succ_one.",
+        "rw [two_eq_succ_one] at h, apply le_succ_split at h, cases h, rw [one_eq_succ_zero] at h, apply le_succ_split at h, cases h, apply le_zero at h, left, exact h, right, left, rw [one_eq_succ_zero], exact h, right, right, rw [two_eq_succ_one], exact h"
+      ]
+    },
+    "prime.9": {
+      "name": "Divisors of 2",
+      "teaches": "A divisor is not larger, so there are only a few candidates. Cross them off one by one",
+      "hints": [
+        "A divisor of 2 is at most 2. So the candidates are 0, 1 and 2, and 0 does not divide 2.",
+        "Put le_of_dvd on have and put in h to get h2 : d ≤ 2 ∨ 2 = 0. Split it with cases. In the branch d ≤ 2, make three cases with le_two and split again. If d = 0, h becomes 0 ∣ 2 and eq_zero_of_zero_dvd gives 2 = 0. Write 2 as succ 1, make False with succ_ne_zero and close with contradiction. What is left, d = 1 ∨ d = 2, is the goal. Close the branch 2 = 0 the same way.",
+        "have h2 := le_of_dvd h, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, contradiction, exact h2, rw [two_eq_succ_one] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.10": {
+      "name": "2 is a prime",
+      "teaches": "constructor: to show a number is prime, prove the two statements one at a time",
+      "hints": [
+        "Make the first prime. To show Prime 2 you must show both \"2 ≤ 2\" and \"a divisor of 2 is 1 or 2\". The new card constructor splits the goal into those two.",
+        "Split the goal with constructor. The first goal, 2 ≤ 2, is le_refl. The second goal starts with \"for every d\", so take d with intro, and take the hypothesis h : d ∣ 2 with one more intro. Put h into dvd_two from the last level and it matches the goal.",
+        "constructor, apply le_refl, intro, intro, apply dvd_two at h, exact h"
+      ]
+    },
+    "prime.11": {
+      "name": "Practice: To show a number is prime",
+      "teaches": "Offer what you have to the two goals constructor makes",
+      "hints": [
+        "You already hold the two statements of being prime as hypotheses. All you need to do is tie them together.",
+        "Split the goal in two with constructor, then offer h1 to the first goal and h2 to the second with exact.",
+        "constructor, exact h1, exact h2"
+      ]
+    },
+    "prime.12": {
+      "name": "The only divisor of 1 is 1",
+      "teaches": "Use the method that counted the divisors of 2 on 1",
+      "hints": [
+        "A divisor of 1 is at most 1, so it is 0 or 1. 0 does not divide 1. It is the same method as for the divisors of 2.",
+        "Take out d ≤ 1 ∨ 1 = 0 with have h2 := le_of_dvd h and split it. In the branch d ≤ 1, write 1 as succ 0, split with le_succ_split and use cases again. If d ≤ 0, le_zero gives d = 0, h becomes 0 ∣ 1, and eq_zero_of_zero_dvd, one_eq_succ_zero and succ_ne_zero give False. If d = succ 0, write the 1 in the goal as succ 0 to match. Close the branch 1 = 0 with succ_ne_zero too.",
+        "have h2 := le_of_dvd h, cases h2, rw [one_eq_succ_zero] at h2, apply le_succ_split at h2, cases h2, apply le_zero at h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, rw [one_eq_succ_zero], exact h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.13": {
+      "name": "Practice: Neighbours share only the divisor 1",
+      "teaches": "Join a card from the Even and Odd world with the one you just made",
+      "hints": [
+        "A number that divides both n and succ n also divides 1 (dvd_one_of_dvd_succ from the Even and Odd world). And the only number that divides 1 is 1.",
+        "Put dvd_one_of_dvd_succ on have and put in h1 and h2 to get h3 : d ∣ 1. Put it into dvd_one and it becomes d = 1.",
+        "have h3 := dvd_one_of_dvd_succ h1 h2, apply dvd_one at h3, exact h3"
+      ]
+    },
+    "prime.14": {
+      "name": "Practice: No prime divides two neighbours",
+      "teaches": "The only common divisor of two neighbours is 1, and 1 is not a prime",
+      "hints": [
+        "If a prime p divides both n and succ n, then p must be 1. But 1 is not a prime. This fact is the key to \"there are infinitely many primes\".",
+        "Get p = 1 with have h3 := coprime_succ h1 h2. Rewrite the p in hp to 1 with h3 to get Prime 1, and not_prime_one turns it into False.",
+        "have h3 := coprime_succ h1 h2, rw [h3] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "prime.15": {
+      "name": "The only even prime is 2",
+      "teaches": "Use the divisors-of-a-prime card on 2",
+      "hints": [
+        "If 2 divides a prime p, then 2 is 1 or p itself. 2 is not 1.",
+        "Get 2 = 1 ∨ 2 = p with have h2 := dvd_prime hp h and split it. 2 = 1 becomes False with two_ne_one, so close it with contradiction. Flip 2 = p with eq_symm and it is the goal.",
+        "have h2 := dvd_prime hp h, cases h2, apply two_ne_one at h2, contradiction, apply eq_symm at h2, exact h2"
+      ]
+    },
+    "prime.16": {
+      "name": "Practice: When a prime divides a prime",
+      "teaches": "A divisor of a prime is 1 or the prime itself, and a prime is not 1",
+      "hints": [
+        "If a prime p divides a prime q, then p is 1 or q. Since p is a prime, it cannot be 1.",
+        "Get p = 1 ∨ p = q with have h2 := dvd_prime hq h and split it. If p = 1, hp becomes Prime 1 and not_prime_one gives False. p = q is the goal as it stands.",
+        "have h2 := dvd_prime hq h, cases h2, rw [h2] at hp, apply not_prime_one at hp, contradiction, exact h2"
+      ]
+    },
+    "prime.17": {
+      "name": "Boss: A product is not a prime",
+      "teaches": "Nothing new. Put the divisor a into the divisors-of-a-prime card and close the remaining branch by size",
+      "hints": [
+        "The product of two numbers that are at least 2 is not a prime. a is a divisor of a * b, so if a * b were a prime, a would be 1 or a * b itself. The first contradicts 2 ≤ a. The second contradicts the fact that a * b must be larger than a, because b is at least 2.",
+        "Get a = 1 ∨ a = a * b with have h2 := dvd_mul_right a b and have h3 := dvd_prime h h2, then split it. If a = 1, ha becomes 2 ≤ 1 and not_succ_le closes it. If a = a * b, put hb and a into mul_le_mul_left from the Treetop to make h4 : a * 2 ≤ a * b, and rewrite it to a * 2 ≤ a with h3 backwards. Once mul_two makes it a + a ≤ a, take out a + a + c = a with obtain and get a = 0 with add_assoc, add_right_eq_self and eq_zero_of_add_eq_zero. Then ha becomes 2 ≤ 0, a contradiction.",
+        "have h2 := dvd_mul_right a b, have h3 := dvd_prime h h2, cases h3, rw [h3] at ha, rw [two_eq_succ_one] at ha, apply not_succ_le at ha, exact ha, have h4 := mul_le_mul_left hb a, rw [← h3] at h4, rw [mul_two] at h4, obtain h4, rw [add_assoc] at hc, apply add_right_eq_self at hc, apply eq_zero_of_add_eq_zero at hc, rw [hc] at ha, apply le_zero at ha, rw [two_eq_succ_one] at ha, apply succ_ne_zero at ha, exact ha"
+      ]
+    },
+    "prime.c1": {
+      "name": "Challenge: Two numbers that divide each other",
+      "teaches": "Use the card \"a divisor is not larger\" in both directions. Close the branches with 0 separately",
+      "hints": [
+        "If each of two numbers divides the other, they are equal. A divisor is not larger, so a ≤ b and b ≤ a. But le_of_dvd comes with the branch \"when it is 0\".",
+        "Use le_of_dvd on h1 and on h2 to get h3 : a ≤ b ∨ b = 0 and h4 : b ≤ a ∨ a = 0, and split both. If both say \"at most\", it is le_antisymm. In the branch a = 0, h1 becomes 0 ∣ b so b = 0; in the branch b = 0, h2 becomes 0 ∣ a so a = 0. Rewrite both sides to 0 and close with rfl.",
+        "have h3 := le_of_dvd h1, have h4 := le_of_dvd h2, cases h3, cases h4, have h5 := le_antisymm h3 h4, exact h5, rw [h4] at h1, apply eq_zero_of_zero_dvd at h1, rw [h4], rw [h1], rfl, rw [h3] at h2, apply eq_zero_of_zero_dvd at h2, rw [h2], rw [h3], rfl"
+      ]
+    },
+    "prime.c2": {
+      "name": "Challenge: A prime larger than 2 is odd",
+      "teaches": "Split with the even-or-odd card and close the even branch with \"the only even prime is 2\"",
+      "hints": [
+        "Every prime that is at least 3 is odd. In this game an odd number is \"a number whose successor is even\" (2 ∣ succ p). Every number is even or odd, so you only need to show it cannot be even.",
+        "Take it out with have h2 := even_or_succ_even p and split. If p is even, even_prime gives p = 2. Then h becomes 3 ≤ 2; write 3 as succ 2 and make False with not_succ_le. The other branch is the goal as it stands.",
+        "have h2 := even_or_succ_even p, cases h2, have h3 := even_prime hp h2, rw [h3] at h, rw [three_eq_succ_two] at h, apply not_succ_le at h, contradiction, exact h2"
+      ]
+    },
+    "prime.c3": {
+      "name": "Challenge: The only neighbouring primes are 2 and 3",
+      "teaches": "One of two neighbours is even, and the only even prime is 2",
+      "hints": [
+        "If p and succ p are both primes, then p is 2. One of two neighbours is even, and the only even prime is 2. Think about why succ p cannot be the 2.",
+        "Split with have h := even_or_succ_even p. If p is even, even_prime hp h is the goal. If succ p is even, even_prime hq h gives succ p = 2. Write 2 as succ 1 and peel with succ_inj to get p = 1; then hp becomes Prime 1, a contradiction by not_prime_one.",
+        "have h := even_or_succ_even p, cases h, have h2 := even_prime hp h, exact h2, have h2 := even_prime hq h, rw [two_eq_succ_one] at h2, apply succ_inj at h2, rw [h2] at hp, apply not_prime_one at hp, contradiction"
+      ]
+    },
+    "prime.c4": {
+      "name": "Challenge: 3 is a prime",
+      "teaches": "Look at the candidates 0, 1, 2, 3 one by one. Why 2 does not divide 3 is a matter of even and odd",
+      "hints": [
+        "The candidate divisors of 3 are 0, 1, 2 and 3. 0 does not divide 3, and 1 and 3 are fine. That leaves 2. 3 is succ 2 and 2 is even, so 3 is odd. This is a long level, so you may want to make \"2 does not divide 3\" in the greenhouse first and bring it along.",
+        "Split with constructor. For 2 ≤ 3, write 3 as succ 2 and it is le_succ_self. For the second goal, after two intros take out d ≤ 3 ∨ 3 = 0 with le_of_dvd and split. Split d ≤ succ 2 with le_succ_split, and make three cases from d ≤ 2 with le_two. Close d = 0 with eq_zero_of_zero_dvd and d = 2 with not_even_and_odd. Make 2 ∣ 2 with have h3 := dvd_mul_right 2 1 and mul_one. d = 1 is left, and d = succ 2 is right.",
+        "constructor, rw [three_eq_succ_two], apply le_succ_self, intro, intro, have h2 := le_of_dvd h, cases h2, rw [three_eq_succ_two] at h2, apply le_succ_split at h2, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [three_eq_succ_two] at h, apply succ_ne_zero at h, contradiction, cases h2, left, exact h2, rw [h2] at h, rw [three_eq_succ_two] at h, have h3 := dvd_mul_right 2 1, rw [mul_one] at h3, have h4 := not_even_and_odd h3 h, contradiction, right, rw [three_eq_succ_two], exact h2, rw [three_eq_succ_two] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "factor.1": {
+      "name": "Factorial",
+      "teaches": "The factorial fact n: the product of 1 up to n. Two rule cards compute it",
+      "hints": [
+        "A new word, fact, has appeared. fact n is the product of all the numbers from 1 to n, and in mathematics it is written n!. You have received two rule cards. fact_zero says fact 0 = 1, and fact_succ says fact (succ n) = succ n * fact n. As with the rule cards of powers, you unfold one layer at a time.",
+        "Write 1 as succ 0 and fact_succ unfolds it to succ 0 * fact 0. Turn fact 0 into 1 with fact_zero, tidy up with mul_one, and you have succ 0 = succ 0.",
+        "rw [one_eq_succ_zero], rw [fact_succ], rw [fact_zero], rw [mul_one], rfl"
+      ]
+    },
+    "factor.2": {
+      "name": "Practice: The factorial of 2",
+      "teaches": "Unfold one layer and use the value you already found",
+      "hints": [
+        "2! = 2 × 1!. You found 1! in the last stage.",
+        "Write 2 as succ 1 and unfold with fact_succ to get succ 1 * fact 1. Turn fact 1 into 1 with the card fact_one from the last stage and use mul_one.",
+        "rw [two_eq_succ_one], rw [fact_succ], rw [fact_one], rw [mul_one], rfl"
+      ]
+    },
+    "factor.3": {
+      "name": "Practice: A factorial is a multiple of its number",
+      "teaches": "Unfold a factorial one layer and it is a product, and the number theory cards know products",
+      "hints": [
+        "The factorial of succ n is succ n times something. So it is a multiple of succ n.",
+        "Unfold with fact_succ to get succ n ∣ succ n * fact n. That is exactly what dvd_mul_right from the first number theory stage says.",
+        "rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.4": {
+      "name": "A factorial is at least 1",
+      "teaches": "Measure a factorial by induction. Take \"how much to add\" out of the induction hypothesis and use it",
+      "hints": [
+        "A factorial multiplies only numbers that are at least 1, so it is always at least 1. Use induction on n. In the step, unfold fact (succ k) until fact k stands on its own. Then the induction hypothesis can be used.",
+        "At 0 it is fact_zero and le_refl. In the step, make k * fact k + fact k with fact_succ and succ_mul, and bring fact k to the front with add_comm. Take c and hc : 1 + c = fact k out of ih with obtain, and use hc backwards to turn fact k into 1 + c. Make the shape 1 + (…) with add_assoc and le_add_right closes it.",
+        "induction n, rw [fact_zero], apply le_refl, rw [fact_succ], rw [succ_mul], rw [add_comm], obtain ih, rw [← hc], rw [add_assoc], apply le_add_right"
+      ]
+    },
+    "factor.5": {
+      "name": "Practice: A factorial is not 0",
+      "teaches": "Take the card you just made out with have",
+      "hints": [
+        "A factorial is at least 1. If it were 0, you would have 1 ≤ 0.",
+        "Take out 1 ≤ fact n with have h2 := fact_pos n and turn fact n into 0 with h. le_zero gives 1 = 0, and once 1 is written as succ 0, succ_ne_zero turns it into False.",
+        "have h2 := fact_pos n, rw [h] at h2, apply le_zero at h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, exact h2"
+      ]
+    },
+    "factor.6": {
+      "name": "Practice: A factorial is at least its number",
+      "teaches": "Multiplying by something that is at least 1 does not make a number smaller (a Treetop card)",
+      "hints": [
+        "n! is n times (n − 1)!, and a factorial is at least 1. Multiplying by something that is at least 1 does not make a number smaller. Only 0 needs to be looked at separately.",
+        "Split n with cases. At 0 it is zero_le. At succ d, unfold with fact_succ to get succ d ≤ succ d * fact d. Take out 1 ≤ fact d with have h := fact_pos d, and put h and succ d into le_mul_of_one_le from the Treetop: the h2 that comes out is the goal.",
+        "cases n, apply zero_le, rw [fact_succ], have h := fact_pos d, have h2 := le_mul_of_one_le h (succ d), exact h2"
+      ]
+    },
+    "factor.7": {
+      "name": "Numbers up to n divide n!",
+      "teaches": "Do the induction with \"for every d\" left in the goal. Then the induction hypothesis is about every d too",
+      "hints": [
+        "Every number from 1 to n divides n!. This time the goal begins with \"for every d\". Before you take d in, use induction on n first. Then the induction hypothesis ih also begins with \"for every d\", and you can use it for any d.",
+        "After induction n, take in d, h : 1 ≤ d and h2 with three intros in each branch. At 0, h2 : d ≤ 0 gives d = 0, and h becomes 1 ≤ 0, a contradiction. In the step, split h2 into d ≤ k and d = succ k with le_succ_split. If d ≤ k, unfold with fact_succ, reduce the goal to d ∣ fact k with dvd_mul_of_dvd_right, and use apply ih. The two goals that remain are h and h2. If d = succ k, rewrite the goal and close it with fact_succ and dvd_mul_right.",
+        "induction n, intro, intro, intro, apply le_zero at h2, rw [h2] at h, apply le_zero at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h2, cases h2, rw [fact_succ], apply dvd_mul_of_dvd_right, apply ih, exact h, exact h2, rw [h2], rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.8": {
+      "name": "Practice: From 2 on, a factorial is even",
+      "teaches": "Put two hypotheses into the card from the last stage. Make the one you do not have first",
+      "hints": [
+        "dvd_fact takes 1 ≤ d and d ≤ n and gives d ∣ fact n. Make the 1 ≤ 2 that you need for d = 2 first.",
+        "Take out 1 ≤ succ 1 with have h2 := one_le_succ 1 and fix it to 1 ≤ 2 by using two_eq_succ_one backwards. have h3 := dvd_fact h2 h is the goal.",
+        "have h2 := one_le_succ 1, rw [← two_eq_succ_one] at h2, have h3 := dvd_fact h2 h, exact h3"
+      ]
+    },
+    "factor.9": {
+      "name": "A prime, or a smaller divisor",
+      "teaches": "A given card, prime_or_composite: a number that is at least 2 is a prime, or has a divisor that is at least 2 and smaller than itself",
+      "hints": [
+        "You have received a new card, prime_or_composite. A number n that is at least 2 is a prime, or it has a divisor d that is at least 2 and smaller than n (d < n is written succ d ≤ n). You could see this by looking at the divisors one by one, but the moves of this game cannot write \"look at them one by one\", so you receive it without proving it.",
+        "Take it out with have h2 := prime_or_composite h and split it with cases. In the prime branch, put it into hn to get False and close it with contradiction. The other branch is the goal as it is.",
+        "have h2 := prime_or_composite h, cases h2, apply hn at h2, contradiction, exact h2"
+      ]
+    },
+    "factor.10": {
+      "name": "A prime is its own prime factor",
+      "teaches": "For a goal \"there is a prime factor\", offer a prime and show two things (it is a prime, it divides)",
+      "hints": [
+        "A prime that divides a number is called a prime factor of that number. \"There is a prime factor\" is written ∃ q, Prime q ∧ q ∣ p. If p is a prime, p itself is a prime factor.",
+        "Offer p with use and Prime p ∧ p ∣ p remains. Split it with constructor. The first part is h. For the second, offer 1 and close it with mul_one.",
+        "use p, constructor, exact h, use 1, rw [mul_one], rfl"
+      ]
+    },
+    "factor.11": {
+      "name": "Practice: A prime factor of an even number",
+      "teaches": "Offer a prime factor yourself",
+      "hints": [
+        "One prime factor of 2 * a is in plain sight.",
+        "Offer 2 with use and split with constructor. Prime 2 is prime_two from the last world, and 2 ∣ 2 * a is dvd_mul_right.",
+        "use 2, constructor, apply prime_two, apply dvd_mul_right"
+      ]
+    },
+    "factor.12": {
+      "name": "A prime factor of a divisor is a prime factor of mine",
+      "teaches": "Offer the prime factor you took out as it is. Chain the divisions with dvd_trans",
+      "hints": [
+        "If d has a prime factor and d divides n, that prime factor is a prime factor of n as well, because a divisor of a divisor is a divisor.",
+        "Take c and hc : Prime c ∧ c ∣ d out of h1 with obtain and split it with cases: you get hc : Prime c and h3 : c ∣ d. After use c and constructor, the first goal is hc. Make the second with have h4 := dvd_trans h3 h2.",
+        "obtain h1, cases hc, use c, constructor, exact hc, have h4 := dvd_trans h3 h2, exact h4"
+      ]
+    },
+    "factor.13": {
+      "name": "Boss: A number from 2 on has a prime factor",
+      "teaches": "Widen the statement and then use induction: \"for every m smaller than n\". Then the induction hypothesis reaches much smaller numbers too",
+      "hints": [
+        "A number m that is at least 2 has a prime factor. If m is not a prime, it has a smaller divisor c, and a prime factor of c is a prime factor of m. But c is not the number just before m. It can be much smaller, so the ordinary induction hypothesis does not reach it. So the statement is widened to \"for every m smaller than n\" (succ m ≤ n), and the induction is on n. Then the induction hypothesis speaks about every number smaller than k.",
+        "After induction n, take in m, h and h2 with three intros in each branch. At 0, h : succ m ≤ 0 is a contradiction by le_zero and succ_ne_zero. In the step, split h with le_succ_split. If succ m ≤ k, put h into ih and then h2 into that, and you are done. If succ m = succ k, get m = k with succ_inj and split prime_or_composite h2. If it is a prime, use prime_factor_self. If not, take out hc : c ∣ m, h3 : 2 ≤ c and h4 : succ c ≤ m with obtain and cases twice. Turn the m in h4 into k with h, and it goes into ih. Put h3 into that and a prime factor of c comes out. prime_factor_of_dvd carries it over to m.",
+        "induction n, intro, intro, intro, apply le_zero at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h, cases h, apply ih at h, apply h at h2, exact h2, apply succ_inj at h, have h3 := prime_or_composite h2, cases h3, have h4 := prime_factor_self h3, exact h4, obtain h3, cases hc, cases h3, rw [h] at h4, apply ih at h4, apply h4 at h3, have h5 := prime_factor_of_dvd h3 hc, exact h5"
+      ]
+    },
+    "factor.c1": {
+      "name": "Challenge: From the wide statement back to the original",
+      "teaches": "Put \"n is smaller than succ n\" into the card of the wide statement and the original statement comes out",
+      "hints": [
+        "The boss card says \"if succ m ≤ n and 2 ≤ m, then m has a prime factor\". Take what we really wanted to say out of it. n is smaller than succ n.",
+        "Make succ n ≤ succ n with have h2 := le_refl (succ n). have h3 := exists_prime_factor_lt h2 h is the goal.",
+        "have h2 := le_refl (succ n), have h3 := exists_prime_factor_lt h2 h, exact h3"
+      ]
+    },
+    "factor.c2": {
+      "name": "Challenge: A prime up to n does not divide n! + 1",
+      "teaches": "Numbers up to n divide n!, and the only common divisor of two neighbours is 1",
+      "hints": [
+        "If p is at most n, p divides n!. If such a p also divided n! + 1 (succ (fact n)), it would divide two neighbouring numbers. That cannot happen to a prime.",
+        "dvd_fact needs 1 ≤ p. Make 2 ≤ p with two_le_of_prime hp and 1 ≤ 2 with one_le_succ 1 and two_eq_succ_one, and join them with le_trans. have h5 := dvd_fact h4 h is p ∣ fact n, and coprime_succ h5 hd gives p = 1. Once hp becomes Prime 1, not_prime_one finishes it.",
+        "have h2 := two_le_of_prime hp, have h3 := one_le_succ 1, rw [← two_eq_succ_one] at h3, have h4 := le_trans h3 h2, have h5 := dvd_fact h4 h, have h6 := coprime_succ h5 hd, rw [h6] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "factor.c3": {
+      "name": "Challenge: There are infinitely many primes",
+      "teaches": "Euclid's proof: a prime factor of n! + 1 is larger than n",
+      "hints": [
+        "Euclid proved this theorem 2300 years ago. Whatever number n you take, there is a prime larger than n. So the primes never end. The key is n! + 1. This number has a prime factor, and that prime factor cannot be n or less: every number up to n divides n!, and a prime cannot divide two neighbouring numbers.",
+        "First make 2 ≤ succ (fact n): apply succ_le_succ to fact_pos n and use two_eq_succ_one backwards. Put it into exists_prime_factor_lt together with le_refl (succ (succ (fact n))) and a prime factor of succ (fact n) comes out. Take out c, hc : Prime c and h3 : c ∣ succ (fact n) with obtain and cases, then use c, constructor, exact hc. Split the remaining succ n ≤ c with have h4 := le_or_lt c n. If c ≤ n, make 1 ≤ c, get c ∣ fact n with dvd_fact, and coprime_succ gives c = 1. hc becomes Prime 1, a contradiction. The other branch is the goal as it is.",
+        "have h := fact_pos n, apply succ_le_succ at h, rw [← two_eq_succ_one] at h, have h2 := le_refl (succ (succ (fact n))), have h3 := exists_prime_factor_lt h2 h, obtain h3, cases hc, use c, constructor, exact hc, have h4 := le_or_lt c n, cases h4, have h5 := two_le_of_prime hc, have h6 := one_le_succ 1, rw [← two_eq_succ_one] at h6, have h7 := le_trans h6 h5, have h8 := dvd_fact h7 h4, have h9 := coprime_succ h8 h3, rw [h9] at hc, apply not_prime_one at hc, contradiction, exact h4"
+      ]
     }
   },
   "cards": {
@@ -5631,6 +5973,69 @@
     },
     "Sets.inter_union_sub": {
       "about": "Shares an intersection out over a union. Use it on the hypothesis x ∈ A ∩ (B ∪ C) with apply and it becomes x ∈ A ∩ B ∪ A ∩ C."
+    },
+    "MyNat.two_le_of_prime": {
+      "about": "A prime is at least 2. Put in the hypothesis Prime p and 2 ≤ p comes out. If you also need the second half of being prime (the only divisors are 1 and itself), split the hypothesis with cases."
+    },
+    "MyNat.dvd_prime": {
+      "about": "A divisor of a prime is 1 or the prime itself. The card takes the hypotheses Prime p and d ∣ p, so you use it with have. Split the resulting \"or\" hypothesis with cases."
+    },
+    "MyNat.not_prime_one": {
+      "about": "1 is not a prime, because a prime is at least 2. Put in the hypothesis Prime 1 and False comes out."
+    },
+    "MyNat.two_ne_one": {
+      "about": "2 is not 1. Put in the hypothesis 2 = 1 and False comes out. Use it to close the \"2 = 1\" branch that shows up when you split the divisors of a prime."
+    },
+    "MyNat.eq_zero_of_zero_dvd": {
+      "about": "The only number 0 divides is 0, because 0 times anything is 0. Put in the hypothesis 0 ∣ a and a = 0 comes out."
+    },
+    "MyNat.le_of_dvd": {
+      "about": "A divisor is not larger than the number. But 0 is a multiple of every number, so a ∣ b gives a ≤ b or b = 0. Put in the hypothesis to get an \"or\" hypothesis, then split it with cases."
+    },
+    "MyNat.le_two": {
+      "about": "The only numbers up to 2 are 0, 1 and 2. Put in the hypothesis a ≤ 2 and an \"or\" hypothesis with three cases comes out. Splitting it with cases gives a = 0 and the rest (a = 1 ∨ a = 2)."
+    },
+    "MyNat.dvd_two": {
+      "about": "The only divisors of 2 are 1 and 2. Put in the hypothesis d ∣ 2 and d = 1 ∨ d = 2 comes out."
+    },
+    "MyNat.prime_two": {
+      "about": "2 is a prime. It is the smallest prime and the only even one."
+    },
+    "MyNat.dvd_one": {
+      "about": "The only divisor of 1 is 1. Put in the hypothesis d ∣ 1 and d = 1 comes out."
+    },
+    "MyNat.coprime_succ": {
+      "about": "The only number that divides both of two neighbours n and succ n is 1. The card takes two hypotheses, so you use it with have. A prime is not 1, so no prime divides two neighbouring numbers."
+    },
+    "MyNat.even_prime": {
+      "about": "The only even prime is 2. The card takes the hypotheses Prime p and 2 ∣ p, so you use it with have."
+    },
+    "MyNat.fact_zero": {
+      "about": "Factorial rule 1: the factorial of 0 is 1, because a product of nothing is 1. The factorial is fixed by this rule and fact_succ. It is a definition, so it is accepted without proof."
+    },
+    "MyNat.fact_succ": {
+      "about": "Factorial rule 2: the factorial of the next number (succ n) is the factorial of n times succ n. The factorial is fixed by this rule and fact_zero. It is a definition, so it is accepted without proof."
+    },
+    "MyNat.fact_one": {
+      "about": "The factorial of 1 is 1."
+    },
+    "MyNat.fact_pos": {
+      "about": "A factorial is always at least 1, because only numbers that are at least 1 are multiplied. When you take it out with have, put in a number."
+    },
+    "MyNat.dvd_fact": {
+      "about": "A number d that is at least 1 and at most n divides the factorial of n, because the factorial is the product of everything from 1 to n. The card takes the hypotheses 1 ≤ d and d ≤ n, so use it with have."
+    },
+    "MyNat.prime_or_composite": {
+      "about": "A number that is at least 2 is a prime, or it has a divisor that is at least 2 and smaller than itself (d smaller than n is written succ d ≤ n). You could see this by looking at the divisors one by one, so it is accepted without proof. Put in the hypothesis 2 ≤ n and an \"or\" hypothesis comes out. Split it with cases."
+    },
+    "MyNat.prime_factor_self": {
+      "about": "The prime factor of a prime p is p itself. Put in the hypothesis Prime p and \"p has a prime factor\" comes out."
+    },
+    "MyNat.prime_factor_of_dvd": {
+      "about": "If d has a prime factor and d divides n, then n has a prime factor too, because a divisor of a divisor is a divisor. The card takes two hypotheses, so use it with have."
+    },
+    "MyNat.exists_prime_factor_lt": {
+      "about": "A number that is at least 2 has a prime factor. So that induction can reach, it is stated widely, about \"m smaller than n\" (succ m ≤ n). The card takes the hypotheses succ m ≤ n and 2 ≤ m, so use it with have. To use it for a single m, put succ m in the place of n and give it le_refl (succ m)."
     }
   }
 }

@@ -50,6 +50,7 @@ Lean 4 증명을 카드 게임처럼 푸는 안드로이드 앱이다. 폰 안�
 | `docs/GREENHOUSE-DESIGN.md` | 온실(내 정리 만들기) 설계: 식 적는 화면, 이름, 증명할 때와 판에서 쓸 때의 규칙, 저장, 프로토콜에 더한 것 |
 | `docs/GREENHOUSE-TYPES-DESIGN.md` | 온실에서 글자마다 종류(자연수, 군, 환, 명제, 집합, 원소) 고르기(1.15): 식 앞의 묶음, 정리가 속하는 이름공간과 손패, 이름 규칙 |
 | `docs/DOMAIN-TREES-DESIGN.md` | 자연수 다음의 분야: 분야마다 나무 한 그루인 맵 구성, 첫 분야 "군"의 판 목록. 1.8 에서 만들며 달라진 것은 8절. 풀어 본 소스는 `docs/algebra-spike/` |
+| `docs/PRIME-TREE-DESIGN.md` | 소수 나무 설계: 자연수 나무와 손패를 함께 쓰는 나무(`hand`), `Prime` 을 `cases` 와 `constructor` 로 여닫기, 강한 귀납 대신 문장 넓히기, 판 목록 |
 | `docs/NAT-PLUS-DESIGN.md` | 자연수+ 설계: 자연수 월드의 보스를 다 깨면 열리는, 판을 표에서 골라 푸는 곳(표 월드 `board`, 129판). 의존과 보상 카드 없음. 만들며 달라진 것은 9절 |
 | `docs/PRETTY-MATH-DESIGN.md` | 칠판 수식 예쁘게 보기: 표기 규칙, 자리를 `path` 로 들고 다니는 방식 |
 | `docs/CONTENT.md` | 스테이지와 월드를 추가하는 규칙 |

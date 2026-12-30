@@ -422,6 +422,7 @@ object TreeLayout {
         Tree.NAT -> PLANNED
         ALGEBRA -> ALGEBRA_PLANNED
         LOGIC -> LOGIC_PLANNED
+        PRIME -> PRIME_PLANNED
         else -> emptyList()
     }
 
@@ -462,6 +463,17 @@ object TreeLayout {
         Slot("em", GameText["world.em"], 160f, 96f, listOf("not")),
         // 함수는 집합에서 위로 자란다(자연수 나무의 소거 자리).
         Slot("fn", GameText["world.fn"], 290f, 206f, listOf("set")),
+    )
+
+    const val PRIME: TreeId = "prime"
+
+    /**
+     * 소수 나무. 줄기를 따라 아래에서 위로 건다: 약수와 소수, 그 위에 소인수와 계승.
+     * 첫 월드는 자연수 나무의 보스 셋(우듬지, 순서, 짝과 홀)이 연다.
+     */
+    val PRIME_PLANNED: List<Slot> get() = listOf(
+        Slot("prime", GameText["world.prime"], 170f, 452f, emptyList()),
+        Slot("factor", GameText["world.factor"], 170f, 352f, listOf("prime")),
     )
 
     val PLANNED: List<Slot> get() = listOf(

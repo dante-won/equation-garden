@@ -32,11 +32,18 @@ The moves that read the shape of a goal or a hypothesis (`cases h`, `constructor
 `right`, `intro`, `apply h` on `False`) read it through `setView?`, one step at a time,
 and put the statement they read on screen in its place. -/
 
+/-- Names for a statement: `Prime p` is "2 ≤ p, and every divisor of p is 1 or p". The moves
+that read a shape read such a name as the statement it stands for, like a set statement. -/
+meta def statementNames : List Name := [`MyNat.Prime]
+
 /-- What a set statement says, one step unfolded, or `none` when `e` is not one. The
 result is definitionally equal to `e` (the definitions are made so), and its pieces are
 again written with `∈`. -/
 meta def setView? (e : Expr) : MetaM (Option Expr) := do
   let e ← instantiateMVars e
+  if let .const n _ := e.getAppFn then
+    if statementNames.contains n then
+      if let some v ← unfoldDefinition? e then return some v.headBeta
   if e.isAppOfArity ``Membership.mem 5 then
     let s := e.getArg! 3
     let x := e.getArg! 4

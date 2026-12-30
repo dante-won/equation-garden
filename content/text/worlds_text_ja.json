@@ -8,6 +8,9 @@
     },
     "logic": {
       "name": "論理"
+    },
+    "prime": {
+      "name": "素数"
     }
   },
   "worlds": {
@@ -91,6 +94,12 @@
     },
     "fn": {
       "name": "関数"
+    },
+    "prime": {
+      "name": "約数と素数"
+    },
+    "factor": {
+      "name": "素因数と階乗"
     }
   },
   "stages": {
@@ -4962,6 +4971,339 @@
         "have で hD に c を入れると h: c ∈ D ↔ ¬c ∈ F c ができます。hc を逆向きに使って h の D を F c に変え、cases で分けると、h は「c ∈ F c なら c ∈ F c ではない」、h2 はその逆向きです。ゴール False に h を当てると、c ∈ F c を二回示す仕事が残ります。そのたびに h2 を当て、intro で受け取った仮定を h で矛盾に導いてくださいね。",
         "have h := hD c, rw [← hc] at h, cases h, apply h, apply h2, intro, apply h, exact h3, exact h3, apply h2, intro, apply h, exact h3, exact h3"
       ]
+    },
+    "prime.1": {
+      "name": "素数とは",
+      "teaches": "素数（Prime p）は二つの文をまとめた名前。cases で分けると二行になる",
+      "hints": [
+        "新しい木に来ました。ここでは素数を扱います。Prime p は「p は 2 以上で、p の約数は 1 と p だけ」を短く書いた名前です。名前の中の二つの文を取り出してみましょう。",
+        "cases カードを選んで仮定 h をタップすると、h が二行に分かれます。前の文 2 ≤ p は h として残り、後ろの文「すべての d について、d ∣ p ならば d = 1 または d = p」は h2 として現れます。ゴールは h と同じなので、exact で差し出せば終わりです。",
+        "cases h, exact h"
+      ]
+    },
+    "prime.2": {
+      "name": "素数の約数",
+      "teaches": "分けたあとの二行目は「約数ならば 1 か自分自身」という矢印",
+      "hints": [
+        "今度は素数の後ろの文を使います。p の約数 d は 1 か p 自身です。",
+        "cases で h を分けると、h2 が「d ∣ p ならば d = 1 ∨ d = p」という矢印です。apply で h2 を仮定 hd に当てると、hd が d = 1 ∨ d = p に変わります。それがゴールです。このステージをクリアすると、同じことを一手で行うカード dvd_prime をもらえます。",
+        "cases h, apply h2 at hd, exact hd"
+      ]
+    },
+    "prime.3": {
+      "name": "1 は素数ではない",
+      "teaches": "素数は 2 以上。だから 1 は素数ではない",
+      "hints": [
+        "1 が素数だとすると、素数の前の文が 2 ≤ 1 だと言います。ありえないことです。",
+        "cases で h を分けると h は 2 ≤ 1 です。two_eq_succ_one で 2 を succ 1 と書くと succ 1 ≤ 1 になり、順序ワールドの not_succ_le に入れると False が出てきます。",
+        "cases h, rw [two_eq_succ_one] at h, apply not_succ_le at h, exact h"
+      ]
+    },
+    "prime.4": {
+      "name": "練習: 0 も素数ではない",
+      "teaches": "同じ考えを 0 に使う",
+      "hints": [
+        "0 が素数なら 2 ≤ 0 でなければなりません。0 以下の数は 0 だけです。",
+        "cases で分けたあと le_zero に h を入れると 2 = 0 になります。2 を succ 1 と書いて succ_ne_zero に入れると False です。",
+        "cases h, apply le_zero at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.5": {
+      "name": "2 は 1 ではない",
+      "teaches": "数を succ でほどいて一枚はがすと、違う数どうしの矛盾が見える",
+      "hints": [
+        "素数の約数は 1 か自分自身なので、これから「2 = 1」のような枝がよく出てきます。そういう枝を閉じるカードを作っておきます。",
+        "2 を succ 1、1 を succ 0 と書くと succ (succ 0) = succ 0 です。succ_inj で一枚はがすと succ 0 = 0 になり、succ_ne_zero が False に変えます。",
+        "rw [two_eq_succ_one] at h, rw [one_eq_succ_zero] at h, apply succ_inj at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.6": {
+      "name": "0 は 0 しか割り切らない",
+      "teaches": "0 の倍数は 0 だけ",
+      "hints": [
+        "0 ∣ a は「0 にある数を掛けると a になる」という意味です。0 に何を掛けても 0 です。",
+        "obtain で h から c と hc : 0 * c = a を取り出します。zero_mul で 0 = a になり、eq_symm でひっくり返すとゴールです。",
+        "obtain h, rw [zero_mul] at hc, apply eq_symm at hc, exact hc"
+      ]
+    },
+    "prime.7": {
+      "name": "約数はもとの数より大きくない",
+      "teaches": "約数はその数以下。ただし 0 はすべての数の倍数なので別にする",
+      "hints": [
+        "a が b を割り切るなら、a は b より大きくありません。例外が一つあります。0 はどんな数でも割り切れるので、b が 0 のときは a は何でもかまいません。取り出した商が 0 かどうかで分けてみましょう。",
+        "obtain で c と hc : a * c = b を取り出し、cases で c を分けます。c が 0 なら右（right）です。mul_zero で hc が 0 = b になるので、ひっくり返して差し出します。c が succ d なら左（left）です。hc を逆向きに使って b を a * succ d に変え、mul_succ で展開すると a ≤ a * d + a です。add_comm で a を前に置けば le_add_right が閉じます。",
+        "obtain h, cases c, right, rw [mul_zero] at hc, apply eq_symm at hc, exact hc, left, rw [← hc], rw [mul_succ], rw [add_comm], apply le_add_right"
+      ]
+    },
+    "prime.8": {
+      "name": "2 以下の数は三つだけ",
+      "teaches": "「以下」を一つずつ割っていけば、ありうる数を一つ一つ数えられる",
+      "hints": [
+        "2 以下の数は 0、1、2 だけです。順序ワールドの le_succ_split は a ≤ succ b を「a ≤ b または a = succ b」に割ります。二回使えば三つの場合が出てきます。",
+        "2 を succ 1 と書いて le_succ_split に入れ、cases で分けます。a ≤ 1 の枝では 1 を succ 0 と書いてもう一度割り、また分けます。a ≤ 0 は le_zero で a = 0 になります。枝ごとに left と right で合う場所を選びましょう。「または」が三つあるときは、right のあとでもう一度 left か right を選びます。succ 0 と succ 1 はゴール側で one_eq_succ_zero、two_eq_succ_one を使って合わせます。",
+        "rw [two_eq_succ_one] at h, apply le_succ_split at h, cases h, rw [one_eq_succ_zero] at h, apply le_succ_split at h, cases h, apply le_zero at h, left, exact h, right, left, rw [one_eq_succ_zero], exact h, right, right, rw [two_eq_succ_one], exact h"
+      ]
+    },
+    "prime.9": {
+      "name": "2 の約数",
+      "teaches": "約数はもとの数より大きくないので候補は数個だけ。一つずつ消す",
+      "hints": [
+        "2 の約数は 2 以下です。すると候補は 0、1、2 だけで、0 は 2 を割り切りません。",
+        "have に le_of_dvd をのせて h を入れると h2 : d ≤ 2 ∨ 2 = 0 です。cases で分けます。d ≤ 2 の枝では le_two で三つの場合を作り、もう一度分けます。d = 0 なら h が 0 ∣ 2 になり、eq_zero_of_zero_dvd が 2 = 0 をくれます。2 を succ 1 と書いて succ_ne_zero で False を作り、contradiction で閉じます。残った d = 1 ∨ d = 2 はゴールと同じです。2 = 0 の枝も同じやり方で閉じます。",
+        "have h2 := le_of_dvd h, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, contradiction, exact h2, rw [two_eq_succ_one] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.10": {
+      "name": "2 は素数",
+      "teaches": "constructor: 素数であることを示すには、二つの文を一つずつ証明する",
+      "hints": [
+        "最初の素数を作ります。Prime 2 を示すには「2 ≤ 2」と「2 の約数は 1 か 2」の両方を示さなければなりません。新しいカード constructor がゴールをその二つに分けます。",
+        "constructor でゴールを分けます。一つ目のゴール 2 ≤ 2 は le_refl です。二つ目のゴールは「すべての d について」で始まるので intro で d を受け取り、もう一度 intro で仮定 h : d ∣ 2 を受け取ります。前のステージの dvd_two に h を入れるとゴールと同じになります。",
+        "constructor, apply le_refl, intro, intro, apply dvd_two at h, exact h"
+      ]
+    },
+    "prime.11": {
+      "name": "練習: 素数であることを示すには",
+      "teaches": "constructor で分けた二つのゴールに、持っているものを差し出す",
+      "hints": [
+        "素数の二つの文をすでに仮定として持っています。まとめるだけです。",
+        "constructor でゴールを二つに分け、一つ目のゴールに h1 を、二つ目のゴールに h2 を exact で差し出します。",
+        "constructor, exact h1, exact h2"
+      ]
+    },
+    "prime.12": {
+      "name": "1 の約数は 1 だけ",
+      "teaches": "2 の約数を数えたときと同じ方法を 1 に使う",
+      "hints": [
+        "1 の約数は 1 以下なので 0 か 1 です。0 は 1 を割り切りません。2 の約数を探した方法そのままです。",
+        "have h2 := le_of_dvd h で d ≤ 1 ∨ 1 = 0 を取り出して分けます。d ≤ 1 の枝では 1 を succ 0 と書いて le_succ_split で割り、また分けます。d ≤ 0 なら le_zero で d = 0 で、h が 0 ∣ 1 になり、eq_zero_of_zero_dvd、one_eq_succ_zero、succ_ne_zero で False が出ます。d = succ 0 ならゴールの 1 を succ 0 と書いて合わせます。1 = 0 の枝も succ_ne_zero で閉じます。",
+        "have h2 := le_of_dvd h, cases h2, rw [one_eq_succ_zero] at h2, apply le_succ_split at h2, cases h2, apply le_zero at h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, rw [one_eq_succ_zero], exact h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.13": {
+      "name": "練習: 隣り合う二つの数の公約数は 1",
+      "teaches": "偶数と奇数ワールドのカードと、いま作ったカードをつなぐ",
+      "hints": [
+        "n と succ n を両方割り切る数は 1 も割り切ります（偶数と奇数ワールドの dvd_one_of_dvd_succ）。そして 1 を割り切る数は 1 だけです。",
+        "have に dvd_one_of_dvd_succ をのせて h1、h2 を入れると h3 : d ∣ 1 です。dvd_one に入れると d = 1 になります。",
+        "have h3 := dvd_one_of_dvd_succ h1 h2, apply dvd_one at h3, exact h3"
+      ]
+    },
+    "prime.14": {
+      "name": "練習: 素数は隣り合う二つの数を両方は割り切れない",
+      "teaches": "隣り合う二つの数の公約数は 1 だけで、1 は素数ではない",
+      "hints": [
+        "素数 p が n も succ n も割り切るなら、p は 1 でなければなりません。ところが 1 は素数ではありません。この事実が「素数は無限にある」の鍵です。",
+        "have h3 := coprime_succ h1 h2 で p = 1 を得ます。h3 で hp の p を 1 に変えると Prime 1 になり、not_prime_one が False に変えます。",
+        "have h3 := coprime_succ h1 h2, rw [h3] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "prime.15": {
+      "name": "偶数の素数は 2 だけ",
+      "teaches": "素数の約数カードを 2 に使う",
+      "hints": [
+        "2 が素数 p を割り切るなら、2 は 1 か p 自身です。2 は 1 ではありません。",
+        "have h2 := dvd_prime hp h で 2 = 1 ∨ 2 = p を得て分けます。2 = 1 は two_ne_one で False になるので contradiction で閉じます。2 = p は eq_symm でひっくり返せばゴールです。",
+        "have h2 := dvd_prime hp h, cases h2, apply two_ne_one at h2, contradiction, apply eq_symm at h2, exact h2"
+      ]
+    },
+    "prime.16": {
+      "name": "練習: 素数が素数を割り切るとき",
+      "teaches": "素数の約数は 1 か自分自身で、素数は 1 ではない",
+      "hints": [
+        "素数 p が素数 q を割り切るなら、p は 1 か q です。p は素数なので 1 にはなれません。",
+        "have h2 := dvd_prime hq h で p = 1 ∨ p = q を得て分けます。p = 1 なら hp が Prime 1 になり、not_prime_one で False です。p = q はゴールそのままです。",
+        "have h2 := dvd_prime hq h, cases h2, rw [h2] at hp, apply not_prime_one at hp, contradiction, exact h2"
+      ]
+    },
+    "prime.17": {
+      "name": "ボス: 積は素数ではない",
+      "teaches": "新しいものはなし。約数 a を素数の約数カードに入れ、残った枝は大きさで閉じる",
+      "hints": [
+        "2 以上の二つの数の積は素数ではありません。a は a * b の約数なので、a * b が素数なら a は 1 か a * b 自身です。前者は 2 ≤ a に反します。後者は、b が 2 以上なので a * b が a より大きいはずだということに反します。",
+        "have h2 := dvd_mul_right a b と have h3 := dvd_prime h h2 で a = 1 ∨ a = a * b を得て分けます。a = 1 なら ha が 2 ≤ 1 になり、not_succ_le で閉じます。a = a * b なら、こずえの mul_le_mul_left に hb と a を入れて h4 : a * 2 ≤ a * b を作り、h3 を逆向きに使って a * 2 ≤ a に変えます。mul_two で a + a ≤ a になったら obtain で a + a + c = a を取り出し、add_assoc、add_right_eq_self、eq_zero_of_add_eq_zero で a = 0 を得ます。すると ha が 2 ≤ 0 になって矛盾です。",
+        "have h2 := dvd_mul_right a b, have h3 := dvd_prime h h2, cases h3, rw [h3] at ha, rw [two_eq_succ_one] at ha, apply not_succ_le at ha, exact ha, have h4 := mul_le_mul_left hb a, rw [← h3] at h4, rw [mul_two] at h4, obtain h4, rw [add_assoc] at hc, apply add_right_eq_self at hc, apply eq_zero_of_add_eq_zero at hc, rw [hc] at ha, apply le_zero at ha, rw [two_eq_succ_one] at ha, apply succ_ne_zero at ha, exact ha"
+      ]
+    },
+    "prime.c1": {
+      "name": "挑戦: 互いに割り切る二つの数",
+      "teaches": "「約数はもとの数より大きくない」のカードを両方向に使う。0 の枝は別に閉じる",
+      "hints": [
+        "互いに相手の約数であれば、二つの数は等しくなります。約数は大きくないので a ≤ b かつ b ≤ a です。ただし le_of_dvd には「0 のとき」という枝がついています。",
+        "le_of_dvd を h1 と h2 にそれぞれ使って h3 : a ≤ b ∨ b = 0、h4 : b ≤ a ∨ a = 0 を得て、両方分けます。どちらも「以下」なら le_antisymm です。a = 0 の枝では h1 が 0 ∣ b になって b = 0、b = 0 の枝では h2 が 0 ∣ a になって a = 0 です。両辺を 0 に変えて rfl で閉じます。",
+        "have h3 := le_of_dvd h1, have h4 := le_of_dvd h2, cases h3, cases h4, have h5 := le_antisymm h3 h4, exact h5, rw [h4] at h1, apply eq_zero_of_zero_dvd at h1, rw [h4], rw [h1], rfl, rw [h3] at h2, apply eq_zero_of_zero_dvd at h2, rw [h2], rw [h3], rfl"
+      ]
+    },
+    "prime.c2": {
+      "name": "挑戦: 2 より大きい素数は奇数",
+      "teaches": "偶数か奇数かのカードで分け、偶数の枝は「偶数の素数は 2 だけ」で閉じる",
+      "hints": [
+        "3 以上の素数はすべて奇数です。このゲームでは奇数は「次の数が偶数である数」（2 ∣ succ p）です。どの数も偶数か奇数なので、偶数ではありえないことだけ示せば十分です。",
+        "have h2 := even_or_succ_even p で取り出して分けます。p が偶数なら even_prime が p = 2 をくれます。すると h が 3 ≤ 2 になり、3 を succ 2 と書いて not_succ_le で False を作ります。もう一方の枝はゴールそのままです。",
+        "have h2 := even_or_succ_even p, cases h2, have h3 := even_prime hp h2, rw [h3] at h, rw [three_eq_succ_two] at h, apply not_succ_le at h, contradiction, exact h2"
+      ]
+    },
+    "prime.c3": {
+      "name": "挑戦: 隣り合う素数は 2 と 3 だけ",
+      "teaches": "隣り合う二つの数の一方は偶数で、偶数の素数は 2 だけ",
+      "hints": [
+        "p と succ p がどちらも素数なら p は 2 です。隣り合う二つの数の一方は偶数で、偶数の素数は 2 だけだからです。succ p が 2 の場合がなぜだめなのかも考えてみましょう。",
+        "have h := even_or_succ_even p で分けます。p が偶数なら even_prime hp h がそのままゴールです。succ p が偶数なら even_prime hq h が succ p = 2 をくれます。2 を succ 1 と書いて succ_inj ではがすと p = 1 で、hp が Prime 1 になり not_prime_one で矛盾です。",
+        "have h := even_or_succ_even p, cases h, have h2 := even_prime hp h, exact h2, have h2 := even_prime hq h, rw [two_eq_succ_one] at h2, apply succ_inj at h2, rw [h2] at hp, apply not_prime_one at hp, contradiction"
+      ]
+    },
+    "prime.c4": {
+      "name": "挑戦: 3 は素数",
+      "teaches": "候補 0、1、2、3 を一つずつ調べる。2 が 3 を割り切らない理由は偶数と奇数にある",
+      "hints": [
+        "3 の約数の候補は 0、1、2、3 です。0 は 3 を割り切らず、1 と 3 は問題ありません。残るのは 2 です。3 は succ 2 で 2 は偶数なので、3 は奇数です。長いステージなので、温室で「2 は 3 を割り切らない」を先に作って持ってくるのもよいでしょう。",
+        "constructor で分けます。2 ≤ 3 は 3 を succ 2 と書けば le_succ_self です。二つ目のゴールは intro 二回のあと、le_of_dvd で d ≤ 3 ∨ 3 = 0 を取り出して分けます。d ≤ succ 2 を le_succ_split で割り、d ≤ 2 は le_two で三つの場合にします。d = 0 は eq_zero_of_zero_dvd で、d = 2 は not_even_and_odd で閉じます。2 ∣ 2 は have h3 := dvd_mul_right 2 1 に mul_one を使って作ります。d = 1 は left、d = succ 2 は right です。",
+        "constructor, rw [three_eq_succ_two], apply le_succ_self, intro, intro, have h2 := le_of_dvd h, cases h2, rw [three_eq_succ_two] at h2, apply le_succ_split at h2, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [three_eq_succ_two] at h, apply succ_ne_zero at h, contradiction, cases h2, left, exact h2, rw [h2] at h, rw [three_eq_succ_two] at h, have h3 := dvd_mul_right 2 1, rw [mul_one] at h3, have h4 := not_even_and_odd h3 h, contradiction, right, rw [three_eq_succ_two], exact h2, rw [three_eq_succ_two] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "factor.1": {
+      "name": "階乗",
+      "teaches": "階乗 fact n: 1 から n までを掛けた数。規則カード 2 枚で計算する",
+      "hints": [
+        "新しい文字 fact が出てきました。fact n は 1 から n までをすべて掛けた数で、数学では n! と書きます。規則カードを 2 枚受け取りました。fact_zero は fact 0 = 1、fact_succ は fact (succ n) = succ n * fact n です。累乗の規則カードと同じように、一段ずつほどいて計算します。",
+        "1 を succ 0 と書くと、fact_succ が succ 0 * fact 0 にほどいてくれます。fact_zero で fact 0 を 1 に変え、mul_one で整えると succ 0 = succ 0 です。",
+        "rw [one_eq_succ_zero], rw [fact_succ], rw [fact_zero], rw [mul_one], rfl"
+      ]
+    },
+    "factor.2": {
+      "name": "練習: 2 の階乗",
+      "teaches": "一段ほどいて、前に求めた値を使う",
+      "hints": [
+        "2! = 2 × 1! です。1! は前のステージで求めました。",
+        "2 を succ 1 と書いて fact_succ でほどくと succ 1 * fact 1 です。前のステージのカード fact_one で fact 1 を 1 に変え、mul_one を使います。",
+        "rw [two_eq_succ_one], rw [fact_succ], rw [fact_one], rw [mul_one], rfl"
+      ]
+    },
+    "factor.3": {
+      "name": "練習: 階乗はその数の倍数",
+      "teaches": "階乗を一段ほどくと積になり、積は整数論のカードが見分ける",
+      "hints": [
+        "succ n の階乗は succ n に何かを掛けた数です。だから succ n の倍数です。",
+        "fact_succ でほどくと succ n ∣ succ n * fact n です。整数論の最初のステージの dvd_mul_right がまさにその意味です。",
+        "rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.4": {
+      "name": "階乗は 1 以上",
+      "teaches": "帰納法で階乗の大きさを測る。帰納法の仮定から「いくつ足せばよいか」を取り出して使う",
+      "hints": [
+        "階乗は 1 以上の数だけを掛けるので、いつも 1 以上です。n に帰納法を使ってください。次の数のときは fact (succ k) をほどいて fact k が単独で見えるようにすると、帰納法の仮定が使えます。",
+        "0 のときは fact_zero と le_refl です。次の数のときは fact_succ と succ_mul で k * fact k + fact k を作り、add_comm で fact k を前に置きます。obtain で ih から c と hc : 1 + c = fact k を取り出し、hc を逆向きに使って fact k を 1 + c に変えます。add_assoc で 1 + (…) の形にすれば le_add_right が閉じます。",
+        "induction n, rw [fact_zero], apply le_refl, rw [fact_succ], rw [succ_mul], rw [add_comm], obtain ih, rw [← hc], rw [add_assoc], apply le_add_right"
+      ]
+    },
+    "factor.5": {
+      "name": "練習: 階乗は 0 ではない",
+      "teaches": "いま作ったカードを have で取り出して使う",
+      "hints": [
+        "階乗は 1 以上なのに 0 だとすると、1 ≤ 0 になります。",
+        "have h2 := fact_pos n で 1 ≤ fact n を取り出し、h で fact n を 0 に変えます。le_zero が 1 = 0 をくれ、1 を succ 0 と書けば succ_ne_zero が False に変えます。",
+        "have h2 := fact_pos n, rw [h] at h2, apply le_zero at h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, exact h2"
+      ]
+    },
+    "factor.6": {
+      "name": "練習: 階乗はその数以上",
+      "teaches": "1 以上を掛けても小さくならない(こずえのカード)",
+      "hints": [
+        "n! は n に (n − 1)! を掛けた数で、階乗は 1 以上です。1 以上を掛けても小さくなりません。0 のときだけ別に見れば足ります。",
+        "cases で n を分けます。0 のときは zero_le です。succ d のときは fact_succ でほどいて succ d ≤ succ d * fact d にします。have h := fact_pos d で 1 ≤ fact d を取り出し、こずえの le_mul_of_one_le に h と succ d を入れると、ゴールと同じ h2 が出てきます。",
+        "cases n, apply zero_le, rw [fact_succ], have h := fact_pos d, have h2 := le_mul_of_one_le h (succ d), exact h2"
+      ]
+    },
+    "factor.7": {
+      "name": "n 以下の数は n! を割り切る",
+      "teaches": "「すべての d について」をゴールに残したまま帰納する。すると帰納法の仮定もすべての d についての文になる",
+      "hints": [
+        "1 から n までの数はすべて n! を割り切ります。今回のゴールは「すべての d について」で始まります。d を受け取る前に、まず n に帰納法を使ってください。すると帰納法の仮定 ih も「すべての d について」で始まり、どの d にも使えます。",
+        "induction n のあと、枝ごとに intro を 3 回して d、h : 1 ≤ d、h2 を受け取ります。0 のときは h2 : d ≤ 0 から d = 0 が出て、h が 1 ≤ 0 になり矛盾です。次の数のときは le_succ_split で h2 を d ≤ k と d = succ k に分けます。d ≤ k なら fact_succ でほどき、dvd_mul_of_dvd_right でゴールを d ∣ fact k に減らしてから apply ih を使います。残る 2 つのゴールは h と h2 です。d = succ k ならゴールを書き換えて fact_succ、dvd_mul_right で閉じます。",
+        "induction n, intro, intro, intro, apply le_zero at h2, rw [h2] at h, apply le_zero at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h2, cases h2, rw [fact_succ], apply dvd_mul_of_dvd_right, apply ih, exact h, exact h2, rw [h2], rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.8": {
+      "name": "練習: 2 以上なら階乗は偶数",
+      "teaches": "前のステージのカードに仮定を 2 つ入れる。ない仮定は先に作る",
+      "hints": [
+        "dvd_fact は 1 ≤ d と d ≤ n を受け取って d ∣ fact n をくれます。d が 2 のときに必要な 1 ≤ 2 を先に作ってください。",
+        "have h2 := one_le_succ 1 で 1 ≤ succ 1 を取り出し、two_eq_succ_one を逆向きに使って 1 ≤ 2 に直します。have h3 := dvd_fact h2 h がゴールです。",
+        "have h2 := one_le_succ 1, rw [← two_eq_succ_one] at h2, have h3 := dvd_fact h2 h, exact h3"
+      ]
+    },
+    "factor.9": {
+      "name": "素数か、もっと小さい約数があるか",
+      "teaches": "受け取るカード prime_or_composite: 2 以上の数は素数であるか、2 以上で自分より小さい約数を持つ",
+      "hints": [
+        "新しいカード prime_or_composite を受け取りました。2 以上の数 n は素数であるか、2 以上で n より小さい約数 d を持ちます(d < n は succ d ≤ n と書きます)。約数を一つずつ調べればわかる事実ですが、このゲームの手では「一つずつ調べる」ことを書けないので、証明せずに受け取ります。",
+        "have h2 := prime_or_composite h で取り出し、cases で分けます。素数の枝は hn に入れると False になり、contradiction で閉じます。もう一方の枝はゴールそのままです。",
+        "have h2 := prime_or_composite h, cases h2, apply hn at h2, contradiction, exact h2"
+      ]
+    },
+    "factor.10": {
+      "name": "素数は自分自身が素因数",
+      "teaches": "「素因数がある」というゴールには素数をひとつ差し出し、2 つのこと(素数である、割り切る)を示す",
+      "hints": [
+        "ある数の約数である素数を、その数の素因数といいます。「素因数がある」は ∃ q, Prime q ∧ q ∣ p と書きます。p が素数なら p 自身が素因数です。",
+        "use で p を差し出すと Prime p ∧ p ∣ p が残ります。constructor で分け、前は h です。後ろは 1 を差し出して mul_one で閉じます。",
+        "use p, constructor, exact h, use 1, rw [mul_one], rfl"
+      ]
+    },
+    "factor.11": {
+      "name": "練習: 偶数の素因数",
+      "teaches": "素因数を自分で差し出す",
+      "hints": [
+        "2 * a の素因数のひとつはすぐに見えます。",
+        "use で 2 を差し出し、constructor で分けます。Prime 2 は前のワールドの prime_two、2 ∣ 2 * a は dvd_mul_right です。",
+        "use 2, constructor, apply prime_two, apply dvd_mul_right"
+      ]
+    },
+    "factor.12": {
+      "name": "約数の素因数は自分の素因数",
+      "teaches": "取り出した素因数をそのまま差し出す。割り切る関係は dvd_trans でつなぐ",
+      "hints": [
+        "d に素因数があり d が n を割り切るなら、その素因数は n の素因数でもあります。約数の約数は約数だからです。",
+        "obtain で h1 から c と hc : Prime c ∧ c ∣ d を取り出し、cases で分けると hc : Prime c、h3 : c ∣ d です。use c と constructor のあと、前のゴールは hc です。後ろのゴールは have h4 := dvd_trans h3 h2 で作ります。",
+        "obtain h1, cases hc, use c, constructor, exact hc, have h4 := dvd_trans h3 h2, exact h4"
+      ]
+    },
+    "factor.13": {
+      "name": "ボス: 2 以上の数には素因数がある",
+      "teaches": "文を広げてから帰納する:「n より小さいすべての m について」。そうすれば帰納法の仮定をずっと小さい数にも使える",
+      "hints": [
+        "2 以上の数 m には素因数があります。m が素数でなければもっと小さい約数 c があり、c の素因数が m の素因数です。ところが c は m のひとつ前の数ではなく、ずっと小さいこともあるので、ふつうの帰納法の仮定では届きません。そこで文を「n より小さいすべての m について」(succ m ≤ n) に広げて n に帰納します。すると帰納法の仮定が k より小さいすべての数について語ってくれます。",
+        "induction n のあと、枝ごとに intro を 3 回して m、h、h2 を受け取ります。0 のときは h : succ m ≤ 0 が le_zero と succ_ne_zero で矛盾です。次の数のときは le_succ_split で h を分けます。succ m ≤ k なら ih に h を入れ、そこに h2 を入れれば終わりです。succ m = succ k なら succ_inj で m = k を得て、prime_or_composite h2 を分けます。素数なら prime_factor_self です。そうでなければ obtain と cases 2 回で hc : c ∣ m、h3 : 2 ≤ c、h4 : succ c ≤ m を取り出します。h で h4 の m を k に変えると ih に入れられ、そこに h3 を入れると c の素因数が出てきます。prime_factor_of_dvd がそれを m の素因数に移します。",
+        "induction n, intro, intro, intro, apply le_zero at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h, cases h, apply ih at h, apply h at h2, exact h2, apply succ_inj at h, have h3 := prime_or_composite h2, cases h3, have h4 := prime_factor_self h3, exact h4, obtain h3, cases hc, cases h3, rw [h] at h4, apply ih at h4, apply h4 at h3, have h5 := prime_factor_of_dvd h3 hc, exact h5"
+      ]
+    },
+    "factor.c1": {
+      "name": "挑戦: 広げた文から元の文へ",
+      "teaches": "広げた文のカードに「n は succ n より小さい」を入れると元の文が出てくる",
+      "hints": [
+        "ボスのカードは「succ m ≤ n かつ 2 ≤ m なら m に素因数がある」です。ここから、もともと言いたかったことを取り出してみてください。n は succ n より小さいです。",
+        "have h2 := le_refl (succ n) で succ n ≤ succ n を作ります。have h3 := exists_prime_factor_lt h2 h がゴールです。",
+        "have h2 := le_refl (succ n), have h3 := exists_prime_factor_lt h2 h, exact h3"
+      ]
+    },
+    "factor.c2": {
+      "name": "挑戦: n 以下の素数は n! + 1 を割り切れない",
+      "teaches": "n 以下の数は n! を割り切り、隣り合う 2 つの数の公約数は 1 だけ",
+      "hints": [
+        "p が n 以下なら p は n! を割り切ります。そんな p が n! + 1 (succ (fact n)) まで割り切るなら、隣り合う 2 つの数を両方割り切ることになります。素数にはありえないことです。",
+        "dvd_fact には 1 ≤ p が必要です。two_le_of_prime hp で 2 ≤ p を、one_le_succ 1 と two_eq_succ_one で 1 ≤ 2 を作り、le_trans でつなぎます。have h5 := dvd_fact h4 h が p ∣ fact n で、coprime_succ h5 hd が p = 1 をくれます。hp が Prime 1 になれば not_prime_one で終わりです。",
+        "have h2 := two_le_of_prime hp, have h3 := one_le_succ 1, rw [← two_eq_succ_one] at h3, have h4 := le_trans h3 h2, have h5 := dvd_fact h4 h, have h6 := coprime_succ h5 hd, rw [h6] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "factor.c3": {
+      "name": "挑戦: 素数は限りなくある",
+      "teaches": "ユークリッドの証明: n! + 1 の素因数は n より大きい",
+      "hints": [
+        "2300 年前にユークリッドが証明した定理です。どんな数 n を取っても、n より大きい素数があります。だから素数には終わりがありません。鍵は n! + 1 です。この数には素因数があり、その素因数は n 以下ではありえません。n 以下の数はすべて n! を割り切りますが、素数は隣り合う 2 つの数を両方割り切ることができないからです。",
+        "まず 2 ≤ succ (fact n) を作ります。fact_pos n に succ_le_succ を当て、two_eq_succ_one を逆向きに使います。le_refl (succ (succ (fact n))) と一緒に exists_prime_factor_lt に入れると succ (fact n) の素因数が出てきます。obtain と cases で c、hc : Prime c、h3 : c ∣ succ (fact n) を取り出し、use c、constructor、exact hc をします。残った succ n ≤ c は have h4 := le_or_lt c n で分けます。c ≤ n なら 1 ≤ c を作って dvd_fact で c ∣ fact n を得て、coprime_succ が c = 1 をくれます。hc が Prime 1 になって矛盾です。もう一方の枝はゴールそのままです。",
+        "have h := fact_pos n, apply succ_le_succ at h, rw [← two_eq_succ_one] at h, have h2 := le_refl (succ (succ (fact n))), have h3 := exists_prime_factor_lt h2 h, obtain h3, cases hc, use c, constructor, exact hc, have h4 := le_or_lt c n, cases h4, have h5 := two_le_of_prime hc, have h6 := one_le_succ 1, rw [← two_eq_succ_one] at h6, have h7 := le_trans h6 h5, have h8 := dvd_fact h7 h4, have h9 := coprime_succ h8 h3, rw [h9] at hc, apply not_prime_one at hc, contradiction, exact h4"
+      ]
     }
   },
   "cards": {
@@ -5631,6 +5973,69 @@
     },
     "Sets.inter_union_sub": {
       "about": "共通部分を和集合の上に分配します。apply で仮定 x ∈ A ∩ (B ∪ C) に当てると x ∈ A ∩ B ∪ A ∩ C になります。"
+    },
+    "MyNat.two_le_of_prime": {
+      "about": "素数は 2 以上です。仮定 Prime p を入れると 2 ≤ p が出てきます。素数の後ろの文（約数は 1 と自分自身だけ）も使うときは cases で分けてください。"
+    },
+    "MyNat.dvd_prime": {
+      "about": "素数の約数は 1 か自分自身です。仮定 Prime p と d ∣ p を受け取るカードなので have で使います。出てきた「または」の仮定は cases で分けます。"
+    },
+    "MyNat.not_prime_one": {
+      "about": "1 は素数ではありません。素数は 2 以上だからです。仮定 Prime 1 を入れると False（偽）が出てきます。"
+    },
+    "MyNat.two_ne_one": {
+      "about": "2 は 1 ではありません。仮定 2 = 1 を入れると False（偽）が出てきます。素数の約数を分けたときに出る「2 = 1」の枝を閉じるのに使います。"
+    },
+    "MyNat.eq_zero_of_zero_dvd": {
+      "about": "0 が割り切る数は 0 だけです。0 に何を掛けても 0 だからです。仮定 0 ∣ a を入れると a = 0 が出てきます。"
+    },
+    "MyNat.le_of_dvd": {
+      "about": "約数はその数より大きくなりません。ただし 0 はすべての数の倍数なので、a ∣ b ならば a ≤ b または b = 0 です。仮定を入れると「または」の仮定が出てくるので、cases で分けます。"
+    },
+    "MyNat.le_two": {
+      "about": "2 以下の数は 0、1、2 だけです。仮定 a ≤ 2 を入れると三つの場合の「または」の仮定が出てきます。cases で分けると a = 0 と残り（a = 1 ∨ a = 2）に分かれます。"
+    },
+    "MyNat.dvd_two": {
+      "about": "2 の約数は 1 と 2 だけです。仮定 d ∣ 2 を入れると d = 1 ∨ d = 2 が出てきます。"
+    },
+    "MyNat.prime_two": {
+      "about": "2 は素数です。いちばん小さい素数で、ただ一つの偶数の素数です。"
+    },
+    "MyNat.dvd_one": {
+      "about": "1 の約数は 1 だけです。仮定 d ∣ 1 を入れると d = 1 が出てきます。"
+    },
+    "MyNat.coprime_succ": {
+      "about": "隣り合う二つの数 n と succ n を両方割り切る数は 1 だけです。仮定を二つ受け取るカードなので have で使います。素数は 1 ではないので、どの素数も隣り合う二つの数を両方割り切ることはできません。"
+    },
+    "MyNat.even_prime": {
+      "about": "偶数の素数は 2 だけです。仮定 Prime p と 2 ∣ p を受け取るカードなので have で使います。"
+    },
+    "MyNat.fact_zero": {
+      "about": "階乗の規則 1: 0 の階乗は 1 です。何も掛けていない値が 1 だからです。階乗はこの規則と fact_succ の 2 枚で決まります。定義なので証明せずに受け入れます。"
+    },
+    "MyNat.fact_succ": {
+      "about": "階乗の規則 2: 次の数 (succ n) の階乗は、n の階乗に succ n を掛けたものです。階乗はこの規則と fact_zero の 2 枚で決まります。定義なので証明せずに受け入れます。"
+    },
+    "MyNat.fact_one": {
+      "about": "1 の階乗は 1 です。"
+    },
+    "MyNat.fact_pos": {
+      "about": "階乗はいつも 1 以上です。1 以上の数だけを掛けるからです。have で取り出すときは数を入れます。"
+    },
+    "MyNat.dvd_fact": {
+      "about": "1 以上で n 以下の数 d は n の階乗を割り切ります。階乗は 1 から n までをすべて掛けた数だからです。仮定 1 ≤ d と d ≤ n を受け取るカードなので have で使います。"
+    },
+    "MyNat.prime_or_composite": {
+      "about": "2 以上の数は素数であるか、2 以上で自分より小さい約数を持ちます(d が n より小さいことは succ d ≤ n と書きます)。約数を一つずつ調べればわかる事実なので、証明せずに受け入れます。仮定 2 ≤ n を入れると「または」の仮定が出てきます。cases で分けます。"
+    },
+    "MyNat.prime_factor_self": {
+      "about": "素数 p の素因数は p 自身です。仮定 Prime p を入れると「p には素因数がある」が出てきます。"
+    },
+    "MyNat.prime_factor_of_dvd": {
+      "about": "d に素因数があり d が n を割り切るなら、n にも素因数があります。約数の約数は約数だからです。仮定を 2 つ受け取るカードなので have で使います。"
+    },
+    "MyNat.exists_prime_factor_lt": {
+      "about": "2 以上の数には素因数があります。帰納法が届くように「n より小さい m」(succ m ≤ n) についての文に広げて書いてあります。仮定 succ m ≤ n と 2 ≤ m を受け取るカードなので have で使います。m ひとつについて使うには、n の場所に succ m を置いて le_refl (succ m) を入れてください。"
     }
   }
 }

@@ -209,6 +209,9 @@ structure CardPage where
   hyp : String := ""
   /-- A second hypothesis, called `h2`, for the cards that take two (`have h3 := le_trans h h2`). -/
   hyp2 : String := ""
+  /-- How `hyp` is shown on the page, when it has to be written for the reader of the
+  server in another way (the server reads no `∃`: `Exists fun q => …`). -/
+  hypShown : String := ""
   before : String
   tactic : String
   after : String
@@ -608,7 +611,49 @@ def cardPages : List (String × CardPage) := [
   ("Rng.mul_left_comm", { about := "괄호 밖의 수와 괄호 안의 앞 수를 바꿉니다. 긴 곱에서 같은 것끼리 모을 때 씁니다.", before := "a * (b * c) = d", tactic := "rw [mul_left_comm]", after := "b * (a * c) = d" }),
   ("Rng.mul_mul_self", { about := "곱의 제곱은 제곱의 곱입니다.", before := "a * b * (a * b) = c", tactic := "rw [mul_mul_self]", after := "a * a * (b * b) = c" }),
   ("Rng.inv_unique", { about := "곱해서 1이 되는 짝(역수)은 하나뿐입니다. 가정 둘을 받는 카드라서 have로 씁니다.", hyp := "a * b = 1", hyp2 := "a * c = 1", before := "b = c", tactic := "have h3 := inv_unique h h2", after := "b = c", hypAfter := "b = c", hypAfterName := "h3" }),
-  ("Rng.add_mul_sub", { about := "합과 차의 곱은 제곱의 차입니다.", before := "(a + b) * (a - b) = c", tactic := "rw [add_mul_sub]", after := "a * a - b * b = c" })]
+  ("Rng.add_mul_sub", { about := "합과 차의 곱은 제곱의 차입니다.", before := "(a + b) * (a - b) = c", tactic := "rw [add_mul_sub]", after := "a * a - b * b = c" }),
+  ("MyNat.two_le_of_prime", { about := "소수는 2 이상입니다. 가정 Prime p를 넣으면 2 ≤ p가 나옵니다. 소수의 뒤 문장(약수는 1과 자기 자신뿐)도 쓸 일이 있으면 cases로 가르세요.",
+                              hyp := "Prime p", before := "2 ≤ p", tactic := "apply two_le_of_prime at h", after := "2 ≤ p", hypAfter := "2 ≤ p", vars := ["p", "d", "n", "a", "b"] }),
+  ("MyNat.dvd_prime", { about := "소수의 약수는 1이거나 자기 자신입니다. 가정 Prime p와 d ∣ p를 받는 카드라서 have로 씁니다. 나온 \"또는\" 가정은 cases로 가릅니다.",
+                        hyp := "Prime p", hyp2 := "d ∣ p", before := "d = 1 ∨ d = p", tactic := "have h3 := dvd_prime h h2", after := "d = 1 ∨ d = p", hypAfter := "d = 1 ∨ d = p", hypAfterName := "h3", vars := ["p", "d", "n", "a", "b"] }),
+  ("MyNat.not_prime_one", { about := "1은 소수가 아닙니다. 소수는 2 이상이기 때문입니다. 가정 Prime 1을 넣으면 False(거짓)가 나옵니다.",
+                            hyp := "Prime 1", before := "a = b", tactic := "apply not_prime_one at h", after := "a = b", hypAfter := "False" }),
+  ("MyNat.two_ne_one", { about := "2는 1이 아닙니다. 가정 2 = 1을 넣으면 False(거짓)가 나옵니다. 소수의 약수를 가르다 나오는 \"2 = 1\" 갈래를 닫을 때 씁니다.",
+                         hyp := "(2 : MyNat) = 1", before := "a = b", tactic := "apply two_ne_one at h", after := "a = b", hypAfter := "False" }),
+  ("MyNat.eq_zero_of_zero_dvd", { about := "0이 나누는 수는 0뿐입니다. 0에 무엇을 곱해도 0이기 때문입니다. 가정 0 ∣ a를 넣으면 a = 0이 나옵니다.",
+                                  hyp := "0 ∣ a", before := "a = 0", tactic := "apply eq_zero_of_zero_dvd at h", after := "a = 0", hypAfter := "a = 0" }),
+  ("MyNat.le_of_dvd", { about := "약수는 그 수보다 크지 않습니다. 다만 0은 모든 수의 배수라서, a ∣ b이면 a ≤ b이거나 b = 0입니다. 가정을 넣으면 \"또는\" 가정이 나오고, cases로 가릅니다.",
+                        hyp := "a ∣ b", before := "c = d", tactic := "apply le_of_dvd at h", after := "c = d", hypAfter := "a ≤ b ∨ b = 0" }),
+  ("MyNat.le_two", { about := "2 이하인 수는 0, 1, 2뿐입니다. 가정 a ≤ 2를 넣으면 세 경우의 \"또는\" 가정이 나옵니다. cases로 가르면 a = 0과 나머지(a = 1 ∨ a = 2)로 나뉩니다.",
+                     hyp := "a ≤ 2", before := "c = d", tactic := "apply le_two at h", after := "c = d", hypAfter := "a = 0 ∨ a = 1 ∨ a = 2" }),
+  ("MyNat.dvd_two", { about := "2의 약수는 1과 2뿐입니다. 가정 d ∣ 2를 넣으면 d = 1 ∨ d = 2가 나옵니다.",
+                      hyp := "d ∣ 2", before := "a = b", tactic := "apply dvd_two at h", after := "a = b", hypAfter := "d = 1 ∨ d = 2" }),
+  ("MyNat.prime_two", { about := "2는 소수입니다. 가장 작은 소수이고, 하나뿐인 짝수 소수입니다.",
+                        before := "Prime 2", tactic := "apply prime_two", after := "" }),
+  ("MyNat.dvd_one", { about := "1의 약수는 1뿐입니다. 가정 d ∣ 1을 넣으면 d = 1이 나옵니다.",
+                      hyp := "d ∣ 1", before := "a = b", tactic := "apply dvd_one at h", after := "a = b", hypAfter := "d = 1" }),
+  ("MyNat.coprime_succ", { about := "이웃한 두 수 n과 succ n을 모두 나누는 수는 1뿐입니다. 가정 둘을 받는 카드라서 have로 씁니다. 소수는 1이 아니니, 어떤 소수도 이웃한 두 수를 함께 나누지 못합니다.",
+                           hyp := "d ∣ n", hyp2 := "d ∣ succ n", before := "d = 1", tactic := "have h3 := coprime_succ h h2", after := "d = 1", hypAfter := "d = 1", hypAfterName := "h3" }),
+  ("MyNat.even_prime", { about := "짝수인 소수는 2뿐입니다. 가정 Prime p와 2 ∣ p를 받는 카드라서 have로 씁니다.",
+                         hyp := "Prime p", hyp2 := "2 ∣ p", before := "p = 2", tactic := "have h3 := even_prime h h2", after := "p = 2", hypAfter := "p = 2", hypAfterName := "h3", vars := ["p", "d", "n", "a", "b"] }),
+  ("MyNat.fact_zero", { about := "계승의 규칙 1: 0의 계승은 1입니다. 아무것도 곱하지 않은 값이 1이기 때문입니다. 계승은 이 규칙과 fact_succ 두 장으로 정해집니다. 정의라서 증명하지 않고 받아들입니다.",
+                        before := "fact 0 * a = b", tactic := "rw [fact_zero]", after := "1 * a = b" }),
+  ("MyNat.fact_succ", { about := "계승의 규칙 2: 다음 수(succ n)의 계승은 n의 계승에 succ n을 곱한 것입니다. 계승은 이 규칙과 fact_zero 두 장으로 정해집니다. 정의라서 증명하지 않고 받아들입니다.",
+                        before := "fact (succ n) = a", tactic := "rw [fact_succ]", after := "succ n * fact n = a" }),
+  ("MyNat.fact_one", { about := "1의 계승은 1입니다.",
+                       before := "fact 1 * a = b", tactic := "rw [fact_one]", after := "1 * a = b" }),
+  ("MyNat.fact_pos", { about := "계승은 언제나 1 이상입니다. 1 이상인 수만 곱하기 때문입니다. have로 꺼내 쓸 때는 수를 넣습니다.",
+                       before := "1 ≤ fact n", tactic := "apply fact_pos", after := "" }),
+  ("MyNat.dvd_fact", { about := "1 이상이고 n 이하인 수 d는 n의 계승을 나눕니다. 계승이 1부터 n까지를 모두 곱한 수이기 때문입니다. 가정 1 ≤ d와 d ≤ n을 받는 카드라서 have로 씁니다.",
+                       hyp := "1 ≤ d", hyp2 := "d ≤ n", before := "d ∣ fact n", tactic := "have h3 := dvd_fact h h2", after := "d ∣ fact n", hypAfter := "d ∣ fact n", hypAfterName := "h3", vars := ["p", "d", "n", "a", "b", "m", "q"] }),
+  ("MyNat.prime_or_composite", { about := "2 이상인 수는 소수이거나, 2 이상이면서 자기보다 작은 약수를 가집니다(d가 n보다 작다는 것은 succ d ≤ n으로 적습니다). 약수를 하나하나 살펴보면 알 수 있는 사실이라 증명하지 않고 받아들입니다. 가정 2 ≤ n을 넣으면 \"또는\" 가정이 나오고, cases로 가릅니다.",
+                                 hyp := "2 ≤ n", before := "a = b", tactic := "apply prime_or_composite at h", after := "a = b", hypAfter := "Prime n ∨ ∃ d, d ∣ n ∧ 2 ≤ d ∧ succ d ≤ n", vars := ["p", "d", "n", "a", "b", "m", "q"] }),
+  ("MyNat.prime_factor_self", { about := "소수 p의 소인수는 p 자신입니다. 가정 Prime p를 넣으면 \"p에 소인수가 있다\"가 나옵니다.",
+                                hyp := "Prime p", before := "a = b", tactic := "apply prime_factor_self at h", after := "a = b", hypAfter := "∃ q, Prime q ∧ q ∣ p", vars := ["p", "d", "n", "a", "b", "m", "q"] }),
+  ("MyNat.prime_factor_of_dvd", { about := "d에 소인수가 있고 d가 n을 나누면 n에도 소인수가 있습니다. 약수의 약수는 약수이기 때문입니다. 가정 둘을 받는 카드라서 have로 씁니다.",
+                                  hyp := "(Exists fun q => And (Prime q) (q ∣ d))", hypShown := "∃ q, Prime q ∧ q ∣ d", hyp2 := "d ∣ n", before := "a = b", tactic := "have h3 := prime_factor_of_dvd h h2", after := "a = b", hypAfter := "∃ q, Prime q ∧ q ∣ n", hypAfterName := "h3", vars := ["d", "n", "a", "b"] }),
+  ("MyNat.exists_prime_factor_lt", { about := "2 이상인 수에는 소인수가 있습니다. 귀납법이 닿도록 \"n보다 작은 m\"(succ m ≤ n)에 대한 말로 넓혀 적었습니다. 가정 succ m ≤ n과 2 ≤ m을 받는 카드라서 have로 씁니다. m 하나에 대해 쓰려면 n 자리에 succ m을 두고 le_refl (succ m)을 넣으세요.",
+                                     hyp := "succ m ≤ n", hyp2 := "2 ≤ m", before := "a = b", tactic := "have h3 := exists_prime_factor_lt h h2", after := "a = b", hypAfter := "∃ q, Prime q ∧ q ∣ m", hypAfterName := "h3", vars := ["p", "d", "n", "a", "b", "m", "q"] })]
 
 private def page? (id : String) : Option CardPage :=
   (cardPages.find? (·.1 == id)).map (·.2)
@@ -622,7 +667,7 @@ private def shownHyp (hyp : String) : String :=
 private def pageFields (p : CardPage) (before : String) : List (String × Json) :=
   let second : List (String × Json) := if p.hyp2.isEmpty then [] else [("hyp2", Json.str (shownHyp p.hyp2))]
   let shownExample : List (String × Json) :=
-    [("hyp", Json.str (shownHyp p.hyp))] ++ second ++
+    [("hyp", Json.str (if p.hypShown.isEmpty then shownHyp p.hyp else p.hypShown))] ++ second ++
     [("before", Json.str before), ("tactic", Json.str p.tactic), ("after", Json.str p.after)]
   let hypAfter : List (String × Json) := if p.hypAfter.isEmpty then [] else
     [("hypAfter", Json.str p.hypAfter)] ++ (if p.hypAfterName == "h" then [] else [("hypAfterName", Json.str p.hypAfterName)])
@@ -641,8 +686,9 @@ def checkPage (env : Environment) (cfg : Server.Config) (id : String) (p : CardP
   let ns := rules.ns
   let text := if p.binders.isEmpty then s!"∀ ({" ".intercalate p.vars} : {rules.carrier}), {hyp}{p.before}"
     else s!"∀ {p.binders}, {hyp}{p.before}"
-  let .ok st ← openState cfg env (.shown text (p.vars.length + (if p.hyp.isEmpty then 0 else 1) + (if p.hyp2.isEmpty then 0 else 1))) rules
-    | return .error s!"card page `{id}`: `{text}` does not open"
+  let st ← match ← openState cfg env (.shown text (p.vars.length + (if p.hyp.isEmpty then 0 else 1) + (if p.hyp2.isEmpty then 0 else 1))) rules with
+    | .ok st => pure st
+    | .error f => return .error s!"card page `{id}`: `{text}` does not open: {f.message}"
   let hypShown (gs : List MVarId) : MetaM String := do
     let some g := gs.head? | return ""
     g.withContext do
@@ -810,8 +856,13 @@ def build (env : Environment) (cfg : Server.Config) (worlds : List WorldData)
   let mut checked : List Checked := []
   let mut problems : List String := []
   let mut ids : List String := []
+  -- The tree whose hand the worlds of `tree` pile their cards on (`TreeData.hand`).
+  let handOf (tree : String) : String :=
+    match trees.find? (·.id == tree) with
+    | some t => if t.hand.isEmpty then tree else t.hand
+    | none => tree
   for w in worlds do
-    let mut hand : Hand := match hands.lookup w.tree with
+    let mut hand : Hand := match hands.lookup (handOf w.tree) with
       | some h => h
       | none => { tactics := ((w.requires.flatMap fun r => (tacticsAfter.lookup r).getD []).eraseDups).filter
                     (!natOnlyTactics.contains ·) }
@@ -821,7 +872,7 @@ def build (env : Environment) (cfg : Server.Config) (worlds : List WorldData)
       hand := { tactics := (hand.tactics ++ st.givenTactics).eraseDups,
                 cards := (hand.cards ++ st.givenCards).eraseDups }
       -- 「정돈」 belongs to the natural number tree for now: its loadout holds that tree's cards.
-      let st := if w.tree == natTree then st else { st with tidyLocked := true }
+      let st := if handOf w.tree == natTree then st else { st with tidyLocked := true }
       -- A tree may hold more than one kind of number (the group `G` and the ring `R` of the
       -- algebra tree). A stage holds the cards about its own: the ones in its world's namespace.
       let c ← checkStage env cfg w.id st { hand with cards := hand.cards.filter ((w.ns ++ ".").isPrefixOf ·) }
@@ -832,14 +883,15 @@ def build (env : Environment) (cfg : Server.Config) (worlds : List WorldData)
       if st.rewardCard && st.kind != "challenge" then
         hand := { hand with cards := (hand.cards ++ [st.thm]).eraseDups }
       tacticsAfter := (st.id, hand.tactics) :: tacticsAfter
-    hands := (w.tree, hand) :: hands.filter (·.1 != w.tree)
+    hands := (handOf w.tree, hand) :: hands.filter (·.1 != handOf w.tree)
   problems := problems ++ checkLinks worlds ++ checkBoards worlds ++ checkTrees worlds trees
   problems := problems ++ (← checkRflGuards env cfg)
   let (cards, cardProblems) ← cardsJson env cfg worlds
   problems := problems ++ cardProblems
   let body := [
     ("schema", (1 : Json)), ("lean", Json.str Lean.versionString),
-    ("trees", Json.arr (trees.toArray.map fun t => Json.mkObj [("id", t.id), ("name", t.name)])),
+    ("trees", Json.arr (trees.toArray.map fun t => Json.mkObj ([("id", Json.str t.id), ("name", Json.str t.name)] ++
+      (if t.hand.isEmpty then [] else [("hand", Json.str t.hand)])))),
     ("worlds", Json.arr (worlds.toArray.map worldJson)),
     ("stages", Json.arr (checked.toArray.map stageJson)),
     ("cards", Json.arr cards)]

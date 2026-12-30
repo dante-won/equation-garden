@@ -8,6 +8,9 @@
     },
     "logic": {
       "name": "Логика"
+    },
+    "prime": {
+      "name": "Простые числа"
     }
   },
   "worlds": {
@@ -91,6 +94,12 @@
     },
     "fn": {
       "name": "Функции"
+    },
+    "prime": {
+      "name": "Делители и простые числа"
+    },
+    "factor": {
+      "name": "Простые множители и факториалы"
     }
   },
   "stages": {
@@ -4962,6 +4971,339 @@
         "Подставь c в hD через have, получится h: c ∈ D ↔ ¬c ∈ F c. Используй hc в обратную сторону, чтобы превратить D в h в F c, и раздели через cases: h говорит «если c ∈ F c, то не c ∈ F c», а h2 — обратное направление. Используй h на цели False, и останется дважды показать c ∈ F c. Каждый раз используй h2, а потом приведи к противоречию с помощью h гипотезу, принятую через intro.",
         "have h := hD c, rw [← hc] at h, cases h, apply h, apply h2, intro, apply h, exact h3, exact h3, apply h2, intro, apply h, exact h3, exact h3"
       ]
+    },
+    "prime.1": {
+      "name": "Что такое простое число",
+      "teaches": "Prime p — имя для двух связанных утверждений. Раздели его тактикой cases, и получатся две строки",
+      "hints": [
+        "Ты у нового дерева. Здесь речь о простых числах. Prime p — краткая запись для «p не меньше 2, и делители p — только 1 и p». Достань оба утверждения из этого имени.",
+        "Выбери карту cases и коснись гипотезы h: она разделится на две строки. Первое утверждение, 2 ≤ p, останется как h. Второе, «для любого d: если d ∣ p, то d = 1 или d = p», появится как h2. Цель в точности совпадает с h, так что предъяви её через exact.",
+        "cases h, exact h"
+      ]
+    },
+    "prime.2": {
+      "name": "Делители простого числа",
+      "teaches": "Вторая строка после разделения — стрелка: «делитель равен 1 или самому числу»",
+      "hints": [
+        "На этот раз используй вторую половину. Делитель d числа p равен 1 или самому p.",
+        "Раздели h тактикой cases, и h2 — это стрелка «если d ∣ p, то d = 1 ∨ d = p». Примени h2 к гипотезе hd, и hd станет d = 1 ∨ d = p, то есть целью. Пройдя этот уровень, ты получишь карту dvd_prime, которая делает то же самое за один ход.",
+        "cases h, apply h2 at hd, exact hd"
+      ]
+    },
+    "prime.3": {
+      "name": "1 не простое число",
+      "teaches": "Простое число не меньше 2, поэтому 1 не простое",
+      "hints": [
+        "Если бы 1 было простым, первая половина утверждала бы 2 ≤ 1. Так не бывает.",
+        "Раздели h тактикой cases: h — это 2 ≤ 1. Запиши 2 как succ 1 картой two_eq_succ_one, получится succ 1 ≤ 1. Вложи это в not_succ_le из мира Порядок, и выйдет False.",
+        "cases h, rw [two_eq_succ_one] at h, apply not_succ_le at h, exact h"
+      ]
+    },
+    "prime.4": {
+      "name": "Практика: 0 тоже не простое число",
+      "teaches": "Та же идея для 0",
+      "hints": [
+        "Если бы 0 было простым, должно было бы выполняться 2 ≤ 0. Единственное число, не превосходящее 0, — это 0.",
+        "После разделения тактикой cases вложи h в le_zero и получи 2 = 0. Запиши 2 как succ 1 и вложи в succ_ne_zero — получится False.",
+        "cases h, apply le_zero at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.5": {
+      "name": "2 не равно 1",
+      "teaches": "Распиши числа через succ и сними один слой: у разных чисел проявится противоречие",
+      "hints": [
+        "Делитель простого числа равен 1 или самому числу, поэтому ветки вроде «2 = 1» будут встречаться часто. Сделай карту, которая их закрывает.",
+        "Запиши 2 как succ 1, а 1 как succ 0, получится succ (succ 0) = succ 0. Сними слой картой succ_inj: останется succ 0 = 0, и succ_ne_zero превратит это в False.",
+        "rw [two_eq_succ_one] at h, rw [one_eq_succ_zero] at h, apply succ_inj at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.6": {
+      "name": "0 делит только 0",
+      "teaches": "Единственное кратное нуля — это 0",
+      "hints": [
+        "0 ∣ a означает «0, умноженный на некоторое число, даёт a». 0, умноженный на что угодно, равен 0.",
+        "Тактикой obtain достань из h число c и hc : 0 * c = a. zero_mul превратит её в 0 = a, а после переворота картой eq_symm получится цель.",
+        "obtain h, rw [zero_mul] at hc, apply eq_symm at hc, exact hc"
+      ]
+    },
+    "prime.7": {
+      "name": "Делитель не больше",
+      "teaches": "Делитель не превосходит самого числа. Но 0 кратен любому числу, и этот случай выносится отдельно",
+      "hints": [
+        "Если a делит b, то a не больше b. Есть одно исключение: 0 делится на любое число, поэтому при b = 0 число a может быть любым. Разбери случаи: равно ли извлечённое частное нулю.",
+        "Тактикой obtain достань c и hc : a * c = b, затем раздели c тактикой cases. Если c равно 0, иди направо (right): mul_zero превращает hc в 0 = b, переверни её и предъяви. Если c равно succ d, иди налево (left): перепиши b как a * succ d с помощью hc в обратную сторону и раскрой картой mul_succ, получится a ≤ a * d + a. Поставь a вперёд картой add_comm, и le_add_right закроет цель.",
+        "obtain h, cases c, right, rw [mul_zero] at hc, apply eq_symm at hc, exact hc, left, rw [← hc], rw [mul_succ], rw [add_comm], apply le_add_right"
+      ]
+    },
+    "prime.8": {
+      "name": "До 2 всего три числа",
+      "teaches": "Раздели «не больше» шаг за шагом, и возможные числа можно пересчитать по одному",
+      "hints": [
+        "Числа, не превосходящие 2, — это 0, 1 и 2, и других нет. Карта le_succ_split из мира Порядок делит a ≤ succ b на «a ≤ b или a = succ b». Если применить её дважды, получатся три случая.",
+        "Запиши 2 как succ 1, вложи в le_succ_split и раздели тактикой cases. В ветке a ≤ 1 запиши 1 как succ 0, раздели ещё раз и снова примени cases. a ≤ 0 превращается в a = 0 картой le_zero. В каждой ветке выбери нужное место с помощью left и right. Когда вариантов три, после right выбирают left или right ещё раз. succ 0 и succ 1 согласуй на стороне цели картами one_eq_succ_zero и two_eq_succ_one.",
+        "rw [two_eq_succ_one] at h, apply le_succ_split at h, cases h, rw [one_eq_succ_zero] at h, apply le_succ_split at h, cases h, apply le_zero at h, left, exact h, right, left, rw [one_eq_succ_zero], exact h, right, right, rw [two_eq_succ_one], exact h"
+      ]
+    },
+    "prime.9": {
+      "name": "Делители числа 2",
+      "teaches": "Делитель не больше, поэтому кандидатов всего несколько. Вычёркивай их по одному",
+      "hints": [
+        "Делитель числа 2 не больше 2. Значит, кандидаты — 0, 1 и 2, а 0 не делит 2.",
+        "Положи le_of_dvd на have и вложи h, получится h2 : d ≤ 2 ∨ 2 = 0. Раздели её тактикой cases. В ветке d ≤ 2 получи три случая картой le_two и раздели снова. Если d = 0, то h становится 0 ∣ 2, и eq_zero_of_zero_dvd даёт 2 = 0. Запиши 2 как succ 1, получи False картой succ_ne_zero и закрой тактикой contradiction. То, что осталось, d = 1 ∨ d = 2, и есть цель. Ветку 2 = 0 закрой так же.",
+        "have h2 := le_of_dvd h, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, contradiction, exact h2, rw [two_eq_succ_one] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.10": {
+      "name": "2 — простое число",
+      "teaches": "constructor: чтобы показать, что число простое, докажи два утверждения по очереди",
+      "hints": [
+        "Построй первое простое число. Чтобы показать Prime 2, нужно показать и «2 ≤ 2», и «делитель числа 2 равен 1 или 2». Новая карта constructor делит цель на эти две части.",
+        "Раздели цель тактикой constructor. Первая цель, 2 ≤ 2, — это le_refl. Вторая начинается с «для любого d», поэтому возьми d тактикой intro и ещё одним intro возьми гипотезу h : d ∣ 2. Вложи h в dvd_two из прошлого уровня, и она совпадёт с целью.",
+        "constructor, apply le_refl, intro, intro, apply dvd_two at h, exact h"
+      ]
+    },
+    "prime.11": {
+      "name": "Практика: Как показать, что число простое",
+      "teaches": "Предъяви то, что у тебя есть, двум целям, которые создаёт constructor",
+      "hints": [
+        "Оба утверждения о простоте у тебя уже есть как гипотезы. Осталось их связать.",
+        "Раздели цель на две тактикой constructor и предъяви через exact h1 первой цели, а h2 — второй.",
+        "constructor, exact h1, exact h2"
+      ]
+    },
+    "prime.12": {
+      "name": "Единственный делитель 1 — это 1",
+      "teaches": "Примени к 1 тот же способ, которым считали делители 2",
+      "hints": [
+        "Делитель числа 1 не больше 1, то есть это 0 или 1. 0 не делит 1. Способ тот же, что и для делителей 2.",
+        "Достань d ≤ 1 ∨ 1 = 0 через have h2 := le_of_dvd h и раздели. В ветке d ≤ 1 запиши 1 как succ 0, раздели картой le_succ_split и снова примени cases. Если d ≤ 0, то le_zero даёт d = 0, h становится 0 ∣ 1, а eq_zero_of_zero_dvd, one_eq_succ_zero и succ_ne_zero дают False. Если d = succ 0, запиши 1 в цели как succ 0. Ветку 1 = 0 тоже закрой картой succ_ne_zero.",
+        "have h2 := le_of_dvd h, cases h2, rw [one_eq_succ_zero] at h2, apply le_succ_split at h2, cases h2, apply le_zero at h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, rw [one_eq_succ_zero], exact h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.13": {
+      "name": "Практика: У соседей общий делитель только 1",
+      "teaches": "Соедини карту из мира Чётные и нечётные с только что сделанной",
+      "hints": [
+        "Число, которое делит и n, и succ n, делит и 1 (dvd_one_of_dvd_succ из мира Чётные и нечётные). А единственное число, которое делит 1, — это 1.",
+        "Положи dvd_one_of_dvd_succ на have и вложи h1 и h2, получится h3 : d ∣ 1. Вложи её в dvd_one, и она станет d = 1.",
+        "have h3 := dvd_one_of_dvd_succ h1 h2, apply dvd_one at h3, exact h3"
+      ]
+    },
+    "prime.14": {
+      "name": "Практика: Простое число не делит двух соседей",
+      "teaches": "Единственный общий делитель двух соседей — 1, а 1 не простое число",
+      "hints": [
+        "Если простое p делит и n, и succ n, то p должно быть равно 1. Но 1 не простое число. Этот факт — ключ к теореме «простых чисел бесконечно много».",
+        "Получи p = 1 через have h3 := coprime_succ h1 h2. Замени p в hp на 1 с помощью h3, получится Prime 1, и not_prime_one превратит это в False.",
+        "have h3 := coprime_succ h1 h2, rw [h3] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "prime.15": {
+      "name": "Единственное чётное простое — 2",
+      "teaches": "Примени карту о делителях простого числа к 2",
+      "hints": [
+        "Если 2 делит простое p, то 2 равно 1 или самому p. 2 не равно 1.",
+        "Получи 2 = 1 ∨ 2 = p через have h2 := dvd_prime hp h и раздели. 2 = 1 превращается в False картой two_ne_one, так что закрой тактикой contradiction. Переверни 2 = p картой eq_symm — это и есть цель.",
+        "have h2 := dvd_prime hp h, cases h2, apply two_ne_one at h2, contradiction, apply eq_symm at h2, exact h2"
+      ]
+    },
+    "prime.16": {
+      "name": "Практика: Когда простое делит простое",
+      "teaches": "Делитель простого числа равен 1 или самому числу, а простое число не равно 1",
+      "hints": [
+        "Если простое p делит простое q, то p равно 1 или q. Раз p простое, оно не может быть равно 1.",
+        "Получи p = 1 ∨ p = q через have h2 := dvd_prime hq h и раздели. Если p = 1, то hp становится Prime 1, и not_prime_one даёт False. p = q — это уже цель.",
+        "have h2 := dvd_prime hq h, cases h2, rw [h2] at hp, apply not_prime_one at hp, contradiction, exact h2"
+      ]
+    },
+    "prime.17": {
+      "name": "Босс: Произведение не простое число",
+      "teaches": "Ничего нового. Вложи делитель a в карту о делителях простого числа, а оставшуюся ветку закрой сравнением величин",
+      "hints": [
+        "Произведение двух чисел, каждое из которых не меньше 2, не простое. a — делитель a * b; если бы a * b было простым, a равнялось бы 1 или самому a * b. Первое противоречит 2 ≤ a. Второе противоречит тому, что a * b должно быть больше a, ведь b не меньше 2.",
+        "Получи a = 1 ∨ a = a * b через have h2 := dvd_mul_right a b и have h3 := dvd_prime h h2 и раздели. Если a = 1, то ha становится 2 ≤ 1, и not_succ_le закрывает ветку. Если a = a * b, вложи hb и a в mul_le_mul_left из Верхушки, получится h4 : a * 2 ≤ a * b, и перепиши её в a * 2 ≤ a с помощью h3 в обратную сторону. Когда mul_two сделает из неё a + a ≤ a, достань a + a + c = a тактикой obtain и получи a = 0 картами add_assoc, add_right_eq_self и eq_zero_of_add_eq_zero. Тогда ha становится 2 ≤ 0 — противоречие.",
+        "have h2 := dvd_mul_right a b, have h3 := dvd_prime h h2, cases h3, rw [h3] at ha, rw [two_eq_succ_one] at ha, apply not_succ_le at ha, exact ha, have h4 := mul_le_mul_left hb a, rw [← h3] at h4, rw [mul_two] at h4, obtain h4, rw [add_assoc] at hc, apply add_right_eq_self at hc, apply eq_zero_of_add_eq_zero at hc, rw [hc] at ha, apply le_zero at ha, rw [two_eq_succ_one] at ha, apply succ_ne_zero at ha, exact ha"
+      ]
+    },
+    "prime.c1": {
+      "name": "Испытание: Два числа, которые делят друг друга",
+      "teaches": "Примени карту «делитель не больше» в обе стороны. Ветки с нулём закрой отдельно",
+      "hints": [
+        "Если два числа делят друг друга, они равны. Делитель не больше, значит, a ≤ b и b ≤ a. Но у le_of_dvd есть ветка «когда это 0».",
+        "Примени le_of_dvd к h1 и к h2, получатся h3 : a ≤ b ∨ b = 0 и h4 : b ≤ a ∨ a = 0, и раздели обе. Если обе говорят «не больше», это le_antisymm. В ветке a = 0 гипотеза h1 становится 0 ∣ b, значит, b = 0; в ветке b = 0 гипотеза h2 становится 0 ∣ a, значит, a = 0. Перепиши обе стороны в 0 и закрой через rfl.",
+        "have h3 := le_of_dvd h1, have h4 := le_of_dvd h2, cases h3, cases h4, have h5 := le_antisymm h3 h4, exact h5, rw [h4] at h1, apply eq_zero_of_zero_dvd at h1, rw [h4], rw [h1], rfl, rw [h3] at h2, apply eq_zero_of_zero_dvd at h2, rw [h2], rw [h3], rfl"
+      ]
+    },
+    "prime.c2": {
+      "name": "Испытание: Простое число больше 2 нечётно",
+      "teaches": "Раздели картой «чётное или нечётное», а чётную ветку закрой фактом «единственное чётное простое — 2»",
+      "hints": [
+        "Каждое простое число, не меньшее 3, нечётно. В этой игре нечётное число — это «число, следующее за которым чётно» (2 ∣ succ p). Любое число чётно или нечётно, поэтому достаточно показать, что оно не может быть чётным.",
+        "Достань факт через have h2 := even_or_succ_even p и раздели. Если p чётно, even_prime даёт p = 2. Тогда h становится 3 ≤ 2; запиши 3 как succ 2 и получи False картой not_succ_le. Другая ветка — это уже цель.",
+        "have h2 := even_or_succ_even p, cases h2, have h3 := even_prime hp h2, rw [h3] at h, rw [three_eq_succ_two] at h, apply not_succ_le at h, contradiction, exact h2"
+      ]
+    },
+    "prime.c3": {
+      "name": "Испытание: Соседние простые — только 2 и 3",
+      "teaches": "Одно из двух соседних чисел чётно, а единственное чётное простое — 2",
+      "hints": [
+        "Если p и succ p оба простые, то p равно 2. Одно из двух соседних чисел чётно, а единственное чётное простое — 2. Подумай, почему succ p не может быть двойкой.",
+        "Раздели через have h := even_or_succ_even p. Если p чётно, even_prime hp h — это цель. Если чётно succ p, то even_prime hq h даёт succ p = 2. Запиши 2 как succ 1 и сними слой картой succ_inj, получится p = 1; тогда hp становится Prime 1 — противоречие по not_prime_one.",
+        "have h := even_or_succ_even p, cases h, have h2 := even_prime hp h, exact h2, have h2 := even_prime hq h, rw [two_eq_succ_one] at h2, apply succ_inj at h2, rw [h2] at hp, apply not_prime_one at hp, contradiction"
+      ]
+    },
+    "prime.c4": {
+      "name": "Испытание: 3 — простое число",
+      "teaches": "Проверь кандидатов 0, 1, 2, 3 по одному. Почему 2 не делит 3 — вопрос чётности",
+      "hints": [
+        "Кандидаты в делители числа 3 — это 0, 1, 2 и 3. 0 не делит 3, а 1 и 3 подходят. Остаётся 2. 3 — это succ 2, а 2 чётно, значит, 3 нечётно. Уровень длинный, так что можно сначала сделать в теплице «2 не делит 3» и принести с собой.",
+        "Раздели тактикой constructor. Для 2 ≤ 3 запиши 3 как succ 2, и это le_succ_self. Во второй цели после двух intro достань d ≤ 3 ∨ 3 = 0 картой le_of_dvd и раздели. Раздели d ≤ succ 2 картой le_succ_split, а из d ≤ 2 получи три случая картой le_two. d = 0 закрой картой eq_zero_of_zero_dvd, а d = 2 — картой not_even_and_odd. 2 ∣ 2 получи через have h3 := dvd_mul_right 2 1 и mul_one. d = 1 — это left, а d = succ 2 — right.",
+        "constructor, rw [three_eq_succ_two], apply le_succ_self, intro, intro, have h2 := le_of_dvd h, cases h2, rw [three_eq_succ_two] at h2, apply le_succ_split at h2, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [three_eq_succ_two] at h, apply succ_ne_zero at h, contradiction, cases h2, left, exact h2, rw [h2] at h, rw [three_eq_succ_two] at h, have h3 := dvd_mul_right 2 1, rw [mul_one] at h3, have h4 := not_even_and_odd h3 h, contradiction, right, rw [three_eq_succ_two], exact h2, rw [three_eq_succ_two] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "factor.1": {
+      "name": "Факториал",
+      "teaches": "Факториал fact n: произведение чисел от 1 до n. Его вычисляют две карты-правила",
+      "hints": [
+        "Появилось новое слово fact. fact n есть произведение всех чисел от 1 до n, в математике пишут n!. Ты получил две карты-правила. fact_zero говорит, что fact 0 = 1, а fact_succ говорит, что fact (succ n) = succ n * fact n. Как и с картами-правилами степеней, разворачивай по одному слою.",
+        "Запиши 1 как succ 0, и fact_succ развернёт это в succ 0 * fact 0. Замени fact 0 на 1 через fact_zero, приведи в порядок через mul_one, и останется succ 0 = succ 0.",
+        "rw [one_eq_succ_zero], rw [fact_succ], rw [fact_zero], rw [mul_one], rfl"
+      ]
+    },
+    "factor.2": {
+      "name": "Практика: Факториал 2",
+      "teaches": "Разверни один слой и используй значение, которое уже найдено",
+      "hints": [
+        "2! = 2 × 1!. Значение 1! ты нашёл на прошлом уровне.",
+        "Запиши 2 как succ 1 и разверни через fact_succ, получится succ 1 * fact 1. Замени fact 1 на 1 картой fact_one с прошлого уровня и используй mul_one.",
+        "rw [two_eq_succ_one], rw [fact_succ], rw [fact_one], rw [mul_one], rfl"
+      ]
+    },
+    "factor.3": {
+      "name": "Практика: Факториал кратен своему числу",
+      "teaches": "Если развернуть факториал на один слой, получится произведение, а карты теории чисел знают произведения",
+      "hints": [
+        "Факториал succ n есть succ n, умноженное на что-то. Значит, он кратен succ n.",
+        "Разверни через fact_succ, получится succ n ∣ succ n * fact n. Именно это говорит dvd_mul_right с первого уровня теории чисел.",
+        "rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.4": {
+      "name": "Факториал не меньше 1",
+      "teaches": "Измерь факториал индукцией. Достань из допущения индукции «сколько нужно прибавить» и используй это",
+      "hints": [
+        "Факториал перемножает только числа, которые не меньше 1, поэтому он всегда не меньше 1. Используй индукцию по n. На шаге разверни fact (succ k) так, чтобы fact k стояло отдельно. Тогда можно применить допущение индукции.",
+        "При 0 это fact_zero и le_refl. На шаге получи k * fact k + fact k через fact_succ и succ_mul и вынеси fact k вперёд через add_comm. Достань c и hc : 1 + c = fact k из ih через obtain и используй hc в обратную сторону, чтобы заменить fact k на 1 + c. Приведи к виду 1 + (…) через add_assoc, и le_add_right закроет цель.",
+        "induction n, rw [fact_zero], apply le_refl, rw [fact_succ], rw [succ_mul], rw [add_comm], obtain ih, rw [← hc], rw [add_assoc], apply le_add_right"
+      ]
+    },
+    "factor.5": {
+      "name": "Практика: Факториал не равен 0",
+      "teaches": "Достань через have карту, которую только что сделал",
+      "hints": [
+        "Факториал не меньше 1. Будь он равен 0, получилось бы 1 ≤ 0.",
+        "Достань 1 ≤ fact n через have h2 := fact_pos n и замени fact n на 0 через h. le_zero даёт 1 = 0, а когда 1 записано как succ 0, succ_ne_zero превращает это в False.",
+        "have h2 := fact_pos n, rw [h] at h2, apply le_zero at h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, exact h2"
+      ]
+    },
+    "factor.6": {
+      "name": "Практика: Факториал не меньше своего числа",
+      "teaches": "Умножение на то, что не меньше 1, не уменьшает число (карта Верхушки)",
+      "hints": [
+        "n! есть n, умноженное на (n − 1)!, а факториал не меньше 1. Умножение на то, что не меньше 1, не уменьшает число. Отдельно нужно посмотреть только на 0.",
+        "Раздели n через cases. При 0 это zero_le. При succ d разверни через fact_succ, получится succ d ≤ succ d * fact d. Достань 1 ≤ fact d через have h := fact_pos d и вложи h и succ d в le_mul_of_one_le из Верхушки: полученное h2 и есть цель.",
+        "cases n, apply zero_le, rw [fact_succ], have h := fact_pos d, have h2 := le_mul_of_one_le h (succ d), exact h2"
+      ]
+    },
+    "factor.7": {
+      "name": "Числа до n делят n!",
+      "teaches": "Веди индукцию, оставив «для каждого d» в цели. Тогда и допущение индукции говорит о каждом d",
+      "hints": [
+        "Каждое число от 1 до n делит n!. На этот раз цель начинается с «для каждого d». Прежде чем принять d, сначала используй индукцию по n. Тогда допущение индукции ih тоже начинается с «для каждого d», и его можно применить к любому d.",
+        "После induction n прими d, h : 1 ≤ d и h2 тремя intro в каждой ветви. При 0 из h2 : d ≤ 0 получается d = 0, и h становится 1 ≤ 0, противоречие. На шаге раздели h2 на d ≤ k и d = succ k через le_succ_split. Если d ≤ k, разверни через fact_succ, сведи цель к d ∣ fact k через dvd_mul_of_dvd_right и используй apply ih. Две оставшиеся цели есть h и h2. Если d = succ k, перепиши цель и закрой её через fact_succ и dvd_mul_right.",
+        "induction n, intro, intro, intro, apply le_zero at h2, rw [h2] at h, apply le_zero at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h2, cases h2, rw [fact_succ], apply dvd_mul_of_dvd_right, apply ih, exact h, exact h2, rw [h2], rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.8": {
+      "name": "Практика: Начиная с 2 факториал чётный",
+      "teaches": "Вложи два допущения в карту с прошлого уровня. То, которого нет, сначала сделай",
+      "hints": [
+        "dvd_fact принимает 1 ≤ d и d ≤ n и даёт d ∣ fact n. Сначала сделай 1 ≤ 2, которое нужно для d = 2.",
+        "Достань 1 ≤ succ 1 через have h2 := one_le_succ 1 и исправь на 1 ≤ 2, используя two_eq_succ_one в обратную сторону. have h3 := dvd_fact h2 h и есть цель.",
+        "have h2 := one_le_succ 1, rw [← two_eq_succ_one] at h2, have h3 := dvd_fact h2 h, exact h3"
+      ]
+    },
+    "factor.9": {
+      "name": "Простое, или есть меньший делитель",
+      "teaches": "Полученная карта prime_or_composite: число, которое не меньше 2, либо простое, либо имеет делитель, который не меньше 2 и меньше его самого",
+      "hints": [
+        "Ты получил новую карту prime_or_composite. Число n, которое не меньше 2, либо простое, либо имеет делитель d, который не меньше 2 и меньше n (d < n записывается как succ d ≤ n). Это видно, если перебрать делители по одному, но ходами этой игры «перебрать по одному» записать нельзя, поэтому ты получаешь карту без доказательства.",
+        "Достань её через have h2 := prime_or_composite h и раздели через cases. В ветви с простым числом вложи её в hn, получится False, и закрой через contradiction. Другая ветвь есть цель как она есть.",
+        "have h2 := prime_or_composite h, cases h2, apply hn at h2, contradiction, exact h2"
+      ]
+    },
+    "factor.10": {
+      "name": "Простое число само себе простой множитель",
+      "teaches": "Для цели «есть простой множитель» предложи простое число и покажи две вещи (оно простое, оно делит)",
+      "hints": [
+        "Простое число, которое делит число, называется простым множителем этого числа. «Есть простой множитель» записывается как ∃ q, Prime q ∧ q ∣ p. Если p простое, то само p есть простой множитель.",
+        "Предложи p через use, и останется Prime p ∧ p ∣ p. Раздели через constructor. Первая часть есть h. Для второй предложи 1 и закрой через mul_one.",
+        "use p, constructor, exact h, use 1, rw [mul_one], rfl"
+      ]
+    },
+    "factor.11": {
+      "name": "Практика: Простой множитель чётного числа",
+      "teaches": "Предложи простой множитель сам",
+      "hints": [
+        "Один простой множитель числа 2 * a на виду.",
+        "Предложи 2 через use и раздели через constructor. Prime 2 есть prime_two из прошлого мира, а 2 ∣ 2 * a есть dvd_mul_right.",
+        "use 2, constructor, apply prime_two, apply dvd_mul_right"
+      ]
+    },
+    "factor.12": {
+      "name": "Простой множитель делителя есть и мой простой множитель",
+      "teaches": "Предложи добытый простой множитель как есть. Свяжи деления через dvd_trans",
+      "hints": [
+        "Если у d есть простой множитель и d делит n, этот простой множитель есть и простой множитель n, потому что делитель делителя тоже делитель.",
+        "Достань c и hc : Prime c ∧ c ∣ d из h1 через obtain и раздели через cases: получатся hc : Prime c и h3 : c ∣ d. После use c и constructor первая цель есть hc. Вторую сделай через have h4 := dvd_trans h3 h2.",
+        "obtain h1, cases hc, use c, constructor, exact hc, have h4 := dvd_trans h3 h2, exact h4"
+      ]
+    },
+    "factor.13": {
+      "name": "Босс: У числа от 2 есть простой множитель",
+      "teaches": "Расширь утверждение и затем используй индукцию: «для каждого m, меньшего n». Тогда допущение индукции дотягивается и до гораздо меньших чисел",
+      "hints": [
+        "У числа m, которое не меньше 2, есть простой множитель. Если m не простое, у него есть меньший делитель c, и простой множитель c есть простой множитель m. Но c не то число, что стоит прямо перед m. Оно может быть гораздо меньше, и обычное допущение индукции до него не дотягивается. Поэтому утверждение расширено до «для каждого m, меньшего n» (succ m ≤ n), а индукция идёт по n. Тогда допущение индукции говорит о каждом числе, меньшем k.",
+        "После induction n прими m, h и h2 тремя intro в каждой ветви. При 0 допущение h : succ m ≤ 0 даёт противоречие через le_zero и succ_ne_zero. На шаге раздели h через le_succ_split. Если succ m ≤ k, вложи h в ih, затем h2 в результат, и готово. Если succ m = succ k, получи m = k через succ_inj и раздели prime_or_composite h2. Если число простое, используй prime_factor_self. Иначе достань hc : c ∣ m, h3 : 2 ≤ c и h4 : succ c ≤ m через obtain и два cases. Замени m в h4 на k через h, и его можно вложить в ih. Вложи туда h3, и получится простой множитель c. prime_factor_of_dvd перенесёт его на m.",
+        "induction n, intro, intro, intro, apply le_zero at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h, cases h, apply ih at h, apply h at h2, exact h2, apply succ_inj at h, have h3 := prime_or_composite h2, cases h3, have h4 := prime_factor_self h3, exact h4, obtain h3, cases hc, cases h3, rw [h] at h4, apply ih at h4, apply h4 at h3, have h5 := prime_factor_of_dvd h3 hc, exact h5"
+      ]
+    },
+    "factor.c1": {
+      "name": "Испытание: От расширенного утверждения к исходному",
+      "teaches": "Вложи «n меньше succ n» в карту расширенного утверждения, и получится исходное",
+      "hints": [
+        "Карта босса говорит: «если succ m ≤ n и 2 ≤ m, то у m есть простой множитель». Достань из неё то, что мы на самом деле хотели сказать. n меньше succ n.",
+        "Сделай succ n ≤ succ n через have h2 := le_refl (succ n). have h3 := exists_prime_factor_lt h2 h и есть цель.",
+        "have h2 := le_refl (succ n), have h3 := exists_prime_factor_lt h2 h, exact h3"
+      ]
+    },
+    "factor.c2": {
+      "name": "Испытание: Простое число до n не делит n! + 1",
+      "teaches": "Числа до n делят n!, а единственный общий делитель двух соседей равен 1",
+      "hints": [
+        "Если p не больше n, то p делит n!. Если бы такое p делило ещё и n! + 1 (succ (fact n)), оно делило бы два соседних числа. С простым числом такого не бывает.",
+        "Для dvd_fact нужно 1 ≤ p. Сделай 2 ≤ p через two_le_of_prime hp и 1 ≤ 2 через one_le_succ 1 и two_eq_succ_one и соедини их через le_trans. have h5 := dvd_fact h4 h есть p ∣ fact n, а coprime_succ h5 hd даёт p = 1. Когда hp станет Prime 1, not_prime_one завершит дело.",
+        "have h2 := two_le_of_prime hp, have h3 := one_le_succ 1, rw [← two_eq_succ_one] at h3, have h4 := le_trans h3 h2, have h5 := dvd_fact h4 h, have h6 := coprime_succ h5 hd, rw [h6] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "factor.c3": {
+      "name": "Испытание: Простых чисел бесконечно много",
+      "teaches": "Доказательство Евклида: простой множитель числа n! + 1 больше n",
+      "hints": [
+        "Эту теорему Евклид доказал 2300 лет назад. Какое бы число n ты ни взял, найдётся простое число больше n. Значит, простые числа никогда не кончаются. Ключ в числе n! + 1. У него есть простой множитель, и этот множитель не может быть n или меньше: каждое число до n делит n!, а простое число не может делить два соседних числа.",
+        "Сначала сделай 2 ≤ succ (fact n): примени succ_le_succ к fact_pos n и используй two_eq_succ_one в обратную сторону. Вложи это в exists_prime_factor_lt вместе с le_refl (succ (succ (fact n))), и получится простой множитель числа succ (fact n). Достань c, hc : Prime c и h3 : c ∣ succ (fact n) через obtain и cases, затем use c, constructor, exact hc. Оставшееся succ n ≤ c раздели через have h4 := le_or_lt c n. Если c ≤ n, сделай 1 ≤ c, получи c ∣ fact n через dvd_fact, и coprime_succ даст c = 1. hc становится Prime 1, противоречие. Другая ветвь есть цель как она есть.",
+        "have h := fact_pos n, apply succ_le_succ at h, rw [← two_eq_succ_one] at h, have h2 := le_refl (succ (succ (fact n))), have h3 := exists_prime_factor_lt h2 h, obtain h3, cases hc, use c, constructor, exact hc, have h4 := le_or_lt c n, cases h4, have h5 := two_le_of_prime hc, have h6 := one_le_succ 1, rw [← two_eq_succ_one] at h6, have h7 := le_trans h6 h5, have h8 := dvd_fact h7 h4, have h9 := coprime_succ h8 h3, rw [h9] at hc, apply not_prime_one at hc, contradiction, exact h4"
+      ]
     }
   },
   "cards": {
@@ -5631,6 +5973,69 @@
     },
     "Sets.inter_union_sub": {
       "about": "Раздаёт пересечение по объединению. Используй её на гипотезе x ∈ A ∩ (B ∪ C) с apply, и она станет x ∈ A ∩ B ∪ A ∩ C."
+    },
+    "MyNat.two_le_of_prime": {
+      "about": "Простое число не меньше 2. Вложи гипотезу Prime p, и выйдет 2 ≤ p. Если нужна и вторая половина (делители — только 1 и само число), раздели гипотезу тактикой cases."
+    },
+    "MyNat.dvd_prime": {
+      "about": "Делитель простого числа равен 1 или самому числу. Карта принимает гипотезы Prime p и d ∣ p, поэтому её используют с have. Полученную гипотезу «или» раздели тактикой cases."
+    },
+    "MyNat.not_prime_one": {
+      "about": "1 не простое число, потому что простое число не меньше 2. Вложи гипотезу Prime 1, и выйдет False."
+    },
+    "MyNat.two_ne_one": {
+      "about": "2 не равно 1. Вложи гипотезу 2 = 1, и выйдет False. Ею закрывают ветку «2 = 1», которая появляется при разборе делителей простого числа."
+    },
+    "MyNat.eq_zero_of_zero_dvd": {
+      "about": "0 делит только 0, потому что 0, умноженный на что угодно, равен 0. Вложи гипотезу 0 ∣ a, и выйдет a = 0."
+    },
+    "MyNat.le_of_dvd": {
+      "about": "Делитель не больше самого числа. Но 0 кратен любому числу, поэтому из a ∣ b следует a ≤ b или b = 0. Вложи гипотезу, получится гипотеза «или», и раздели её тактикой cases."
+    },
+    "MyNat.le_two": {
+      "about": "Числа, не превосходящие 2, — это только 0, 1 и 2. Вложи гипотезу a ≤ 2, и выйдет гипотеза «или» с тремя случаями. Тактика cases делит её на a = 0 и остальное (a = 1 ∨ a = 2)."
+    },
+    "MyNat.dvd_two": {
+      "about": "Делители числа 2 — только 1 и 2. Вложи гипотезу d ∣ 2, и выйдет d = 1 ∨ d = 2."
+    },
+    "MyNat.prime_two": {
+      "about": "2 — простое число. Это наименьшее простое число и единственное чётное."
+    },
+    "MyNat.dvd_one": {
+      "about": "Единственный делитель числа 1 — это 1. Вложи гипотезу d ∣ 1, и выйдет d = 1."
+    },
+    "MyNat.coprime_succ": {
+      "about": "Единственное число, которое делит оба соседних числа n и succ n, — это 1. Карта принимает две гипотезы, поэтому её используют с have. Простое число не равно 1, значит, никакое простое число не делит два соседних числа."
+    },
+    "MyNat.even_prime": {
+      "about": "Единственное чётное простое число — 2. Карта принимает гипотезы Prime p и 2 ∣ p, поэтому её используют с have."
+    },
+    "MyNat.fact_zero": {
+      "about": "Правило факториала 1: факториал 0 равен 1, потому что произведение без множителей равно 1. Факториал определён этим правилом и fact_succ. Это определение, поэтому оно принимается без доказательства."
+    },
+    "MyNat.fact_succ": {
+      "about": "Правило факториала 2: факториал следующего числа (succ n) равен факториалу n, умноженному на succ n. Факториал определён этим правилом и fact_zero. Это определение, поэтому оно принимается без доказательства."
+    },
+    "MyNat.fact_one": {
+      "about": "Факториал 1 равен 1."
+    },
+    "MyNat.fact_pos": {
+      "about": "Факториал всегда не меньше 1, потому что перемножаются только числа, которые не меньше 1. Когда достаёшь её через have, вложи число."
+    },
+    "MyNat.dvd_fact": {
+      "about": "Число d, которое не меньше 1 и не больше n, делит факториал n, потому что факториал есть произведение всех чисел от 1 до n. Карта принимает допущения 1 ≤ d и d ≤ n, поэтому используй её с have."
+    },
+    "MyNat.prime_or_composite": {
+      "about": "Число, которое не меньше 2, либо простое, либо имеет делитель, который не меньше 2 и меньше его самого (d меньше n записывается как succ d ≤ n). Это видно, если перебрать делители по одному, поэтому принимается без доказательства. Вложи допущение 2 ≤ n, и получится допущение с «или». Раздели его через cases."
+    },
+    "MyNat.prime_factor_self": {
+      "about": "Простой множитель простого числа p есть само p. Вложи допущение Prime p, и получится «у p есть простой множитель»."
+    },
+    "MyNat.prime_factor_of_dvd": {
+      "about": "Если у d есть простой множитель и d делит n, то и у n есть простой множитель, потому что делитель делителя тоже делитель. Карта принимает два допущения, поэтому используй её с have."
+    },
+    "MyNat.exists_prime_factor_lt": {
+      "about": "У числа, которое не меньше 2, есть простой множитель. Чтобы индукция дотягивалась, утверждение расширено: оно говорит о «m, меньшем n» (succ m ≤ n). Карта принимает допущения succ m ≤ n и 2 ≤ m, поэтому используй её с have. Чтобы применить её к одному m, поставь succ m на место n и дай ей le_refl (succ m)."
     }
   }
 }
