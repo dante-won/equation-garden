@@ -88,6 +88,9 @@
     },
     "np1": {
       "name": "Naturales+"
+    },
+    "fn": {
+      "name": "Funciones"
     }
   },
   "stages": {
@@ -4751,6 +4754,213 @@
         "La media aritmética de dos números es al menos su media geométrica. Elevada al cuadrado y escrita con números naturales, es 2 * (a * b) ≤ a * a + b * b. No sabes cuál de a y b es mayor, así que parte en dos casos. Escribe el mayor como el menor + c y el lado derecho supera al izquierdo exactamente en c * c.",
         "Saca le_total a b con have y parte con cases. En cada rama saca c con obtain, reescribe el número mayor y da c * c con use: queda una igualdad. Convierte el doble en la suma de dos copias con mul_comm y mul_two, despliega todo con add_mul y mul_add y luego alinea el orden de las sumas. Si antes construyes en el invernadero el teorema «(a + c) * (a + c) desplegado», la demostración queda mucho más corta.",
         "have h := le_total a b, cases h, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [mul_add], rw [mul_comm c a], rw [add_assoc], rw [add_assoc], rw [add_left_comm (a * c) (a * a + a * c) (c * c)], rfl, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [add_mul], rw [add_mul], rw [mul_comm b c], rw [add_right_comm (b * b + c * b) (c * b + c * c) (b * b)], rw [← add_assoc], rw [add_assoc], rfl"
+      ]
+    },
+    "fn.1": {
+      "name": "Si metes lo mismo",
+      "teaches": "La nueva letra f: una función que envía elementos a elementos. Si metes lo mismo, sale lo mismo",
+      "hints": [
+        "Ha aparecido una letra nueva, f. f es una función. Si metes un elemento a, sale el elemento f a; decimos que «f envía a a f a». No está fijado qué función es f. Lo único que se sabe es la hipótesis h: que a y b son iguales.",
+        "Cambia la a del objetivo por b con h y los dos lados quedan f b.",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.2": {
+      "name": "Enviar una tras otra",
+      "teaches": "Usa dos funciones seguidas. g (f a) es a enviado por f y después por g",
+      "hints": [
+        "Hay una función más. g (f a) es a enviado primero por f, y el resultado enviado otra vez por g. Esto se llama la composición de f y g. Si f envió a y b al mismo sitio, después de g siguen yendo al mismo sitio.",
+        "Cambia f a por f b en el objetivo con h y los dos lados quedan iguales.",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.3": {
+      "name": "Inyectiva",
+      "teaches": "Inyectiva: dos que fueron al mismo sitio son el mismo elemento. Usa la hipótesis hf como una carta flecha",
+      "hints": [
+        "La hipótesis hf dice que «si f x y f y son iguales, entonces x e y son iguales» vale para todo x e y. Significa que f nunca envía dos distintos al mismo sitio; una función así se llama inyectiva. hf se puede usar como una carta flecha.",
+        "Pon hf en apply y úsala sobre h, y h pasa a ser a = b. Entrégala tal cual.",
+        "apply hf at h, exact h"
+      ]
+    },
+    "fn.inj2": {
+      "name": "Práctica: Quitar dos capas",
+      "teaches": "Usa dos veces la hipótesis de inyectividad",
+      "hints": [
+        "f aplicada dos veces da resultados iguales. La hipótesis de inyectividad hf quita una capa de f.",
+        "Usa hf sobre h y h pasa a ser f a = f b; úsala otra vez y queda a = b.",
+        "apply hf at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.4": {
+      "name": "Los distintos van a sitios distintos",
+      "teaches": "Lee la inyectividad al revés: dos distintos van a sitios distintos",
+      "hints": [
+        "Si f es inyectiva y a y b son distintos, entonces f a y f b también son distintos. El objetivo f a ≠ f b es la flecha «f a = f b lleva a una contradicción», así que intro puede recibirla.",
+        "Recibe h2: f a = f b con intro y el objetivo es False. Usa hf sobre h2 para obtener a = b y luego usa h sobre ella para obtener False.",
+        "intro, apply hf at h2, apply h at h2, exact h2"
+      ]
+    },
+    "fn.5": {
+      "name": "La inyectividad sobre el objetivo",
+      "teaches": "Usa la hipótesis de inyectividad sobre el objetivo a = b y el objetivo pasa a ser f a = f b",
+      "hints": [
+        "Esta vez hf se usa sobre el objetivo. Para mostrar a = b basta con mostrar f a = f b, porque f es inyectiva.",
+        "Pon hf en apply y úsala sobre el objetivo; el objetivo pasa a ser f a = f b. Cambia f a por c con h y luego cambia f b con h2 para que coincidan.",
+        "apply hf, rw [h], rw [h2], rfl"
+      ]
+    },
+    "fn.6": {
+      "name": "Una función que deshace",
+      "teaches": "g deshace f (g (f x) = x). Usa la hipótesis hg como una carta de reescribir",
+      "hints": [
+        "La hipótesis hg dice que g devuelve a su sitio lo que f envió. Termina en una igualdad, así que sirve para reescribir. A partir de f a = b, obtén g b = a.",
+        "Usa h al revés para cambiar la b del objetivo por f a, y queda g (f a) = a. Cambia el lado izquierdo por a con hg y listo.",
+        "rw [← h], rw [hg], rfl"
+      ]
+    },
+    "fn.7": {
+      "name": "Si se puede deshacer, es inyectiva",
+      "teaches": "Una función que se puede deshacer es inyectiva. Usa have para meter un elemento en una hipótesis",
+      "hints": [
+        "Si g deshace f, entonces f es inyectiva: cuando f a = f b, al deshacer los dos lados con g sale a = b. Empieza por hg con a dentro, la igualdad g (f a) = a.",
+        "Pon hg en have y mete a para obtener h2: g (f a) = a. Cambia f a por f b en h2 con h, luego cambia g (f b) por b con hg, y h2 queda b = a. Cambia la b del objetivo por a con h2 y listo.",
+        "have h2 := hg a, rw [h] at h2, rw [hg] at h2, rw [h2], rfl"
+      ]
+    },
+    "fn.8": {
+      "name": "Un valor de f",
+      "teaches": "La nueva táctica use: para un objetivo «existe un x», da ese x",
+      "hints": [
+        "El objetivo ∃ x, f x = b significa «hay un x que f envía a b». Encuentra un x así y dalo. La nueva táctica use hace eso.",
+        "La hipótesis h dice f a = b. Da a con use y el objetivo pasa a ser f a = b.",
+        "use a, exact h"
+      ]
+    },
+    "fn.use2": {
+      "name": "Práctica: Un valor de la composición",
+      "teaches": "Da con use y luego haz coincidir la igualdad que queda",
+      "hints": [
+        "Encuentra un elemento que vaya a g b al enviarlo por f y después por g. La hipótesis h es la pista.",
+        "Da a con use y el objetivo pasa a ser g (f a) = g b. Cambia f a por b con h y los dos lados quedan iguales.",
+        "use a, rw [h], rfl"
+      ]
+    },
+    "fn.9": {
+      "name": "Sobreyectiva",
+      "teaches": "Sobreyectiva: todo elemento es un valor de f. Saca ese x con la nueva táctica obtain",
+      "hints": [
+        "La hipótesis hf dice que para cualquier y hay un x con f x = y. Significa que todo elemento es un valor de f; una función así se llama sobreyectiva. Mete b en hf para obtener «hay un x con f x = b», y la nueva táctica obtain saca ese x.",
+        "Pon hf en have y mete b para obtener h: ∃ x, f x = b. Saca de h el elemento c y hc: f c = b con obtain. Da c con use, reescribe con hc y listo.",
+        "have h := hf b, obtain h, use c, rw [hc], rfl"
+      ]
+    },
+    "fn.obtain2": {
+      "name": "Práctica: Retroceder dos veces",
+      "teaches": "Usa dos veces la hipótesis de sobreyectividad. Saca uno más de lo que sacaste",
+      "hints": [
+        "Si f es sobreyectiva, f aplicada dos veces también lo es. Saca un elemento que vaya a a y luego saca un elemento que vaya a ese.",
+        "Mete a en hf con have y usa obtain para obtener c y hc: f c = a. Mete c en hf con have otra vez y usa obtain para obtener d y hd: f d = c. Da d con use, reescribe con hd y entrega hc.",
+        "have h := hf a, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.10": {
+      "name": "Deshecha por la derecha es sobreyectiva",
+      "teaches": "Si f (g y) = y, entonces f es sobreyectiva. El elemento que hay que dar es g y",
+      "hints": [
+        "Esta vez f deshace g (f (g y) = y). Entonces f es sobreyectiva. El objetivo empieza con «para todo y», así que primero recibe y con intro y luego encuentra un elemento que f envíe a y.",
+        "Recibe y con intro y el objetivo es ∃ x, f x = y. Da g y con use y el objetivo pasa a ser f (g y) = y; reescribe con hg y listo.",
+        "intro, use g y, rw [hg], rfl"
+      ]
+    },
+    "fn.11": {
+      "name": "Inyectiva tras inyectiva",
+      "teaches": "La composición de funciones inyectivas es inyectiva. Quita primero la función de fuera",
+      "hints": [
+        "Si f y g son inyectivas, enviar por una y después por la otra también es inyectivo. Recibe x, y y la hipótesis del objetivo con intro y luego quita primero la g de fuera.",
+        "Usa intro tres veces para obtener h: g (f x) = g (f y). Usa hg sobre h para obtener f x = f y y luego hf para obtener x = y.",
+        "intro, intro, intro, apply hg at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.12": {
+      "name": "Sobreyectiva tras sobreyectiva",
+      "teaches": "La composición de funciones sobreyectivas es sobreyectiva. Retrocede primero por la función de fuera",
+      "hints": [
+        "Si f y g son sobreyectivas, enviar por una y después por la otra también es sobreyectivo. Después de recibir y, saca primero un elemento que g envíe a y y luego saca uno que f envíe a ese elemento.",
+        "Recibe y con intro, mete y en hg con have y usa obtain para obtener c y hc: g c = y. Mete c en hf con have y usa obtain para obtener d y hd: f d = c. Da d con use, reescribe con hd y entrega hc.",
+        "intro, have h := hg y, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.13": {
+      "name": "Si la composición es inyectiva",
+      "teaches": "Si una composición es inyectiva, la función que se aplica primero es inyectiva",
+      "hints": [
+        "Si f seguida de g es inyectiva, entonces f es inyectiva: si f envió dos elementos al mismo sitio, después de g siguen yendo al mismo sitio. Usa la hipótesis h sobre el objetivo y el objetivo queda envuelto en g.",
+        "Usa intro tres veces para obtener h2: f x = f y; el objetivo es x = y. Usa h sobre el objetivo y pasa a ser g (f x) = g (f y); reescribe con h2 y los dos lados quedan iguales.",
+        "intro, intro, intro, apply h, rw [h2], rfl"
+      ]
+    },
+    "fn.14": {
+      "name": "Si la composición es sobreyectiva",
+      "teaches": "Si una composición es sobreyectiva, la función que se aplica al final es sobreyectiva. El elemento que hay que dar es f c",
+      "hints": [
+        "Si f seguida de g es sobreyectiva, entonces g es sobreyectiva. Dado un c con g (f c) = y, encuentra un elemento que g envíe a y.",
+        "Recibe y con intro, mete y en h con have y usa obtain para obtener c y hc: g (f c) = y. Da f c con use y el objetivo es igual que hc.",
+        "intro, have h2 := h y, obtain h2, use f c, exact hc"
+      ]
+    },
+    "fn.15": {
+      "name": "Dos veces es lo mismo que una",
+      "teaches": "Si f (f x) = f x y f es inyectiva, entonces f no mueve nada",
+      "hints": [
+        "La hipótesis h dice que aplicar f dos veces es lo mismo que aplicarla una. Si además f es inyectiva, entonces f x = x. Convierte el objetivo en uno con f alrededor de los dos lados.",
+        "Recibe x con intro y usa hf sobre el objetivo; el objetivo pasa a ser f (f x) = f x. Reescribe con h y los dos lados quedan iguales.",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.16": {
+      "name": "Jefe: Una función con pareja",
+      "teaches": "Una función que se puede deshacer por los dos lados es inyectiva y sobreyectiva",
+      "hints": [
+        "g deshace f (h1) y f deshace g (h2). Una f así es inyectiva y sobreyectiva a la vez. El objetivo es un «y», así que pártelo en dos con constructor. La primera mitad es el trabajo del nivel 8 y la segunda el del nivel 13.",
+        "Después de constructor, en el primer objetivo usa intro tres veces para recibir x, y y h: f x = f y, luego mete x en h1 con have y termina como en el nivel 8. En el segundo objetivo recibe y con intro, da g y con use y reescribe con h2.",
+        "constructor, intro, intro, intro, have h3 := h1 x, rw [h] at h3, rw [h1] at h3, rw [h3], rfl, intro, use g y, rw [h2], rfl"
+      ]
+    },
+    "fn.c1": {
+      "name": "Desafío: Pareja de un lado, pareja de los dos",
+      "teaches": "Si f es inyectiva y f (g y) = y, entonces g (f x) = x",
+      "hints": [
+        "f deshace g. Si además f es inyectiva, entonces g también deshace f. Convierte el objetivo en uno con f alrededor de los dos lados.",
+        "Recibe x con intro y usa hf sobre el objetivo; el objetivo pasa a ser f (g (f x)) = f x. Reescribe con h y los dos lados quedan iguales.",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.c2": {
+      "name": "Desafío: Sobreyectiva y dos veces es una",
+      "teaches": "Si f (f x) = f x y f es sobreyectiva, entonces f no mueve nada",
+      "hints": [
+        "El nivel 18 tenía inyectividad; este tiene sobreyectividad. Usa que y es un valor de f para escribir la y del objetivo en la forma f c.",
+        "Recibe y con intro, mete y en hf con have y usa obtain para obtener c y hc: f c = y. Usa hc al revés para cambiar la y del objetivo por f c, y queda f (f c) = f c; reescribe con h y los dos lados quedan iguales.",
+        "intro, have h2 := hf y, obtain h2, rw [← hc], rw [h], rfl"
+      ]
+    },
+    "fn.c3": {
+      "name": "Desafío: Sobreyectiva delante, inyectiva detrás",
+      "teaches": "Si una composición es inyectiva y la función que se aplica primero es sobreyectiva, la que se aplica al final es inyectiva",
+      "hints": [
+        "Si f seguida de g es inyectiva y f es sobreyectiva, entonces g es inyectiva. Dos elementos a, b con g a = g b son ambos valores de f, así que se pueden escribir en las formas f c y f d.",
+        "Usa intro tres veces para recibir x, y y h2: g x = g y. Con have y obtain saca de hf c, hc: f c = x y d, hd: f d = y. Usa hc y hd al revés para convertir h2 en g (f c) = g (f d) y luego usa h sobre ella para obtener c = d. Cambia la x y la y del objetivo de la misma manera y hazlas coincidir con h2.",
+        "intro, intro, intro, have h3 := hf x, obtain h3, have h3 := hf y, obtain h3, rw [← hc] at h2, rw [← hd] at h2, apply h at h2, rw [← hc], rw [← hd], rw [h2], rfl"
+      ]
+    },
+    "fn.c4": {
+      "name": "Desafío: La diagonal de Cantor",
+      "teaches": "Empareja cada elemento con un conjunto y aun así queda fuera algún conjunto (teorema de Cantor)",
+      "hints": [
+        "F empareja cada elemento x con un conjunto F x. D es el conjunto de «los elementos que no están en el conjunto con el que están emparejados» (hipótesis hD). Este D no puede ser la pareja de ningún elemento. Si D fuera la pareja de c (hipótesis hc), preguntarse si c está en D lleva a una contradicción.",
+        "Mete c en hD con have para obtener h: c ∈ D ↔ ¬c ∈ F c. Usa hc al revés para cambiar la D de h por F c y luego parte con cases: h dice «si c ∈ F c entonces no c ∈ F c» y h2 es la otra dirección. Usa h sobre el objetivo False y lo que queda es mostrar c ∈ F c dos veces. Cada vez usa h2 y luego lleva a una contradicción con h la hipótesis recibida con intro.",
+        "have h := hD c, rw [← hc] at h, cases h, apply h, apply h2, intro, apply h, exact h3, exact h3, apply h2, intro, apply h, exact h3, exact h3"
       ]
     }
   },

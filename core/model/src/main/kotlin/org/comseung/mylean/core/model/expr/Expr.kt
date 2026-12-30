@@ -266,8 +266,11 @@ fun Expr.printWithSpans(): Pair<String, List<ExprSpan>> {
     val out = StringBuilder()
     val spans = ArrayList<ExprSpan>()
 
-    /** [min] 보다 약하게 묶이는 식은 괄호로 감싼다. */
-    fun write(e: Expr, path: ExprPath, min: Int) {
+    /**
+     * [min] 보다 약하게 묶이는 식은 괄호로 감싼다. [last] 는 이 식이 전체(또는 감싼 괄호 안)의 맨 끝에 놓였다는 뜻이다.
+     * 맨 끝의 묶는 말(`∀ x,`, `∃ x,`)은 Lean 처럼 괄호 없이 적는다: `P ∧ ∀ (y : U), ∃ x, f x = y`.
+     */
+    fun write(e: Expr, path: ExprPath, min: Int, last: Boolean) {
         val own = when (e) {
             is Expr.Var, is Expr.Lit -> Int.MAX_VALUE
             is Expr.App -> when {
@@ -278,7 +281,9 @@ fun Expr.printWithSpans(): Pair<String, List<ExprSpan>> {
                 else -> precedence(e.op)?.takeIf { e.args.size == 2 } ?: APP_PRECEDENCE
             }
         }
-        val parens = own < min
+        val parens = own < min && !(last && e.isBinder())
+        // 괄호로 감싼 안쪽은 다시 맨 끝이다.
+        val last = last || parens
         if (parens) out.append('(')
         val start = out.length
         when (e) {
@@ -288,27 +293,27 @@ fun Expr.printWithSpans(): Pair<String, List<ExprSpan>> {
                 own == Int.MAX_VALUE -> out.append(e.op)
                 own == POSTFIX_PRECEDENCE -> {
                     // 글자 하나나 또 다른 `⁻¹` 가 아니면 감싼다: `(a * b)⁻¹`, `a⁻¹⁻¹`.
-                    write(e.args[0], path + 0, POSTFIX_PRECEDENCE)
+                    write(e.args[0], path + 0, POSTFIX_PRECEDENCE, false)
                     out.append(e.op)
                 }
                 e.isNot() -> {
                     out.append(e.op)
-                    write(e.args[0], path + 0, NOT_ARG_PRECEDENCE)
+                    write(e.args[0], path + 0, NOT_ARG_PRECEDENCE, last)
                 }
                 e.isNeg() -> {
                     // Lean 처럼 겹친 반대수는 띄어 적는다: `- -a`.
                     out.append(if (e.args[0].isNeg()) "- " else "-")
-                    write(e.args[0], path + 0, NEG_PRECEDENCE)
+                    write(e.args[0], path + 0, NEG_PRECEDENCE, last)
                 }
                 e.isBinder() -> {
                     out.append(e.op).append(' ')
-                    write(e.args[0], path + 0, BINDER_PRECEDENCE)
+                    write(e.args[0], path + 0, BINDER_PRECEDENCE, last)
                 }
                 own == APP_PRECEDENCE -> {
                     out.append(e.op)
                     e.args.forEachIndexed { i, arg ->
                         out.append(' ')
-                        write(arg, path + i, APP_PRECEDENCE + 1)
+                        write(arg, path + i, APP_PRECEDENCE + 1, false)
                     }
                 }
                 else -> {
@@ -318,16 +323,16 @@ fun Expr.printWithSpans(): Pair<String, List<ExprSpan>> {
                         "=", "≠", "≤", "<", "∣", "↔", "∈", "⊆" -> own + 1 to own + 1
                         else -> own to own + 1
                     }
-                    write(e.args[0], path + 0, left)
+                    write(e.args[0], path + 0, left, false)
                     out.append(' ').append(e.op).append(' ')
-                    write(e.args[1], path + 1, right)
+                    write(e.args[1], path + 1, right, last)
                 }
             }
         }
         spans.add(ExprSpan(path, start, out.length))
         if (parens) out.append(')')
     }
-    write(this, emptyList(), 0)
+    write(this, emptyList(), 0, true)
     return out.toString() to spans
 }
 
@@ -456,8 +461,11 @@ private class ExprParser(private val text: String) {
             val comparison = op == "=" || op == "≠" || op == "≤" || op == "<" || op == "∣" || op == "∈" || op == "⊆"
             if (comparison && compared) break
             pos++
-            val right = when (op) {
-                "^", "→", "∨", "∧" -> binary(p)
+            skipSpace()
+            // 오른쪽 끝에 놓인 묶는 말은 Lean 이 괄호 없이 적는다: `P ∧ ∀ (y : U), ∃ x, f x = y`. 그 뒤 전부가 묶인 식이다.
+            val right = when {
+                text.startsWith("∃ ", pos) || text.startsWith("∀ ", pos) -> expression()
+                op == "^" || op == "→" || op == "∨" || op == "∧" -> binary(p)
                 else -> binary(p + 1)
             }
             left = Expr.App(op, listOf(left, right))

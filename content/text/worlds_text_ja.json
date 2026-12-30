@@ -88,6 +88,9 @@
     },
     "np1": {
       "name": "自然数+"
+    },
+    "fn": {
+      "name": "関数"
     }
   },
   "stages": {
@@ -4751,6 +4754,213 @@
         "二つの数の相加平均は相乗平均より小さくなりません。2 乗して自然数の式で書くと 2 * (a * b) ≤ a * a + b * b です。a と b のどちらが大きいかわからないので、二つの場合に分けます。大きいほうを 小さいほう + c と書くと、右辺は左辺よりちょうど c * c だけ大きくなります。",
         "have で le_total a b を取り出し、cases で分けます。それぞれの枝で obtain で c を取り出して大きい数を書き換え、use で c * c を出すと等式が残ります。mul_comm と mul_two で 2 倍を同じもの二つの和に直し、add_mul と mul_add ですべて展開してから、足す順番をそろえます。温室で先に「(a + c) * (a + c) を展開した式」を定理として作っておくと、証明がずっと短くなります。",
         "have h := le_total a b, cases h, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [mul_add], rw [mul_comm c a], rw [add_assoc], rw [add_assoc], rw [add_left_comm (a * c) (a * a + a * c) (c * c)], rfl, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [add_mul], rw [add_mul], rw [mul_comm b c], rw [add_right_comm (b * b + c * b) (c * b + c * c) (b * b)], rw [← add_assoc], rw [add_assoc], rfl"
+      ]
+    },
+    "fn.1": {
+      "name": "同じものを入れると",
+      "teaches": "新しい文字 f: 元を元に送る関数。同じものを入れると同じものが出る",
+      "hints": [
+        "新しい文字 f が出てきたよ。f は関数。元 a を入れると元 f a が出てきて、これを「f が a を f a に送る」と言うんだ。f がどんな関数かは決まっていない。分かっているのは、a と b が等しいという仮定 h だけ。",
+        "h でゴールの a を b に変えると、両辺が f b でそろいますよ。",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.2": {
+      "name": "続けて送る",
+      "teaches": "関数を二つ続けて使う。g (f a) は a を f で送ってから g で送ったもの",
+      "hints": [
+        "関数がもう一つ増えたよ。g (f a) は a をまず f で送って、その結果をさらに g で送ったもの。これを f と g の合成と言うんだ。f が a と b を同じ所へ送ったなら、そこに g を続けても同じ所へ行くよね。",
+        "h でゴールの f a を f b に変えると、両辺がそろいますよ。",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.3": {
+      "name": "単射",
+      "teaches": "単射: 同じ所へ行った二つは同じ元。仮定 hf を矢印カードのように使う",
+      "hints": [
+        "仮定 hf は「f x と f y が等しければ x と y は等しい」がすべての x, y で成り立つと言っているよ。異なる二つを同じ所へ送らないという意味で、こういう関数を単射と言うんだ。hf は矢印カードのように使えるよ。",
+        "apply に hf を置いて h に当てると、h が a = b に変わります。そのまま差し出せば終わりですよ。",
+        "apply hf at h, exact h"
+      ]
+    },
+    "fn.inj2": {
+      "name": "練習: 二枚はがす",
+      "teaches": "単射の仮定を二回使う",
+      "hints": [
+        "f を二回かけたものが等しいね。単射の仮定 hf は f を一枚はがしてくれるよ。",
+        "hf を h に当てると h が f a = f b になり、もう一度当てると a = b になりますよ。",
+        "apply hf at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.4": {
+      "name": "違う二つは違う所へ",
+      "teaches": "単射を逆から読む: 違う二つは違う所へ行く",
+      "hints": [
+        "f が単射で a と b が違うなら、f a と f b も違うよ。ゴール f a ≠ f b は「f a = f b なら矛盾」という矢印だから、intro で受け取れるね。",
+        "intro で h2: f a = f b を受け取るとゴールは False です。hf を h2 に当てると a = b になり、そこに h を当てると False になりますよ。",
+        "intro, apply hf at h2, apply h at h2, exact h2"
+      ]
+    },
+    "fn.5": {
+      "name": "単射をゴールに使う",
+      "teaches": "ゴール a = b に単射の仮定を当てると、ゴールが f a = f b に変わる",
+      "hints": [
+        "今度は hf をゴールに使うよ。a = b を示すには、f が単射だから f a = f b さえ示せば十分なんだ。",
+        "apply に hf を置いてゴールに当てると、ゴールが f a = f b になります。h で f a を c に変え、h2 で f b も c に変えてそろえてくださいね。",
+        "apply hf, rw [h], rw [h2], rfl"
+      ]
+    },
+    "fn.6": {
+      "name": "元に戻す関数",
+      "teaches": "g が f を元に戻す (g (f x) = x)。仮定 hg は書き換えカードのように使う",
+      "hints": [
+        "仮定 hg は、f で送ったものを g が元の場所に戻すと言っているよ。等式で終わる仮定だから書き換えに使えるんだ。f a = b から g b = a を出してみよう。",
+        "h を逆向きに使ってゴールの b を f a に変えると g (f a) = a になります。hg で左辺を a に変えれば終わりですよ。",
+        "rw [← h], rw [hg], rfl"
+      ]
+    },
+    "fn.7": {
+      "name": "戻せるなら単射",
+      "teaches": "元に戻す関数があれば単射。have で仮定に元を入れて取り出す",
+      "hints": [
+        "g が f を元に戻すなら、f は単射だよ。f a = f b なら、両方を g で戻して a = b が出るからね。hg に a を入れた等式 g (f a) = a から始めよう。",
+        "have に hg を置いて a を入れると h2: g (f a) = a ができます。h で h2 の f a を f b に変え、hg で g (f b) を b に変えると h2 は b = a です。h2 でゴールの b を a に変えれば終わりですよ。",
+        "have h2 := hg a, rw [h] at h2, rw [hg] at h2, rw [h2], rfl"
+      ]
+    },
+    "fn.8": {
+      "name": "f の値として出る元",
+      "teaches": "新しいタクティク use: 「ある x がある」というゴールにその x を出す",
+      "hints": [
+        "ゴール ∃ x, f x = b は「f で送ると b になる x がある」という意味だよ。そんな x を自分で見つけて出せばいいんだ。新しいタクティク use がその仕事をするよ。",
+        "仮定 h が f a = b と言っています。use で a を出すとゴールが f a = b になりますよ。",
+        "use a, exact h"
+      ]
+    },
+    "fn.use2": {
+      "name": "練習: 続けて送った値",
+      "teaches": "use で出してから、残った等式をそろえる",
+      "hints": [
+        "f で送ってから g で送ると g b になる元を見つけよう。仮定 h が手がかりだよ。",
+        "use で a を出すとゴールが g (f a) = g b になります。h で f a を b に変えると両辺がそろいますよ。",
+        "use a, rw [h], rfl"
+      ]
+    },
+    "fn.9": {
+      "name": "全射",
+      "teaches": "全射: すべての元が f の値として出てくる。新しいタクティク obtain でその x を取り出す",
+      "hints": [
+        "仮定 hf は、どの y を取っても f x = y となる x があると言っているよ。すべての元が f の値として出てくるという意味で、こういう関数を全射と言うんだ。hf に b を入れると「f x = b となる x がある」が手に入り、新しいタクティク obtain がその x を取り出してくれるよ。",
+        "have に hf を置いて b を入れると h: ∃ x, f x = b ができます。obtain で h から元 c と hc: f c = b を取り出してください。use で c を出して hc で変えれば終わりですよ。",
+        "have h := hf b, obtain h, use c, rw [hc], rfl"
+      ]
+    },
+    "fn.obtain2": {
+      "name": "練習: 二回さかのぼる",
+      "teaches": "全射の仮定を二回使う。取り出した元からもう一度取り出す",
+      "hints": [
+        "f が全射なら、f を二回かけたものも全射だよ。a へ行く元を取り出して、その元へ行く元をもう一度取り出そう。",
+        "have で hf に a を入れて obtain すると c と hc: f c = a ができます。もう一度 have で hf に c を入れて obtain すると d と hd: f d = c ができます。use で d を出して hd で変え、hc を差し出せば終わりですよ。",
+        "have h := hf a, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.10": {
+      "name": "右から戻せば全射",
+      "teaches": "f (g y) = y なら f は全射。出す元は g y",
+      "hints": [
+        "今度は f が g を元に戻すよ (f (g y) = y)。それなら f は全射なんだ。ゴールが「すべての y について」で始まるから、まず intro で y を受け取って、f で送ると y になる元を見つけよう。",
+        "intro で y を受け取るとゴールは ∃ x, f x = y です。use で g y を出すとゴールが f (g y) = y になり、hg で変えれば終わりですよ。",
+        "intro, use g y, rw [hg], rfl"
+      ]
+    },
+    "fn.11": {
+      "name": "単射と単射をつなぐと",
+      "teaches": "単射どうしの合成は単射。外側の関数から順にはがす",
+      "hints": [
+        "f も g も単射なら、続けて送るものも単射だよ。ゴールの x, y と仮定を intro で受け取ってから、外側の g からはがそう。",
+        "intro を三回すると h: g (f x) = g (f y) ができます。hg を h に当てると f x = f y になり、hf を当てると x = y になりますよ。",
+        "intro, intro, intro, apply hg at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.12": {
+      "name": "全射と全射をつなぐと",
+      "teaches": "全射どうしの合成は全射。外側の関数からさかのぼる",
+      "hints": [
+        "f も g も全射なら、続けて送るものも全射だよ。y を受け取ったら、g で送ると y になる元をまず取り出して、f で送るとその元になるものをもう一度取り出そう。",
+        "intro で y を受け取り、have で hg に y を入れて obtain すると c と hc: g c = y ができます。もう一度 have で hf に c を入れて obtain すると d と hd: f d = c ができます。use で d を出して hd で変え、hc を差し出せば終わりですよ。",
+        "intro, have h := hg y, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.13": {
+      "name": "つないだものが単射なら",
+      "teaches": "合成が単射なら、先に送る関数が単射",
+      "hints": [
+        "f のあとに g をつないだものが単射なら、f も単射だよ。f が二つを同じ所へ送ったなら、g を続けても同じ所へ行くからね。仮定 h をゴールに当てると、ゴールに g がかぶさるよ。",
+        "intro を三回すると h2: f x = f y ができて、ゴールは x = y です。h をゴールに当てるとゴールが g (f x) = g (f y) になり、h2 で変えると両辺がそろいますよ。",
+        "intro, intro, intro, apply h, rw [h2], rfl"
+      ]
+    },
+    "fn.14": {
+      "name": "つないだものが全射なら",
+      "teaches": "合成が全射なら、あとで送る関数が全射。出す元は f c",
+      "hints": [
+        "f のあとに g をつないだものが全射なら、g も全射だよ。g (f c) = y となる c があるなら、g で送ると y になる元を見つけよう。",
+        "intro で y を受け取り、have で h に y を入れて obtain すると c と hc: g (f c) = y ができます。use で f c を出すと、ゴールが hc と同じになりますよ。",
+        "intro, have h2 := h y, obtain h2, use f c, exact hc"
+      ]
+    },
+    "fn.15": {
+      "name": "二回やってもそのまま",
+      "teaches": "f (f x) = f x で単射なら、f は何も動かさない",
+      "hints": [
+        "仮定 h は、f を二回かけたものが一回かけたものと同じだと言っているよ。そこに f が単射なら f x = x なんだ。ゴールの両辺に f をかぶせた形を作ろう。",
+        "intro で x を受け取って hf をゴールに当てると、ゴールが f (f x) = f x になります。h で変えると両辺がそろいますよ。",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.16": {
+      "name": "ボス: 相方のいる関数",
+      "teaches": "両側から元に戻せる関数は単射で全射",
+      "hints": [
+        "g が f を元に戻し (h1)、f も g を元に戻すよ (h2)。こういう f は単射でもあり全射でもあるんだ。ゴールが「かつ」だから constructor で二つに分けよう。前半は 8 番、後半は 13 番と同じ仕事だよ。",
+        "constructor で分けたら、最初のゴールは intro 三回で x, y, h: f x = f y を受け取り、have で h1 に x を入れて 8 番のように解きます。二つ目のゴールは intro で y を受け取り、use で g y を出してから h2 で変えてくださいね。",
+        "constructor, intro, intro, intro, have h3 := h1 x, rw [h] at h3, rw [h1] at h3, rw [h3], rfl, intro, use g y, rw [h2], rfl"
+      ]
+    },
+    "fn.c1": {
+      "name": "挑戦: 片側の相方は両側の相方",
+      "teaches": "f が単射で f (g y) = y なら g (f x) = x",
+      "hints": [
+        "f は g を元に戻すよ。そこに f が単射なら、g も f を元に戻すんだ。ゴールの両辺に f をかぶせた形を作ろう。",
+        "intro で x を受け取って hf をゴールに当てると、ゴールが f (g (f x)) = f x になります。h で変えると両辺がそろいますよ。",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.c2": {
+      "name": "挑戦: 二回やってもそのままの全射",
+      "teaches": "f (f x) = f x で全射なら、f は何も動かさない",
+      "hints": [
+        "18 番では単射だったけど、今度は全射だよ。y が f の値として出てくることを使って、ゴールの y を f c の形に変えよう。",
+        "intro で y を受け取り、have で hf に y を入れて obtain すると c と hc: f c = y ができます。hc を逆向きに使ってゴールの y を f c に変えると f (f c) = f c になり、h で変えると両辺がそろいますよ。",
+        "intro, have h2 := hf y, obtain h2, rw [← hc], rw [h], rfl"
+      ]
+    },
+    "fn.c3": {
+      "name": "挑戦: 前が全射なら後ろが単射",
+      "teaches": "合成が単射で、先に送る関数が全射なら、あとで送る関数が単射",
+      "hints": [
+        "f のあとに g をつないだものが単射で、f が全射なら、g も単射だよ。g a = g b となる二つの元 a, b はどちらも f の値として出てくるから、f c と f d の形に書き直せるんだ。",
+        "intro 三回で x, y, h2: g x = g y を受け取ります。have と obtain で hf から c, hc: f c = x と d, hd: f d = y を取り出してください。hc と hd を逆向きに使って h2 を g (f c) = g (f d) に変え、h を当てると c = d です。ゴールの x と y も同じように変えてから h2 でそろえれば終わりですよ。",
+        "intro, intro, intro, have h3 := hf x, obtain h3, have h3 := hf y, obtain h3, rw [← hc] at h2, rw [← hd] at h2, apply h at h2, rw [← hc], rw [← hd], rw [h2], rfl"
+      ]
+    },
+    "fn.c4": {
+      "name": "挑戦: カントールの対角線",
+      "teaches": "元ごとに集合を一つずつ組にしても、もれる集合がある (カントールの定理)",
+      "hints": [
+        "F は元 x ごとに集合 F x を一つ組にしてくれるよ。D は「自分と組になった集合に入っていない元」を集めた集合 (仮定 hD)。この D はどの元とも組になれないんだ。D が c の相手だとすると (仮定 hc)、c が D に入っているかを考えると矛盾が出るよ。",
+        "have で hD に c を入れると h: c ∈ D ↔ ¬c ∈ F c ができます。hc を逆向きに使って h の D を F c に変え、cases で分けると、h は「c ∈ F c なら c ∈ F c ではない」、h2 はその逆向きです。ゴール False に h を当てると、c ∈ F c を二回示す仕事が残ります。そのたびに h2 を当て、intro で受け取った仮定を h で矛盾に導いてくださいね。",
+        "have h := hD c, rw [← hc] at h, cases h, apply h, apply h2, intro, apply h, exact h3, exact h3, apply h2, intro, apply h, exact h3, exact h3"
       ]
     }
   },

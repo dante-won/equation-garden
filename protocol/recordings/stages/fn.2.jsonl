@@ -1,0 +1,29 @@
+{"constants":0,"event":"ready","lean":"4.33.0","us":0}
+{"cmd":"start","contentVersion":"<contentVersion>","customTheorems":[],"id":0}
+{"contentVersion":"<contentVersion>","failedTheorems":[],"id":0,"lean":"4.33.0","ok":true,"protocol":1,"us":0}
+{"cards":["Sets.inter_subset_left","Sets.subset_trans","Sets.subset_union_left","Sets.inter_swap","Sets.subset_antisymm","Sets.compl_union_sub","Sets.union_compl_sub","Sets.inter_union_sub"],"cmd":"openLevel","id":1,"tactics":["rfl","rw","nth_rw","exact","at","intro","apply","cases","cases_and","constructor","have","left","right","cases_or","contradiction"],"theorem":"Sets.comp_congr","tidy":[]}
+{"done":false,"goals":[{"case":"","chips":{"nums":[],"ops":[{"kind":"prefix","text":"f"},{"kind":"prefix","text":"g"}],"vars":["a","b"]},"hyps":[{"name":"a","type":"U"},{"name":"b","type":"U"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"}],"op":"f","path":[0],"str":"f a"},{"args":[{"path":[1,0],"str":"b","var":"b"}],"op":"f","path":[1],"str":"f b"}],"op":"=","path":[],"str":"f a = f b"},"type":"f a = f b"}],"target":"g (f a) = g (f b)","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"a","var":"a"}],"op":"f","path":[0,0],"str":"f a"}],"op":"g","path":[0],"str":"g (f a)"},{"args":[{"args":[{"path":[1,0,0],"str":"b","var":"b"}],"op":"f","path":[1,0],"str":"f b"}],"op":"g","path":[1],"str":"g (f b)"}],"op":"=","path":[],"str":"g (f a) = g (f b)"}}],"id":1,"ok":true,"stateId":0,"us":0}
+{"cmd":"runTactic","id":2,"stateId":0,"tactic":"rw ["}
+{"error":{"kind":"parse","message":"<garden>:1:4: unexpected end of input; expected ']'","pos":4},"id":2,"ok":false,"us":0}
+{"cmd":"runTactic","id":3,"stateId":0,"tactic":"decide"}
+{"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `decide` 를 쓸 수 없습니다","name":"decide","pos":0},"id":3,"ok":false,"us":0}
+{"cmd":"runTactic","id":4,"stateId":0,"tactic":"rw [add_zeroo]"}
+{"error":{"kind":"unknown_name","message":"Unknown identifier `add_zeroo`","name":"add_zeroo","pos":4},"id":4,"ok":false,"us":0}
+{"cmd":"runTactic","id":5,"stateId":0,"tactic":"rw [one_eq_succ_zero]"}
+{"error":{"kind":"unknown_name","message":"Unknown identifier `one_eq_succ_zero`","name":"one_eq_succ_zero","pos":4},"id":5,"ok":false,"us":0}
+{"cmd":"runTactic","id":6,"stateId":0,"tactic":"rw [← inter_union_sub]"}
+{"error":{"kind":"other","message":"Invalid rewrite argument: Expected an equality or iff proof or definition name, but\n  Sets.inter_union_sub ?A ?B ?C ?x ?a✝\nis a proof of\n  ?x ∈ ?A ∩ ?B ∪ ?A ∩ ?C","pos":4},"id":6,"ok":false,"us":0}
+{"cmd":"runTactic","id":7,"stateId":0,"tactic":"induction a"}
+{"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `induction` 를 쓸 수 없습니다","name":"induction","pos":0},"id":7,"ok":false,"us":0}
+{"cmd":"runTactic","id":8,"stateId":0,"tactic":"exact a"}
+{"error":{"kind":"mismatch","message":"Type mismatch\n  a\nhas type\n  Sets.U\nof sort `Type` but is expected to have type\n  Sets.g (Sets.f a) = Sets.g (Sets.f b)\nof sort `Prop`","pos":0},"id":8,"ok":false,"us":0}
+{"cmd":"applicableCards","goal":0,"id":9,"stateId":0}
+{"cards":[],"id":9,"ok":true,"us":0}
+{"cmd":"runTactic","id":10,"stateId":0,"tactic":"rw [h]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":[],"ops":[{"kind":"prefix","text":"f"},{"kind":"prefix","text":"g"}],"vars":["a","b"]},"hyps":[{"name":"a","type":"U"},{"name":"b","type":"U"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"}],"op":"f","path":[0],"str":"f a"},{"args":[{"path":[1,0],"str":"b","var":"b"}],"op":"f","path":[1],"str":"f b"}],"op":"=","path":[],"str":"f a = f b"},"type":"f a = f b"}],"target":"g (f b) = g (f b)","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"b","var":"b"}],"op":"f","path":[0,0],"str":"f b"}],"op":"g","path":[0],"str":"g (f b)"},{"args":[{"args":[{"path":[1,0,0],"str":"b","var":"b"}],"op":"f","path":[1,0],"str":"f b"}],"op":"g","path":[1],"str":"g (f b)"}],"op":"=","path":[],"str":"g (f b) = g (f b)"}}],"id":10,"ok":true,"stateId":1,"us":0}
+{"cmd":"applicableCards","goal":0,"id":11,"stateId":1}
+{"cards":[],"id":11,"ok":true,"us":0}
+{"cmd":"runTactic","id":12,"stateId":1,"tactic":"rfl"}
+{"done":true,"goals":[],"id":12,"ok":true,"proofOk":true,"stateId":2,"us":0,"uses":["Sets.U","Eq","Sets.f","Eq.mpr","Sets.g","id","congrArg","Eq.refl"]}
+{"cmd":"release","id":13}
+{"id":13,"ok":true,"states":0,"us":0}

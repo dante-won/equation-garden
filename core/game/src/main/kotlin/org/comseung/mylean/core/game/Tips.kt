@@ -52,6 +52,10 @@ object Tips {
         // 정수론에는 새 택틱이 없어 짚어 주는 것이 없는데, ∣ 는 처음 보는 기호이고 그 안의 "어떤 수가 있다"는 화면에 보이지 않는다.
         // 뜻과, 그 수를 use 로 내놓는다는 것을 월드의 첫 판에서 알려 준다.
         Concept("dvd", world = "integer", example = CardExample(before = "a ∣ a * b", tactic = "use b", after = "a * b = a * b")),
+        // 함수 월드: 새 글자 f, g 와 풀어 적은 "단사", "전사". 낱말은 화면의 식에 나오지 않아서 그 모양의 가정이 처음 나오는 판에서 알려 준다.
+        Concept("function", world = "fn"),
+        Concept("injective", stages = setOf("fn.3"), example = CardExample(hyp = "f a = f b", before = "a = b", tactic = "apply hf at h", after = "a = b", hypAfter = "a = b")),
+        Concept("surjective", stages = setOf("fn.9")),
     )
 
     /**

@@ -88,6 +88,9 @@
     },
     "np1": {
       "name": "Naturels+"
+    },
+    "fn": {
+      "name": "Fonctions"
     }
   },
   "stages": {
@@ -4751,6 +4754,213 @@
         "La moyenne arithmétique de deux nombres est au moins égale à leur moyenne géométrique. Mise au carré et écrite avec des entiers naturels, cela donne 2 * (a * b) ≤ a * a + b * b. Tu ne sais pas lequel de a et b est le plus grand, donc coupe en deux cas. Écris le plus grand comme le plus petit + c, et le côté droit dépasse le gauche d'exactement c * c.",
         "Sors le_total a b avec have et coupe avec cases. Dans chaque branche, sors c avec obtain, réécris le plus grand nombre et fournis c * c avec use : il reste une égalité. Transforme le double en somme de deux copies avec mul_comm et mul_two, développe tout avec add_mul et mul_add, puis aligne l'ordre des additions. Si tu fabriques d'abord dans la serre le théorème « (a + c) * (a + c) développé », la preuve devient bien plus courte.",
         "have h := le_total a b, cases h, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [mul_add], rw [mul_comm c a], rw [add_assoc], rw [add_assoc], rw [add_left_comm (a * c) (a * a + a * c) (c * c)], rfl, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [add_mul], rw [add_mul], rw [mul_comm b c], rw [add_right_comm (b * b + c * b) (c * b + c * c) (b * b)], rw [← add_assoc], rw [add_assoc], rfl"
+      ]
+    },
+    "fn.1": {
+      "name": "Même entrée, même sortie",
+      "teaches": "La nouvelle lettre f : une fonction qui envoie des éléments sur des éléments. Même entrée, même sortie",
+      "hints": [
+        "Une nouvelle lettre f est apparue. f est une fonction. Si tu y mets un élément a, il en sort l'élément f a ; on dit « f envoie a sur f a ». Quelle fonction est f n'est pas fixé. On sait seulement l'hypothèse h : a et b sont égaux.",
+        "Réécris le a du but en b avec h, et les deux côtés sont f b.",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.2": {
+      "name": "Envoyer l'une après l'autre",
+      "teaches": "Utilise deux fonctions à la suite. g (f a) est a envoyé par f puis par g",
+      "hints": [
+        "Il y a une fonction de plus. g (f a) est a envoyé d'abord par f, puis le résultat envoyé encore par g. C'est ce qu'on appelle la composée de f et g. Si f a envoyé a et b au même endroit, ils vont encore au même endroit après g.",
+        "Réécris f a en f b dans le but avec h, et les deux côtés sont identiques.",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.3": {
+      "name": "Injective",
+      "teaches": "Injective : deux éléments allés au même endroit sont le même. Utilise l'hypothèse hf comme une carte flèche",
+      "hints": [
+        "L'hypothèse hf dit que « si f x et f y sont égaux, alors x et y sont égaux » vaut pour tous x et y. Cela veut dire que f n'envoie jamais deux éléments différents au même endroit ; une telle fonction est dite injective. hf s'utilise comme une carte flèche.",
+        "Pose hf sur apply et utilise-la sur h, et h devient a = b. Donne-la telle quelle.",
+        "apply hf at h, exact h"
+      ]
+    },
+    "fn.inj2": {
+      "name": "Exercice : Enlever deux couches",
+      "teaches": "Utilise deux fois l'hypothèse d'injectivité",
+      "hints": [
+        "f appliquée deux fois donne des résultats égaux. L'hypothèse d'injectivité hf enlève une couche de f.",
+        "Utilise hf sur h et h devient f a = f b ; utilise-la encore et h devient a = b.",
+        "apply hf at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.4": {
+      "name": "Différents vont ailleurs",
+      "teaches": "Lis l'injectivité à l'envers : deux éléments différents vont à des endroits différents",
+      "hints": [
+        "Si f est injective et que a et b sont différents, alors f a et f b sont différents aussi. Le but f a ≠ f b est la flèche « f a = f b mène à une contradiction », donc intro peut la recevoir.",
+        "Reçois h2 : f a = f b avec intro et le but est False. Utilise hf sur h2 pour obtenir a = b, puis utilise h dessus pour obtenir False.",
+        "intro, apply hf at h2, apply h at h2, exact h2"
+      ]
+    },
+    "fn.5": {
+      "name": "L'injectivité sur le but",
+      "teaches": "Utilise l'hypothèse d'injectivité sur le but a = b et le but devient f a = f b",
+      "hints": [
+        "Cette fois hf s'utilise sur le but. Pour montrer a = b, il suffit de montrer f a = f b, puisque f est injective.",
+        "Pose hf sur apply et utilise-la sur le but ; le but devient f a = f b. Réécris f a en c avec h, puis réécris f b avec h2 pour faire coïncider les deux côtés.",
+        "apply hf, rw [h], rw [h2], rfl"
+      ]
+    },
+    "fn.6": {
+      "name": "Une fonction qui défait",
+      "teaches": "g défait f (g (f x) = x). Utilise l'hypothèse hg comme une carte de réécriture",
+      "hints": [
+        "L'hypothèse hg dit que g ramène à sa place ce que f a envoyé. Elle finit par une égalité, donc elle sert à réécrire. À partir de f a = b, obtiens g b = a.",
+        "Utilise h à l'envers pour changer le b du but en f a, ce qui donne g (f a) = a. Réécris le côté gauche en a avec hg et c'est fini.",
+        "rw [← h], rw [hg], rfl"
+      ]
+    },
+    "fn.7": {
+      "name": "Défaisable donc injective",
+      "teaches": "Une fonction que l'on peut défaire est injective. Utilise have pour mettre un élément dans une hypothèse",
+      "hints": [
+        "Si g défait f, alors f est injective : quand f a = f b, défaire les deux côtés avec g donne a = b. Pars de hg avec a dedans, l'égalité g (f a) = a.",
+        "Pose hg sur have et mets-y a pour obtenir h2 : g (f a) = a. Réécris f a en f b dans h2 avec h, puis g (f b) en b avec hg, et h2 se lit b = a. Réécris le b du but en a avec h2 et c'est fini.",
+        "have h2 := hg a, rw [h] at h2, rw [hg] at h2, rw [h2], rfl"
+      ]
+    },
+    "fn.8": {
+      "name": "Une valeur de f",
+      "teaches": "La nouvelle tactique use : pour un but « il existe un x », fournis ce x",
+      "hints": [
+        "Le but ∃ x, f x = b veut dire « il existe un x que f envoie sur b ». Trouve un tel x et fournis-le. La nouvelle tactique use fait cela.",
+        "L'hypothèse h dit f a = b. Fournis a avec use et le but devient f a = b.",
+        "use a, exact h"
+      ]
+    },
+    "fn.use2": {
+      "name": "Exercice : Une valeur de la composée",
+      "teaches": "Fournis avec use, puis fais coïncider l'égalité qui reste",
+      "hints": [
+        "Trouve un élément qui va sur g b quand il est envoyé par f puis par g. L'hypothèse h est l'indice.",
+        "Fournis a avec use et le but devient g (f a) = g b. Réécris f a en b avec h, et les deux côtés sont identiques.",
+        "use a, rw [h], rfl"
+      ]
+    },
+    "fn.9": {
+      "name": "Surjective",
+      "teaches": "Surjective : tout élément est une valeur de f. Sors ce x avec la nouvelle tactique obtain",
+      "hints": [
+        "L'hypothèse hf dit que pour tout y il existe un x avec f x = y. Cela veut dire que tout élément est une valeur de f ; une telle fonction est dite surjective. Mets b dans hf pour obtenir « il existe un x avec f x = b », et la nouvelle tactique obtain sort ce x.",
+        "Pose hf sur have et mets-y b pour obtenir h : ∃ x, f x = b. Sors de h l'élément c et hc : f c = b avec obtain. Fournis c avec use, réécris avec hc et c'est fini.",
+        "have h := hf b, obtain h, use c, rw [hc], rfl"
+      ]
+    },
+    "fn.obtain2": {
+      "name": "Exercice : Remonter deux fois",
+      "teaches": "Utilise deux fois l'hypothèse de surjectivité. Sors-en un de plus de ce que tu as sorti",
+      "hints": [
+        "Si f est surjective, f appliquée deux fois l'est aussi. Sors un élément qui va sur a, puis sors un élément qui va sur celui-là.",
+        "Mets a dans hf avec have et utilise obtain pour avoir c et hc : f c = a. Mets c dans hf avec have encore une fois et utilise obtain pour avoir d et hd : f d = c. Fournis d avec use, réécris avec hd, puis donne hc.",
+        "have h := hf a, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.10": {
+      "name": "Défaite par la droite donc surjective",
+      "teaches": "Si f (g y) = y, alors f est surjective. L'élément à fournir est g y",
+      "hints": [
+        "Cette fois f défait g (f (g y) = y). Alors f est surjective. Le but commence par « pour tout y », donc reçois d'abord y avec intro, puis trouve un élément que f envoie sur y.",
+        "Reçois y avec intro et le but est ∃ x, f x = y. Fournis g y avec use et le but devient f (g y) = y ; réécris avec hg et c'est fini.",
+        "intro, use g y, rw [hg], rfl"
+      ]
+    },
+    "fn.11": {
+      "name": "Injective après injective",
+      "teaches": "La composée de fonctions injectives est injective. Enlève d'abord la fonction extérieure",
+      "hints": [
+        "Si f et g sont toutes deux injectives, envoyer par l'une puis par l'autre est injectif aussi. Reçois x, y et l'hypothèse du but avec intro, puis enlève d'abord le g extérieur.",
+        "Utilise intro trois fois pour avoir h : g (f x) = g (f y). Utilise hg sur h pour obtenir f x = f y, puis hf pour obtenir x = y.",
+        "intro, intro, intro, apply hg at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.12": {
+      "name": "Surjective après surjective",
+      "teaches": "La composée de fonctions surjectives est surjective. Remonte d'abord par la fonction extérieure",
+      "hints": [
+        "Si f et g sont toutes deux surjectives, envoyer par l'une puis par l'autre est surjectif aussi. Après avoir reçu y, sors d'abord un élément que g envoie sur y, puis sors-en un que f envoie sur cet élément.",
+        "Reçois y avec intro, mets y dans hg avec have et utilise obtain pour avoir c et hc : g c = y. Mets c dans hf avec have et utilise obtain pour avoir d et hd : f d = c. Fournis d avec use, réécris avec hd, puis donne hc.",
+        "intro, have h := hg y, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.13": {
+      "name": "Si la composée est injective",
+      "teaches": "Si une composée est injective, la fonction appliquée en premier est injective",
+      "hints": [
+        "Si f suivie de g est injective, alors f est injective : si f a envoyé deux éléments au même endroit, ils vont encore au même endroit après g. Utilise l'hypothèse h sur le but et g vient entourer le but.",
+        "Utilise intro trois fois pour avoir h2 : f x = f y ; le but est x = y. Utilise h sur le but et il devient g (f x) = g (f y) ; réécris avec h2 et les deux côtés sont identiques.",
+        "intro, intro, intro, apply h, rw [h2], rfl"
+      ]
+    },
+    "fn.14": {
+      "name": "Si la composée est surjective",
+      "teaches": "Si une composée est surjective, la fonction appliquée en dernier est surjective. L'élément à fournir est f c",
+      "hints": [
+        "Si f suivie de g est surjective, alors g est surjective. Étant donné un c avec g (f c) = y, trouve un élément que g envoie sur y.",
+        "Reçois y avec intro, mets y dans h avec have et utilise obtain pour avoir c et hc : g (f c) = y. Fournis f c avec use et le but est le même que hc.",
+        "intro, have h2 := h y, obtain h2, use f c, exact hc"
+      ]
+    },
+    "fn.15": {
+      "name": "Deux fois comme une fois",
+      "teaches": "Si f (f x) = f x et que f est injective, alors f ne déplace rien",
+      "hints": [
+        "L'hypothèse h dit qu'appliquer f deux fois revient à l'appliquer une fois. Si en plus f est injective, alors f x = x. Mets le but sous une forme avec f autour des deux côtés.",
+        "Reçois x avec intro et utilise hf sur le but ; le but devient f (f x) = f x. Réécris avec h et les deux côtés sont identiques.",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.16": {
+      "name": "Boss : Une fonction avec un partenaire",
+      "teaches": "Une fonction que l'on peut défaire des deux côtés est injective et surjective",
+      "hints": [
+        "g défait f (h1) et f défait g (h2). Une telle f est à la fois injective et surjective. Le but est un « et », donc coupe-le en deux avec constructor. La première moitié est le travail du niveau 8, la seconde celui du niveau 13.",
+        "Après constructor, pour le premier but utilise intro trois fois pour recevoir x, y et h : f x = f y, puis mets x dans h1 avec have et termine comme au niveau 8. Pour le second but, reçois y avec intro, fournis g y avec use, puis réécris avec h2.",
+        "constructor, intro, intro, intro, have h3 := h1 x, rw [h] at h3, rw [h1] at h3, rw [h3], rfl, intro, use g y, rw [h2], rfl"
+      ]
+    },
+    "fn.c1": {
+      "name": "Défi : Partenaire d'un côté, partenaire des deux",
+      "teaches": "Si f est injective et f (g y) = y, alors g (f x) = x",
+      "hints": [
+        "f défait g. Si en plus f est injective, alors g défait f aussi. Mets le but sous une forme avec f autour des deux côtés.",
+        "Reçois x avec intro et utilise hf sur le but ; le but devient f (g (f x)) = f x. Réécris avec h et les deux côtés sont identiques.",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.c2": {
+      "name": "Défi : Surjective et deux fois comme une",
+      "teaches": "Si f (f x) = f x et que f est surjective, alors f ne déplace rien",
+      "hints": [
+        "Le niveau 18 avait l'injectivité ; celui-ci a la surjectivité. Utilise le fait que y est une valeur de f pour écrire le y du but sous la forme f c.",
+        "Reçois y avec intro, mets y dans hf avec have et utilise obtain pour avoir c et hc : f c = y. Utilise hc à l'envers pour changer le y du but en f c, ce qui donne f (f c) = f c ; réécris avec h et les deux côtés sont identiques.",
+        "intro, have h2 := hf y, obtain h2, rw [← hc], rw [h], rfl"
+      ]
+    },
+    "fn.c3": {
+      "name": "Défi : Surjective devant, injective derrière",
+      "teaches": "Si une composée est injective et que la fonction appliquée en premier est surjective, alors celle appliquée en dernier est injective",
+      "hints": [
+        "Si f suivie de g est injective et que f est surjective, alors g est injective. Deux éléments a, b avec g a = g b sont tous deux des valeurs de f, donc ils s'écrivent sous les formes f c et f d.",
+        "Utilise intro trois fois pour recevoir x, y et h2 : g x = g y. Avec have et obtain, sors de hf c, hc : f c = x et d, hd : f d = y. Utilise hc et hd à l'envers pour changer h2 en g (f c) = g (f d), puis utilise h dessus pour obtenir c = d. Réécris le x et le y du but de la même façon, puis fais-les coïncider avec h2.",
+        "intro, intro, intro, have h3 := hf x, obtain h3, have h3 := hf y, obtain h3, rw [← hc] at h2, rw [← hd] at h2, apply h at h2, rw [← hc], rw [← hd], rw [h2], rfl"
+      ]
+    },
+    "fn.c4": {
+      "name": "Défi : La diagonale de Cantor",
+      "teaches": "Associe un ensemble à chaque élément, et il reste quand même un ensemble oublié (théorème de Cantor)",
+      "hints": [
+        "F associe à chaque élément x un ensemble F x. D est l'ensemble des « éléments qui ne sont pas dans l'ensemble qui leur est associé » (hypothèse hD). Ce D ne peut être associé à aucun élément. Si D était associé à c (hypothèse hc), se demander si c est dans D mène à une contradiction.",
+        "Mets c dans hD avec have pour obtenir h : c ∈ D ↔ ¬c ∈ F c. Utilise hc à l'envers pour changer le D de h en F c, puis coupe avec cases : h dit « si c ∈ F c alors non c ∈ F c », et h2 est l'autre sens. Utilise h sur le but False et il reste à montrer c ∈ F c deux fois. À chaque fois utilise h2, puis mène à une contradiction avec h l'hypothèse reçue avec intro.",
+        "have h := hD c, rw [← hc] at h, cases h, apply h, apply h2, intro, apply h, exact h3, exact h3, apply h2, intro, apply h, exact h3, exact h3"
       ]
     }
   },

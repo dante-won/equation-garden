@@ -67,7 +67,9 @@ def baseConstants : List Name := [
   ``Sets.Set, ``Sets.U, ``Sets.Set.Mem, ``Sets.instMembershipSet, ``Sets.Set.inter, ``Sets.instInterSet,
   ``Sets.Set.union, ``Sets.instUnionSet, ``Sets.Set.diff, ``Sets.instSDiffSet, ``Sets.Set.Subset,
   ``Sets.instHasSubsetSet, ``Sets.compl, ``Membership.mem, ``Inter.inter, ``Union.union, ``SDiff.sdiff,
-  ``HasSubset.Subset]
+  ``HasSubset.Subset,
+  -- the functions of the logic tree
+  ``Sets.f, ``Sets.g, ``Sets.F]
 
 /-- Constants a tactic card brings with it. -/
 def tacticConstants : String → List Name

@@ -173,7 +173,7 @@ class GardenTreeTest {
         val board = last.boards.single()
         assertEquals(listOf("np1", "자연수+", true, 133, 133, 133, 14, 14), listOf(board.id, board.name, board.open, board.cleared, board.total, board.stars, board.gatesDone, board.gates))
         assertEquals(algebraStages, GardenTree.of(real, done, TreeLayout.ALGEBRA).flowers)
-        assertEquals(77, logicStages)
+        assertEquals(100, logicStages)
         assertEquals(logicStages, GardenTree.of(real, done, TreeLayout.LOGIC).flowers)
         assertEquals(LanternState.DONE, last.state("canopy"))
         assertEquals("★ 12", last.caption("canopy"))
@@ -337,8 +337,8 @@ class GardenTreeTest {
             real, real.worlds.filter { it.id in worlds }.flatMap { it.stages }.associateWith { 1 },
         )
         val locked = GardenTree.of(real, cleared("intro", "seed", "add"), TreeLayout.LOGIC)
-        assertEquals(listOf("and", "or", "not", "set", "em"), locked.lanterns.map { it.id })
-        assertEquals(listOf(true, true, true, true, true), locked.lanterns.map { it.playable })
+        assertEquals(listOf("and", "or", "not", "set", "em", "fn"), locked.lanterns.map { it.id })
+        assertEquals(listOf(true, true, true, true, true, true), locked.lanterns.map { it.playable })
         assertEquals(LanternState.LOCKED, locked.state("and"))
         assertFalse(locked.trees[2].open)
 

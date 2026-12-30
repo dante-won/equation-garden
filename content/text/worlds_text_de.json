@@ -88,6 +88,9 @@
     },
     "np1": {
       "name": "Natürliche Zahlen+"
+    },
+    "fn": {
+      "name": "Funktionen"
     }
   },
   "stages": {
@@ -4751,6 +4754,213 @@
         "Das arithmetische Mittel zweier Zahlen ist mindestens so groß wie ihr geometrisches Mittel. Quadriert und mit natürlichen Zahlen geschrieben heißt das 2 * (a * b) ≤ a * a + b * b. Du weißt nicht, welche von a und b größer ist, also teile in zwei Fälle. Schreib die größere als die kleinere + c, dann ist die rechte Seite um genau c * c größer als die linke.",
         "Hole le_total a b mit have heraus und teile mit cases. Hole in jedem Zweig c mit obtain heraus, schreibe die größere Zahl um und gib c * c mit use an: Es bleibt eine Gleichung. Mach aus dem Doppelten mit mul_comm und mul_two eine Summe aus zwei gleichen Teilen, multipliziere alles mit add_mul und mul_add aus und gleiche dann die Reihenfolge der Summanden an. Wenn du im Gewächshaus vorher „(a + c) * (a + c) ausmultipliziert“ als Satz baust, wird der Beweis viel kürzer.",
         "have h := le_total a b, cases h, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [mul_add], rw [mul_comm c a], rw [add_assoc], rw [add_assoc], rw [add_left_comm (a * c) (a * a + a * c) (c * c)], rfl, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [add_mul], rw [add_mul], rw [mul_comm b c], rw [add_right_comm (b * b + c * b) (c * b + c * c) (b * b)], rw [← add_assoc], rw [add_assoc], rfl"
+      ]
+    },
+    "fn.1": {
+      "name": "Gleiches rein, Gleiches raus",
+      "teaches": "Der neue Buchstabe f: eine Funktion, die Elemente auf Elemente schickt. Gleiches rein, Gleiches raus",
+      "hints": [
+        "Ein neuer Buchstabe f ist aufgetaucht. f ist eine Funktion. Gibst du ein Element a hinein, kommt das Element f a heraus; man sagt \"f schickt a auf f a\". Welche Funktion f ist, ist nicht festgelegt. Bekannt ist nur die Annahme h: a und b sind gleich.",
+        "Schreibe das a im Ziel mit h zu b um, dann sind beide Seiten f b.",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.2": {
+      "name": "Nacheinander schicken",
+      "teaches": "Benutze zwei Funktionen hintereinander. g (f a) ist a, erst von f und dann von g geschickt",
+      "hints": [
+        "Es gibt eine weitere Funktion. g (f a) ist a, zuerst von f geschickt und das Ergebnis dann noch einmal von g. Das heißt die Verkettung von f und g. Wenn f a und b auf dieselbe Stelle geschickt hat, landen sie auch nach g auf derselben Stelle.",
+        "Schreibe f a im Ziel mit h zu f b um, dann sind beide Seiten gleich.",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.3": {
+      "name": "Injektiv",
+      "teaches": "Injektiv: Zwei, die auf dieselbe Stelle gingen, sind dasselbe Element. Benutze die Annahme hf wie eine Pfeilkarte",
+      "hints": [
+        "Die Annahme hf sagt, dass \"wenn f x und f y gleich sind, dann sind x und y gleich\" für alle x und y gilt. Das bedeutet, f schickt nie zwei verschiedene auf dieselbe Stelle; so eine Funktion heißt injektiv. hf kannst du wie eine Pfeilkarte benutzen.",
+        "Lege hf auf apply und wende es auf h an, dann wird h zu a = b. Gib es einfach so ab.",
+        "apply hf at h, exact h"
+      ]
+    },
+    "fn.inj2": {
+      "name": "Übung: Zwei Schichten abziehen",
+      "teaches": "Benutze die Injektivitätsannahme zweimal",
+      "hints": [
+        "f zweimal angewendet gibt gleiche Ergebnisse. Die Injektivitätsannahme hf zieht eine Schicht f ab.",
+        "Wende hf auf h an, dann wird h zu f a = f b; wende es noch einmal an, dann wird h zu a = b.",
+        "apply hf at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.4": {
+      "name": "Verschiedenes geht an verschiedene Stellen",
+      "teaches": "Lies Injektivität andersherum: Zwei verschiedene gehen an verschiedene Stellen",
+      "hints": [
+        "Wenn f injektiv ist und a und b verschieden sind, dann sind auch f a und f b verschieden. Das Ziel f a ≠ f b ist der Pfeil \"f a = f b führt zu einem Widerspruch\", also kann intro es annehmen.",
+        "Nimm h2: f a = f b mit intro an, dann ist das Ziel False. Wende hf auf h2 an und erhalte a = b, dann wende h darauf an und erhalte False.",
+        "intro, apply hf at h2, apply h at h2, exact h2"
+      ]
+    },
+    "fn.5": {
+      "name": "Injektivität auf dem Ziel",
+      "teaches": "Wende die Injektivitätsannahme auf das Ziel a = b an, und das Ziel wird zu f a = f b",
+      "hints": [
+        "Diesmal wird hf auf das Ziel angewendet. Um a = b zu zeigen, reicht es, f a = f b zu zeigen, weil f injektiv ist.",
+        "Lege hf auf apply und wende es auf das Ziel an; das Ziel wird zu f a = f b. Schreibe f a mit h zu c um und dann f b mit h2, bis beide Seiten passen.",
+        "apply hf, rw [h], rw [h2], rfl"
+      ]
+    },
+    "fn.6": {
+      "name": "Eine Funktion, die rückgängig macht",
+      "teaches": "g macht f rückgängig (g (f x) = x). Benutze die Annahme hg wie eine Umschreibekarte",
+      "hints": [
+        "Die Annahme hg sagt, dass g zurückbringt, was f geschickt hat. Sie endet in einer Gleichung, also kannst du mit ihr umschreiben. Hole aus f a = b die Gleichung g b = a.",
+        "Benutze h rückwärts, um das b im Ziel zu f a zu machen; das ergibt g (f a) = a. Schreibe die linke Seite mit hg zu a um, dann bist du fertig.",
+        "rw [← h], rw [hg], rfl"
+      ]
+    },
+    "fn.7": {
+      "name": "Rückgängig machbar heißt injektiv",
+      "teaches": "Eine Funktion, die man rückgängig machen kann, ist injektiv. Setze mit have ein Element in eine Annahme ein",
+      "hints": [
+        "Wenn g f rückgängig macht, ist f injektiv: Bei f a = f b ergibt das Rückgängigmachen beider Seiten mit g a = b. Beginne mit hg, in das a eingesetzt ist, also der Gleichung g (f a) = a.",
+        "Lege hg auf have und setze a ein, dann entsteht h2: g (f a) = a. Schreibe f a in h2 mit h zu f b um, dann g (f b) mit hg zu b, und h2 lautet b = a. Schreibe das b im Ziel mit h2 zu a um, dann bist du fertig.",
+        "have h2 := hg a, rw [h] at h2, rw [hg] at h2, rw [h2], rfl"
+      ]
+    },
+    "fn.8": {
+      "name": "Ein Wert von f",
+      "teaches": "Die neue Taktik use: Gib für ein Ziel \"es gibt ein x\" dieses x an",
+      "hints": [
+        "Das Ziel ∃ x, f x = b bedeutet \"es gibt ein x, das f auf b schickt\". Finde so ein x und gib es an. Die neue Taktik use macht das.",
+        "Die Annahme h sagt f a = b. Gib a mit use an, dann wird das Ziel zu f a = b.",
+        "use a, exact h"
+      ]
+    },
+    "fn.use2": {
+      "name": "Übung: Ein Wert der Verkettung",
+      "teaches": "Gib mit use an und bringe dann die übrige Gleichung zur Deckung",
+      "hints": [
+        "Finde ein Element, das auf g b geht, wenn es erst von f und dann von g geschickt wird. Die Annahme h ist der Hinweis.",
+        "Gib a mit use an, dann wird das Ziel zu g (f a) = g b. Schreibe f a mit h zu b um, dann sind beide Seiten gleich.",
+        "use a, rw [h], rfl"
+      ]
+    },
+    "fn.9": {
+      "name": "Surjektiv",
+      "teaches": "Surjektiv: Jedes Element ist ein Wert von f. Hole dieses x mit der neuen Taktik obtain heraus",
+      "hints": [
+        "Die Annahme hf sagt, dass es zu jedem y ein x mit f x = y gibt. Das bedeutet, jedes Element ist ein Wert von f; so eine Funktion heißt surjektiv. Setze b in hf ein und erhalte \"es gibt ein x mit f x = b\"; die neue Taktik obtain holt dieses x heraus.",
+        "Lege hf auf have und setze b ein, dann entsteht h: ∃ x, f x = b. Hole mit obtain das Element c und hc: f c = b aus h heraus. Gib c mit use an und schreibe mit hc um, dann bist du fertig.",
+        "have h := hf b, obtain h, use c, rw [hc], rfl"
+      ]
+    },
+    "fn.obtain2": {
+      "name": "Übung: Zweimal zurückgehen",
+      "teaches": "Benutze die Surjektivitätsannahme zweimal. Hole aus dem Herausgeholten noch eins heraus",
+      "hints": [
+        "Wenn f surjektiv ist, ist auch f zweimal angewendet surjektiv. Hole ein Element heraus, das auf a geht, und dann eines, das auf dieses Element geht.",
+        "Setze a mit have in hf ein und benutze obtain, dann hast du c und hc: f c = a. Setze c mit have noch einmal in hf ein und benutze obtain, dann hast du d und hd: f d = c. Gib d mit use an, schreibe mit hd um und gib dann hc ab.",
+        "have h := hf a, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.10": {
+      "name": "Von rechts rückgängig heißt surjektiv",
+      "teaches": "Wenn f (g y) = y gilt, ist f surjektiv. Das anzugebende Element ist g y",
+      "hints": [
+        "Diesmal macht f g rückgängig (f (g y) = y). Dann ist f surjektiv. Das Ziel beginnt mit \"für alle y\", also nimm zuerst y mit intro an und finde dann ein Element, das f auf y schickt.",
+        "Nimm y mit intro an, dann ist das Ziel ∃ x, f x = y. Gib g y mit use an, und das Ziel wird zu f (g y) = y; schreibe mit hg um, dann bist du fertig.",
+        "intro, use g y, rw [hg], rfl"
+      ]
+    },
+    "fn.11": {
+      "name": "Injektiv nach injektiv",
+      "teaches": "Die Verkettung injektiver Funktionen ist injektiv. Ziehe zuerst die äußere Funktion ab",
+      "hints": [
+        "Wenn f und g beide injektiv sind, ist auch das Nacheinanderschicken injektiv. Nimm x, y und die Annahme des Ziels mit intro an und ziehe dann zuerst das äußere g ab.",
+        "Benutze intro dreimal, dann hast du h: g (f x) = g (f y). Wende hg auf h an und erhalte f x = f y, dann hf und erhalte x = y.",
+        "intro, intro, intro, apply hg at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.12": {
+      "name": "Surjektiv nach surjektiv",
+      "teaches": "Die Verkettung surjektiver Funktionen ist surjektiv. Gehe zuerst durch die äußere Funktion zurück",
+      "hints": [
+        "Wenn f und g beide surjektiv sind, ist auch das Nacheinanderschicken surjektiv. Nachdem du y angenommen hast, hole zuerst ein Element heraus, das g auf y schickt, und dann eines, das f auf dieses Element schickt.",
+        "Nimm y mit intro an, setze y mit have in hg ein und benutze obtain, dann hast du c und hc: g c = y. Setze c mit have in hf ein und benutze obtain, dann hast du d und hd: f d = c. Gib d mit use an, schreibe mit hd um und gib dann hc ab.",
+        "intro, have h := hg y, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.13": {
+      "name": "Wenn die Verkettung injektiv ist",
+      "teaches": "Ist eine Verkettung injektiv, dann ist die zuerst angewendete Funktion injektiv",
+      "hints": [
+        "Wenn f gefolgt von g injektiv ist, dann ist f injektiv: Hat f zwei Elemente auf dieselbe Stelle geschickt, landen sie auch nach g auf derselben Stelle. Wende die Annahme h auf das Ziel an, und g legt sich um das Ziel.",
+        "Benutze intro dreimal, dann hast du h2: f x = f y, und das Ziel ist x = y. Wende h auf das Ziel an, und es wird zu g (f x) = g (f y); schreibe mit h2 um, dann sind beide Seiten gleich.",
+        "intro, intro, intro, apply h, rw [h2], rfl"
+      ]
+    },
+    "fn.14": {
+      "name": "Wenn die Verkettung surjektiv ist",
+      "teaches": "Ist eine Verkettung surjektiv, dann ist die zuletzt angewendete Funktion surjektiv. Das anzugebende Element ist f c",
+      "hints": [
+        "Wenn f gefolgt von g surjektiv ist, dann ist g surjektiv. Zu einem c mit g (f c) = y finde ein Element, das g auf y schickt.",
+        "Nimm y mit intro an, setze y mit have in h ein und benutze obtain, dann hast du c und hc: g (f c) = y. Gib f c mit use an, und das Ziel ist dasselbe wie hc.",
+        "intro, have h2 := h y, obtain h2, use f c, exact hc"
+      ]
+    },
+    "fn.15": {
+      "name": "Zweimal ist wie einmal",
+      "teaches": "Wenn f (f x) = f x gilt und f injektiv ist, bewegt f nichts",
+      "hints": [
+        "Die Annahme h sagt, dass f zweimal anwenden dasselbe ist wie einmal. Ist f außerdem injektiv, dann gilt f x = x. Bringe das Ziel in eine Form mit f um beide Seiten.",
+        "Nimm x mit intro an und wende hf auf das Ziel an; das Ziel wird zu f (f x) = f x. Schreibe mit h um, dann sind beide Seiten gleich.",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.16": {
+      "name": "Boss: Eine Funktion mit Partner",
+      "teaches": "Eine Funktion, die sich von beiden Seiten rückgängig machen lässt, ist injektiv und surjektiv",
+      "hints": [
+        "g macht f rückgängig (h1) und f macht g rückgängig (h2). So ein f ist injektiv und surjektiv zugleich. Das Ziel ist ein \"und\", also teile es mit constructor in zwei. Die erste Hälfte ist die Arbeit von Level 8, die zweite die von Level 13.",
+        "Nach constructor benutze beim ersten Ziel intro dreimal, um x, y und h: f x = f y anzunehmen, setze dann x mit have in h1 ein und löse es wie Level 8. Beim zweiten Ziel nimm y mit intro an, gib g y mit use an und schreibe dann mit h2 um.",
+        "constructor, intro, intro, intro, have h3 := h1 x, rw [h] at h3, rw [h1] at h3, rw [h3], rfl, intro, use g y, rw [h2], rfl"
+      ]
+    },
+    "fn.c1": {
+      "name": "Herausforderung: Partner auf einer Seite, Partner auf beiden",
+      "teaches": "Wenn f injektiv ist und f (g y) = y gilt, dann gilt g (f x) = x",
+      "hints": [
+        "f macht g rückgängig. Ist f außerdem injektiv, dann macht auch g f rückgängig. Bringe das Ziel in eine Form mit f um beide Seiten.",
+        "Nimm x mit intro an und wende hf auf das Ziel an; das Ziel wird zu f (g (f x)) = f x. Schreibe mit h um, dann sind beide Seiten gleich.",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.c2": {
+      "name": "Herausforderung: Surjektiv und zweimal ist einmal",
+      "teaches": "Wenn f (f x) = f x gilt und f surjektiv ist, bewegt f nichts",
+      "hints": [
+        "Level 18 hatte Injektivität, dieses hat Surjektivität. Benutze, dass y ein Wert von f ist, um das y im Ziel in der Form f c zu schreiben.",
+        "Nimm y mit intro an, setze y mit have in hf ein und benutze obtain, dann hast du c und hc: f c = y. Benutze hc rückwärts, um das y im Ziel zu f c zu machen; das ergibt f (f c) = f c. Schreibe mit h um, dann sind beide Seiten gleich.",
+        "intro, have h2 := hf y, obtain h2, rw [← hc], rw [h], rfl"
+      ]
+    },
+    "fn.c3": {
+      "name": "Herausforderung: Vorne surjektiv, hinten injektiv",
+      "teaches": "Ist eine Verkettung injektiv und die zuerst angewendete Funktion surjektiv, dann ist die zuletzt angewendete injektiv",
+      "hints": [
+        "Wenn f gefolgt von g injektiv ist und f surjektiv ist, dann ist g injektiv. Zwei Elemente a, b mit g a = g b sind beide Werte von f, also lassen sie sich in den Formen f c und f d schreiben.",
+        "Benutze intro dreimal, um x, y und h2: g x = g y anzunehmen. Hole mit have und obtain c, hc: f c = x und d, hd: f d = y aus hf heraus. Benutze hc und hd rückwärts, um h2 zu g (f c) = g (f d) zu machen, dann wende h darauf an und erhalte c = d. Schreibe das x und das y im Ziel genauso um und bringe sie dann mit h2 zur Deckung.",
+        "intro, intro, intro, have h3 := hf x, obtain h3, have h3 := hf y, obtain h3, rw [← hc] at h2, rw [← hd] at h2, apply h at h2, rw [← hc], rw [← hd], rw [h2], rfl"
+      ]
+    },
+    "fn.c4": {
+      "name": "Herausforderung: Cantors Diagonale",
+      "teaches": "Ordne jedem Element eine Menge zu, und es bleibt trotzdem eine Menge übrig (Satz von Cantor)",
+      "hints": [
+        "F ordnet jedem Element x eine Menge F x zu. D ist die Menge der \"Elemente, die nicht in der ihnen zugeordneten Menge liegen\" (Annahme hD). Dieses D kann keinem Element zugeordnet sein. Wäre D dem Element c zugeordnet (Annahme hc), führt die Frage, ob c in D liegt, zu einem Widerspruch.",
+        "Setze c mit have in hD ein, dann entsteht h: c ∈ D ↔ ¬c ∈ F c. Benutze hc rückwärts, um das D in h zu F c zu machen, und teile dann mit cases: h sagt \"wenn c ∈ F c, dann nicht c ∈ F c\", und h2 ist die andere Richtung. Wende h auf das Ziel False an, dann bleibt, c ∈ F c zweimal zu zeigen. Wende jedes Mal h2 an und führe dann die mit intro angenommene Annahme mit h zum Widerspruch.",
+        "have h := hD c, rw [← hc] at h, cases h, apply h, apply h2, intro, apply h, exact h3, exact h3, apply h2, intro, apply h, exact h3, exact h3"
       ]
     }
   },

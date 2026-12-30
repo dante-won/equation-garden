@@ -88,6 +88,9 @@
     },
     "np1": {
       "name": "自然数+"
+    },
+    "fn": {
+      "name": "函数"
     }
   },
   "stages": {
@@ -4751,6 +4754,213 @@
         "两个数的算术平均不小于几何平均。平方后用自然数的式子写出来，就是 2 * (a * b) ≤ a * a + b * b。不知道 a 和 b 哪个大，所以分成两种情况。把较大的写成 较小的 + c，右边就比左边正好多 c * c。",
         "用 have 取出 le_total a b，再用 cases 分开。在每个分支里用 obtain 取出 c，把较大的数换掉，用 use 给出 c * c，剩下一个等式。用 mul_comm 和 mul_two 把两倍化成两个相同的数之和，用 add_mul 和 mul_add 全部展开，然后对齐相加的顺序。如果先在温室里把“(a + c) * (a + c) 的展开式”做成定理，证明会短很多。",
         "have h := le_total a b, cases h, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [mul_add], rw [mul_comm c a], rw [add_assoc], rw [add_assoc], rw [add_left_comm (a * c) (a * a + a * c) (c * c)], rfl, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [add_mul], rw [add_mul], rw [mul_comm b c], rw [add_right_comm (b * b + c * b) (c * b + c * c) (b * b)], rw [← add_assoc], rw [add_assoc], rfl"
+      ]
+    },
+    "fn.1": {
+      "name": "放入相同的东西",
+      "teaches": "新字母 f：把元素送到元素的函数。放入相同的东西，得到相同的东西",
+      "hints": [
+        "出现了新字母 f。f 是函数。放入元素 a，就得到元素 f a，这叫作“f 把 a 送到 f a”。f 是什么函数并没有确定。知道的只有假设 h：a 和 b 相等。",
+        "用 h 把目标里的 a 换成 b，两边就都是 f b 了。",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.2": {
+      "name": "接着送",
+      "teaches": "连用两个函数。g (f a) 是先用 f 送 a，再用 g 送",
+      "hints": [
+        "又多了一个函数。g (f a) 是先用 f 送 a，再把结果用 g 送一次。这叫作 f 和 g 的复合。如果 f 把 a 和 b 送到了同一处，接上 g 以后也还是去同一处。",
+        "用 h 把目标里的 f a 换成 f b，两边就一样了。",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.3": {
+      "name": "单射",
+      "teaches": "单射：去了同一处的两个是同一个元素。把假设 hf 像箭头卡一样用",
+      "hints": [
+        "假设 hf 说的是：对所有 x、y，“f x 和 f y 相等，x 和 y 就相等”。意思是不会把不同的两个送到同一处，这样的函数叫作单射。hf 可以像箭头卡一样使用。",
+        "把 hf 放到 apply 上用在 h 上，h 就变成 a = b 了。直接交出去就行。",
+        "apply hf at h, exact h"
+      ]
+    },
+    "fn.inj2": {
+      "name": "练习：剥两层",
+      "teaches": "把单射假设用两次",
+      "hints": [
+        "f 作用两次的结果相等。单射假设 hf 能剥掉一层 f。",
+        "把 hf 用在 h 上，h 变成 f a = f b；再用一次，就变成 a = b 了。",
+        "apply hf at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.4": {
+      "name": "不同的去不同的地方",
+      "teaches": "把单射反过来读：不同的两个去不同的地方",
+      "hints": [
+        "如果 f 是单射，a 和 b 不同，那么 f a 和 f b 也不同。目标 f a ≠ f b 是“f a = f b 就矛盾”这个箭头，所以可以用 intro 接收。",
+        "用 intro 接收 h2: f a = f b，目标就是 False。把 hf 用在 h2 上得到 a = b，再把 h 用上去就成了 False。",
+        "intro, apply hf at h2, apply h at h2, exact h2"
+      ]
+    },
+    "fn.5": {
+      "name": "把单射用在目标上",
+      "teaches": "把单射假设用在目标 a = b 上，目标就变成 f a = f b",
+      "hints": [
+        "这次把 hf 用在目标上。要证明 a = b，因为 f 是单射，只要证明 f a = f b 就够了。",
+        "把 hf 放到 apply 上用在目标上，目标变成 f a = f b。用 h 把 f a 换成 c，再用 h2 把 f b 也换成 c，对齐两边。",
+        "apply hf, rw [h], rw [h2], rfl"
+      ]
+    },
+    "fn.6": {
+      "name": "送回去的函数",
+      "teaches": "g 把 f 送回去 (g (f x) = x)。把假设 hg 像改写卡一样用",
+      "hints": [
+        "假设 hg 说的是：f 送出去的东西，g 会送回原处。它以等式结尾，所以可以用来改写。从 f a = b 得出 g b = a 吧。",
+        "反向使用 h，把目标里的 b 换成 f a，就得到 g (f a) = a。用 hg 把左边换成 a 就完成了。",
+        "rw [← h], rw [hg], rfl"
+      ]
+    },
+    "fn.7": {
+      "name": "能送回去就是单射",
+      "teaches": "有能送回去的函数就是单射。用 have 往假设里放入元素",
+      "hints": [
+        "如果 g 把 f 送回去，f 就是单射。因为 f a = f b 时，两边都用 g 送回去就得到 a = b。从 hg 放入 a 得到的等式 g (f a) = a 开始吧。",
+        "把 hg 放到 have 上并放入 a，得到 h2: g (f a) = a。用 h 把 h2 里的 f a 换成 f b，再用 hg 把 g (f b) 换成 b，h2 就是 b = a。用 h2 把目标里的 b 换成 a 就完成了。",
+        "have h2 := hg a, rw [h] at h2, rw [hg] at h2, rw [h2], rfl"
+      ]
+    },
+    "fn.8": {
+      "name": "f 的值",
+      "teaches": "新策略 use：对“存在某个 x”的目标，给出那个 x",
+      "hints": [
+        "目标 ∃ x, f x = b 的意思是“存在被 f 送到 b 的 x”。自己找出这样的 x 并给出就行。新策略 use 做的就是这件事。",
+        "假设 h 说 f a = b。用 use 给出 a，目标就变成 f a = b 了。",
+        "use a, exact h"
+      ]
+    },
+    "fn.use2": {
+      "name": "练习：接着送的值",
+      "teaches": "用 use 给出之后，把剩下的等式对齐",
+      "hints": [
+        "找出先用 f 送、再用 g 送以后变成 g b 的元素。假设 h 是线索。",
+        "用 use 给出 a，目标变成 g (f a) = g b。用 h 把 f a 换成 b，两边就一样了。",
+        "use a, rw [h], rfl"
+      ]
+    },
+    "fn.9": {
+      "name": "满射",
+      "teaches": "满射：每个元素都是 f 的值。用新策略 obtain 取出那个 x",
+      "hints": [
+        "假设 hf 说的是：无论取哪个 y，都有满足 f x = y 的 x。意思是每个元素都是 f 的值，这样的函数叫作满射。往 hf 里放入 b，就得到“存在满足 f x = b 的 x”，新策略 obtain 会把这个 x 取出来。",
+        "把 hf 放到 have 上并放入 b，得到 h: ∃ x, f x = b。用 obtain 从 h 里取出元素 c 和 hc: f c = b。用 use 给出 c，再用 hc 替换就完成了。",
+        "have h := hf b, obtain h, use c, rw [hc], rfl"
+      ]
+    },
+    "fn.obtain2": {
+      "name": "练习：往回走两次",
+      "teaches": "把满射假设用两次。从取出的元素里再取一次",
+      "hints": [
+        "如果 f 是满射，f 作用两次也是满射。先取出去往 a 的元素，再取出去往那个元素的元素。",
+        "用 have 往 hf 里放入 a 并 obtain，得到 c 和 hc: f c = a。再用 have 往 hf 里放入 c 并 obtain，得到 d 和 hd: f d = c。用 use 给出 d，用 hd 替换，然后交出 hc 就行。",
+        "have h := hf a, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.10": {
+      "name": "从右边送回去就是满射",
+      "teaches": "如果 f (g y) = y，f 就是满射。要给出的元素是 g y",
+      "hints": [
+        "这次是 f 把 g 送回去 (f (g y) = y)。这样 f 就是满射。目标以“对所有 y”开头，所以先用 intro 接收 y，再找出被 f 送到 y 的元素。",
+        "用 intro 接收 y，目标是 ∃ x, f x = y。用 use 给出 g y，目标变成 f (g y) = y，用 hg 替换就完成了。",
+        "intro, use g y, rw [hg], rfl"
+      ]
+    },
+    "fn.11": {
+      "name": "单射接单射",
+      "teaches": "单射的复合是单射。从外层的函数开始依次剥掉",
+      "hints": [
+        "如果 f 和 g 都是单射，接着送也是单射。用 intro 接收目标里的 x、y 和假设，然后从外层的 g 开始剥。",
+        "intro 三次，得到 h: g (f x) = g (f y)。把 hg 用在 h 上得到 f x = f y，再用 hf 就得到 x = y 了。",
+        "intro, intro, intro, apply hg at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.12": {
+      "name": "满射接满射",
+      "teaches": "满射的复合是满射。从外层的函数开始往回走",
+      "hints": [
+        "如果 f 和 g 都是满射，接着送也是满射。接收 y 以后，先取出被 g 送到 y 的元素，再取出被 f 送到那个元素的元素。",
+        "用 intro 接收 y，用 have 往 hg 里放入 y 并 obtain，得到 c 和 hc: g c = y。再用 have 往 hf 里放入 c 并 obtain，得到 d 和 hd: f d = c。用 use 给出 d，用 hd 替换，然后交出 hc 就行。",
+        "intro, have h := hg y, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.13": {
+      "name": "如果复合是单射",
+      "teaches": "复合是单射，先送的函数就是单射",
+      "hints": [
+        "如果 f 之后接 g 是单射，f 也是单射。因为 f 把两个送到同一处的话，接上 g 也还是去同一处。把假设 h 用在目标上，目标就被套上了 g。",
+        "intro 三次，得到 h2: f x = f y，目标是 x = y。把 h 用在目标上，目标变成 g (f x) = g (f y)；用 h2 替换，两边就一样了。",
+        "intro, intro, intro, apply h, rw [h2], rfl"
+      ]
+    },
+    "fn.14": {
+      "name": "如果复合是满射",
+      "teaches": "复合是满射，后送的函数就是满射。要给出的元素是 f c",
+      "hints": [
+        "如果 f 之后接 g 是满射，g 也是满射。既然有满足 g (f c) = y 的 c，就找出被 g 送到 y 的元素吧。",
+        "用 intro 接收 y，用 have 往 h 里放入 y 并 obtain，得到 c 和 hc: g (f c) = y。用 use 给出 f c，目标就和 hc 一样了。",
+        "intro, have h2 := h y, obtain h2, use f c, exact hc"
+      ]
+    },
+    "fn.15": {
+      "name": "做两次也一样",
+      "teaches": "如果 f (f x) = f x 且 f 是单射，f 就什么都不移动",
+      "hints": [
+        "假设 h 说的是：f 作用两次和作用一次一样。再加上 f 是单射，就有 f x = x。把目标变成两边都套着 f 的样子。",
+        "用 intro 接收 x，把 hf 用在目标上，目标变成 f (f x) = f x。用 h 替换，两边就一样了。",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.16": {
+      "name": "首领：有搭档的函数",
+      "teaches": "两边都能送回去的函数既是单射又是满射",
+      "hints": [
+        "g 把 f 送回去 (h1)，f 也把 g 送回去 (h2)。这样的 f 既是单射又是满射。目标是“并且”，所以用 constructor 分成两个。前一半和第 8 关、后一半和第 13 关是同样的工作。",
+        "用 constructor 分开后，第一个目标 intro 三次接收 x、y、h: f x = f y，再用 have 往 h1 里放入 x，像第 8 关那样解。第二个目标用 intro 接收 y，用 use 给出 g y，再用 h2 替换。",
+        "constructor, intro, intro, intro, have h3 := h1 x, rw [h] at h3, rw [h1] at h3, rw [h3], rfl, intro, use g y, rw [h2], rfl"
+      ]
+    },
+    "fn.c1": {
+      "name": "挑战：一边的搭档就是两边的搭档",
+      "teaches": "如果 f 是单射且 f (g y) = y，那么 g (f x) = x",
+      "hints": [
+        "f 把 g 送回去。再加上 f 是单射，g 也把 f 送回去。把目标变成两边都套着 f 的样子。",
+        "用 intro 接收 x，把 hf 用在目标上，目标变成 f (g (f x)) = f x。用 h 替换，两边就一样了。",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.c2": {
+      "name": "挑战：做两次也一样的满射",
+      "teaches": "如果 f (f x) = f x 且 f 是满射，f 就什么都不移动",
+      "hints": [
+        "第 18 关是单射，这次是满射。利用 y 是 f 的值这一点，把目标里的 y 换成 f c 的样子。",
+        "用 intro 接收 y，用 have 往 hf 里放入 y 并 obtain，得到 c 和 hc: f c = y。反向使用 hc，把目标里的 y 换成 f c，得到 f (f c) = f c；用 h 替换，两边就一样了。",
+        "intro, have h2 := hf y, obtain h2, rw [← hc], rw [h], rfl"
+      ]
+    },
+    "fn.c3": {
+      "name": "挑战：前面是满射，后面就是单射",
+      "teaches": "复合是单射，先送的函数是满射，那么后送的函数是单射",
+      "hints": [
+        "如果 f 之后接 g 是单射，并且 f 是满射，那么 g 也是单射。满足 g a = g b 的两个元素 a、b 都是 f 的值，所以可以改写成 f c 和 f d 的样子。",
+        "intro 三次接收 x、y、h2: g x = g y。用 have 和 obtain 从 hf 里取出 c、hc: f c = x 和 d、hd: f d = y。反向使用 hc 和 hd，把 h2 变成 g (f c) = g (f d)，再把 h 用上去得到 c = d。目标里的 x 和 y 也同样替换，然后用 h2 对齐就完成了。",
+        "intro, intro, intro, have h3 := hf x, obtain h3, have h3 := hf y, obtain h3, rw [← hc] at h2, rw [← hd] at h2, apply h at h2, rw [← hc], rw [← hd], rw [h2], rfl"
+      ]
+    },
+    "fn.c4": {
+      "name": "挑战：康托尔的对角线",
+      "teaches": "给每个元素配一个集合，仍然有集合被漏掉（康托尔定理）",
+      "hints": [
+        "F 给每个元素 x 配上一个集合 F x。D 是“不在自己所配集合里的元素”组成的集合（假设 hD）。这个 D 不可能和任何元素配对。如果 D 是 c 所配的集合（假设 hc），考察 c 在不在 D 里就会出现矛盾。",
+        "用 have 往 hD 里放入 c，得到 h: c ∈ D ↔ ¬c ∈ F c。反向使用 hc，把 h 里的 D 换成 F c，再用 cases 拆开：h 是“c ∈ F c 则 c ∈ F c 不成立”，h2 是反方向。把 h 用在目标 False 上，剩下的是两次证明 c ∈ F c。每次都用 h2，再把 intro 接收到的假设用 h 引向矛盾。",
+        "have h := hD c, rw [← hc] at h, cases h, apply h, apply h2, intro, apply h, exact h3, exact h3, apply h2, intro, apply h, exact h3, exact h3"
       ]
     }
   },

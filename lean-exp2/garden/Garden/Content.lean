@@ -27,6 +27,7 @@ public import Garden.World.Or
 public import Garden.World.Not
 public import Garden.World.Em
 public import Garden.World.Set
+public import Garden.World.Function
 
 /-!
 # Garden.Content
@@ -60,7 +61,8 @@ def worlds : List WorldData :=
     List.cons World.suborder <| List.cons World.np1 <| List.cons World.group <| List.cons World.hom <|
     List.cons World.commute <| List.cons World.plus <| List.cons World.ring <|
     List.cons World.expand <| List.cons World.and <|
-    List.cons World.or <| List.cons World.not <| List.cons World.set <| List.cons World.em List.nil
+    List.cons World.or <| List.cons World.not <| List.cons World.set <| List.cons World.em <|
+    List.cons World.fn List.nil
 
 /-- The trees of the garden, in the order the map shows them. Every world names one of
 them in `tree`. A tree opens when one of its worlds does. -/

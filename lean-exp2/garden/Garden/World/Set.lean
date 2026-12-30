@@ -256,6 +256,7 @@ Stage "set.16" "보스: 나눠 주는 등식" boss par: 15
   hints: "앞 판에서 한쪽 부분집합을 보였습니다. 등식은 부분집합 둘이므로, subset_antisymm으로 나누면 한쪽은 카드 inter_union_sub로 끝나고 반대쪽만 남습니다."
          "subset_antisymm과 inter_union_sub를 차례로 목표에 대 주세요. 남은 목표에서 intro 두 번으로 x와 h를 받고 h를 가르면 두 갈래가 됩니다. 각 갈래에서 h를 다시 가르고 constructor로 나눠서 h를 내민 다음, 첫 갈래는 left, 둘째 갈래는 right를 골라서 h2를 내밀면 됩니다."
          "apply subset_antisymm, apply inter_union_sub, intro, intro, cases h, cases h, constructor, exact h, left, exact h2, cases h, constructor, exact h, right, exact h2"
+  unlocks: ["fn"]
   no_card
   theorem inter_union_eq (A B C : Set U) : A ∩ (B ∪ C) = A ∩ B ∪ A ∩ C := by
     apply subset_antisymm

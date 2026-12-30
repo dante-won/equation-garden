@@ -88,6 +88,9 @@
     },
     "np1": {
       "name": "Naturals+"
+    },
+    "fn": {
+      "name": "Functions"
     }
   },
   "stages": {
@@ -4751,6 +4754,213 @@
         "The arithmetic mean of two numbers is at least their geometric mean. Squared and written with natural numbers, that is 2 * (a * b) ≤ a * a + b * b. You don't know which of a and b is larger, so split into two cases. Write the larger as the smaller + c and the right side exceeds the left by exactly c * c.",
         "Take out le_total a b with have and split with cases. In each branch take out c with obtain, rewrite the larger number, and provide c * c with use: an equation is left. Turn the doubling into a sum of two copies with mul_comm and mul_two, expand everything with add_mul and mul_add, then line up the order of adding. If you first make \"(a + c) * (a + c) expanded\" as a theorem in the greenhouse, the proof gets much shorter.",
         "have h := le_total a b, cases h, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [mul_add], rw [mul_comm c a], rw [add_assoc], rw [add_assoc], rw [add_left_comm (a * c) (a * a + a * c) (c * c)], rfl, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [add_mul], rw [add_mul], rw [mul_comm b c], rw [add_right_comm (b * b + c * b) (c * b + c * c) (b * b)], rw [← add_assoc], rw [add_assoc], rfl"
+      ]
+    },
+    "fn.1": {
+      "name": "Same in, same out",
+      "teaches": "The new letter f: a function that sends elements to elements. Put the same thing in and the same thing comes out",
+      "hints": [
+        "A new letter f has appeared. f is a function. Put in an element a and the element f a comes out; we say \"f sends a to f a\". Which function f is has not been fixed. All that is known is the hypothesis h, that a and b are equal.",
+        "Rewrite the a in the goal to b with h, and both sides are f b.",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.2": {
+      "name": "One after another",
+      "teaches": "Use two functions in a row. g (f a) is a sent by f and then by g",
+      "hints": [
+        "There is one more function. g (f a) is a sent first by f, and the result sent again by g. This is called the composition of f and g. If f sent a and b to the same place, they still go to the same place after g.",
+        "Rewrite f a in the goal to f b with h, and both sides are identical.",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.3": {
+      "name": "Injective",
+      "teaches": "Injective: two that went to the same place are the same element. Use the hypothesis hf like an arrow card",
+      "hints": [
+        "The hypothesis hf says that \"if f x and f y are equal, then x and y are equal\" holds for all x and y. It means f never sends two different elements to the same place; such a function is called injective. hf can be used like an arrow card.",
+        "Put hf on apply and use it on h, and h becomes a = b. Hand it over as it is.",
+        "apply hf at h, exact h"
+      ]
+    },
+    "fn.inj2": {
+      "name": "Practice: Peel two layers",
+      "teaches": "Use the injectivity hypothesis twice",
+      "hints": [
+        "f applied twice gives equal results. The injectivity hypothesis hf peels off one layer of f.",
+        "Use hf on h and h becomes f a = f b; use it once more and h becomes a = b.",
+        "apply hf at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.4": {
+      "name": "Different in, different out",
+      "teaches": "Read injectivity the other way: two different elements go to different places",
+      "hints": [
+        "If f is injective and a and b are different, then f a and f b are different. The goal f a ≠ f b is the arrow \"f a = f b leads to a contradiction\", so intro can take it.",
+        "Take h2: f a = f b with intro and the goal is False. Use hf on h2 to get a = b, then use h on it to get False.",
+        "intro, apply hf at h2, apply h at h2, exact h2"
+      ]
+    },
+    "fn.5": {
+      "name": "Injectivity on the goal",
+      "teaches": "Use the injectivity hypothesis on the goal a = b and the goal becomes f a = f b",
+      "hints": [
+        "This time hf is used on the goal. To show a = b it is enough to show f a = f b, because f is injective.",
+        "Put hf on apply and use it on the goal; the goal becomes f a = f b. Rewrite f a to c with h, then rewrite f b with h2 to match.",
+        "apply hf, rw [h], rw [h2], rfl"
+      ]
+    },
+    "fn.6": {
+      "name": "A function that undoes",
+      "teaches": "g undoes f (g (f x) = x). Use the hypothesis hg like a rewrite card",
+      "hints": [
+        "The hypothesis hg says that g brings back what f sent. It ends in an equation, so it can be used for rewriting. From f a = b, get g b = a.",
+        "Use h backwards to turn the b in the goal into f a, giving g (f a) = a. Rewrite the left side to a with hg and the proof is done.",
+        "rw [← h], rw [hg], rfl"
+      ]
+    },
+    "fn.7": {
+      "name": "Undoable means injective",
+      "teaches": "A function that can be undone is injective. Use have to put an element into a hypothesis",
+      "hints": [
+        "If g undoes f, then f is injective: when f a = f b, undoing both sides with g gives a = b. Start from hg with a put in, the equation g (f a) = a.",
+        "Put hg on have and put a in to get h2: g (f a) = a. Rewrite f a in h2 to f b with h, then rewrite g (f b) to b with hg, and h2 reads b = a. Rewrite the b in the goal to a with h2 and the proof is done.",
+        "have h2 := hg a, rw [h] at h2, rw [hg] at h2, rw [h2], rfl"
+      ]
+    },
+    "fn.8": {
+      "name": "A value of f",
+      "teaches": "The new tactic use: for a goal \"there is an x\", provide that x",
+      "hints": [
+        "The goal ∃ x, f x = b means \"there is an x that f sends to b\". Find such an x and provide it. The new tactic use does that.",
+        "The hypothesis h says f a = b. Provide a with use and the goal becomes f a = b.",
+        "use a, exact h"
+      ]
+    },
+    "fn.use2": {
+      "name": "Practice: A value of the composition",
+      "teaches": "Provide with use, then match the equation that remains",
+      "hints": [
+        "Find an element that goes to g b when sent by f and then by g. The hypothesis h is the clue.",
+        "Provide a with use and the goal becomes g (f a) = g b. Rewrite f a to b with h, and both sides are identical.",
+        "use a, rw [h], rfl"
+      ]
+    },
+    "fn.9": {
+      "name": "Surjective",
+      "teaches": "Surjective: every element is a value of f. Take that x out with the new tactic obtain",
+      "hints": [
+        "The hypothesis hf says that for any y there is an x with f x = y. It means every element is a value of f; such a function is called surjective. Put b into hf to get \"there is an x with f x = b\", and the new tactic obtain takes that x out.",
+        "Put hf on have and put b in to get h: ∃ x, f x = b. Take the element c and hc: f c = b out of h with obtain. Provide c with use and rewrite with hc, and the proof is done.",
+        "have h := hf b, obtain h, use c, rw [hc], rfl"
+      ]
+    },
+    "fn.obtain2": {
+      "name": "Practice: Go back twice",
+      "teaches": "Use the surjectivity hypothesis twice. Take one more out of what was taken out",
+      "hints": [
+        "If f is surjective, then f applied twice is surjective too. Take out an element that goes to a, then take out an element that goes to that one.",
+        "Put a into hf with have and use obtain to get c and hc: f c = a. Put c into hf with have again and use obtain to get d and hd: f d = c. Provide d with use, rewrite with hd, then hand over hc.",
+        "have h := hf a, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.10": {
+      "name": "Undone from the right is surjective",
+      "teaches": "If f (g y) = y, then f is surjective. The element to provide is g y",
+      "hints": [
+        "This time f undoes g (f (g y) = y). Then f is surjective. The goal starts with \"for all y\", so take y with intro first, then find an element that f sends to y.",
+        "Take y with intro and the goal is ∃ x, f x = y. Provide g y with use and the goal becomes f (g y) = y; rewrite with hg and the proof is done.",
+        "intro, use g y, rw [hg], rfl"
+      ]
+    },
+    "fn.11": {
+      "name": "Injective after injective",
+      "teaches": "The composition of injective functions is injective. Peel the outer function first",
+      "hints": [
+        "If f and g are both injective, then sending by one after the other is injective too. Take x, y and the hypothesis of the goal with intro, then peel off the outer g first.",
+        "Use intro three times to get h: g (f x) = g (f y). Use hg on h to get f x = f y, then hf to get x = y.",
+        "intro, intro, intro, apply hg at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.12": {
+      "name": "Surjective after surjective",
+      "teaches": "The composition of surjective functions is surjective. Go back through the outer function first",
+      "hints": [
+        "If f and g are both surjective, then sending by one after the other is surjective too. After taking y, first take out an element that g sends to y, then take out one that f sends to that element.",
+        "Take y with intro, put y into hg with have and use obtain to get c and hc: g c = y. Put c into hf with have and use obtain to get d and hd: f d = c. Provide d with use, rewrite with hd, then hand over hc.",
+        "intro, have h := hg y, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.13": {
+      "name": "If the composition is injective",
+      "teaches": "If a composition is injective, the function applied first is injective",
+      "hints": [
+        "If f followed by g is injective, then f is injective: if f sent two elements to the same place, they still go to the same place after g. Use the hypothesis h on the goal and g is wrapped around the goal.",
+        "Use intro three times to get h2: f x = f y, and the goal is x = y. Use h on the goal and it becomes g (f x) = g (f y); rewrite with h2 and both sides are identical.",
+        "intro, intro, intro, apply h, rw [h2], rfl"
+      ]
+    },
+    "fn.14": {
+      "name": "If the composition is surjective",
+      "teaches": "If a composition is surjective, the function applied last is surjective. The element to provide is f c",
+      "hints": [
+        "If f followed by g is surjective, then g is surjective. Given a c with g (f c) = y, find an element that g sends to y.",
+        "Take y with intro, put y into h with have and use obtain to get c and hc: g (f c) = y. Provide f c with use and the goal is the same as hc.",
+        "intro, have h2 := h y, obtain h2, use f c, exact hc"
+      ]
+    },
+    "fn.15": {
+      "name": "Twice is the same as once",
+      "teaches": "If f (f x) = f x and f is injective, then f moves nothing",
+      "hints": [
+        "The hypothesis h says that applying f twice is the same as applying it once. If f is also injective, then f x = x. Make the goal into one with f around both sides.",
+        "Take x with intro and use hf on the goal; the goal becomes f (f x) = f x. Rewrite with h and both sides are identical.",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.16": {
+      "name": "Boss: A function with a partner",
+      "teaches": "A function that can be undone from both sides is injective and surjective",
+      "hints": [
+        "g undoes f (h1) and f undoes g (h2). Such an f is both injective and surjective. The goal is an \"and\", so split it in two with constructor. The first half is the work of level 8, the second that of level 13.",
+        "After constructor, for the first goal use intro three times to take x, y and h: f x = f y, then put x into h1 with have and finish as in level 8. For the second goal take y with intro, provide g y with use, then rewrite with h2.",
+        "constructor, intro, intro, intro, have h3 := h1 x, rw [h] at h3, rw [h1] at h3, rw [h3], rfl, intro, use g y, rw [h2], rfl"
+      ]
+    },
+    "fn.c1": {
+      "name": "Challenge: One-sided partner, two-sided partner",
+      "teaches": "If f is injective and f (g y) = y, then g (f x) = x",
+      "hints": [
+        "f undoes g. If f is also injective, then g undoes f as well. Make the goal into one with f around both sides.",
+        "Take x with intro and use hf on the goal; the goal becomes f (g (f x)) = f x. Rewrite with h and both sides are identical.",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.c2": {
+      "name": "Challenge: Surjective and twice is once",
+      "teaches": "If f (f x) = f x and f is surjective, then f moves nothing",
+      "hints": [
+        "Level 18 had injectivity; this one has surjectivity. Use the fact that y is a value of f to write the y in the goal in the form f c.",
+        "Take y with intro, put y into hf with have and use obtain to get c and hc: f c = y. Use hc backwards to turn the y in the goal into f c, giving f (f c) = f c; rewrite with h and both sides are identical.",
+        "intro, have h2 := hf y, obtain h2, rw [← hc], rw [h], rfl"
+      ]
+    },
+    "fn.c3": {
+      "name": "Challenge: Surjective first, injective last",
+      "teaches": "If a composition is injective and the function applied first is surjective, then the function applied last is injective",
+      "hints": [
+        "If f followed by g is injective and f is surjective, then g is injective. Two elements a, b with g a = g b are both values of f, so they can be written in the forms f c and f d.",
+        "Use intro three times to take x, y and h2: g x = g y. With have and obtain take c, hc: f c = x and d, hd: f d = y out of hf. Use hc and hd backwards to turn h2 into g (f c) = g (f d), then use h on it to get c = d. Rewrite the x and y in the goal the same way, then match with h2.",
+        "intro, intro, intro, have h3 := hf x, obtain h3, have h3 := hf y, obtain h3, rw [← hc] at h2, rw [← hd] at h2, apply h at h2, rw [← hc], rw [← hd], rw [h2], rfl"
+      ]
+    },
+    "fn.c4": {
+      "name": "Challenge: Cantor's diagonal",
+      "teaches": "Pair every element with a set, and some set is still left out (Cantor's theorem)",
+      "hints": [
+        "F pairs every element x with a set F x. D is the set of \"the elements that are not in the set they are paired with\" (hypothesis hD). This D cannot be the partner of any element. If D were the partner of c (hypothesis hc), asking whether c is in D leads to a contradiction.",
+        "Put c into hD with have to get h: c ∈ D ↔ ¬c ∈ F c. Use hc backwards to turn the D in h into F c, then split with cases: h says \"if c ∈ F c then not c ∈ F c\", and h2 is the other direction. Use h on the goal False and what remains is to show c ∈ F c twice. Each time use h2, then lead the hypothesis taken with intro to a contradiction with h.",
+        "have h := hD c, rw [← hc] at h, cases h, apply h, apply h2, intro, apply h, exact h3, exact h3, apply h2, intro, apply h, exact h3, exact h3"
       ]
     }
   },

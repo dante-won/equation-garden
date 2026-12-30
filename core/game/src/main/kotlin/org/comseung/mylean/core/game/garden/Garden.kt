@@ -452,7 +452,7 @@ object TreeLayout {
 
     /**
      * 논리 나무(docs/AND-DESIGN.md). 줄기를 따라 그리고, 또는, 아니다가 오르고 맨 위가 "참 아니면 거짓"이다.
-     * 집합은 또는에서 오른쪽으로 난 가지이고 아직 콘텐츠가 없다.
+     * 집합은 또는에서 오른쪽으로 난 가지이고, 함수는 그 가지에서 위로 자란다.
      */
     val LOGIC_PLANNED: List<Slot> get() = listOf(
         Slot("and", GameText["world.and"], 170f, 452f, emptyList()),
@@ -460,6 +460,8 @@ object TreeLayout {
         Slot("not", GameText["world.not"], 140f, 238f, listOf("or")),
         Slot("set", GameText["world.set"], 262f, 300f, listOf("or")),
         Slot("em", GameText["world.em"], 160f, 96f, listOf("not")),
+        // 함수는 집합에서 위로 자란다(자연수 나무의 소거 자리).
+        Slot("fn", GameText["world.fn"], 290f, 206f, listOf("set")),
     )
 
     val PLANNED: List<Slot> get() = listOf(

@@ -88,6 +88,9 @@
     },
     "np1": {
       "name": "Bilangan Asli+"
+    },
+    "fn": {
+      "name": "Fungsi"
     }
   },
   "stages": {
@@ -4751,6 +4754,213 @@
         "Rata-rata aritmetika dua bilangan tidak kurang dari rata-rata geometrinya. Jika dikuadratkan dan ditulis dengan bilangan asli, bentuknya 2 * (a * b) ≤ a * a + b * b. Kamu tidak tahu mana yang lebih besar antara a dan b, jadi belah menjadi dua kasus. Tulis yang lebih besar sebagai yang lebih kecil + c, maka ruas kanan melebihi ruas kiri tepat sebesar c * c.",
         "Keluarkan le_total a b dengan have dan belah dengan cases. Di tiap cabang, keluarkan c dengan obtain, tulis ulang bilangan yang lebih besar, lalu berikan c * c dengan use: tersisa satu persamaan. Ubah kelipatan dua menjadi jumlah dua salinan dengan mul_comm dan mul_two, jabarkan semuanya dengan add_mul dan mul_add, lalu samakan urutan penjumlahannya. Kalau kamu lebih dulu membuat teorema \"(a + c) * (a + c) yang dijabarkan\" di rumah kaca, buktinya jadi jauh lebih pendek.",
         "have h := le_total a b, cases h, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [mul_add], rw [mul_comm c a], rw [add_assoc], rw [add_assoc], rw [add_left_comm (a * c) (a * a + a * c) (c * c)], rfl, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [add_mul], rw [add_mul], rw [mul_comm b c], rw [add_right_comm (b * b + c * b) (c * b + c * c) (b * b)], rw [← add_assoc], rw [add_assoc], rfl"
+      ]
+    },
+    "fn.1": {
+      "name": "Masuk sama, keluar sama",
+      "teaches": "Huruf baru f: fungsi yang mengirim elemen ke elemen. Masuk sama, keluar sama",
+      "hints": [
+        "Muncul huruf baru, f. f adalah fungsi. Masukkan elemen a dan keluar elemen f a; kita katakan \"f mengirim a ke f a\". Fungsi apa f itu tidak ditentukan. Yang diketahui hanya hipotesis h: a dan b sama.",
+        "Tulis ulang a di tujuan jadi b dengan h, dan kedua sisi jadi f b.",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.2": {
+      "name": "Mengirim berturut-turut",
+      "teaches": "Pakai dua fungsi berturut-turut. g (f a) adalah a yang dikirim f lalu dikirim g",
+      "hints": [
+        "Ada satu fungsi lagi. g (f a) adalah a yang dikirim dulu oleh f, lalu hasilnya dikirim lagi oleh g. Ini disebut komposisi f dan g. Kalau f mengirim a dan b ke tempat yang sama, setelah g pun keduanya pergi ke tempat yang sama.",
+        "Tulis ulang f a di tujuan jadi f b dengan h, dan kedua sisi jadi identik.",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.3": {
+      "name": "Injektif",
+      "teaches": "Injektif: dua yang pergi ke tempat yang sama adalah elemen yang sama. Pakai hipotesis hf seperti kartu panah",
+      "hints": [
+        "Hipotesis hf mengatakan bahwa \"kalau f x dan f y sama, maka x dan y sama\" berlaku untuk semua x dan y. Artinya f tidak pernah mengirim dua yang berbeda ke tempat yang sama; fungsi seperti ini disebut injektif. hf bisa dipakai seperti kartu panah.",
+        "Pasang hf pada apply dan pakai pada h, dan h jadi a = b. Serahkan begitu saja.",
+        "apply hf at h, exact h"
+      ]
+    },
+    "fn.inj2": {
+      "name": "Latihan: Kupas dua lapis",
+      "teaches": "Pakai hipotesis injektif dua kali",
+      "hints": [
+        "f yang dipakai dua kali memberi hasil yang sama. Hipotesis injektif hf mengupas satu lapis f.",
+        "Pakai hf pada h dan h jadi f a = f b; pakai sekali lagi dan h jadi a = b.",
+        "apply hf at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.4": {
+      "name": "Yang berbeda pergi ke tempat berbeda",
+      "teaches": "Baca injektif dari arah sebaliknya: dua yang berbeda pergi ke tempat yang berbeda",
+      "hints": [
+        "Kalau f injektif dan a serta b berbeda, maka f a dan f b juga berbeda. Tujuan f a ≠ f b adalah panah \"f a = f b berujung kontradiksi\", jadi intro bisa menerimanya.",
+        "Terima h2: f a = f b dengan intro dan tujuannya False. Pakai hf pada h2 untuk mendapat a = b, lalu pakai h padanya untuk mendapat False.",
+        "intro, apply hf at h2, apply h at h2, exact h2"
+      ]
+    },
+    "fn.5": {
+      "name": "Injektif pada tujuan",
+      "teaches": "Pakai hipotesis injektif pada tujuan a = b dan tujuan jadi f a = f b",
+      "hints": [
+        "Kali ini hf dipakai pada tujuan. Untuk menunjukkan a = b cukup menunjukkan f a = f b, karena f injektif.",
+        "Pasang hf pada apply dan pakai pada tujuan; tujuan jadi f a = f b. Tulis ulang f a jadi c dengan h, lalu tulis ulang f b dengan h2 supaya kedua sisi cocok.",
+        "apply hf, rw [h], rw [h2], rfl"
+      ]
+    },
+    "fn.6": {
+      "name": "Fungsi yang mengembalikan",
+      "teaches": "g mengembalikan f (g (f x) = x). Pakai hipotesis hg seperti kartu tulis ulang",
+      "hints": [
+        "Hipotesis hg mengatakan bahwa g mengembalikan ke tempatnya apa yang dikirim f. Ia berakhir dengan persamaan, jadi bisa dipakai untuk menulis ulang. Dari f a = b, dapatkan g b = a.",
+        "Pakai h secara terbalik untuk mengubah b di tujuan jadi f a, sehingga jadi g (f a) = a. Tulis ulang sisi kiri jadi a dengan hg, dan selesai.",
+        "rw [← h], rw [hg], rfl"
+      ]
+    },
+    "fn.7": {
+      "name": "Bisa dikembalikan berarti injektif",
+      "teaches": "Fungsi yang bisa dikembalikan itu injektif. Pakai have untuk memasukkan elemen ke hipotesis",
+      "hints": [
+        "Kalau g mengembalikan f, maka f injektif: saat f a = f b, mengembalikan kedua sisi dengan g memberi a = b. Mulailah dari hg yang dimasuki a, yaitu persamaan g (f a) = a.",
+        "Pasang hg pada have dan masukkan a untuk mendapat h2: g (f a) = a. Tulis ulang f a di h2 jadi f b dengan h, lalu g (f b) jadi b dengan hg, dan h2 berbunyi b = a. Tulis ulang b di tujuan jadi a dengan h2, dan selesai.",
+        "have h2 := hg a, rw [h] at h2, rw [hg] at h2, rw [h2], rfl"
+      ]
+    },
+    "fn.8": {
+      "name": "Nilai dari f",
+      "teaches": "Taktik baru use: untuk tujuan \"ada suatu x\", berikan x itu",
+      "hints": [
+        "Tujuan ∃ x, f x = b berarti \"ada x yang dikirim f ke b\". Cari x seperti itu dan berikan. Taktik baru use melakukan itu.",
+        "Hipotesis h mengatakan f a = b. Berikan a dengan use dan tujuan jadi f a = b.",
+        "use a, exact h"
+      ]
+    },
+    "fn.use2": {
+      "name": "Latihan: Nilai dari komposisi",
+      "teaches": "Berikan dengan use, lalu cocokkan persamaan yang tersisa",
+      "hints": [
+        "Cari elemen yang pergi ke g b kalau dikirim f lalu g. Hipotesis h adalah petunjuknya.",
+        "Berikan a dengan use dan tujuan jadi g (f a) = g b. Tulis ulang f a jadi b dengan h, dan kedua sisi jadi identik.",
+        "use a, rw [h], rfl"
+      ]
+    },
+    "fn.9": {
+      "name": "Surjektif",
+      "teaches": "Surjektif: setiap elemen adalah nilai dari f. Keluarkan x itu dengan taktik baru obtain",
+      "hints": [
+        "Hipotesis hf mengatakan bahwa untuk y apa pun ada x dengan f x = y. Artinya setiap elemen adalah nilai dari f; fungsi seperti ini disebut surjektif. Masukkan b ke hf untuk mendapat \"ada x dengan f x = b\", dan taktik baru obtain mengeluarkan x itu.",
+        "Pasang hf pada have dan masukkan b untuk mendapat h: ∃ x, f x = b. Keluarkan elemen c dan hc: f c = b dari h dengan obtain. Berikan c dengan use, tulis ulang dengan hc, dan selesai.",
+        "have h := hf b, obtain h, use c, rw [hc], rfl"
+      ]
+    },
+    "fn.obtain2": {
+      "name": "Latihan: Mundur dua kali",
+      "teaches": "Pakai hipotesis surjektif dua kali. Keluarkan satu lagi dari yang sudah dikeluarkan",
+      "hints": [
+        "Kalau f surjektif, f yang dipakai dua kali juga surjektif. Keluarkan elemen yang pergi ke a, lalu keluarkan elemen yang pergi ke elemen itu.",
+        "Masukkan a ke hf dengan have dan pakai obtain untuk mendapat c dan hc: f c = a. Masukkan c ke hf dengan have sekali lagi dan pakai obtain untuk mendapat d dan hd: f d = c. Berikan d dengan use, tulis ulang dengan hd, lalu serahkan hc.",
+        "have h := hf a, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.10": {
+      "name": "Dikembalikan dari kanan berarti surjektif",
+      "teaches": "Kalau f (g y) = y, maka f surjektif. Elemen yang diberikan adalah g y",
+      "hints": [
+        "Kali ini f mengembalikan g (f (g y) = y). Maka f surjektif. Tujuan diawali \"untuk semua y\", jadi terima y dengan intro dulu, lalu cari elemen yang dikirim f ke y.",
+        "Terima y dengan intro dan tujuannya ∃ x, f x = y. Berikan g y dengan use dan tujuan jadi f (g y) = y; tulis ulang dengan hg, dan selesai.",
+        "intro, use g y, rw [hg], rfl"
+      ]
+    },
+    "fn.11": {
+      "name": "Injektif setelah injektif",
+      "teaches": "Komposisi fungsi injektif itu injektif. Kupas fungsi luar lebih dulu",
+      "hints": [
+        "Kalau f dan g sama-sama injektif, mengirim dengan yang satu lalu yang lain juga injektif. Terima x, y, dan hipotesis tujuan dengan intro, lalu kupas g yang di luar lebih dulu.",
+        "Pakai intro tiga kali untuk mendapat h: g (f x) = g (f y). Pakai hg pada h untuk mendapat f x = f y, lalu hf untuk mendapat x = y.",
+        "intro, intro, intro, apply hg at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.12": {
+      "name": "Surjektif setelah surjektif",
+      "teaches": "Komposisi fungsi surjektif itu surjektif. Mundur lewat fungsi luar lebih dulu",
+      "hints": [
+        "Kalau f dan g sama-sama surjektif, mengirim dengan yang satu lalu yang lain juga surjektif. Setelah menerima y, keluarkan dulu elemen yang dikirim g ke y, lalu keluarkan elemen yang dikirim f ke elemen itu.",
+        "Terima y dengan intro, masukkan y ke hg dengan have dan pakai obtain untuk mendapat c dan hc: g c = y. Masukkan c ke hf dengan have dan pakai obtain untuk mendapat d dan hd: f d = c. Berikan d dengan use, tulis ulang dengan hd, lalu serahkan hc.",
+        "intro, have h := hg y, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.13": {
+      "name": "Kalau komposisinya injektif",
+      "teaches": "Kalau suatu komposisi injektif, fungsi yang dipakai lebih dulu injektif",
+      "hints": [
+        "Kalau f yang diikuti g injektif, maka f injektif: kalau f mengirim dua elemen ke tempat yang sama, setelah g pun keduanya pergi ke tempat yang sama. Pakai hipotesis h pada tujuan dan tujuan jadi terbungkus g.",
+        "Pakai intro tiga kali untuk mendapat h2: f x = f y; tujuannya x = y. Pakai h pada tujuan dan ia jadi g (f x) = g (f y); tulis ulang dengan h2 dan kedua sisi jadi identik.",
+        "intro, intro, intro, apply h, rw [h2], rfl"
+      ]
+    },
+    "fn.14": {
+      "name": "Kalau komposisinya surjektif",
+      "teaches": "Kalau suatu komposisi surjektif, fungsi yang dipakai terakhir surjektif. Elemen yang diberikan adalah f c",
+      "hints": [
+        "Kalau f yang diikuti g surjektif, maka g surjektif. Kalau ada c dengan g (f c) = y, cari elemen yang dikirim g ke y.",
+        "Terima y dengan intro, masukkan y ke h dengan have dan pakai obtain untuk mendapat c dan hc: g (f c) = y. Berikan f c dengan use dan tujuannya sama dengan hc.",
+        "intro, have h2 := h y, obtain h2, use f c, exact hc"
+      ]
+    },
+    "fn.15": {
+      "name": "Dua kali sama dengan sekali",
+      "teaches": "Kalau f (f x) = f x dan f injektif, maka f tidak memindahkan apa pun",
+      "hints": [
+        "Hipotesis h mengatakan bahwa memakai f dua kali sama dengan memakainya sekali. Kalau f juga injektif, maka f x = x. Buat tujuan jadi bentuk dengan f membungkus kedua sisi.",
+        "Terima x dengan intro dan pakai hf pada tujuan; tujuan jadi f (f x) = f x. Tulis ulang dengan h dan kedua sisi jadi identik.",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.16": {
+      "name": "Bos: Fungsi yang punya pasangan",
+      "teaches": "Fungsi yang bisa dikembalikan dari kedua sisi itu injektif dan surjektif",
+      "hints": [
+        "g mengembalikan f (h1) dan f mengembalikan g (h2). f seperti ini injektif sekaligus surjektif. Tujuannya \"dan\", jadi bagi dua dengan constructor. Paruh pertama adalah pekerjaan level 8, paruh kedua pekerjaan level 13.",
+        "Setelah constructor, pada tujuan pertama pakai intro tiga kali untuk menerima x, y, dan h: f x = f y, lalu masukkan x ke h1 dengan have dan selesaikan seperti level 8. Pada tujuan kedua terima y dengan intro, berikan g y dengan use, lalu tulis ulang dengan h2.",
+        "constructor, intro, intro, intro, have h3 := h1 x, rw [h] at h3, rw [h1] at h3, rw [h3], rfl, intro, use g y, rw [h2], rfl"
+      ]
+    },
+    "fn.c1": {
+      "name": "Tantangan: Pasangan satu sisi, pasangan dua sisi",
+      "teaches": "Kalau f injektif dan f (g y) = y, maka g (f x) = x",
+      "hints": [
+        "f mengembalikan g. Kalau f juga injektif, maka g juga mengembalikan f. Buat tujuan jadi bentuk dengan f membungkus kedua sisi.",
+        "Terima x dengan intro dan pakai hf pada tujuan; tujuan jadi f (g (f x)) = f x. Tulis ulang dengan h dan kedua sisi jadi identik.",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.c2": {
+      "name": "Tantangan: Surjektif dan dua kali sama dengan sekali",
+      "teaches": "Kalau f (f x) = f x dan f surjektif, maka f tidak memindahkan apa pun",
+      "hints": [
+        "Level 18 punya injektif; yang ini punya surjektif. Pakai fakta bahwa y adalah nilai dari f untuk menulis y di tujuan dalam bentuk f c.",
+        "Terima y dengan intro, masukkan y ke hf dengan have dan pakai obtain untuk mendapat c dan hc: f c = y. Pakai hc secara terbalik untuk mengubah y di tujuan jadi f c, sehingga jadi f (f c) = f c; tulis ulang dengan h dan kedua sisi jadi identik.",
+        "intro, have h2 := hf y, obtain h2, rw [← hc], rw [h], rfl"
+      ]
+    },
+    "fn.c3": {
+      "name": "Tantangan: Depan surjektif, belakang injektif",
+      "teaches": "Kalau suatu komposisi injektif dan fungsi yang dipakai lebih dulu surjektif, maka fungsi yang dipakai terakhir injektif",
+      "hints": [
+        "Kalau f yang diikuti g injektif dan f surjektif, maka g injektif. Dua elemen a, b dengan g a = g b sama-sama nilai dari f, jadi bisa ditulis dalam bentuk f c dan f d.",
+        "Pakai intro tiga kali untuk menerima x, y, dan h2: g x = g y. Dengan have dan obtain keluarkan c, hc: f c = x dan d, hd: f d = y dari hf. Pakai hc dan hd secara terbalik untuk mengubah h2 jadi g (f c) = g (f d), lalu pakai h padanya untuk mendapat c = d. Tulis ulang x dan y di tujuan dengan cara yang sama, lalu cocokkan dengan h2.",
+        "intro, intro, intro, have h3 := hf x, obtain h3, have h3 := hf y, obtain h3, rw [← hc] at h2, rw [← hd] at h2, apply h at h2, rw [← hc], rw [← hd], rw [h2], rfl"
+      ]
+    },
+    "fn.c4": {
+      "name": "Tantangan: Diagonal Cantor",
+      "teaches": "Pasangkan tiap elemen dengan satu himpunan, dan tetap ada himpunan yang terlewat (teorema Cantor)",
+      "hints": [
+        "F memasangkan tiap elemen x dengan satu himpunan F x. D adalah himpunan \"elemen yang tidak ada di himpunan pasangannya\" (hipotesis hD). D ini tidak bisa jadi pasangan elemen mana pun. Kalau D pasangan dari c (hipotesis hc), menanyakan apakah c ada di D berujung kontradiksi.",
+        "Masukkan c ke hD dengan have untuk mendapat h: c ∈ D ↔ ¬c ∈ F c. Pakai hc secara terbalik untuk mengubah D di h jadi F c, lalu bagi dengan cases: h mengatakan \"kalau c ∈ F c maka bukan c ∈ F c\", dan h2 arah sebaliknya. Pakai h pada tujuan False dan yang tersisa adalah menunjukkan c ∈ F c dua kali. Setiap kali pakai h2, lalu bawa hipotesis yang diterima dengan intro ke kontradiksi dengan h.",
+        "have h := hD c, rw [← hc] at h, cases h, apply h, apply h2, intro, apply h, exact h3, exact h3, apply h2, intro, apply h, exact h3, exact h3"
       ]
     }
   },
