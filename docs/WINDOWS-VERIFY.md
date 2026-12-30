@@ -241,6 +241,12 @@ bash tools/windows/upgrade-check.sh app-1.3.apk app-new.apk saves/1.3 all-stars 
   `play "rw [add_zero]" "rw [h] at h" "exact h" rfl` 은 카드만 눌러 그 수들을 두고, `nxt <이름>` 은 클리어 화면을 찍고 다음 판으로 간다.
   자리 탭은 `"rw [mul_comm]@a * b"` 처럼 적는다. 택틱 단추가 화면 밖이면 줄을 밀어 찾는다.
 - 캡처는 확인한 일의 문서 옆에 둔다(`docs/<일>-verification/`. 저장소에는 넣지 않는다).
+- 다른 크기의 화면으로 볼 때: 에뮬레이터를 따로 만들지 않고 `adb shell wm size` 와 `wm density` 로 창 크기를 바꾼다. 앱은 돌린 방향이나 기기 종류가 아니라
+  창의 폭과 높이(dp)만 보고 배치를 고르므로(`ProofScreen.kt` 의 `splitsBoard`) 이것으로 눕힌 폰과 태블릿을 모두 본다.
+  눕힌 폰은 `adb shell wm size 2400x1080`, 태블릿은 `adb shell wm size 2560x1600; adb shell wm density 320`(1280×800dp), 세운 태블릿은 `1600x2560`.
+  끝나면 `adb shell wm size reset; adb shell wm density reset` 으로 되돌린다. 되돌리지 않으면 다음 계측 테스트가 그 크기에서 돈다.
+  증명 화면이나 화면 배치를 고친 PR 은 세운 폰에 더해 눕힌 폰 크기에서 한 번 본다. 계측 테스트에서는 `ProofScreenTest` 의
+  `lyingPhoneKeepsTheBoardBesideTheHand` 하나가 눕힌 크기(780×360dp)를 본다(가짜 엔진, 한 판). 테스트가 길어지지 않게 가로 쪽은 이것만 둔다.
 - 다른 언어로 볼 때: `adb shell cmd locale set-app-locales org.comseung.mylean --locales en` (`ja`, `zh`, `es`, 한국어는 `ko`, 기기 언어로 되돌리려면 `""`).
   앱이 떠 있어도 바로 바뀐다. `ui.py` 는 한국어 글자로 단추를 찾으므로 다른 언어에서는 `dump` 와 `shot`, 좌표 탭(`xy`)만 쓴다.
   언어가 달라도 같은 흐름을 밟으려면 단추를 리소스 이름으로 찾아야 한다.
