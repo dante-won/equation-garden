@@ -37,7 +37,10 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.test.DeviceConfigurationOverride
+import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.runBlocking
@@ -122,9 +125,57 @@ class ProofScreenTest {
             val view = compact.value?.let { on -> HandView(compact = on, onToggle = { compact.value = !on }) } ?: HandView()
             val math = pretty.value?.let { on -> MathView(pretty = on, onToggle = { pretty.value = !on }) } ?: MathView()
             CompositionLocalProvider(LocalHandView provides view, LocalMathView provides math) {
-                ProofScreen(ui, actions, onBack = {}, onNext = {}, worlds = worlds, coach = if (coached) Coach.stepsFor(ui.stage.id) else emptyList())
+                val coach = if (coached) Coach.stepsFor(ui.stage.id) else emptyList()
+                val size = lying.value
+                if (size == null) {
+                    ProofScreen(ui, actions, onBack = {}, onNext = {}, worlds = worlds, coach = coach)
+                } else {
+                    // 기기를 돌리지 않고 눕힌 크기의 칸에 그린다. 기기가 그보다 작으면 밀도를 낮춰 맞춘다.
+                    DeviceConfigurationOverride(DeviceConfigurationOverride.ForcedSize(size)) {
+                        ProofScreen(ui, actions, onBack = {}, onNext = {}, worlds = worlds, coach = coach, wide = true)
+                    }
+                }
             }
         }
+    }
+
+    /** 눕힌 화면의 크기. null 이면 기기의 화면 그대로(세로)다. */
+    private val lying = mutableStateOf<DpSize?>(null)
+
+    /**
+     * 가로 화면: 폰을 눕힌 크기(780×360dp)에서 칠판은 왼쪽에, 조립대와 손패는 오른쪽 칸에 선다.
+     * 높이가 모자라도 칠판이 사라지지 않고, 오른쪽 칸을 밀어 카드를 눌러 판을 끝낸다.
+     */
+    @Test
+    fun lyingPhoneKeepsTheBoardBesideTheHand() {
+        lying.value = DpSize(780.dp, 360.dp)
+        val id = "seed.1"
+        show(id)
+        rule.onNodeWithTag(ProofTags.SIDE).assertIsDisplayed()
+        val board = rule.onNodeWithTag(ProofTags.GOAL).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        val tray = rule.onNodeWithTag(ProofTags.TRAY).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        assertTrue("칠판 $board 이 조립대 $tray 의 왼쪽에 있어야 한다", board.right <= tray.left)
+        // 눕힌 높이에는 오른쪽 칸이 다 들어가지 않아 칸이 스크롤된다. 맨 위에서는 조립대와 택틱 줄이, 맨 아래에서는 손패가 보인다.
+        // performScrollTo 는 가장 가까운 스크롤 칸만 민다. 그래서 오른쪽 칸을 먼저 밀고(조립대나 손패로), 그다음에 줄 안에서 민다.
+        val toTop = { rule.onNodeWithTag(ProofTags.TRAY).performScrollTo() }
+        for (line in stage(id).solution) {
+            toTop()
+            if (line == "rfl") {
+                rule.onNodeWithTag(ProofTags.tactic("rfl")).performScrollTo().performClick()
+            } else {
+                rule.onNodeWithTag(ProofTags.tactic("rw")).performScrollTo().performClick()
+                rule.onNodeWithTag(ProofTags.HAND).performScrollTo()
+                tapCard(line.substringAfter('[').substringBefore(']').removePrefix("← "))
+            }
+            rule.waitForIdle()
+            assertEquals(line, state.value.input)
+            toTop()
+            rule.onNodeWithTag(ProofTags.APPLY).performClick()
+            rule.waitForIdle()
+            rule.onNodeWithTag(ProofTags.GOAL).assertIsDisplayed()
+        }
+        rule.onNodeWithTag(ProofTags.CLEAR).assertIsDisplayed()
+        assertEquals(stage(id).solution, state.value.log)
     }
 
     /** 손패 작게 보기. null 이면 전환 단추가 없다(앱에서는 저장된 설정이 내려온다). */

@@ -69,6 +69,9 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -84,6 +87,7 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.Dp
 import org.comseung.mylean.core.game.Hand
 import org.comseung.mylean.core.game.HandCard
 import org.comseung.mylean.core.game.HandCardKind
@@ -134,6 +138,8 @@ fun ProofScreen(
     onChallenges: (() -> Unit)? = null,
     /** 안내의 말풍선에 달린 단추를 눌렀다([CoachAction.id]). */
     onCoachAction: (String) -> Unit = {},
+    /** 칠판을 왼쪽에, 조립대와 손패를 오른쪽에 나눠 두는가. 주지 않으면 창의 폭과 높이를 보고 정한다([isWideWindow]). */
+    wide: Boolean = isWideWindow(),
 ) {
     val coachTargets = remember { mutableStateMapOf<String, Rect>() }
     // 안내가 어디까지 왔는지는 막 바깥에 둔다. 서랍, 사전, 입력줄이 떠서 막이 비켜 있다 돌아와도 처음으로 돌아가지 않는다.
@@ -207,30 +213,49 @@ fun ProofScreen(
             .background(GardenPalette.Ground)
             .onGloballyPositioned { rootOffset = it.positionInRoot() },
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets.ime)),
-        ) {
-            TopBar(state, onBack = onBack, onHint = actions::hint, onReview = actions::reviewIntro)
-            HintStrip(state, onClose = actions::closeHint)
-            // 칠판(목표 + 둔 수)은 조립대 위에 남는 자리를 다 채운다. 내용이 짧아도 초록 판이 조립대 바로 위까지 내려와서
-            // 칠판과 조립대 사이에 빈 바닥이 보이지 않는다. 둔 수는 칠판 안, 목표 아래에 분필 글씨로 적힌다.
-            // 가정이 많은 판(입문 5)이나 글자가 큰 폰에서 내용이 칸보다 길면 칠판만 스크롤한다. 조립대(적용 단추), 메시지,
-            // 택틱 줄, 손패는 아래에 붙어 있어 화면 밖으로 밀려나지 않는다.
-            // 스크롤할 것이 없어도 위아래로 끌면 칠판이 살짝 따라왔다 돌아간다(고무줄 끌림).
-            // 칸 높이는 재지 않는다. weight(1f) 가 주는 "딱 이 높이" 제약의 최소 높이가 verticalScroll 을 지나 그대로 내려가므로,
-            // 칠판(GoalPanel 의 BoardLayout)이 스스로 칸만큼 커지고, 둔 수 목록은 그 안에 남은 높이만 쓴다. 키보드가 움직이는 동안에도 다시 구성하지 않고 배치만 다시 한다.
-            // (BoxWithConstraints 로 쟀을 때는 키보드가 움직이는 프레임마다 칠판을 다시 구성해서 한 수의 화면 갱신이 600~800ms 로 늘었다.)
+        // 조각들. 세로로 긴 창에서는 위에서 아래로 한 줄로 쌓고, 가로로 넓은 창에서는 칠판을 왼쪽에, 나머지를 오른쪽에 둔다.
+        // 키보드가 올라오는 만큼 조립대와 손패를 접는다(0 = 다 보임, 1 = 다 접힘). 키보드의 움직임을 그대로 따라가므로
+        // 가운데의 택틱 줄은 입력을 열 때는 위로만, 닫을 때는 아래로만 움직인다. 전에는 손패가 먼저 접히고(아래로)
+        // 키보드가 나중에 올라와서(위로) 택틱 줄이 중간에 반대로 움직였다.
+        // 값은 배치 단계에서만 읽는다. 키보드가 움직이는 동안 화면을 다시 구성하지 않는다.
+        val density = LocalDensity.current
+        val ime = WindowInsets.ime
+        val imeTarget = WindowInsets.imeAnimationTarget
+        val imeFull = remember { intArrayOf(0) }
+        // 키보드 높이에는 아래 시스템 막대(내비게이션 바)가 들어 있다. 화면 아래 여백은 키보드가 그 막대보다 높아진 뒤에야
+        // 늘기 시작하므로, 접는 비율도 막대 높이를 뺀 구간에서 센다. 빼지 않으면 닫을 때 손패가 다 펴지기 전에 여백이
+        // 먼저 멈춰서 택틱 줄이 제자리를 지나쳤다 돌아온다(삼성 56px, Pixel 24px).
+        val bars = WindowInsets.systemBars
+        val typingFold: () -> Float = remember(ime, imeTarget, bars, density) {
+            {
+                val base = bars.getBottom(density)
+                val now = ime.getBottom(density)
+                val target = imeTarget.getBottom(density)
+                if (target > 0) imeFull[0] = target else if (now > imeFull[0]) imeFull[0] = now
+                val span = imeFull[0] - base
+                if (span <= 0) 0f else ((now - base).toFloat() / span).coerceIn(0f, 1f)
+            }
+        }
+
+
+        // 가로로 넓은 창에서는 칠판이 옆에 따로 있어 키보드가 올라와도 조립대와 손패를 접지 않는다. 오른쪽 칸이 대신 스크롤된다.
+        val fold: () -> Float = if (wide) NoFold else typingFold
+        // 칠판(목표 + 둔 수)은 조립대 위에 남는 자리를 다 채운다. 내용이 짧아도 초록 판이 조립대 바로 위까지 내려와서
+        // 칠판과 조립대 사이에 빈 바닥이 보이지 않는다. 둔 수는 칠판 안, 목표 아래에 분필 글씨로 적힌다.
+        // 가정이 많은 판(입문 5)이나 글자가 큰 폰에서 내용이 칸보다 길면 칠판만 스크롤한다. 조립대(적용 단추), 메시지,
+        // 택틱 줄, 손패는 아래에 붙어 있어 화면 밖으로 밀려나지 않는다.
+        // 스크롤할 것이 없어도 위아래로 끌면 칠판이 살짝 따라왔다 돌아간다(고무줄 끌림).
+        // 칸 높이는 재지 않는다. weight(1f) 가 주는 "딱 이 높이" 제약의 최소 높이가 verticalScroll 을 지나 그대로 내려가므로,
+        // 칠판(GoalPanel 의 BoardLayout)이 스스로 칸만큼 커지고, 둔 수 목록은 그 안에 남은 높이만 쓴다. 키보드가 움직이는 동안에도 다시 구성하지 않고 배치만 다시 한다.
+        // (BoxWithConstraints 로 쟀을 때는 키보드가 움직이는 프레임마다 칠판을 다시 구성해서 한 수의 화면 갱신이 600~800ms 로 늘었다.)
+        val board: @Composable (Modifier) -> Unit = { place ->
             GoalPanel(
                 state,
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
+                modifier = place
                     .clipToBounds()
                     .rubberBand()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 12.dp)
+                    .padding(start = 12.dp, end = if (wide) 4.dp else 12.dp)
                     // 옆 여백 안쪽, 초록 판에 맞춘다. 바깥에 붙이면 밝힌 테두리가 화면 양옆으로 나간다.
                     .coachMark(Coach.BOARD),
                 onPickPlace = actions::pickPlace,
@@ -241,31 +266,9 @@ fun ProofScreen(
                 log = state.log,
                 onClearLog = actions::undoAll,
             )
-
-            // 키보드가 올라오는 만큼 조립대와 손패를 접는다(0 = 다 보임, 1 = 다 접힘). 키보드의 움직임을 그대로 따라가므로
-            // 가운데의 택틱 줄은 입력을 열 때는 위로만, 닫을 때는 아래로만 움직인다. 전에는 손패가 먼저 접히고(아래로)
-            // 키보드가 나중에 올라와서(위로) 택틱 줄이 중간에 반대로 움직였다.
-            // 값은 배치 단계에서만 읽는다. 키보드가 움직이는 동안 화면을 다시 구성하지 않는다.
-            val density = LocalDensity.current
-            val ime = WindowInsets.ime
-            val imeTarget = WindowInsets.imeAnimationTarget
-            val imeFull = remember { intArrayOf(0) }
-            // 키보드 높이에는 아래 시스템 막대(내비게이션 바)가 들어 있다. 화면 아래 여백은 키보드가 그 막대보다 높아진 뒤에야
-            // 늘기 시작하므로, 접는 비율도 막대 높이를 뺀 구간에서 센다. 빼지 않으면 닫을 때 손패가 다 펴지기 전에 여백이
-            // 먼저 멈춰서 택틱 줄이 제자리를 지나쳤다 돌아온다(삼성 56px, Pixel 24px).
-            val bars = WindowInsets.systemBars
-            val typingFold: () -> Float = remember(ime, imeTarget, bars, density) {
-                {
-                    val base = bars.getBottom(density)
-                    val now = ime.getBottom(density)
-                    val target = imeTarget.getBottom(density)
-                    if (target > 0) imeFull[0] = target else if (now > imeFull[0]) imeFull[0] = now
-                    val span = imeFull[0] - base
-                    if (span <= 0) 0f else ((now - base).toFloat() / span).coerceIn(0f, 1f)
-                }
-            }
-
-            Box(modifier = Modifier.foldBy(typingFold)) {
+        }
+        val upper: @Composable ColumnScope.() -> Unit = {
+            Box(modifier = Modifier.foldBy(fold)) {
                 AssemblyTray(
                     state = state,
                     actions = actions,
@@ -277,6 +280,8 @@ fun ProofScreen(
             }
             // 펼친 Lean 원문이 길어도 아래를 밀어내지 않게 높이를 묶고 그 안에서 스크롤한다.
             MessageLine(state.message, modifier = Modifier.heightIn(max = 120.dp).verticalScroll(rememberScrollState()))
+        }
+        val lower: @Composable ColumnScope.() -> Unit = {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -310,7 +315,7 @@ fun ProofScreen(
                         ?.takeIf { name -> state.tactics.indexOfFirst { it.name == name } >= ALWAYS_VISIBLE_TACTICS },
                 ),
             )
-            Column(modifier = Modifier.foldBy(typingFold)) {
+            Column(modifier = Modifier.foldBy(fold)) {
                 SlowLongPress {
                 HandPanel(
                     state = state,
@@ -321,6 +326,41 @@ fun ProofScreen(
                     modifier = Modifier.padding(top = 5.dp),
                 )
                 }
+            }
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets.ime)),
+        ) {
+            if (wide) {
+                // 왼쪽: 제목 줄, 힌트, 칠판. 칠판이 화면 아래까지 내려온다.
+                // 오른쪽: 조립대, 메시지, 택틱 줄, 손패. 폰을 눕힌 높이(360dp 안팎)에는 다 들어가지 않으므로 칸 안에서 스크롤한다.
+                // 높이가 남는 화면(태블릿)에서는 조립대가 위에, 손패가 아래에 붙는다.
+                Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                    Column(modifier = Modifier.weight(WIDE_BOARD_WEIGHT).fillMaxHeight()) {
+                        TopBar(state, onBack = onBack, onHint = actions::hint, onReview = actions::reviewIntro)
+                        HintStrip(state, onClose = actions::closeHint)
+                        board(Modifier.weight(1f).fillMaxWidth().padding(bottom = 8.dp))
+                    }
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .verticalScroll(rememberScrollState())
+                            .testTag(ProofTags.SIDE),
+                        verticalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Column(content = upper)
+                        Column(content = lower)
+                    }
+                }
+            } else {
+                TopBar(state, onBack = onBack, onHint = actions::hint, onReview = actions::reviewIntro)
+                HintStrip(state, onClose = actions::closeHint)
+                board(Modifier.weight(1f).fillMaxWidth())
+                upper()
+                lower()
             }
             AnimatedVisibility(
                 visible = typingOpen,
@@ -448,6 +488,35 @@ fun ProofScreen(
     }
     }
 }
+
+/** 가로로 넓은 창에서 칠판 칸이 오른쪽 칸보다 넓은 정도. */
+private const val WIDE_BOARD_WEIGHT = 1.15f
+
+/** 칠판과 오른쪽 칸을 나란히 두려면 창의 폭이 적어도 이만큼은 돼야 한다. 그보다 좁으면 두 칸 모두 폰 세로보다 좁아진다. */
+private val SplitMinWidth = 560.dp
+
+/** 창의 높이가 이보다 낮으면 한 줄로 쌓았을 때 칠판에 남는 높이가 거의 없다(조립대부터 손패까지가 500dp 안팎이다). */
+private val StackMinHeight = 600.dp
+
+/** 창의 폭이 이만큼 넓으면 높이가 넉넉해도 나란히 둔다. 한 줄로 쌓으면 칠판과 손패가 옆으로 늘어나기만 한다. */
+private val SplitAlwaysWidth = 840.dp
+
+private val NoFold: () -> Float = { 0f }
+
+/**
+ * 칠판을 옆에 따로 둘 만큼 넓은 창인가. 기기의 종류나 돌린 방향은 보지 않고 창의 폭과 높이만 본다.
+ * 그래서 눕힌 폰, 태블릿, 펼친 폴더블, 화면을 나눠 쓰는 창이 모두 같은 규칙으로 정해진다.
+ * 키보드가 올라와도 창 크기는 바뀌지 않으므로 그동안 배치가 뒤집히지 않는다.
+ */
+@Composable
+internal fun isWideWindow(): Boolean {
+    val size = LocalWindowInfo.current.containerSize
+    return with(LocalDensity.current) { splitsBoard(size.width.toDp(), size.height.toDp()) }
+}
+
+/** 폭 [width], 높이 [height] 인 창에서 칠판을 옆에 따로 두는가. */
+internal fun splitsBoard(width: Dp, height: Dp): Boolean =
+    width >= SplitMinWidth && (height < StackMinHeight || width >= SplitAlwaysWidth)
 
 /**
  * [fraction] 만큼 아래쪽부터 접는다(0 = 다 보임, 1 = 높이 0). 값은 배치와 그리기 단계에서만 읽으므로,
