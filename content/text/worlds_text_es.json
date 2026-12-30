@@ -71,6 +71,9 @@
     "expand": {
       "name": "Desarrollar y agrupar"
     },
+    "field": {
+      "name": "Cuerpos"
+    },
     "and": {
       "name": "Y"
     },
@@ -2863,6 +2866,141 @@
         "rw [mul_comm (a - b) (a + b)], rw [add_mul_sub], rw [h], rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
       ]
     },
+    "field.1": {
+      "name": "Recíprocos de números distintos de 0",
+      "teaches": "El recíproco a⁻¹ y la carta de regla mul_inv: usada sobre una hipótesis a ≠ 0 da a * a⁻¹ = 1",
+      "hints": [
+        "Estos números ya tienen recíprocos (⁻¹). Un recíproco es la pareja que multiplica a 1. Pero el 0 no tiene esa pareja, así que la carta de regla mul_inv solo entrega su igualdad cuando recibe una hipótesis que dice «a no es 0». La hipótesis h es justo eso.",
+        "Pon mul_inv en apply y úsala sobre h, y h pasa a ser a * a⁻¹ = 1. Con esa h convierte el a * a⁻¹ del objetivo en 1 y borra el 1 con one_mul.",
+        "apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.2": {
+      "name": "También 1 por delante",
+      "teaches": "El recíproco multiplicado por delante también da 1. Primero dale la vuelta al objetivo para que tenga la forma que da la carta",
+      "hints": [
+        "Con el recíproco delante el producto también es 1. En estos números el orden de un producto se puede cambiar, así que al darle la vuelta al objetivo queda la forma que da mul_inv.",
+        "Dale la vuelta al objetivo con mul_comm para que quede a * a⁻¹ = 1. Usa mul_inv sobre h y h pasa a ser esa misma igualdad. Entrégala tal cual.",
+        "rw [mul_comm], apply mul_inv at h, exact h"
+      ]
+    },
+    "field.3": {
+      "name": "Práctica: Multiplicar y deshacer",
+      "teaches": "En un número distinto de 0, multiplicar se puede deshacer con el recíproco",
+      "hints": [
+        "Multiplica por a y luego por el recíproco de a, y vuelves al punto de partida. Eso es lo que hace la división. Mueve los paréntesis para que el recíproco se encuentre con a.",
+        "Usa inv_mul, la carta del nivel anterior, sobre h y h pasa a ser a⁻¹ * a = 1. Usa mul_assoc al revés para agrupar como a⁻¹ * a * b, conviértelo en 1 con h y borra el 1 con one_mul.",
+        "apply inv_mul at h, rw [← mul_assoc], rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.4": {
+      "name": "Lo que no es 0 se puede borrar",
+      "teaches": "Borrador para productos: un número multiplicado en los dos lados se puede borrar si no es 0",
+      "hints": [
+        "Los dos lados están multiplicados por el mismo número a. Si a no es 0, se puede borrar. Si es 0, no (0 * 1 = 0 * 2, pero 1 y 2 son distintos). Escribe b como 1 * b y convierte ese 1 en a⁻¹ * a, y habrá un sitio para la hipótesis h.",
+        "Usa inv_mul sobre ha y ha pasa a ser a⁻¹ * a = 1. Usa one_mul al revés para convertir la b del objetivo en 1 * b (mete b en la ranura de número) y usa ha al revés para convertir el 1 en a⁻¹ * a. Mueve los paréntesis hacia atrás: a⁻¹ * (a * b), y h convierte a * b en a * c. Devuelve los paréntesis a su sitio y borra con ha y one_mul; queda c.",
+        "apply inv_mul at ha, rw [← one_mul b], rw [← ha], rw [mul_assoc], rw [h], rw [← mul_assoc], rw [ha], rw [one_mul], rfl"
+      ]
+    },
+    "field.5": {
+      "name": "0 y 1 son distintos",
+      "teaches": "Carta de regla zero_ne_one. Un ≠ en el objetivo se recibe con intro, y 0 = 1 es una contradicción",
+      "hints": [
+        "Una carta de regla más. En un cuerpo, 0 y 1 son números distintos (zero_ne_one). Con ella se puede mostrar que un número con recíproco no es 0. Un ≠ en el objetivo es una flecha. Supón que a es 0 y deduce una contradicción.",
+        "Recibe h2: a = 0 con intro y el objetivo es False. Convierte la a de h en 0 con h2 y reduce con zero_mul, y h queda 0 = 1. Usa zero_ne_one sobre h y pasa a ser False.",
+        "intro, rw [h2] at h, rw [zero_mul] at h, apply zero_ne_one at h, exact h"
+      ]
+    },
+    "field.6": {
+      "name": "Un recíproco no es 0",
+      "teaches": "El recíproco de un número distinto de 0 tampoco es 0. Cambia la hipótesis dos veces con cartas",
+      "hints": [
+        "Si a no es 0, su recíproco tampoco es 0, porque el recíproco tiene una pareja (a) que multiplicada por él da 1. La carta del nivel anterior dice justo eso.",
+        "Usa inv_mul sobre h y h pasa a ser a⁻¹ * a = 1. Usa ne_zero_of_mul_eq_one sobre ella y h pasa a ser a⁻¹ ≠ 0.",
+        "apply inv_mul at h, apply ne_zero_of_mul_eq_one at h, exact h"
+      ]
+    },
+    "field.7": {
+      "name": "El recíproco del recíproco",
+      "teaches": "Darle la vuelta dos veces a un número distinto de 0 lo devuelve. Tanto a⁻¹⁻¹ como a son recíprocos de a⁻¹, y el recíproco es único",
+      "hints": [
+        "El recíproco del recíproco es el número original. Hay dos números que multiplicados por a⁻¹ dan 1: uno es a⁻¹⁻¹ y el otro es a. El nivel 4 de Desarrollar y agrupar mostró que el recíproco es único. La hipótesis h hace falta dos veces, así que sácala una vez con have. Una hipótesis metida en have no desaparece.",
+        "Pon inv_mul en have con h y sale h2: a⁻¹ * a = 1, y h se queda. Usa inv_ne_zero sobre la h que queda y pasa a ser a⁻¹ ≠ 0; luego usa mul_inv sobre ella y pasa a ser a⁻¹ * a⁻¹⁻¹ = 1. Pon inv_unique en have con h y luego h2, y sale a⁻¹⁻¹ = a.",
+        "have h2 := inv_mul h, apply inv_ne_zero at h, apply mul_inv at h, have h3 := inv_unique h h2, exact h3"
+      ]
+    },
+    "field.8": {
+      "name": "Si un número distinto de 0 por b da 0",
+      "teaches": "Escribir 0 como a * 0 da la forma que acepta el borrador",
+      "hints": [
+        "Un a distinto de 0 por b ha dado 0. Entonces b es 0. El borrador del nivel 4, mul_left_cancel, necesita que los dos lados empiecen por a. Escribe el 0 de la hipótesis como un producto con a.",
+        "Usa mul_zero al revés para convertir el 0 de h en a * 0 (mete a en la ranura de número). Cuando h quede a * b = a * 0, pon mul_left_cancel en have con ha y h y sale b = 0.",
+        "rw [← mul_zero a] at h, have h2 := mul_left_cancel ha h, exact h2"
+      ]
+    },
+    "field.9": {
+      "name": "Si uno es 0, el producto también",
+      "teaches": "Una hipótesis con «o» se separa con cases y cada rama se demuestra por separado",
+      "hints": [
+        "La hipótesis h dice «a es 0 o b es 0». No se sabe cuál de las dos se cumple, así que hay que demostrar los dos casos. cases separa la hipótesis y deja dos objetivos.",
+        "Separa h con cases: en la primera rama h es a = 0 y en la segunda h es b = 0. En cada rama convierte la letra del objetivo en 0 con h y termina la primera con zero_mul y la segunda con mul_zero.",
+        "cases h, rw [h], rw [zero_mul], rfl, rw [h], rw [mul_zero], rfl"
+      ]
+    },
+    "field.10": {
+      "name": "Cero o no cero",
+      "teaches": "Carta de regla eq_zero_or_ne: todo número es 0 o no es 0. Sácala con have y sepárala con cases",
+      "hints": [
+        "Esta vez ninguna hipótesis dice si a es 0. La igualdad se cumple en los dos casos. La última carta de regla, eq_zero_or_ne, da «a es 0 o a no es 0». Sácala y separa en los dos casos.",
+        "Pon eq_zero_or_ne en have y mete a en la ranura de número, y sale h: a = 0 ∨ a ≠ 0. Sepárala con cases. En la primera rama convierte todas las a en 0 con h y termina con mul_zero. En la segunda usa mul_inv sobre h y resuélvela como en el nivel 1.",
+        "have h := eq_zero_or_ne a, cases h, rw [h], rw [mul_zero], rfl, apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.11": {
+      "name": "Elegir un lado",
+      "teaches": "En un objetivo con «o», elige con left o right el lado que vas a demostrar",
+      "hints": [
+        "El objetivo dice «a es 0 o b es 0». Basta con demostrar uno de los dos. a no es 0, así que el lado que se puede demostrar está decidido.",
+        "Elige el lado derecho b = 0 con right. Pon eq_zero_of_mul_eq_zero, la carta del nivel 8, en have con ha y h, y sale b = 0.",
+        "right, have h2 := eq_zero_of_mul_eq_zero ha h, exact h2"
+      ]
+    },
+    "field.12": {
+      "name": "Jefe: Si un producto es 0",
+      "teaches": "En un cuerpo, si un producto es 0, uno de los dos factores es 0",
+      "hints": [
+        "Si dos números multiplicados dan 0, uno de ellos es 0. Por eso las ecuaciones se pueden resolver factorizando. Esta vez no se sabe si a es 0. Cuando no se sabe, separa en casos.",
+        "Pon eq_zero_or_ne en have con a para obtener h2: a = 0 ∨ a ≠ 0 y sepárala con cases. En la primera rama elige left y h2 es el propio objetivo. En la segunda elige right y, como en el nivel anterior, pon eq_zero_of_mul_eq_zero en have con h2 y h.",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, have h3 := eq_zero_of_mul_eq_zero h2 h, exact h3"
+      ]
+    },
+    "field.c1": {
+      "name": "Desafío: Un producto de dos números distintos de 0",
+      "teaches": "Los números distintos de 0 dan al multiplicarse un número distinto de 0",
+      "hints": [
+        "El producto de dos números distintos de 0 no es 0. Es el jefe leído al revés. Un ≠ en el objetivo se puede recibir con intro.",
+        "Recibe h: a * b = 0 con intro y pon eq_zero_of_mul_eq_zero en have con ha y h para obtener h2: b = 0. Usa hb sobre h2 y pasa a ser False.",
+        "intro, have h2 := eq_zero_of_mul_eq_zero ha h, apply hb at h2, exact h2"
+      ]
+    },
+    "field.c2": {
+      "name": "Desafío: Números iguales a su cuadrado",
+      "teaches": "En un cuerpo, los únicos números iguales a su propio cuadrado son 0 y 1",
+      "hints": [
+        "El jefe de Anillos trataba de un anillo donde todo número es igual a su cuadrado. En un cuerpo solo 0 y 1 son así. Cuando a no es 0, se puede borrar una a de los dos lados.",
+        "Separa en los casos a es 0 y a no es 0 con eq_zero_or_ne. Si es 0, elige left. Si no, elige right y usa mul_one al revés para convertir solo la tercera a de h en a * 1. Cuando h quede a * a = a * 1, pon mul_left_cancel en have con h2 y h y sale a = 1.",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, nth_rw 3 [← mul_one a] at h, have h3 := mul_left_cancel h2 h, exact h3"
+      ]
+    },
+    "field.c3": {
+      "name": "Desafío: Números cuyo cuadrado es 1",
+      "teaches": "En un cuerpo, los únicos números cuyo cuadrado es 1 son 1 y -1. Factoriza y luego separa con la carta del jefe",
+      "hints": [
+        "Se buscan los números cuyo cuadrado es 1. En la escuela, a * a - 1 = 0 se factorizaba como (a + 1) * (a - 1) = 0. Aquí es igual. La carta del nivel 7 de Desarrollar y agrupar hace la factorización y la carta del jefe separa el producto.",
+        "Pon add_mul_sub en have con a y 1 y sale h2: (a + 1) * (a - 1) = a * a - 1 * 1. Usa h, mul_one y sub_self sobre h2, en ese orden, y su lado derecho pasa a ser 0. Usa mul_eq_zero sobre h2 y sepárala con cases. En la primera rama, a + 1 = 0, elige right, dale la vuelta con add_comm para que quede 1 + a = 0 y usa eq_neg_of_add_eq_zero, la carta del nivel 6 de Anillos. En la segunda rama, a - 1 = 0, elige left y usa eq_of_sub_eq_zero.",
+        "have h2 := add_mul_sub a 1, rw [h] at h2, rw [mul_one] at h2, rw [sub_self] at h2, apply mul_eq_zero at h2, cases h2, right, rw [add_comm] at h2, apply eq_neg_of_add_eq_zero at h2, exact h2, left, apply eq_of_sub_eq_zero at h2, exact h2"
+      ]
+    },
     "and.1": {
       "name": "El izquierdo de los dos",
       "teaches": "Proposiciones P, Q e «y» (∧). cases separa una hipótesis en dos líneas",
@@ -5346,6 +5484,36 @@
     },
     "Rng.add_mul_sub": {
       "about": "Suma por diferencia es diferencia de cuadrados."
+    },
+    "Rng.mul_inv": {
+      "about": "Regla de los cuerpos: un número distinto de 0 por su recíproco (⁻¹) da 1. Métele la hipótesis a ≠ 0 y sale a * a⁻¹ = 1. El 0 no tiene recíproco, así que la carta necesita la hipótesis de que el número no es 0. Todo cuerpo cumple esta regla, así que la aceptamos sin demostrarla."
+    },
+    "Rng.inv_mul": {
+      "about": "El recíproco de un número distinto de 0 multiplicado por delante también da 1. Métele la hipótesis a ≠ 0 y sale a⁻¹ * a = 1. La pareja de mul_inv."
+    },
+    "Rng.mul_left_cancel": {
+      "about": "Borrador para productos: si los dos lados empiezan por el mismo número distinto de 0, se puede borrar. Esta carta recibe dos hipótesis (a ≠ 0 y a * b = a * c), así que úsala con have."
+    },
+    "Rng.zero_ne_one": {
+      "about": "Regla de los cuerpos: 0 y 1 son números distintos. Si una hipótesis tiene la forma 0 = 1, métela en esta carta para convertirla en False (falso). Todo cuerpo cumple esta regla, así que la aceptamos sin demostrarla."
+    },
+    "Rng.ne_zero_of_mul_eq_one": {
+      "about": "Un número con una pareja que multiplica a 1 no es 0. Métele la hipótesis a * b = 1 y sale a ≠ 0."
+    },
+    "Rng.inv_ne_zero": {
+      "about": "El recíproco de un número distinto de 0 tampoco es 0. Métele la hipótesis a ≠ 0 y sale a⁻¹ ≠ 0. Sácala antes de trabajar con el recíproco de un recíproco."
+    },
+    "Rng.inv_inv": {
+      "about": "Darle la vuelta dos veces a un número distinto de 0 lo devuelve. Métele la hipótesis a ≠ 0 y sale a⁻¹⁻¹ = a."
+    },
+    "Rng.eq_zero_of_mul_eq_zero": {
+      "about": "Si un número distinto de 0 por otro número da 0, el otro número es 0. Esta carta recibe dos hipótesis (a ≠ 0 y a * b = 0), así que úsala con have."
+    },
+    "Rng.eq_zero_or_ne": {
+      "about": "Regla de los cuerpos: todo número es 0 o no es 0. Ponla en have y mete a en la ranura de número, y aparece la hipótesis a = 0 ∨ a ≠ 0. Separa esa hipótesis con cases y podrás demostrar por separado el caso a es 0 y el caso a no es 0. La aceptamos sin demostrarla."
+    },
+    "Rng.mul_eq_zero": {
+      "about": "Si un producto es 0, uno de los dos factores es 0. Métele la hipótesis a * b = 0 y sale a = 0 ∨ b = 0. Separa esa hipótesis con cases."
     },
     "constructor": {
       "about": "Cuando el objetivo tiene la forma «… y …» (∧), lo separa en dos. Demuestra la izquierda y la derecha por separado. Un objetivo de la forma «… si y solo si …» (↔) se separa en dos flechas."

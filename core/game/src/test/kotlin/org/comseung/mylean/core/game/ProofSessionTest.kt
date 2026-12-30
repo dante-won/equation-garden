@@ -851,6 +851,7 @@ class ProofSessionTest {
         assertEquals(listOf("tip.image"), tips("hom.14", seen = setOf("tip.hom")))
         assertEquals(listOf("tip.commutator"), tips("commute.9"))
         assertEquals(listOf("tip.ring"), tips("plus.1"))
+        assertEquals(listOf("tip.field"), tips("field.1"))
         // 판에 드는 설명: 그 말이 처음 나오는 판에서는 본 뒤에도, 뒤의 판에서는 못 본 사람에게만.
         assertEquals(listOf("tip.conjugate"), tips("group.13", seen = setOf("tip.group", "tip.conjugate")))
         assertEquals(listOf("tip.kernel"), tips("hom.6", seen = setOf("tip.hom", "tip.kernel")))
@@ -868,7 +869,7 @@ class ProofSessionTest {
 
         // 설명이 가리키는 판은 모두 콘텐츠에 있고, 글은 비어 있지 않다.
         val seenAll = worlds.stages.flatMap { Tips.concepts(worlds, it, emptySet()) }
-        assertEquals(setOf("tip.group", "tip.conjugate", "tip.hom", "tip.kernel", "tip.image", "tip.commutator", "tip.ring", "tip.subset", "tip.dvd"), seenAll.map { it.id }.toSet())
+        assertEquals(setOf("tip.group", "tip.conjugate", "tip.hom", "tip.kernel", "tip.image", "tip.commutator", "tip.ring", "tip.field", "tip.subset", "tip.dvd"), seenAll.map { it.id }.toSet())
         assertTrue(seenAll.all { it.name.isNotBlank() && it.about.isNotBlank() && Tips.isTip(it) })
         val algebra = worlds.worlds.filter { it.tree == "algebra" }.map { it.id }.toSet()
         // 대수 나무 밖에는 둘뿐이다: 정수론의 ∣(월드에 드는 설명)과 부분집합 목표를 여는 법(집합 7: intro 가 원소를 받는다). 택틱의 본보기도 함께 뜬다.

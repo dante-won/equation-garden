@@ -71,6 +71,9 @@
     "expand": {
       "name": "Ausmultiplizieren und Faktorisieren"
     },
+    "field": {
+      "name": "Körper"
+    },
     "and": {
       "name": "Und"
     },
@@ -2863,6 +2866,141 @@
         "rw [mul_comm (a - b) (a + b)], rw [add_mul_sub], rw [h], rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
       ]
     },
+    "field.1": {
+      "name": "Kehrwerte von Zahlen ungleich 0",
+      "teaches": "Der Kehrwert a⁻¹ und die Regelkarte mul_inv: auf eine Annahme a ≠ 0 benutzt, gibt sie a * a⁻¹ = 1",
+      "hints": [
+        "Diese Zahlen haben jetzt Kehrwerte (⁻¹). Ein Kehrwert ist der Partner, der multipliziert 1 ergibt. Die 0 hat aber keinen solchen Partner, deshalb gibt die Regelkarte mul_inv ihre Gleichung nur heraus, wenn sie eine Annahme 'a ist nicht 0' bekommt. Die Annahme h ist genau das.",
+        "Lege mul_inv auf apply und benutze es auf h, dann wird h zu a * a⁻¹ = 1. Mache mit diesem h das a * a⁻¹ im Ziel zu 1 und radiere die 1 mit one_mul weg.",
+        "apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.2": {
+      "name": "Auch von vorn ergibt es 1",
+      "teaches": "Auch der Kehrwert vorn ergibt 1. Drehe zuerst das Ziel in die Form, die die Karte gibt",
+      "hints": [
+        "Auch mit dem Kehrwert vorn ist das Produkt 1. Bei diesen Zahlen lässt sich die Reihenfolge eines Produkts tauschen, also bringt das Umdrehen des Ziels die Form, die mul_inv liefert.",
+        "Drehe das Ziel mit mul_comm zu a * a⁻¹ = 1 um. Benutze mul_inv auf h, dann wird h genau zu dieser Gleichung. Lege sie so vor.",
+        "rw [mul_comm], apply mul_inv at h, exact h"
+      ]
+    },
+    "field.3": {
+      "name": "Übung: Multiplizieren und zurück",
+      "teaches": "Bei einer Zahl ungleich 0 lässt sich das Multiplizieren mit dem Kehrwert rückgängig machen",
+      "hints": [
+        "Multipliziere mit a und dann mit dem Kehrwert von a, und du bist wieder am Anfang. Genau das macht die Division. Verschiebe die Klammern so, dass der Kehrwert auf a trifft.",
+        "Benutze inv_mul, die Karte aus dem vorigen Level, auf h, dann wird h zu a⁻¹ * a = 1. Benutze mul_assoc rückwärts, um zu a⁻¹ * a * b zu klammern, mache das mit h zu 1 und radiere die 1 mit one_mul weg.",
+        "apply inv_mul at h, rw [← mul_assoc], rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.4": {
+      "name": "Was nicht 0 ist, lässt sich wegradieren",
+      "teaches": "Radierer für Produkte: Eine Zahl, die auf beiden Seiten multipliziert ist, lässt sich wegradieren, wenn sie nicht 0 ist",
+      "hints": [
+        "Beide Seiten sind mit derselben Zahl a multipliziert. Ist a nicht 0, lässt sie sich wegradieren. Ist sie 0, geht das nicht (0 * 1 = 0 * 2, aber 1 und 2 sind verschieden). Schreibe b als 1 * b und mache diese 1 zu a⁻¹ * a, dann gibt es einen Platz für die Annahme h.",
+        "Benutze inv_mul auf ha, dann wird ha zu a⁻¹ * a = 1. Benutze one_mul rückwärts, um das b im Ziel zu 1 * b zu machen (lege b in den Zahlenplatz), und benutze dann ha rückwärts, um die 1 zu a⁻¹ * a zu machen. Verschiebe die Klammern nach hinten zu a⁻¹ * (a * b), dann macht h aus a * b das Produkt a * c. Verschiebe die Klammern zurück und radiere mit ha und one_mul, dann bleibt c übrig.",
+        "apply inv_mul at ha, rw [← one_mul b], rw [← ha], rw [mul_assoc], rw [h], rw [← mul_assoc], rw [ha], rw [one_mul], rfl"
+      ]
+    },
+    "field.5": {
+      "name": "0 und 1 sind verschieden",
+      "teaches": "Regelkarte zero_ne_one. Ein ≠ im Ziel wird mit intro hereingenommen, und 0 = 1 ist ein Widerspruch",
+      "hints": [
+        "Noch eine Regelkarte. In einem Körper sind 0 und 1 verschiedene Zahlen (zero_ne_one). Damit lässt sich zeigen, dass eine Zahl mit Kehrwert nicht 0 ist. Ein ≠ im Ziel ist ein Pfeil. Nimm an, a sei 0, und leite einen Widerspruch her.",
+        "Nimm h2: a = 0 mit intro herein, dann ist das Ziel False. Mache mit h2 das a in h zu 0 und vereinfache mit zero_mul, dann lautet h 0 = 1. Benutze zero_ne_one auf h, dann wird es zu False.",
+        "intro, rw [h2] at h, rw [zero_mul] at h, apply zero_ne_one at h, exact h"
+      ]
+    },
+    "field.6": {
+      "name": "Ein Kehrwert ist nicht 0",
+      "teaches": "Auch der Kehrwert einer Zahl ungleich 0 ist nicht 0. Ändere die Annahme zweimal mit Karten",
+      "hints": [
+        "Ist a nicht 0, dann ist auch sein Kehrwert nicht 0, denn der Kehrwert hat einen Partner (a), der mit ihm multipliziert 1 ergibt. Die Karte aus dem vorigen Level sagt genau das.",
+        "Benutze inv_mul auf h, dann wird h zu a⁻¹ * a = 1. Benutze darauf ne_zero_of_mul_eq_one, dann wird h zu a⁻¹ ≠ 0.",
+        "apply inv_mul at h, apply ne_zero_of_mul_eq_one at h, exact h"
+      ]
+    },
+    "field.7": {
+      "name": "Der Kehrwert des Kehrwerts",
+      "teaches": "Zweimal umdrehen gibt eine Zahl ungleich 0 zurück. Sowohl a⁻¹⁻¹ als auch a sind Kehrwerte von a⁻¹, und ein Kehrwert ist eindeutig",
+      "hints": [
+        "Der Kehrwert des Kehrwerts ist die ursprüngliche Zahl. Es gibt zwei Zahlen, die mit a⁻¹ multipliziert 1 ergeben: die eine ist a⁻¹⁻¹, die andere ist a. Level 4 von Ausmultiplizieren und Faktorisieren hat gezeigt, dass ein Kehrwert eindeutig ist. Die Annahme h wird zweimal gebraucht, also hole sie einmal mit have heraus. Eine Annahme, die in have gelegt wird, bleibt auf der Tafel.",
+        "Lege inv_mul mit h auf have, dann bekommst du h2: a⁻¹ * a = 1, und h bleibt. Benutze inv_ne_zero auf dem h, das geblieben ist, dann wird es zu a⁻¹ ≠ 0, und benutze darauf mul_inv, dann wird es zu a⁻¹ * a⁻¹⁻¹ = 1. Lege inv_unique mit h und dann h2 auf have, dann kommt a⁻¹⁻¹ = a heraus.",
+        "have h2 := inv_mul h, apply inv_ne_zero at h, apply mul_inv at h, have h3 := inv_unique h h2, exact h3"
+      ]
+    },
+    "field.8": {
+      "name": "Wenn eine Zahl ungleich 0 mal b die 0 ergibt",
+      "teaches": "Schreibt man 0 als a * 0, entsteht die Form, die der Radierer nimmt",
+      "hints": [
+        "Ein a ungleich 0 mal b ergab 0. Dann ist b gleich 0. Der Radierer aus Level 4, mul_left_cancel, braucht zwei Seiten, die mit a beginnen. Schreibe die 0 in der Annahme als Produkt mit a.",
+        "Benutze mul_zero rückwärts, um die 0 in h zu a * 0 zu machen (lege a in den Zahlenplatz). Sobald h a * b = a * 0 lautet, lege mul_left_cancel mit ha und h auf have, dann bekommst du b = 0.",
+        "rw [← mul_zero a] at h, have h2 := mul_left_cancel ha h, exact h2"
+      ]
+    },
+    "field.9": {
+      "name": "Ist einer 0, dann auch das Produkt",
+      "teaches": "Eine 'oder'-Annahme wird mit cases geteilt, und jeder Zweig wird einzeln bewiesen",
+      "hints": [
+        "Die Annahme h sagt 'a ist 0 oder b ist 0'. Welches von beiden gilt, ist nicht bekannt, also müssen beide Fälle bewiesen werden. cases teilt die Annahme und macht zwei Ziele daraus.",
+        "Teile h mit cases: Im ersten Zweig ist h gleich a = 0, im zweiten ist h gleich b = 0. Mache in jedem Zweig den Buchstaben im Ziel mit h zu 0 und schließe den ersten Zweig mit zero_mul, den zweiten mit mul_zero ab.",
+        "cases h, rw [h], rw [zero_mul], rfl, rw [h], rw [mul_zero], rfl"
+      ]
+    },
+    "field.10": {
+      "name": "Null oder nicht null",
+      "teaches": "Regelkarte eq_zero_or_ne: Jede Zahl ist 0 oder nicht 0. Hole sie mit have heraus und teile sie mit cases",
+      "hints": [
+        "Diesmal sagt keine Annahme, ob a gleich 0 ist. Die Gleichung gilt trotzdem in beiden Fällen. Die letzte Regelkarte, eq_zero_or_ne, gibt 'a ist 0 oder a ist nicht 0'. Hole sie heraus und teile in die zwei Fälle.",
+        "Lege eq_zero_or_ne auf have und lege a in den Zahlenplatz, dann bekommst du h: a = 0 ∨ a ≠ 0. Teile es mit cases. Mache im ersten Zweig jedes a mit h zu 0 und schließe mit mul_zero ab. Benutze im zweiten Zweig mul_inv auf h und löse ihn wie Level 1.",
+        "have h := eq_zero_or_ne a, cases h, rw [h], rw [mul_zero], rfl, apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.11": {
+      "name": "Eine Seite wählen",
+      "teaches": "Bei einem 'oder'-Ziel wählst du mit left oder right die Seite, die du beweist",
+      "hints": [
+        "Das Ziel sagt 'a ist 0 oder b ist 0'. Eine der beiden Seiten zu beweisen genügt. a ist nicht 0, also steht fest, welche Seite sich beweisen lässt.",
+        "Wähle mit right die rechte Seite b = 0. Lege eq_zero_of_mul_eq_zero, die Karte aus Level 8, mit ha und h auf have, dann kommt b = 0 heraus.",
+        "right, have h2 := eq_zero_of_mul_eq_zero ha h, exact h2"
+      ]
+    },
+    "field.12": {
+      "name": "Boss: Wenn ein Produkt 0 ist",
+      "teaches": "In einem Körper gilt: Ist ein Produkt 0, dann ist einer der beiden Faktoren 0",
+      "hints": [
+        "Ergeben zwei Zahlen multipliziert 0, dann ist eine von ihnen 0. Deshalb lassen sich Gleichungen durch Faktorisieren lösen. Diesmal ist nicht bekannt, ob a gleich 0 ist. Wenn es nicht bekannt ist, teile in Fälle.",
+        "Lege eq_zero_or_ne mit a auf have, dann bekommst du h2: a = 0 ∨ a ≠ 0, und teile es mit cases. Wähle im ersten Zweig left, dann ist h2 schon das Ziel. Wähle im zweiten Zweig right und lege wie im vorigen Level eq_zero_of_mul_eq_zero mit h2 und h auf have.",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, have h3 := eq_zero_of_mul_eq_zero h2 h, exact h3"
+      ]
+    },
+    "field.c1": {
+      "name": "Herausforderung: Ein Produkt zweier Zahlen ungleich 0",
+      "teaches": "Zahlen ungleich 0 ergeben multipliziert eine Zahl ungleich 0",
+      "hints": [
+        "Das Produkt zweier Zahlen ungleich 0 ist nicht 0. Das ist der Boss, andersherum gelesen. Ein ≠ im Ziel lässt sich mit intro hereinnehmen.",
+        "Nimm h: a * b = 0 mit intro herein und lege dann eq_zero_of_mul_eq_zero mit ha und h auf have, dann bekommst du h2: b = 0. Benutze hb auf h2, dann wird es zu False.",
+        "intro, have h2 := eq_zero_of_mul_eq_zero ha h, apply hb at h2, exact h2"
+      ]
+    },
+    "field.c2": {
+      "name": "Herausforderung: Zahlen, die ihrem Quadrat gleichen",
+      "teaches": "In einem Körper sind 0 und 1 die einzigen Zahlen, die ihrem eigenen Quadrat gleichen",
+      "hints": [
+        "Beim Boss der Ringe ging es um einen Ring, in dem jede Zahl ihrem Quadrat gleicht. In einem Körper sind nur 0 und 1 so. Ist a nicht 0, lässt sich auf beiden Seiten ein a wegradieren.",
+        "Teile mit eq_zero_or_ne in die Fälle a ist 0 und a ist nicht 0. Ist es 0, wähle left. Sonst wähle right und benutze mul_one rückwärts, um nur das dritte a in h zu a * 1 zu machen. Sobald h a * a = a * 1 lautet, lege mul_left_cancel mit h2 und h auf have, dann bekommst du a = 1.",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, nth_rw 3 [← mul_one a] at h, have h3 := mul_left_cancel h2 h, exact h3"
+      ]
+    },
+    "field.c3": {
+      "name": "Herausforderung: Zahlen mit Quadrat 1",
+      "teaches": "In einem Körper sind 1 und -1 die einzigen Zahlen, deren Quadrat 1 ist. Faktorisiere und teile dann mit der Karte des Bosses",
+      "hints": [
+        "Gesucht sind die Zahlen, deren Quadrat 1 ist. In der Schule wurde a * a - 1 = 0 zu (a + 1) * (a - 1) = 0 faktorisiert. Hier ist es genauso. Die Karte aus Level 7 von Ausmultiplizieren und Faktorisieren übernimmt das Faktorisieren, und die Karte des Bosses teilt das Produkt.",
+        "Lege add_mul_sub mit a und 1 auf have, dann bekommst du h2: (a + 1) * (a - 1) = a * a - 1 * 1. Benutze h, mul_one und sub_self nacheinander auf h2, dann wird die rechte Seite zu 0. Benutze mul_eq_zero auf h2 und teile es mit cases. Wähle im ersten Zweig, a + 1 = 0, right, drehe es mit add_comm zu 1 + a = 0 um und benutze dann eq_neg_of_add_eq_zero, die Karte aus Level 6 der Ringe. Wähle im zweiten Zweig, a - 1 = 0, left und benutze eq_of_sub_eq_zero.",
+        "have h2 := add_mul_sub a 1, rw [h] at h2, rw [mul_one] at h2, rw [sub_self] at h2, apply mul_eq_zero at h2, cases h2, right, rw [add_comm] at h2, apply eq_neg_of_add_eq_zero at h2, exact h2, left, apply eq_of_sub_eq_zero at h2, exact h2"
+      ]
+    },
     "and.1": {
       "name": "Das Linke von beiden",
       "teaches": "Aussagen P, Q und 'und' (∧). cases teilt eine Annahme in zwei Zeilen",
@@ -5346,6 +5484,36 @@
     },
     "Rng.add_mul_sub": {
       "about": "Summe mal Differenz ist die Differenz der Quadrate."
+    },
+    "Rng.mul_inv": {
+      "about": "Regel der Körper: Eine Zahl ungleich 0 mal ihren Kehrwert (⁻¹) ist 1. Füttere sie mit der Annahme a ≠ 0, und du bekommst a * a⁻¹ = 1. Die 0 hat keinen Kehrwert, deshalb braucht die Karte die Annahme, dass die Zahl nicht 0 ist. Jeder Körper gehorcht dieser Regel, also nehmen wir sie ohne Beweis an."
+    },
+    "Rng.inv_mul": {
+      "about": "Auch der Kehrwert einer Zahl ungleich 0, vorn multipliziert, ergibt 1. Füttere sie mit der Annahme a ≠ 0, und du bekommst a⁻¹ * a = 1. Der Partner von mul_inv."
+    },
+    "Rng.mul_left_cancel": {
+      "about": "Radierer für Produkte: Wenn beide Seiten mit derselben Zahl ungleich 0 beginnen, kannst du sie wegradieren. Diese Karte nimmt zwei Annahmen (a ≠ 0 und a * b = a * c), also benutze sie mit have."
+    },
+    "Rng.zero_ne_one": {
+      "about": "Regel der Körper: 0 und 1 sind verschiedene Zahlen. Wenn eine Annahme die Form 0 = 1 hat, füttere diese Karte damit, um sie in False zu verwandeln. Jeder Körper gehorcht dieser Regel, also nehmen wir sie ohne Beweis an."
+    },
+    "Rng.ne_zero_of_mul_eq_one": {
+      "about": "Eine Zahl mit einem Partner, der multipliziert 1 ergibt, ist nicht 0. Füttere sie mit der Annahme a * b = 1, und du bekommst a ≠ 0."
+    },
+    "Rng.inv_ne_zero": {
+      "about": "Auch der Kehrwert einer Zahl ungleich 0 ist nicht 0. Füttere sie mit der Annahme a ≠ 0, und du bekommst a⁻¹ ≠ 0. Hole sie heraus, bevor du mit dem Kehrwert eines Kehrwerts arbeitest."
+    },
+    "Rng.inv_inv": {
+      "about": "Zweimal umdrehen gibt eine Zahl ungleich 0 zurück. Füttere sie mit der Annahme a ≠ 0, und du bekommst a⁻¹⁻¹ = a."
+    },
+    "Rng.eq_zero_of_mul_eq_zero": {
+      "about": "Ergibt eine Zahl ungleich 0 mal eine andere Zahl 0, dann ist die andere Zahl 0. Diese Karte nimmt zwei Annahmen (a ≠ 0 und a * b = 0), also benutze sie mit have."
+    },
+    "Rng.eq_zero_or_ne": {
+      "about": "Regel der Körper: Jede Zahl ist entweder 0 oder nicht 0. Lege sie auf have und lege a in den Zahlenplatz, dann erscheint die Annahme a = 0 ∨ a ≠ 0. Teile diese Annahme mit cases, dann kannst du den Fall a ist 0 und den Fall a ist nicht 0 einzeln beweisen. Wir nehmen sie ohne Beweis an."
+    },
+    "Rng.mul_eq_zero": {
+      "about": "Ist ein Produkt 0, dann ist einer der beiden Faktoren 0. Füttere sie mit der Annahme a * b = 0, und du bekommst a = 0 ∨ b = 0. Teile diese Annahme mit cases."
     },
     "constructor": {
       "about": "Wenn das Ziel die Form '… und …' (∧) hat, teilt es das Ziel in zwei. Beweise links und rechts getrennt. Ein Ziel der Form '… genau dann, wenn …' (↔) teilt sich in zwei Pfeile."

@@ -287,7 +287,7 @@ class GardenTreeTest {
         return Worlds.decode(file!!.readText())
     }
 
-    /** 대수 나무(1.8)는 소거 보스가 연다. 군은 줄기 밑동에 걸리고, 나머지 세 월드는 준비 중으로 걸려 있다 */
+    /** 대수 나무(1.8)는 소거 보스가 연다. 군은 줄기 밑동에 걸리고, 줄기 맨 위의 체까지 일곱 월드가 걸려 있다 */
     @Test
     fun theAlgebraTreeOpensAfterTheCancelBoss() {
         val real = realWorlds()
@@ -297,7 +297,7 @@ class GardenTreeTest {
         val before = cleared("intro", "seed", "add")
         val locked = GardenTree.of(real, before, TreeLayout.ALGEBRA)
         assertEquals(listOf("group", "hom", "commute", "plus", "ring", "expand", "field"), locked.lanterns.map { it.id })
-        assertEquals(listOf(true, true, true, true, true, true, false), locked.lanterns.map { it.playable })
+        assertEquals(listOf(true, true, true, true, true, true, true), locked.lanterns.map { it.playable })
         assertEquals(LanternState.LOCKED, locked.state("group"))
         assertEquals("소거 후", locked.caption("group"))
         assertEquals("소거 월드를 끝내면 열립니다.", locked.summaries.getValue("group").lockedReason)

@@ -60,9 +60,9 @@ def baseConstants : List Name := [
   ``Grp.f, ``Grp.homModel, ``Garden.HomData, ``Garden.HomData.map,
   -- the ring of the algebra tree
   ``Rng.R, ``Rng.model, ``Rng.instAdd, ``Rng.instNeg, ``Rng.instSub, ``Rng.instMul,
-  ``Rng.instOfNatZero, ``Rng.instOfNatOne, ``Rng.sub, ``Neg.neg,
+  ``Rng.instOfNatZero, ``Rng.instOfNatOne, ``Rng.sub, ``Neg.neg, ``Rng.instInv,
   ``Garden.RingData, ``Garden.RingData.carrier, ``Garden.RingData.add, ``Garden.RingData.neg,
-  ``Garden.RingData.zero, ``Garden.RingData.mul, ``Garden.RingData.one,
+  ``Garden.RingData.zero, ``Garden.RingData.mul, ``Garden.RingData.one, ``Garden.RingData.inv,
   -- the sets of the logic tree: what `∈`, `∩`, `∪`, `\`, `⊆` and `ᶜ` are made of
   ``Sets.Set, ``Sets.U, ``Sets.Set.Mem, ``Sets.instMembershipSet, ``Sets.Set.inter, ``Sets.instInterSet,
   ``Sets.Set.union, ``Sets.instUnionSet, ``Sets.Set.diff, ``Sets.instSDiffSet, ``Sets.Set.Subset,

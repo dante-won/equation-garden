@@ -26,8 +26,10 @@ public section
 
 namespace Garden
 
-/-- A commutative ring: the laws the rule cards of the three ring worlds state. The worlds
-"더하기와 빼기" and "환" never hand out `mul_comm`, so what they prove holds in every ring. -/
+/-- A field: the laws the rule cards of the ring worlds and of the field world state. The worlds
+"더하기와 빼기" and "환" never hand out `mul_comm`, so what they prove holds in every ring. The
+last three laws (`inv`, `zero_ne_one`, `mul_inv`) are handed out by the world "체" only, so what
+the worlds before it prove holds in every commutative ring. -/
 structure RingData where
   carrier : Type
   add : carrier → carrier → carrier
@@ -43,13 +45,35 @@ structure RingData where
   mul_comm : ∀ a b, mul a b = mul b a
   mul_one : ∀ a, mul a one = a
   mul_add : ∀ a b c, mul a (add b c) = add (mul a b) (mul a c)
+  inv : carrier → carrier
+  zero_ne_one : zero ≠ one
+  mul_inv : ∀ a, a ≠ zero → mul a (inv a) = one
 
-/-- There is a ring: the one with a single element. -/
+/-- There is a field: the one with two elements, `false` for 0 and `true` for 1. -/
 instance RingData.instNonempty : Nonempty RingData :=
-  ⟨{ carrier := Unit, add := fun _ _ => (), neg := fun _ => (), zero := (), mul := fun _ _ => (), one := (),
-     add_assoc := fun _ _ _ => rfl, add_comm := fun _ _ => rfl, add_zero := fun _ => rfl,
-     add_neg := fun _ => rfl, mul_assoc := fun _ _ _ => rfl, mul_comm := fun _ _ => rfl,
-     mul_one := fun _ => rfl, mul_add := fun _ _ _ => rfl }⟩
+  ⟨{ carrier := Bool, add := fun a b => a != b, neg := fun a => a, zero := false,
+     mul := fun a b => a && b, one := true, inv := fun a => a,
+     add_assoc := fun a b c => match a, b, c with
+       | false, false, false => rfl | false, false, true => rfl | false, true, false => rfl
+       | false, true, true => rfl | true, false, false => rfl | true, false, true => rfl
+       | true, true, false => rfl | true, true, true => rfl,
+     add_comm := fun a b => match a, b with
+       | false, false => rfl | false, true => rfl | true, false => rfl | true, true => rfl,
+     add_zero := fun a => match a with | false => rfl | true => rfl,
+     add_neg := fun a => match a with | false => rfl | true => rfl,
+     mul_assoc := fun a b c => match a, b, c with
+       | false, false, false => rfl | false, false, true => rfl | false, true, false => rfl
+       | false, true, true => rfl | true, false, false => rfl | true, false, true => rfl
+       | true, true, false => rfl | true, true, true => rfl,
+     mul_comm := fun a b => match a, b with
+       | false, false => rfl | false, true => rfl | true, false => rfl | true, true => rfl,
+     mul_one := fun a => match a with | false => rfl | true => rfl,
+     mul_add := fun a b c => match a, b, c with
+       | false, false, false => rfl | false, false, true => rfl | false, true, false => rfl
+       | false, true, true => rfl | true, false, false => rfl | true, false, true => rfl
+       | true, true, false => rfl | true, true, true => rfl,
+     zero_ne_one := fun h => Bool.noConfusion h,
+     mul_inv := fun a h => match a, h with | false, h => absurd rfl h | true, _ => rfl }⟩
 
 end Garden
 
