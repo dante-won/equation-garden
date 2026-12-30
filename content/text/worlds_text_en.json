@@ -17,6 +17,9 @@
     },
     "calculus": {
       "name": "Calculus"
+    },
+    "prob": {
+      "name": "Probability"
     }
   },
   "worlds": {
@@ -118,6 +121,15 @@
     },
     "wave": {
       "name": "Exponentials and Waves"
+    },
+    "chance": {
+      "name": "Events and Probability"
+    },
+    "cond": {
+      "name": "Conditional Probability"
+    },
+    "expect": {
+      "name": "Expected Value"
     }
   },
   "stages": {
@@ -6096,6 +6108,501 @@
         "Get D exp * q + exp * D q = 0 with have h2 := D_of_inv h. Shrink it to 1 + exp * D q = 0 with D_exp and h, put eq_neg_of_add_eq_zero on it and h2 is exp * D q = -1. Use one_mul backwards to write the D q of the goal as 1 * D q, and use h backwards to change the 1 into exp * q. Make q * (exp * D q) with mul_comm exp q and mul_assoc, then h2 changes it into q * -1, and mul_neg and mul_one turn that into -q.",
         "have h2 := D_of_inv h, rw [D_exp] at h2, rw [h] at h2, apply eq_neg_of_add_eq_zero at h2, rw [← one_mul (D q)], rw [← h], rw [mul_comm exp q], rw [mul_assoc], rw [h2], rw [mul_neg], rw [mul_one], rfl"
       ]
+    },
+    "chance.1": {
+      "name": "Two events that do not overlap",
+      "teaches": "Events and the probability P. Rule card P_add: for two events that do not overlap, the probabilities add",
+      "hints": [
+        "You have come to a new tree. A and B are events: things like \"the die shows an even number\". A ∪ B is \"A or B\", A ∩ B is \"A and B\", and ∅ is the event that cannot happen. P A is the probability that A happens, and it is a number of the ring, so the cards for adding and multiplying are the ones from the ring. The first rule is P_add: if two events cannot happen together (A ∩ B = ∅), the probability of \"A or B\" is the sum of the two probabilities.",
+        "The right side of the goal is P B + P A, in the other order. Turn it into P A + P B with add_comm and put P_add on apply. The goal that is left is A ∩ B = ∅, which is exactly the hypothesis h.",
+        "rw [add_comm], apply P_add, exact h"
+      ]
+    },
+    "chance.2": {
+      "name": "Practice: Three events",
+      "teaches": "P_add on a hypothesis turns it into an equation of probabilities",
+      "hints": [
+        "Here are three events, no two of which overlap. P_add can also go on a hypothesis. Put it on a hypothesis that says \"these do not overlap\" and that hypothesis becomes \"the probability of the union is the sum of the probabilities\".",
+        "Apply P_add at h2 and h2 becomes P (A ∪ B ∪ C) = P (A ∪ B) + P C. Rewrite the goal with h2, then do the same with h1.",
+        "apply P_add at h2, rw [h2], apply P_add at h1, rw [h1], rfl"
+      ]
+    },
+    "chance.3": {
+      "name": "It happens or it does not",
+      "teaches": "The complement Aᶜ and the sure event Ω. The probability of A plus the probability of not A is 1",
+      "hints": [
+        "Aᶜ is the event \"A does not happen\" (the complement). Ω is the event that always happens, and its probability is 1 (P_univ). A and Aᶜ cannot happen together (inter_compl), and one of the two always happens (union_compl). From these three, show that the probability that something happens plus the probability that it does not is 1. Do not start from the goal. Bring a known fact in as a hypothesis and work on it.",
+        "Put inter_compl on have with A and you get h: A ∩ Aᶜ = ∅. Apply P_add at h and h becomes P (A ∪ Aᶜ) = P A + P Aᶜ. Turn the left side of h into 1 with union_compl and P_univ, so h: 1 = P A + P Aᶜ. Use h backwards to close the goal.",
+        "have h := inter_compl A, apply P_add at h, rw [union_compl] at h, rw [P_univ] at h, rw [← h], rfl"
+      ]
+    },
+    "chance.4": {
+      "name": "The probability of the complement",
+      "teaches": "The probability that something does not happen is 1 minus the probability that it does",
+      "hints": [
+        "A probability that is hard to count directly, such as \"at least one six\", is found by counting the opposite and subtracting from 1. This is that equation. Write out the 1 with the card you just made.",
+        "Use P_compl_add backwards (with A) to turn 1 into P A + P Aᶜ. Flip the order with add_comm to get P Aᶜ + P A - P A, and the ring card add_sub_cancel removes what was added and subtracted.",
+        "rw [← P_compl_add A], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.5": {
+      "name": "Practice: The opposite of a sure thing",
+      "teaches": "The complement of an event with probability 1 has probability 0",
+      "hints": [
+        "If A has probability 1, the probability of not A is 0.",
+        "Get 1 - P A with P_compl and turn P A into 1 with h. sub_self reduces 1 - 1 to 0.",
+        "rw [P_compl], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "chance.6": {
+      "name": "The event that cannot happen",
+      "teaches": "The impossible event has probability 0. It is not a rule: it has to be derived",
+      "hints": [
+        "That ∅ has probability 0 looks obvious, but it is not on any rule card. It has to be derived. ∅ is the complement of Ω (compl_univ). So putting Ω into P_compl_add gives 1 + P ∅ = 1. You would like to remove the 1 from both sides, but for that the right side also has to look like \"1 plus something\".",
+        "Put P_compl_add on have with Ω. Use P_univ and compl_univ at h and h is 1 + P ∅ = 1. Use add_zero backwards to turn only the second 1 into 1 + 0 (nth_rw 2), so h: 1 + P ∅ = 1 + 0. Apply add_left_cancel at h and the leading 1 goes away, leaving h: P ∅ = 0.",
+        "have h := P_compl_add Ω, rw [P_univ] at h, rw [compl_univ] at h, nth_rw 2 [← add_zero 1] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "chance.7": {
+      "name": "Subtracting 0",
+      "teaches": "One more ring card: subtracting 0 changes nothing",
+      "hints": [
+        "Soon you will subtract something whose probability is 0. The ring worlds never made this card, so make it here. a is a number, not an event.",
+        "Get a + -0 with sub_def, turn -0 into 0 with neg_zero, and reduce a + 0 to a with add_zero.",
+        "rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
+      ]
+    },
+    "chance.8": {
+      "name": "Splitting an event in two",
+      "teaches": "A splits into \"A and B\" and \"A and not B\". The probability splits the same way",
+      "hints": [
+        "An event A splits into two pieces according to whether B happened: A ∩ B and A ∩ Bᶜ. Together the pieces make A (split), and the pieces do not overlap (split_disj). So the probability of A is the sum of the probabilities of the pieces. It is the idea used most often in computing probabilities.",
+        "Put split_disj on have with A and B and you get h, which says the two pieces do not overlap. Apply P_add at h and reduce the left side of h to P A with split, so h: P A = P (A ∩ B) + P (A ∩ Bᶜ). Rewrite P A in the goal with h and both sides are the same.",
+        "have h := split_disj A B, apply P_add at h, rw [split] at h, rw [h], rfl"
+      ]
+    },
+    "chance.9": {
+      "name": "Practice: A and not B",
+      "teaches": "Rewrite the split as a subtraction",
+      "hints": [
+        "The probability that A happens and B does not is the probability of A minus the probability that both happen. It is the same path as for the probability of a complement.",
+        "Put P_split on have with A and B to bring in h: P (A ∩ B) + P (A ∩ Bᶜ) = P A. Use h backwards to turn P A into the sum of the two pieces. Flip the two pieces with add_comm and add_sub_cancel removes what was added and subtracted.",
+        "have h := P_split A B, rw [← h], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.10": {
+      "name": "Practice: When they do not overlap",
+      "teaches": "Chain three cards you have made",
+      "hints": [
+        "If A and B cannot happen together, \"A and not B\" is just A. Check it with probabilities.",
+        "Get P A - P (A ∩ B) with P_inter_compl and turn the second part into 0 with h and P_empty. The sub_zero you just made removes the subtracted 0.",
+        "rw [P_inter_compl], rw [h], rw [P_empty], rw [sub_zero], rfl"
+      ]
+    },
+    "chance.11": {
+      "name": "Splitting a union",
+      "teaches": "A ∪ B splits into A and \"the part of B outside A\"",
+      "hints": [
+        "When A and B may overlap, P_add cannot be used directly. So split A ∪ B again into two pieces that do not overlap: all of A, and the part of B outside A (B ∩ Aᶜ). Together they make A ∪ B (union_rest), and they do not overlap (rest_disj).",
+        "Put rest_disj on have with A and B. Apply P_add at h and reduce the left side of h to P (A ∪ B) with union_rest, and h is the goal.",
+        "have h := rest_disj A B, apply P_add at h, rw [union_rest] at h, exact h"
+      ]
+    },
+    "chance.12": {
+      "name": "Practice: Nothing to add",
+      "teaches": "If B never leaves A, the union has the same probability",
+      "hints": [
+        "That no part of B lies outside A means B sits inside A. Then joining B to A changes nothing.",
+        "Get P A + P (B ∩ Aᶜ) with P_union_rest and turn the second part into 0 with h and P_empty. Close with add_zero.",
+        "rw [P_union_rest], rw [h], rw [P_empty], rw [add_zero], rfl"
+      ]
+    },
+    "chance.13": {
+      "name": "Not not",
+      "teaches": "The complement of the complement has the original probability. Shown from probabilities alone, with no rule that the events are equal",
+      "hints": [
+        "\"It is not the case that A does not happen\" should be the same event as A, but there is no such rule card. Still, you can show the probabilities are equal. Using P_compl twice gives 1 - (1 - P A). The rest is a ring computation.",
+        "Use P_compl twice and the goal is 1 - (1 - P A) = P A. Open the outer subtraction into 1 + -(1 - P A) with sub_def 1 (1 - P A), and flip -(1 - P A) into P A - 1 with neg_sub. Get P A - 1 + 1 with add_comm and sub_add_cancel closes it.",
+        "rw [P_compl], rw [P_compl], rw [sub_def 1 (1 - P A)], rw [neg_sub], rw [add_comm], rw [sub_add_cancel], rfl"
+      ]
+    },
+    "chance.14": {
+      "name": "Boss: The union and the overlap",
+      "teaches": "When two events overlap: the probability of the union plus the probability of the overlap is the sum of the two probabilities",
+      "hints": [
+        "Simply adding P A and P B counts the overlap A ∩ B twice. So P (A ∪ B) + P (A ∩ B) = P A + P B. It is called the principle of inclusion and exclusion. Use the two splits you have made. Split A ∪ B on the left into A and the rest, and split B on the right into its overlap with A and the rest. The new rule inter_comm says A ∩ B and B ∩ A are the same event.",
+        "Turn the left side into P A + P (B ∩ Aᶜ) + P (A ∩ B) with P_union_rest. Put P_split on have with B and A to bring in h: P (B ∩ A) + P (B ∩ Aᶜ) = P B, and use h backwards to split P B on the right. Turn B ∩ A into A ∩ B with inter_comm B A and both sides hold the same three terms. Move the brackets on the left to the back with add_assoc and flip the last two with add_comm, and the sides are the same.",
+        "rw [P_union_rest], have h := P_split B A, rw [← h], rw [inter_comm B A], rw [add_assoc], rw [add_comm (P (B ∩ Aᶜ)) (P (A ∩ B))], rfl"
+      ]
+    },
+    "chance.c1": {
+      "name": "Challenge: Written with a subtraction",
+      "teaches": "The probability of a union: add, then subtract the overlap once",
+      "hints": [
+        "Rewrite the equation from the boss in the form textbooks use. Add the two probabilities and subtract the overlap once.",
+        "Use P_union_add_inter backwards to turn P A + P B into P (A ∪ B) + P (A ∩ B), and add_sub_cancel closes it.",
+        "rw [← P_union_add_inter], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.c2": {
+      "name": "Challenge: When the overlap is all of A",
+      "teaches": "If the overlap has the same probability as A, the union has the probability of B",
+      "hints": [
+        "That A ∩ B has the same probability as A means that, as far as probability goes, A sits inside B. Then joining A leaves the probability of B. Bring the boss equation in as a hypothesis and cancel the same thing from both sides.",
+        "Put P_union_add_inter on have with A and B. Turn P (A ∩ B) in h2 into P A with h, so h2: P (A ∪ B) + P A = P A + P B. Flip the right side with add_comm (P A) (P B) so both sides end in P A, and apply add_right_cancel at h2 to remove it.",
+        "have h2 := P_union_add_inter A B, rw [h] at h2, rw [add_comm (P A) (P B)] at h2, apply add_right_cancel at h2, exact h2"
+      ]
+    },
+    "chance.c3": {
+      "name": "Challenge: Three pieces",
+      "teaches": "A ∪ B is three pieces: \"only A\", \"only B\", and \"both\"",
+      "hints": [
+        "The union of two events splits into three pieces that do not overlap: only A happened, only B happened, and both happened. They are the three regions of a Venn diagram.",
+        "Turn the right side into P A + P (B ∩ Aᶜ) with P_union_rest, put P_split on have with A and B to bring in h, and use h backwards to split P A into P (A ∩ B) + P (A ∩ Bᶜ). Now both sides hold the same three terms in different orders. On the left, send P (A ∩ B) to the front with add_comm, and use add_assoc backwards to move the brackets to the front.",
+        "rw [P_union_rest], have h := P_split A B, rw [← h], rw [add_comm (P (A ∩ Bᶜ) + P (B ∩ Aᶜ)) (P (A ∩ B))], rw [← add_assoc], rfl"
+      ]
+    },
+    "chance.c4": {
+      "name": "Challenge: When both are sure",
+      "teaches": "Two events with probability 1 happen together with probability 1",
+      "hints": [
+        "If A and B both have probability 1, the probability that they happen together is 1 too. A ring has no comparison of sizes, so \"a probability is never more than 1\" cannot be used. That the union has probability 1 is given as a hypothesis instead.",
+        "Put P_union_add_inter on have with A and B. Turn h into 1 + P (A ∩ B) = 1 + 1 with ha, hb and hu, and apply add_left_cancel at h to remove the leading 1.",
+        "have h := P_union_add_inter A B, rw [ha] at h, rw [hb] at h, rw [hu] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "cond.1": {
+      "name": "A probability with a condition",
+      "teaches": "A new symbol Pc and the rule card mul_rule: a conditional probability times the probability of the condition is the probability that both happen",
+      "hints": [
+        "Pc A B is the probability that A happens when you know that B happened. Books write it P(A | B) and call it a conditional probability. Think of the probability of being late, counted only over rainy days. A ring has no division, so it cannot be written as \"P (A ∩ B) divided by P B\". It is written with a multiplication instead. mul_rule: Pc A B * P B = P (A ∩ B). If B happens, and within that A happens, then both happened.",
+        "Turn the left side into P (A ∩ B) with mul_rule and flip the order with inter_comm.",
+        "rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.2": {
+      "name": "A condition that says nothing",
+      "teaches": "Conditioning on the event that always happens gives the ordinary probability",
+      "hints": [
+        "Ω always happens, so the condition \"given that Ω happened\" tells you nothing. So Pc A Ω is just P A. The new rule inter_univ says A ∩ Ω = A.",
+        "Put mul_rule on have with A and Ω and you get h: Pc A Ω * P Ω = P (A ∩ Ω). Reduce the left side to Pc A Ω with P_univ and mul_one, and the right side to P A with inter_univ.",
+        "have h := mul_rule A Ω, rw [P_univ] at h, rw [mul_one] at h, rw [inter_univ] at h, exact h"
+      ]
+    },
+    "cond.3": {
+      "name": "Practice: Conditioned on itself",
+      "teaches": "The probability of A given A",
+      "hints": [
+        "If you know A happened, then A certainly happened. With no division it cannot be written \"Pc A A = 1\", so it is written multiplied by P A. The new rule inter_self is A ∩ A = A.",
+        "Get P (A ∩ A) with mul_rule and reduce it with inter_self.",
+        "rw [mul_rule], rw [inter_self], rfl"
+      ]
+    },
+    "cond.4": {
+      "name": "Flipping the condition",
+      "teaches": "Bayes' theorem: the equation that links \"A given B\" and \"B given A\"",
+      "hints": [
+        "\"The probability that the test is positive when you are ill\" and \"the probability that you are ill when the test is positive\" are different. Bayes' theorem links the two. Both sides are just two ways of writing the probability that both happen.",
+        "Use mul_rule twice to get P (A ∩ B) = P (B ∩ A), and close with inter_comm.",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.5": {
+      "name": "Practice: When they cannot happen together",
+      "teaches": "The conditional probability of events that cannot happen together",
+      "hints": [
+        "If A and B cannot happen together, there is no way for A to happen once B has.",
+        "Get P (A ∩ B) with mul_rule and turn it into 0 with h and P_empty.",
+        "rw [mul_rule], rw [h], rw [P_empty], rfl"
+      ]
+    },
+    "cond.6": {
+      "name": "Adding up the cases",
+      "teaches": "The law of total probability: split into the case B and the case not B, and add",
+      "hints": [
+        "When the probability of A is hard to find directly, split into cases. The probability of being late on a rainy day and on a dry day, each multiplied by the probability of that kind of day and added, is the overall probability of being late. The splitting card P_split from the world of events is used again.",
+        "Use mul_rule twice to get P (A ∩ B) + P (A ∩ Bᶜ), and P_split folds that into P A.",
+        "rw [mul_rule], rw [mul_rule], rw [P_split], rfl"
+      ]
+    },
+    "cond.7": {
+      "name": "Practice: Three events in turn",
+      "teaches": "Multiplying conditional probabilities in turn gives the probability that all happen",
+      "hints": [
+        "Multiply in turn: C happens, then B happens given that, then A happens given those. It is the computation used when drawing cards one at a time.",
+        "Use mul_rule and the bracket folds into P (B ∩ C). That gives Pc A (B ∩ C) * P (B ∩ C), and mul_rule can be used once more.",
+        "rw [mul_rule], rw [mul_rule], rfl"
+      ]
+    },
+    "cond.8": {
+      "name": "Bayes' theorem in full",
+      "teaches": "When the condition is flipped, the denominator is the sum over the cases",
+      "hints": [
+        "This is the form actually used in the test problem. All you know is \"the probability of a positive when ill\" and \"the probability of a positive when not ill\". The probability P A of a positive is unknown, and the sum over the cases stands in its place. It looks long, but two cards you have made are enough.",
+        "P_total folds the bracket into P A. What is left, Pc B A * P A = Pc A B * P B, becomes the same on both sides with bayes.",
+        "rw [P_total], rw [bayes], rfl"
+      ]
+    },
+    "cond.9": {
+      "name": "Events that have nothing to do with each other",
+      "teaches": "Independence: the probability that both happen is the product of the two probabilities. A condition does not change the probability",
+      "hints": [
+        "When you toss a coin twice, the first result has no effect on the second. Two such events are called independent, and as an equation that is P (A ∩ B) = P A * P B. The hypothesis h says so. When they are independent, knowing that B happened leaves the probability of A as it was (written here with P B multiplied on both sides).",
+        "Turn the left side into P (A ∩ B) with mul_rule and it is the hypothesis h.",
+        "rw [mul_rule], exact h"
+      ]
+    },
+    "cond.10": {
+      "name": "Independence goes both ways",
+      "teaches": "If A is independent of B, then B is independent of A",
+      "hints": [
+        "Independence is not a property of one side only. Written in the other order it says the same thing.",
+        "Flip B ∩ A into A ∩ B with inter_comm and P B * P A into P A * P B with mul_comm, and it is h.",
+        "rw [inter_comm], rw [mul_comm], exact h"
+      ]
+    },
+    "cond.11": {
+      "name": "Practice: Not overlapping yet independent",
+      "teaches": "\"Cannot happen together\" and \"independent\" are different things",
+      "hints": [
+        "Not overlapping and being independent are easy to confuse. Two events that cannot happen together are in fact strongly tied: if one happens the other cannot. For both to hold, the product of the two probabilities has to be 0.",
+        "Use h2 backwards to turn P A * P B into P (A ∩ B), and make it 0 with h1 and P_empty.",
+        "rw [← h2], rw [h1], rw [P_empty], rfl"
+      ]
+    },
+    "cond.12": {
+      "name": "Independent of the complement too",
+      "teaches": "If A is independent of B, it is also independent of B not happening",
+      "hints": [
+        "If whether B happens has nothing to do with A, then whether B fails to happen has nothing to do with A either. Write out both sides with the cards P_inter_compl and P_compl from the world of events and they become the same.",
+        "Turn the left side into P A - P (A ∩ B) with P_inter_compl and into P A - P A * P B with h. The right side becomes P A * (1 - P B) with P_compl, and spreading it out with mul_sub and mul_one gives the same expression.",
+        "rw [P_inter_compl], rw [h], rw [P_compl], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "cond.13": {
+      "name": "Practice: The sure event",
+      "teaches": "The event that always happens is independent of every event",
+      "hints": [
+        "Ω always happens, so it tells you nothing about any event. So it is independent of every event.",
+        "Reduce the left side to P A with inter_univ, and the right side to P A with P_univ and mul_one.",
+        "rw [inter_univ], rw [P_univ], rw [mul_one], rfl"
+      ]
+    },
+    "cond.14": {
+      "name": "Boss: Neither happens",
+      "teaches": "If A and B are independent, so are the two complements. Use a card you made twice, on hypotheses",
+      "hints": [
+        "If A and B are independent, then \"A does not happen\" and \"B does not happen\" are independent too. Pushing through the computation gets long. Look instead at the card indep_compl you just made. It turns the second event of an independent pair into its complement. What would you have to do to turn the first one as well?",
+        "Put indep_compl on have with h and you get h2: P (A ∩ Bᶜ) = P A * P Bᶜ. Flip the order in h2 with inter_comm and mul_comm, so h2: P (Bᶜ ∩ A) = P Bᶜ * P A, which says Bᶜ and A are independent. Use indep_compl on it once more and h3: P (Bᶜ ∩ Aᶜ) = P Bᶜ * P Aᶜ. Flip the order in the goal with inter_comm and mul_comm and it is h3.",
+        "have h2 := indep_compl h, rw [inter_comm] at h2, rw [mul_comm] at h2, have h3 := indep_compl h2, rw [inter_comm], rw [mul_comm], exact h3"
+      ]
+    },
+    "cond.c1": {
+      "name": "Challenge: Still a probability under a condition",
+      "teaches": "Under the same condition, the probability of A plus the probability of not A is 1 (written multiplied by the probability of the condition)",
+      "hints": [
+        "Given that B happened, the probability that A happens plus the probability that it does not should be 1. A probability under a condition is still a probability. With no division, both sides are written multiplied by P B. This time the condition B is the one split by A.",
+        "Use mul_rule twice to get P (A ∩ B) + P (Aᶜ ∩ B). Send B to the front in both with inter_comm A B and inter_comm Aᶜ B, giving P (B ∩ A) + P (B ∩ Aᶜ), and P_split folds it into P B.",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm A B], rw [inter_comm Aᶜ B], rw [P_split], rfl"
+      ]
+    },
+    "cond.c2": {
+      "name": "Challenge: An event independent of itself",
+      "teaches": "An event independent of itself has probability 0 or 1",
+      "hints": [
+        "Can an event be independent of itself? Then P A = P A * P A would have to hold. The only numbers equal to their own square are 0 and 1, so such an event never happens or always happens. A ring has no good way to say \"0 or 1\", so it is written P A * (1 - P A) = 0.",
+        "Use inter_self at h and h is P A = P A * P A. Spread the goal out with mul_sub and mul_one to get P A - P A * P A, use h backwards to turn P A * P A into P A, and sub_self closes it.",
+        "rw [inter_self] at h, rw [mul_sub], rw [mul_one], rw [← h], rw [sub_self], rfl"
+      ]
+    },
+    "cond.c3": {
+      "name": "Challenge: The same probability either way",
+      "teaches": "If the conditional probability of A is the same value whether or not B happens, that value is the probability of A",
+      "hints": [
+        "If the probability of A is the same number k both when B happened and when it did not, then the probability without knowing about B is k as well. Write out P A with the card P_total, which adds up the cases, and k appears twice. Pull k out.",
+        "Put P_total on have with A and B to bring in h3, and use h3 backwards to turn P A into Pc A B * P B + Pc A Bᶜ * P Bᶜ. Turn the conditional probabilities into k with h1 and h2 to get k * P B + k * P Bᶜ. Use mul_add backwards to fold it into k * (P B + P Bᶜ), and close with P_compl_add and mul_one.",
+        "have h3 := P_total A B, rw [← h3], rw [h1], rw [h2], rw [← mul_add], rw [P_compl_add], rw [mul_one], rfl"
+      ]
+    },
+    "expect.1": {
+      "name": "The expected value of a sum",
+      "teaches": "Random variables and the expected value E. Rule card E_add: the expected value of a sum is the sum of the expected values",
+      "hints": [
+        "In this world the letters of the ring are read as random variables. X, Y and Z are numbers whose value depends on the outcome, like \"the number a die shows\". The cards for adding and multiplying are the ones from the ring. What is new is E. E X is the expected value of X: the average over many tries. The first rule is E_add: the expected value of a sum is the sum of the expected values. It holds even when the two random variables are tied to each other.",
+        "X + Y + Z is (X + Y) + Z. Use E_add twice.",
+        "rw [E_add], rw [E_add], rfl"
+      ]
+    },
+    "expect.2": {
+      "name": "The expected value of 0",
+      "teaches": "The random variable that is always 0 has expected value 0",
+      "hints": [
+        "The average of a random variable that is always 0 is 0. It is not a rule: it follows from E_add. Remember the card eq_zero_of_add_self from the ring world.",
+        "Put eq_zero_of_add_self on apply and the goal becomes E 0 + E 0 = E 0. Use E_add backwards to fold it into E (0 + 0), then reduce with add_zero.",
+        "apply eq_zero_of_add_self, rw [← E_add], rw [add_zero], rfl"
+      ]
+    },
+    "expect.3": {
+      "name": "The expected value of the negative",
+      "teaches": "The expected value of a random variable with its sign flipped is the expected value with its sign flipped",
+      "hints": [
+        "To show something is the negative, show that the sum is 0 (eq_neg_of_add_eq_zero).",
+        "Put eq_neg_of_add_eq_zero on apply and the goal becomes E X + E (-X) = 0. Use E_add backwards to fold it into E (X + -X), then close with add_neg and E_zero.",
+        "apply eq_neg_of_add_eq_zero, rw [← E_add], rw [add_neg], rw [E_zero], rfl"
+      ]
+    },
+    "expect.4": {
+      "name": "The expected value of a difference",
+      "teaches": "The expected value of a difference is the difference of the expected values",
+      "hints": [
+        "Unfold the subtraction, do the work, and fold it back.",
+        "Get E (X + -Y) with sub_def and split it with E_add. Once E_neg has turned E (-Y) into -E Y, use sub_def backwards to fold it into a subtraction.",
+        "rw [sub_def], rw [E_add], rw [E_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "expect.5": {
+      "name": "Practice: Minus one",
+      "teaches": "Rule card E_one: the random variable that is always 1 has expected value 1",
+      "hints": [
+        "The second rule is E_one: the average of the random variable that is always 1 is 1. In the calculus tree D 1 = 0 could be derived, but E 1 = 1 cannot, so it is given as a rule.",
+        "Get E X - E 1 with E_sub and rewrite with E_one.",
+        "rw [E_sub], rw [E_one], rfl"
+      ]
+    },
+    "expect.6": {
+      "name": "The expected value of an expected value",
+      "teaches": "Rule card E_E_mul: an expected value is a fixed number, so it comes out of E. Taking the expected value again changes nothing",
+      "hints": [
+        "This is the third and last rule. E X no longer depends on the outcome: it is a fixed number. The average of a fixed number times something is that number times the average. E_E_mul: E (E X * Y) = E X * E Y. Use it to show that the expected value of an expected value is the same. But E (E X) has no multiplication in it. You have to make one.",
+        "Use mul_one backwards to turn only the first E X into E X * 1 (nth_rw 1). Then the left side is E (E X * 1) and E_E_mul applies. When it is E X * E 1, close with E_one and mul_one.",
+        "nth_rw 1 [← mul_one (E X)], rw [E_E_mul], rw [E_one], rw [mul_one], rfl"
+      ]
+    },
+    "expect.7": {
+      "name": "Practice: Minus the average",
+      "teaches": "A random variable minus its average has expected value 0",
+      "hints": [
+        "Subtract its average from X and you get a random variable whose average is 0. It measures how far X is from its average (the deviation), and it is used later for the variance.",
+        "Get E X - E (E X) with E_sub, turn the second part into E X with E_E, and sub_self closes it.",
+        "rw [E_sub], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.8": {
+      "name": "Multiplying by a fixed number",
+      "teaches": "Something equal to its own expected value (a constant) comes out of E",
+      "hints": [
+        "The hypothesis E c = c says that c is a fixed number that does not depend on the outcome (a constant): averaging it leaves it as it is. A constant comes out of E. E_E_mul only pulls out things of the form \"E something\", so c has to be rewritten in that form.",
+        "Use hc backwards and every c becomes E c, giving E (E c * X) = E c * E X. Use E_E_mul and both sides are the same.",
+        "rw [← hc], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.9": {
+      "name": "Practice: An expected value on the right",
+      "teaches": "An expected value multiplied on the right comes out as well",
+      "hints": [
+        "E_E_mul has the expected value multiplied on the left. Make a card for the form with it on the right too.",
+        "Flip the order with mul_comm X (E Y) to get E (E Y * X) and use E_E_mul. When it is E Y * E X, flip it back with mul_comm (E Y) (E X).",
+        "rw [mul_comm X (E Y)], rw [E_E_mul], rw [mul_comm (E Y) (E X)], rfl"
+      ]
+    },
+    "expect.10": {
+      "name": "Variance",
+      "teaches": "A new symbol Var (variance) and the card var_def: the average of the square minus the square of the average. A constant has variance 0",
+      "hints": [
+        "Var X is the variance of X. It measures how far the values spread from the average. The definition is var_def: Var X = E (X * X) - E X * E X, the average of the square minus the square of the average. A constant, which always has the same value, does not spread at all, so its variance should be 0.",
+        "Open with var_def to get E (c * c) - E c * E c. Use hc backwards to turn only the first c into E c (nth_rw 1), giving E (E c * c), and E_E_mul turns it into E c * E c. The same thing is subtracted from itself, so sub_self closes it.",
+        "rw [var_def], nth_rw 1 [← hc], rw [E_E_mul], rw [sub_self], rfl"
+      ]
+    },
+    "expect.11": {
+      "name": "Another way to see the variance",
+      "teaches": "The variance is the expected value of \"X minus its average\" times X",
+      "hints": [
+        "The definition of variance shows no value with the average subtracted. Yet spreading out the right side gives the definition.",
+        "Open the left side with var_def. On the right, spread into E (X * X - E X * X) with sub_mul, split with E_sub, and turn E (E X * X) into E X * E X with E_E_mul.",
+        "rw [var_def], rw [sub_mul], rw [E_sub], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.12": {
+      "name": "Covariance",
+      "teaches": "A new symbol Cov (covariance) and the card cov_def. The covariance of something with itself is its variance",
+      "hints": [
+        "Cov X Y is the covariance of X and Y. It measures how much the two grow and shrink together. The definition is cov_def: Cov X Y = E (X * Y) - E X * E Y. It looks like the definition of variance. Put X in the place of Y and it is the variance.",
+        "Open both sides with cov_def and var_def and they are the same.",
+        "rw [cov_def], rw [var_def], rfl"
+      ]
+    },
+    "expect.13": {
+      "name": "Practice: In either order",
+      "teaches": "Covariance is the same in either order",
+      "hints": [
+        "How much X and Y move together is how much Y and X move together.",
+        "Use cov_def twice to open both sides. Flip the products on the left with mul_comm X Y and mul_comm (E X) (E Y) and the sides are the same.",
+        "rw [cov_def], rw [cov_def], rw [mul_comm X Y], rw [mul_comm (E X) (E Y)], rfl"
+      ]
+    },
+    "expect.14": {
+      "name": "Practice: When they are independent",
+      "teaches": "If the expected value of the product is the product of the expected values, the covariance is 0",
+      "hints": [
+        "When two random variables are independent, the expected value of the product is the product of the expected values (hypothesis h). Then the covariance is 0. Two things that have nothing to do with each other do not move together.",
+        "Open with cov_def and rewrite E (X * Y) with h. Something is subtracted from itself.",
+        "rw [cov_def], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "expect.15": {
+      "name": "Practice: Covariance with a constant",
+      "teaches": "A fixed number does not move together with any random variable",
+      "hints": [
+        "E Y is a fixed number. The covariance with something that does not move is 0.",
+        "Open with cov_def to get E (X * E Y) - E X * E (E Y). E_mul_E turns the first part into E X * E Y, and E_E turns E (E Y) in the second into E Y.",
+        "rw [cov_def], rw [E_mul_E], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.16": {
+      "name": "Boss: How far each is from its average",
+      "teaches": "What covariance means: the expected value of the product of how far each is from its own average",
+      "hints": [
+        "This equation shows why covariance is \"how much they move together\". When X is above its average and Y is above its average too, the product is positive, and when they go opposite ways it is negative. The average of that product is the covariance. Spread out the right side to match the definition. Start with the second bracket, and \"the expected value of something minus its average is 0\" (E_center) wipes out a whole piece.",
+        "Spread the second bracket with mul_sub and split with E_sub to get E ((X - E X) * Y) - E ((X - E X) * E Y). Pull the second part out as E (X - E X) * E Y with E_mul_E, and E_center makes it 0, which zero_mul and sub_zero remove. What is left, E ((X - E X) * Y), becomes E (X * Y) - E X * E Y with sub_mul, E_sub and E_E_mul. Open the left side with cov_def and the sides are the same.",
+        "rw [mul_sub], rw [E_sub], rw [E_mul_E], rw [E_center], rw [zero_mul], rw [sub_zero], rw [sub_mul], rw [E_sub], rw [E_E_mul], rw [cov_def], rfl"
+      ]
+    },
+    "expect.c1": {
+      "name": "Challenge: What variance means",
+      "teaches": "The variance is the expected value of the square of the distance from the average",
+      "hints": [
+        "This is what variance originally means: square the distance from the average and take the average. You could spread it all out from the start, but you have the card from the boss. The variance was the covariance of something with itself.",
+        "Use cov_self backwards to turn Var X into Cov X X, open it with cov_center, and the sides are the same.",
+        "rw [← cov_self], rw [cov_center], rfl"
+      ]
+    },
+    "expect.c2": {
+      "name": "Challenge: When the average is 0",
+      "teaches": "A random variable with average 0 has the expected value of its square as its variance",
+      "hints": [
+        "If the average is 0 there is nothing to subtract, so the variance is just the average of the square.",
+        "Open with var_def and turn E X into 0 with h to get E (X * X) - 0 * 0. Remove it with mul_zero and sub_zero.",
+        "rw [var_def], rw [h], rw [mul_zero], rw [sub_zero], rfl"
+      ]
+    },
+    "expect.c3": {
+      "name": "Challenge: A random variable that is 0 or 1",
+      "teaches": "A random variable equal to its own square (0 or 1) has variance p(1 - p)",
+      "hints": [
+        "Some random variables are 1 when an event happens and 0 when it does not. Such a variable equals its own square (hypothesis h). Its expected value E X is then the probability p of the event, and its variance is p(1 - p). This is where the variance of a coin toss comes from.",
+        "Open with var_def and turn X * X into X with h to get E X - E X * E X. Spread out the right side with mul_sub and mul_one and it is the same expression.",
+        "rw [var_def], rw [h], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "expect.c4": {
+      "name": "Challenge: The variance of a constant multiple",
+      "teaches": "Multiplying a random variable by a constant multiplies the variance by the square of the constant",
+      "hints": [
+        "Double the values and the spread (the variance) becomes four times as large. In general, multiplying by c multiplies the variance by c * c. Opening both sides with the definition looks long, but the card mul_mul_self from the ring world (a * b * (a * b) = a * a * (b * b)) sorts out the order of the products in one go. To pull the constant c out of E, c has to be rewritten as E c.",
+        "Use var_def twice to open both sides. Turn c * X * (c * X) into c * c * (X * X) with mul_mul_self and move it to c * (c * (X * X)) with mul_assoc. Use hc backwards to turn every c into E c, and E_E_mul can be used three times, making the left side E c * (E c * E (X * X)) - E c * E X * (E c * E X). Spread out the right side with mul_sub, then match the first part on the left with mul_assoc backwards and the second with mul_mul_self.",
+        "rw [var_def], rw [var_def], rw [mul_mul_self], rw [mul_assoc], rw [← hc], rw [E_E_mul], rw [E_E_mul], rw [E_E_mul], rw [mul_sub], rw [← mul_assoc], rw [mul_mul_self], rfl"
+      ]
     }
   },
   "cards": {
@@ -6981,6 +7488,123 @@
     },
     "Rng.D_exp": {
       "about": "Rule of derivatives: exp (the exponential function eˣ) is its own derivative."
+    },
+    "Rng.P_add": {
+      "about": "Rule of probability: for two events that cannot happen together, the probabilities add. With apply on the goal P (A ∪ B) = P A + P B it leaves \"do they overlap?\", and on a hypothesis A ∩ B = ∅ it turns that hypothesis into an equation of probabilities."
+    },
+    "Rng.inter_compl": {
+      "about": "Rule of events: A and its complement cannot happen together. You can also put it on have with an event to bring it in as a hypothesis."
+    },
+    "Rng.union_compl": {
+      "about": "Rule of events: one of A and its complement always happens."
+    },
+    "Rng.P_univ": {
+      "about": "Rule of probability: the event Ω, which always happens, has probability 1."
+    },
+    "Rng.P_compl_add": {
+      "about": "The probability that an event happens plus the probability that it does not is 1."
+    },
+    "Rng.P_compl": {
+      "about": "The probability that an event does not happen is 1 minus the probability that it does."
+    },
+    "Rng.compl_univ": {
+      "about": "Rule of events: the complement of the event that always happens is the event that never does."
+    },
+    "Rng.P_empty": {
+      "about": "The event that never happens has probability 0."
+    },
+    "Rng.sub_zero": {
+      "about": "Subtracting 0 changes nothing."
+    },
+    "Rng.split": {
+      "about": "Rule of events: A is \"A and B\" together with \"A and not B\"."
+    },
+    "Rng.split_disj": {
+      "about": "Rule of events: \"A and B\" and \"A and not B\" cannot happen together. Put it on have with two events to bring it in as a hypothesis."
+    },
+    "Rng.P_split": {
+      "about": "The probability of A splits into the part where B happens and the part where it does not. Used backwards it splits P A into the two pieces."
+    },
+    "Rng.P_inter_compl": {
+      "about": "The probability that A happens and B does not is the probability of A minus the probability that both happen."
+    },
+    "Rng.union_rest": {
+      "about": "Rule of events: A together with \"the part of B outside A\" is A ∪ B."
+    },
+    "Rng.rest_disj": {
+      "about": "Rule of events: A and \"the part of B outside A\" cannot happen together. Put it on have with two events to bring it in as a hypothesis."
+    },
+    "Rng.P_union_rest": {
+      "about": "Splits the probability of a union into two pieces that do not overlap: all of A, and the part of B outside A."
+    },
+    "Rng.inter_comm": {
+      "about": "Rule of events: \"A and B\" and \"B and A\" are the same event."
+    },
+    "Rng.P_union_add_inter": {
+      "about": "Inclusion and exclusion: the probability of the union plus the probability of the overlap is the sum of the two probabilities, because the overlap is counted twice."
+    },
+    "Rng.mul_rule": {
+      "about": "Rule of conditional probability: the probability of A given B (Pc A B) times the probability of B is the probability that both happen."
+    },
+    "Rng.inter_univ": {
+      "about": "Rule of events: \"and\" with the event that always happens changes nothing."
+    },
+    "Rng.Pc_univ": {
+      "about": "Conditioning on the event that always happens gives the ordinary probability."
+    },
+    "Rng.inter_self": {
+      "about": "Rule of events: \"A and A\" is A."
+    },
+    "Rng.bayes": {
+      "about": "Bayes' theorem: it flips the condition. The probability of A given B times the probability of B equals the probability of B given A times the probability of A."
+    },
+    "Rng.P_total": {
+      "about": "Law of total probability: adding the case where B happens and the case where it does not gives the probability of A. Used backwards it splits P A into cases."
+    },
+    "Rng.indep_compl": {
+      "about": "If A and B are independent, so are A and the complement of B. With apply on the goal it leaves \"are A and B independent?\". You can also give the independence hypothesis to have to bring the equation in."
+    },
+    "Rng.E_add": {
+      "about": "Rule of expected value: the expected value of a sum is the sum of the expected values."
+    },
+    "Rng.E_zero": {
+      "about": "The random variable that is always 0 has expected value 0."
+    },
+    "Rng.E_neg": {
+      "about": "The expected value of a random variable with its sign flipped is the expected value with its sign flipped."
+    },
+    "Rng.E_sub": {
+      "about": "The expected value of a difference is the difference of the expected values."
+    },
+    "Rng.E_one": {
+      "about": "Rule of expected value: the random variable that is always 1 has expected value 1."
+    },
+    "Rng.E_E_mul": {
+      "about": "Rule of expected value: an expected value is a fixed number, so it comes out of E."
+    },
+    "Rng.E_E": {
+      "about": "The expected value of an expected value is the same expected value."
+    },
+    "Rng.E_center": {
+      "about": "A random variable minus its average has expected value 0."
+    },
+    "Rng.E_mul_E": {
+      "about": "An expected value multiplied on the right also comes out of E."
+    },
+    "Rng.var_def": {
+      "about": "Definition of variance: the expected value of the square minus the square of the expected value. Used backwards it folds that shape into Var."
+    },
+    "Rng.cov_def": {
+      "about": "Definition of covariance: the expected value of the product minus the product of the expected values. Used backwards it folds that shape into Cov."
+    },
+    "Rng.cov_self": {
+      "about": "The covariance of a random variable with itself is its variance."
+    },
+    "Rng.cov_comm": {
+      "about": "Covariance is the same in either order."
+    },
+    "Rng.cov_center": {
+      "about": "Covariance is the expected value of the product of how far each one is from its own average."
     }
   }
 }

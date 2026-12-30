@@ -97,6 +97,12 @@ internal val CALCULUS_FOLIAGE = Foliage(
     sunShade = 0xd0735a, sunLight = 0xf0a58c,
 )
 
+/** 확률 나무는 보랏빛 잎이다. */
+internal val PROB_FOLIAGE = Foliage(
+    shade = intArrayOf(0x3a2a6b, 0x4b3786, 0x5f48a4), light = intArrayOf(0x4b3786, 0x5f48a4, 0x7a62c2),
+    sunShade = 0x8870d0, sunLight = 0xb8a4f0,
+)
+
 /** 선형대수 나무는 푸른 잎이다. */
 internal val LINEAR_FOLIAGE = Foliage(
     shade = intArrayOf(0x1c3f66, 0x25527f, 0x30699c), light = intArrayOf(0x25527f, 0x30699c, 0x4688bd),
@@ -109,6 +115,7 @@ internal fun foliageOf(tree: TreeId): Foliage = when (tree) {
     "prime" -> PRIME_FOLIAGE
     "linear" -> LINEAR_FOLIAGE
     "calculus" -> CALCULUS_FOLIAGE
+    "prob" -> PROB_FOLIAGE
     else -> NAT_FOLIAGE
 }
 

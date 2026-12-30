@@ -55,6 +55,33 @@ structure RingData where
   D_sin : D sin = cos
   D_cos : D cos = neg sin
   D_exp : D exp = exp
+  /-- The probability tree: events and their probabilities (`P`, and `Pc A B` for A given B),
+  and the elements read as random variables with their expected value `E`. -/
+  ev : Type
+  einter : ev → ev → ev
+  eunion : ev → ev → ev
+  ecompl : ev → ev
+  enone : ev
+  esure : ev
+  P : ev → carrier
+  Pc : ev → ev → carrier
+  E : carrier → carrier
+  inter_comm : ∀ a b, einter a b = einter b a
+  inter_self : ∀ a, einter a a = a
+  inter_univ : ∀ a, einter a esure = a
+  union_compl : ∀ a, eunion a (ecompl a) = esure
+  inter_compl : ∀ a, einter a (ecompl a) = enone
+  compl_univ : ecompl esure = enone
+  split : ∀ a b, eunion (einter a b) (einter a (ecompl b)) = a
+  split_disj : ∀ a b, einter (einter a b) (einter a (ecompl b)) = enone
+  union_rest : ∀ a b, eunion a (einter b (ecompl a)) = eunion a b
+  rest_disj : ∀ a b, einter a (einter b (ecompl a)) = enone
+  P_univ : P esure = one
+  P_add : ∀ a b, einter a b = enone → P (eunion a b) = add (P a) (P b)
+  mul_rule : ∀ a b, mul (Pc a b) (P b) = P (einter a b)
+  E_add : ∀ a b, E (add a b) = add (E a) (E b)
+  E_one : E one = one
+  E_E_mul : ∀ a b, E (mul (E a) b) = mul (E a) (E b)
 
 /-- There is a ring: the one with a single element. -/
 instance RingData.instNonempty : Nonempty RingData :=
@@ -63,7 +90,14 @@ instance RingData.instNonempty : Nonempty RingData :=
      add_neg := fun _ => rfl, mul_assoc := fun _ _ _ => rfl, mul_comm := fun _ _ => rfl,
      mul_one := fun _ => rfl, mul_add := fun _ _ _ => rfl,
      D := fun _ => (), X := (), sin := (), cos := (), exp := (),
-     D_add := fun _ _ => rfl, D_mul := fun _ _ => rfl, D_X := rfl, D_sin := rfl, D_cos := rfl, D_exp := rfl }⟩
+     D_add := fun _ _ => rfl, D_mul := fun _ _ => rfl, D_X := rfl, D_sin := rfl, D_cos := rfl, D_exp := rfl,
+     ev := Unit, einter := fun _ _ => (), eunion := fun _ _ => (), ecompl := fun _ => (), enone := (), esure := (),
+     P := fun _ => (), Pc := fun _ _ => (), E := fun _ => (),
+     inter_comm := fun _ _ => rfl, inter_self := fun _ => rfl, inter_univ := fun _ => rfl,
+     union_compl := fun _ => rfl, inter_compl := fun _ => rfl, compl_univ := rfl,
+     split := fun _ _ => rfl, split_disj := fun _ _ => rfl, union_rest := fun _ _ => rfl, rest_disj := fun _ _ => rfl,
+     P_univ := rfl, P_add := fun _ _ _ => rfl, mul_rule := fun _ _ => rfl,
+     E_add := fun _ _ => rfl, E_one := rfl, E_E_mul := fun _ _ => rfl }⟩
 
 end Garden
 

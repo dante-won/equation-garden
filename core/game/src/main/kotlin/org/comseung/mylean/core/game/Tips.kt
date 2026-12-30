@@ -67,6 +67,11 @@ object Tips {
         Concept("trig", world = "wave", example = CardExample(before = "D sin = p", tactic = "rw [D_sin]", after = "cos = p")),
         Concept("expfn", stages = setOf("wave.8")),
         Concept("diffeq", stages = setOf("wave.11")),
+        Concept("probability", world = "chance", example = CardExample(before = "P Aᶜ = a", tactic = "rw [P_compl]", after = "1 - P A = a")),
+        Concept("conditional", world = "cond", example = CardExample(before = "Pc A B * P B = a", tactic = "rw [mul_rule]", after = "P (A ∩ B) = a")),
+        Concept("independent", stages = setOf("cond.9")),
+        Concept("expectation", world = "expect", example = CardExample(before = "E (X + Y) = Z", tactic = "rw [E_add]", after = "E X + E Y = Z")),
+        Concept("variance", stages = setOf("expect.10")),
     )
 
     /**

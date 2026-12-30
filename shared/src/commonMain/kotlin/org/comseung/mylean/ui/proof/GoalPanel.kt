@@ -437,6 +437,7 @@ fun GoalPanel(
                         "Prop" -> stringResource(Res.string.goal_proposition)
                         "U" -> stringResource(Res.string.goal_set_element)
                         "V" -> stringResource(Res.string.goal_vector)
+                        "Ev" -> stringResource(Res.string.goal_event)
                         SET_TYPE -> stringResource(Res.string.goal_set)
                         else -> type
                     }

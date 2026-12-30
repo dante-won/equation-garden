@@ -1,6 +1,6 @@
 # export-content report
 
-contentVersion `cda3ef3581eb3fc5`, Lean 4.33.0
+contentVersion `4a317b8deb45cc0c`, Lean 4.33.0
 
 | stage | name | par | moves in the model proof | cards the proof uses |
 | --- | --- | --- | --- | --- |
@@ -668,6 +668,61 @@ contentVersion `cda3ef3581eb3fc5`, Lean 4.33.0
 | wave.c2 | 도전: x eˣ의 적분 | 6 | 6 | D_sub, D_X_mul, D_exp, add_comm, add_sub_cancel |
 | wave.c3 | 도전: 서로가 되는 짝 | 8 | 8 | D_sub, D_sq, mul_comm, sub_self |
 | wave.c4 | 도전: 지수함수의 역수 | 12 | 12 | one_mul, mul_comm, mul_assoc, eq_neg_of_add_eq_zero, D_exp, D_of_inv, mul_neg, mul_one |
+| chance.1 | 겹치지 않는 두 사건 | 3 | 3 | add_comm, P_add |
+| chance.2 | 연습: 세 사건 | 5 | 5 | P_add |
+| chance.3 | 일어나거나 일어나지 않거나 | 6 | 6 | P_univ, union_compl, P_add, inter_compl |
+| chance.4 | 여사건의 확률 | 4 | 4 | P_compl_add, add_comm, add_sub_cancel |
+| chance.5 | 연습: 반드시 일어나는 사건의 반대 | 4 | 4 | P_compl, sub_self |
+| chance.6 | 일어날 수 없는 사건 | 6 | 6 | add_left_cancel, add_zero, compl_univ, P_univ, P_compl_add |
+| chance.7 | 0을 빼면 | 4 | 4 | sub_def, neg_zero, add_zero |
+| chance.8 | 사건을 둘로 쪼개기 | 5 | 5 | split, P_add, split_disj |
+| chance.9 | 연습: A이고 B가 아닐 확률 | 5 | 5 | P_split, add_comm, add_sub_cancel |
+| chance.10 | 연습: 겹치지 않으면 | 5 | 5 | P_inter_compl, P_empty, sub_zero |
+| chance.11 | 합친 사건을 쪼개기 | 4 | 4 | union_rest, P_add, rest_disj |
+| chance.12 | 연습: 더할 것이 없으면 | 5 | 5 | P_union_rest, P_empty, add_zero |
+| chance.13 | 아닌 것의 아닌 것 | 7 | 7 | P_compl, sub_def, neg_sub, add_comm, sub_add_cancel |
+| chance.14 | 보스: 합친 것과 겹친 것 | 7 | 7 | P_union_rest, P_split, inter_comm, add_assoc, add_comm |
+| chance.c1 | 도전: 빼기로 적은 꼴 | 3 | 3 | P_union_add_inter, add_sub_cancel |
+| chance.c2 | 도전: 겹친 것이 A 전체이면 | 5 | 5 | add_right_cancel, add_comm, P_union_add_inter |
+| chance.c3 | 도전: 세 조각 | 6 | 6 | P_union_rest, P_split, add_comm, add_assoc |
+| chance.c4 | 도전: 둘 다 반드시 일어나면 | 6 | 6 | add_left_cancel, P_union_add_inter |
+| cond.1 | 조건이 붙은 확률 | 3 | 3 | mul_rule, inter_comm |
+| cond.2 | 조건이 없는 것과 같은 조건 | 5 | 5 | inter_univ, mul_one, P_univ, mul_rule |
+| cond.3 | 연습: 자기 자신이 조건이면 | 3 | 3 | mul_rule, inter_self |
+| cond.4 | 조건을 뒤집기 | 4 | 4 | mul_rule, inter_comm |
+| cond.5 | 연습: 함께 일어날 수 없으면 | 4 | 4 | mul_rule, P_empty |
+| cond.6 | 경우를 나눠 더하기 | 4 | 4 | mul_rule, P_split |
+| cond.7 | 연습: 세 사건을 차례로 | 3 | 3 | mul_rule |
+| cond.8 | 베이즈 정리의 온전한 꼴 | 3 | 3 | P_total, bayes |
+| cond.9 | 서로 상관없는 사건 | 2 | 2 | mul_rule |
+| cond.10 | 독립은 서로의 일 | 3 | 3 | inter_comm, mul_comm |
+| cond.11 | 연습: 겹치지 않는데 독립이면 | 4 | 4 | P_empty |
+| cond.12 | 독립이면 여사건과도 독립 | 6 | 6 | P_inter_compl, P_compl, mul_sub, mul_one |
+| cond.13 | 연습: 반드시 일어나는 사건 | 4 | 4 | inter_univ, P_univ, mul_one |
+| cond.14 | 보스: 둘 다 일어나지 않는 것 | 7 | 7 | inter_comm, mul_comm, indep_compl |
+| cond.c1 | 도전: 조건이 붙어도 확률이다 | 6 | 6 | mul_rule, inter_comm, P_split |
+| cond.c2 | 도전: 자기 자신과 독립인 사건 | 6 | 6 | mul_sub, mul_one, inter_self, sub_self |
+| cond.c3 | 도전: 어느 쪽이든 같은 확률이면 | 8 | 8 | P_total, mul_add, P_compl_add, mul_one |
+| expect.1 | 더한 것의 기댓값 | 3 | 3 | E_add |
+| expect.2 | 0의 기댓값 | 4 | 4 | eq_zero_of_add_self, E_add, add_zero |
+| expect.3 | 부호를 바꾼 것의 기댓값 | 5 | 5 | eq_neg_of_add_eq_zero, E_add, add_neg, E_zero |
+| expect.4 | 뺀 것의 기댓값 | 5 | 5 | sub_def, E_add, E_neg |
+| expect.5 | 연습: 1을 뺀 것 | 3 | 3 | E_sub, E_one |
+| expect.6 | 기댓값의 기댓값 | 5 | 5 | mul_one, E_E_mul, E_one |
+| expect.7 | 연습: 평균을 뺀 것 | 4 | 4 | E_sub, E_E, sub_self |
+| expect.8 | 정해진 수를 곱하면 | 3 | 3 | E_E_mul |
+| expect.9 | 연습: 뒤에 곱해진 기댓값 | 4 | 4 | mul_comm, E_E_mul |
+| expect.10 | 분산 | 5 | 5 | var_def, E_E_mul, sub_self |
+| expect.11 | 분산을 보는 다른 눈 | 5 | 5 | var_def, sub_mul, E_sub, E_E_mul |
+| expect.12 | 공분산 | 3 | 3 | cov_def, var_def |
+| expect.13 | 연습: 순서를 바꿔도 | 5 | 5 | cov_def, mul_comm |
+| expect.14 | 연습: 독립이면 | 4 | 4 | cov_def, sub_self |
+| expect.15 | 연습: 상수와의 공분산 | 5 | 5 | cov_def, E_mul_E, E_E, sub_self |
+| expect.16 | 보스: 평균에서 벗어난 것끼리 | 11 | 11 | mul_sub, E_sub, E_mul_E, E_center, zero_mul, sub_zero, sub_mul, E_E_mul, cov_def |
+| expect.c1 | 도전: 분산의 뜻 | 3 | 3 | cov_self, cov_center |
+| expect.c2 | 도전: 평균이 0이면 | 5 | 5 | var_def, mul_zero, sub_zero |
+| expect.c3 | 도전: 0 아니면 1인 확률변수 | 5 | 5 | var_def, mul_sub, mul_one |
+| expect.c4 | 도전: 상수배의 분산 | 12 | 12 | var_def, mul_mul_self, mul_assoc, E_E_mul, mul_sub |
 
 Game `rfl` guards (each must fail):
 

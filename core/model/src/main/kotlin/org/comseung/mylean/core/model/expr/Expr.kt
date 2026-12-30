@@ -529,7 +529,7 @@ private class ExprParser(private val text: String) {
     }
 
     // `¹` 은 유니코드로는 숫자지만 이름의 글자가 아니다(`a⁻¹` 의 꼬리).
-    private fun isNameChar(c: Char) = (c.isLetterOrDigit() && c != '¹' && c != 'ᶜ') || c == '_' || c == '\'' || c == '.' || c == '□'
+    private fun isNameChar(c: Char) = (c.isLetterOrDigit() && c != '¹' && c != 'ᶜ') || c == '_' || c == '\'' || c == '.' || c == '□' || c == '∅'
 
     private fun skipSpace() {
         while (pos < text.length && text[pos].isWhitespace()) pos++

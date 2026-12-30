@@ -27,7 +27,7 @@ typealias TreeId = String
  * 선형대수 나무의 벡터는 `V` 다.
  * 월드를 더해 새 수가 생기면 여기에 더한다.
  */
-val NUMBER_TYPES: Set<String> = setOf("MyNat", "G", "R", "U", "V")
+val NUMBER_TYPES: Set<String> = setOf("MyNat", "G", "R", "U", "V", "Ev")
 
 /** 집합 월드의 집합 선언 `A : Set U`. 수가 아니라 글자의 선언이다([isDeclaredType]). */
 const val SET_TYPE: String = "Set U"

@@ -36,6 +36,8 @@ def opName (c : Name) : String :=
   -- the sets of the logic tree
   | ``Membership.mem => "∈" | ``Inter.inter => "∩" | ``Union.union => "∪" | ``SDiff.sdiff => "\\"
   | ``HasSubset.Subset => "⊆" | `Sets.compl => "ᶜ"
+  -- the events of the probability tree
+  | `Rng.ecompl => "ᶜ" | ``EmptyCollection.emptyCollection => "∅"
   -- `-a`. The app tells it from `a - b` by the number of arguments.
   | ``Neg.neg => "-"
   | .str _ s => s
@@ -154,7 +156,7 @@ def chipsJson (rules : Rules) : MetaM (Option Json) := do
     let t ← instantiateMVars ld.type
     -- The linear algebra tree has two kinds of letters, the numbers of the ring and the vectors over them.
     if t.isConstOf rules.carrier || (rules.carrier == `Prop && t.isProp)
-        || (rules.carrier == `Rng.R && t.isConstOf `Rng.V) then
+        || (rules.carrier == `Rng.R && (t.isConstOf `Rng.V || t.isConstOf `Rng.Ev)) then
       vars := vars.push (toString ld.userName)
   let ops := rules.useOps.toArray.map fun op =>
     Json.mkObj [("text", Json.str op), ("kind", Json.str (useOpKind op))]

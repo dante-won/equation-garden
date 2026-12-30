@@ -276,6 +276,7 @@
     <string name="goal_proposition">命題</string>
     <string name="goal_set_element">元</string>
     <string name="goal_vector">ベクトル</string>
+    <string name="goal_event">事象</string>
     <string name="goal_set">集合</string>
     <string name="goal_false">偽 (False)</string>
     <string name="goal_tab">ゴール %1$d</string>

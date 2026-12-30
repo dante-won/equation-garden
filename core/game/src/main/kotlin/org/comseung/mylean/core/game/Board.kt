@@ -30,7 +30,7 @@ object Board {
         val op = node.op ?: return null
         val args = node.args.orEmpty()
         // 인자가 없는 것은 이름 하나다(`False`). 서버가 읽지 못한 덩어리는 그 글이 통째로 `op` 에 온다. 그런 것은 모르는 마디다.
-        if (args.isEmpty()) return if (op.all { it.isLetterOrDigit() || it == '_' || it == '.' || it == '\'' }) Expr.Var(op) else null
+        if (args.isEmpty()) return if (op == "∅" || op.all { it.isLetterOrDigit() || it == '_' || it == '.' || it == '\'' }) Expr.Var(op) else null
         // `∃ x, 식`, `∀ (x : G), 식`: 묶는 말은 마디의 글에서 뒤의 식을 뗀 앞머리다([Expr.isBinder]).
         if ((op == "∃" || op == "∀") && args.size == 1) {
             val binder = node.str.removeSuffix(args[0].str).trimEnd().takeIf { it.endsWith(",") && it.length < node.str.length } ?: return null

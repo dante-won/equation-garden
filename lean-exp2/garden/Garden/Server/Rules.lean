@@ -69,6 +69,11 @@ def baseConstants : List Name := [
   ``Garden.RingData.sin, ``Garden.RingData.cos, ``Garden.RingData.exp,
   ``Rng.vsub, ``Rng.f, ``Rng.g, ``Garden.VecData, ``Garden.VecData.carrier, ``Garden.VecData.add,
   ``Garden.VecData.neg, ``Garden.VecData.zero, ``Garden.VecData.smul, ``Garden.VecData.f, ``Garden.VecData.g,
+  -- the probability tree: events, their probabilities, and the expected value
+  ``Rng.Ev, ``Rng.instInterEv, ``Rng.instUnionEv, ``Rng.instEmptyEv, ``Rng.ecompl, ``Rng.Ω, ``Rng.P, ``Rng.Pc,
+  ``Rng.E, ``Rng.Var, ``Rng.Cov, ``EmptyCollection.emptyCollection,
+  ``Garden.RingData.ev, ``Garden.RingData.einter, ``Garden.RingData.eunion, ``Garden.RingData.ecompl,
+  ``Garden.RingData.enone, ``Garden.RingData.esure, ``Garden.RingData.P, ``Garden.RingData.Pc, ``Garden.RingData.E,
   -- the sets of the logic tree: what `∈`, `∩`, `∪`, `\`, `⊆` and `ᶜ` are made of
   ``Sets.Set, ``Sets.U, ``Sets.Set.Mem, ``Sets.instMembershipSet, ``Sets.Set.inter, ``Sets.instInterSet,
   ``Sets.Set.union, ``Sets.instUnionSet, ``Sets.Set.diff, ``Sets.instSDiffSet, ``Sets.Set.Subset,
@@ -229,7 +234,7 @@ also has a proposition in it is still about the group. -/
 def statementNamespace (type : Expr) : Name := Id.run do
   let used := type.getUsedConstants
   if used.contains ``Grp.G then return `Grp
-  if used.contains ``Rng.R || used.contains ``Rng.V then return `Rng
+  if used.contains ``Rng.R || used.contains ``Rng.V || used.contains ``Rng.Ev then return `Rng
   if used.contains ``Sets.U || used.contains ``Sets.Set then return `Sets
   let rec props : Expr → Bool
     | .forallE _ d b _ => d.isProp || props b
@@ -285,6 +290,10 @@ partial def valueProblem (rules : Rules) (lctx : LocalContext) (stx : Syntax) : 
         | some n => return if rules.useChipsOnly && !rules.useNums.contains (toString n) then some stx else none
         | none => return some stx
       if k == ``Lean.Parser.Term.paren && args.size == 3 then return ← go args[1]!
+      -- `∅`, the event that never happens, is a number chip of the probability tree.
+      if args.size == 1 then
+        if let .atom _ a := args[0]! then
+          if a.trimAscii.toString == "∅" && rules.useNums.contains "∅" then return none
       if k == ``Lean.Parser.Term.app && args.size == 2 then
         if let .ident _ _ f _ := args[0]! then
           if prefixOps.contains (toString f.eraseMacroScopes) && args[1]!.getNumArgs == 1 then
@@ -292,8 +301,9 @@ partial def valueProblem (rules : Rules) (lctx : LocalContext) (stx : Syntax) : 
         return some stx
       if args.size == 2 then
         if let .atom _ op := args[1]! then
+          -- `ᶜ` is declared inside a namespace (`Rng.«term_ᶜ»`), `⁻¹` is not.
           if postfixOps.contains op.trimAscii.toString
-              && k == Name.mkSimple s!"term_{op.trimAscii}" then
+              && (match k with | .str _ s => s == s!"term_{op.trimAscii}" | _ => false) then
             return ← go args[0]!
       if args.size == 3 then
         if let .atom _ op := args[1]! then

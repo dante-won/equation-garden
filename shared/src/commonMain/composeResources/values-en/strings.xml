@@ -295,6 +295,7 @@
     <string name="goal_proposition">proposition</string>
     <string name="goal_set_element">element</string>
     <string name="goal_vector">vector</string>
+    <string name="goal_event">event</string>
     <string name="goal_set">set</string>
     <string name="goal_false">False</string>
     <string name="goal_tab">Goal %1$d</string>
