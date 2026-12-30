@@ -313,6 +313,7 @@
     <string name="goal_false">False</string>
     <string name="goal_tab">Цель %1$d</string>
     <string name="goal_tab_closed">Цель %1$d ✓</string>
+    <string name="goal_viewing">Только просмотр. Ход делается в цели %1$d.</string>
     <!-- Tray -->
     <string name="tray_raw">Введено</string>
     <string name="tray_drop_card">Коснись карты, чтобы добавить её</string>
