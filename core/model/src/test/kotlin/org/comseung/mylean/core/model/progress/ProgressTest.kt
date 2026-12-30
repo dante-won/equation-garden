@@ -38,7 +38,7 @@ class ProgressTest {
     private val parity = arrayOf("parity.1", "parity.2", "parity.3", "parity.4", "parity.5", "parity.6", "parity.7", "parity.8", "parity.9", "parity.10", "parity.11", "parity.12")
     private val group = (1..15).map { "group.$it" }.toTypedArray() + arrayOf("group.c1", "group.c2")
     /** 대수 나무에서 군 다음에 오는 월드들의 판 전부(월드와 판 순서대로). */
-    private val afterGroup = worlds.stages.filter { it.world in setOf("hom", "commute", "plus", "ring", "expand", "and", "or", "not", "set", "em") }.map { it.id }.toTypedArray()
+    private val afterGroup = worlds.stages.filter { it.world in setOf("hom", "commute", "plus", "ring", "expand", "field", "and", "or", "not", "set", "em") }.map { it.id }.toTypedArray()
     private val suborder = arrayOf("suborder.1", "suborder.2", "suborder.3", "suborder.4", "suborder.5", "suborder.6", "suborder.7", "suborder.8", "suborder.9", "suborder.10")
     private val mul = arrayOf(
         "mul.1", "mul.2", "mul.3", "mul.4", "mul.5", "mul.6", "mul.7", "mul.8", "mul.9", "pow.10", "pow.11", "mul.vine", "mul.10",
@@ -499,7 +499,7 @@ class ProgressTest {
         assertTrue(nat.none { it.startsWith("Grp.") })
         assertEquals(Tree.NAT, worlds.treeOf(stage("cancel.7")))
         assertEquals("algebra", worlds.treeOf(stage("group.1")))
-        assertEquals(listOf("group", "hom", "commute", "plus", "ring", "expand"), worlds.worldsOf("algebra").map { it.id })
+        assertEquals(listOf("group", "hom", "commute", "plus", "ring", "expand", "field"), worlds.worldsOf("algebra").map { it.id })
         // 환 쪽 월드는 같은 나무에 있어도 수가 다르다. 군의 카드는 들지 않고, 이름이 같은 mul_one 도 제 것만 든다.
         val ring = p.handFor(stage("expand.5")).map { it.card.id }
         assertTrue(ring.isNotEmpty() && ring.all { it.startsWith("Rng.") })

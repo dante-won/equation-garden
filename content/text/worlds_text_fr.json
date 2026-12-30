@@ -71,6 +71,9 @@
     "expand": {
       "name": "Développer et factoriser"
     },
+    "field": {
+      "name": "Corps"
+    },
     "and": {
       "name": "Et"
     },
@@ -2863,6 +2866,141 @@
         "rw [mul_comm (a - b) (a + b)], rw [add_mul_sub], rw [h], rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
       ]
     },
+    "field.1": {
+      "name": "Inverses des nombres non nuls",
+      "teaches": "L'inverse a⁻¹ et la carte de règle mul_inv : utilisée sur une hypothèse a ≠ 0, elle donne a * a⁻¹ = 1",
+      "hints": [
+        "Ces nombres ont maintenant des inverses (⁻¹). Un inverse est le partenaire dont le produit donne 1. Mais 0 n'a pas de tel partenaire, donc la carte de règle mul_inv ne donne son équation que si elle reçoit une hypothèse disant 'a n'est pas 0'. L'hypothèse h est exactement cela.",
+        "Pose mul_inv sur apply et utilise-la sur h, et h devient a * a⁻¹ = 1. Avec ce h, change le a * a⁻¹ du but en 1, puis efface le 1 avec one_mul.",
+        "apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.2": {
+      "name": "1 aussi par l'avant",
+      "teaches": "L'inverse multiplié à l'avant donne 1 aussi. Retourne d'abord le but dans la forme que donne la carte",
+      "hints": [
+        "Avec l'inverse à l'avant, le produit vaut 1 aussi. Pour ces nombres, l'ordre d'un produit peut être échangé, donc retourner le but donne la forme que fournit mul_inv.",
+        "Retourne le but en a * a⁻¹ = 1 avec mul_comm. Utilise mul_inv sur h et h devient cette équation même. Présente-la telle quelle.",
+        "rw [mul_comm], apply mul_inv at h, exact h"
+      ]
+    },
+    "field.3": {
+      "name": "Exercice : Multiplier puis défaire",
+      "teaches": "Pour un nombre non nul, la multiplication se défait avec l'inverse",
+      "hints": [
+        "Multiplie par a, puis par l'inverse de a, et tu reviens au point de départ. C'est ce que fait la division. Déplace les parenthèses pour que l'inverse rencontre a.",
+        "Utilise inv_mul, la carte du niveau précédent, sur h et h devient a⁻¹ * a = 1. Utilise mul_assoc à l'envers pour regrouper en a⁻¹ * a * b, change cela en 1 avec h, puis efface le 1 avec one_mul.",
+        "apply inv_mul at h, rw [← mul_assoc], rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.4": {
+      "name": "Ce qui n'est pas 0 s'efface",
+      "teaches": "Gomme pour les produits : un nombre multiplié des deux côtés s'efface s'il n'est pas 0",
+      "hints": [
+        "Les deux côtés sont multipliés par le même nombre a. Si a n'est pas 0, on peut l'effacer. S'il vaut 0, on ne peut pas (0 * 1 = 0 * 2, mais 1 et 2 sont différents). Écris b comme 1 * b et change ce 1 en a⁻¹ * a, et il y a une place pour l'hypothèse h.",
+        "Utilise inv_mul sur ha et ha devient a⁻¹ * a = 1. Utilise one_mul à l'envers pour changer le b du but en 1 * b (mets b dans l'emplacement de nombre), puis utilise ha à l'envers pour changer le 1 en a⁻¹ * a. Déplace les parenthèses vers l'arrière pour obtenir a⁻¹ * (a * b), et h change a * b en a * c. Remets les parenthèses et efface avec ha et one_mul, et il reste c.",
+        "apply inv_mul at ha, rw [← one_mul b], rw [← ha], rw [mul_assoc], rw [h], rw [← mul_assoc], rw [ha], rw [one_mul], rfl"
+      ]
+    },
+    "field.5": {
+      "name": "0 et 1 sont différents",
+      "teaches": "Carte de règle zero_ne_one. Un ≠ dans le but se fait entrer avec intro, et 0 = 1 est une contradiction",
+      "hints": [
+        "Une carte de règle de plus. Dans un corps, 0 et 1 sont des nombres différents (zero_ne_one). Avec elle, on peut montrer qu'un nombre qui a un inverse n'est pas 0. Un ≠ dans le but est une flèche. Suppose que a vaut 0 et déduis une contradiction.",
+        "Fais entrer h2 : a = 0 avec intro et le but est False. Change le a de h en 0 avec h2 et réduis avec zero_mul, et h se lit 0 = 1. Utilise zero_ne_one sur h et elle devient False.",
+        "intro, rw [h2] at h, rw [zero_mul] at h, apply zero_ne_one at h, exact h"
+      ]
+    },
+    "field.6": {
+      "name": "Un inverse n'est pas 0",
+      "teaches": "L'inverse d'un nombre non nul n'est pas 0 non plus. Change l'hypothèse deux fois avec des cartes",
+      "hints": [
+        "Si a n'est pas 0, son inverse n'est pas 0 non plus, car l'inverse a un partenaire (a) qui, multiplié par lui, donne 1. La carte du niveau précédent dit exactement cela.",
+        "Utilise inv_mul sur h et h devient a⁻¹ * a = 1. Utilise ne_zero_of_mul_eq_one dessus et h devient a⁻¹ ≠ 0.",
+        "apply inv_mul at h, apply ne_zero_of_mul_eq_one at h, exact h"
+      ]
+    },
+    "field.7": {
+      "name": "L'inverse de l'inverse",
+      "teaches": "Retourner deux fois un nombre non nul le redonne. a⁻¹⁻¹ et a sont tous deux des inverses de a⁻¹, et un inverse est unique",
+      "hints": [
+        "L'inverse de l'inverse est le nombre de départ. Il y a deux nombres qui, multipliés par a⁻¹, donnent 1 : l'un est a⁻¹⁻¹ et l'autre est a. Le niveau 4 de Développer et factoriser a montré qu'un inverse est unique. L'hypothèse h sert deux fois, donc sors-la une fois avec have. Une hypothèse mise dans have ne disparaît pas.",
+        "Pose inv_mul sur have avec h et tu obtiens h2 : a⁻¹ * a = 1, et h reste. Utilise inv_ne_zero sur le h qui reste et elle devient a⁻¹ ≠ 0, puis utilise mul_inv dessus et elle devient a⁻¹ * a⁻¹⁻¹ = 1. Pose inv_unique sur have avec h puis h2, et a⁻¹⁻¹ = a sort.",
+        "have h2 := inv_mul h, apply inv_ne_zero at h, apply mul_inv at h, have h3 := inv_unique h h2, exact h3"
+      ]
+    },
+    "field.8": {
+      "name": "Si un nombre non nul fois b vaut 0",
+      "teaches": "Écrire 0 comme a * 0 donne la forme que prend la gomme",
+      "hints": [
+        "Un a non nul fois b a donné 0. Alors b vaut 0. La gomme du niveau 4, mul_left_cancel, demande que les deux côtés commencent par a. Écris le 0 de l'hypothèse comme un produit avec a.",
+        "Utilise mul_zero à l'envers pour changer le 0 de h en a * 0 (mets a dans l'emplacement de nombre). Une fois que h se lit a * b = a * 0, pose mul_left_cancel sur have avec ha et h pour obtenir b = 0.",
+        "rw [← mul_zero a] at h, have h2 := mul_left_cancel ha h, exact h2"
+      ]
+    },
+    "field.9": {
+      "name": "Si l'un vaut 0, le produit aussi",
+      "teaches": "Une hypothèse 'ou' se coupe avec cases, et chaque branche se prouve séparément",
+      "hints": [
+        "L'hypothèse h dit 'a vaut 0 ou b vaut 0'. On ne sait pas lequel des deux est vrai, donc il faut prouver les deux cas. cases coupe l'hypothèse et fait deux buts.",
+        "Coupe h avec cases : dans la première branche, h est a = 0, dans la seconde, h est b = 0. Dans chaque branche, change la lettre du but en 0 avec h, puis termine la première branche avec zero_mul et la seconde avec mul_zero.",
+        "cases h, rw [h], rw [zero_mul], rfl, rw [h], rw [mul_zero], rfl"
+      ]
+    },
+    "field.10": {
+      "name": "Nul ou non nul",
+      "teaches": "Carte de règle eq_zero_or_ne : tout nombre vaut 0 ou ne vaut pas 0. Sors-la avec have et coupe-la avec cases",
+      "hints": [
+        "Cette fois, aucune hypothèse ne dit si a vaut 0. L'équation est vraie dans les deux cas. La dernière carte de règle, eq_zero_or_ne, donne 'a vaut 0 ou a ne vaut pas 0'. Sors-la et coupe en deux cas.",
+        "Pose eq_zero_or_ne sur have et mets a dans l'emplacement de nombre, et tu obtiens h : a = 0 ∨ a ≠ 0. Coupe-la avec cases. Dans la première branche, change chaque a en 0 avec h et termine avec mul_zero. Dans la seconde branche, utilise mul_inv sur h et résous-la comme au niveau 1.",
+        "have h := eq_zero_or_ne a, cases h, rw [h], rw [mul_zero], rfl, apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.11": {
+      "name": "Choisir un côté",
+      "teaches": "Pour un but 'ou', choisis avec left ou right le côté à prouver",
+      "hints": [
+        "Le but dit 'a vaut 0 ou b vaut 0'. Prouver l'un des deux suffit. a n'est pas 0, donc le côté que l'on peut prouver est déterminé.",
+        "Choisis le côté droit b = 0 avec right. Pose eq_zero_of_mul_eq_zero, la carte du niveau 8, sur have avec ha et h, et b = 0 sort.",
+        "right, have h2 := eq_zero_of_mul_eq_zero ha h, exact h2"
+      ]
+    },
+    "field.12": {
+      "name": "Boss : Si un produit vaut 0",
+      "teaches": "Dans un corps, si un produit vaut 0, l'un des deux facteurs vaut 0",
+      "hints": [
+        "Si le produit de deux nombres vaut 0, l'un d'eux vaut 0. C'est pour cela que les équations se résolvent en factorisant. Cette fois, on ne sait pas si a vaut 0. Quand on ne sait pas, on coupe en cas.",
+        "Pose eq_zero_or_ne sur have avec a pour obtenir h2 : a = 0 ∨ a ≠ 0 et coupe-la avec cases. Dans la première branche, choisis left et h2 est le but lui-même. Dans la seconde branche, choisis right et, comme au niveau précédent, pose eq_zero_of_mul_eq_zero sur have avec h2 et h.",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, have h3 := eq_zero_of_mul_eq_zero h2 h, exact h3"
+      ]
+    },
+    "field.c1": {
+      "name": "Défi : Un produit de deux nombres non nuls",
+      "teaches": "Le produit de nombres non nuls est non nul",
+      "hints": [
+        "Le produit de deux nombres non nuls n'est pas 0. C'est le boss lu dans l'autre sens. Un ≠ dans le but peut se faire entrer avec intro.",
+        "Fais entrer h : a * b = 0 avec intro, puis pose eq_zero_of_mul_eq_zero sur have avec ha et h pour obtenir h2 : b = 0. Utilise hb sur h2 et elle devient False.",
+        "intro, have h2 := eq_zero_of_mul_eq_zero ha h, apply hb at h2, exact h2"
+      ]
+    },
+    "field.c2": {
+      "name": "Défi : Nombres égaux à leur carré",
+      "teaches": "Dans un corps, les seuls nombres égaux à leur propre carré sont 0 et 1",
+      "hints": [
+        "Le boss des Anneaux parlait d'un anneau où tout nombre est égal à son carré. Dans un corps, seuls 0 et 1 sont ainsi. Quand a n'est pas 0, on peut effacer un a des deux côtés.",
+        "Coupe en deux cas, a vaut 0 et a ne vaut pas 0, avec eq_zero_or_ne. S'il vaut 0, choisis left. Sinon choisis right et utilise mul_one à l'envers pour changer seulement le troisième a de h en a * 1. Une fois que h se lit a * a = a * 1, pose mul_left_cancel sur have avec h2 et h pour obtenir a = 1.",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, nth_rw 3 [← mul_one a] at h, have h3 := mul_left_cancel h2 h, exact h3"
+      ]
+    },
+    "field.c3": {
+      "name": "Défi : Nombres dont le carré vaut 1",
+      "teaches": "Dans un corps, les seuls nombres dont le carré vaut 1 sont 1 et -1. Factorise, puis coupe avec la carte du boss",
+      "hints": [
+        "On cherche les nombres dont le carré vaut 1. À l'école, a * a - 1 = 0 se factorisait en (a + 1) * (a - 1) = 0. C'est pareil ici. La carte du niveau 7 de Développer et factoriser fait la factorisation, et la carte du boss coupe le produit.",
+        "Pose add_mul_sub sur have avec a et 1 et tu obtiens h2 : (a + 1) * (a - 1) = a * a - 1 * 1. Utilise h, mul_one et sub_self sur h2, dans cet ordre, et son côté droit devient 0. Utilise mul_eq_zero sur h2 et coupe-la avec cases. Dans la première branche, a + 1 = 0, choisis right, retourne-la en 1 + a = 0 avec add_comm, puis utilise eq_neg_of_add_eq_zero, la carte du niveau 6 des Anneaux. Dans la seconde branche, a - 1 = 0, choisis left et utilise eq_of_sub_eq_zero.",
+        "have h2 := add_mul_sub a 1, rw [h] at h2, rw [mul_one] at h2, rw [sub_self] at h2, apply mul_eq_zero at h2, cases h2, right, rw [add_comm] at h2, apply eq_neg_of_add_eq_zero at h2, exact h2, left, apply eq_of_sub_eq_zero at h2, exact h2"
+      ]
+    },
     "and.1": {
       "name": "Celui de gauche",
       "teaches": "Les propositions P, Q et le 'et' (∧). cases coupe une hypothèse en deux lignes",
@@ -5346,6 +5484,36 @@
     },
     "Rng.add_mul_sub": {
       "about": "Somme fois différence donne la différence des carrés."
+    },
+    "Rng.mul_inv": {
+      "about": "Règle des corps : un nombre non nul fois son inverse (⁻¹) vaut 1. Fais-lui passer l'hypothèse a ≠ 0 et tu obtiens a * a⁻¹ = 1. 0 n'a pas d'inverse, donc la carte a besoin de l'hypothèse que le nombre n'est pas 0. Tout corps obéit à cette règle, donc on l'accepte sans preuve."
+    },
+    "Rng.inv_mul": {
+      "about": "L'inverse d'un nombre non nul multiplié à l'avant donne 1 aussi. Fais-lui passer l'hypothèse a ≠ 0 et tu obtiens a⁻¹ * a = 1. Le partenaire de mul_inv."
+    },
+    "Rng.mul_left_cancel": {
+      "about": "Gomme pour les produits : si les deux côtés commencent par le même nombre non nul, tu peux l'effacer. Cette carte prend deux hypothèses (a ≠ 0 et a * b = a * c), donc utilise-la avec have."
+    },
+    "Rng.zero_ne_one": {
+      "about": "Règle des corps : 0 et 1 sont des nombres différents. Si une hypothèse a la forme 0 = 1, fais-la passer dans cette carte pour la changer en False. Tout corps obéit à cette règle, donc on l'accepte sans preuve."
+    },
+    "Rng.ne_zero_of_mul_eq_one": {
+      "about": "Un nombre qui a un partenaire dont le produit donne 1 n'est pas 0. Fais-lui passer l'hypothèse a * b = 1 et tu obtiens a ≠ 0."
+    },
+    "Rng.inv_ne_zero": {
+      "about": "L'inverse d'un nombre non nul n'est pas 0 non plus. Fais-lui passer l'hypothèse a ≠ 0 et tu obtiens a⁻¹ ≠ 0. Sors-la avant de travailler avec l'inverse d'un inverse."
+    },
+    "Rng.inv_inv": {
+      "about": "Retourner deux fois un nombre non nul le redonne. Fais-lui passer l'hypothèse a ≠ 0 et tu obtiens a⁻¹⁻¹ = a."
+    },
+    "Rng.eq_zero_of_mul_eq_zero": {
+      "about": "Si un nombre non nul fois un autre nombre vaut 0, l'autre nombre vaut 0. Cette carte prend deux hypothèses (a ≠ 0 et a * b = 0), donc utilise-la avec have."
+    },
+    "Rng.eq_zero_or_ne": {
+      "about": "Règle des corps : tout nombre vaut 0 ou ne vaut pas 0. Pose-la sur have et mets a dans l'emplacement de nombre, et l'hypothèse a = 0 ∨ a ≠ 0 apparaît. Coupe cette hypothèse avec cases et tu peux prouver séparément le cas a vaut 0 et le cas a ne vaut pas 0. On l'accepte sans preuve."
+    },
+    "Rng.mul_eq_zero": {
+      "about": "Si un produit vaut 0, l'un des deux facteurs vaut 0. Fais-lui passer l'hypothèse a * b = 0 et tu obtiens a = 0 ∨ b = 0. Coupe cette hypothèse avec cases."
     },
     "constructor": {
       "about": "Quand le but a la forme '… et …' (∧), le coupe en deux. Prouve la gauche et la droite séparément. Un but de la forme '… exactement quand …' (↔) se coupe en deux flèches."

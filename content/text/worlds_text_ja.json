@@ -71,6 +71,9 @@
     "expand": {
       "name": "展開とまとめ"
     },
+    "field": {
+      "name": "体"
+    },
     "and": {
       "name": "かつ"
     },
@@ -2863,6 +2866,141 @@
         "rw [mul_comm (a - b) (a + b)], rw [add_mul_sub], rw [h], rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
       ]
     },
+    "field.1": {
+      "name": "0 でない数の逆数",
+      "teaches": "逆数 a⁻¹ とルールカード mul_inv: 仮定 a ≠ 0 に当てると a * a⁻¹ = 1 が出てくる",
+      "hints": [
+        "この数に逆数（⁻¹）ができました。掛けて 1 になる相手です。ただし 0 にはそういう相手がいないので、ルールカード mul_inv は「a は 0 でない」という仮定を受け取ったときだけ等式をくれます。仮定 h がちょうどそれです。",
+        "apply に mul_inv を置いて h に当てると、h が a * a⁻¹ = 1 に変わります。その h でゴールの a * a⁻¹ を 1 に変えて、one_mul で 1 を消せば大丈夫です。",
+        "apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.2": {
+      "name": "前から掛けても 1",
+      "teaches": "逆数を前に掛けても 1。まずゴールをカードがくれる形にひっくり返す",
+      "hints": [
+        "逆数が前にあっても積は 1 です。この数は掛ける順番を入れ替えられるので、ゴールをひっくり返せば mul_inv がくれる形になります。",
+        "mul_comm でゴールを a * a⁻¹ = 1 にひっくり返して、mul_inv を h に当てると、h がちょうどその等式になります。そのまま出してください。",
+        "rw [mul_comm], apply mul_inv at h, exact h"
+      ]
+    },
+    "field.3": {
+      "name": "練習: 掛けてから戻す",
+      "teaches": "0 でない数は、掛けたものを逆数で元に戻せる",
+      "hints": [
+        "a を掛けてから a の逆数を掛けると、元に戻ります。割り算がしているのはこのことです。逆数と a が出会うように、かっこを移してみてください。",
+        "前の番のカード inv_mul を h に当てると、h が a⁻¹ * a = 1 になります。mul_assoc を逆向きに使って a⁻¹ * a * b にまとめ、h で 1 に変えてから one_mul で消せば大丈夫です。",
+        "apply inv_mul at h, rw [← mul_assoc], rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.4": {
+      "name": "0 でなければ消せる",
+      "teaches": "積の消しゴム: 両辺に掛かっている数が 0 でなければ消せる",
+      "hints": [
+        "両辺に同じ数 a が掛かっています。a が 0 でなければ消せます。0 だと消せません（0 * 1 = 0 * 2 ですが、1 と 2 は違います）。b を 1 * b と書いて、その 1 を a⁻¹ * a に変えると、仮定 h が入る場所ができます。",
+        "inv_mul を ha に当てると、ha が a⁻¹ * a = 1 になります。one_mul を逆向きに使ってゴールの b を 1 * b に変えて（数の枠に b を入れます）、ha を逆向きに使って 1 を a⁻¹ * a に変えてください。かっこを後ろへ移すと a⁻¹ * (a * b) になり、h で a * b を a * c に変えられます。かっこを戻して ha と one_mul で消すと、c が残ります。",
+        "apply inv_mul at ha, rw [← one_mul b], rw [← ha], rw [mul_assoc], rw [h], rw [← mul_assoc], rw [ha], rw [one_mul], rfl"
+      ]
+    },
+    "field.5": {
+      "name": "0 と 1 は違う",
+      "teaches": "ルールカード zero_ne_one。ゴールの ≠ は intro で受け取り、0 = 1 が出たら矛盾",
+      "hints": [
+        "ルールカードがもう一枚来ました。体では 0 と 1 は違う数です（zero_ne_one）。これで「逆数のある数は 0 でない」が示せます。ゴールの ≠ は矢印です。a が 0 だとして、矛盾を導けば大丈夫です。",
+        "intro で h2: a = 0 を受け取ると、ゴールは False です。h2 で h の a を 0 に変えて zero_mul で縮めると、h は 0 = 1 になります。zero_ne_one を h に当てると False になります。",
+        "intro, rw [h2] at h, rw [zero_mul] at h, apply zero_ne_one at h, exact h"
+      ]
+    },
+    "field.6": {
+      "name": "逆数は 0 でない",
+      "teaches": "0 でない数の逆数も 0 でない。仮定をカードで二回変える",
+      "hints": [
+        "a が 0 でなければ、その逆数も 0 ではありません。逆数には、掛けて 1 になる相手（a）がいるからです。前の番のカードがそれを言ってくれます。",
+        "inv_mul を h に当てると、h が a⁻¹ * a = 1 になります。そこに ne_zero_of_mul_eq_one を当てると、h が a⁻¹ ≠ 0 になります。",
+        "apply inv_mul at h, apply ne_zero_of_mul_eq_one at h, exact h"
+      ]
+    },
+    "field.7": {
+      "name": "逆数の逆数",
+      "teaches": "0 でない数は二回ひっくり返すと元に戻る。a⁻¹⁻¹ も a も a⁻¹ の逆数で、逆数はひとつだけ",
+      "hints": [
+        "逆数の逆数は元の数です。a⁻¹ に掛けて 1 になる数が二つ見つかります。一つは a⁻¹⁻¹、もう一つは a です。「展開とまとめ」の 4 番で、逆数はひとつだけだと示しました。仮定 h は二回使うので、一回は have で取り出して使ってください。have に入れた仮定はなくなりません。",
+        "have に inv_mul を置いて h を入れると、h2: a⁻¹ * a = 1 ができて、h はそのまま残ります。残った h に inv_ne_zero を当てると a⁻¹ ≠ 0 になり、そこに mul_inv を当てると a⁻¹ * a⁻¹⁻¹ = 1 になります。have に inv_unique を置いて h と h2 を順に入れると、a⁻¹⁻¹ = a が出てきます。",
+        "have h2 := inv_mul h, apply inv_ne_zero at h, apply mul_inv at h, have h3 := inv_unique h h2, exact h3"
+      ]
+    },
+    "field.8": {
+      "name": "0 でない数を掛けて 0 なら",
+      "teaches": "0 を a * 0 と書くと、消しゴムが受け取る形になる",
+      "hints": [
+        "0 でない a に b を掛けたら 0 でした。それなら b が 0 です。4 番の消しゴム mul_left_cancel は、両辺が a で始まっていないと使えません。仮定の 0 を、a を掛けた形で書いてみてください。",
+        "mul_zero を逆向きに使って、h の 0 を a * 0 に変えてください（数の枠に a を入れます）。h が a * b = a * 0 になったら、have に mul_left_cancel を置いて ha と h を入れると b = 0 が出てきます。",
+        "rw [← mul_zero a] at h, have h2 := mul_left_cancel ha h, exact h2"
+      ]
+    },
+    "field.9": {
+      "name": "一方が 0 なら積も 0",
+      "teaches": "「または」の仮定は cases で分けて、分岐ごとに証明する",
+      "hints": [
+        "仮定 h は「a が 0 であるか、b が 0 である」です。どちらなのかは分かりません。だから二つの場合を別々に証明します。cases が仮定を分けて、ゴールを二つにしてくれます。",
+        "cases で h を分けると、一つ目の分岐の h は a = 0、二つ目の分岐の h は b = 0 です。分岐ごとに h でゴールの文字を 0 に変えて、一つ目は zero_mul、二つ目は mul_zero で仕上げれば大丈夫です。",
+        "cases h, rw [h], rw [zero_mul], rfl, rw [h], rw [mul_zero], rfl"
+      ]
+    },
+    "field.10": {
+      "name": "0 か、0 でないか",
+      "teaches": "ルールカード eq_zero_or_ne: どんな数も 0 か 0 でないかのどちらか。have で取り出して cases で分ける",
+      "hints": [
+        "今度は a が 0 かどうかの仮定がありません。それでもこの等式はどちらの場合も成り立ちます。最後のルールカード eq_zero_or_ne が「a は 0 であるか、0 でないか」をくれます。取り出して、二つの場合に分けてください。",
+        "have に eq_zero_or_ne を置いて、数の枠に a を入れると h: a = 0 ∨ a ≠ 0 ができます。cases で分けてください。一つ目の分岐では h で a を全部 0 に変えれば、mul_zero で終わります。二つ目の分岐では mul_inv を h に当てて、1 番と同じように解けば大丈夫です。",
+        "have h := eq_zero_or_ne a, cases h, rw [h], rw [mul_zero], rfl, apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.11": {
+      "name": "片方を選ぶ",
+      "teaches": "「または」のゴールは、left か right で示す側を選ぶ",
+      "hints": [
+        "ゴールは「a が 0 であるか、b が 0 である」です。どちらか一方を示せば十分です。a は 0 でないと言われているので、示せる側は決まっています。",
+        "right で右側の b = 0 を選んでください。have に 8 番のカード eq_zero_of_mul_eq_zero を置いて ha と h を入れると、b = 0 が出てきます。",
+        "right, have h2 := eq_zero_of_mul_eq_zero ha h, exact h2"
+      ]
+    },
+    "field.12": {
+      "name": "ボス: 積が 0 なら",
+      "teaches": "体では、積が 0 ならどちらか一方が 0",
+      "hints": [
+        "二つの数を掛けて 0 なら、どちらか一方は 0 です。方程式を因数分解して解けるのは、このためです。今度は a が 0 かどうか分かりません。分からないときは、場合に分ければ大丈夫です。",
+        "have に eq_zero_or_ne を置いて a を入れ、h2: a = 0 ∨ a ≠ 0 を作って cases で分けてください。一つ目の分岐は left を選べば、h2 がそのままゴールです。二つ目の分岐は right を選んで、前の番と同じように eq_zero_of_mul_eq_zero に h2 と h を入れれば大丈夫です。",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, have h3 := eq_zero_of_mul_eq_zero h2 h, exact h3"
+      ]
+    },
+    "field.c1": {
+      "name": "挑戦: 0 でない二つの積",
+      "teaches": "0 でない数どうしを掛けると 0 でない",
+      "hints": [
+        "0 でない二つの数を掛けると、0 ではありません。ボスを逆から読んだものです。ゴールの ≠ は intro で受け取れます。",
+        "intro で h: a * b = 0 を受け取り、have に eq_zero_of_mul_eq_zero を置いて ha と h を入れると、h2: b = 0 ができます。hb を h2 に当てると False です。",
+        "intro, have h2 := eq_zero_of_mul_eq_zero ha h, apply hb at h2, exact h2"
+      ]
+    },
+    "field.c2": {
+      "name": "挑戦: 二乗してもそのままの数",
+      "teaches": "体で二乗してもそのままの数は 0 と 1 だけ",
+      "hints": [
+        "環のワールドのボスでは、どの数も二乗してそのままの環を見ました。体では、そういう数は 0 と 1 の二つだけです。a が 0 でないときは、両辺から a を一つ消せます。",
+        "eq_zero_or_ne で a が 0 のときと 0 でないときに分けます。0 なら left です。そうでなければ right を選んで、mul_one を逆向きに使って h の三番目の a だけを a * 1 に変えてください。h が a * a = a * 1 になったら、mul_left_cancel に h2 と h を入れて a = 1 を出します。",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, nth_rw 3 [← mul_one a] at h, have h3 := mul_left_cancel h2 h, exact h3"
+      ]
+    },
+    "field.c3": {
+      "name": "挑戦: 二乗して 1 になる数",
+      "teaches": "体で二乗して 1 になる数は 1 と -1 だけ。因数分解して、ボスのカードで分ける",
+      "hints": [
+        "二乗して 1 になる数を探します。学校では a * a - 1 = 0 を (a + 1) * (a - 1) = 0 に因数分解して解きました。ここでも同じです。「展開とまとめ」の 7 番のカードが因数分解をしてくれて、ボスのカードが積を分けてくれます。",
+        "have に add_mul_sub を置いて a と 1 を入れると、h2: (a + 1) * (a - 1) = a * a - 1 * 1 ができます。h2 で h、mul_one、sub_self を順に使うと右辺が 0 になります。mul_eq_zero を h2 に当てて、cases で分けてください。一つ目の分岐 a + 1 = 0 では right を選び、add_comm で 1 + a = 0 にひっくり返してから、環の 6 番のカード eq_neg_of_add_eq_zero を当てます。二つ目の分岐 a - 1 = 0 では left を選んで eq_of_sub_eq_zero を当てれば大丈夫です。",
+        "have h2 := add_mul_sub a 1, rw [h] at h2, rw [mul_one] at h2, rw [sub_self] at h2, apply mul_eq_zero at h2, cases h2, right, rw [add_comm] at h2, apply eq_neg_of_add_eq_zero at h2, exact h2, left, apply eq_of_sub_eq_zero at h2, exact h2"
+      ]
+    },
     "and.1": {
       "name": "二つのうち左",
       "teaches": "命題 P, Q と「かつ」（∧）。cases は仮定を二行に分ける",
@@ -5346,6 +5484,36 @@
     },
     "Rng.add_mul_sub": {
       "about": "和と差の積は二乗の差です。"
+    },
+    "Rng.mul_inv": {
+      "about": "体のルール: 0 でない数にその逆数（⁻¹）を掛けると 1 です。仮定 a ≠ 0 を入れると a * a⁻¹ = 1 が出てきます。0 には逆数がないので、0 でないという仮定を受け取らないと使えません。体なら必ず守るルールなので、証明せずに受け入れます。"
+    },
+    "Rng.inv_mul": {
+      "about": "0 でない数の逆数を前に掛けても 1 です。仮定 a ≠ 0 を入れると a⁻¹ * a = 1 が出てきます。mul_inv の相棒です。"
+    },
+    "Rng.mul_left_cancel": {
+      "about": "積の消しゴム: 両辺が 0 でない同じ数で始まっていれば、その数を消せます。仮定を二つ（a ≠ 0 と a * b = a * c）受け取るカードなので、have で使います。"
+    },
+    "Rng.zero_ne_one": {
+      "about": "体のルール: 0 と 1 は違う数です。仮定が 0 = 1 の形なら、このカードに入れて False（偽）に変えられます。体なら必ず守るルールなので、証明せずに受け入れます。"
+    },
+    "Rng.ne_zero_of_mul_eq_one": {
+      "about": "掛けて 1 になる相手がいる数は 0 ではありません。仮定 a * b = 1 を入れると a ≠ 0 が出てきます。"
+    },
+    "Rng.inv_ne_zero": {
+      "about": "0 でない数の逆数も 0 ではありません。仮定 a ≠ 0 を入れると a⁻¹ ≠ 0 が出てきます。逆数の逆数を使う前に取り出しておきます。"
+    },
+    "Rng.inv_inv": {
+      "about": "0 でない数は二回ひっくり返すと元に戻ります。仮定 a ≠ 0 を入れると a⁻¹⁻¹ = a が出てきます。"
+    },
+    "Rng.eq_zero_of_mul_eq_zero": {
+      "about": "0 でない数に掛けて 0 になったなら、掛けた数が 0 です。仮定を二つ（a ≠ 0 と a * b = 0）受け取るカードなので、have で使います。"
+    },
+    "Rng.eq_zero_or_ne": {
+      "about": "体のルール: どんな数も 0 か 0 でないかのどちらかです。have に置いて数の枠に a を入れると、仮定 a = 0 ∨ a ≠ 0 ができます。その仮定を cases で分ければ、a が 0 のときと 0 でないときに分けて証明できます。証明せずに受け入れます。"
+    },
+    "Rng.mul_eq_zero": {
+      "about": "積が 0 なら、どちらか一方は 0 です。仮定 a * b = 0 を入れると a = 0 ∨ b = 0 が出てきます。その仮定を cases で分けて使います。"
     },
     "constructor": {
       "about": "ゴールが「…かつ…」（∧）の形のとき、二つに分けます。左と右を別々に証明します。「…であるのは、ちょうど…のとき」（↔）の形のゴールは二本の矢印に分かれます。"

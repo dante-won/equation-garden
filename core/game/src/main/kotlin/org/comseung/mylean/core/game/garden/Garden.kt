@@ -433,7 +433,7 @@ object TreeLayout {
     /**
      * 대수 나무(1.8). 같은 나무 그림의 줄기를 따라 아래에서 위로 건다: 군, 닮은 꼴, 환, 체.
      * 자리바꿈(1.9)은 닮은 꼴 옆에서 오른쪽으로 난 가지다(자연수 나무의 함의 숲 자리). 군 보스가 닮은 꼴과 함께 연다.
-     * 체는 아직 콘텐츠가 없다.
+     * 체는 줄기 맨 위에 걸리고 펴고 묶기 보스가 연다.
      */
     val ALGEBRA_PLANNED: List<Slot> get() = listOf(
         Slot("group", GameText["world.group"], 170f, 452f, emptyList()),
