@@ -63,6 +63,10 @@ object Tips {
         Concept("linmap", world = "linmap", example = CardExample(before = "f (u + v) = w", tactic = "rw [f_add]", after = "f u + f v = w")),
         Concept("nullspace", stages = setOf("linmap.6")),
         Concept("eigen", stages = setOf("linmap.15")),
+        Concept("derivative", world = "deriv", example = CardExample(before = "D (p * q) = r", tactic = "rw [D_mul]", after = "D p * q + p * D q = r")),
+        Concept("trig", world = "wave", example = CardExample(before = "D sin = p", tactic = "rw [D_sin]", after = "cos = p")),
+        Concept("expfn", stages = setOf("wave.8")),
+        Concept("diffeq", stages = setOf("wave.11")),
     )
 
     /**

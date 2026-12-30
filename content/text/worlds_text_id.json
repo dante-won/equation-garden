@@ -14,6 +14,9 @@
     },
     "linear": {
       "name": "Aljabar Linear"
+    },
+    "calculus": {
+      "name": "Kalkulus"
     }
   },
   "worlds": {
@@ -109,6 +112,12 @@
     },
     "linmap": {
       "name": "Pemetaan Linear"
+    },
+    "deriv": {
+      "name": "Turunan"
+    },
+    "wave": {
+      "name": "Eksponen dan Gelombang"
     }
   },
   "stages": {
@@ -5709,6 +5718,384 @@
         "Pakai one_smul v terbalik agar tujuannya menjadi 1 * v = 0, lalu pakai hc terbalik untuk mengubahnya menjadi c * (a - b) * v. Buka menjadi c * ((a - b) * v) dengan mul_smul dan bagi bagian dalamnya menjadi a * v - b * v dengan sub_smul. Pakai h1 dan h2 terbalik untuk mengubah keduanya menjadi f v, dan vsub_self serta smul_zero menutupnya.",
         "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
       ]
+    },
+    "deriv.1": {
+      "name": "Menurunkan jumlah",
+      "teaches": "Simbol baru D (turunan) dan kartu aturan D_add: turunan dari jumlah adalah jumlah dari turunan",
+      "hints": [
+        "Kamu sampai di pohon baru. Di sini huruf-huruf gelanggang dibaca sebagai fungsi dari x. p, q, dan r adalah fungsi, sedangkan 0 dan 1 adalah fungsi yang selalu bernilai itu (fungsi konstan). Kartu penjumlahan dan perkalian sama dengan yang ada di gelanggang. Yang baru hanya D. D p adalah turunan dari p: seberapa cepat p berubah. Limit tidak dipakai. Kamu menghitung hanya dengan aturan yang dipatuhi D. Aturan pertama adalah D_add: menurunkan jumlah sama dengan menurunkan tiap bagian lalu menjumlahkannya.",
+        "p + q + r adalah (p + q) + r. Pakai D_add sekali dan kamu mendapat D (p + q) + D r. Pakai sekali lagi dan D (p + q) juga terpisah.",
+        "rw [D_add], rw [D_add], rfl"
+      ]
+    },
+    "deriv.2": {
+      "name": "Turunan dari 0",
+      "teaches": "Turunan dari fungsi yang selalu bernilai 0 adalah 0. Tukar \"apakah ini 0?\" dengan \"apakah ini tetap sama kalau ditambahkan ke dirinya sendiri?\"",
+      "hints": [
+        "Fungsi yang selalu bernilai 0 tidak pernah berubah, jadi turunannya 0. Ini bukan aturan. Ini teorema yang mengikuti dari D_add. Ingat kartu eq_zero_of_add_self yang menunjukkan a * 0 = 0 di dunia gelanggang.",
+        "Taruh eq_zero_of_add_self di apply dan tujuan menjadi D 0 + D 0 = D 0. Pakai D_add terbalik untuk melipatnya menjadi D (0 + 0), lalu sederhanakan dengan add_zero.",
+        "apply eq_zero_of_add_self, rw [← D_add], rw [add_zero], rfl"
+      ]
+    },
+    "deriv.3": {
+      "name": "Turunan dari lawan",
+      "teaches": "Turunan dari fungsi yang tandanya dibalik adalah turunan yang tandanya dibalik",
+      "hints": [
+        "Untuk menunjukkan bahwa sesuatu adalah lawan, tunjukkan bahwa jumlahnya 0. Kartu gelanggang eq_neg_of_add_eq_zero melakukannya.",
+        "Taruh eq_neg_of_add_eq_zero di apply dan tujuan menjadi D p + D (-p) = 0. Pakai D_add terbalik untuk melipatnya menjadi D (p + -p), lalu selesaikan dengan add_neg dan D_zero yang baru kamu buat.",
+        "apply eq_neg_of_add_eq_zero, rw [← D_add], rw [add_neg], rw [D_zero], rfl"
+      ]
+    },
+    "deriv.4": {
+      "name": "Menurunkan selisih",
+      "teaches": "Turunan dari selisih adalah selisih dari turunan",
+      "hints": [
+        "Buka pengurangannya, kerjakan, lalu lipat kembali. p - q adalah tulisan singkat dari p + -q (sub_def).",
+        "Dapatkan D (p + -q) dengan sub_def dan pisahkan dengan D_add. Setelah D_neg mengubah D (-q) menjadi -D q, pakai sub_def terbalik untuk melipatnya menjadi pengurangan.",
+        "rw [sub_def], rw [D_add], rw [D_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "deriv.5": {
+      "name": "Turunan dari x²",
+      "teaches": "Fungsi X dan aturan perkalian D_mul: turunan yang pertama kali yang kedua, ditambah yang pertama kali turunan yang kedua",
+      "hints": [
+        "X adalah fungsi yang mengembalikan x. Turunan dari X adalah 1 (D_X). Dan inilah aturan turunan yang paling penting, aturan perkalian D_mul: D (p * q) = D p * q + p * D q. Untuk menurunkan hasil kali, turunkan satu faktor setiap kali lalu jumlahkan. Pakai keduanya untuk menunjukkan bahwa turunan dari x² adalah 2x. 2x ditulis X + X.",
+        "Dapatkan D X * X + X * D X dengan D_mul, lalu ubah D X menjadi 1 dengan D_X. Hilangkan angka 1 dengan one_mul dan mul_one dan tersisa X + X.",
+        "rw [D_mul], rw [D_X], rw [one_mul], rw [mul_one], rfl"
+      ]
+    },
+    "deriv.6": {
+      "name": "Latihan: Turunan dari x² + x",
+      "teaches": "Turunkan polinomial dengan kartu yang sudah kamu buat",
+      "hints": [
+        "Turunan dari x² + x adalah 2x + 1. Pakai kartu D_X_sq yang baru kamu buat.",
+        "Pisahkan dengan D_add, lalu ubah tiap bagian dengan D_X_sq dan D_X.",
+        "rw [D_add], rw [D_X_sq], rw [D_X], rfl"
+      ]
+    },
+    "deriv.7": {
+      "name": "Turunan dari 1",
+      "teaches": "Turunan dari fungsi yang selalu bernilai 1 juga 0. Kali ini asalnya dari aturan perkalian",
+      "hints": [
+        "Fungsi yang selalu bernilai 1 juga tidak pernah berubah, jadi turunannya seharusnya 0. Tetapi itu tidak ada di kartu aturan mana pun. Angka 1 milik perkalian, jadi harus didapat dari aturan perkalian. Kuncinya adalah 1 = 1 * 1. Turunkan 1 * 1 dengan aturan perkalian dan D 1 muncul dua kali.",
+        "Taruh eq_zero_of_add_self di apply dan tujuannya D 1 + D 1 = D 1. Pakai mul_one terbalik untuk mengubah hanya angka 1 yang ketiga menjadi 1 * 1 (nth_rw 3), buka dengan D_mul dan ruas kanan menjadi D 1 * 1 + 1 * D 1. Hilangkan angka 1 dengan mul_one dan one_mul dan kedua ruas sama.",
+        "apply eq_zero_of_add_self, nth_rw 3 [← mul_one 1], rw [D_mul], rw [mul_one], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.8": {
+      "name": "Latihan: Konstanta kali fungsi",
+      "teaches": "Fungsi yang turunannya 0 (konstanta) keluar dari turunan",
+      "hints": [
+        "Fungsi yang turunannya 0 disebut konstanta. Hipotesis h mengatakan bahwa c adalah konstanta. Saat menurunkan konstanta kali fungsi, konstantanya tetap di luar.",
+        "Dapatkan D c * p + c * D p dengan D_mul, lalu ubah D c menjadi 0 dengan h. Hilangkan bagian depan dengan zero_mul dan zero_add.",
+        "rw [D_mul], rw [h], rw [zero_mul], rw [zero_add], rfl"
+      ]
+    },
+    "deriv.9": {
+      "name": "Turunan dari dua kali",
+      "teaches": "1 + 1 juga konstanta. Turunan dari dua kali sebuah fungsi adalah dua kali turunannya",
+      "hints": [
+        "1 + 1 adalah fungsi yang selalu bernilai 2. Turunan dari 1 adalah 0, jadi turunan dari 1 + 1 juga 0.",
+        "Buka dengan D_mul dan kamu mendapat D (1 + 1) * p + (1 + 1) * D p. Ubah D (1 + 1) menjadi 0 + 0 dengan D_add dan D_one, sederhanakan dengan add_zero, lalu hilangkan bagian depan dengan zero_mul dan zero_add.",
+        "rw [D_mul], rw [D_add], rw [D_one], rw [add_zero], rw [zero_mul], rw [zero_add], rfl"
+      ]
+    },
+    "deriv.10": {
+      "name": "Turunan dari kuadrat",
+      "teaches": "Turunan dari p² adalah 2 · p · p'. Pandangan pertama pada aturan rantai",
+      "hints": [
+        "Turunan dari x² tadi 2x. Bagaimana kalau fungsi p apa saja menggantikan X? Hasilnya bukan 2p. 2p dikalikan sekali lagi dengan turunan p. Turunan dari fungsi di dalamnya ikut serta. Ini pandangan pertama pada aturan rantai.",
+        "Dapatkan D p * p + p * D p dengan D_mul. Balik bagian depan menjadi p * D p dengan mul_comm (D p) p dan hal yang sama muncul dua kali. Pisahkan ruas kanan menjadi 1 * (p * D p) + 1 * (p * D p) dengan add_mul, hilangkan angka 1 dengan one_mul, dan kedua ruas sama.",
+        "rw [D_mul], rw [mul_comm (D p) p], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.11": {
+      "name": "Latihan: x kali fungsi",
+      "teaches": "Turunan dari x kali sebuah fungsi",
+      "hints": [
+        "Turunkan x · p. Dengan aturan perkalian, X diturunkan dan menjadi 1.",
+        "Dapatkan D X * p + X * D p dengan D_mul, lalu sederhanakan bagian depan menjadi p dengan D_X dan one_mul.",
+        "rw [D_mul], rw [D_X], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.12": {
+      "name": "Turunkan lalu kalikan, kalikan lalu turunkan",
+      "teaches": "\"Kalikan dengan x lalu turunkan\" dan \"turunkan lalu kalikan dengan x\" berbeda. Selisihnya selalu fungsi yang semula",
+      "hints": [
+        "Mengalikan fungsi dengan x lalu menurunkannya tidak sama dengan menurunkannya lalu mengalikan dengan x. Urutannya mengubah hasil. Yang mengejutkan, selisih keduanya selalu fungsi p yang semula. Inilah persamaan yang dipakai mekanika kuantum untuk mengatakan bahwa posisi dan momentum tidak bisa ditukar urutannya.",
+        "Ubah D (X * p) menjadi p + X * D p dengan D_X_mul yang baru kamu buat dan kamu punya p + X * D p - X * D p. Kartu gelanggang add_sub_cancel menghilangkan yang ditambah lalu dikurangi.",
+        "rw [D_X_mul], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "deriv.13": {
+      "name": "Hasil kali tiga",
+      "teaches": "Turunan dari hasil kali tiga: turunkan satu per satu",
+      "hints": [
+        "Hasil kali tiga mengikuti aturan yang sama. Turunkan satu faktor setiap kali dan jumlahkan ketiga hasilnya.",
+        "p * q * r adalah (p * q) * r. Pakai D_mul dua kali dan kamu mendapat (D p * q + p * D q) * r + p * q * D r, lalu pisahkan bagian depan dengan add_mul.",
+        "rw [D_mul], rw [D_mul], rw [add_mul], rfl"
+      ]
+    },
+    "deriv.14": {
+      "name": "Turunan dari x³",
+      "teaches": "Turunan dari x³ adalah 3x². Pangkatnya turun ke depan",
+      "hints": [
+        "Turunan dari x³ adalah 3x². Baca x³ sebagai x² · x dan aturan perkalian membawa kembali turunan dari x². Bentangkan kedua ruas menjadi X * X yang dijumlahkan tiga kali dan keduanya cocok.",
+        "Pakai D_mul, D_X_sq, D_X, dan mul_one berurutan dan ruas kiri menjadi (X + X) * X + X * X. Pakai add_mul sekali dan ruas kiri terbentang menjadi X * X + X * X + X * X. Pakai dua kali lagi dan ruas kanan terpisah menjadi 1 * (X * X) yang dijumlahkan tiga kali. Hilangkan angka 1 dengan one_mul dan bentuknya sama.",
+        "rw [D_mul], rw [D_X_sq], rw [D_X], rw [mul_one], rw [add_mul], rw [add_mul], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.15": {
+      "name": "Dua fungsi yang hasil kalinya 1",
+      "teaches": "Baca aturan perkalian secara terbalik. Kalau hasil kali konstan, jumlah turunan bergantian adalah 0",
+      "hints": [
+        "Gelanggang tidak punya pembagian, jadi 1/p tidak bisa ditulis. Sebagai gantinya, sebuah hipotesis memberi q yang hasil kalinya dengan p adalah 1. Ruas kiri tujuan persis seperti ruas kanan aturan perkalian. Baca aturannya secara terbalik.",
+        "Pakai D_mul terbalik dan ruas kiri terlipat menjadi D (p * q). Ubah p * q menjadi 1 dengan h dan selesaikan dengan D_one.",
+        "rw [← D_mul], rw [h], rw [D_one], rfl"
+      ]
+    },
+    "deriv.16": {
+      "name": "Latihan: Turunan dari kebalikan",
+      "teaches": "Taruh kartu yang baru kamu buat pada tujuan",
+      "hints": [
+        "Ini fakta yang sama, ditulis dengan lawan. Itulah sebabnya turunan dari 1/p punya tanda minus.",
+        "Taruh eq_neg_of_add_eq_zero di apply dan tujuannya p * D q + D p * q = 0. Balik urutannya dengan add_comm dan bentuknya seperti D_of_inv, jadi taruh kartu itu di apply dan tutup p * q = 1 yang tersisa dengan h.",
+        "apply eq_neg_of_add_eq_zero, rw [add_comm], apply D_of_inv, exact h"
+      ]
+    },
+    "deriv.17": {
+      "name": "Bos: Hasil kali diturunkan dua kali",
+      "teaches": "Turunkan hasil kali dua kali dan suku tengahnya muncul dua kali. Bentuknya sama dengan (a + b)² = a² + 2ab + b²",
+      "hints": [
+        "Turunkan hasil kali dua kali. Satu turunan memberi dua suku, dan menurunkan masing-masing lagi dengan aturan perkalian memberi empat. Di antaranya D p * D q muncul dua kali, dengan alasan yang sama seperti ab muncul dua kali saat (a + b)² dijabarkan. Ini disebut aturan Leibniz.",
+        "Pakai D_mul, D_add, D_mul, dan D_mul berurutan dan ruas kiri menjadi D (D p) * q + D p * D q + (D p * D q + p * D (D q)). Di kanan, bentangkan (1 + 1) * (D p * D q) menjadi D p * D q yang dijumlahkan dua kali dengan add_mul dan one_mul. Yang tersisa hanya tanda kurung. Pakai add_assoc tiga kali dan tanda kurung di kedua ruas berkumpul di belakang.",
+        "rw [D_mul], rw [D_add], rw [D_mul], rw [D_mul], rw [add_mul], rw [one_mul], rw [add_assoc], rw [add_assoc], rw [add_assoc], rfl"
+      ]
+    },
+    "deriv.c1": {
+      "name": "Tantangan: Hasil kali konstanta",
+      "teaches": "Hasil kali konstanta adalah konstanta",
+      "hints": [
+        "Kalikan dua fungsi yang turunannya 0 dan turunannya tetap 0.",
+        "Buka dengan D_mul dan ubah turunannya menjadi 0 dengan h1 dan h2. Rapikan dengan zero_mul, mul_zero, dan add_zero.",
+        "rw [D_mul], rw [h1], rw [h2], rw [zero_mul], rw [mul_zero], rw [add_zero], rfl"
+      ]
+    },
+    "deriv.c2": {
+      "name": "Tantangan: Integral parsial",
+      "teaches": "Cari fungsi yang turunannya p · q'. Rumus integral parsial",
+      "hints": [
+        "Mengintegralkan adalah menurunkan secara terbalik. Kamu mencari fungsi yang turunannya p * D q. Kalau kamu tahu integral r dari D p * q (hipotesis h), jawabannya p * q - r. Cara ini disebut integral parsial.",
+        "Buka dengan D_sub dan D_mul dan kamu mendapat D p * q + p * D q - D r. Ubah D r menjadi D p * q dengan h, balik jumlah di depan dengan add_comm, dan add_sub_cancel menutupnya.",
+        "rw [D_sub], rw [D_mul], rw [h], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "deriv.c3": {
+      "name": "Tantangan: Fungsi yang kuadratnya x",
+      "teaches": "Turunan dari √x. Turunan bisa diketahui tanpa tahu rumusnya",
+      "hints": [
+        "Misalkan kuadrat dari fungsi p adalah x. Itu √x. Tanpa tahu seperti apa p, kamu bisa mengatakan turunannya: 2 · p · p' = 1, yaitu p' = 1/(2√x). Pikirkan di mana kamu pernah melihat ruas kiri tujuan.",
+        "Ruas kiri adalah ruas kanan D_sq. Pakai D_sq terbalik untuk mendapat D (p * p), ubah p * p menjadi X dengan h, lalu selesaikan dengan D_X.",
+        "rw [← D_sq], rw [h], rw [D_X], rfl"
+      ]
+    },
+    "deriv.c4": {
+      "name": "Tantangan: Turunan dari pangkat tiga",
+      "teaches": "Turunan dari p³ adalah 3 · p² · p'",
+      "hints": [
+        "Turunkan p³ dan kamu mendapat 3p² kali turunan p. Baca p³ sebagai p² · p dan pakai aturan perkalian dan D_sq. Setelah itu tinggal mencocokkan urutan dan tanda kurung perkalian. Pisahkan 1 + 1 + 1 di kanan menjadi (1 + 1) dan 1 supaya lebih mudah dibandingkan dengan kiri.",
+        "Ubah ruas kiri menjadi (1 + 1) * (p * D p) * p + p * p * D p dengan D_mul dan D_sq. Pisahkan ruas kanan menjadi (1 + 1) * (p * p * D p) + 1 * (p * p * D p) dengan add_mul dan hilangkan angka 1 dengan one_mul. Pakai mul_assoc dua kali, cocokkan urutan dengan mul_comm (D p) p, lalu pakai mul_assoc terbalik pada p * (p * D p) untuk mencocokkan tanda kurung.",
+        "rw [D_mul], rw [D_sq], rw [add_mul (1 + 1) 1 (p * p * D p)], rw [one_mul], rw [mul_assoc], rw [mul_assoc], rw [mul_comm (D p) p], rw [← mul_assoc p p (D p)], rfl"
+      ]
+    },
+    "wave.1": {
+      "name": "Sinus dan kosinus",
+      "teaches": "Fungsi baru sin dan cos dan kartu aturan D_sin dan D_cos: turunan sinus adalah kosinus, turunan kosinus adalah minus sinus",
+      "hints": [
+        "Dua fungsi baru datang. sin dan cos naik turun seperti gelombang. Untuk titik yang berputar pada lingkaran, sin adalah tingginya dan cos adalah posisi mendatarnya. Di sini kamu hanya tahu dua aturan, bukan bentuknya. Turunan dari sin adalah cos (D_sin), dan turunan dari cos adalah -sin (D_cos).",
+        "Pisahkan dengan D_add dan ubah dengan D_sin dan D_cos sehingga menjadi cos + -sin. Pakai sub_def terbalik untuk melipatnya menjadi pengurangan.",
+        "rw [D_add], rw [D_sin], rw [D_cos], rw [← sub_def], rfl"
+      ]
+    },
+    "wave.2": {
+      "name": "Sinus diturunkan dua kali",
+      "teaches": "Turunkan sinus dua kali dan ia kembali dengan hanya tandanya yang berubah",
+      "hints": [
+        "Turunkan sin dua kali dan kamu mendapat -sin. Kembali dengan hanya tanda yang berubah setelah dua turunan adalah persamaan dari benda yang bergetar: pegas, bandul, bunyi.",
+        "Ubah bagian dalam menjadi cos dengan D_sin, lalu turunkan sekali lagi dengan D_cos.",
+        "rw [D_sin], rw [D_cos], rfl"
+      ]
+    },
+    "wave.3": {
+      "name": "Latihan: Kosinus diturunkan dua kali",
+      "teaches": "Hal yang sama berlaku untuk kosinus",
+      "hints": [
+        "cos yang diturunkan dua kali juga -cos. Kali ini turunan dari lawan ada di tengah.",
+        "Dapatkan D (-sin) dengan D_cos, ubah menjadi -D sin dengan D_neg dari dunia turunan, lalu pakai D_sin.",
+        "rw [D_cos], rw [D_neg], rw [D_sin], rfl"
+      ]
+    },
+    "wave.4": {
+      "name": "Sinus kali kosinus",
+      "teaches": "Pakai aturan perkalian pada fungsi trigonometri",
+      "hints": [
+        "Turunkan sin · cos. Aturan perkalian memberi cos² - sin².",
+        "Dapatkan cos * cos + sin * -sin dengan D_mul, D_sin, dan D_cos. Tarik tandanya keluar dengan kartu gelanggang mul_neg, lalu pakai sub_def terbalik untuk melipatnya menjadi pengurangan.",
+        "rw [D_mul], rw [D_sin], rw [D_cos], rw [mul_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "wave.5": {
+      "name": "Kuadrat sinus",
+      "teaches": "Pakai kartu kuadrat D_sq",
+      "hints": [
+        "Ini turunan dari sin². D_sq yang dibuat di dunia turunan adalah kartu untuk ini.",
+        "Dapatkan (1 + 1) * (sin * D sin) dengan D_sq, lalu ubah dengan D_sin.",
+        "rw [D_sq], rw [D_sin], rfl"
+      ]
+    },
+    "wave.6": {
+      "name": "Latihan: Kuadrat kosinus",
+      "teaches": "Tarik tandanya keluar",
+      "hints": [
+        "Turunan dari cos² punya tanda minus.",
+        "Dapatkan (1 + 1) * (cos * -sin) dengan D_sq dan D_cos, lalu pakai mul_neg dua kali untuk menarik tandanya sampai ke luar.",
+        "rw [D_sq], rw [D_cos], rw [mul_neg], rw [mul_neg], rfl"
+      ]
+    },
+    "wave.7": {
+      "name": "sin² + cos² tidak berubah",
+      "teaches": "Turunan dari sin² + cos² adalah 0. Titik yang berputar pada lingkaran tetap berjarak sama dari pusat",
+      "hints": [
+        "Mungkin kamu pernah mendengar persamaan sin² + cos² = 1. Persamaan itu mengatakan bahwa titik yang berputar pada lingkaran selalu berjarak sama dari pusat. Di sini kamu tidak bisa mengatakan nilainya 1, tetapi kamu bisa membuktikan bahwa nilainya tidak berubah: turunannya 0.",
+        "Pisahkan dengan D_add dan ubah dengan D_sin_sq dan D_cos_sq sehingga menjadi (1 + 1) * (sin * cos) + -((1 + 1) * (cos * sin)). Cocokkan urutan dengan mul_comm cos sin dan add_neg menutupnya.",
+        "rw [D_add], rw [D_sin_sq], rw [D_cos_sq], rw [mul_comm cos sin], rw [add_neg], rfl"
+      ]
+    },
+    "wave.8": {
+      "name": "Fungsi eksponen",
+      "teaches": "Fungsi baru exp dan kartu aturan D_exp: fungsi yang merupakan turunannya sendiri",
+      "hints": [
+        "exp adalah fungsi eksponen eˣ. Aturannya hanya satu: turunannya adalah dirinya sendiri (D_exp). Makin besar nilainya, makin cepat ia tumbuh, seperti bunga majemuk atau jumlah bakteri. Turunkan kuadrat exp dan kamu mendapat dua kali kuadratnya.",
+        "Dapatkan (1 + 1) * (exp * D exp) dengan D_sq, lalu ubah dengan D_exp.",
+        "rw [D_sq], rw [D_exp], rfl"
+      ]
+    },
+    "wave.9": {
+      "name": "x kali eksponen",
+      "teaches": "Aturan perkalian dan D_exp",
+      "hints": [
+        "Turunan dari x · eˣ adalah (1 + x) · eˣ.",
+        "Dapatkan 1 * exp + X * exp dengan D_mul, D_X, dan D_exp. Pisahkan ruas kanan dengan add_mul dan ekspresinya sama.",
+        "rw [D_mul], rw [D_X], rw [D_exp], rw [add_mul], rfl"
+      ]
+    },
+    "wave.10": {
+      "name": "Latihan: Eksponen kali sinus",
+      "teaches": "Pakai tiga aturan bersama",
+      "hints": [
+        "eˣ · sin x adalah fungsi yang getarannya makin besar.",
+        "Dapatkan exp * sin + exp * cos dengan D_mul, D_exp, dan D_sin. Pisahkan ruas kanan dengan mul_add dan ekspresinya sama.",
+        "rw [D_mul], rw [D_exp], rw [D_sin], rw [mul_add], rfl"
+      ]
+    },
+    "wave.11": {
+      "name": "Fungsi yang merupakan turunannya sendiri",
+      "teaches": "Persamaan diferensial D p = p. Jumlah dua solusi adalah solusi",
+      "hints": [
+        "Mulai dari sini, hipotesis hanya mengatakan apa yang dilakukan turunan, bukan seperti apa fungsinya. Persamaan seperti itu disebut persamaan diferensial. D p = p mengatakan \"turunannya adalah fungsi itu sendiri\", dan exp adalah salah satu solusinya. Tunjukkan bahwa jumlah dua solusi juga solusi.",
+        "Pisahkan dengan D_add dan ubah dengan h1 dan h2.",
+        "rw [D_add], rw [h1], rw [h2], rfl"
+      ]
+    },
+    "wave.12": {
+      "name": "Latihan: Konstanta kali solusi",
+      "teaches": "Konstanta kali solusi adalah solusi",
+      "hints": [
+        "Solusi kali konstanta juga solusi. Jadi D p = p bukan punya satu solusi melainkan sangat banyak, berbentuk c · eˣ.",
+        "Buka dengan D_mul dan ubah D c menjadi 0 dengan hc. Hilangkan bagian depan dengan zero_mul dan zero_add, lalu ubah D p menjadi p dengan h.",
+        "rw [D_mul], rw [hc], rw [zero_mul], rw [zero_add], rw [h], rfl"
+      ]
+    },
+    "wave.13": {
+      "name": "Fungsi yang tumbuh kali fungsi yang menyusut",
+      "teaches": "eˣ · e⁻ˣ konstan",
+      "hints": [
+        "p adalah fungsi yang merupakan turunannya sendiri (tumbuh seperti eˣ), dan q adalah fungsi yang turunannya adalah lawannya (menyusut seperti e⁻ˣ). Kalikan keduanya dan yang menyusut mengimbangi yang tumbuh, jadi hasil kalinya tidak berubah.",
+        "Buka dengan D_mul dan ubah dengan h1 dan h2 sehingga menjadi p * q + p * -q. Tarik tandanya keluar dengan mul_neg dan add_neg menutupnya.",
+        "rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [add_neg], rfl"
+      ]
+    },
+    "wave.14": {
+      "name": "Pasangan seperti sinus dan kosinus",
+      "teaches": "Untuk pasangan yang turunannya saling menjadi yang lain, jumlah kuadratnya tidak berubah",
+      "hints": [
+        "Di level 7 kamu menunjukkan bahwa sin² + cos² tidak berubah. Yang diperlukan hanya \"turunan sin adalah cos, turunan cos adalah -sin\". Jadi untuk pasangan apa pun dengan hubungan yang sama, jumlah kuadratnya tidak berubah. Untuk pegas, ini berarti energinya kekal.",
+        "Pisahkan dengan D_add dan pakai D_sq dua kali. Ubah turunannya dengan h1 dan h2 sehingga menjadi (1 + 1) * (p * q) + (1 + 1) * (q * -p). Tarik tandanya keluar dengan mul_neg dua kali, cocokkan urutan dengan mul_comm q p, dan add_neg menutupnya.",
+        "rw [D_add], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_neg], rw [mul_neg], rw [mul_comm q p], rw [add_neg], rfl"
+      ]
+    },
+    "wave.15": {
+      "name": "Latihan: Fungsi yang menyusut, diturunkan dua kali",
+      "teaches": "Pakai hipotesis dua kali",
+      "hints": [
+        "Fungsi yang turunannya adalah lawannya kembali menjadi dirinya sendiri setelah dua turunan.",
+        "Ubah bagian dalam menjadi -q dengan h dan dapatkan -D q dengan D_neg. Pakai h lagi untuk mendapat - -q, dan neg_neg menghilangkan tandanya.",
+        "rw [h], rw [D_neg], rw [h], rw [neg_neg], rfl"
+      ]
+    },
+    "wave.16": {
+      "name": "Persamaan getaran",
+      "teaches": "Fungsi yang turunan keduanya adalah lawannya. Jumlah dua fungsi seperti itu juga begitu",
+      "hints": [
+        "D (D p) = -p adalah persamaan getaran. sin dan cos adalah solusinya (level 2 dan 3). Jumlah dua solusi juga solusi. Itulah sebabnya dua gelombang yang bertumpuk tetap menjadi gelombang.",
+        "Pakai D_add dua kali untuk memisahkan menjadi D (D p) + D (D q) dan ubah dengan h1 dan h2. Bentangkan ruas kanan menjadi -p + -q dengan kartu gelanggang neg_add_distrib.",
+        "rw [D_add], rw [D_add], rw [h1], rw [h2], rw [neg_add_distrib], rfl"
+      ]
+    },
+    "wave.17": {
+      "name": "Bos: Yang dijaga dua gelombang",
+      "teaches": "Untuk dua solusi p, q dari persamaan getaran, p · q' - p' · q tidak berubah",
+      "hints": [
+        "Ini dua solusi dari persamaan getaran. Kamu tidak tahu seperti apa bentuknya. Meski begitu, besaran p * D q - D p * q tidak berubah. Kalau p adalah cos dan q adalah sin, besaran ini tepat cos² + sin². Namanya Wronskian, dan dipakai untuk mengetahui apakah dua solusi benar-benar berbeda.",
+        "Pisahkan dengan D_sub dan pakai D_mul dua kali sehingga menjadi D p * D q + p * D (D q) - (D (D p) * q + D p * D q). Ubah turunan kedua dengan h1 dan h2, tarik tandanya keluar dengan mul_neg dan neg_mul, dan kamu punya D p * D q + -(p * q) - (-(p * q) + D p * D q). Balik jumlah di depan dengan add_comm dan kamu mengurangkan sesuatu dari dirinya sendiri, jadi sub_self menutupnya.",
+        "rw [D_sub], rw [D_mul], rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [neg_mul], rw [add_comm], rw [sub_self], rfl"
+      ]
+    },
+    "wave.c1": {
+      "name": "Tantangan: x sin x + cos x",
+      "teaches": "Periksa integral dari x cos x",
+      "hints": [
+        "Turunkan x · sin x + cos x dan sin hilang, hanya tersisa x · cos x. Dibaca terbalik, kamu menemukan integral dari x · cos x.",
+        "Pisahkan dengan D_add dan ubah dengan D_X_mul, D_sin, dan D_cos sehingga menjadi sin + X * cos + -sin. Kirim -sin ke depan dengan add_comm dan kartu gelanggang neg_add_cancel_left menghilangkan sin.",
+        "rw [D_add], rw [D_X_mul], rw [D_sin], rw [D_cos], rw [add_comm], rw [neg_add_cancel_left], rfl"
+      ]
+    },
+    "wave.c2": {
+      "name": "Tantangan: Integral dari x eˣ",
+      "teaches": "Fungsi yang turunannya x · eˣ",
+      "hints": [
+        "Fungsi yang turunannya x · eˣ adalah x · eˣ - eˣ. Integral parsial menemukan jawaban ini. Di sini kamu memeriksanya dengan menurunkan.",
+        "Pisahkan dengan D_sub dan ubah dengan D_X_mul dan D_exp sehingga menjadi exp + X * exp - exp. Balik jumlah di depan dengan add_comm dan add_sub_cancel menutupnya.",
+        "rw [D_sub], rw [D_X_mul], rw [D_exp], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "wave.c3": {
+      "name": "Tantangan: Pasangan yang saling menjadi yang lain",
+      "teaches": "Untuk pasangan yang turunannya saling menjadi yang lain tanpa tanda, selisih kuadratnya tidak berubah",
+      "hints": [
+        "Pasangan ini tidak punya tanda minus. Turunan masing-masing adalah yang satunya. Fungsi hiperbolik cosh dan sinh adalah pasangan seperti itu. Sekarang yang tidak berubah adalah selisih kuadratnya, bukan jumlahnya.",
+        "Pisahkan dengan D_sub dan pakai D_sq dua kali. Ubah dengan h1 dan h2 sehingga menjadi (1 + 1) * (p * q) - (1 + 1) * (q * p). Cocokkan urutan dengan mul_comm q p dan sub_self menutupnya.",
+        "rw [D_sub], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_comm q p], rw [sub_self], rfl"
+      ]
+    },
+    "wave.c4": {
+      "name": "Tantangan: Kebalikan dari eksponen",
+      "teaches": "Fungsi yang hasil kalinya dengan eˣ adalah 1 punya lawannya sebagai turunan. Turunan dari e⁻ˣ",
+      "hints": [
+        "Ini fungsi q yang hasil kalinya dengan exp adalah 1. Itu e⁻ˣ. Tunjukkan bahwa turunannya -q. Kamu hanya tahu exp * q = 1. Beri hipotesis h ke D_of_inv dari dunia turunan dan kamu mendapat persamaan yang memuat D q. Supaya hanya D q yang tersisa, exp harus dihilangkan, dan karena tidak ada pembagian, exp dihilangkan dengan mengalikan dengan q.",
+        "Dapatkan D exp * q + exp * D q = 0 dengan have h2 := D_of_inv h. Sederhanakan menjadi 1 + exp * D q = 0 dengan D_exp dan h, terapkan eq_neg_of_add_eq_zero padanya dan h2 menjadi exp * D q = -1. Pakai one_mul terbalik untuk menulis D q di tujuan sebagai 1 * D q, dan pakai h terbalik untuk mengubah 1 menjadi exp * q. Dapatkan q * (exp * D q) dengan mul_comm exp q dan mul_assoc, lalu h2 mengubahnya menjadi q * -1, dan mul_neg dan mul_one menjadikannya -q.",
+        "have h2 := D_of_inv h, rw [D_exp] at h2, rw [h] at h2, apply eq_neg_of_add_eq_zero at h2, rw [← one_mul (D q)], rw [← h], rw [mul_comm exp q], rw [mul_assoc], rw [h2], rw [mul_neg], rw [mul_one], rfl"
+      ]
     }
   },
   "cards": {
@@ -6537,6 +6924,63 @@
     },
     "Rng.g_zero": {
       "about": "g mengirim vektor nol ke vektor nol."
+    },
+    "Rng.D_add": {
+      "about": "Aturan turunan: turunan dari jumlah adalah jumlah dari turunan."
+    },
+    "Rng.D_zero": {
+      "about": "Turunan dari fungsi yang selalu bernilai 0 adalah 0."
+    },
+    "Rng.D_neg": {
+      "about": "Turunan dari fungsi yang tandanya dibalik adalah turunan yang tandanya dibalik."
+    },
+    "Rng.D_sub": {
+      "about": "Turunan dari selisih adalah selisih dari turunan."
+    },
+    "Rng.D_mul": {
+      "about": "Aturan turunan (aturan perkalian): untuk menurunkan hasil kali, turunkan yang pertama lalu kalikan dengan yang kedua, kemudian kalikan yang pertama dengan turunan yang kedua, lalu jumlahkan. Dipakai terbalik, kartu ini melipat jumlah berbentuk seperti itu menjadi turunan dari hasil kali."
+    },
+    "Rng.D_X": {
+      "about": "Aturan turunan: turunan dari fungsi X (yang mengembalikan x) adalah 1."
+    },
+    "Rng.D_X_sq": {
+      "about": "Turunan dari x² adalah 2x. 2x ditulis X + X."
+    },
+    "Rng.D_one": {
+      "about": "Turunan dari fungsi yang selalu bernilai 1 adalah 0."
+    },
+    "Rng.D_two_mul": {
+      "about": "Turunan dari dua kali sebuah fungsi adalah dua kali turunannya."
+    },
+    "Rng.D_sq": {
+      "about": "Turunan kuadrat: menurunkan p² menghasilkan 2 · p kali turunan p. Turunan dari fungsi di dalamnya ikut serta. Dipakai terbalik, kartu ini melipat bentuk itu menjadi turunan dari kuadrat."
+    },
+    "Rng.D_X_mul": {
+      "about": "Turunan dari x kali sebuah fungsi."
+    },
+    "Rng.D_of_inv": {
+      "about": "Untuk dua fungsi yang hasil kalinya 1, jumlah dari dua turunan bergantian adalah 0. Kalau tujuan berbentuk seperti itu, apply menukarnya dengan \"apakah hasil kalinya 1?\". Kamu juga bisa memberi hipotesis p * q = 1 ke have untuk mengeluarkan persamaannya."
+    },
+    "Rng.D_sin": {
+      "about": "Aturan turunan: turunan dari sin adalah cos."
+    },
+    "Rng.D_cos": {
+      "about": "Aturan turunan: turunan dari cos adalah -sin."
+    },
+    "Rng.D_D_sin": {
+      "about": "Menurunkan sin dua kali menghasilkan -sin."
+    },
+    "Rng.D_D_cos": {
+      "about": "Menurunkan cos dua kali menghasilkan -cos."
+    },
+    "Rng.D_sin_sq": {
+      "about": "Turunan dari sin²."
+    },
+    "Rng.D_cos_sq": {
+      "about": "Turunan dari cos². Ada tanda minusnya."
+    },
+    "Rng.D_exp": {
+      "about": "Aturan turunan: exp (fungsi eksponen eˣ) adalah turunannya sendiri."
     }
   }
 }

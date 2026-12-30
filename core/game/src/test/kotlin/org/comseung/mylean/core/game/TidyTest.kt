@@ -27,7 +27,7 @@ class TidyTest {
     }
 
     /** 덧셈 보스까지의 본줄기. 그 뒤의 곱셈·거듭제곱 월드는 아직 깨지 않았다. */
-    private val mainLine = worlds.stages.filter { it.id != "add.c1" && it.world !in setOf("mul", "pow", "prime", "factor", "vec", "linmap") }.map { it.id }
+    private val mainLine = worlds.stages.filter { it.id != "add.c1" && it.world !in setOf("mul", "pow", "prime", "factor", "vec", "linmap", "deriv", "wave") }.map { it.id }
 
     /** 덧셈 보스까지 깬 진행 상태. 슬롯 3칸. */
     private val afterBoss = Progress.compute(worlds, mainLine.map(::record))

@@ -14,6 +14,9 @@
     },
     "linear": {
       "name": "Algèbre linéaire"
+    },
+    "calculus": {
+      "name": "Analyse"
     }
   },
   "worlds": {
@@ -109,6 +112,12 @@
     },
     "linmap": {
       "name": "Applications linéaires"
+    },
+    "deriv": {
+      "name": "Dérivées"
+    },
+    "wave": {
+      "name": "Exponentielles et ondes"
     }
   },
   "stages": {
@@ -5709,6 +5718,384 @@
         "Utilise one_smul v à l'envers pour que le but soit 1 * v = 0, puis utilise hc à l'envers pour le changer en c * (a - b) * v. Déplie en c * ((a - b) * v) avec mul_smul et partage l'intérieur en a * v - b * v avec sub_smul. Utilise h1 et h2 à l'envers pour changer les deux en f v, et vsub_self et smul_zero le ferment.",
         "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
       ]
+    },
+    "deriv.1": {
+      "name": "Dériver une somme",
+      "teaches": "Un nouveau symbole D (la dérivée) et la carte de règle D_add : la dérivée d'une somme est la somme des dérivées",
+      "hints": [
+        "Te voici devant un nouvel arbre. Ici les lettres de l'anneau se lisent comme des fonctions de x. p, q et r sont des fonctions, et 0 et 1 sont les fonctions qui valent toujours cela (fonctions constantes). Les cartes d'addition et de multiplication sont celles de l'anneau. La seule nouveauté est D. D p est la dérivée de p : la vitesse à laquelle p change. On n'utilise pas de limites. On calcule seulement avec les règles que suit D. La première règle est D_add : dériver une somme revient à dériver chaque partie puis additionner.",
+        "p + q + r vaut (p + q) + r. Utilise D_add une fois et tu obtiens D (p + q) + D r. Utilise-la encore et D (p + q) se partage aussi.",
+        "rw [D_add], rw [D_add], rfl"
+      ]
+    },
+    "deriv.2": {
+      "name": "La dérivée de 0",
+      "teaches": "La dérivée de la fonction qui vaut toujours 0 est 0. Échange « est-ce 0 ? » contre « reste-t-elle la même quand on l'ajoute à elle-même ? »",
+      "hints": [
+        "La fonction qui vaut toujours 0 ne change pas, donc sa dérivée est 0. Ce n'est pas une règle. C'est un théorème qui découle de D_add. Souviens-toi de la carte eq_zero_of_add_self qui a montré a * 0 = 0 dans le monde de l'anneau.",
+        "Pose eq_zero_of_add_self sur apply et le but devient D 0 + D 0 = D 0. Utilise D_add à l'envers pour le replier en D (0 + 0), puis réduis avec add_zero.",
+        "apply eq_zero_of_add_self, rw [← D_add], rw [add_zero], rfl"
+      ]
+    },
+    "deriv.3": {
+      "name": "La dérivée de l'opposé",
+      "teaches": "La dérivée d'une fonction dont on a changé le signe est la dérivée dont on a changé le signe",
+      "hints": [
+        "Pour montrer qu'une chose est l'opposé, montre que la somme vaut 0. La carte de l'anneau eq_neg_of_add_eq_zero s'en charge.",
+        "Pose eq_neg_of_add_eq_zero sur apply et le but devient D p + D (-p) = 0. Utilise D_add à l'envers pour le replier en D (p + -p), puis ferme avec add_neg et le D_zero que tu viens de fabriquer.",
+        "apply eq_neg_of_add_eq_zero, rw [← D_add], rw [add_neg], rw [D_zero], rfl"
+      ]
+    },
+    "deriv.4": {
+      "name": "Dériver une différence",
+      "teaches": "La dérivée d'une différence est la différence des dérivées",
+      "hints": [
+        "Déplie la soustraction, fais le travail, puis replie-la. p - q est une écriture courte de p + -q (sub_def).",
+        "Obtiens D (p + -q) avec sub_def et partage avec D_add. Quand D_neg a changé D (-q) en -D q, utilise sub_def à l'envers pour replier en soustraction.",
+        "rw [sub_def], rw [D_add], rw [D_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "deriv.5": {
+      "name": "La dérivée de x²",
+      "teaches": "La fonction X et la règle du produit D_mul : la dérivée du premier fois le second, plus le premier fois la dérivée du second",
+      "hints": [
+        "X est la fonction qui rend x. La dérivée de X est 1 (D_X). Et voici la règle la plus importante des dérivées, la règle du produit D_mul : D (p * q) = D p * q + p * D q. Pour dériver un produit, dérive un facteur à la fois et additionne. Sers-toi des deux pour montrer que la dérivée de x² est 2x. 2x est écrit X + X.",
+        "Obtiens D X * X + X * D X avec D_mul, puis change D X en 1 avec D_X. Enlève les 1 avec one_mul et mul_one et il reste X + X.",
+        "rw [D_mul], rw [D_X], rw [one_mul], rw [mul_one], rfl"
+      ]
+    },
+    "deriv.6": {
+      "name": "Exercice : La dérivée de x² + x",
+      "teaches": "Dérive un polynôme avec les cartes que tu as fabriquées",
+      "hints": [
+        "La dérivée de x² + x est 2x + 1. Utilise la carte D_X_sq que tu viens de fabriquer.",
+        "Partage avec D_add, puis change chaque partie avec D_X_sq et D_X.",
+        "rw [D_add], rw [D_X_sq], rw [D_X], rfl"
+      ]
+    },
+    "deriv.7": {
+      "name": "La dérivée de 1",
+      "teaches": "La dérivée de la fonction qui vaut toujours 1 est 0 aussi. Cette fois cela vient de la règle du produit",
+      "hints": [
+        "La fonction qui vaut toujours 1 ne change pas non plus, donc sa dérivée devrait être 0. Mais ce n'est sur aucune carte de règle. Le 1 appartient à la multiplication, donc il faut le tirer de la règle du produit. La clé est 1 = 1 * 1. Dérive 1 * 1 avec la règle du produit et D 1 apparaît deux fois.",
+        "Pose eq_zero_of_add_self sur apply et le but est D 1 + D 1 = D 1. Utilise mul_one à l'envers pour changer seulement le troisième 1 en 1 * 1 (nth_rw 3), ouvre avec D_mul et le côté droit est D 1 * 1 + 1 * D 1. Enlève les 1 avec mul_one et one_mul et les deux côtés sont les mêmes.",
+        "apply eq_zero_of_add_self, nth_rw 3 [← mul_one 1], rw [D_mul], rw [mul_one], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.8": {
+      "name": "Exercice : Une constante fois une fonction",
+      "teaches": "Une fonction dont la dérivée est 0 (une constante) sort de la dérivée",
+      "hints": [
+        "Une fonction dont la dérivée est 0 s'appelle une constante. L'hypothèse h dit que c est une constante. Quand on dérive une constante fois une fonction, la constante reste dehors.",
+        "Obtiens D c * p + c * D p avec D_mul, puis change D c en 0 avec h. Enlève la partie de devant avec zero_mul et zero_add.",
+        "rw [D_mul], rw [h], rw [zero_mul], rw [zero_add], rfl"
+      ]
+    },
+    "deriv.9": {
+      "name": "La dérivée du double",
+      "teaches": "1 + 1 est aussi une constante. La dérivée du double d'une fonction est le double de la dérivée",
+      "hints": [
+        "1 + 1 est la fonction qui vaut toujours 2. La dérivée de 1 est 0, donc celle de 1 + 1 est 0 aussi.",
+        "Ouvre avec D_mul et tu obtiens D (1 + 1) * p + (1 + 1) * D p. Change D (1 + 1) en 0 + 0 avec D_add et D_one, réduis avec add_zero, puis enlève la partie de devant avec zero_mul et zero_add.",
+        "rw [D_mul], rw [D_add], rw [D_one], rw [add_zero], rw [zero_mul], rw [zero_add], rfl"
+      ]
+    },
+    "deriv.10": {
+      "name": "La dérivée d'un carré",
+      "teaches": "La dérivée de p² est 2 · p · p'. Un premier aperçu de la règle de la chaîne",
+      "hints": [
+        "La dérivée de x² était 2x. Que se passe-t-il si une fonction p quelconque prend la place de X ? Ce n'est pas 2p. 2p est multiplié une fois de plus par la dérivée de p. La dérivée de la fonction du dedans suit. C'est un premier aperçu de la règle de la chaîne.",
+        "Obtiens D p * p + p * D p avec D_mul. Retourne la partie de devant en p * D p avec mul_comm (D p) p et la même chose apparaît deux fois. Partage le côté droit en 1 * (p * D p) + 1 * (p * D p) avec add_mul, enlève les 1 avec one_mul, et les côtés sont les mêmes.",
+        "rw [D_mul], rw [mul_comm (D p) p], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.11": {
+      "name": "Exercice : x fois une fonction",
+      "teaches": "La dérivée de x fois une fonction",
+      "hints": [
+        "Dérive x · p. Avec la règle du produit, X est dérivé et devient 1.",
+        "Obtiens D X * p + X * D p avec D_mul, puis réduis la partie de devant à p avec D_X et one_mul.",
+        "rw [D_mul], rw [D_X], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.12": {
+      "name": "Dériver puis multiplier, multiplier puis dériver",
+      "teaches": "« Multiplier par x puis dériver » et « dériver puis multiplier par x » sont différents. La différence est toujours la fonction du départ",
+      "hints": [
+        "Multiplier une fonction par x puis dériver, ce n'est pas la même chose que dériver puis multiplier par x. L'ordre change le résultat. Chose étonnante, la différence entre les deux est toujours la fonction p du départ. C'est l'équation même par laquelle la mécanique quantique dit que position et impulsion ne s'échangent pas.",
+        "Change D (X * p) en p + X * D p avec le D_X_mul que tu viens de fabriquer et tu as p + X * D p - X * D p. La carte de l'anneau add_sub_cancel enlève ce qui a été ajouté puis retiré.",
+        "rw [D_X_mul], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "deriv.13": {
+      "name": "Un produit de trois",
+      "teaches": "La dérivée d'un produit de trois : dérive un facteur à la fois",
+      "hints": [
+        "Un produit de trois suit la même règle. Dérive un facteur à la fois et additionne les trois résultats.",
+        "p * q * r vaut (p * q) * r. Utilise D_mul deux fois et tu obtiens (D p * q + p * D q) * r + p * q * D r, puis partage la partie de devant avec add_mul.",
+        "rw [D_mul], rw [D_mul], rw [add_mul], rfl"
+      ]
+    },
+    "deriv.14": {
+      "name": "La dérivée de x³",
+      "teaches": "La dérivée de x³ est 3x². L'exposant descend devant",
+      "hints": [
+        "La dérivée de x³ est 3x². Lis x³ comme x² · x et la règle du produit ramène la dérivée de x². Étale les deux côtés en X * X ajouté trois fois et ils coïncident.",
+        "Utilise D_mul, D_X_sq, D_X et mul_one dans l'ordre et le côté gauche est (X + X) * X + X * X. Utilise add_mul une fois et le côté gauche s'étale en X * X + X * X + X * X. Utilise-la encore deux fois et le côté droit se partage en 1 * (X * X) ajouté trois fois. Enlève les 1 avec one_mul et les formes sont les mêmes.",
+        "rw [D_mul], rw [D_X_sq], rw [D_X], rw [mul_one], rw [add_mul], rw [add_mul], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.15": {
+      "name": "Deux fonctions dont le produit vaut 1",
+      "teaches": "Lis la règle du produit à l'envers. Si un produit est constant, la somme des dérivées prises tour à tour est 0",
+      "hints": [
+        "Un anneau n'a pas de division, donc 1/p ne s'écrit pas. À la place, une hypothèse donne un q dont le produit avec p vaut 1. Le côté gauche du but ressemble exactement au côté droit de la règle du produit. Lis la règle à l'envers.",
+        "Utilise D_mul à l'envers et le côté gauche se replie en D (p * q). Change p * q en 1 avec h et ferme avec D_one.",
+        "rw [← D_mul], rw [h], rw [D_one], rfl"
+      ]
+    },
+    "deriv.16": {
+      "name": "Exercice : La dérivée d'un inverse",
+      "teaches": "Pose sur le but la carte que tu viens de fabriquer",
+      "hints": [
+        "C'est le même fait écrit avec un opposé. Voilà pourquoi la dérivée de 1/p porte un signe moins.",
+        "Pose eq_neg_of_add_eq_zero sur apply et le but est p * D q + D p * q = 0. Retourne l'ordre avec add_comm et il a la forme de D_of_inv, donc pose-la sur apply et ferme le p * q = 1 qui reste avec h.",
+        "apply eq_neg_of_add_eq_zero, rw [add_comm], apply D_of_inv, exact h"
+      ]
+    },
+    "deriv.17": {
+      "name": "Boss : Un produit dérivé deux fois",
+      "teaches": "Dérive un produit deux fois et le terme du milieu apparaît deux fois. La même forme que (a + b)² = a² + 2ab + b²",
+      "hints": [
+        "Dérive un produit deux fois. Une dérivée donne deux termes, et dériver chacun de nouveau avec la règle du produit en donne quatre. Parmi eux D p * D q apparaît deux fois, pour la même raison que ab apparaît deux fois quand on développe (a + b)². On l'appelle la règle de Leibniz.",
+        "Utilise D_mul, D_add, D_mul et D_mul dans l'ordre et le côté gauche est D (D p) * q + D p * D q + (D p * D q + p * D (D q)). À droite, étale (1 + 1) * (D p * D q) en D p * D q ajouté deux fois avec add_mul et one_mul. Il ne reste que des parenthèses. Utilise add_assoc trois fois et les parenthèses des deux côtés se rassemblent à la fin.",
+        "rw [D_mul], rw [D_add], rw [D_mul], rw [D_mul], rw [add_mul], rw [one_mul], rw [add_assoc], rw [add_assoc], rw [add_assoc], rfl"
+      ]
+    },
+    "deriv.c1": {
+      "name": "Défi : Un produit de constantes",
+      "teaches": "Un produit de constantes est une constante",
+      "hints": [
+        "Multiplie deux fonctions dont la dérivée est 0 et la dérivée est toujours 0.",
+        "Ouvre avec D_mul et change les dérivées en 0 avec h1 et h2. Range avec zero_mul, mul_zero et add_zero.",
+        "rw [D_mul], rw [h1], rw [h2], rw [zero_mul], rw [mul_zero], rw [add_zero], rfl"
+      ]
+    },
+    "deriv.c2": {
+      "name": "Défi : Intégration par parties",
+      "teaches": "Trouve une fonction dont la dérivée est p · q'. La formule de l'intégration par parties",
+      "hints": [
+        "Intégrer, c'est dériver à l'envers. Tu veux une fonction dont la dérivée est p * D q. Si tu connais une intégrale r de D p * q (hypothèse h), la réponse est p * q - r. La méthode s'appelle l'intégration par parties.",
+        "Ouvre avec D_sub et D_mul et tu obtiens D p * q + p * D q - D r. Change D r en D p * q avec h, retourne la somme de devant avec add_comm, et add_sub_cancel le ferme.",
+        "rw [D_sub], rw [D_mul], rw [h], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "deriv.c3": {
+      "name": "Défi : Une fonction dont le carré est x",
+      "teaches": "La dérivée de √x. On peut connaître la dérivée sans connaître la formule",
+      "hints": [
+        "Suppose qu'une fonction p a pour carré x. C'est √x. Sans savoir à quoi ressemble p, tu peux dire ce qu'est sa dérivée : 2 · p · p' = 1, c'est-à-dire p' = 1/(2√x). Demande-toi où tu as déjà vu le côté gauche du but.",
+        "Le côté gauche est le côté droit de D_sq. Utilise D_sq à l'envers pour obtenir D (p * p), change p * p en X avec h, puis ferme avec D_X.",
+        "rw [← D_sq], rw [h], rw [D_X], rfl"
+      ]
+    },
+    "deriv.c4": {
+      "name": "Défi : La dérivée d'un cube",
+      "teaches": "La dérivée de p³ est 3 · p² · p'",
+      "hints": [
+        "Dérive p³ et tu obtiens 3p² fois la dérivée de p. Lis p³ comme p² · p et utilise la règle du produit et D_sq. Ensuite il s'agit de faire coïncider l'ordre et les parenthèses des produits. Partage 1 + 1 + 1 à droite en (1 + 1) et 1 pour le comparer plus facilement avec la gauche.",
+        "Transforme le côté gauche en (1 + 1) * (p * D p) * p + p * p * D p avec D_mul et D_sq. Partage le côté droit en (1 + 1) * (p * p * D p) + 1 * (p * p * D p) avec add_mul et enlève le 1 avec one_mul. Utilise mul_assoc deux fois, ajuste l'ordre avec mul_comm (D p) p, puis utilise mul_assoc à l'envers sur p * (p * D p) pour ajuster les parenthèses.",
+        "rw [D_mul], rw [D_sq], rw [add_mul (1 + 1) 1 (p * p * D p)], rw [one_mul], rw [mul_assoc], rw [mul_assoc], rw [mul_comm (D p) p], rw [← mul_assoc p p (D p)], rfl"
+      ]
+    },
+    "wave.1": {
+      "name": "Sinus et cosinus",
+      "teaches": "De nouvelles fonctions sin et cos et les cartes de règle D_sin et D_cos : la dérivée du sinus est le cosinus, celle du cosinus est moins sinus",
+      "hints": [
+        "Deux nouvelles fonctions sont arrivées. sin et cos montent et descendent comme des vagues. Pour un point qui tourne sur un cercle, sin est sa hauteur et cos sa position en largeur. Ici tu ne connais que deux règles, pas leur allure. La dérivée de sin est cos (D_sin), et la dérivée de cos est -sin (D_cos).",
+        "Partage avec D_add et change avec D_sin et D_cos pour obtenir cos + -sin. Utilise sub_def à l'envers pour replier en soustraction.",
+        "rw [D_add], rw [D_sin], rw [D_cos], rw [← sub_def], rfl"
+      ]
+    },
+    "wave.2": {
+      "name": "Le sinus dérivé deux fois",
+      "teaches": "Dérive le sinus deux fois et il revient avec seulement le signe changé",
+      "hints": [
+        "Dérive sin deux fois et tu obtiens -sin. Revenir avec seulement le signe changé après deux dérivées, c'est l'équation de ce qui oscille : ressorts, pendules, son.",
+        "Change l'intérieur en cos avec D_sin, puis dérive encore une fois avec D_cos.",
+        "rw [D_sin], rw [D_cos], rfl"
+      ]
+    },
+    "wave.3": {
+      "name": "Exercice : Le cosinus dérivé deux fois",
+      "teaches": "Il en va de même pour le cosinus",
+      "hints": [
+        "cos dérivé deux fois vaut -cos aussi. Cette fois la dérivée d'un opposé se trouve au milieu.",
+        "Obtiens D (-sin) avec D_cos, change-le en -D sin avec le D_neg du monde des dérivées, puis utilise D_sin.",
+        "rw [D_cos], rw [D_neg], rw [D_sin], rfl"
+      ]
+    },
+    "wave.4": {
+      "name": "Sinus fois cosinus",
+      "teaches": "Utilise la règle du produit sur des fonctions trigonométriques",
+      "hints": [
+        "Dérive sin · cos. La règle du produit donne cos² - sin².",
+        "Obtiens cos * cos + sin * -sin avec D_mul, D_sin et D_cos. Sors le signe avec la carte de l'anneau mul_neg, puis utilise sub_def à l'envers pour replier en soustraction.",
+        "rw [D_mul], rw [D_sin], rw [D_cos], rw [mul_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "wave.5": {
+      "name": "Le carré du sinus",
+      "teaches": "Utilise la carte du carré D_sq",
+      "hints": [
+        "C'est la dérivée de sin². Le D_sq fabriqué dans le monde des dérivées est la carte faite pour cela.",
+        "Obtiens (1 + 1) * (sin * D sin) avec D_sq, puis change avec D_sin.",
+        "rw [D_sq], rw [D_sin], rfl"
+      ]
+    },
+    "wave.6": {
+      "name": "Exercice : Le carré du cosinus",
+      "teaches": "Sors le signe",
+      "hints": [
+        "La dérivée de cos² porte un signe moins.",
+        "Obtiens (1 + 1) * (cos * -sin) avec D_sq et D_cos, puis utilise mul_neg deux fois pour sortir le signe tout à fait.",
+        "rw [D_sq], rw [D_cos], rw [mul_neg], rw [mul_neg], rfl"
+      ]
+    },
+    "wave.7": {
+      "name": "sin² + cos² ne change pas",
+      "teaches": "La dérivée de sin² + cos² est 0. Un point qui tourne sur un cercle reste à la même distance du centre",
+      "hints": [
+        "Tu as peut-être entendu l'équation sin² + cos² = 1. Elle dit qu'un point qui tourne sur un cercle est toujours à la même distance du centre. Ici tu ne peux pas dire que la valeur est 1, mais tu peux prouver qu'elle ne change pas : sa dérivée est 0.",
+        "Partage avec D_add et change avec D_sin_sq et D_cos_sq pour obtenir (1 + 1) * (sin * cos) + -((1 + 1) * (cos * sin)). Ajuste l'ordre avec mul_comm cos sin et add_neg le ferme.",
+        "rw [D_add], rw [D_sin_sq], rw [D_cos_sq], rw [mul_comm cos sin], rw [add_neg], rfl"
+      ]
+    },
+    "wave.8": {
+      "name": "La fonction exponentielle",
+      "teaches": "Une nouvelle fonction exp et la carte de règle D_exp : une fonction qui est sa propre dérivée",
+      "hints": [
+        "exp est la fonction exponentielle eˣ. Elle a une seule règle : sa dérivée est elle-même (D_exp). Plus elle est grande, plus elle grandit vite, comme des intérêts composés ou un nombre de bactéries. Dérive le carré de exp et tu obtiens le double du carré.",
+        "Obtiens (1 + 1) * (exp * D exp) avec D_sq, puis change avec D_exp.",
+        "rw [D_sq], rw [D_exp], rfl"
+      ]
+    },
+    "wave.9": {
+      "name": "x fois l'exponentielle",
+      "teaches": "La règle du produit et D_exp",
+      "hints": [
+        "La dérivée de x · eˣ est (1 + x) · eˣ.",
+        "Obtiens 1 * exp + X * exp avec D_mul, D_X et D_exp. Partage le côté droit avec add_mul et c'est la même expression.",
+        "rw [D_mul], rw [D_X], rw [D_exp], rw [add_mul], rfl"
+      ]
+    },
+    "wave.10": {
+      "name": "Exercice : L'exponentielle fois le sinus",
+      "teaches": "Utilise trois règles ensemble",
+      "hints": [
+        "eˣ · sin x est une fonction qui oscille de plus en plus fort.",
+        "Obtiens exp * sin + exp * cos avec D_mul, D_exp et D_sin. Partage le côté droit avec mul_add et c'est la même expression.",
+        "rw [D_mul], rw [D_exp], rw [D_sin], rw [mul_add], rfl"
+      ]
+    },
+    "wave.11": {
+      "name": "Des fonctions qui sont leur propre dérivée",
+      "teaches": "L'équation différentielle D p = p. La somme de deux solutions est une solution",
+      "hints": [
+        "À partir d'ici, une hypothèse dit seulement ce que fait la dérivée, pas à quoi ressemble la fonction. Une telle équation s'appelle une équation différentielle. D p = p dit « la dérivée est la fonction elle-même », et exp est une solution. Montre que la somme de deux solutions est aussi une solution.",
+        "Partage avec D_add et change avec h1 et h2.",
+        "rw [D_add], rw [h1], rw [h2], rfl"
+      ]
+    },
+    "wave.12": {
+      "name": "Exercice : Une constante fois une solution",
+      "teaches": "Une constante fois une solution est une solution",
+      "hints": [
+        "Une solution fois une constante est aussi une solution. Ainsi D p = p n'a pas une solution mais énormément, de la forme c · eˣ.",
+        "Ouvre avec D_mul et change D c en 0 avec hc. Enlève la partie de devant avec zero_mul et zero_add, puis change D p en p avec h.",
+        "rw [D_mul], rw [hc], rw [zero_mul], rw [zero_add], rw [h], rfl"
+      ]
+    },
+    "wave.13": {
+      "name": "Une fonction qui grandit fois une qui diminue",
+      "teaches": "eˣ · e⁻ˣ est constant",
+      "hints": [
+        "p est une fonction qui est sa propre dérivée (elle grandit comme eˣ), et q est une fonction dont la dérivée est son opposé (elle diminue comme e⁻ˣ). Multiplie-les et ce qui diminue compense ce qui grandit, donc le produit ne change pas.",
+        "Ouvre avec D_mul et change avec h1 et h2 pour obtenir p * q + p * -q. Sors le signe avec mul_neg et add_neg le ferme.",
+        "rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [add_neg], rfl"
+      ]
+    },
+    "wave.14": {
+      "name": "Une paire comme le sinus et le cosinus",
+      "teaches": "Pour une paire dont les dérivées sont l'une l'autre, la somme des carrés ne change pas",
+      "hints": [
+        "Au niveau 7 tu as montré que sin² + cos² ne change pas. Il n'a fallu que « la dérivée de sin est cos, celle de cos est -sin ». Donc pour toute paire dans la même relation, la somme des carrés ne change pas. Pour un ressort, cela dit que l'énergie se conserve.",
+        "Partage avec D_add et utilise D_sq deux fois. Change les dérivées avec h1 et h2 pour obtenir (1 + 1) * (p * q) + (1 + 1) * (q * -p). Sors le signe avec mul_neg deux fois, ajuste l'ordre avec mul_comm q p, et add_neg le ferme.",
+        "rw [D_add], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_neg], rw [mul_neg], rw [mul_comm q p], rw [add_neg], rfl"
+      ]
+    },
+    "wave.15": {
+      "name": "Exercice : Une fonction qui diminue, dérivée deux fois",
+      "teaches": "Utilise l'hypothèse deux fois",
+      "hints": [
+        "Une fonction dont la dérivée est son opposé redevient elle-même après deux dérivées.",
+        "Change l'intérieur en -q avec h et obtiens -D q avec D_neg. Utilise h encore pour obtenir - -q, et neg_neg enlève les signes.",
+        "rw [h], rw [D_neg], rw [h], rw [neg_neg], rfl"
+      ]
+    },
+    "wave.16": {
+      "name": "L'équation de l'oscillation",
+      "teaches": "Des fonctions dont la dérivée seconde est leur opposé. La somme de deux en est une aussi",
+      "hints": [
+        "D (D p) = -p est l'équation de l'oscillation. sin et cos en étaient des solutions (niveaux 2 et 3). La somme de deux solutions est aussi une solution. Voilà pourquoi deux vagues l'une sur l'autre font encore une vague.",
+        "Utilise D_add deux fois pour partager en D (D p) + D (D q) et change avec h1 et h2. Étale le côté droit en -p + -q avec la carte de l'anneau neg_add_distrib.",
+        "rw [D_add], rw [D_add], rw [h1], rw [h2], rw [neg_add_distrib], rfl"
+      ]
+    },
+    "wave.17": {
+      "name": "Boss : Ce que gardent deux ondes",
+      "teaches": "Pour deux solutions p, q de l'équation de l'oscillation, p · q' - p' · q ne change pas",
+      "hints": [
+        "Voici deux solutions de l'équation de l'oscillation. Tu ne sais pas à quoi elles ressemblent. Pourtant la quantité p * D q - D p * q ne change pas. Quand p est cos et q est sin, cette quantité est exactement cos² + sin². On l'appelle le wronskien, et il sert à savoir si deux solutions sont vraiment différentes.",
+        "Partage avec D_sub et utilise D_mul deux fois pour obtenir D p * D q + p * D (D q) - (D (D p) * q + D p * D q). Change les dérivées secondes avec h1 et h2, sors les signes avec mul_neg et neg_mul, et tu as D p * D q + -(p * q) - (-(p * q) + D p * D q). Retourne la somme de devant avec add_comm et tu retires une chose d'elle-même, donc sub_self le ferme.",
+        "rw [D_sub], rw [D_mul], rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [neg_mul], rw [add_comm], rw [sub_self], rfl"
+      ]
+    },
+    "wave.c1": {
+      "name": "Défi : x sin x + cos x",
+      "teaches": "Vérifie une intégrale de x cos x",
+      "hints": [
+        "Dérive x · sin x + cos x et sin disparaît, il ne reste que x · cos x. Lu à l'envers, tu as trouvé une intégrale de x · cos x.",
+        "Partage avec D_add et change avec D_X_mul, D_sin et D_cos pour obtenir sin + X * cos + -sin. Envoie -sin devant avec add_comm et la carte de l'anneau neg_add_cancel_left enlève sin.",
+        "rw [D_add], rw [D_X_mul], rw [D_sin], rw [D_cos], rw [add_comm], rw [neg_add_cancel_left], rfl"
+      ]
+    },
+    "wave.c2": {
+      "name": "Défi : Une intégrale de x eˣ",
+      "teaches": "Une fonction dont la dérivée est x · eˣ",
+      "hints": [
+        "La fonction dont la dérivée est x · eˣ est x · eˣ - eˣ. L'intégration par parties trouve cette réponse. Ici tu la vérifies en dérivant.",
+        "Partage avec D_sub et change avec D_X_mul et D_exp pour obtenir exp + X * exp - exp. Retourne la somme de devant avec add_comm et add_sub_cancel le ferme.",
+        "rw [D_sub], rw [D_X_mul], rw [D_exp], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "wave.c3": {
+      "name": "Défi : Une paire qui devient l'une l'autre",
+      "teaches": "Pour une paire dont les dérivées sont l'une l'autre sans signe, la différence des carrés ne change pas",
+      "hints": [
+        "Cette paire n'a pas de signe moins. La dérivée de chacune est simplement l'autre. Les fonctions hyperboliques cosh et sinh forment une telle paire. C'est maintenant la différence des carrés, et non la somme, qui ne change pas.",
+        "Partage avec D_sub et utilise D_sq deux fois. Change avec h1 et h2 pour obtenir (1 + 1) * (p * q) - (1 + 1) * (q * p). Ajuste l'ordre avec mul_comm q p et sub_self le ferme.",
+        "rw [D_sub], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_comm q p], rw [sub_self], rfl"
+      ]
+    },
+    "wave.c4": {
+      "name": "Défi : L'inverse de l'exponentielle",
+      "teaches": "Une fonction dont le produit avec eˣ vaut 1 a pour dérivée son opposé. La dérivée de e⁻ˣ",
+      "hints": [
+        "Voici une fonction q dont le produit avec exp vaut 1. C'est e⁻ˣ. Montre que sa dérivée est -q. Tu sais seulement que exp * q = 1. Donne l'hypothèse h à D_of_inv, du monde des dérivées, et tu obtiens une équation qui contient D q. Pour ne garder que D q il faut se débarrasser de exp, et comme il n'y a pas de division, on s'en débarrasse en multipliant par q.",
+        "Obtiens D exp * q + exp * D q = 0 avec have h2 := D_of_inv h. Réduis-la à 1 + exp * D q = 0 avec D_exp et h, applique-lui eq_neg_of_add_eq_zero et h2 est exp * D q = -1. Utilise one_mul à l'envers pour écrire le D q du but comme 1 * D q, et utilise h à l'envers pour changer le 1 en exp * q. Obtiens q * (exp * D q) avec mul_comm exp q et mul_assoc, puis h2 le change en q * -1, et mul_neg et mul_one en font -q.",
+        "have h2 := D_of_inv h, rw [D_exp] at h2, rw [h] at h2, apply eq_neg_of_add_eq_zero at h2, rw [← one_mul (D q)], rw [← h], rw [mul_comm exp q], rw [mul_assoc], rw [h2], rw [mul_neg], rw [mul_one], rfl"
+      ]
     }
   },
   "cards": {
@@ -6537,6 +6924,63 @@
     },
     "Rng.g_zero": {
       "about": "g envoie le vecteur nul sur le vecteur nul."
+    },
+    "Rng.D_add": {
+      "about": "Règle des dérivées : la dérivée d'une somme est la somme des dérivées."
+    },
+    "Rng.D_zero": {
+      "about": "La dérivée de la fonction qui vaut toujours 0 est 0."
+    },
+    "Rng.D_neg": {
+      "about": "La dérivée d'une fonction dont on a changé le signe est la dérivée dont on a changé le signe."
+    },
+    "Rng.D_sub": {
+      "about": "La dérivée d'une différence est la différence des dérivées."
+    },
+    "Rng.D_mul": {
+      "about": "Règle des dérivées (règle du produit) : pour dériver un produit, dérive le premier et multiplie par le second, puis multiplie le premier par la dérivée du second, et additionne. Utilisée à l'envers, elle replie une somme de cette forme en dérivée d'un produit."
+    },
+    "Rng.D_X": {
+      "about": "Règle des dérivées : la dérivée de la fonction X (celle qui rend x) est 1."
+    },
+    "Rng.D_X_sq": {
+      "about": "La dérivée de x² est 2x. 2x s'écrit X + X."
+    },
+    "Rng.D_one": {
+      "about": "La dérivée de la fonction qui vaut toujours 1 est 0."
+    },
+    "Rng.D_two_mul": {
+      "about": "La dérivée du double d'une fonction est le double de la dérivée."
+    },
+    "Rng.D_sq": {
+      "about": "Dérivée d'un carré : dériver p² donne 2 · p fois la dérivée de p. La dérivée de la fonction du dedans suit. Utilisée à l'envers, elle replie cette forme en dérivée d'un carré."
+    },
+    "Rng.D_X_mul": {
+      "about": "La dérivée de x fois une fonction."
+    },
+    "Rng.D_of_inv": {
+      "about": "Pour deux fonctions dont le produit vaut 1, la somme des deux dérivées prises tour à tour est 0. Quand le but a cette forme, apply le change en « le produit vaut-il 1 ? ». Tu peux aussi donner l'hypothèse p * q = 1 à have pour en sortir l'équation."
+    },
+    "Rng.D_sin": {
+      "about": "Règle des dérivées : la dérivée de sin est cos."
+    },
+    "Rng.D_cos": {
+      "about": "Règle des dérivées : la dérivée de cos est -sin."
+    },
+    "Rng.D_D_sin": {
+      "about": "Dériver sin deux fois donne -sin."
+    },
+    "Rng.D_D_cos": {
+      "about": "Dériver cos deux fois donne -cos."
+    },
+    "Rng.D_sin_sq": {
+      "about": "La dérivée de sin²."
+    },
+    "Rng.D_cos_sq": {
+      "about": "La dérivée de cos². Elle porte un signe moins."
+    },
+    "Rng.D_exp": {
+      "about": "Règle des dérivées : exp (la fonction exponentielle eˣ) est sa propre dérivée."
     }
   }
 }

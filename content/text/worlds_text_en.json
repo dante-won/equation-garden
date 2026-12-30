@@ -14,6 +14,9 @@
     },
     "linear": {
       "name": "Linear Algebra"
+    },
+    "calculus": {
+      "name": "Calculus"
     }
   },
   "worlds": {
@@ -109,6 +112,12 @@
     },
     "linmap": {
       "name": "Linear Maps"
+    },
+    "deriv": {
+      "name": "Derivatives"
+    },
+    "wave": {
+      "name": "Exponentials and Waves"
     }
   },
   "stages": {
@@ -5709,6 +5718,384 @@
         "Use one_smul v backwards to make the goal 1 * v = 0, and use hc backwards to turn it into c * (a - b) * v. Unfold into c * ((a - b) * v) with mul_smul and split the inside into a * v - b * v with sub_smul. Use h1 and h2 backwards to turn both into f v, and vsub_self and smul_zero close it.",
         "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
       ]
+    },
+    "deriv.1": {
+      "name": "Differentiating a sum",
+      "teaches": "A new symbol D (the derivative) and the rule card D_add: the derivative of a sum is the sum of the derivatives",
+      "hints": [
+        "You have come to a new tree. Here the letters of the ring are read as functions of x. p, q and r are functions, and 0 and 1 are the functions that always have that value (constant functions). The cards for adding and multiplying are the ones you used in the ring. The only new thing is D. D p is the derivative of p: how fast p changes. No limits are used. You compute only with the rules D obeys. The first rule is D_add: differentiating a sum gives the same as differentiating each part and adding.",
+        "p + q + r is (p + q) + r. Use D_add once and you get D (p + q) + D r. Use it again and D (p + q) splits too.",
+        "rw [D_add], rw [D_add], rfl"
+      ]
+    },
+    "deriv.2": {
+      "name": "The derivative of 0",
+      "teaches": "The derivative of the function that is always 0 is 0. Trade \"is it 0?\" for \"does it stay the same when added to itself?\"",
+      "hints": [
+        "The function that is always 0 never changes, so its derivative is 0. This is not a rule. It is a theorem that follows from D_add. Remember the card eq_zero_of_add_self that showed a * 0 = 0 in the ring world.",
+        "Put eq_zero_of_add_self on apply and the goal becomes D 0 + D 0 = D 0. Use D_add backwards to fold it into D (0 + 0), then shrink it with add_zero.",
+        "apply eq_zero_of_add_self, rw [← D_add], rw [add_zero], rfl"
+      ]
+    },
+    "deriv.3": {
+      "name": "The derivative of the opposite",
+      "teaches": "The derivative of a function with its sign flipped is the derivative with its sign flipped",
+      "hints": [
+        "To show something is the opposite, show that the sum is 0. The ring card eq_neg_of_add_eq_zero does that.",
+        "Put eq_neg_of_add_eq_zero on apply and the goal becomes D p + D (-p) = 0. Use D_add backwards to fold it into D (p + -p), then close it with add_neg and the D_zero you just made.",
+        "apply eq_neg_of_add_eq_zero, rw [← D_add], rw [add_neg], rw [D_zero], rfl"
+      ]
+    },
+    "deriv.4": {
+      "name": "Differentiating a difference",
+      "teaches": "The derivative of a difference is the difference of the derivatives",
+      "hints": [
+        "Unfold the subtraction, do the work, then fold it back. p - q is short for p + -q (sub_def).",
+        "Make D (p + -q) with sub_def and split it with D_add. Once D_neg has changed D (-q) into -D q, use sub_def backwards to fold it into a subtraction.",
+        "rw [sub_def], rw [D_add], rw [D_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "deriv.5": {
+      "name": "The derivative of x²",
+      "teaches": "The function X and the product rule D_mul: differentiate the first times the second, plus the first times the derivative of the second",
+      "hints": [
+        "X is the function that gives back x. The derivative of X is 1 (D_X). And here comes the most important rule of derivatives, the product rule D_mul: D (p * q) = D p * q + p * D q. To differentiate a product, differentiate one factor at a time and add. Use these two to show that the derivative of x² is 2x. 2x is written X + X.",
+        "Make D X * X + X * D X with D_mul, then change D X into 1 with D_X. Remove the 1s with one_mul and mul_one and you have X + X.",
+        "rw [D_mul], rw [D_X], rw [one_mul], rw [mul_one], rfl"
+      ]
+    },
+    "deriv.6": {
+      "name": "Practice: The derivative of x² + x",
+      "teaches": "Differentiate a polynomial with the cards you made",
+      "hints": [
+        "The derivative of x² + x is 2x + 1. Use the card D_X_sq you just made.",
+        "Split with D_add, then change each part with D_X_sq and D_X.",
+        "rw [D_add], rw [D_X_sq], rw [D_X], rfl"
+      ]
+    },
+    "deriv.7": {
+      "name": "The derivative of 1",
+      "teaches": "The derivative of the function that is always 1 is 0 too. This time it comes from the product rule",
+      "hints": [
+        "The function that is always 1 never changes either, so its derivative should be 0. But this is not on a rule card. 1 belongs to multiplication, so it has to come out of the product rule. The key is 1 = 1 * 1. Differentiate 1 * 1 with the product rule and D 1 shows up twice.",
+        "Put eq_zero_of_add_self on apply and the goal is D 1 + D 1 = D 1. Use mul_one backwards to turn only the third 1 into 1 * 1 (nth_rw 3), then open it with D_mul and the right side is D 1 * 1 + 1 * D 1. Remove the 1s with mul_one and one_mul and both sides are the same.",
+        "apply eq_zero_of_add_self, nth_rw 3 [← mul_one 1], rw [D_mul], rw [mul_one], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.8": {
+      "name": "Practice: A constant times a function",
+      "teaches": "A function whose derivative is 0 (a constant) comes out of the derivative",
+      "hints": [
+        "A function whose derivative is 0 is called a constant. The hypothesis h says c is a constant. When you differentiate a constant times a function, the constant stays outside.",
+        "Make D c * p + c * D p with D_mul, then change D c into 0 with h. Remove the front part with zero_mul and zero_add.",
+        "rw [D_mul], rw [h], rw [zero_mul], rw [zero_add], rfl"
+      ]
+    },
+    "deriv.9": {
+      "name": "The derivative of twice a function",
+      "teaches": "1 + 1 is a constant too. The derivative of twice a function is twice the derivative",
+      "hints": [
+        "1 + 1 is the function that is always 2. The derivative of 1 is 0, so the derivative of 1 + 1 is 0 as well.",
+        "Open with D_mul and you get D (1 + 1) * p + (1 + 1) * D p. Turn D (1 + 1) into 0 + 0 with D_add and D_one, shrink it with add_zero, then remove the front part with zero_mul and zero_add.",
+        "rw [D_mul], rw [D_add], rw [D_one], rw [add_zero], rw [zero_mul], rw [zero_add], rfl"
+      ]
+    },
+    "deriv.10": {
+      "name": "The derivative of a square",
+      "teaches": "The derivative of p² is 2 · p · p'. A first look at the chain rule",
+      "hints": [
+        "The derivative of x² was 2x. What happens when some function p stands where X was? It is not 2p. 2p gets multiplied once more by the derivative of p. The derivative of the function inside comes along. This is a first look at the chain rule.",
+        "Make D p * p + p * D p with D_mul. Flip the front part to p * D p with mul_comm (D p) p and the same thing stands twice. Split the right side into 1 * (p * D p) + 1 * (p * D p) with add_mul, remove the 1s with one_mul, and the sides are the same.",
+        "rw [D_mul], rw [mul_comm (D p) p], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.11": {
+      "name": "Practice: x times a function",
+      "teaches": "The derivative of x times a function",
+      "hints": [
+        "Differentiate x · p. With the product rule, X gets differentiated and becomes 1.",
+        "Make D X * p + X * D p with D_mul, then shrink the front part to p with D_X and one_mul.",
+        "rw [D_mul], rw [D_X], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.12": {
+      "name": "Differentiate then multiply, multiply then differentiate",
+      "teaches": "\"Multiply by x, then differentiate\" and \"differentiate, then multiply by x\" are different. The difference is always the function you started with",
+      "hints": [
+        "Multiplying a function by x and then differentiating is not the same as differentiating and then multiplying by x. The order changes the result. Surprisingly, the difference between the two is always the original function p. This is the very equation quantum mechanics uses to say that position and momentum cannot be swapped.",
+        "Change D (X * p) into p + X * D p with the D_X_mul you just made and you have p + X * D p - X * D p. The ring card add_sub_cancel removes what was added and then subtracted.",
+        "rw [D_X_mul], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "deriv.13": {
+      "name": "A product of three",
+      "teaches": "The derivative of a product of three: differentiate one at a time",
+      "hints": [
+        "A product of three follows the same rule. Differentiate one factor at a time and add the three results.",
+        "p * q * r is (p * q) * r. Use D_mul twice and you get (D p * q + p * D q) * r + p * q * D r, then split the front part with add_mul.",
+        "rw [D_mul], rw [D_mul], rw [add_mul], rfl"
+      ]
+    },
+    "deriv.14": {
+      "name": "The derivative of x³",
+      "teaches": "The derivative of x³ is 3x². The exponent comes down in front",
+      "hints": [
+        "The derivative of x³ is 3x². Read x³ as x² · x and the product rule brings back the derivative of x². Spread both sides into X * X added three times and they match.",
+        "Use D_mul, D_X_sq, D_X and mul_one in turn and the left side is (X + X) * X + X * X. Use add_mul once and the left side spreads into X * X + X * X + X * X. Use it twice more and the right side splits into 1 * (X * X) added three times. Remove the 1s with one_mul and the shapes are the same.",
+        "rw [D_mul], rw [D_X_sq], rw [D_X], rw [mul_one], rw [add_mul], rw [add_mul], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.15": {
+      "name": "Two functions that multiply to 1",
+      "teaches": "Read the product rule backwards. If a product is constant, the sum of the turn-by-turn derivatives is 0",
+      "hints": [
+        "A ring has no division, so 1/p cannot be written. Instead, a hypothesis gives a q that multiplies with p to 1. The left side of the goal looks exactly like the right side of the product rule. Read the rule backwards.",
+        "Use D_mul backwards and the left side folds into D (p * q). Change p * q into 1 with h and close it with D_one.",
+        "rw [← D_mul], rw [h], rw [D_one], rfl"
+      ]
+    },
+    "deriv.16": {
+      "name": "Practice: The derivative of a reciprocal",
+      "teaches": "Put the card you just made on the goal",
+      "hints": [
+        "This is the same fact written with an opposite. It is why the derivative of 1/p carries a minus sign.",
+        "Put eq_neg_of_add_eq_zero on apply and the goal is p * D q + D p * q = 0. Flip the order with add_comm and it has the shape of D_of_inv, so put that on apply and close the remaining p * q = 1 with h.",
+        "apply eq_neg_of_add_eq_zero, rw [add_comm], apply D_of_inv, exact h"
+      ]
+    },
+    "deriv.17": {
+      "name": "Boss: A product differentiated twice",
+      "teaches": "Differentiate a product twice and the middle term appears twice. The same shape as (a + b)² = a² + 2ab + b²",
+      "hints": [
+        "Differentiate a product twice. One derivative gives two terms, and differentiating each with the product rule again gives four. Among them D p * D q appears twice, for the same reason ab appears twice when you expand (a + b)². It is called Leibniz's rule.",
+        "Use D_mul, D_add, D_mul and D_mul in turn and the left side is D (D p) * q + D p * D q + (D p * D q + p * D (D q)). On the right, spread (1 + 1) * (D p * D q) into D p * D q added twice with add_mul and one_mul. Only brackets are left. Use add_assoc three times and the brackets on both sides gather at the back.",
+        "rw [D_mul], rw [D_add], rw [D_mul], rw [D_mul], rw [add_mul], rw [one_mul], rw [add_assoc], rw [add_assoc], rw [add_assoc], rfl"
+      ]
+    },
+    "deriv.c1": {
+      "name": "Challenge: A product of constants",
+      "teaches": "A product of constants is a constant",
+      "hints": [
+        "Multiply two functions whose derivative is 0 and the derivative is still 0.",
+        "Open with D_mul and change the derivatives into 0 with h1 and h2. Tidy up with zero_mul, mul_zero and add_zero.",
+        "rw [D_mul], rw [h1], rw [h2], rw [zero_mul], rw [mul_zero], rw [add_zero], rfl"
+      ]
+    },
+    "deriv.c2": {
+      "name": "Challenge: Integration by parts",
+      "teaches": "Find a function whose derivative is p · q'. The formula of integration by parts",
+      "hints": [
+        "Integrating is differentiating backwards. You want a function whose derivative is p * D q. If you know an integral r of D p * q (hypothesis h), the answer is p * q - r. The method is called integration by parts.",
+        "Open with D_sub and D_mul and you get D p * q + p * D q - D r. Change D r into D p * q with h, flip the sum in front with add_comm, and add_sub_cancel closes it.",
+        "rw [D_sub], rw [D_mul], rw [h], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "deriv.c3": {
+      "name": "Challenge: A function whose square is x",
+      "teaches": "The derivative of √x. You can know the derivative without knowing the formula",
+      "hints": [
+        "Suppose a function p squares to x. That is √x. Without knowing what p looks like, you can tell what its derivative is: 2 · p · p' = 1, that is, p' = 1/(2√x). Think about where you have seen the left side of the goal before.",
+        "The left side is the right side of D_sq. Use D_sq backwards to get D (p * p), change p * p into X with h, and close it with D_X.",
+        "rw [← D_sq], rw [h], rw [D_X], rfl"
+      ]
+    },
+    "deriv.c4": {
+      "name": "Challenge: The derivative of a cube",
+      "teaches": "The derivative of p³ is 3 · p² · p'",
+      "hints": [
+        "Differentiate p³ and you get 3p² times the derivative of p. Read p³ as p² · p and use the product rule and D_sq. After that it is a matter of matching the order and brackets of the products. Split 1 + 1 + 1 on the right into (1 + 1) and 1 to make it easier to compare with the left.",
+        "Turn the left side into (1 + 1) * (p * D p) * p + p * p * D p with D_mul and D_sq. Split the right side into (1 + 1) * (p * p * D p) + 1 * (p * p * D p) with add_mul and remove the 1 with one_mul. Use mul_assoc twice, match the order with mul_comm (D p) p, then use mul_assoc backwards on p * (p * D p) to match the brackets.",
+        "rw [D_mul], rw [D_sq], rw [add_mul (1 + 1) 1 (p * p * D p)], rw [one_mul], rw [mul_assoc], rw [mul_assoc], rw [mul_comm (D p) p], rw [← mul_assoc p p (D p)], rfl"
+      ]
+    },
+    "wave.1": {
+      "name": "Sine and cosine",
+      "teaches": "New functions sin and cos and the rule cards D_sin and D_cos: the derivative of sine is cosine, the derivative of cosine is minus sine",
+      "hints": [
+        "Two new functions have arrived. sin and cos rise and fall like waves. For a point going around a circle, sin is its height and cos is its position across. Here you know only two rules, not what they look like. The derivative of sin is cos (D_sin), and the derivative of cos is -sin (D_cos).",
+        "Split with D_add and change with D_sin and D_cos to get cos + -sin. Use sub_def backwards to fold it into a subtraction.",
+        "rw [D_add], rw [D_sin], rw [D_cos], rw [← sub_def], rfl"
+      ]
+    },
+    "wave.2": {
+      "name": "Sine differentiated twice",
+      "teaches": "Differentiate sine twice and it comes back with only its sign flipped",
+      "hints": [
+        "Differentiate sin twice and you get -sin. Coming back with only the sign flipped after two derivatives is the equation of things that swing: springs, pendulums, sound.",
+        "Change the inside into cos with D_sin, then differentiate once more with D_cos.",
+        "rw [D_sin], rw [D_cos], rfl"
+      ]
+    },
+    "wave.3": {
+      "name": "Practice: Cosine differentiated twice",
+      "teaches": "The same goes for cosine",
+      "hints": [
+        "cos differentiated twice is -cos too. This time the derivative of an opposite sits in the middle.",
+        "Make D (-sin) with D_cos, change it into -D sin with the D_neg from the derivative world, then use D_sin.",
+        "rw [D_cos], rw [D_neg], rw [D_sin], rfl"
+      ]
+    },
+    "wave.4": {
+      "name": "Sine times cosine",
+      "teaches": "Use the product rule on trigonometric functions",
+      "hints": [
+        "Differentiate sin · cos. The product rule gives cos² - sin².",
+        "Make cos * cos + sin * -sin with D_mul, D_sin and D_cos. Pull the sign out with the ring card mul_neg, then use sub_def backwards to fold it into a subtraction.",
+        "rw [D_mul], rw [D_sin], rw [D_cos], rw [mul_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "wave.5": {
+      "name": "The square of sine",
+      "teaches": "Use the square card D_sq",
+      "hints": [
+        "This is the derivative of sin². The D_sq you made in the derivative world is the card for exactly this.",
+        "Make (1 + 1) * (sin * D sin) with D_sq, then change it with D_sin.",
+        "rw [D_sq], rw [D_sin], rfl"
+      ]
+    },
+    "wave.6": {
+      "name": "Practice: The square of cosine",
+      "teaches": "Pull the sign outside",
+      "hints": [
+        "The derivative of cos² carries a minus sign.",
+        "Make (1 + 1) * (cos * -sin) with D_sq and D_cos, then use mul_neg twice to pull the sign all the way out.",
+        "rw [D_sq], rw [D_cos], rw [mul_neg], rw [mul_neg], rfl"
+      ]
+    },
+    "wave.7": {
+      "name": "sin² + cos² does not change",
+      "teaches": "The derivative of sin² + cos² is 0. A point going around a circle stays at the same distance from the center",
+      "hints": [
+        "You may have heard the equation sin² + cos² = 1. It says a point going around a circle is always at the same distance from the center. Here you cannot say that the value is 1, but you can prove that it does not change: its derivative is 0.",
+        "Split with D_add and change with D_sin_sq and D_cos_sq to get (1 + 1) * (sin * cos) + -((1 + 1) * (cos * sin)). Match the order with mul_comm cos sin and add_neg closes it.",
+        "rw [D_add], rw [D_sin_sq], rw [D_cos_sq], rw [mul_comm cos sin], rw [add_neg], rfl"
+      ]
+    },
+    "wave.8": {
+      "name": "The exponential function",
+      "teaches": "A new function exp and the rule card D_exp: a function that is its own derivative",
+      "hints": [
+        "exp is the exponential function eˣ. It has one rule: its derivative is itself (D_exp). The bigger it is, the faster it grows, like compound interest or a number of bacteria. Differentiate the square of exp and you get twice the square.",
+        "Make (1 + 1) * (exp * D exp) with D_sq, then change it with D_exp.",
+        "rw [D_sq], rw [D_exp], rfl"
+      ]
+    },
+    "wave.9": {
+      "name": "x times the exponential",
+      "teaches": "The product rule and D_exp",
+      "hints": [
+        "The derivative of x · eˣ is (1 + x) · eˣ.",
+        "Make 1 * exp + X * exp with D_mul, D_X and D_exp. Split the right side with add_mul and it is the same expression.",
+        "rw [D_mul], rw [D_X], rw [D_exp], rw [add_mul], rfl"
+      ]
+    },
+    "wave.10": {
+      "name": "Practice: The exponential times sine",
+      "teaches": "Use three rules together",
+      "hints": [
+        "eˣ · sin x is a function that swings wider and wider.",
+        "Make exp * sin + exp * cos with D_mul, D_exp and D_sin. Split the right side with mul_add and it is the same expression.",
+        "rw [D_mul], rw [D_exp], rw [D_sin], rw [mul_add], rfl"
+      ]
+    },
+    "wave.11": {
+      "name": "Functions that are their own derivative",
+      "teaches": "The differential equation D p = p. The sum of two solutions is a solution",
+      "hints": [
+        "From here on, a hypothesis says only what the derivative does, not what the function looks like. Such an equation is called a differential equation. D p = p says \"the derivative is the function itself\", and exp is a solution. Show that the sum of two solutions is a solution too.",
+        "Split with D_add and change with h1 and h2.",
+        "rw [D_add], rw [h1], rw [h2], rfl"
+      ]
+    },
+    "wave.12": {
+      "name": "Practice: A constant times a solution",
+      "teaches": "A constant times a solution is a solution",
+      "hints": [
+        "A solution times a constant is a solution too. So D p = p does not have one solution but very many, of the form c · eˣ.",
+        "Open with D_mul and change D c into 0 with hc. Remove the front part with zero_mul and zero_add, then change D p into p with h.",
+        "rw [D_mul], rw [hc], rw [zero_mul], rw [zero_add], rw [h], rfl"
+      ]
+    },
+    "wave.13": {
+      "name": "A growing function times a shrinking one",
+      "teaches": "eˣ · e⁻ˣ is constant",
+      "hints": [
+        "p is a function that is its own derivative (growing like eˣ), and q is a function whose derivative is its opposite (shrinking like e⁻ˣ). Multiply them and the shrinking cancels the growing, so the product does not change.",
+        "Open with D_mul and change with h1 and h2 to get p * q + p * -q. Pull the sign out with mul_neg and add_neg closes it.",
+        "rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [add_neg], rfl"
+      ]
+    },
+    "wave.14": {
+      "name": "A pair like sine and cosine",
+      "teaches": "For a pair whose derivatives are each other, the sum of the squares does not change",
+      "hints": [
+        "In level 7 you showed that sin² + cos² does not change. All it used was \"the derivative of sin is cos, the derivative of cos is -sin\". So for any pair in the same relation, the sum of the squares does not change. For a spring this says that energy is conserved.",
+        "Split with D_add and use D_sq twice. Change the derivatives with h1 and h2 to get (1 + 1) * (p * q) + (1 + 1) * (q * -p). Pull the sign out with mul_neg twice, match the order with mul_comm q p, and add_neg closes it.",
+        "rw [D_add], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_neg], rw [mul_neg], rw [mul_comm q p], rw [add_neg], rfl"
+      ]
+    },
+    "wave.15": {
+      "name": "Practice: A shrinking function differentiated twice",
+      "teaches": "Use the hypothesis twice",
+      "hints": [
+        "A function whose derivative is its opposite comes back to itself after two derivatives.",
+        "Change the inside into -q with h and make -D q with D_neg. Use h once more to get - -q, and neg_neg removes the signs.",
+        "rw [h], rw [D_neg], rw [h], rw [neg_neg], rfl"
+      ]
+    },
+    "wave.16": {
+      "name": "The equation of swinging",
+      "teaches": "Functions whose second derivative is their opposite. The sum of two is one as well",
+      "hints": [
+        "D (D p) = -p is the equation of swinging. sin and cos were solutions (levels 2 and 3). The sum of two solutions is a solution too. That is why two waves on top of each other still make a wave.",
+        "Use D_add twice to split into D (D p) + D (D q) and change with h1 and h2. Spread the right side into -p + -q with the ring card neg_add_distrib.",
+        "rw [D_add], rw [D_add], rw [h1], rw [h2], rw [neg_add_distrib], rfl"
+      ]
+    },
+    "wave.17": {
+      "name": "Boss: What two waves keep",
+      "teaches": "For two solutions p, q of the equation of swinging, p · q' - p' · q does not change",
+      "hints": [
+        "Here are two solutions of the equation of swinging. You do not know what they look like. Even so, the quantity p * D q - D p * q does not change. When p is cos and q is sin, this quantity is exactly cos² + sin². It is called the Wronskian, and it is used to tell whether two solutions are really different.",
+        "Split with D_sub and use D_mul twice to get D p * D q + p * D (D q) - (D (D p) * q + D p * D q). Change the second derivatives with h1 and h2, pull the signs out with mul_neg and neg_mul, and you have D p * D q + -(p * q) - (-(p * q) + D p * D q). Flip the sum in front with add_comm and you are subtracting a thing from itself, so sub_self closes it.",
+        "rw [D_sub], rw [D_mul], rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [neg_mul], rw [add_comm], rw [sub_self], rfl"
+      ]
+    },
+    "wave.c1": {
+      "name": "Challenge: x sin x + cos x",
+      "teaches": "Check an integral of x cos x",
+      "hints": [
+        "Differentiate x · sin x + cos x and sin disappears, leaving only x · cos x. Read backwards, you have found an integral of x · cos x.",
+        "Split with D_add and change with D_X_mul, D_sin and D_cos to get sin + X * cos + -sin. Send -sin to the front with add_comm and the ring card neg_add_cancel_left removes sin.",
+        "rw [D_add], rw [D_X_mul], rw [D_sin], rw [D_cos], rw [add_comm], rw [neg_add_cancel_left], rfl"
+      ]
+    },
+    "wave.c2": {
+      "name": "Challenge: An integral of x eˣ",
+      "teaches": "A function whose derivative is x · eˣ",
+      "hints": [
+        "The function whose derivative is x · eˣ is x · eˣ - eˣ. Integration by parts finds this answer. Here you check it by differentiating.",
+        "Split with D_sub and change with D_X_mul and D_exp to get exp + X * exp - exp. Flip the sum in front with add_comm and add_sub_cancel closes it.",
+        "rw [D_sub], rw [D_X_mul], rw [D_exp], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "wave.c3": {
+      "name": "Challenge: A pair that become each other",
+      "teaches": "For a pair whose derivatives are each other with no sign, the difference of the squares does not change",
+      "hints": [
+        "This pair has no minus sign. The derivative of each is simply the other. The hyperbolic functions cosh and sinh are such a pair. Now it is the difference of the squares, not the sum, that does not change.",
+        "Split with D_sub and use D_sq twice. Change with h1 and h2 to get (1 + 1) * (p * q) - (1 + 1) * (q * p). Match the order with mul_comm q p and sub_self closes it.",
+        "rw [D_sub], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_comm q p], rw [sub_self], rfl"
+      ]
+    },
+    "wave.c4": {
+      "name": "Challenge: The reciprocal of the exponential",
+      "teaches": "A function that multiplies with eˣ to 1 has its opposite as derivative. The derivative of e⁻ˣ",
+      "hints": [
+        "Here is a function q that multiplies with exp to 1. That is e⁻ˣ. Show that its derivative is -q. All you know is exp * q = 1. Put the hypothesis h into D_of_inv from the derivative world and you get an equation that contains D q. To leave only D q you have to get rid of exp, and since there is no division, you get rid of it by multiplying by q.",
+        "Get D exp * q + exp * D q = 0 with have h2 := D_of_inv h. Shrink it to 1 + exp * D q = 0 with D_exp and h, put eq_neg_of_add_eq_zero on it and h2 is exp * D q = -1. Use one_mul backwards to write the D q of the goal as 1 * D q, and use h backwards to change the 1 into exp * q. Make q * (exp * D q) with mul_comm exp q and mul_assoc, then h2 changes it into q * -1, and mul_neg and mul_one turn that into -q.",
+        "have h2 := D_of_inv h, rw [D_exp] at h2, rw [h] at h2, apply eq_neg_of_add_eq_zero at h2, rw [← one_mul (D q)], rw [← h], rw [mul_comm exp q], rw [mul_assoc], rw [h2], rw [mul_neg], rw [mul_one], rfl"
+      ]
     }
   },
   "cards": {
@@ -6537,6 +6924,63 @@
     },
     "Rng.g_zero": {
       "about": "g sends the zero vector to the zero vector."
+    },
+    "Rng.D_add": {
+      "about": "Rule of derivatives: the derivative of a sum is the sum of the derivatives."
+    },
+    "Rng.D_zero": {
+      "about": "The derivative of the function that is always 0 is 0."
+    },
+    "Rng.D_neg": {
+      "about": "The derivative of a function with its sign flipped is the derivative with its sign flipped."
+    },
+    "Rng.D_sub": {
+      "about": "The derivative of a difference is the difference of the derivatives."
+    },
+    "Rng.D_mul": {
+      "about": "Rule of derivatives (the product rule): to differentiate a product, differentiate the first and multiply by the second, then multiply the first by the derivative of the second, and add. Used backwards, it folds a sum of that shape into the derivative of a product."
+    },
+    "Rng.D_X": {
+      "about": "Rule of derivatives: the derivative of the function X (the one that gives back x) is 1."
+    },
+    "Rng.D_X_sq": {
+      "about": "The derivative of x² is 2x. 2x is written X + X."
+    },
+    "Rng.D_one": {
+      "about": "The derivative of the function that is always 1 is 0."
+    },
+    "Rng.D_two_mul": {
+      "about": "The derivative of twice a function is twice the derivative."
+    },
+    "Rng.D_sq": {
+      "about": "Derivative of a square: differentiating p² gives 2 · p times the derivative of p. The derivative of the function inside comes along. Used backwards, it folds that shape into the derivative of a square."
+    },
+    "Rng.D_X_mul": {
+      "about": "The derivative of x times a function."
+    },
+    "Rng.D_of_inv": {
+      "about": "For two functions that multiply to 1, the sum of the two turn-by-turn derivatives is 0. When the goal has that shape, apply changes it to \"is the product 1?\". You can also put the hypothesis p * q = 1 into have to get the equation out."
+    },
+    "Rng.D_sin": {
+      "about": "Rule of derivatives: the derivative of sin is cos."
+    },
+    "Rng.D_cos": {
+      "about": "Rule of derivatives: the derivative of cos is -sin."
+    },
+    "Rng.D_D_sin": {
+      "about": "Differentiating sin twice gives -sin."
+    },
+    "Rng.D_D_cos": {
+      "about": "Differentiating cos twice gives -cos."
+    },
+    "Rng.D_sin_sq": {
+      "about": "The derivative of sin²."
+    },
+    "Rng.D_cos_sq": {
+      "about": "The derivative of cos². It carries a minus sign."
+    },
+    "Rng.D_exp": {
+      "about": "Rule of derivatives: exp (the exponential function eˣ) is its own derivative."
     }
   }
 }

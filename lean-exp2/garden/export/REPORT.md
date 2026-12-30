@@ -1,6 +1,6 @@
 # export-content report
 
-contentVersion `3e376f0977a0972b`, Lean 4.33.0
+contentVersion `cda3ef3581eb3fc5`, Lean 4.33.0
 
 | stage | name | par | moves in the model proof | cards the proof uses |
 | --- | --- | --- | --- | --- |
@@ -626,6 +626,48 @@ contentVersion `3e376f0977a0972b`, Lean 4.33.0
 | linmap.c2 | 도전: 바꿔도 되는 두 사상 | 4 | 4 | g_smul |
 | linmap.c3 | 도전: 되돌리는 사상이 있으면 | 5 | 5 |  |
 | linmap.c4 | 도전: 배가 다르면 함께 늘어나는 벡터는 영벡터뿐 | 9 | 9 | one_smul, mul_smul, sub_smul, vsub_self, smul_zero |
+| deriv.1 | 더한 것을 미분하면 | 3 | 3 | D_add |
+| deriv.2 | 0의 미분 | 4 | 4 | eq_zero_of_add_self, D_add, add_zero |
+| deriv.3 | 반대수의 미분 | 5 | 5 | eq_neg_of_add_eq_zero, D_add, add_neg, D_zero |
+| deriv.4 | 뺀 것을 미분하면 | 5 | 5 | sub_def, D_add, D_neg |
+| deriv.5 | x²의 미분 | 5 | 5 | D_mul, D_X, one_mul, mul_one |
+| deriv.6 | 연습: x² + x의 미분 | 4 | 4 | D_add, D_X_sq, D_X |
+| deriv.7 | 1의 미분 | 6 | 6 | eq_zero_of_add_self, mul_one, D_mul, one_mul |
+| deriv.8 | 연습: 상수를 곱한 함수 | 5 | 5 | D_mul, zero_mul, zero_add |
+| deriv.9 | 두 배의 미분 | 7 | 7 | D_mul, D_add, D_one, add_zero, zero_mul, zero_add |
+| deriv.10 | 제곱의 미분 | 5 | 5 | D_mul, mul_comm, add_mul, one_mul |
+| deriv.11 | 연습: x를 곱한 함수 | 4 | 4 | D_mul, D_X, one_mul |
+| deriv.12 | 미분하고 곱하기, 곱하고 미분하기 | 3 | 3 | D_X_mul, add_sub_cancel |
+| deriv.13 | 셋의 곱 | 4 | 4 | D_mul, add_mul |
+| deriv.14 | x³의 미분 | 9 | 9 | D_mul, D_X_sq, D_X, mul_one, add_mul, one_mul |
+| deriv.15 | 곱해서 1이 되는 두 함수 | 4 | 4 | D_mul, D_one |
+| deriv.16 | 연습: 역수의 미분 | 4 | 4 | eq_neg_of_add_eq_zero, add_comm, D_of_inv |
+| deriv.17 | 보스: 두 번 미분한 곱 | 10 | 10 | D_mul, D_add, add_mul, one_mul, add_assoc |
+| deriv.c1 | 도전: 상수끼리 곱하면 | 7 | 7 | D_mul, zero_mul, mul_zero, add_zero |
+| deriv.c2 | 도전: 부분적분 | 6 | 6 | D_sub, D_mul, add_comm, add_sub_cancel |
+| deriv.c3 | 도전: 제곱해서 x가 되는 함수 | 4 | 4 | D_sq, D_X |
+| deriv.c4 | 도전: 세제곱의 미분 | 9 | 9 | D_mul, D_sq, add_mul, one_mul, mul_assoc, mul_comm |
+| wave.1 | 사인과 코사인 | 5 | 5 | D_add, D_sin, D_cos, sub_def |
+| wave.2 | 두 번 미분한 사인 | 3 | 3 | D_sin, D_cos |
+| wave.3 | 연습: 두 번 미분한 코사인 | 4 | 4 | D_cos, D_neg, D_sin |
+| wave.4 | 사인 곱하기 코사인 | 6 | 6 | D_mul, D_sin, D_cos, mul_neg, sub_def |
+| wave.5 | 사인의 제곱 | 3 | 3 | D_sq, D_sin |
+| wave.6 | 연습: 코사인의 제곱 | 5 | 5 | D_sq, D_cos, mul_neg |
+| wave.7 | sin² + cos²은 변하지 않는다 | 6 | 6 | D_add, D_sin_sq, D_cos_sq, mul_comm, add_neg |
+| wave.8 | 지수함수 | 3 | 3 | D_sq, D_exp |
+| wave.9 | x 곱하기 지수함수 | 5 | 5 | D_mul, D_X, D_exp, add_mul |
+| wave.10 | 연습: 지수함수 곱하기 사인 | 5 | 5 | D_mul, D_exp, D_sin, mul_add |
+| wave.11 | 미분해도 그대로인 함수들 | 4 | 4 | D_add |
+| wave.12 | 연습: 풀이의 상수배 | 6 | 6 | D_mul, zero_mul, zero_add |
+| wave.13 | 자라는 함수 곱하기 줄어드는 함수 | 6 | 6 | D_mul, mul_neg, add_neg |
+| wave.14 | 사인과 코사인을 닮은 짝 | 10 | 10 | D_add, D_sq, mul_neg, mul_comm, add_neg |
+| wave.15 | 연습: 줄어드는 함수를 두 번 미분하면 | 5 | 5 | D_neg, neg_neg |
+| wave.16 | 흔들림의 식 | 6 | 6 | D_add, neg_add_distrib |
+| wave.17 | 보스: 두 물결이 지키는 것 | 10 | 10 | D_sub, D_mul, mul_neg, neg_mul, add_comm, sub_self |
+| wave.c1 | 도전: x sin x + cos x | 7 | 7 | D_add, D_X_mul, D_sin, D_cos, add_comm, neg_add_cancel_left |
+| wave.c2 | 도전: x eˣ의 적분 | 6 | 6 | D_sub, D_X_mul, D_exp, add_comm, add_sub_cancel |
+| wave.c3 | 도전: 서로가 되는 짝 | 8 | 8 | D_sub, D_sq, mul_comm, sub_self |
+| wave.c4 | 도전: 지수함수의 역수 | 12 | 12 | one_mul, mul_comm, mul_assoc, eq_neg_of_add_eq_zero, D_exp, D_of_inv, mul_neg, mul_one |
 
 Game `rfl` guards (each must fail):
 

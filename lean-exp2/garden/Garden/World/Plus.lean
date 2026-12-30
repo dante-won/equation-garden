@@ -43,13 +43,27 @@ structure RingData where
   mul_comm : ∀ a b, mul a b = mul b a
   mul_one : ∀ a, mul a one = a
   mul_add : ∀ a b c, mul a (add b c) = add (mul a b) (mul a c)
+  /-- The calculus tree reads the elements as functions of x: `D` is the derivative, `X` the function x. -/
+  D : carrier → carrier
+  X : carrier
+  sin : carrier
+  cos : carrier
+  exp : carrier
+  D_add : ∀ a b, D (add a b) = add (D a) (D b)
+  D_mul : ∀ a b, D (mul a b) = add (mul (D a) b) (mul a (D b))
+  D_X : D X = one
+  D_sin : D sin = cos
+  D_cos : D cos = neg sin
+  D_exp : D exp = exp
 
 /-- There is a ring: the one with a single element. -/
 instance RingData.instNonempty : Nonempty RingData :=
   ⟨{ carrier := Unit, add := fun _ _ => (), neg := fun _ => (), zero := (), mul := fun _ _ => (), one := (),
      add_assoc := fun _ _ _ => rfl, add_comm := fun _ _ => rfl, add_zero := fun _ => rfl,
      add_neg := fun _ => rfl, mul_assoc := fun _ _ _ => rfl, mul_comm := fun _ _ => rfl,
-     mul_one := fun _ => rfl, mul_add := fun _ _ _ => rfl }⟩
+     mul_one := fun _ => rfl, mul_add := fun _ _ _ => rfl,
+     D := fun _ => (), X := (), sin := (), cos := (), exp := (),
+     D_add := fun _ _ => rfl, D_mul := fun _ _ => rfl, D_X := rfl, D_sin := rfl, D_cos := rfl, D_exp := rfl }⟩
 
 end Garden
 

@@ -65,7 +65,7 @@ object CardSearch {
 
     private const val SHAPE_CHARS = "□+*^=()?"
     private val BLANK_ALIASES = listOf("?", "ㅁ", "▢", "☐")
-    private val FUNCTIONS = setOf("succ", "fact", "f", "g")
+    private val FUNCTIONS = setOf("succ", "fact", "f", "g", "D")
 }
 
 /** 펼친 서랍의 위쪽 거르개 하나: 전체, 가정, 고정, 최근. */

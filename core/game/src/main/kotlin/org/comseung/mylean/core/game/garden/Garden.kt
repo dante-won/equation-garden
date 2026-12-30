@@ -424,6 +424,7 @@ object TreeLayout {
         LOGIC -> LOGIC_PLANNED
         PRIME -> PRIME_PLANNED
         LINEAR -> LINEAR_PLANNED
+        CALCULUS -> CALCULUS_PLANNED
         else -> emptyList()
     }
 
@@ -486,6 +487,17 @@ object TreeLayout {
     val LINEAR_PLANNED: List<Slot> get() = listOf(
         Slot("vec", GameText["world.vec"], 170f, 452f, emptyList()),
         Slot("linmap", GameText["world.linmap"], 170f, 352f, listOf("vec")),
+    )
+
+    const val CALCULUS: TreeId = "calculus"
+
+    /**
+     * 미적분 나무. 줄기를 따라 아래에서 위로 건다: 미분, 그 위에 지수와 삼각함수.
+     * 첫 월드는 대수 나무의 "펴고 묶기" 보스가 연다.
+     */
+    val CALCULUS_PLANNED: List<Slot> get() = listOf(
+        Slot("deriv", GameText["world.deriv"], 170f, 452f, emptyList()),
+        Slot("wave", GameText["world.wave"], 170f, 352f, listOf("deriv")),
     )
 
     val PLANNED: List<Slot> get() = listOf(

@@ -14,6 +14,9 @@
     },
     "linear": {
       "name": "Álgebra lineal"
+    },
+    "calculus": {
+      "name": "Cálculo"
     }
   },
   "worlds": {
@@ -109,6 +112,12 @@
     },
     "linmap": {
       "name": "Aplicaciones lineales"
+    },
+    "deriv": {
+      "name": "Derivadas"
+    },
+    "wave": {
+      "name": "Exponenciales y ondas"
     }
   },
   "stages": {
@@ -5709,6 +5718,384 @@
         "Usa one_smul v al revés para que el objetivo sea 1 * v = 0, y usa hc al revés para cambiarlo por c * (a - b) * v. Despliega en c * ((a - b) * v) con mul_smul y reparte el interior en a * v - b * v con sub_smul. Usa h1 y h2 al revés para cambiar los dos por f v, y vsub_self y smul_zero lo cierran.",
         "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
       ]
+    },
+    "deriv.1": {
+      "name": "Derivar una suma",
+      "teaches": "Un símbolo nuevo D (la derivada) y la carta de regla D_add: la derivada de una suma es la suma de las derivadas",
+      "hints": [
+        "Has llegado a un árbol nuevo. Aquí las letras del anillo se leen como funciones de x. p, q y r son funciones, y 0 y 1 son las funciones que siempre valen eso (funciones constantes). Las cartas de sumar y multiplicar son las que usabas en el anillo. Lo único nuevo es D. D p es la derivada de p: lo rápido que cambia p. No se usan límites. Solo se calcula con las reglas que cumple D. La primera regla es D_add: derivar una suma da lo mismo que derivar cada parte y sumar.",
+        "p + q + r es (p + q) + r. Usa D_add una vez y obtienes D (p + q) + D r. Úsala otra vez y D (p + q) también se reparte.",
+        "rw [D_add], rw [D_add], rfl"
+      ]
+    },
+    "deriv.2": {
+      "name": "La derivada de 0",
+      "teaches": "La derivada de la función que siempre vale 0 es 0. Cambia \"¿es 0?\" por \"¿se queda igual al sumarse consigo misma?\"",
+      "hints": [
+        "La función que siempre vale 0 no cambia, así que su derivada es 0. No es una regla. Es un teorema que sale de D_add. Recuerda la carta eq_zero_of_add_self con la que mostraste a * 0 = 0 en el mundo del anillo.",
+        "Pon eq_zero_of_add_self en apply y el objetivo pasa a ser D 0 + D 0 = D 0. Usa D_add al revés para plegarlo en D (0 + 0) y redúcelo con add_zero.",
+        "apply eq_zero_of_add_self, rw [← D_add], rw [add_zero], rfl"
+      ]
+    },
+    "deriv.3": {
+      "name": "La derivada del opuesto",
+      "teaches": "La derivada de una función con el signo cambiado es la derivada con el signo cambiado",
+      "hints": [
+        "Para mostrar que algo es el opuesto, muestra que la suma es 0. La carta del anillo eq_neg_of_add_eq_zero hace eso.",
+        "Pon eq_neg_of_add_eq_zero en apply y el objetivo pasa a ser D p + D (-p) = 0. Usa D_add al revés para plegarlo en D (p + -p) y ciérralo con add_neg y el D_zero que acabas de hacer.",
+        "apply eq_neg_of_add_eq_zero, rw [← D_add], rw [add_neg], rw [D_zero], rfl"
+      ]
+    },
+    "deriv.4": {
+      "name": "Derivar una resta",
+      "teaches": "La derivada de una resta es la resta de las derivadas",
+      "hints": [
+        "Despliega la resta, haz el trabajo y vuelve a plegarla. p - q es una forma corta de p + -q (sub_def).",
+        "Forma D (p + -q) con sub_def y repártelo con D_add. Cuando D_neg haya cambiado D (-q) por -D q, usa sub_def al revés para plegarlo en una resta.",
+        "rw [sub_def], rw [D_add], rw [D_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "deriv.5": {
+      "name": "La derivada de x²",
+      "teaches": "La función X y la regla del producto D_mul: la derivada del primero por el segundo, más el primero por la derivada del segundo",
+      "hints": [
+        "X es la función que devuelve x. La derivada de X es 1 (D_X). Y aquí llega la regla más importante de las derivadas, la regla del producto D_mul: D (p * q) = D p * q + p * D q. Para derivar un producto, deriva un factor cada vez y suma. Usa las dos para mostrar que la derivada de x² es 2x. 2x está escrito X + X.",
+        "Forma D X * X + X * D X con D_mul y cambia D X por 1 con D_X. Quita los 1 con one_mul y mul_one y queda X + X.",
+        "rw [D_mul], rw [D_X], rw [one_mul], rw [mul_one], rfl"
+      ]
+    },
+    "deriv.6": {
+      "name": "Práctica: La derivada de x² + x",
+      "teaches": "Deriva un polinomio con las cartas que hiciste",
+      "hints": [
+        "La derivada de x² + x es 2x + 1. Usa la carta D_X_sq que acabas de hacer.",
+        "Reparte con D_add y cambia cada parte con D_X_sq y D_X.",
+        "rw [D_add], rw [D_X_sq], rw [D_X], rfl"
+      ]
+    },
+    "deriv.7": {
+      "name": "La derivada de 1",
+      "teaches": "La derivada de la función que siempre vale 1 también es 0. Esta vez sale de la regla del producto",
+      "hints": [
+        "La función que siempre vale 1 tampoco cambia, así que su derivada debería ser 0. Pero esto no está en ninguna carta de regla. El 1 es de la multiplicación, así que hay que sacarlo de la regla del producto. La clave es 1 = 1 * 1. Deriva 1 * 1 con la regla del producto y D 1 aparece dos veces.",
+        "Pon eq_zero_of_add_self en apply y el objetivo es D 1 + D 1 = D 1. Usa mul_one al revés para cambiar solo el tercer 1 por 1 * 1 (nth_rw 3), ábrelo con D_mul y el lado derecho es D 1 * 1 + 1 * D 1. Quita los 1 con mul_one y one_mul y los dos lados son iguales.",
+        "apply eq_zero_of_add_self, nth_rw 3 [← mul_one 1], rw [D_mul], rw [mul_one], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.8": {
+      "name": "Práctica: Una constante por una función",
+      "teaches": "Una función cuya derivada es 0 (una constante) sale fuera de la derivada",
+      "hints": [
+        "Una función cuya derivada es 0 se llama constante. La hipótesis h dice que c es constante. Al derivar una constante por una función, la constante se queda fuera.",
+        "Forma D c * p + c * D p con D_mul y cambia D c por 0 con h. Quita la primera parte con zero_mul y zero_add.",
+        "rw [D_mul], rw [h], rw [zero_mul], rw [zero_add], rfl"
+      ]
+    },
+    "deriv.9": {
+      "name": "La derivada del doble",
+      "teaches": "1 + 1 también es constante. La derivada del doble de una función es el doble de la derivada",
+      "hints": [
+        "1 + 1 es la función que siempre vale 2. La derivada de 1 es 0, así que la de 1 + 1 también es 0.",
+        "Abre con D_mul y obtienes D (1 + 1) * p + (1 + 1) * D p. Convierte D (1 + 1) en 0 + 0 con D_add y D_one, redúcelo con add_zero y quita la primera parte con zero_mul y zero_add.",
+        "rw [D_mul], rw [D_add], rw [D_one], rw [add_zero], rw [zero_mul], rw [zero_add], rfl"
+      ]
+    },
+    "deriv.10": {
+      "name": "La derivada de un cuadrado",
+      "teaches": "La derivada de p² es 2 · p · p'. Un primer vistazo a la regla de la cadena",
+      "hints": [
+        "La derivada de x² era 2x. ¿Qué pasa si en el lugar de X hay una función p cualquiera? No es 2p. 2p queda multiplicado una vez más por la derivada de p. La derivada de la función de dentro viene detrás. Es un primer vistazo a la regla de la cadena.",
+        "Forma D p * p + p * D p con D_mul. Voltea la primera parte a p * D p con mul_comm (D p) p y lo mismo aparece dos veces. Reparte el lado derecho en 1 * (p * D p) + 1 * (p * D p) con add_mul, quita los 1 con one_mul y los lados son iguales.",
+        "rw [D_mul], rw [mul_comm (D p) p], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.11": {
+      "name": "Práctica: x por una función",
+      "teaches": "La derivada de x por una función",
+      "hints": [
+        "Deriva x · p. Con la regla del producto, X se deriva y se convierte en 1.",
+        "Forma D X * p + X * D p con D_mul y reduce la primera parte a p con D_X y one_mul.",
+        "rw [D_mul], rw [D_X], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.12": {
+      "name": "Derivar y multiplicar, multiplicar y derivar",
+      "teaches": "\"Multiplicar por x y derivar\" y \"derivar y multiplicar por x\" son distintos. La diferencia es siempre la función del principio",
+      "hints": [
+        "Multiplicar una función por x y luego derivar no es lo mismo que derivar y luego multiplicar por x. El orden cambia el resultado. Sorprendentemente, la diferencia entre las dos es siempre la función original p. Es la misma ecuación con la que la mecánica cuántica dice que posición y momento no se pueden intercambiar.",
+        "Cambia D (X * p) por p + X * D p con el D_X_mul que acabas de hacer y tienes p + X * D p - X * D p. La carta del anillo add_sub_cancel quita lo que se sumó y se restó.",
+        "rw [D_X_mul], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "deriv.13": {
+      "name": "Un producto de tres",
+      "teaches": "La derivada de un producto de tres: deriva uno cada vez",
+      "hints": [
+        "Un producto de tres sigue la misma regla. Deriva un factor cada vez y suma los tres resultados.",
+        "p * q * r es (p * q) * r. Usa D_mul dos veces y obtienes (D p * q + p * D q) * r + p * q * D r, y reparte la primera parte con add_mul.",
+        "rw [D_mul], rw [D_mul], rw [add_mul], rfl"
+      ]
+    },
+    "deriv.14": {
+      "name": "La derivada de x³",
+      "teaches": "La derivada de x³ es 3x². El exponente baja delante",
+      "hints": [
+        "La derivada de x³ es 3x². Lee x³ como x² · x y la regla del producto trae de vuelta la derivada de x². Extiende los dos lados a X * X sumado tres veces y coinciden.",
+        "Usa D_mul, D_X_sq, D_X y mul_one por orden y el lado izquierdo es (X + X) * X + X * X. Usa add_mul una vez y el lado izquierdo se extiende a X * X + X * X + X * X. Úsala dos veces más y el lado derecho se reparte en 1 * (X * X) sumado tres veces. Quita los 1 con one_mul y las formas son iguales.",
+        "rw [D_mul], rw [D_X_sq], rw [D_X], rw [mul_one], rw [add_mul], rw [add_mul], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.15": {
+      "name": "Dos funciones cuyo producto es 1",
+      "teaches": "Lee la regla del producto al revés. Si un producto es constante, la suma de las derivadas por turnos es 0",
+      "hints": [
+        "Un anillo no tiene división, así que 1/p no se puede escribir. En su lugar, una hipótesis da una q cuyo producto con p es 1. El lado izquierdo del objetivo es igual que el lado derecho de la regla del producto. Lee la regla al revés.",
+        "Usa D_mul al revés y el lado izquierdo se pliega en D (p * q). Cambia p * q por 1 con h y ciérralo con D_one.",
+        "rw [← D_mul], rw [h], rw [D_one], rfl"
+      ]
+    },
+    "deriv.16": {
+      "name": "Práctica: La derivada de un inverso",
+      "teaches": "Pon en el objetivo la carta que acabas de hacer",
+      "hints": [
+        "Es el mismo hecho escrito con un opuesto. Por eso la derivada de 1/p lleva un signo menos.",
+        "Pon eq_neg_of_add_eq_zero en apply y el objetivo es p * D q + D p * q = 0. Voltea el orden con add_comm y tiene la forma de D_of_inv, así que ponla en apply y cierra el p * q = 1 que queda con h.",
+        "apply eq_neg_of_add_eq_zero, rw [add_comm], apply D_of_inv, exact h"
+      ]
+    },
+    "deriv.17": {
+      "name": "Jefe: Un producto derivado dos veces",
+      "teaches": "Deriva un producto dos veces y el término del medio aparece dos veces. La misma forma que (a + b)² = a² + 2ab + b²",
+      "hints": [
+        "Deriva un producto dos veces. Una derivada da dos términos, y derivar cada uno otra vez con la regla del producto da cuatro. Entre ellos D p * D q aparece dos veces, por la misma razón que ab aparece dos veces al desarrollar (a + b)². Se llama regla de Leibniz.",
+        "Usa D_mul, D_add, D_mul y D_mul por orden y el lado izquierdo es D (D p) * q + D p * D q + (D p * D q + p * D (D q)). A la derecha, extiende (1 + 1) * (D p * D q) a D p * D q sumado dos veces con add_mul y one_mul. Solo quedan paréntesis. Usa add_assoc tres veces y los paréntesis de los dos lados se juntan al final.",
+        "rw [D_mul], rw [D_add], rw [D_mul], rw [D_mul], rw [add_mul], rw [one_mul], rw [add_assoc], rw [add_assoc], rw [add_assoc], rfl"
+      ]
+    },
+    "deriv.c1": {
+      "name": "Desafío: Un producto de constantes",
+      "teaches": "Un producto de constantes es constante",
+      "hints": [
+        "Multiplica dos funciones cuya derivada es 0 y la derivada sigue siendo 0.",
+        "Abre con D_mul y cambia las derivadas por 0 con h1 y h2. Ordena con zero_mul, mul_zero y add_zero.",
+        "rw [D_mul], rw [h1], rw [h2], rw [zero_mul], rw [mul_zero], rw [add_zero], rfl"
+      ]
+    },
+    "deriv.c2": {
+      "name": "Desafío: Integración por partes",
+      "teaches": "Busca una función cuya derivada sea p · q'. La fórmula de la integración por partes",
+      "hints": [
+        "Integrar es derivar al revés. Quieres una función cuya derivada sea p * D q. Si conoces una integral r de D p * q (hipótesis h), la respuesta es p * q - r. El método se llama integración por partes.",
+        "Abre con D_sub y D_mul y obtienes D p * q + p * D q - D r. Cambia D r por D p * q con h, voltea la suma de delante con add_comm y add_sub_cancel lo cierra.",
+        "rw [D_sub], rw [D_mul], rw [h], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "deriv.c3": {
+      "name": "Desafío: Una función cuyo cuadrado es x",
+      "teaches": "La derivada de √x. Se puede saber la derivada sin saber la fórmula",
+      "hints": [
+        "Supón que una función p tiene por cuadrado x. Es √x. Sin saber cómo es p, puedes decir cuál es su derivada: 2 · p · p' = 1, es decir, p' = 1/(2√x). Piensa dónde has visto antes el lado izquierdo del objetivo.",
+        "El lado izquierdo es el lado derecho de D_sq. Usa D_sq al revés para obtener D (p * p), cambia p * p por X con h y ciérralo con D_X.",
+        "rw [← D_sq], rw [h], rw [D_X], rfl"
+      ]
+    },
+    "deriv.c4": {
+      "name": "Desafío: La derivada de un cubo",
+      "teaches": "La derivada de p³ es 3 · p² · p'",
+      "hints": [
+        "Deriva p³ y sale 3p² por la derivada de p. Lee p³ como p² · p y usa la regla del producto y D_sq. Después se trata de hacer coincidir el orden y los paréntesis de los productos. Reparte 1 + 1 + 1 a la derecha en (1 + 1) y 1 para compararlo mejor con la izquierda.",
+        "Convierte el lado izquierdo en (1 + 1) * (p * D p) * p + p * p * D p con D_mul y D_sq. Reparte el lado derecho en (1 + 1) * (p * p * D p) + 1 * (p * p * D p) con add_mul y quita el 1 con one_mul. Usa mul_assoc dos veces, ajusta el orden con mul_comm (D p) p y usa mul_assoc al revés sobre p * (p * D p) para ajustar los paréntesis.",
+        "rw [D_mul], rw [D_sq], rw [add_mul (1 + 1) 1 (p * p * D p)], rw [one_mul], rw [mul_assoc], rw [mul_assoc], rw [mul_comm (D p) p], rw [← mul_assoc p p (D p)], rfl"
+      ]
+    },
+    "wave.1": {
+      "name": "Seno y coseno",
+      "teaches": "Funciones nuevas sin y cos y las cartas de regla D_sin y D_cos: la derivada del seno es el coseno, la del coseno es menos seno",
+      "hints": [
+        "Han llegado dos funciones nuevas. sin y cos suben y bajan como olas. Para un punto que da vueltas a un círculo, sin es su altura y cos su posición horizontal. Aquí solo conoces dos reglas, no su forma. La derivada de sin es cos (D_sin) y la derivada de cos es -sin (D_cos).",
+        "Reparte con D_add y cambia con D_sin y D_cos para obtener cos + -sin. Usa sub_def al revés para plegarlo en una resta.",
+        "rw [D_add], rw [D_sin], rw [D_cos], rw [← sub_def], rfl"
+      ]
+    },
+    "wave.2": {
+      "name": "El seno derivado dos veces",
+      "teaches": "Deriva el seno dos veces y vuelve solo con el signo cambiado",
+      "hints": [
+        "Deriva sin dos veces y sale -sin. Volver solo con el signo cambiado tras dos derivadas es la ecuación de las cosas que oscilan: muelles, péndulos, sonido.",
+        "Cambia el interior por cos con D_sin y deriva una vez más con D_cos.",
+        "rw [D_sin], rw [D_cos], rfl"
+      ]
+    },
+    "wave.3": {
+      "name": "Práctica: El coseno derivado dos veces",
+      "teaches": "Lo mismo vale para el coseno",
+      "hints": [
+        "cos derivado dos veces también es -cos. Esta vez hay en medio la derivada de un opuesto.",
+        "Forma D (-sin) con D_cos, cámbialo por -D sin con el D_neg del mundo de las derivadas y usa D_sin.",
+        "rw [D_cos], rw [D_neg], rw [D_sin], rfl"
+      ]
+    },
+    "wave.4": {
+      "name": "Seno por coseno",
+      "teaches": "Usa la regla del producto con funciones trigonométricas",
+      "hints": [
+        "Deriva sin · cos. La regla del producto da cos² - sin².",
+        "Forma cos * cos + sin * -sin con D_mul, D_sin y D_cos. Saca el signo con la carta del anillo mul_neg y usa sub_def al revés para plegarlo en una resta.",
+        "rw [D_mul], rw [D_sin], rw [D_cos], rw [mul_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "wave.5": {
+      "name": "El cuadrado del seno",
+      "teaches": "Usa la carta del cuadrado D_sq",
+      "hints": [
+        "Es la derivada de sin². El D_sq que hiciste en el mundo de las derivadas es la carta justa para esto.",
+        "Forma (1 + 1) * (sin * D sin) con D_sq y cámbialo con D_sin.",
+        "rw [D_sq], rw [D_sin], rfl"
+      ]
+    },
+    "wave.6": {
+      "name": "Práctica: El cuadrado del coseno",
+      "teaches": "Saca el signo fuera",
+      "hints": [
+        "La derivada de cos² lleva un signo menos.",
+        "Forma (1 + 1) * (cos * -sin) con D_sq y D_cos y usa mul_neg dos veces para sacar el signo del todo.",
+        "rw [D_sq], rw [D_cos], rw [mul_neg], rw [mul_neg], rfl"
+      ]
+    },
+    "wave.7": {
+      "name": "sin² + cos² no cambia",
+      "teaches": "La derivada de sin² + cos² es 0. Un punto que da vueltas a un círculo está siempre a la misma distancia del centro",
+      "hints": [
+        "Quizá hayas oído la ecuación sin² + cos² = 1. Dice que un punto que da vueltas a un círculo está siempre a la misma distancia del centro. Aquí no puedes decir que el valor sea 1, pero sí demostrar que no cambia: su derivada es 0.",
+        "Reparte con D_add y cambia con D_sin_sq y D_cos_sq para obtener (1 + 1) * (sin * cos) + -((1 + 1) * (cos * sin)). Ajusta el orden con mul_comm cos sin y add_neg lo cierra.",
+        "rw [D_add], rw [D_sin_sq], rw [D_cos_sq], rw [mul_comm cos sin], rw [add_neg], rfl"
+      ]
+    },
+    "wave.8": {
+      "name": "La función exponencial",
+      "teaches": "Una función nueva exp y la carta de regla D_exp: una función que es su propia derivada",
+      "hints": [
+        "exp es la función exponencial eˣ. Tiene una sola regla: su derivada es ella misma (D_exp). Cuanto más grande es, más rápido crece, como el interés compuesto o un número de bacterias. Deriva el cuadrado de exp y sale el doble del cuadrado.",
+        "Forma (1 + 1) * (exp * D exp) con D_sq y cámbialo con D_exp.",
+        "rw [D_sq], rw [D_exp], rfl"
+      ]
+    },
+    "wave.9": {
+      "name": "x por la exponencial",
+      "teaches": "La regla del producto y D_exp",
+      "hints": [
+        "La derivada de x · eˣ es (1 + x) · eˣ.",
+        "Forma 1 * exp + X * exp con D_mul, D_X y D_exp. Reparte el lado derecho con add_mul y es la misma expresión.",
+        "rw [D_mul], rw [D_X], rw [D_exp], rw [add_mul], rfl"
+      ]
+    },
+    "wave.10": {
+      "name": "Práctica: La exponencial por el seno",
+      "teaches": "Usa tres reglas juntas",
+      "hints": [
+        "eˣ · sin x es una función que oscila cada vez más.",
+        "Forma exp * sin + exp * cos con D_mul, D_exp y D_sin. Reparte el lado derecho con mul_add y es la misma expresión.",
+        "rw [D_mul], rw [D_exp], rw [D_sin], rw [mul_add], rfl"
+      ]
+    },
+    "wave.11": {
+      "name": "Funciones que son su propia derivada",
+      "teaches": "La ecuación diferencial D p = p. La suma de dos soluciones es una solución",
+      "hints": [
+        "A partir de aquí, una hipótesis dice solo qué hace la derivada, no cómo es la función. Una ecuación así se llama ecuación diferencial. D p = p dice \"la derivada es la propia función\", y exp es una solución. Muestra que la suma de dos soluciones también es una solución.",
+        "Reparte con D_add y cambia con h1 y h2.",
+        "rw [D_add], rw [h1], rw [h2], rfl"
+      ]
+    },
+    "wave.12": {
+      "name": "Práctica: Una constante por una solución",
+      "teaches": "Una constante por una solución es una solución",
+      "hints": [
+        "Una solución por una constante también es solución. Por eso D p = p no tiene una solución sino muchísimas, de la forma c · eˣ.",
+        "Abre con D_mul y cambia D c por 0 con hc. Quita la primera parte con zero_mul y zero_add y cambia D p por p con h.",
+        "rw [D_mul], rw [hc], rw [zero_mul], rw [zero_add], rw [h], rfl"
+      ]
+    },
+    "wave.13": {
+      "name": "Una función que crece por una que decrece",
+      "teaches": "eˣ · e⁻ˣ es constante",
+      "hints": [
+        "p es una función que es su propia derivada (crece como eˣ) y q es una función cuya derivada es su opuesta (decrece como e⁻ˣ). Multiplícalas y lo que decrece compensa lo que crece, así que el producto no cambia.",
+        "Abre con D_mul y cambia con h1 y h2 para obtener p * q + p * -q. Saca el signo con mul_neg y add_neg lo cierra.",
+        "rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [add_neg], rfl"
+      ]
+    },
+    "wave.14": {
+      "name": "Una pareja como el seno y el coseno",
+      "teaches": "En una pareja cuyas derivadas son la otra, la suma de los cuadrados no cambia",
+      "hints": [
+        "En el nivel 7 mostraste que sin² + cos² no cambia. Solo usaste \"la derivada de sin es cos, la de cos es -sin\". Así que para cualquier pareja con la misma relación, la suma de los cuadrados no cambia. En un muelle esto dice que la energía se conserva.",
+        "Reparte con D_add y usa D_sq dos veces. Cambia las derivadas con h1 y h2 para obtener (1 + 1) * (p * q) + (1 + 1) * (q * -p). Saca el signo con mul_neg dos veces, ajusta el orden con mul_comm q p y add_neg lo cierra.",
+        "rw [D_add], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_neg], rw [mul_neg], rw [mul_comm q p], rw [add_neg], rfl"
+      ]
+    },
+    "wave.15": {
+      "name": "Práctica: Una función que decrece, derivada dos veces",
+      "teaches": "Usa la hipótesis dos veces",
+      "hints": [
+        "Una función cuya derivada es su opuesta vuelve a ser ella misma tras dos derivadas.",
+        "Cambia el interior por -q con h y forma -D q con D_neg. Usa h otra vez para obtener - -q, y neg_neg quita los signos.",
+        "rw [h], rw [D_neg], rw [h], rw [neg_neg], rfl"
+      ]
+    },
+    "wave.16": {
+      "name": "La ecuación de la oscilación",
+      "teaches": "Funciones cuya segunda derivada es su opuesta. La suma de dos también lo es",
+      "hints": [
+        "D (D p) = -p es la ecuación de la oscilación. sin y cos eran soluciones (niveles 2 y 3). La suma de dos soluciones también es solución. Por eso dos olas una sobre otra siguen formando una ola.",
+        "Usa D_add dos veces para repartir en D (D p) + D (D q) y cambia con h1 y h2. Extiende el lado derecho a -p + -q con la carta del anillo neg_add_distrib.",
+        "rw [D_add], rw [D_add], rw [h1], rw [h2], rw [neg_add_distrib], rfl"
+      ]
+    },
+    "wave.17": {
+      "name": "Jefe: Lo que guardan dos ondas",
+      "teaches": "Para dos soluciones p, q de la ecuación de la oscilación, p · q' - p' · q no cambia",
+      "hints": [
+        "Aquí hay dos soluciones de la ecuación de la oscilación. No sabes cómo son. Aun así, la cantidad p * D q - D p * q no cambia. Cuando p es cos y q es sin, esta cantidad es justo cos² + sin². Se llama wronskiano y sirve para saber si dos soluciones son de verdad distintas.",
+        "Reparte con D_sub y usa D_mul dos veces para obtener D p * D q + p * D (D q) - (D (D p) * q + D p * D q). Cambia las segundas derivadas con h1 y h2, saca los signos con mul_neg y neg_mul, y tienes D p * D q + -(p * q) - (-(p * q) + D p * D q). Voltea la suma de delante con add_comm y estás restando una cosa de sí misma, así que sub_self lo cierra.",
+        "rw [D_sub], rw [D_mul], rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [neg_mul], rw [add_comm], rw [sub_self], rfl"
+      ]
+    },
+    "wave.c1": {
+      "name": "Desafío: x sin x + cos x",
+      "teaches": "Comprueba una integral de x cos x",
+      "hints": [
+        "Deriva x · sin x + cos x y sin desaparece, dejando solo x · cos x. Leído al revés, has encontrado una integral de x · cos x.",
+        "Reparte con D_add y cambia con D_X_mul, D_sin y D_cos para obtener sin + X * cos + -sin. Manda -sin delante con add_comm y la carta del anillo neg_add_cancel_left quita sin.",
+        "rw [D_add], rw [D_X_mul], rw [D_sin], rw [D_cos], rw [add_comm], rw [neg_add_cancel_left], rfl"
+      ]
+    },
+    "wave.c2": {
+      "name": "Desafío: Una integral de x eˣ",
+      "teaches": "Una función cuya derivada es x · eˣ",
+      "hints": [
+        "La función cuya derivada es x · eˣ es x · eˣ - eˣ. La integración por partes encuentra esta respuesta. Aquí la compruebas derivando.",
+        "Reparte con D_sub y cambia con D_X_mul y D_exp para obtener exp + X * exp - exp. Voltea la suma de delante con add_comm y add_sub_cancel lo cierra.",
+        "rw [D_sub], rw [D_X_mul], rw [D_exp], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "wave.c3": {
+      "name": "Desafío: Una pareja que se convierte una en otra",
+      "teaches": "En una pareja cuyas derivadas son la otra sin signo, la diferencia de los cuadrados no cambia",
+      "hints": [
+        "Esta pareja no tiene signo menos. La derivada de cada una es simplemente la otra. Las funciones hiperbólicas cosh y sinh son una pareja así. Ahora lo que no cambia es la diferencia de los cuadrados, no la suma.",
+        "Reparte con D_sub y usa D_sq dos veces. Cambia con h1 y h2 para obtener (1 + 1) * (p * q) - (1 + 1) * (q * p). Ajusta el orden con mul_comm q p y sub_self lo cierra.",
+        "rw [D_sub], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_comm q p], rw [sub_self], rfl"
+      ]
+    },
+    "wave.c4": {
+      "name": "Desafío: El inverso de la exponencial",
+      "teaches": "Una función cuyo producto con eˣ es 1 tiene por derivada su opuesta. La derivada de e⁻ˣ",
+      "hints": [
+        "Aquí hay una función q cuyo producto con exp es 1. Es e⁻ˣ. Muestra que su derivada es -q. Solo sabes que exp * q = 1. Mete la hipótesis h en D_of_inv, del mundo de las derivadas, y obtienes una ecuación que contiene D q. Para dejar solo D q hay que quitar exp, y como no hay división, se quita multiplicando por q.",
+        "Obtén D exp * q + exp * D q = 0 con have h2 := D_of_inv h. Redúcelo a 1 + exp * D q = 0 con D_exp y h, aplícale eq_neg_of_add_eq_zero y h2 es exp * D q = -1. Usa one_mul al revés para escribir el D q del objetivo como 1 * D q, y usa h al revés para cambiar el 1 por exp * q. Forma q * (exp * D q) con mul_comm exp q y mul_assoc, entonces h2 lo cambia por q * -1, y mul_neg y mul_one lo convierten en -q.",
+        "have h2 := D_of_inv h, rw [D_exp] at h2, rw [h] at h2, apply eq_neg_of_add_eq_zero at h2, rw [← one_mul (D q)], rw [← h], rw [mul_comm exp q], rw [mul_assoc], rw [h2], rw [mul_neg], rw [mul_one], rfl"
+      ]
     }
   },
   "cards": {
@@ -6537,6 +6924,63 @@
     },
     "Rng.g_zero": {
       "about": "g envía el vector cero al vector cero."
+    },
+    "Rng.D_add": {
+      "about": "Regla de las derivadas: la derivada de una suma es la suma de las derivadas."
+    },
+    "Rng.D_zero": {
+      "about": "La derivada de la función que siempre vale 0 es 0."
+    },
+    "Rng.D_neg": {
+      "about": "La derivada de una función con el signo cambiado es la derivada con el signo cambiado."
+    },
+    "Rng.D_sub": {
+      "about": "La derivada de una resta es la resta de las derivadas."
+    },
+    "Rng.D_mul": {
+      "about": "Regla de las derivadas (regla del producto): para derivar un producto, deriva el primero y multiplica por el segundo, luego multiplica el primero por la derivada del segundo, y suma. Usada al revés, pliega una suma de esa forma en la derivada de un producto."
+    },
+    "Rng.D_X": {
+      "about": "Regla de las derivadas: la derivada de la función X (la que devuelve x) es 1."
+    },
+    "Rng.D_X_sq": {
+      "about": "La derivada de x² es 2x. 2x se escribe X + X."
+    },
+    "Rng.D_one": {
+      "about": "La derivada de la función que siempre vale 1 es 0."
+    },
+    "Rng.D_two_mul": {
+      "about": "La derivada del doble de una función es el doble de la derivada."
+    },
+    "Rng.D_sq": {
+      "about": "Derivada de un cuadrado: al derivar p² sale 2 · p por la derivada de p. La derivada de la función de dentro viene detrás. Usada al revés, pliega esa forma en la derivada de un cuadrado."
+    },
+    "Rng.D_X_mul": {
+      "about": "La derivada de x por una función."
+    },
+    "Rng.D_of_inv": {
+      "about": "Para dos funciones cuyo producto es 1, la suma de las dos derivadas por turnos es 0. Cuando el objetivo tiene esa forma, apply lo cambia por \"¿el producto es 1?\". También puedes meter la hipótesis p * q = 1 en have para sacar la ecuación."
+    },
+    "Rng.D_sin": {
+      "about": "Regla de las derivadas: la derivada de sin es cos."
+    },
+    "Rng.D_cos": {
+      "about": "Regla de las derivadas: la derivada de cos es -sin."
+    },
+    "Rng.D_D_sin": {
+      "about": "Derivar sin dos veces da -sin."
+    },
+    "Rng.D_D_cos": {
+      "about": "Derivar cos dos veces da -cos."
+    },
+    "Rng.D_sin_sq": {
+      "about": "La derivada de sin²."
+    },
+    "Rng.D_cos_sq": {
+      "about": "La derivada de cos². Lleva un signo menos."
+    },
+    "Rng.D_exp": {
+      "about": "Regla de las derivadas: exp (la función exponencial eˣ) es su propia derivada."
     }
   }
 }

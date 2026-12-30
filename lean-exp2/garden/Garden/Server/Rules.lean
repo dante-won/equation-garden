@@ -65,6 +65,8 @@ def baseConstants : List Name := [
   ``Garden.RingData.zero, ``Garden.RingData.mul, ``Garden.RingData.one,
   -- the vectors of the linear algebra tree and its two linear maps
   ``Rng.V, ``Rng.vecModel, ``Rng.instAddV, ``Rng.instNegV, ``Rng.instSubV, ``Rng.instOfNatZeroV, ``Rng.instHMulV,
+  ``Rng.D, ``Rng.X, ``Rng.sin, ``Rng.cos, ``Rng.exp, ``Garden.RingData.D, ``Garden.RingData.X,
+  ``Garden.RingData.sin, ``Garden.RingData.cos, ``Garden.RingData.exp,
   ``Rng.vsub, ``Rng.f, ``Rng.g, ``Garden.VecData, ``Garden.VecData.carrier, ``Garden.VecData.add,
   ``Garden.VecData.neg, ``Garden.VecData.zero, ``Garden.VecData.smul, ``Garden.VecData.f, ``Garden.VecData.g,
   -- the sets of the logic tree: what `∈`, `∩`, `∪`, `\`, `⊆` and `ᶜ` are made of
@@ -275,7 +277,8 @@ partial def valueProblem (rules : Rules) (lctx : LocalContext) (stx : Syntax) : 
       | some ld => return if (← isProp ld.type) then some stx else none
       | none =>
         -- A name Lean does not know is left to Lean, which reports it as a typo.
-        return if (← resolveGlobalName n).isEmpty then none else some stx
+        -- A named function of the level (`sin` in the calculus tree) is one of its number chips.
+        return if (← resolveGlobalName n).isEmpty || rules.useNums.contains (toString n) then none else some stx
     | .node _ k args =>
       if k == numLitKind then
         match stx.isNatLit? with
