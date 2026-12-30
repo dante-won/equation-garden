@@ -1,6 +1,6 @@
 # export-content report
 
-contentVersion `e3e8f46c72a676a0`, Lean 4.33.0
+contentVersion `11b2a9e5a7f8d823`, Lean 4.33.0
 
 | stage | name | par | moves in the model proof | cards the proof uses |
 | --- | --- | --- | --- | --- |
@@ -445,6 +445,21 @@ contentVersion `e3e8f46c72a676a0`, Lean 4.33.0
 | expand.11 | 보스: 완전제곱 | 8 | 8 | add_mul, mul_add, mul_comm, add_assoc |
 | expand.c1 | 도전: 바꿔도 되는 닮은 수 | 4 | 4 | mul_mul_self |
 | expand.c2 | 도전: 차의 제곱에서 | 7 | 7 | mul_comm, add_mul_sub, sub_def, neg_zero, add_zero |
+| field.1 | 0이 아닌 수의 역수 | 4 | 4 | mul_inv, one_mul |
+| field.2 | 앞에서 곱해도 1 | 3 | 3 | mul_comm, mul_inv |
+| field.3 | 연습: 곱했다가 되돌리기 | 5 | 5 | mul_assoc, inv_mul, one_mul |
+| field.4 | 0이 아니면 지울 수 있다 | 9 | 9 | one_mul, inv_mul, mul_assoc |
+| field.5 | 0과 1은 다르다 | 5 | 5 | zero_ne_one, zero_mul |
+| field.6 | 역수는 0이 아니다 | 3 | 3 | ne_zero_of_mul_eq_one, inv_mul |
+| field.7 | 역수의 역수 | 5 | 5 | inv_unique, mul_inv, inv_ne_zero, inv_mul |
+| field.8 | 0이 아닌 수를 곱해 0이면 | 3 | 3 | mul_left_cancel, mul_zero |
+| field.9 | 하나가 0이면 곱도 0 | 7 | 7 | zero_mul, mul_zero |
+| field.10 | 0이거나 아니거나 | 9 | 9 | eq_zero_or_ne, mul_zero, mul_inv, one_mul |
+| field.11 | 한쪽을 고른다 | 3 | 3 | eq_zero_of_mul_eq_zero |
+| field.12 | 보스: 곱이 0이면 | 7 | 7 | eq_zero_or_ne, eq_zero_of_mul_eq_zero |
+| field.c1 | 도전: 0이 아닌 둘의 곱 | 4 | 4 | eq_zero_of_mul_eq_zero |
+| field.c2 | 도전: 제곱해도 그대로인 수 | 8 | 8 | eq_zero_or_ne, mul_left_cancel, mul_one |
+| field.c3 | 도전: 제곱해서 1인 수 | 13 | 13 | mul_eq_zero, sub_self, mul_one, add_mul_sub, eq_neg_of_add_eq_zero, add_comm, eq_of_sub_eq_zero |
 | and.1 | 둘 가운데 왼쪽 | 2 | 2 |  |
 | and.2 | 둘 가운데 오른쪽 | 2 | 2 |  |
 | and.3 | 둘을 묶기 | 3 | 3 |  |
@@ -522,6 +537,207 @@ contentVersion `e3e8f46c72a676a0`, Lean 4.33.0
 | em.10 | 보스: 드모르간 | 12 | 12 | not_and_split |
 | em.c1 | 도전: 돌아오는 화살표 | 7 | 7 | em |
 | em.c2 | 도전: 어느 한쪽은 간다 | 9 | 9 | em |
+| fn.1 | 같은 것을 넣으면 | 2 | 2 |  |
+| fn.2 | 이어서 보내기 | 2 | 2 |  |
+| fn.3 | 단사 | 2 | 2 |  |
+| fn.inj2 | 연습: 두 겹 벗기기 | 3 | 3 |  |
+| fn.4 | 다른 둘은 다른 곳으로 | 4 | 4 |  |
+| fn.5 | 단사를 목표에 쓰기 | 4 | 4 |  |
+| fn.6 | 되돌리는 함수 | 3 | 3 |  |
+| fn.7 | 되돌릴 수 있으면 단사 | 5 | 5 |  |
+| fn.8 | f의 값으로 나오는 원소 | 2 | 2 |  |
+| fn.use2 | 연습: 이어서 보낸 값 | 3 | 3 |  |
+| fn.9 | 전사 | 5 | 5 |  |
+| fn.obtain2 | 연습: 두 번 거슬러 오르기 | 7 | 7 |  |
+| fn.10 | 오른쪽에서 되돌리면 전사 | 4 | 4 |  |
+| fn.11 | 단사와 단사를 이으면 | 6 | 6 |  |
+| fn.12 | 전사와 전사를 이으면 | 8 | 8 |  |
+| fn.13 | 이은 것이 단사이면 | 6 | 6 |  |
+| fn.14 | 이은 것이 전사이면 | 5 | 5 |  |
+| fn.15 | 두 번 해도 그대로 | 4 | 4 |  |
+| fn.16 | 보스: 짝이 있는 함수 | 13 | 13 |  |
+| fn.c1 | 도전: 한쪽 짝이면 양쪽 짝 | 4 | 4 |  |
+| fn.c2 | 도전: 두 번 해도 그대로인 전사 | 6 | 6 |  |
+| fn.c3 | 도전: 앞이 전사이면 뒤가 단사 | 14 | 14 |  |
+| fn.c4 | 도전: 칸토어의 대각선 | 14 | 14 |  |
+| prime.1 | 소수라는 것 | 2 | 2 |  |
+| prime.2 | 소수의 약수 | 3 | 3 |  |
+| prime.3 | 1은 소수가 아니다 | 4 | 4 | not_succ_le, two_eq_succ_one |
+| prime.4 | 연습: 0도 소수가 아니다 | 5 | 5 | succ_ne_zero, two_eq_succ_one, le_zero |
+| prime.5 | 2는 1이 아니다 | 5 | 5 | succ_ne_zero, succ_inj, one_eq_succ_zero, two_eq_succ_one |
+| prime.6 | 0은 0만 나눈다 | 4 | 4 | eq_symm, zero_mul |
+| prime.7 | 약수는 더 크지 않다 | 11 | 11 | eq_symm, mul_zero, mul_succ, add_comm, le_add_right |
+| prime.8 | 2 이하의 수는 셋뿐 | 17 | 17 | le_succ_split, two_eq_succ_one, one_eq_succ_zero, le_zero |
+| prime.9 | 2의 약수 | 13 | 13 | le_of_dvd, le_two, succ_ne_zero, two_eq_succ_one, eq_zero_of_zero_dvd |
+| prime.10 | 2는 소수다 | 6 | 6 | le_refl, dvd_two |
+| prime.11 | 연습: 소수임을 보이려면 | 3 | 3 |  |
+| prime.12 | 1의 약수는 1뿐 | 16 | 16 | le_of_dvd, le_succ_split, one_eq_succ_zero, succ_ne_zero, eq_zero_of_zero_dvd, le_zero |
+| prime.13 | 연습: 이웃한 두 수의 공약수는 1 | 3 | 3 | dvd_one, dvd_one_of_dvd_succ |
+| prime.14 | 연습: 소수는 이웃한 두 수를 함께 나누지 못한다 | 4 | 4 | not_prime_one, coprime_succ |
+| prime.15 | 짝수인 소수는 2뿐 | 6 | 6 | dvd_prime, two_ne_one, eq_symm |
+| prime.16 | 연습: 소수가 소수를 나누면 | 6 | 6 | dvd_prime, not_prime_one |
+| prime.17 | 보스: 곱은 소수가 아니다 | 19 | 19 | dvd_prime, dvd_mul_right, not_succ_le, two_eq_succ_one, mul_two, mul_le_mul_left, succ_ne_zero, le_zero, eq_zero_of_add_eq_zero, add_right_eq_self, add_assoc |
+| prime.c1 | 도전: 서로 나누는 두 수 | 16 | 16 | le_of_dvd, le_antisymm, eq_zero_of_zero_dvd |
+| prime.c2 | 도전: 2보다 큰 소수는 홀수 | 8 | 8 | even_or_succ_even, not_succ_le, three_eq_succ_two, even_prime |
+| prime.c3 | 도전: 이웃한 소수는 2와 3뿐 | 10 | 10 | even_or_succ_even, even_prime, not_prime_one, succ_inj, two_eq_succ_one |
+| prime.c4 | 도전: 3은 소수다 | 32 | 32 | three_eq_succ_two, le_succ_self, le_of_dvd, le_succ_split, le_two, succ_ne_zero, eq_zero_of_zero_dvd, not_even_and_odd, mul_one, dvd_mul_right |
+| factor.1 | 계승 | 5 | 5 | one_eq_succ_zero, fact_succ, fact_zero, mul_one |
+| factor.2 | 연습: 2의 계승 | 5 | 5 | two_eq_succ_one, fact_succ, fact_one, mul_one |
+| factor.3 | 연습: 계승은 그 수의 배수 | 2 | 2 | fact_succ, dvd_mul_right |
+| factor.4 | 계승은 1 이상 | 10 | 10 | fact_zero, le_refl, fact_succ, succ_mul, add_comm, add_assoc, le_add_right |
+| factor.5 | 연습: 계승은 0이 아니다 | 6 | 6 | succ_ne_zero, one_eq_succ_zero, le_zero, fact_pos |
+| factor.6 | 연습: 계승은 그 수 이상 | 6 | 6 | zero_le, fact_succ, le_mul_of_one_le, fact_pos |
+| factor.7 | n 이하의 수는 n!을 나눈다 | 23 | 23 | succ_ne_zero, one_eq_succ_zero, le_zero, le_succ_split, fact_succ, dvd_mul_of_dvd_right, dvd_mul_right |
+| factor.8 | 연습: 2 이상이면 계승은 짝수 | 4 | 4 | dvd_fact, two_eq_succ_one, one_le_succ |
+| factor.9 | 소수이거나, 더 작은 약수가 있거나 | 5 | 5 | prime_or_composite |
+| factor.10 | 소수는 스스로가 소인수 | 6 | 6 | mul_one |
+| factor.11 | 연습: 짝수의 소인수 | 4 | 4 | prime_two, dvd_mul_right |
+| factor.12 | 약수의 소인수는 내 소인수 | 7 | 7 | dvd_trans |
+| factor.13 | 보스: 2 이상인 수에는 소인수가 있다 | 28 | 28 | succ_ne_zero, le_zero, le_succ_split, prime_or_composite, prime_factor_self, prime_factor_of_dvd, succ_inj |
+| factor.c1 | 도전: 넓힌 문장에서 원래 문장으로 | 3 | 3 | exists_prime_factor_lt, le_refl |
+| factor.c2 | 도전: n 이하의 소수는 n! + 1을 나누지 못한다 | 9 | 9 | not_prime_one, coprime_succ, dvd_fact, le_trans, two_eq_succ_one, one_le_succ, two_le_of_prime |
+| factor.c3 | 도전: 소수는 끝없이 많다 | 22 | 22 | exists_prime_factor_lt, le_refl, two_eq_succ_one, succ_le_succ, fact_pos, le_or_lt, not_prime_one, coprime_succ, dvd_fact, le_trans, one_le_succ, two_le_of_prime |
+| vec.1 | 0을 앞에 더해도 | 3 | 3 | vadd_comm, vadd_zero |
+| vec.2 | 연습: 괄호와 순서 | 4 | 4 | vadd_assoc, vadd_comm |
+| vec.3 | 자기를 빼면 | 3 | 3 | vsub_def, vadd_neg |
+| vec.4 | 두 배 | 3 | 3 | add_smul, one_smul |
+| vec.5 | 0배는 영벡터 | 4 | 4 | eq_zero_of_vadd_self, add_smul, add_zero |
+| vec.6 | 영벡터를 늘여도 | 4 | 4 | eq_zero_of_vadd_self, smul_add, vadd_zero |
+| vec.7 | 반대수를 곱하면 | 5 | 5 | eq_vneg_of_vadd_eq_zero, add_smul, add_neg, zero_smul |
+| vec.8 | -1배는 반대 벡터 | 3 | 3 | neg_smul, one_smul |
+| vec.9 | 반대 벡터를 늘이면 | 5 | 5 | eq_vneg_of_vadd_eq_zero, smul_add, vadd_neg, smul_zero |
+| vec.10 | 연습: 부호 옮기기 | 3 | 3 | smul_neg, neg_smul |
+| vec.11 | 늘이는 순서 | 4 | 4 | mul_smul, mul_comm |
+| vec.12 | 연습: 곱을 풀어 늘이기 | 3 | 3 | mul_comm, mul_smul |
+| vec.13 | 뺀 것을 늘이면 | 5 | 5 | vsub_def, smul_add, smul_neg |
+| vec.14 | 뺀 수로 늘이면 | 5 | 5 | sub_def, add_smul, neg_smul, vsub_def |
+| vec.15 | 차가 0배면 같은 배 | 3 | 3 | eq_of_vsub_eq_zero, sub_smul |
+| vec.16 | 연습: 같은 배면 차는 0배 | 4 | 4 | sub_smul, vsub_self |
+| vec.17 | 보스: 합의 반대 벡터 | 5 | 5 | neg_one_smul, smul_add |
+| vec.c1 | 도전: 두 배가 같으면 | 6 | 6 | smul_sub, two_smul, vsub_self |
+| vec.c2 | 도전: 반대의 반대 | 5 | 5 | neg_one_smul, neg_smul, neg_neg, one_smul |
+| vec.c3 | 도전: 두 배도 세 배도 영벡터면 | 5 | 5 | one_smul, zero_vadd, add_smul |
+| vec.c4 | 도전: 되돌릴 수 있는 배 | 7 | 7 | one_smul, mul_comm, mul_smul, smul_zero |
+| linmap.1 | 더한 것을 보내면 | 3 | 3 | f_add |
+| linmap.2 | 영벡터는 영벡터로 | 4 | 4 | eq_zero_of_vadd_self, f_add, vadd_zero |
+| linmap.3 | 반대 벡터는 반대 벡터로 | 5 | 5 | eq_vneg_of_vadd_eq_zero, f_add, vadd_neg, f_zero |
+| linmap.4 | 늘인 것을 보내면 | 4 | 4 | f_add, f_smul |
+| linmap.5 | 뺀 것을 보내면 | 5 | 5 | vsub_def, f_add, f_neg |
+| linmap.6 | 영벡터로 가는 벡터 | 5 | 5 | f_add, vadd_zero |
+| linmap.7 | 연습: 늘여도 영벡터로 | 4 | 4 | f_smul, smul_zero |
+| linmap.8 | 같은 곳으로 가는 둘의 차 | 4 | 4 | f_sub, vsub_self |
+| linmap.9 | 연습: 차가 영벡터로 가면 | 3 | 3 | eq_of_vsub_eq_zero, f_sub |
+| linmap.10 | 영벡터로 가는 것이 영벡터뿐이면 | 4 | 4 | eq_of_vsub_eq_zero, f_sub_eq_zero |
+| linmap.11 | 연습: 거꾸로 | 3 | 3 | f_zero |
+| linmap.12 | 둘째 사상 g | 4 | 4 | eq_zero_of_vadd_self, g_add, vadd_zero |
+| linmap.13 | 이어 보내기 | 3 | 3 | f_add, g_add |
+| linmap.14 | 연습: 이어 보내도 영벡터로 | 3 | 3 | g_zero |
+| linmap.15 | 늘어나기만 하는 벡터 | 5 | 5 | f_add, smul_add |
+| linmap.16 | 연습: 두 번 보내면 | 5 | 5 | f_smul, mul_smul |
+| linmap.17 | 늘어나는 배가 둘이면 | 5 | 5 | sub_smul, vsub_self |
+| linmap.18 | 두 번 해도 같은 사상 | 4 | 4 | f_sub, vsub_self |
+| linmap.19 | 보스: 두 번 하면 사라지는 사상 | 8 | 8 | f_add, vadd_zero, vsub_def, vadd_assoc, vadd_neg |
+| linmap.c1 | 도전: 두 번 하면 제자리 | 4 | 4 | f_add, vadd_comm |
+| linmap.c2 | 도전: 바꿔도 되는 두 사상 | 4 | 4 | g_smul |
+| linmap.c3 | 도전: 되돌리는 사상이 있으면 | 5 | 5 |  |
+| linmap.c4 | 도전: 배가 다르면 함께 늘어나는 벡터는 영벡터뿐 | 9 | 9 | one_smul, mul_smul, sub_smul, vsub_self, smul_zero |
+| deriv.1 | 더한 것을 미분하면 | 3 | 3 | D_add |
+| deriv.2 | 0의 미분 | 4 | 4 | eq_zero_of_add_self, D_add, add_zero |
+| deriv.3 | 반대수의 미분 | 5 | 5 | eq_neg_of_add_eq_zero, D_add, add_neg, D_zero |
+| deriv.4 | 뺀 것을 미분하면 | 5 | 5 | sub_def, D_add, D_neg |
+| deriv.5 | x²의 미분 | 5 | 5 | D_mul, D_X, one_mul, mul_one |
+| deriv.6 | 연습: x² + x의 미분 | 4 | 4 | D_add, D_X_sq, D_X |
+| deriv.7 | 1의 미분 | 6 | 6 | eq_zero_of_add_self, mul_one, D_mul, one_mul |
+| deriv.8 | 연습: 상수를 곱한 함수 | 5 | 5 | D_mul, zero_mul, zero_add |
+| deriv.9 | 두 배의 미분 | 7 | 7 | D_mul, D_add, D_one, add_zero, zero_mul, zero_add |
+| deriv.10 | 제곱의 미분 | 5 | 5 | D_mul, mul_comm, add_mul, one_mul |
+| deriv.11 | 연습: x를 곱한 함수 | 4 | 4 | D_mul, D_X, one_mul |
+| deriv.12 | 미분하고 곱하기, 곱하고 미분하기 | 3 | 3 | D_X_mul, add_sub_cancel |
+| deriv.13 | 셋의 곱 | 4 | 4 | D_mul, add_mul |
+| deriv.14 | x³의 미분 | 9 | 9 | D_mul, D_X_sq, D_X, mul_one, add_mul, one_mul |
+| deriv.15 | 곱해서 1이 되는 두 함수 | 4 | 4 | D_mul, D_one |
+| deriv.16 | 연습: 역수의 미분 | 4 | 4 | eq_neg_of_add_eq_zero, add_comm, D_of_inv |
+| deriv.17 | 보스: 두 번 미분한 곱 | 10 | 10 | D_mul, D_add, add_mul, one_mul, add_assoc |
+| deriv.c1 | 도전: 상수끼리 곱하면 | 7 | 7 | D_mul, zero_mul, mul_zero, add_zero |
+| deriv.c2 | 도전: 부분적분 | 6 | 6 | D_sub, D_mul, add_comm, add_sub_cancel |
+| deriv.c3 | 도전: 제곱해서 x가 되는 함수 | 4 | 4 | D_sq, D_X |
+| deriv.c4 | 도전: 세제곱의 미분 | 9 | 9 | D_mul, D_sq, add_mul, one_mul, mul_assoc, mul_comm |
+| wave.1 | 사인과 코사인 | 5 | 5 | D_add, D_sin, D_cos, sub_def |
+| wave.2 | 두 번 미분한 사인 | 3 | 3 | D_sin, D_cos |
+| wave.3 | 연습: 두 번 미분한 코사인 | 4 | 4 | D_cos, D_neg, D_sin |
+| wave.4 | 사인 곱하기 코사인 | 6 | 6 | D_mul, D_sin, D_cos, mul_neg, sub_def |
+| wave.5 | 사인의 제곱 | 3 | 3 | D_sq, D_sin |
+| wave.6 | 연습: 코사인의 제곱 | 5 | 5 | D_sq, D_cos, mul_neg |
+| wave.7 | sin² + cos²은 변하지 않는다 | 6 | 6 | D_add, D_sin_sq, D_cos_sq, mul_comm, add_neg |
+| wave.8 | 지수함수 | 3 | 3 | D_sq, D_exp |
+| wave.9 | x 곱하기 지수함수 | 5 | 5 | D_mul, D_X, D_exp, add_mul |
+| wave.10 | 연습: 지수함수 곱하기 사인 | 5 | 5 | D_mul, D_exp, D_sin, mul_add |
+| wave.11 | 미분해도 그대로인 함수들 | 4 | 4 | D_add |
+| wave.12 | 연습: 풀이의 상수배 | 6 | 6 | D_mul, zero_mul, zero_add |
+| wave.13 | 자라는 함수 곱하기 줄어드는 함수 | 6 | 6 | D_mul, mul_neg, add_neg |
+| wave.14 | 사인과 코사인을 닮은 짝 | 10 | 10 | D_add, D_sq, mul_neg, mul_comm, add_neg |
+| wave.15 | 연습: 줄어드는 함수를 두 번 미분하면 | 5 | 5 | D_neg, neg_neg |
+| wave.16 | 흔들림의 식 | 6 | 6 | D_add, neg_add_distrib |
+| wave.17 | 보스: 두 물결이 지키는 것 | 10 | 10 | D_sub, D_mul, mul_neg, neg_mul, add_comm, sub_self |
+| wave.c1 | 도전: x sin x + cos x | 7 | 7 | D_add, D_X_mul, D_sin, D_cos, add_comm, neg_add_cancel_left |
+| wave.c2 | 도전: x eˣ의 적분 | 6 | 6 | D_sub, D_X_mul, D_exp, add_comm, add_sub_cancel |
+| wave.c3 | 도전: 서로가 되는 짝 | 8 | 8 | D_sub, D_sq, mul_comm, sub_self |
+| wave.c4 | 도전: 지수함수의 역수 | 12 | 12 | one_mul, mul_comm, mul_assoc, eq_neg_of_add_eq_zero, D_exp, D_of_inv, mul_neg, mul_one |
+| chance.1 | 겹치지 않는 두 사건 | 3 | 3 | add_comm, P_add |
+| chance.2 | 연습: 세 사건 | 5 | 5 | P_add |
+| chance.3 | 일어나거나 일어나지 않거나 | 6 | 6 | P_univ, union_compl, P_add, inter_compl |
+| chance.4 | 여사건의 확률 | 4 | 4 | P_compl_add, add_comm, add_sub_cancel |
+| chance.5 | 연습: 반드시 일어나는 사건의 반대 | 4 | 4 | P_compl, sub_self |
+| chance.6 | 일어날 수 없는 사건 | 6 | 6 | add_left_cancel, add_zero, compl_univ, P_univ, P_compl_add |
+| chance.7 | 0을 빼면 | 4 | 4 | sub_def, neg_zero, add_zero |
+| chance.8 | 사건을 둘로 쪼개기 | 5 | 5 | split, P_add, split_disj |
+| chance.9 | 연습: A이고 B가 아닐 확률 | 5 | 5 | P_split, add_comm, add_sub_cancel |
+| chance.10 | 연습: 겹치지 않으면 | 5 | 5 | P_inter_compl, P_empty, sub_zero |
+| chance.11 | 합친 사건을 쪼개기 | 4 | 4 | union_rest, P_add, rest_disj |
+| chance.12 | 연습: 더할 것이 없으면 | 5 | 5 | P_union_rest, P_empty, add_zero |
+| chance.13 | 아닌 것의 아닌 것 | 7 | 7 | P_compl, sub_def, neg_sub, add_comm, sub_add_cancel |
+| chance.14 | 보스: 합친 것과 겹친 것 | 7 | 7 | P_union_rest, P_split, inter_comm, add_assoc, add_comm |
+| chance.c1 | 도전: 빼기로 적은 꼴 | 3 | 3 | P_union_add_inter, add_sub_cancel |
+| chance.c2 | 도전: 겹친 것이 A 전체이면 | 5 | 5 | add_right_cancel, add_comm, P_union_add_inter |
+| chance.c3 | 도전: 세 조각 | 6 | 6 | P_union_rest, P_split, add_comm, add_assoc |
+| chance.c4 | 도전: 둘 다 반드시 일어나면 | 6 | 6 | add_left_cancel, P_union_add_inter |
+| cond.1 | 조건이 붙은 확률 | 3 | 3 | mul_rule, inter_comm |
+| cond.2 | 조건이 없는 것과 같은 조건 | 5 | 5 | inter_univ, mul_one, P_univ, mul_rule |
+| cond.3 | 연습: 자기 자신이 조건이면 | 3 | 3 | mul_rule, inter_self |
+| cond.4 | 조건을 뒤집기 | 4 | 4 | mul_rule, inter_comm |
+| cond.5 | 연습: 함께 일어날 수 없으면 | 4 | 4 | mul_rule, P_empty |
+| cond.6 | 경우를 나눠 더하기 | 4 | 4 | mul_rule, P_split |
+| cond.7 | 연습: 세 사건을 차례로 | 3 | 3 | mul_rule |
+| cond.8 | 베이즈 정리의 온전한 꼴 | 3 | 3 | P_total, bayes |
+| cond.9 | 서로 상관없는 사건 | 2 | 2 | mul_rule |
+| cond.10 | 독립은 서로의 일 | 3 | 3 | inter_comm, mul_comm |
+| cond.11 | 연습: 겹치지 않는데 독립이면 | 4 | 4 | P_empty |
+| cond.12 | 독립이면 여사건과도 독립 | 6 | 6 | P_inter_compl, P_compl, mul_sub, mul_one |
+| cond.13 | 연습: 반드시 일어나는 사건 | 4 | 4 | inter_univ, P_univ, mul_one |
+| cond.14 | 보스: 둘 다 일어나지 않는 것 | 7 | 7 | inter_comm, mul_comm, indep_compl |
+| cond.c1 | 도전: 조건이 붙어도 확률이다 | 6 | 6 | mul_rule, inter_comm, P_split |
+| cond.c2 | 도전: 자기 자신과 독립인 사건 | 6 | 6 | mul_sub, mul_one, inter_self, sub_self |
+| cond.c3 | 도전: 어느 쪽이든 같은 확률이면 | 8 | 8 | P_total, mul_add, P_compl_add, mul_one |
+| expect.1 | 더한 것의 기댓값 | 3 | 3 | E_add |
+| expect.2 | 0의 기댓값 | 4 | 4 | eq_zero_of_add_self, E_add, add_zero |
+| expect.3 | 부호를 바꾼 것의 기댓값 | 5 | 5 | eq_neg_of_add_eq_zero, E_add, add_neg, E_zero |
+| expect.4 | 뺀 것의 기댓값 | 5 | 5 | sub_def, E_add, E_neg |
+| expect.5 | 연습: 1을 뺀 것 | 3 | 3 | E_sub, E_one |
+| expect.6 | 기댓값의 기댓값 | 5 | 5 | mul_one, E_E_mul, E_one |
+| expect.7 | 연습: 평균을 뺀 것 | 4 | 4 | E_sub, E_E, sub_self |
+| expect.8 | 정해진 수를 곱하면 | 3 | 3 | E_E_mul |
+| expect.9 | 연습: 뒤에 곱해진 기댓값 | 4 | 4 | mul_comm, E_E_mul |
+| expect.10 | 분산 | 5 | 5 | var_def, E_E_mul, sub_self |
+| expect.11 | 분산을 보는 다른 눈 | 5 | 5 | var_def, sub_mul, E_sub, E_E_mul |
+| expect.12 | 공분산 | 3 | 3 | cov_def, var_def |
+| expect.13 | 연습: 순서를 바꿔도 | 5 | 5 | cov_def, mul_comm |
+| expect.14 | 연습: 독립이면 | 4 | 4 | cov_def, sub_self |
+| expect.15 | 연습: 상수와의 공분산 | 5 | 5 | cov_def, E_mul_E, E_E, sub_self |
+| expect.16 | 보스: 평균에서 벗어난 것끼리 | 11 | 11 | mul_sub, E_sub, E_mul_E, E_center, zero_mul, sub_zero, sub_mul, E_E_mul, cov_def |
+| expect.c1 | 도전: 분산의 뜻 | 3 | 3 | cov_self, cov_center |
+| expect.c2 | 도전: 평균이 0이면 | 5 | 5 | var_def, mul_zero, sub_zero |
+| expect.c3 | 도전: 0 아니면 1인 확률변수 | 5 | 5 | var_def, mul_sub, mul_one |
+| expect.c4 | 도전: 상수배의 분산 | 12 | 12 | var_def, mul_mul_self, mul_assoc, E_E_mul, mul_sub |
 
 Game `rfl` guards (each must fail):
 

@@ -8,6 +8,18 @@
     },
     "logic": {
       "name": "論理"
+    },
+    "prime": {
+      "name": "素数"
+    },
+    "linear": {
+      "name": "線形代数"
+    },
+    "calculus": {
+      "name": "微積分"
+    },
+    "prob": {
+      "name": "確率"
     }
   },
   "worlds": {
@@ -71,6 +83,9 @@
     "expand": {
       "name": "展開とまとめ"
     },
+    "field": {
+      "name": "体"
+    },
     "and": {
       "name": "かつ"
     },
@@ -88,6 +103,36 @@
     },
     "np1": {
       "name": "自然数+"
+    },
+    "fn": {
+      "name": "関数"
+    },
+    "prime": {
+      "name": "約数と素数"
+    },
+    "factor": {
+      "name": "素因数と階乗"
+    },
+    "vec": {
+      "name": "ベクトル"
+    },
+    "linmap": {
+      "name": "線形写像"
+    },
+    "deriv": {
+      "name": "微分"
+    },
+    "wave": {
+      "name": "指数関数と三角関数"
+    },
+    "chance": {
+      "name": "事象と確率"
+    },
+    "cond": {
+      "name": "条件付き確率"
+    },
+    "expect": {
+      "name": "期待値"
     }
   },
   "stages": {
@@ -2863,6 +2908,141 @@
         "rw [mul_comm (a - b) (a + b)], rw [add_mul_sub], rw [h], rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
       ]
     },
+    "field.1": {
+      "name": "0 でない数の逆数",
+      "teaches": "逆数 a⁻¹ とルールカード mul_inv: 仮定 a ≠ 0 に当てると a * a⁻¹ = 1 が出てくる",
+      "hints": [
+        "この数に逆数（⁻¹）ができました。掛けて 1 になる相手です。ただし 0 にはそういう相手がいないので、ルールカード mul_inv は「a は 0 でない」という仮定を受け取ったときだけ等式をくれます。仮定 h がちょうどそれです。",
+        "apply に mul_inv を置いて h に当てると、h が a * a⁻¹ = 1 に変わります。その h でゴールの a * a⁻¹ を 1 に変えて、one_mul で 1 を消せば大丈夫です。",
+        "apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.2": {
+      "name": "前から掛けても 1",
+      "teaches": "逆数を前に掛けても 1。まずゴールをカードがくれる形にひっくり返す",
+      "hints": [
+        "逆数が前にあっても積は 1 です。この数は掛ける順番を入れ替えられるので、ゴールをひっくり返せば mul_inv がくれる形になります。",
+        "mul_comm でゴールを a * a⁻¹ = 1 にひっくり返して、mul_inv を h に当てると、h がちょうどその等式になります。そのまま出してください。",
+        "rw [mul_comm], apply mul_inv at h, exact h"
+      ]
+    },
+    "field.3": {
+      "name": "練習: 掛けてから戻す",
+      "teaches": "0 でない数は、掛けたものを逆数で元に戻せる",
+      "hints": [
+        "a を掛けてから a の逆数を掛けると、元に戻ります。割り算がしているのはこのことです。逆数と a が出会うように、かっこを移してみてください。",
+        "前の番のカード inv_mul を h に当てると、h が a⁻¹ * a = 1 になります。mul_assoc を逆向きに使って a⁻¹ * a * b にまとめ、h で 1 に変えてから one_mul で消せば大丈夫です。",
+        "apply inv_mul at h, rw [← mul_assoc], rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.4": {
+      "name": "0 でなければ消せる",
+      "teaches": "積の消しゴム: 両辺に掛かっている数が 0 でなければ消せる",
+      "hints": [
+        "両辺に同じ数 a が掛かっています。a が 0 でなければ消せます。0 だと消せません（0 * 1 = 0 * 2 ですが、1 と 2 は違います）。b を 1 * b と書いて、その 1 を a⁻¹ * a に変えると、仮定 h が入る場所ができます。",
+        "inv_mul を ha に当てると、ha が a⁻¹ * a = 1 になります。one_mul を逆向きに使ってゴールの b を 1 * b に変えて（数の枠に b を入れます）、ha を逆向きに使って 1 を a⁻¹ * a に変えてください。かっこを後ろへ移すと a⁻¹ * (a * b) になり、h で a * b を a * c に変えられます。かっこを戻して ha と one_mul で消すと、c が残ります。",
+        "apply inv_mul at ha, rw [← one_mul b], rw [← ha], rw [mul_assoc], rw [h], rw [← mul_assoc], rw [ha], rw [one_mul], rfl"
+      ]
+    },
+    "field.5": {
+      "name": "0 と 1 は違う",
+      "teaches": "ルールカード zero_ne_one。ゴールの ≠ は intro で受け取り、0 = 1 が出たら矛盾",
+      "hints": [
+        "ルールカードがもう一枚来ました。体では 0 と 1 は違う数です（zero_ne_one）。これで「逆数のある数は 0 でない」が示せます。ゴールの ≠ は矢印です。a が 0 だとして、矛盾を導けば大丈夫です。",
+        "intro で h2: a = 0 を受け取ると、ゴールは False です。h2 で h の a を 0 に変えて zero_mul で縮めると、h は 0 = 1 になります。zero_ne_one を h に当てると False になります。",
+        "intro, rw [h2] at h, rw [zero_mul] at h, apply zero_ne_one at h, exact h"
+      ]
+    },
+    "field.6": {
+      "name": "逆数は 0 でない",
+      "teaches": "0 でない数の逆数も 0 でない。仮定をカードで二回変える",
+      "hints": [
+        "a が 0 でなければ、その逆数も 0 ではありません。逆数には、掛けて 1 になる相手（a）がいるからです。前の番のカードがそれを言ってくれます。",
+        "inv_mul を h に当てると、h が a⁻¹ * a = 1 になります。そこに ne_zero_of_mul_eq_one を当てると、h が a⁻¹ ≠ 0 になります。",
+        "apply inv_mul at h, apply ne_zero_of_mul_eq_one at h, exact h"
+      ]
+    },
+    "field.7": {
+      "name": "逆数の逆数",
+      "teaches": "0 でない数は二回ひっくり返すと元に戻る。a⁻¹⁻¹ も a も a⁻¹ の逆数で、逆数はひとつだけ",
+      "hints": [
+        "逆数の逆数は元の数です。a⁻¹ に掛けて 1 になる数が二つ見つかります。一つは a⁻¹⁻¹、もう一つは a です。「展開とまとめ」の 4 番で、逆数はひとつだけだと示しました。仮定 h は二回使うので、一回は have で取り出して使ってください。have に入れた仮定はなくなりません。",
+        "have に inv_mul を置いて h を入れると、h2: a⁻¹ * a = 1 ができて、h はそのまま残ります。残った h に inv_ne_zero を当てると a⁻¹ ≠ 0 になり、そこに mul_inv を当てると a⁻¹ * a⁻¹⁻¹ = 1 になります。have に inv_unique を置いて h と h2 を順に入れると、a⁻¹⁻¹ = a が出てきます。",
+        "have h2 := inv_mul h, apply inv_ne_zero at h, apply mul_inv at h, have h3 := inv_unique h h2, exact h3"
+      ]
+    },
+    "field.8": {
+      "name": "0 でない数を掛けて 0 なら",
+      "teaches": "0 を a * 0 と書くと、消しゴムが受け取る形になる",
+      "hints": [
+        "0 でない a に b を掛けたら 0 でした。それなら b が 0 です。4 番の消しゴム mul_left_cancel は、両辺が a で始まっていないと使えません。仮定の 0 を、a を掛けた形で書いてみてください。",
+        "mul_zero を逆向きに使って、h の 0 を a * 0 に変えてください（数の枠に a を入れます）。h が a * b = a * 0 になったら、have に mul_left_cancel を置いて ha と h を入れると b = 0 が出てきます。",
+        "rw [← mul_zero a] at h, have h2 := mul_left_cancel ha h, exact h2"
+      ]
+    },
+    "field.9": {
+      "name": "一方が 0 なら積も 0",
+      "teaches": "「または」の仮定は cases で分けて、分岐ごとに証明する",
+      "hints": [
+        "仮定 h は「a が 0 であるか、b が 0 である」です。どちらなのかは分かりません。だから二つの場合を別々に証明します。cases が仮定を分けて、ゴールを二つにしてくれます。",
+        "cases で h を分けると、一つ目の分岐の h は a = 0、二つ目の分岐の h は b = 0 です。分岐ごとに h でゴールの文字を 0 に変えて、一つ目は zero_mul、二つ目は mul_zero で仕上げれば大丈夫です。",
+        "cases h, rw [h], rw [zero_mul], rfl, rw [h], rw [mul_zero], rfl"
+      ]
+    },
+    "field.10": {
+      "name": "0 か、0 でないか",
+      "teaches": "ルールカード eq_zero_or_ne: どんな数も 0 か 0 でないかのどちらか。have で取り出して cases で分ける",
+      "hints": [
+        "今度は a が 0 かどうかの仮定がありません。それでもこの等式はどちらの場合も成り立ちます。最後のルールカード eq_zero_or_ne が「a は 0 であるか、0 でないか」をくれます。取り出して、二つの場合に分けてください。",
+        "have に eq_zero_or_ne を置いて、数の枠に a を入れると h: a = 0 ∨ a ≠ 0 ができます。cases で分けてください。一つ目の分岐では h で a を全部 0 に変えれば、mul_zero で終わります。二つ目の分岐では mul_inv を h に当てて、1 番と同じように解けば大丈夫です。",
+        "have h := eq_zero_or_ne a, cases h, rw [h], rw [mul_zero], rfl, apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.11": {
+      "name": "片方を選ぶ",
+      "teaches": "「または」のゴールは、left か right で示す側を選ぶ",
+      "hints": [
+        "ゴールは「a が 0 であるか、b が 0 である」です。どちらか一方を示せば十分です。a は 0 でないと言われているので、示せる側は決まっています。",
+        "right で右側の b = 0 を選んでください。have に 8 番のカード eq_zero_of_mul_eq_zero を置いて ha と h を入れると、b = 0 が出てきます。",
+        "right, have h2 := eq_zero_of_mul_eq_zero ha h, exact h2"
+      ]
+    },
+    "field.12": {
+      "name": "ボス: 積が 0 なら",
+      "teaches": "体では、積が 0 ならどちらか一方が 0",
+      "hints": [
+        "二つの数を掛けて 0 なら、どちらか一方は 0 です。方程式を因数分解して解けるのは、このためです。今度は a が 0 かどうか分かりません。分からないときは、場合に分ければ大丈夫です。",
+        "have に eq_zero_or_ne を置いて a を入れ、h2: a = 0 ∨ a ≠ 0 を作って cases で分けてください。一つ目の分岐は left を選べば、h2 がそのままゴールです。二つ目の分岐は right を選んで、前の番と同じように eq_zero_of_mul_eq_zero に h2 と h を入れれば大丈夫です。",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, have h3 := eq_zero_of_mul_eq_zero h2 h, exact h3"
+      ]
+    },
+    "field.c1": {
+      "name": "挑戦: 0 でない二つの積",
+      "teaches": "0 でない数どうしを掛けると 0 でない",
+      "hints": [
+        "0 でない二つの数を掛けると、0 ではありません。ボスを逆から読んだものです。ゴールの ≠ は intro で受け取れます。",
+        "intro で h: a * b = 0 を受け取り、have に eq_zero_of_mul_eq_zero を置いて ha と h を入れると、h2: b = 0 ができます。hb を h2 に当てると False です。",
+        "intro, have h2 := eq_zero_of_mul_eq_zero ha h, apply hb at h2, exact h2"
+      ]
+    },
+    "field.c2": {
+      "name": "挑戦: 二乗してもそのままの数",
+      "teaches": "体で二乗してもそのままの数は 0 と 1 だけ",
+      "hints": [
+        "環のワールドのボスでは、どの数も二乗してそのままの環を見ました。体では、そういう数は 0 と 1 の二つだけです。a が 0 でないときは、両辺から a を一つ消せます。",
+        "eq_zero_or_ne で a が 0 のときと 0 でないときに分けます。0 なら left です。そうでなければ right を選んで、mul_one を逆向きに使って h の三番目の a だけを a * 1 に変えてください。h が a * a = a * 1 になったら、mul_left_cancel に h2 と h を入れて a = 1 を出します。",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, nth_rw 3 [← mul_one a] at h, have h3 := mul_left_cancel h2 h, exact h3"
+      ]
+    },
+    "field.c3": {
+      "name": "挑戦: 二乗して 1 になる数",
+      "teaches": "体で二乗して 1 になる数は 1 と -1 だけ。因数分解して、ボスのカードで分ける",
+      "hints": [
+        "二乗して 1 になる数を探します。学校では a * a - 1 = 0 を (a + 1) * (a - 1) = 0 に因数分解して解きました。ここでも同じです。「展開とまとめ」の 7 番のカードが因数分解をしてくれて、ボスのカードが積を分けてくれます。",
+        "have に add_mul_sub を置いて a と 1 を入れると、h2: (a + 1) * (a - 1) = a * a - 1 * 1 ができます。h2 で h、mul_one、sub_self を順に使うと右辺が 0 になります。mul_eq_zero を h2 に当てて、cases で分けてください。一つ目の分岐 a + 1 = 0 では right を選び、add_comm で 1 + a = 0 にひっくり返してから、環の 6 番のカード eq_neg_of_add_eq_zero を当てます。二つ目の分岐 a - 1 = 0 では left を選んで eq_of_sub_eq_zero を当てれば大丈夫です。",
+        "have h2 := add_mul_sub a 1, rw [h] at h2, rw [mul_one] at h2, rw [sub_self] at h2, apply mul_eq_zero at h2, cases h2, right, rw [add_comm] at h2, apply eq_neg_of_add_eq_zero at h2, exact h2, left, apply eq_of_sub_eq_zero at h2, exact h2"
+      ]
+    },
     "and.1": {
       "name": "二つのうち左",
       "teaches": "命題 P, Q と「かつ」（∧）。cases は仮定を二行に分ける",
@@ -3539,7 +3719,7 @@
       ]
     },
     "set.c1": {
-      "name": "チャレンジ: 外と内を裏返す",
+      "name": "挑戦: 外と内を裏返す",
       "teaches": "A ⊆ B なら Bᶜ ⊆ Aᶜ",
       "hints": [
         "A が B の中にあれば、B の外の元は A の外にあります。元を取って、A にあるとすると話が合わないことを示してください。",
@@ -3548,7 +3728,7 @@
       ]
     },
     "set.c2": {
-      "name": "チャレンジ: 重なりが全部",
+      "name": "挑戦: 重なりが全部",
       "teaches": "A ⊆ B なら A ∩ B = A",
       "hints": [
         "A が B の中にあれば、A と B の重なる部分は A 全体です。等式を部分集合二つに分けると、片側はもうカードがありますよ。",
@@ -4752,6 +4932,1815 @@
         "have で le_total a b を取り出し、cases で分けます。それぞれの枝で obtain で c を取り出して大きい数を書き換え、use で c * c を出すと等式が残ります。mul_comm と mul_two で 2 倍を同じもの二つの和に直し、add_mul と mul_add ですべて展開してから、足す順番をそろえます。温室で先に「(a + c) * (a + c) を展開した式」を定理として作っておくと、証明がずっと短くなります。",
         "have h := le_total a b, cases h, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [mul_add], rw [mul_comm c a], rw [add_assoc], rw [add_assoc], rw [add_left_comm (a * c) (a * a + a * c) (c * c)], rfl, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [add_mul], rw [add_mul], rw [mul_comm b c], rw [add_right_comm (b * b + c * b) (c * b + c * c) (b * b)], rw [← add_assoc], rw [add_assoc], rfl"
       ]
+    },
+    "fn.1": {
+      "name": "同じものを入れると",
+      "teaches": "新しい文字 f: 元を元に送る関数。同じものを入れると同じものが出る",
+      "hints": [
+        "新しい文字 f が出てきたよ。f は関数。元 a を入れると元 f a が出てきて、これを「f が a を f a に送る」と言うんだ。f がどんな関数かは決まっていない。分かっているのは、a と b が等しいという仮定 h だけ。",
+        "h でゴールの a を b に変えると、両辺が f b でそろいますよ。",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.2": {
+      "name": "続けて送る",
+      "teaches": "関数を二つ続けて使う。g (f a) は a を f で送ってから g で送ったもの",
+      "hints": [
+        "関数がもう一つ増えたよ。g (f a) は a をまず f で送って、その結果をさらに g で送ったもの。これを f と g の合成と言うんだ。f が a と b を同じ所へ送ったなら、そこに g を続けても同じ所へ行くよね。",
+        "h でゴールの f a を f b に変えると、両辺がそろいますよ。",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.3": {
+      "name": "単射",
+      "teaches": "単射: 同じ所へ行った二つは同じ元。仮定 hf を矢印カードのように使う",
+      "hints": [
+        "仮定 hf は「f x と f y が等しければ x と y は等しい」がすべての x, y で成り立つと言っているよ。異なる二つを同じ所へ送らないという意味で、こういう関数を単射と言うんだ。hf は矢印カードのように使えるよ。",
+        "apply に hf を置いて h に当てると、h が a = b に変わります。そのまま差し出せば終わりですよ。",
+        "apply hf at h, exact h"
+      ]
+    },
+    "fn.inj2": {
+      "name": "練習: 二枚はがす",
+      "teaches": "単射の仮定を二回使う",
+      "hints": [
+        "f を二回かけたものが等しいね。単射の仮定 hf は f を一枚はがしてくれるよ。",
+        "hf を h に当てると h が f a = f b になり、もう一度当てると a = b になりますよ。",
+        "apply hf at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.4": {
+      "name": "違う二つは違う所へ",
+      "teaches": "単射を逆から読む: 違う二つは違う所へ行く",
+      "hints": [
+        "f が単射で a と b が違うなら、f a と f b も違うよ。ゴール f a ≠ f b は「f a = f b なら矛盾」という矢印だから、intro で受け取れるね。",
+        "intro で h2: f a = f b を受け取るとゴールは False です。hf を h2 に当てると a = b になり、そこに h を当てると False になりますよ。",
+        "intro, apply hf at h2, apply h at h2, exact h2"
+      ]
+    },
+    "fn.5": {
+      "name": "単射をゴールに使う",
+      "teaches": "ゴール a = b に単射の仮定を当てると、ゴールが f a = f b に変わる",
+      "hints": [
+        "今度は hf をゴールに使うよ。a = b を示すには、f が単射だから f a = f b さえ示せば十分なんだ。",
+        "apply に hf を置いてゴールに当てると、ゴールが f a = f b になります。h で f a を c に変え、h2 で f b も c に変えてそろえてくださいね。",
+        "apply hf, rw [h], rw [h2], rfl"
+      ]
+    },
+    "fn.6": {
+      "name": "元に戻す関数",
+      "teaches": "g が f を元に戻す (g (f x) = x)。仮定 hg は書き換えカードのように使う",
+      "hints": [
+        "仮定 hg は、f で送ったものを g が元の場所に戻すと言っているよ。等式で終わる仮定だから書き換えに使えるんだ。f a = b から g b = a を出してみよう。",
+        "h を逆向きに使ってゴールの b を f a に変えると g (f a) = a になります。hg で左辺を a に変えれば終わりですよ。",
+        "rw [← h], rw [hg], rfl"
+      ]
+    },
+    "fn.7": {
+      "name": "戻せるなら単射",
+      "teaches": "元に戻す関数があれば単射。have で仮定に元を入れて取り出す",
+      "hints": [
+        "g が f を元に戻すなら、f は単射だよ。f a = f b なら、両方を g で戻して a = b が出るからね。hg に a を入れた等式 g (f a) = a から始めよう。",
+        "have に hg を置いて a を入れると h2: g (f a) = a ができます。h で h2 の f a を f b に変え、hg で g (f b) を b に変えると h2 は b = a です。h2 でゴールの b を a に変えれば終わりですよ。",
+        "have h2 := hg a, rw [h] at h2, rw [hg] at h2, rw [h2], rfl"
+      ]
+    },
+    "fn.8": {
+      "name": "f の値として出る元",
+      "teaches": "新しいタクティク use: 「ある x がある」というゴールにその x を出す",
+      "hints": [
+        "ゴール ∃ x, f x = b は「f で送ると b になる x がある」という意味だよ。そんな x を自分で見つけて出せばいいんだ。新しいタクティク use がその仕事をするよ。",
+        "仮定 h が f a = b と言っています。use で a を出すとゴールが f a = b になりますよ。",
+        "use a, exact h"
+      ]
+    },
+    "fn.use2": {
+      "name": "練習: 続けて送った値",
+      "teaches": "use で出してから、残った等式をそろえる",
+      "hints": [
+        "f で送ってから g で送ると g b になる元を見つけよう。仮定 h が手がかりだよ。",
+        "use で a を出すとゴールが g (f a) = g b になります。h で f a を b に変えると両辺がそろいますよ。",
+        "use a, rw [h], rfl"
+      ]
+    },
+    "fn.9": {
+      "name": "全射",
+      "teaches": "全射: すべての元が f の値として出てくる。新しいタクティク obtain でその x を取り出す",
+      "hints": [
+        "仮定 hf は、どの y を取っても f x = y となる x があると言っているよ。すべての元が f の値として出てくるという意味で、こういう関数を全射と言うんだ。hf に b を入れると「f x = b となる x がある」が手に入り、新しいタクティク obtain がその x を取り出してくれるよ。",
+        "have に hf を置いて b を入れると h: ∃ x, f x = b ができます。obtain で h から元 c と hc: f c = b を取り出してください。use で c を出して hc で変えれば終わりですよ。",
+        "have h := hf b, obtain h, use c, rw [hc], rfl"
+      ]
+    },
+    "fn.obtain2": {
+      "name": "練習: 二回さかのぼる",
+      "teaches": "全射の仮定を二回使う。取り出した元からもう一度取り出す",
+      "hints": [
+        "f が全射なら、f を二回かけたものも全射だよ。a へ行く元を取り出して、その元へ行く元をもう一度取り出そう。",
+        "have で hf に a を入れて obtain すると c と hc: f c = a ができます。もう一度 have で hf に c を入れて obtain すると d と hd: f d = c ができます。use で d を出して hd で変え、hc を差し出せば終わりですよ。",
+        "have h := hf a, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.10": {
+      "name": "右から戻せば全射",
+      "teaches": "f (g y) = y なら f は全射。出す元は g y",
+      "hints": [
+        "今度は f が g を元に戻すよ (f (g y) = y)。それなら f は全射なんだ。ゴールが「すべての y について」で始まるから、まず intro で y を受け取って、f で送ると y になる元を見つけよう。",
+        "intro で y を受け取るとゴールは ∃ x, f x = y です。use で g y を出すとゴールが f (g y) = y になり、hg で変えれば終わりですよ。",
+        "intro, use g y, rw [hg], rfl"
+      ]
+    },
+    "fn.11": {
+      "name": "単射と単射をつなぐと",
+      "teaches": "単射どうしの合成は単射。外側の関数から順にはがす",
+      "hints": [
+        "f も g も単射なら、続けて送るものも単射だよ。ゴールの x, y と仮定を intro で受け取ってから、外側の g からはがそう。",
+        "intro を三回すると h: g (f x) = g (f y) ができます。hg を h に当てると f x = f y になり、hf を当てると x = y になりますよ。",
+        "intro, intro, intro, apply hg at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.12": {
+      "name": "全射と全射をつなぐと",
+      "teaches": "全射どうしの合成は全射。外側の関数からさかのぼる",
+      "hints": [
+        "f も g も全射なら、続けて送るものも全射だよ。y を受け取ったら、g で送ると y になる元をまず取り出して、f で送るとその元になるものをもう一度取り出そう。",
+        "intro で y を受け取り、have で hg に y を入れて obtain すると c と hc: g c = y ができます。もう一度 have で hf に c を入れて obtain すると d と hd: f d = c ができます。use で d を出して hd で変え、hc を差し出せば終わりですよ。",
+        "intro, have h := hg y, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.13": {
+      "name": "つないだものが単射なら",
+      "teaches": "合成が単射なら、先に送る関数が単射",
+      "hints": [
+        "f のあとに g をつないだものが単射なら、f も単射だよ。f が二つを同じ所へ送ったなら、g を続けても同じ所へ行くからね。仮定 h をゴールに当てると、ゴールに g がかぶさるよ。",
+        "intro を三回すると h2: f x = f y ができて、ゴールは x = y です。h をゴールに当てるとゴールが g (f x) = g (f y) になり、h2 で変えると両辺がそろいますよ。",
+        "intro, intro, intro, apply h, rw [h2], rfl"
+      ]
+    },
+    "fn.14": {
+      "name": "つないだものが全射なら",
+      "teaches": "合成が全射なら、あとで送る関数が全射。出す元は f c",
+      "hints": [
+        "f のあとに g をつないだものが全射なら、g も全射だよ。g (f c) = y となる c があるなら、g で送ると y になる元を見つけよう。",
+        "intro で y を受け取り、have で h に y を入れて obtain すると c と hc: g (f c) = y ができます。use で f c を出すと、ゴールが hc と同じになりますよ。",
+        "intro, have h2 := h y, obtain h2, use f c, exact hc"
+      ]
+    },
+    "fn.15": {
+      "name": "二回やってもそのまま",
+      "teaches": "f (f x) = f x で単射なら、f は何も動かさない",
+      "hints": [
+        "仮定 h は、f を二回かけたものが一回かけたものと同じだと言っているよ。そこに f が単射なら f x = x なんだ。ゴールの両辺に f をかぶせた形を作ろう。",
+        "intro で x を受け取って hf をゴールに当てると、ゴールが f (f x) = f x になります。h で変えると両辺がそろいますよ。",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.16": {
+      "name": "ボス: 相方のいる関数",
+      "teaches": "両側から元に戻せる関数は単射で全射",
+      "hints": [
+        "g が f を元に戻し (h1)、f も g を元に戻すよ (h2)。こういう f は単射でもあり全射でもあるんだ。ゴールが「かつ」だから constructor で二つに分けよう。前半は 8 番、後半は 13 番と同じ仕事だよ。",
+        "constructor で分けたら、最初のゴールは intro 三回で x, y, h: f x = f y を受け取り、have で h1 に x を入れて 8 番のように解きます。二つ目のゴールは intro で y を受け取り、use で g y を出してから h2 で変えてくださいね。",
+        "constructor, intro, intro, intro, have h3 := h1 x, rw [h] at h3, rw [h1] at h3, rw [h3], rfl, intro, use g y, rw [h2], rfl"
+      ]
+    },
+    "fn.c1": {
+      "name": "挑戦: 片側の相方は両側の相方",
+      "teaches": "f が単射で f (g y) = y なら g (f x) = x",
+      "hints": [
+        "f は g を元に戻すよ。そこに f が単射なら、g も f を元に戻すんだ。ゴールの両辺に f をかぶせた形を作ろう。",
+        "intro で x を受け取って hf をゴールに当てると、ゴールが f (g (f x)) = f x になります。h で変えると両辺がそろいますよ。",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.c2": {
+      "name": "挑戦: 二回やってもそのままの全射",
+      "teaches": "f (f x) = f x で全射なら、f は何も動かさない",
+      "hints": [
+        "18 番では単射だったけど、今度は全射だよ。y が f の値として出てくることを使って、ゴールの y を f c の形に変えよう。",
+        "intro で y を受け取り、have で hf に y を入れて obtain すると c と hc: f c = y ができます。hc を逆向きに使ってゴールの y を f c に変えると f (f c) = f c になり、h で変えると両辺がそろいますよ。",
+        "intro, have h2 := hf y, obtain h2, rw [← hc], rw [h], rfl"
+      ]
+    },
+    "fn.c3": {
+      "name": "挑戦: 前が全射なら後ろが単射",
+      "teaches": "合成が単射で、先に送る関数が全射なら、あとで送る関数が単射",
+      "hints": [
+        "f のあとに g をつないだものが単射で、f が全射なら、g も単射だよ。g a = g b となる二つの元 a, b はどちらも f の値として出てくるから、f c と f d の形に書き直せるんだ。",
+        "intro 三回で x, y, h2: g x = g y を受け取ります。have と obtain で hf から c, hc: f c = x と d, hd: f d = y を取り出してください。hc と hd を逆向きに使って h2 を g (f c) = g (f d) に変え、h を当てると c = d です。ゴールの x と y も同じように変えてから h2 でそろえれば終わりですよ。",
+        "intro, intro, intro, have h3 := hf x, obtain h3, have h3 := hf y, obtain h3, rw [← hc] at h2, rw [← hd] at h2, apply h at h2, rw [← hc], rw [← hd], rw [h2], rfl"
+      ]
+    },
+    "fn.c4": {
+      "name": "挑戦: カントールの対角線",
+      "teaches": "元ごとに集合を一つずつ組にしても、もれる集合がある (カントールの定理)",
+      "hints": [
+        "F は元 x ごとに集合 F x を一つ組にしてくれるよ。D は「自分と組になった集合に入っていない元」を集めた集合 (仮定 hD)。この D はどの元とも組になれないんだ。D が c の相手だとすると (仮定 hc)、c が D に入っているかを考えると矛盾が出るよ。",
+        "have で hD に c を入れると h: c ∈ D ↔ ¬c ∈ F c ができます。hc を逆向きに使って h の D を F c に変え、cases で分けると、h は「c ∈ F c なら c ∈ F c ではない」、h2 はその逆向きです。ゴール False に h を当てると、c ∈ F c を二回示す仕事が残ります。そのたびに h2 を当て、intro で受け取った仮定を h で矛盾に導いてくださいね。",
+        "have h := hD c, rw [← hc] at h, cases h, apply h, apply h2, intro, apply h, exact h3, exact h3, apply h2, intro, apply h, exact h3, exact h3"
+      ]
+    },
+    "prime.1": {
+      "name": "素数とは",
+      "teaches": "素数（Prime p）は二つの文をまとめた名前。cases で分けると二行になる",
+      "hints": [
+        "新しい木に来ました。ここでは素数を扱います。Prime p は「p は 2 以上で、p の約数は 1 と p だけ」を短く書いた名前です。名前の中の二つの文を取り出してみましょう。",
+        "cases カードを選んで仮定 h をタップすると、h が二行に分かれます。前の文 2 ≤ p は h として残り、後ろの文「すべての d について、d ∣ p ならば d = 1 または d = p」は h2 として現れます。ゴールは h と同じなので、exact で差し出せば終わりです。",
+        "cases h, exact h"
+      ]
+    },
+    "prime.2": {
+      "name": "素数の約数",
+      "teaches": "分けたあとの二行目は「約数ならば 1 か自分自身」という矢印",
+      "hints": [
+        "今度は素数の後ろの文を使います。p の約数 d は 1 か p 自身です。",
+        "cases で h を分けると、h2 が「d ∣ p ならば d = 1 ∨ d = p」という矢印です。apply で h2 を仮定 hd に当てると、hd が d = 1 ∨ d = p に変わります。それがゴールです。このステージをクリアすると、同じことを一手で行うカード dvd_prime をもらえます。",
+        "cases h, apply h2 at hd, exact hd"
+      ]
+    },
+    "prime.3": {
+      "name": "1 は素数ではない",
+      "teaches": "素数は 2 以上。だから 1 は素数ではない",
+      "hints": [
+        "1 が素数だとすると、素数の前の文が 2 ≤ 1 だと言います。ありえないことです。",
+        "cases で h を分けると h は 2 ≤ 1 です。two_eq_succ_one で 2 を succ 1 と書くと succ 1 ≤ 1 になり、順序ワールドの not_succ_le に入れると False が出てきます。",
+        "cases h, rw [two_eq_succ_one] at h, apply not_succ_le at h, exact h"
+      ]
+    },
+    "prime.4": {
+      "name": "練習: 0 も素数ではない",
+      "teaches": "同じ考えを 0 に使う",
+      "hints": [
+        "0 が素数なら 2 ≤ 0 でなければなりません。0 以下の数は 0 だけです。",
+        "cases で分けたあと le_zero に h を入れると 2 = 0 になります。2 を succ 1 と書いて succ_ne_zero に入れると False です。",
+        "cases h, apply le_zero at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.5": {
+      "name": "2 は 1 ではない",
+      "teaches": "数を succ でほどいて一枚はがすと、違う数どうしの矛盾が見える",
+      "hints": [
+        "素数の約数は 1 か自分自身なので、これから「2 = 1」のような枝がよく出てきます。そういう枝を閉じるカードを作っておきます。",
+        "2 を succ 1、1 を succ 0 と書くと succ (succ 0) = succ 0 です。succ_inj で一枚はがすと succ 0 = 0 になり、succ_ne_zero が False に変えます。",
+        "rw [two_eq_succ_one] at h, rw [one_eq_succ_zero] at h, apply succ_inj at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.6": {
+      "name": "0 は 0 しか割り切らない",
+      "teaches": "0 の倍数は 0 だけ",
+      "hints": [
+        "0 ∣ a は「0 にある数を掛けると a になる」という意味です。0 に何を掛けても 0 です。",
+        "obtain で h から c と hc : 0 * c = a を取り出します。zero_mul で 0 = a になり、eq_symm でひっくり返すとゴールです。",
+        "obtain h, rw [zero_mul] at hc, apply eq_symm at hc, exact hc"
+      ]
+    },
+    "prime.7": {
+      "name": "約数はもとの数より大きくない",
+      "teaches": "約数はその数以下。ただし 0 はすべての数の倍数なので別にする",
+      "hints": [
+        "a が b を割り切るなら、a は b より大きくありません。例外が一つあります。0 はどんな数でも割り切れるので、b が 0 のときは a は何でもかまいません。取り出した商が 0 かどうかで分けてみましょう。",
+        "obtain で c と hc : a * c = b を取り出し、cases で c を分けます。c が 0 なら右（right）です。mul_zero で hc が 0 = b になるので、ひっくり返して差し出します。c が succ d なら左（left）です。hc を逆向きに使って b を a * succ d に変え、mul_succ で展開すると a ≤ a * d + a です。add_comm で a を前に置けば le_add_right が閉じます。",
+        "obtain h, cases c, right, rw [mul_zero] at hc, apply eq_symm at hc, exact hc, left, rw [← hc], rw [mul_succ], rw [add_comm], apply le_add_right"
+      ]
+    },
+    "prime.8": {
+      "name": "2 以下の数は三つだけ",
+      "teaches": "「以下」を一つずつ割っていけば、ありうる数を一つ一つ数えられる",
+      "hints": [
+        "2 以下の数は 0、1、2 だけです。順序ワールドの le_succ_split は a ≤ succ b を「a ≤ b または a = succ b」に割ります。二回使えば三つの場合が出てきます。",
+        "2 を succ 1 と書いて le_succ_split に入れ、cases で分けます。a ≤ 1 の枝では 1 を succ 0 と書いてもう一度割り、また分けます。a ≤ 0 は le_zero で a = 0 になります。枝ごとに left と right で合う場所を選びましょう。「または」が三つあるときは、right のあとでもう一度 left か right を選びます。succ 0 と succ 1 はゴール側で one_eq_succ_zero、two_eq_succ_one を使って合わせます。",
+        "rw [two_eq_succ_one] at h, apply le_succ_split at h, cases h, rw [one_eq_succ_zero] at h, apply le_succ_split at h, cases h, apply le_zero at h, left, exact h, right, left, rw [one_eq_succ_zero], exact h, right, right, rw [two_eq_succ_one], exact h"
+      ]
+    },
+    "prime.9": {
+      "name": "2 の約数",
+      "teaches": "約数はもとの数より大きくないので候補は数個だけ。一つずつ消す",
+      "hints": [
+        "2 の約数は 2 以下です。すると候補は 0、1、2 だけで、0 は 2 を割り切りません。",
+        "have に le_of_dvd をのせて h を入れると h2 : d ≤ 2 ∨ 2 = 0 です。cases で分けます。d ≤ 2 の枝では le_two で三つの場合を作り、もう一度分けます。d = 0 なら h が 0 ∣ 2 になり、eq_zero_of_zero_dvd が 2 = 0 をくれます。2 を succ 1 と書いて succ_ne_zero で False を作り、contradiction で閉じます。残った d = 1 ∨ d = 2 はゴールと同じです。2 = 0 の枝も同じやり方で閉じます。",
+        "have h2 := le_of_dvd h, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, contradiction, exact h2, rw [two_eq_succ_one] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.10": {
+      "name": "2 は素数",
+      "teaches": "constructor: 素数であることを示すには、二つの文を一つずつ証明する",
+      "hints": [
+        "最初の素数を作ります。Prime 2 を示すには「2 ≤ 2」と「2 の約数は 1 か 2」の両方を示さなければなりません。新しいカード constructor がゴールをその二つに分けます。",
+        "constructor でゴールを分けます。一つ目のゴール 2 ≤ 2 は le_refl です。二つ目のゴールは「すべての d について」で始まるので intro で d を受け取り、もう一度 intro で仮定 h : d ∣ 2 を受け取ります。前のステージの dvd_two に h を入れるとゴールと同じになります。",
+        "constructor, apply le_refl, intro, intro, apply dvd_two at h, exact h"
+      ]
+    },
+    "prime.11": {
+      "name": "練習: 素数であることを示すには",
+      "teaches": "constructor で分けた二つのゴールに、持っているものを差し出す",
+      "hints": [
+        "素数の二つの文をすでに仮定として持っています。まとめるだけです。",
+        "constructor でゴールを二つに分け、一つ目のゴールに h1 を、二つ目のゴールに h2 を exact で差し出します。",
+        "constructor, exact h1, exact h2"
+      ]
+    },
+    "prime.12": {
+      "name": "1 の約数は 1 だけ",
+      "teaches": "2 の約数を数えたときと同じ方法を 1 に使う",
+      "hints": [
+        "1 の約数は 1 以下なので 0 か 1 です。0 は 1 を割り切りません。2 の約数を探した方法そのままです。",
+        "have h2 := le_of_dvd h で d ≤ 1 ∨ 1 = 0 を取り出して分けます。d ≤ 1 の枝では 1 を succ 0 と書いて le_succ_split で割り、また分けます。d ≤ 0 なら le_zero で d = 0 で、h が 0 ∣ 1 になり、eq_zero_of_zero_dvd、one_eq_succ_zero、succ_ne_zero で False が出ます。d = succ 0 ならゴールの 1 を succ 0 と書いて合わせます。1 = 0 の枝も succ_ne_zero で閉じます。",
+        "have h2 := le_of_dvd h, cases h2, rw [one_eq_succ_zero] at h2, apply le_succ_split at h2, cases h2, apply le_zero at h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, rw [one_eq_succ_zero], exact h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.13": {
+      "name": "練習: 隣り合う二つの数の公約数は 1",
+      "teaches": "偶数と奇数ワールドのカードと、いま作ったカードをつなぐ",
+      "hints": [
+        "n と succ n を両方割り切る数は 1 も割り切ります（偶数と奇数ワールドの dvd_one_of_dvd_succ）。そして 1 を割り切る数は 1 だけです。",
+        "have に dvd_one_of_dvd_succ をのせて h1、h2 を入れると h3 : d ∣ 1 です。dvd_one に入れると d = 1 になります。",
+        "have h3 := dvd_one_of_dvd_succ h1 h2, apply dvd_one at h3, exact h3"
+      ]
+    },
+    "prime.14": {
+      "name": "練習: 素数は隣り合う二つの数を両方は割り切れない",
+      "teaches": "隣り合う二つの数の公約数は 1 だけで、1 は素数ではない",
+      "hints": [
+        "素数 p が n も succ n も割り切るなら、p は 1 でなければなりません。ところが 1 は素数ではありません。この事実が「素数は無限にある」の鍵です。",
+        "have h3 := coprime_succ h1 h2 で p = 1 を得ます。h3 で hp の p を 1 に変えると Prime 1 になり、not_prime_one が False に変えます。",
+        "have h3 := coprime_succ h1 h2, rw [h3] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "prime.15": {
+      "name": "偶数の素数は 2 だけ",
+      "teaches": "素数の約数カードを 2 に使う",
+      "hints": [
+        "2 が素数 p を割り切るなら、2 は 1 か p 自身です。2 は 1 ではありません。",
+        "have h2 := dvd_prime hp h で 2 = 1 ∨ 2 = p を得て分けます。2 = 1 は two_ne_one で False になるので contradiction で閉じます。2 = p は eq_symm でひっくり返せばゴールです。",
+        "have h2 := dvd_prime hp h, cases h2, apply two_ne_one at h2, contradiction, apply eq_symm at h2, exact h2"
+      ]
+    },
+    "prime.16": {
+      "name": "練習: 素数が素数を割り切るとき",
+      "teaches": "素数の約数は 1 か自分自身で、素数は 1 ではない",
+      "hints": [
+        "素数 p が素数 q を割り切るなら、p は 1 か q です。p は素数なので 1 にはなれません。",
+        "have h2 := dvd_prime hq h で p = 1 ∨ p = q を得て分けます。p = 1 なら hp が Prime 1 になり、not_prime_one で False です。p = q はゴールそのままです。",
+        "have h2 := dvd_prime hq h, cases h2, rw [h2] at hp, apply not_prime_one at hp, contradiction, exact h2"
+      ]
+    },
+    "prime.17": {
+      "name": "ボス: 積は素数ではない",
+      "teaches": "新しいものはなし。約数 a を素数の約数カードに入れ、残った枝は大きさで閉じる",
+      "hints": [
+        "2 以上の二つの数の積は素数ではありません。a は a * b の約数なので、a * b が素数なら a は 1 か a * b 自身です。前者は 2 ≤ a に反します。後者は、b が 2 以上なので a * b が a より大きいはずだということに反します。",
+        "have h2 := dvd_mul_right a b と have h3 := dvd_prime h h2 で a = 1 ∨ a = a * b を得て分けます。a = 1 なら ha が 2 ≤ 1 になり、not_succ_le で閉じます。a = a * b なら、こずえの mul_le_mul_left に hb と a を入れて h4 : a * 2 ≤ a * b を作り、h3 を逆向きに使って a * 2 ≤ a に変えます。mul_two で a + a ≤ a になったら obtain で a + a + c = a を取り出し、add_assoc、add_right_eq_self、eq_zero_of_add_eq_zero で a = 0 を得ます。すると ha が 2 ≤ 0 になって矛盾です。",
+        "have h2 := dvd_mul_right a b, have h3 := dvd_prime h h2, cases h3, rw [h3] at ha, rw [two_eq_succ_one] at ha, apply not_succ_le at ha, exact ha, have h4 := mul_le_mul_left hb a, rw [← h3] at h4, rw [mul_two] at h4, obtain h4, rw [add_assoc] at hc, apply add_right_eq_self at hc, apply eq_zero_of_add_eq_zero at hc, rw [hc] at ha, apply le_zero at ha, rw [two_eq_succ_one] at ha, apply succ_ne_zero at ha, exact ha"
+      ]
+    },
+    "prime.c1": {
+      "name": "挑戦: 互いに割り切る二つの数",
+      "teaches": "「約数はもとの数より大きくない」のカードを両方向に使う。0 の枝は別に閉じる",
+      "hints": [
+        "互いに相手の約数であれば、二つの数は等しくなります。約数は大きくないので a ≤ b かつ b ≤ a です。ただし le_of_dvd には「0 のとき」という枝がついています。",
+        "le_of_dvd を h1 と h2 にそれぞれ使って h3 : a ≤ b ∨ b = 0、h4 : b ≤ a ∨ a = 0 を得て、両方分けます。どちらも「以下」なら le_antisymm です。a = 0 の枝では h1 が 0 ∣ b になって b = 0、b = 0 の枝では h2 が 0 ∣ a になって a = 0 です。両辺を 0 に変えて rfl で閉じます。",
+        "have h3 := le_of_dvd h1, have h4 := le_of_dvd h2, cases h3, cases h4, have h5 := le_antisymm h3 h4, exact h5, rw [h4] at h1, apply eq_zero_of_zero_dvd at h1, rw [h4], rw [h1], rfl, rw [h3] at h2, apply eq_zero_of_zero_dvd at h2, rw [h2], rw [h3], rfl"
+      ]
+    },
+    "prime.c2": {
+      "name": "挑戦: 2 より大きい素数は奇数",
+      "teaches": "偶数か奇数かのカードで分け、偶数の枝は「偶数の素数は 2 だけ」で閉じる",
+      "hints": [
+        "3 以上の素数はすべて奇数です。このゲームでは奇数は「次の数が偶数である数」（2 ∣ succ p）です。どの数も偶数か奇数なので、偶数ではありえないことだけ示せば十分です。",
+        "have h2 := even_or_succ_even p で取り出して分けます。p が偶数なら even_prime が p = 2 をくれます。すると h が 3 ≤ 2 になり、3 を succ 2 と書いて not_succ_le で False を作ります。もう一方の枝はゴールそのままです。",
+        "have h2 := even_or_succ_even p, cases h2, have h3 := even_prime hp h2, rw [h3] at h, rw [three_eq_succ_two] at h, apply not_succ_le at h, contradiction, exact h2"
+      ]
+    },
+    "prime.c3": {
+      "name": "挑戦: 隣り合う素数は 2 と 3 だけ",
+      "teaches": "隣り合う二つの数の一方は偶数で、偶数の素数は 2 だけ",
+      "hints": [
+        "p と succ p がどちらも素数なら p は 2 です。隣り合う二つの数の一方は偶数で、偶数の素数は 2 だけだからです。succ p が 2 の場合がなぜだめなのかも考えてみましょう。",
+        "have h := even_or_succ_even p で分けます。p が偶数なら even_prime hp h がそのままゴールです。succ p が偶数なら even_prime hq h が succ p = 2 をくれます。2 を succ 1 と書いて succ_inj ではがすと p = 1 で、hp が Prime 1 になり not_prime_one で矛盾です。",
+        "have h := even_or_succ_even p, cases h, have h2 := even_prime hp h, exact h2, have h2 := even_prime hq h, rw [two_eq_succ_one] at h2, apply succ_inj at h2, rw [h2] at hp, apply not_prime_one at hp, contradiction"
+      ]
+    },
+    "prime.c4": {
+      "name": "挑戦: 3 は素数",
+      "teaches": "候補 0、1、2、3 を一つずつ調べる。2 が 3 を割り切らない理由は偶数と奇数にある",
+      "hints": [
+        "3 の約数の候補は 0、1、2、3 です。0 は 3 を割り切らず、1 と 3 は問題ありません。残るのは 2 です。3 は succ 2 で 2 は偶数なので、3 は奇数です。長いステージなので、温室で「2 は 3 を割り切らない」を先に作って持ってくるのもよいでしょう。",
+        "constructor で分けます。2 ≤ 3 は 3 を succ 2 と書けば le_succ_self です。二つ目のゴールは intro 二回のあと、le_of_dvd で d ≤ 3 ∨ 3 = 0 を取り出して分けます。d ≤ succ 2 を le_succ_split で割り、d ≤ 2 は le_two で三つの場合にします。d = 0 は eq_zero_of_zero_dvd で、d = 2 は not_even_and_odd で閉じます。2 ∣ 2 は have h3 := dvd_mul_right 2 1 に mul_one を使って作ります。d = 1 は left、d = succ 2 は right です。",
+        "constructor, rw [three_eq_succ_two], apply le_succ_self, intro, intro, have h2 := le_of_dvd h, cases h2, rw [three_eq_succ_two] at h2, apply le_succ_split at h2, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [three_eq_succ_two] at h, apply succ_ne_zero at h, contradiction, cases h2, left, exact h2, rw [h2] at h, rw [three_eq_succ_two] at h, have h3 := dvd_mul_right 2 1, rw [mul_one] at h3, have h4 := not_even_and_odd h3 h, contradiction, right, rw [three_eq_succ_two], exact h2, rw [three_eq_succ_two] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "factor.1": {
+      "name": "階乗",
+      "teaches": "階乗 fact n: 1 から n までを掛けた数。規則カード 2 枚で計算する",
+      "hints": [
+        "新しい文字 fact が出てきました。fact n は 1 から n までをすべて掛けた数で、数学では n! と書きます。規則カードを 2 枚受け取りました。fact_zero は fact 0 = 1、fact_succ は fact (succ n) = succ n * fact n です。累乗の規則カードと同じように、一段ずつほどいて計算します。",
+        "1 を succ 0 と書くと、fact_succ が succ 0 * fact 0 にほどいてくれます。fact_zero で fact 0 を 1 に変え、mul_one で整えると succ 0 = succ 0 です。",
+        "rw [one_eq_succ_zero], rw [fact_succ], rw [fact_zero], rw [mul_one], rfl"
+      ]
+    },
+    "factor.2": {
+      "name": "練習: 2 の階乗",
+      "teaches": "一段ほどいて、前に求めた値を使う",
+      "hints": [
+        "2! = 2 × 1! です。1! は前のステージで求めました。",
+        "2 を succ 1 と書いて fact_succ でほどくと succ 1 * fact 1 です。前のステージのカード fact_one で fact 1 を 1 に変え、mul_one を使います。",
+        "rw [two_eq_succ_one], rw [fact_succ], rw [fact_one], rw [mul_one], rfl"
+      ]
+    },
+    "factor.3": {
+      "name": "練習: 階乗はその数の倍数",
+      "teaches": "階乗を一段ほどくと積になり、積は整数論のカードが見分ける",
+      "hints": [
+        "succ n の階乗は succ n に何かを掛けた数です。だから succ n の倍数です。",
+        "fact_succ でほどくと succ n ∣ succ n * fact n です。整数論の最初のステージの dvd_mul_right がまさにその意味です。",
+        "rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.4": {
+      "name": "階乗は 1 以上",
+      "teaches": "帰納法で階乗の大きさを測る。帰納法の仮定から「いくつ足せばよいか」を取り出して使う",
+      "hints": [
+        "階乗は 1 以上の数だけを掛けるので、いつも 1 以上です。n に帰納法を使ってください。次の数のときは fact (succ k) をほどいて fact k が単独で見えるようにすると、帰納法の仮定が使えます。",
+        "0 のときは fact_zero と le_refl です。次の数のときは fact_succ と succ_mul で k * fact k + fact k を作り、add_comm で fact k を前に置きます。obtain で ih から c と hc : 1 + c = fact k を取り出し、hc を逆向きに使って fact k を 1 + c に変えます。add_assoc で 1 + (…) の形にすれば le_add_right が閉じます。",
+        "induction n, rw [fact_zero], apply le_refl, rw [fact_succ], rw [succ_mul], rw [add_comm], obtain ih, rw [← hc], rw [add_assoc], apply le_add_right"
+      ]
+    },
+    "factor.5": {
+      "name": "練習: 階乗は 0 ではない",
+      "teaches": "いま作ったカードを have で取り出して使う",
+      "hints": [
+        "階乗は 1 以上なのに 0 だとすると、1 ≤ 0 になります。",
+        "have h2 := fact_pos n で 1 ≤ fact n を取り出し、h で fact n を 0 に変えます。le_zero が 1 = 0 をくれ、1 を succ 0 と書けば succ_ne_zero が False に変えます。",
+        "have h2 := fact_pos n, rw [h] at h2, apply le_zero at h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, exact h2"
+      ]
+    },
+    "factor.6": {
+      "name": "練習: 階乗はその数以上",
+      "teaches": "1 以上を掛けても小さくならない(こずえのカード)",
+      "hints": [
+        "n! は n に (n − 1)! を掛けた数で、階乗は 1 以上です。1 以上を掛けても小さくなりません。0 のときだけ別に見れば足ります。",
+        "cases で n を分けます。0 のときは zero_le です。succ d のときは fact_succ でほどいて succ d ≤ succ d * fact d にします。have h := fact_pos d で 1 ≤ fact d を取り出し、こずえの le_mul_of_one_le に h と succ d を入れると、ゴールと同じ h2 が出てきます。",
+        "cases n, apply zero_le, rw [fact_succ], have h := fact_pos d, have h2 := le_mul_of_one_le h (succ d), exact h2"
+      ]
+    },
+    "factor.7": {
+      "name": "n 以下の数は n! を割り切る",
+      "teaches": "「すべての d について」をゴールに残したまま帰納する。すると帰納法の仮定もすべての d についての文になる",
+      "hints": [
+        "1 から n までの数はすべて n! を割り切ります。今回のゴールは「すべての d について」で始まります。d を受け取る前に、まず n に帰納法を使ってください。すると帰納法の仮定 ih も「すべての d について」で始まり、どの d にも使えます。",
+        "induction n のあと、枝ごとに intro を 3 回して d、h : 1 ≤ d、h2 を受け取ります。0 のときは h2 : d ≤ 0 から d = 0 が出て、h が 1 ≤ 0 になり矛盾です。次の数のときは le_succ_split で h2 を d ≤ k と d = succ k に分けます。d ≤ k なら fact_succ でほどき、dvd_mul_of_dvd_right でゴールを d ∣ fact k に減らしてから apply ih を使います。残る 2 つのゴールは h と h2 です。d = succ k ならゴールを書き換えて fact_succ、dvd_mul_right で閉じます。",
+        "induction n, intro, intro, intro, apply le_zero at h2, rw [h2] at h, apply le_zero at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h2, cases h2, rw [fact_succ], apply dvd_mul_of_dvd_right, apply ih, exact h, exact h2, rw [h2], rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.8": {
+      "name": "練習: 2 以上なら階乗は偶数",
+      "teaches": "前のステージのカードに仮定を 2 つ入れる。ない仮定は先に作る",
+      "hints": [
+        "dvd_fact は 1 ≤ d と d ≤ n を受け取って d ∣ fact n をくれます。d が 2 のときに必要な 1 ≤ 2 を先に作ってください。",
+        "have h2 := one_le_succ 1 で 1 ≤ succ 1 を取り出し、two_eq_succ_one を逆向きに使って 1 ≤ 2 に直します。have h3 := dvd_fact h2 h がゴールです。",
+        "have h2 := one_le_succ 1, rw [← two_eq_succ_one] at h2, have h3 := dvd_fact h2 h, exact h3"
+      ]
+    },
+    "factor.9": {
+      "name": "素数か、もっと小さい約数があるか",
+      "teaches": "受け取るカード prime_or_composite: 2 以上の数は素数であるか、2 以上で自分より小さい約数を持つ",
+      "hints": [
+        "新しいカード prime_or_composite を受け取りました。2 以上の数 n は素数であるか、2 以上で n より小さい約数 d を持ちます(d < n は succ d ≤ n と書きます)。約数を一つずつ調べればわかる事実ですが、このゲームの手では「一つずつ調べる」ことを書けないので、証明せずに受け取ります。",
+        "have h2 := prime_or_composite h で取り出し、cases で分けます。素数の枝は hn に入れると False になり、contradiction で閉じます。もう一方の枝はゴールそのままです。",
+        "have h2 := prime_or_composite h, cases h2, apply hn at h2, contradiction, exact h2"
+      ]
+    },
+    "factor.10": {
+      "name": "素数は自分自身が素因数",
+      "teaches": "「素因数がある」というゴールには素数をひとつ差し出し、2 つのこと(素数である、割り切る)を示す",
+      "hints": [
+        "ある数の約数である素数を、その数の素因数といいます。「素因数がある」は ∃ q, Prime q ∧ q ∣ p と書きます。p が素数なら p 自身が素因数です。",
+        "use で p を差し出すと Prime p ∧ p ∣ p が残ります。constructor で分け、前は h です。後ろは 1 を差し出して mul_one で閉じます。",
+        "use p, constructor, exact h, use 1, rw [mul_one], rfl"
+      ]
+    },
+    "factor.11": {
+      "name": "練習: 偶数の素因数",
+      "teaches": "素因数を自分で差し出す",
+      "hints": [
+        "2 * a の素因数のひとつはすぐに見えます。",
+        "use で 2 を差し出し、constructor で分けます。Prime 2 は前のワールドの prime_two、2 ∣ 2 * a は dvd_mul_right です。",
+        "use 2, constructor, apply prime_two, apply dvd_mul_right"
+      ]
+    },
+    "factor.12": {
+      "name": "約数の素因数は自分の素因数",
+      "teaches": "取り出した素因数をそのまま差し出す。割り切る関係は dvd_trans でつなぐ",
+      "hints": [
+        "d に素因数があり d が n を割り切るなら、その素因数は n の素因数でもあります。約数の約数は約数だからです。",
+        "obtain で h1 から c と hc : Prime c ∧ c ∣ d を取り出し、cases で分けると hc : Prime c、h3 : c ∣ d です。use c と constructor のあと、前のゴールは hc です。後ろのゴールは have h4 := dvd_trans h3 h2 で作ります。",
+        "obtain h1, cases hc, use c, constructor, exact hc, have h4 := dvd_trans h3 h2, exact h4"
+      ]
+    },
+    "factor.13": {
+      "name": "ボス: 2 以上の数には素因数がある",
+      "teaches": "文を広げてから帰納する:「n より小さいすべての m について」。そうすれば帰納法の仮定をずっと小さい数にも使える",
+      "hints": [
+        "2 以上の数 m には素因数があります。m が素数でなければもっと小さい約数 c があり、c の素因数が m の素因数です。ところが c は m のひとつ前の数ではなく、ずっと小さいこともあるので、ふつうの帰納法の仮定では届きません。そこで文を「n より小さいすべての m について」(succ m ≤ n) に広げて n に帰納します。すると帰納法の仮定が k より小さいすべての数について語ってくれます。",
+        "induction n のあと、枝ごとに intro を 3 回して m、h、h2 を受け取ります。0 のときは h : succ m ≤ 0 が le_zero と succ_ne_zero で矛盾です。次の数のときは le_succ_split で h を分けます。succ m ≤ k なら ih に h を入れ、そこに h2 を入れれば終わりです。succ m = succ k なら succ_inj で m = k を得て、prime_or_composite h2 を分けます。素数なら prime_factor_self です。そうでなければ obtain と cases 2 回で hc : c ∣ m、h3 : 2 ≤ c、h4 : succ c ≤ m を取り出します。h で h4 の m を k に変えると ih に入れられ、そこに h3 を入れると c の素因数が出てきます。prime_factor_of_dvd がそれを m の素因数に移します。",
+        "induction n, intro, intro, intro, apply le_zero at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h, cases h, apply ih at h, apply h at h2, exact h2, apply succ_inj at h, have h3 := prime_or_composite h2, cases h3, have h4 := prime_factor_self h3, exact h4, obtain h3, cases hc, cases h3, rw [h] at h4, apply ih at h4, apply h4 at h3, have h5 := prime_factor_of_dvd h3 hc, exact h5"
+      ]
+    },
+    "factor.c1": {
+      "name": "挑戦: 広げた文から元の文へ",
+      "teaches": "広げた文のカードに「n は succ n より小さい」を入れると元の文が出てくる",
+      "hints": [
+        "ボスのカードは「succ m ≤ n かつ 2 ≤ m なら m に素因数がある」です。ここから、もともと言いたかったことを取り出してみてください。n は succ n より小さいです。",
+        "have h2 := le_refl (succ n) で succ n ≤ succ n を作ります。have h3 := exists_prime_factor_lt h2 h がゴールです。",
+        "have h2 := le_refl (succ n), have h3 := exists_prime_factor_lt h2 h, exact h3"
+      ]
+    },
+    "factor.c2": {
+      "name": "挑戦: n 以下の素数は n! + 1 を割り切れない",
+      "teaches": "n 以下の数は n! を割り切り、隣り合う 2 つの数の公約数は 1 だけ",
+      "hints": [
+        "p が n 以下なら p は n! を割り切ります。そんな p が n! + 1 (succ (fact n)) まで割り切るなら、隣り合う 2 つの数を両方割り切ることになります。素数にはありえないことです。",
+        "dvd_fact には 1 ≤ p が必要です。two_le_of_prime hp で 2 ≤ p を、one_le_succ 1 と two_eq_succ_one で 1 ≤ 2 を作り、le_trans でつなぎます。have h5 := dvd_fact h4 h が p ∣ fact n で、coprime_succ h5 hd が p = 1 をくれます。hp が Prime 1 になれば not_prime_one で終わりです。",
+        "have h2 := two_le_of_prime hp, have h3 := one_le_succ 1, rw [← two_eq_succ_one] at h3, have h4 := le_trans h3 h2, have h5 := dvd_fact h4 h, have h6 := coprime_succ h5 hd, rw [h6] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "factor.c3": {
+      "name": "挑戦: 素数は限りなくある",
+      "teaches": "ユークリッドの証明: n! + 1 の素因数は n より大きい",
+      "hints": [
+        "2300 年前にユークリッドが証明した定理です。どんな数 n を取っても、n より大きい素数があります。だから素数には終わりがありません。鍵は n! + 1 です。この数には素因数があり、その素因数は n 以下ではありえません。n 以下の数はすべて n! を割り切りますが、素数は隣り合う 2 つの数を両方割り切ることができないからです。",
+        "まず 2 ≤ succ (fact n) を作ります。fact_pos n に succ_le_succ を当て、two_eq_succ_one を逆向きに使います。le_refl (succ (succ (fact n))) と一緒に exists_prime_factor_lt に入れると succ (fact n) の素因数が出てきます。obtain と cases で c、hc : Prime c、h3 : c ∣ succ (fact n) を取り出し、use c、constructor、exact hc をします。残った succ n ≤ c は have h4 := le_or_lt c n で分けます。c ≤ n なら 1 ≤ c を作って dvd_fact で c ∣ fact n を得て、coprime_succ が c = 1 をくれます。hc が Prime 1 になって矛盾です。もう一方の枝はゴールそのままです。",
+        "have h := fact_pos n, apply succ_le_succ at h, rw [← two_eq_succ_one] at h, have h2 := le_refl (succ (succ (fact n))), have h3 := exists_prime_factor_lt h2 h, obtain h3, cases hc, use c, constructor, exact hc, have h4 := le_or_lt c n, cases h4, have h5 := two_le_of_prime hc, have h6 := one_le_succ 1, rw [← two_eq_succ_one] at h6, have h7 := le_trans h6 h5, have h8 := dvd_fact h7 h4, have h9 := coprime_succ h8 h3, rw [h9] at hc, apply not_prime_one at hc, contradiction, exact h4"
+      ]
+    },
+    "vec.1": {
+      "name": "0 を前に足しても",
+      "teaches": "新しいもの、ベクトル (u, v, w) と足し算の規則。零ベクトル 0 を足してもそのまま",
+      "hints": [
+        "新しい木に来ました。この木の主役はベクトルです。ベクトルは u、v、w と書き、矢印のように向きと長さのあるものだと考えてください。ベクトルどうしは足すことができ、足してもそのままにするベクトル 0 (零ベクトル) があります。環の数 a、b、c も一緒に出てきますが、ベクトルとは別の種類です。ベクトルの足し算のカードは名前の前に v が付きます (vadd_comm、vadd_zero)。零ベクトルを前に足してもそのままであることを示してください。",
+        "環の「足し算と引き算」の 1 番と同じ証明です。vadd_comm で 0 + v を v + 0 にひっくり返し、vadd_zero で 0 を消します。",
+        "rw [vadd_comm], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.2": {
+      "name": "練習: かっこと順番",
+      "teaches": "ベクトルの足し算でもかっこを移せる (vadd_assoc)",
+      "hints": [
+        "ベクトルを 3 つ足すとき、かっこはどこに付けてもかまいません (vadd_assoc)。順番の規則と合わせれば、足す順を自由に変えられます。",
+        "vadd_assoc を逆向きに使って u + v + w にし、vadd_comm u v で前の 2 つだけをひっくり返してから、vadd_assoc でかっこを後ろに戻します。",
+        "rw [← vadd_assoc], rw [vadd_comm u v], rw [vadd_assoc], rfl"
+      ]
+    },
+    "vec.3": {
+      "name": "自分を引くと",
+      "teaches": "反対のベクトル -v と引き算。u - v は u + -v を短く書いたもの",
+      "hints": [
+        "-v は v の反対のベクトルです。長さは同じで向きが反対なので、v に足すと零ベクトルになります (vadd_neg)。ベクトルの引き算 u - v は u + -v を短く書いたものです (vsub_def)。",
+        "vsub_def で v - v を v + -v にほどくと、vadd_neg が 0 に変えます。",
+        "rw [vsub_def], rw [vadd_neg], rfl"
+      ]
+    },
+    "vec.4": {
+      "name": "2 倍",
+      "teaches": "ベクトルに数を掛けて伸ばす。a * v は v を a 倍したベクトル",
+      "hints": [
+        "ベクトルには環の数を掛けることができます。a * v は v を a 倍に伸ばしたベクトルです。必ず 数 * ベクトル の順に書きます。規則カードを 2 枚受け取りました。add_smul は (a + b) * v = a * v + b * v、one_smul は 1 * v = v です。v を (1 + 1) 倍すると v を 2 回足したものと同じであることを示してください。",
+        "add_smul で (1 + 1) * v を 1 * v + 1 * v に分け、one_smul で 1 * v を v に変えます。rw は同じ形をまとめて書き換えます。",
+        "rw [add_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.5": {
+      "name": "0 倍は零ベクトル",
+      "teaches": "0 倍すると零ベクトル。「零ベクトルか」を「自分を足してもそのままか」に変えて解く",
+      "hints": [
+        "数 0 を掛けると零ベクトルになります。等号の左の 0 は数で、右の 0 は零ベクトルです。これは規則ではなく定理です。受け取ったカード eq_zero_of_vadd_self は「v + v = v ならば v = 0」です。環のワールドで a * 0 = 0 を示したときと同じ考えで、証明も同じなのでそのまま受け取りました。",
+        "apply に eq_zero_of_vadd_self を置くと、ゴールが 0 * v + 0 * v = 0 * v になります。add_smul を逆向きに使うと (0 + 0) * v にまとまり、環のカード add_zero が 0 + 0 を 0 に縮めます。",
+        "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
+      ]
+    },
+    "vec.6": {
+      "name": "零ベクトルを伸ばしても",
+      "teaches": "零ベクトルは何倍しても零ベクトル。ベクトルの側で分ける規則 smul_add",
+      "hints": [
+        "零ベクトルはいくら伸ばしても零ベクトルです。新しい規則カード smul_add は a * (u + v) = a * u + a * v です。前のステージと同じ考えを、今度はベクトルの側で使ってください。",
+        "apply eq_zero_of_vadd_self のあと、smul_add を逆向きに使って a * (0 + 0) にまとめ、vadd_zero で内側を 0 に縮めます。",
+        "apply eq_zero_of_vadd_self, rw [← smul_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.7": {
+      "name": "反対の数を掛けると",
+      "teaches": "反対の数を掛けると反対のベクトル。「反対のベクトルか」を「足すと零ベクトルか」に変えて解く",
+      "hints": [
+        "-a 倍したベクトルは、a 倍したベクトルの反対のベクトルです。受け取ったカード eq_vneg_of_vadd_eq_zero は「u + v = 0 ならば v = -u」です。反対のベクトルであることを示すには、足して零ベクトルになることを示せば足ります。",
+        "apply に eq_vneg_of_vadd_eq_zero を置くと、ゴールが a * v + -a * v = 0 になります。add_smul を逆向きに使って (a + -a) * v にまとめ、add_neg で 0 * v を作ってから、前に作った zero_smul を使います。",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
+      ]
+    },
+    "vec.8": {
+      "name": "-1 倍は反対のベクトル",
+      "teaches": "-1 倍したベクトルが反対のベクトル",
+      "hints": [
+        "反対のベクトル -v は v を -1 倍したものと同じです。このカードがあれば、反対のベクトルについての仕事を掛け算の規則で解けます。このワールドのボスで使います。",
+        "neg_smul で -1 * v を -(1 * v) に変え、one_smul で 1 * v を v に縮めます。",
+        "rw [neg_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.9": {
+      "name": "反対のベクトルを伸ばすと",
+      "teaches": "反対のベクトルを伸ばしても反対のベクトル",
+      "hints": [
+        "7 番の相棒です。今度はマイナスの符号がベクトルの側にあります。同じ考えを smul_add で使ってください。",
+        "apply eq_vneg_of_vadd_eq_zero のあとのゴールは a * v + a * -v = 0 です。smul_add を逆向きに使って a * (v + -v) にまとめ、vadd_neg と smul_zero で閉じます。",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← smul_add], rw [vadd_neg], rw [smul_zero], rfl"
+      ]
+    },
+    "vec.10": {
+      "name": "練習: 符号を移す",
+      "teaches": "符号は数の側にあってもベクトルの側にあっても同じ",
+      "hints": [
+        "a * -v と -a * v はどちらも -(a * v) です。",
+        "smul_neg で左を、neg_smul で右を -(a * v) に変えます。",
+        "rw [smul_neg], rw [neg_smul], rfl"
+      ]
+    },
+    "vec.11": {
+      "name": "伸ばす順番",
+      "teaches": "2 回伸ばすのは、積で 1 回伸ばすのと同じ (mul_smul)",
+      "hints": [
+        "新しい規則カード mul_smul は a * b * v = a * (b * v) です。b 倍してから a 倍すると a * b 倍です。数の積は順番を入れ替えられるので (mul_comm)、伸ばす順番も入れ替えられます。",
+        "mul_smul を逆向きに使って a * b * v にまとめ、環の mul_comm で b * a * v にひっくり返してから、mul_smul でまたほどきます。",
+        "rw [← mul_smul], rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.12": {
+      "name": "練習: 積をほどいて伸ばす",
+      "teaches": "積をひっくり返してからほどく",
+      "hints": [
+        "a * b * v は (a * b) 倍したベクトルです。まず数の積をひっくり返してください。",
+        "mul_comm で b * a * v を作り、mul_smul で b * (a * v) にほどきます。",
+        "rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.13": {
+      "name": "引いたものを伸ばすと",
+      "teaches": "引き算はほどいて扱い、またまとめる",
+      "hints": [
+        "引いたベクトルを伸ばすと、伸ばしたものどうしを引いたものと同じです。引き算を足し算と反対のベクトルにほどき、仕事が終わったらまた引き算にまとめます。",
+        "vsub_def で a * (u + -v) を作り、smul_add で分けます。smul_neg が a * -v を -(a * v) に変えたら、vsub_def を逆向きに使って引き算にまとめます。",
+        "rw [vsub_def], rw [smul_add], rw [smul_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.14": {
+      "name": "引いた数で伸ばすと",
+      "teaches": "数の引き算も同じやり方で",
+      "hints": [
+        "今度は引き算が数の側にあります。数の引き算は環のカード sub_def でほどきます。",
+        "sub_def で (a + -b) * v を作り、add_smul で分けます。neg_smul が -b * v を -(b * v) に変えたら、vsub_def を逆向きに使ってまとめます。",
+        "rw [sub_def], rw [add_smul], rw [neg_smul], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.15": {
+      "name": "差の倍が零ベクトルなら同じ倍",
+      "teaches": "受け取るカード eq_of_vsub_eq_zero: 引いたものが零ベクトルなら 2 つのベクトルは等しい",
+      "hints": [
+        "受け取ったカード eq_of_vsub_eq_zero は「u - v = 0 ならば u = v」です。環で証明したのと同じ証明なので、そのまま受け取りました。(a - b) 倍が零ベクトルなら、a 倍と b 倍が等しいことを示してください。",
+        "仮定 h に sub_smul を使うと a * v - b * v = 0 になります。eq_of_vsub_eq_zero を h に当てると a * v = b * v に変わります。",
+        "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "vec.16": {
+      "name": "練習: 同じ倍なら差の倍は零ベクトル",
+      "teaches": "逆向きもできる",
+      "hints": [
+        "前のステージをひっくり返したものです。今度はゴールをほどいていってください。",
+        "sub_smul でゴールを a * v - b * v = 0 にほどき、h で a * v を b * v に変えると vsub_self が閉じます。",
+        "rw [sub_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.17": {
+      "name": "ボス: 和の反対のベクトル",
+      "teaches": "反対のベクトルを -1 倍と見れば、分ける規則ひとつで終わる",
+      "hints": [
+        "和の反対のベクトルは、反対のベクトルの和です。環では足し算の規則だけで長く証明しました。ベクトルには近道があります。8 番の neg_one_smul は、-v は -1 * v だと言っていました。反対のベクトルを -1 倍と見てください。",
+        "neg_one_smul を逆向きに使うと、左の -(u + v) が -1 * (u + v) に変わります。smul_add で -1 * u + -1 * v に分け、neg_one_smul を 2 回使って -u + -v に戻します。",
+        "rw [← neg_one_smul], rw [smul_add], rw [neg_one_smul], rw [neg_one_smul], rfl"
+      ]
+    },
+    "vec.c1": {
+      "name": "挑戦: 2 倍が等しければ",
+      "teaches": "伸ばしたものどうしの差で解く",
+      "hints": [
+        "2 倍が等しい 2 つのベクトルがあります。その差を 2 倍すると零ベクトルです。",
+        "smul_sub で (1 + 1) * u - (1 + 1) * v に分け、two_smul 2 回で u + u - (v + v) を作ります。h で書き換えると vsub_self が閉じます。",
+        "rw [smul_sub], rw [two_smul], rw [two_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.c2": {
+      "name": "挑戦: 反対の反対",
+      "teaches": "反対の反対を -1 * -1 = 1 と見る",
+      "hints": [
+        "反対のベクトルの反対のベクトルは、はじめのベクトルです。-1 倍を 2 回すると (-1 * -1) 倍、つまり 1 倍です。ただし Lean は -1 * -1 をひとりでに計算してはくれません。持っているカードで回り道を探してください。",
+        "neg_one_smul v を逆向きに使って内側の -v を -1 * v に変えると -(-1 * v) です。neg_smul を逆向きに使うと - -1 * v になり、環の neg_neg が - -1 を 1 に縮めます。one_smul で終わりです。",
+        "rw [← neg_one_smul v], rw [← neg_smul], rw [neg_neg], rw [one_smul], rfl"
+      ]
+    },
+    "vec.c3": {
+      "name": "挑戦: 2 倍も 3 倍も零ベクトルなら",
+      "teaches": "3 倍は 2 倍に 1 倍を足したもの",
+      "hints": [
+        "2 倍も 3 倍も零ベクトルであるベクトルは零ベクトルです。3 倍から 2 倍を取り除くと 1 倍が残るからです。",
+        "h2 に add_smul を使うと (1 + 1) * v + 1 * v = 0 に分かれます。h で前の部分を 0 に変え、zero_vadd と one_smul で整えると h2 が v = 0 になります。",
+        "rw [add_smul] at h2, rw [h] at h2, rw [zero_vadd] at h2, rw [one_smul] at h2, exact h2"
+      ]
+    },
+    "vec.c4": {
+      "name": "挑戦: 元に戻せる倍",
+      "teaches": "掛けて 1 になる相手のいる数なら元に戻せる",
+      "hints": [
+        "環の数では割ることができません。だから a * v = 0 だからといって v = 0 とは言えません。けれども a に掛けて 1 になる相手 b があれば言えます。v は 1 * v で、1 は a * b です。",
+        "one_smul v を逆向きに使ってゴールを 1 * v = 0 にし、h を逆向きに使って 1 を a * b に変えます。mul_comm で b * a * v を作り、mul_smul で b * (a * v) にほどくと、h2 が a * v を 0 に変え、smul_zero が閉じます。",
+        "rw [← one_smul v], rw [← h], rw [mul_comm], rw [mul_smul], rw [h2], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.1": {
+      "name": "足したものを送ると",
+      "teaches": "新しい文字 f と規則カード f_add: f は和を和へ送る",
+      "hints": [
+        "このワールドの主役は線形写像 f です。f はベクトルを入れるとベクトルが出てくる関数で、2 つの規則を守ります。1 つめが f_add です。足したものを送った結果は、送ったものを足した結果と同じです。回転、拡大、影を作ることはどれもこういう関数です。",
+        "u + v + w は (u + v) + w です。f_add を 1 回使うと f (u + v) + f w になり、もう 1 回使うと f (u + v) も分かれます。",
+        "rw [f_add], rw [f_add], rfl"
+      ]
+    },
+    "linmap.2": {
+      "name": "零ベクトルは零ベクトルへ",
+      "teaches": "f は零ベクトルを零ベクトルへ送る",
+      "hints": [
+        "和を和へ送る関数は、零ベクトルを零ベクトルへ送ります。「零ベクトルか」を「自分を足してもそのままか」に変えるカードを思い出してください。",
+        "apply eq_zero_of_vadd_self のあとのゴールは f 0 + f 0 = f 0 です。f_add を逆向きに使って f (0 + 0) にまとめ、vadd_zero で縮めます。",
+        "apply eq_zero_of_vadd_self, rw [← f_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.3": {
+      "name": "反対のベクトルは反対のベクトルへ",
+      "teaches": "f は反対のベクトルを反対のベクトルへ送る",
+      "hints": [
+        "反対のベクトルであることを示すには、足して零ベクトルになることを示せば足ります。",
+        "apply eq_vneg_of_vadd_eq_zero のあとのゴールは f v + f (-v) = 0 です。f_add を逆向きに使って f (v + -v) にまとめ、vadd_neg と前のステージの f_zero で閉じます。",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← f_add], rw [vadd_neg], rw [f_zero], rfl"
+      ]
+    },
+    "linmap.4": {
+      "name": "伸ばしたものを送ると",
+      "teaches": "2 つめの規則 f_smul: 伸ばしたものを送ると、送ったものを伸ばしたものと同じ",
+      "hints": [
+        "線形写像の 2 つめの規則が f_smul です。f (a * v) = a * f v。2 つの規則を合わせると、f は「伸ばして足したもの」をそのまま「伸ばして足したもの」へ送ります。これが線形という言葉の意味です。",
+        "f_add で f (a * u) + f (b * v) に分け、f_smul を 2 回使って数を外に出します。",
+        "rw [f_add], rw [f_smul], rw [f_smul], rfl"
+      ]
+    },
+    "linmap.5": {
+      "name": "引いたものを送ると",
+      "teaches": "f は差を差へ送る",
+      "hints": [
+        "引き算はほどいて扱い、またまとめます。ベクトルのワールドの 13 番と同じ歩みです。",
+        "vsub_def で f (u + -v) を作り、f_add で分けます。f_neg が f (-v) を -f v に変えたら、vsub_def を逆向きに使ってまとめます。",
+        "rw [vsub_def], rw [f_add], rw [f_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "linmap.6": {
+      "name": "零ベクトルへ行くベクトル",
+      "teaches": "核: f が零ベクトルへ送るベクトルたち。核の 2 つのベクトルを足しても核にある",
+      "hints": [
+        "f が零ベクトルへ送るベクトルたちを f の核といいます。影を作る写像なら、光の向きに立ったベクトルが核です。核にある 2 つのベクトルを足したものも核にあることを示してください。",
+        "f_add で f u + f v に分け、h1 と h2 でどちらも 0 に変えます。0 + 0 は vadd_zero が縮めます。",
+        "rw [f_add], rw [h1], rw [h2], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.7": {
+      "name": "練習: 伸ばしても零ベクトルへ",
+      "teaches": "核のベクトルは伸ばしても核にある",
+      "hints": [
+        "核にあるベクトルを何倍に伸ばしても、f はそれを零ベクトルへ送ります。",
+        "f_smul で a * f v を作り、h で f v を 0 に変えると、ベクトルのワールドの smul_zero が閉じます。",
+        "rw [f_smul], rw [h], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.8": {
+      "name": "同じ場所へ行く 2 つの差",
+      "teaches": "同じ場所へ行く 2 つのベクトルの差は核にある",
+      "hints": [
+        "f が u と v を同じ場所へ送るなら、その差 u - v は零ベクトルへ行きます。核は「f が見分けられない違い」を集めた場所です。",
+        "f_sub で f u - f v に分け、h で f u を f v に変えると vsub_self が閉じます。",
+        "rw [f_sub], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.9": {
+      "name": "練習: 差が零ベクトルへ行けば",
+      "teaches": "逆向き: 差が核にあれば同じ場所へ行く",
+      "hints": [
+        "前のステージをひっくり返したものです。仮定を直していってください。",
+        "h に f_sub を使うと f u - f v = 0 になり、eq_of_vsub_eq_zero を h に当てると f u = f v に変わります。",
+        "rw [f_sub] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.10": {
+      "name": "零ベクトルへ行くのが零ベクトルだけなら",
+      "teaches": "核に零ベクトルしかなければ、f は異なるベクトルを異なる場所へ送る",
+      "hints": [
+        "線形代数でもっともよく使う事実のひとつです。仮定 hk は「f が零ベクトルへ送るのは零ベクトルだけ」と言っています。すると同じ場所へ行った 2 つのベクトルは同じベクトルです。関数の値をひとつずつ比べなくても、核だけを見ればよいということです。",
+        "8 番のカード f_sub_eq_zero を h に当てると、h が f (u - v) = 0 になります。hk を h に当てると u - v = 0 で、eq_of_vsub_eq_zero を当てると u = v です。",
+        "apply f_sub_eq_zero at h, apply hk at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.11": {
+      "name": "練習: 逆向きに",
+      "teaches": "逆向き: 異なるベクトルを異なる場所へ送るなら、核には零ベクトルしかない",
+      "hints": [
+        "f w = 0 の右の 0 は f 0 と見ることができます。f は零ベクトルを零ベクトルへ送るからです。",
+        "f_zero を逆向きに使って h を f w = f 0 に変え、hi を h に当てると w = 0 になります。",
+        "rw [← f_zero] at h, apply hi at h, exact h"
+      ]
+    },
+    "linmap.12": {
+      "name": "2 つめの写像 g",
+      "teaches": "2 つめの線形写像 g。f でした証明が、文字を変えるだけでそのまま通る",
+      "hints": [
+        "線形写像がもうひとつ来ました。g も同じ 2 つの規則を守ります (g_add、g_smul)。f について証明したことは、g についても同じやり方で証明できます。",
+        "2 番と同じです。apply eq_zero_of_vadd_self のあとに g_add を逆向きに使い、vadd_zero で縮めます。",
+        "apply eq_zero_of_vadd_self, rw [← g_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.13": {
+      "name": "続けて送る",
+      "teaches": "合成: f で送ってから g で送る。これも和を和へ送る",
+      "hints": [
+        "g (f v) は v を f で送り、その結果をさらに g で送ったものです。線形写像を 2 つ続けても線形写像です。内側からほどいていってください。",
+        "f_add で内側を f u + f v に分けると g (f u + f v) になり、g_add が外側を分けます。",
+        "rw [f_add], rw [g_add], rfl"
+      ]
+    },
+    "linmap.14": {
+      "name": "練習: 続けて送っても零ベクトルへ",
+      "teaches": "f の核は、続けて送る写像の核にも入っている",
+      "hints": [
+        "f が零ベクトルへ送ったベクトルは、さらに g で送っても零ベクトルです。",
+        "h で f v を 0 に変え、g_zero を使います。",
+        "rw [h], rw [g_zero], rfl"
+      ]
+    },
+    "linmap.15": {
+      "name": "伸びるだけのベクトル",
+      "teaches": "固有ベクトル: f が向きはそのままにして a 倍に伸ばすだけのベクトル",
+      "hints": [
+        "f v = a * v となるベクトル v を f の固有ベクトル、a を固有値といいます。f が v の向きには触れず、長さだけを a 倍にするという意味です。同じ倍で伸びる 2 つのベクトルを足したものも同じ倍で伸びることを示してください。",
+        "f_add で分け、h1 と h2 で a * u + a * v を作ります。右は smul_add でほどくと同じ式になります。",
+        "rw [f_add], rw [h1], rw [h2], rw [smul_add], rfl"
+      ]
+    },
+    "linmap.16": {
+      "name": "練習: 2 回送ると",
+      "teaches": "固有ベクトルに f を 2 回使うと a * a 倍",
+      "hints": [
+        "a 倍に伸びるベクトルに f を 2 回使うと a * a 倍になります。",
+        "h で内側の f v を a * v に変えると f (a * v) です。f_smul で a * f v を作り、h をもう 1 回使うと a * (a * v) です。右を mul_smul でほどくと同じになります。",
+        "rw [h], rw [f_smul], rw [h], rw [mul_smul], rfl"
+      ]
+    },
+    "linmap.17": {
+      "name": "伸びる倍が 2 つあれば",
+      "teaches": "ひとつのベクトルが a 倍にも b 倍にも伸びるなら",
+      "hints": [
+        "同じベクトルが f で a 倍にも b 倍にもなるとします。すると a * v と b * v は同じベクトルなので、その差 (a - b) * v は零ベクトルです。",
+        "sub_smul で a * v - b * v = 0 にほどきます。h1 を逆向きに使って a * v を f v に、h2 を逆向きに使って b * v を f v に変えると vsub_self が閉じます。",
+        "rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.18": {
+      "name": "2 回しても同じ写像",
+      "teaches": "射影: 2 回しても 1 回したのと同じ写像",
+      "hints": [
+        "影の影は影のままです。このように f (f w) = f w となる写像を射影といいます。仮定 hp がそのことを言っています。射影では、ベクトルから自分の影を引いたもの v - f v が核にあります。",
+        "f_sub で f v - f (f v) に分け、hp で f (f v) を f v に変えると vsub_self が閉じます。",
+        "rw [f_sub], rw [hp], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.19": {
+      "name": "ボス: 2 回すると消える写像",
+      "teaches": "f を 2 回すると零ベクトルになるとき、「足す f」は「引く f」で元に戻る",
+      "hints": [
+        "仮定 hn は、f を 2 回使うと何でも零ベクトルになると言っています。そんな f でベクトル v を v + f v に移したとします。移したベクトルからその f を引くと、はじめの v に戻ります。数で (1 + x)(1 - x) = 1 - x * x となるのと同じことです。",
+        "f_add で f (v + f v) を f v + f (f v) に分け、hn と vadd_zero で f v だけを残します。残った v + f v - f v = v は vsub_def でほどき、vadd_assoc で f v + -f v をまとめて vadd_neg と vadd_zero で消します。",
+        "rw [f_add], rw [hn], rw [vadd_zero], rw [vsub_def], rw [vadd_assoc], rw [vadd_neg], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.c1": {
+      "name": "挑戦: 2 回すると元の場所",
+      "teaches": "2 回すると元に戻る写像では、v + f v は動かない",
+      "hints": [
+        "鏡に映すことのように、2 回すると元に戻る写像があります (hi)。そんな f は v + f v をその場に置いたままにします。",
+        "f_add で f v + f (f v) に分け、hi で f (f v) を v に変えると f v + v です。vadd_comm でひっくり返します。",
+        "rw [f_add], rw [hi], rw [vadd_comm], rfl"
+      ]
+    },
+    "linmap.c2": {
+      "name": "挑戦: 入れ替えられる 2 つの写像",
+      "teaches": "f と g が入れ替えられるなら、g は f の固有ベクトルを固有ベクトルへ送る",
+      "hints": [
+        "仮定 hc は、f と g をどちらの順で続けても同じだと言っています。v が f で a 倍に伸びるベクトルなら、g v も f で a 倍に伸びます。",
+        "hc で f (g v) を g (f v) に変え、h で f v を a * v に変えます。g_smul が a を外に出します。",
+        "rw [hc], rw [h], rw [g_smul], rfl"
+      ]
+    },
+    "linmap.c3": {
+      "name": "挑戦: 元に戻す写像があれば",
+      "teaches": "元に戻す写像があれば、f は異なるベクトルを異なる場所へ送る",
+      "hints": [
+        "仮定 hl は、f で送ったものを g が元の場所に戻すと言っています。すると f が同じ場所へ送った 2 つのベクトルは同じベクトルです。hl を u について取り出してみてください。",
+        "have h2 := hl u で g (f u) = u を取り出します。h で f u を f v に変えると g (f v) = u で、hl で左を v に縮めると h2 が v = u です。h2 でゴールの v を u に変えれば終わりです。",
+        "have h2 := hl u, rw [h] at h2, rw [hl] at h2, rw [h2], rfl"
+      ]
+    },
+    "linmap.c4": {
+      "name": "挑戦: 倍が違えば、どちらでも伸びるベクトルは零ベクトルだけ",
+      "teaches": "固有値が違えば固有ベクトルも違う。差で「割れる」とき",
+      "hints": [
+        "ひとつのベクトルが f で a 倍にも b 倍にもなるなら (a - b) * v = 0 です (17 番)。ここから v = 0 と言うには a - b で割らなければなりませんが、環では割れません。そこで仮定 hc が、a - b に掛けて 1 になる相手 c をくれます。v は 1 * v で、1 は c * (a - b) です。",
+        "one_smul v を逆向きに使ってゴールを 1 * v = 0 にし、hc を逆向きに使って c * (a - b) * v に変えます。mul_smul で c * ((a - b) * v) にほどき、sub_smul で内側を a * v - b * v に分けます。h1 と h2 を逆向きに使ってどちらも f v に変えると、vsub_self と smul_zero が閉じます。",
+        "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
+      ]
+    },
+    "deriv.1": {
+      "name": "足したものを微分すると",
+      "teaches": "新しい記号 D（微分）とルールカード D_add：足したものの微分は、微分したものの和",
+      "hints": [
+        "新しい木に来ました。この木では環の文字を x の関数として読みます。p、q、r は関数で、0 と 1 はいつもその値の関数（定数関数）です。足し算と掛け算のカードは環で使っていたものそのままです。新しくできたのは D ひとつです。D p は p を微分した関数、つまり p が変わる速さです。極限は使わず、D が従うルールだけで計算します。最初のルールは D_add です。足したものを微分すると、別々に微分して足したものと同じです。",
+        "p + q + r は (p + q) + r です。D_add を一度使うと D (p + q) + D r になり、もう一度使うと D (p + q) も分かれます。",
+        "rw [D_add], rw [D_add], rfl"
+      ]
+    },
+    "deriv.2": {
+      "name": "0 の微分",
+      "teaches": "いつも 0 の関数を微分すると 0。「0 か」を「自分を足してもそのままか」に替えて解く",
+      "hints": [
+        "いつも 0 の関数は変わらないので、微分すると 0 です。ルールにはなく、D_add から出てくる定理です。環のワールドで a * 0 = 0 を示したときのカード eq_zero_of_add_self を思い出してください。",
+        "apply に eq_zero_of_add_self を置くと、ゴールが D 0 + D 0 = D 0 になります。D_add を逆向きに使って D (0 + 0) にまとめ、add_zero で縮めます。",
+        "apply eq_zero_of_add_self, rw [← D_add], rw [add_zero], rfl"
+      ]
+    },
+    "deriv.3": {
+      "name": "反対の数の微分",
+      "teaches": "符号を変えた関数の微分は、微分の符号を変えたもの",
+      "hints": [
+        "反対の数であることを示すには、足して 0 になることを示せばよいのです。環のカード eq_neg_of_add_eq_zero がその仕事をします。",
+        "apply に eq_neg_of_add_eq_zero を置くと、ゴールが D p + D (-p) = 0 になります。D_add を逆向きに使って D (p + -p) にまとめ、add_neg と今作った D_zero で閉じます。",
+        "apply eq_neg_of_add_eq_zero, rw [← D_add], rw [add_neg], rw [D_zero], rfl"
+      ]
+    },
+    "deriv.4": {
+      "name": "引いたものを微分すると",
+      "teaches": "引いたものの微分は、微分したものの差",
+      "hints": [
+        "引き算は開いて扱い、また閉じます。p - q は p + -q の省略です（sub_def）。",
+        "sub_def で D (p + -q) を作り、D_add で分けます。D_neg が D (-q) を -D q に変えたら、sub_def を逆向きに使って引き算にまとめます。",
+        "rw [sub_def], rw [D_add], rw [D_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "deriv.5": {
+      "name": "x² の微分",
+      "teaches": "関数 X と積のルール D_mul：前を微分して後ろを掛け、前に後ろの微分を掛けて足す",
+      "hints": [
+        "X は「x を入れると x が出る」関数です。X の微分は 1 です（D_X）。そして微分でいちばん大事なルールが出てきます。積のルール D_mul です。D (p * q) = D p * q + p * D q。積を微分するときは、ひとつずつ交互に微分して足します。この二つで x² の微分が 2x であることを示してください。2x は X + X と書きました。",
+        "D_mul で D X * X + X * D X を作り、D_X で D X を 1 に変えます。one_mul と mul_one で 1 を消すと X + X です。",
+        "rw [D_mul], rw [D_X], rw [one_mul], rw [mul_one], rfl"
+      ]
+    },
+    "deriv.6": {
+      "name": "練習: x² + x の微分",
+      "teaches": "作ったカードで多項式を微分する",
+      "hints": [
+        "x² + x を微分すると 2x + 1 です。今作ったカード D_X_sq を使ってみてください。",
+        "D_add で分け、D_X_sq と D_X でひとつずつ変えます。",
+        "rw [D_add], rw [D_X_sq], rw [D_X], rfl"
+      ]
+    },
+    "deriv.7": {
+      "name": "1 の微分",
+      "teaches": "いつも 1 の関数の微分も 0。今度は積のルールから出てくる",
+      "hints": [
+        "いつも 1 の関数も変わらないので、微分すると 0 のはずです。でもこれもルールカードにありません。1 は掛け算の数なので、積のルールから引き出します。鍵は 1 = 1 * 1 です。1 * 1 を積のルールで微分すると D 1 が二度出てきます。",
+        "apply に eq_zero_of_add_self を置くと、ゴールは D 1 + D 1 = D 1 です。mul_one を逆向きに使って三番目の 1 だけを 1 * 1 に変え（nth_rw 3）、D_mul で開くと右辺が D 1 * 1 + 1 * D 1 になります。mul_one と one_mul で 1 を消すと両辺が同じです。",
+        "apply eq_zero_of_add_self, nth_rw 3 [← mul_one 1], rw [D_mul], rw [mul_one], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.8": {
+      "name": "練習: 定数を掛けた関数",
+      "teaches": "微分が 0 の関数（定数）は微分の外に出る",
+      "hints": [
+        "微分すると 0 になる関数を定数と呼びます。仮定 h は c が定数だと言っています。定数を掛けた関数を微分すると、定数はそのまま外に残ります。",
+        "D_mul で D c * p + c * D p を作り、h で D c を 0 に変えます。zero_mul と zero_add で前の部分を消します。",
+        "rw [D_mul], rw [h], rw [zero_mul], rw [zero_add], rfl"
+      ]
+    },
+    "deriv.9": {
+      "name": "2 倍の微分",
+      "teaches": "1 + 1 も定数。2 倍した関数の微分は、微分の 2 倍",
+      "hints": [
+        "1 + 1 はいつも 2 の関数です。1 の微分が 0 なので、1 + 1 の微分も 0 です。",
+        "D_mul で開くと D (1 + 1) * p + (1 + 1) * D p です。D_add と D_one で D (1 + 1) を 0 + 0 にして add_zero で縮め、zero_mul と zero_add で前の部分を消します。",
+        "rw [D_mul], rw [D_add], rw [D_one], rw [add_zero], rw [zero_mul], rw [zero_add], rfl"
+      ]
+    },
+    "deriv.10": {
+      "name": "2 乗の微分",
+      "teaches": "p² の微分は 2 · p · p'。連鎖律の最初の姿",
+      "hints": [
+        "x² の微分は 2x でした。X の場所にどんな関数 p が来たらどうなるでしょうか。2p ではなく、2p に p の微分がもう一度掛かります。中に入っている関数の微分がついてくること、これが連鎖律の最初の姿です。",
+        "D_mul で D p * p + p * D p を作ります。mul_comm (D p) p で前の部分を p * D p に裏返すと、同じものが二つです。右辺は add_mul で 1 * (p * D p) + 1 * (p * D p) に分け、one_mul で 1 を消すと同じ式です。",
+        "rw [D_mul], rw [mul_comm (D p) p], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.11": {
+      "name": "練習: x を掛けた関数",
+      "teaches": "x を掛けた関数の微分",
+      "hints": [
+        "x · p を微分します。積のルールを使うと X が微分されて 1 になります。",
+        "D_mul で D X * p + X * D p を作り、D_X と one_mul で前の部分を p に縮めます。",
+        "rw [D_mul], rw [D_X], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.12": {
+      "name": "微分して掛ける、掛けて微分する",
+      "teaches": "「x を掛けて微分」と「微分して x を掛ける」は違う。その差はいつも元の関数",
+      "hints": [
+        "関数に x を掛けてから微分したものと、微分してから x を掛けたものは同じではありません。順番を変えると結果が変わります。驚くことに、二つの差はいつも元の関数 p です。量子力学で位置と運動量が入れ替えられないと言うときに使う、まさにその式です。",
+        "今作った D_X_mul で D (X * p) を p + X * D p に変えると p + X * D p - X * D p です。環のカード add_sub_cancel が足して引いたものを消します。",
+        "rw [D_X_mul], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "deriv.13": {
+      "name": "三つの積",
+      "teaches": "三つを掛けたものの微分：ひとつずつ交互に微分する",
+      "hints": [
+        "三つを掛けたものも同じルールです。ひとつずつ交互に微分した三つを足します。",
+        "p * q * r は (p * q) * r です。D_mul を二度使うと (D p * q + p * D q) * r + p * q * D r になり、add_mul で前の部分を分けます。",
+        "rw [D_mul], rw [D_mul], rw [add_mul], rfl"
+      ]
+    },
+    "deriv.14": {
+      "name": "x³ の微分",
+      "teaches": "x³ の微分は 3x²。指数が前に降りてくる",
+      "hints": [
+        "x³ を微分すると 3x² です。x³ を x² · x と見て積のルールを使うと、x² の微分がまた使えます。両辺を X * X を三つ足した形に広げて合わせます。",
+        "D_mul、D_X_sq、D_X、mul_one を順に使うと、左辺が (X + X) * X + X * X です。add_mul を一度使うと左辺が X * X + X * X + X * X に広がります。あと二度使うと右辺が 1 * (X * X) を三つ足したものに分かれ、one_mul で 1 を消すと同じ形です。",
+        "rw [D_mul], rw [D_X_sq], rw [D_X], rw [mul_one], rw [add_mul], rw [add_mul], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.15": {
+      "name": "掛けて 1 になる二つの関数",
+      "teaches": "積のルールを逆に読む。積が定数なら、交互に微分した和は 0",
+      "hints": [
+        "環には割り算がないので 1/p と書けません。代わりに「p に掛けて 1 になる q」を仮定に置きます。ゴールの左辺は積のルールの右辺とまったく同じ形です。ルールを逆に読んでみてください。",
+        "D_mul を逆向きに使うと左辺が D (p * q) にまとまります。h で p * q を 1 に変え、D_one で閉じます。",
+        "rw [← D_mul], rw [h], rw [D_one], rfl"
+      ]
+    },
+    "deriv.16": {
+      "name": "練習: 逆数の微分",
+      "teaches": "今作ったカードをゴールに当てる",
+      "hints": [
+        "同じ事実を反対の数で書いたものです。1/p の微分にマイナスの符号がつく理由がここにあります。",
+        "apply に eq_neg_of_add_eq_zero を置くと、ゴールは p * D q + D p * q = 0 です。add_comm で順番を裏返すと D_of_inv の形なので apply で当て、残った p * q = 1 は h で閉じます。",
+        "apply eq_neg_of_add_eq_zero, rw [add_comm], apply D_of_inv, exact h"
+      ]
+    },
+    "deriv.17": {
+      "name": "ボス: 2 回微分した積",
+      "teaches": "積を 2 回微分すると真ん中の項が二度出てくる。(a + b)² = a² + 2ab + b² と同じ形",
+      "hints": [
+        "積を 2 回微分します。一度微分すると項が二つで、それぞれをまた積のルールで微分すると四つです。その中に D p * D q が二度出てきます。(a + b)² を開くと ab が二度出てくるのと同じ理由です。ライプニッツのルールと呼ばれます。",
+        "D_mul、D_add、D_mul、D_mul を順に使うと、左辺が D (D p) * q + D p * D q + (D p * D q + p * D (D q)) です。右辺の (1 + 1) * (D p * D q) は add_mul と one_mul で D p * D q を二つ足したものに広げます。残りは括弧だけです。add_assoc を三度使うと両辺の括弧がすべて後ろに集まります。",
+        "rw [D_mul], rw [D_add], rw [D_mul], rw [D_mul], rw [add_mul], rw [one_mul], rw [add_assoc], rw [add_assoc], rw [add_assoc], rfl"
+      ]
+    },
+    "deriv.c1": {
+      "name": "挑戦: 定数どうしを掛けると",
+      "teaches": "定数どうしを掛けたものも定数",
+      "hints": [
+        "微分が 0 の関数を二つ掛けても、微分は 0 です。",
+        "D_mul で開き、h1、h2 で微分を 0 に変えます。zero_mul、mul_zero、add_zero で整理します。",
+        "rw [D_mul], rw [h1], rw [h2], rw [zero_mul], rw [mul_zero], rw [add_zero], rfl"
+      ]
+    },
+    "deriv.c2": {
+      "name": "挑戦: 部分積分",
+      "teaches": "微分して p · q' になる関数を探す。部分積分の式",
+      "hints": [
+        "積分は微分を逆にたどることです。「微分すると p * D q になる関数」を見つけたいのです。D p * q の積分 r を知っていれば（仮定 h）、答えは p * q - r です。部分積分と呼ばれる方法です。",
+        "D_sub と D_mul で開くと D p * q + p * D q - D r です。h で D r を D p * q に変え、add_comm で前の和を裏返すと add_sub_cancel が閉じます。",
+        "rw [D_sub], rw [D_mul], rw [h], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "deriv.c3": {
+      "name": "挑戦: 2 乗して x になる関数",
+      "teaches": "√x の微分。式を知らなくても微分はわかる",
+      "hints": [
+        "2 乗して x になる関数 p があるとします。√x です。p がどんな形か知らなくても、p の微分が何かはわかります。2 · p · p' = 1、つまり p' = 1/(2√x) です。ゴールの左辺をどこで見たか思い出してください。",
+        "左辺は D_sq の右辺と同じです。D_sq を逆向きに使うと D (p * p) になり、h で p * p を X に変えてから D_X で閉じます。",
+        "rw [← D_sq], rw [h], rw [D_X], rfl"
+      ]
+    },
+    "deriv.c4": {
+      "name": "挑戦: 3 乗の微分",
+      "teaches": "p³ の微分は 3 · p² · p'",
+      "hints": [
+        "p³ を微分すると 3p² に p の微分が掛かります。p³ を p² · p と見て、積のルールと D_sq を使います。そのあとは積の順番と括弧を合わせる作業です。右辺の 1 + 1 + 1 を (1 + 1) と 1 に分けると、左辺と比べやすくなります。",
+        "D_mul と D_sq で左辺を (1 + 1) * (p * D p) * p + p * p * D p にします。add_mul で右辺を (1 + 1) * (p * p * D p) + 1 * (p * p * D p) に分け、one_mul で 1 を消します。mul_assoc を二度使い、mul_comm (D p) p で順番を合わせてから、mul_assoc を逆向きに使って p * (p * D p) の括弧を合わせます。",
+        "rw [D_mul], rw [D_sq], rw [add_mul (1 + 1) 1 (p * p * D p)], rw [one_mul], rw [mul_assoc], rw [mul_assoc], rw [mul_comm (D p) p], rw [← mul_assoc p p (D p)], rfl"
+      ]
+    },
+    "wave.1": {
+      "name": "サインとコサイン",
+      "teaches": "新しい関数 sin、cos とルールカード D_sin、D_cos：サインを微分するとコサイン、コサインを微分するとマイナスサイン",
+      "hints": [
+        "新しい関数が二つ来ました。sin と cos は波のように上下する関数です。円の上を回る点の高さが sin、横の位置が cos です。ここでは形ではなくルール二つだけを知っています。sin を微分すると cos（D_sin）、cos を微分すると -sin です（D_cos）。",
+        "D_add で分け、D_sin、D_cos で変えると cos + -sin です。sub_def を逆向きに使って引き算にまとめます。",
+        "rw [D_add], rw [D_sin], rw [D_cos], rw [← sub_def], rfl"
+      ]
+    },
+    "wave.2": {
+      "name": "2 回微分したサイン",
+      "teaches": "サインを 2 回微分すると、符号だけ変わった自分自身",
+      "hints": [
+        "sin を 2 回微分すると -sin です。2 回微分すると符号だけ変わって戻ってくること、これが揺れるもの（ばね、振り子、音）の式です。",
+        "D_sin で内側を cos に変え、D_cos でもう一度微分します。",
+        "rw [D_sin], rw [D_cos], rfl"
+      ]
+    },
+    "wave.3": {
+      "name": "練習: 2 回微分したコサイン",
+      "teaches": "コサインも同じ",
+      "hints": [
+        "cos も 2 回微分すると -cos です。今度は途中に反対の数の微分がはさまっています。",
+        "D_cos で D (-sin) を作り、微分のワールドで作った D_neg で -D sin に変えてから D_sin を使います。",
+        "rw [D_cos], rw [D_neg], rw [D_sin], rfl"
+      ]
+    },
+    "wave.4": {
+      "name": "サイン掛けるコサイン",
+      "teaches": "積のルールを三角関数に使う",
+      "hints": [
+        "sin · cos を微分します。積のルールで開くと cos² - sin² が出てきます。",
+        "D_mul、D_sin、D_cos で cos * cos + sin * -sin を作ります。環のカード mul_neg で符号を外に出し、sub_def を逆向きに使って引き算にまとめます。",
+        "rw [D_mul], rw [D_sin], rw [D_cos], rw [mul_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "wave.5": {
+      "name": "サインの 2 乗",
+      "teaches": "2 乗の微分カード D_sq を使う",
+      "hints": [
+        "sin² の微分です。微分のワールドで作った D_sq はまさにこういうときのカードです。",
+        "D_sq で (1 + 1) * (sin * D sin) を作り、D_sin で変えます。",
+        "rw [D_sq], rw [D_sin], rfl"
+      ]
+    },
+    "wave.6": {
+      "name": "練習: コサインの 2 乗",
+      "teaches": "符号を外に出す",
+      "hints": [
+        "cos² の微分にはマイナスの符号がつきます。",
+        "D_sq と D_cos で (1 + 1) * (cos * -sin) を作り、mul_neg を二度使って符号をいちばん外に出します。",
+        "rw [D_sq], rw [D_cos], rw [mul_neg], rw [mul_neg], rfl"
+      ]
+    },
+    "wave.7": {
+      "name": "sin² + cos² は変わらない",
+      "teaches": "sin² + cos² の微分は 0。円の上を回る点は中心からいつも同じ距離にある",
+      "hints": [
+        "sin² + cos² = 1 という式を聞いたことがあるでしょう。円の上を回る点は中心からいつも同じ距離にあるという意味です。ここではその値が 1 かどうかは言えませんが、変わらないことは証明できます。微分が 0 です。",
+        "D_add で分け、D_sin_sq と D_cos_sq で変えると (1 + 1) * (sin * cos) + -((1 + 1) * (cos * sin)) です。mul_comm cos sin で順番を合わせると add_neg が閉じます。",
+        "rw [D_add], rw [D_sin_sq], rw [D_cos_sq], rw [mul_comm cos sin], rw [add_neg], rfl"
+      ]
+    },
+    "wave.8": {
+      "name": "指数関数",
+      "teaches": "新しい関数 exp とルールカード D_exp：微分しても自分自身の関数",
+      "hints": [
+        "exp は指数関数 eˣ です。ルールはひとつ。微分しても自分自身です（D_exp）。大きいほど速く増えるもの、複利や細菌の数がこういう関数です。exp の 2 乗を微分すると 2 乗の 2 倍になります。",
+        "D_sq で (1 + 1) * (exp * D exp) を作り、D_exp で変えます。",
+        "rw [D_sq], rw [D_exp], rfl"
+      ]
+    },
+    "wave.9": {
+      "name": "x 掛ける指数関数",
+      "teaches": "積のルールと D_exp",
+      "hints": [
+        "x · eˣ を微分すると (1 + x) · eˣ です。",
+        "D_mul、D_X、D_exp で 1 * exp + X * exp を作ります。右辺を add_mul で分けると同じ式です。",
+        "rw [D_mul], rw [D_X], rw [D_exp], rw [add_mul], rfl"
+      ]
+    },
+    "wave.10": {
+      "name": "練習: 指数関数掛けるサイン",
+      "teaches": "三つのルールを一緒に使う",
+      "hints": [
+        "eˣ · sin x はだんだん大きく揺れる関数です。",
+        "D_mul、D_exp、D_sin で exp * sin + exp * cos を作ります。右辺を mul_add で分けると同じ式です。",
+        "rw [D_mul], rw [D_exp], rw [D_sin], rw [mul_add], rfl"
+      ]
+    },
+    "wave.11": {
+      "name": "微分してもそのままの関数たち",
+      "teaches": "微分方程式 D p = p。解を二つ足しても解",
+      "hints": [
+        "ここからは関数の形ではなく「微分するとどうなるか」だけを仮定に置きます。こういう式を微分方程式と呼びます。D p = p は「微分してもそのまま」という式で、exp がその解です。解を二つ足したものも解であることを示してください。",
+        "D_add で分け、h1、h2 で変えます。",
+        "rw [D_add], rw [h1], rw [h2], rfl"
+      ]
+    },
+    "wave.12": {
+      "name": "練習: 解の定数倍",
+      "teaches": "解に定数を掛けても解",
+      "hints": [
+        "解に定数を掛けたものも解です。だから D p = p の解はひとつではなく、c · eˣ の形でとてもたくさんあります。",
+        "D_mul で開き、hc で D c を 0 に変えます。zero_mul と zero_add で前の部分を消し、h で D p を p に変えます。",
+        "rw [D_mul], rw [hc], rw [zero_mul], rw [zero_add], rw [h], rfl"
+      ]
+    },
+    "wave.13": {
+      "name": "増える関数掛ける減る関数",
+      "teaches": "eˣ · e⁻ˣ は定数",
+      "hints": [
+        "p は微分してもそのままの関数（eˣ のように増える関数）、q は微分すると符号が変わる関数（e⁻ˣ のように減る関数）です。二つを掛けると、増える分だけ減るので変わりません。",
+        "D_mul で開き、h1、h2 で変えると p * q + p * -q です。mul_neg で符号を出すと add_neg が閉じます。",
+        "rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [add_neg], rfl"
+      ]
+    },
+    "wave.14": {
+      "name": "サインとコサインに似た組",
+      "teaches": "微分すると互いになる組は、2 乗の和が変わらない",
+      "hints": [
+        "7 番で sin² + cos² が変わらないことを示しました。そのとき使ったのは「sin を微分すると cos、cos を微分すると -sin」だけでした。だから同じ関係にある組なら何でも、2 乗の和は変わりません。ばねでは、これがエネルギーが保存されるという意味です。",
+        "D_add で分け、D_sq を二度使います。h1、h2 で微分を変えると (1 + 1) * (p * q) + (1 + 1) * (q * -p) です。mul_neg 二回で符号を出し、mul_comm q p で順番を合わせると add_neg が閉じます。",
+        "rw [D_add], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_neg], rw [mul_neg], rw [mul_comm q p], rw [add_neg], rfl"
+      ]
+    },
+    "wave.15": {
+      "name": "練習: 減る関数を 2 回微分すると",
+      "teaches": "仮定を二度使う",
+      "hints": [
+        "微分すると符号が変わる関数は、2 回微分すると元に戻ります。",
+        "h で内側を -q に変え、D_neg で -D q を作ります。h をもう一度使うと - -q で、neg_neg が消します。",
+        "rw [h], rw [D_neg], rw [h], rw [neg_neg], rfl"
+      ]
+    },
+    "wave.16": {
+      "name": "揺れの式",
+      "teaches": "2 回微分すると符号が変わる関数たち。二つ足してもそうなる",
+      "hints": [
+        "D (D p) = -p は揺れの式です。sin と cos が解でした（2 番、3 番）。解を二つ足したものも解です。二つの波が重なっても波である理由です。",
+        "D_add を二度使って D (D p) + D (D q) に分け、h1、h2 で変えます。右辺は環のカード neg_add_distrib で -p + -q に広げます。",
+        "rw [D_add], rw [D_add], rw [h1], rw [h2], rw [neg_add_distrib], rfl"
+      ]
+    },
+    "wave.17": {
+      "name": "ボス: 二つの波が守るもの",
+      "teaches": "揺れの式の二つの解 p、q について、p · q' - p' · q は変わらない",
+      "hints": [
+        "揺れの式の解が二つあります。どんな形かはわかりません。それでも p * D q - D p * q という量は変わりません。p が cos で q が sin なら、この量はまさに cos² + sin² です。ロンスキアンと呼ばれ、二つの解が本当に違う解かどうかを見分けるのに使います。",
+        "D_sub で分け、D_mul を二度使うと D p * D q + p * D (D q) - (D (D p) * q + D p * D q) です。h1、h2 で 2 回微分したものを変え、mul_neg と neg_mul で符号を出すと D p * D q + -(p * q) - (-(p * q) + D p * D q) です。add_comm で前の和を裏返すと同じものを引く形なので、sub_self が閉じます。",
+        "rw [D_sub], rw [D_mul], rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [neg_mul], rw [add_comm], rw [sub_self], rfl"
+      ]
+    },
+    "wave.c1": {
+      "name": "挑戦: x sin x + cos x",
+      "teaches": "x cos x の積分を確かめる",
+      "hints": [
+        "x · sin x + cos x を微分すると sin が消えて x · cos x だけが残ります。逆に読むと、x · cos x の積分を見つけたことになります。",
+        "D_add で分け、D_X_mul、D_sin、D_cos で変えると sin + X * cos + -sin です。add_comm で -sin を前に送ると、環のカード neg_add_cancel_left が sin を消します。",
+        "rw [D_add], rw [D_X_mul], rw [D_sin], rw [D_cos], rw [add_comm], rw [neg_add_cancel_left], rfl"
+      ]
+    },
+    "wave.c2": {
+      "name": "挑戦: x eˣ の積分",
+      "teaches": "微分して x · eˣ になる関数",
+      "hints": [
+        "微分して x · eˣ になる関数は x · eˣ - eˣ です。部分積分で見つける答えですが、ここでは微分して合っているか確かめます。",
+        "D_sub で分け、D_X_mul と D_exp で変えると exp + X * exp - exp です。add_comm で前の和を裏返すと add_sub_cancel が閉じます。",
+        "rw [D_sub], rw [D_X_mul], rw [D_exp], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "wave.c3": {
+      "name": "挑戦: 互いになる組",
+      "teaches": "微分すると符号なしで互いになる組は、2 乗の差が変わらない",
+      "hints": [
+        "今度の組には符号がありません。微分するとただ互いになります。双曲線関数 cosh、sinh がこういう組です。このときは 2 乗の和ではなく 2 乗の差が変わりません。",
+        "D_sub で分け、D_sq を二度使います。h1、h2 で変えると (1 + 1) * (p * q) - (1 + 1) * (q * p) です。mul_comm q p で順番を合わせると sub_self が閉じます。",
+        "rw [D_sub], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_comm q p], rw [sub_self], rfl"
+      ]
+    },
+    "wave.c4": {
+      "name": "挑戦: 指数関数の逆数",
+      "teaches": "eˣ に掛けて 1 になる関数は、微分すると符号が変わる。e⁻ˣ の微分",
+      "hints": [
+        "exp に掛けて 1 になる関数 q があります。e⁻ˣ です。この関数の微分が -q であることを示してください。わかっているのは exp * q = 1 ひとつだけです。微分のワールドの D_of_inv に仮定 h を入れると、D q の入った式がひとつ手に入ります。そこから D q だけを残すには exp を消さなければなりませんが、割り算がないので q を掛けて消します。",
+        "have h2 := D_of_inv h で D exp * q + exp * D q = 0 を得ます。D_exp と h で 1 + exp * D q = 0 に縮め、eq_neg_of_add_eq_zero を当てると h2 が exp * D q = -1 です。ゴールの D q を one_mul を逆向きに使って 1 * D q と書き、h を逆向きに使って 1 を exp * q に変えます。mul_comm exp q と mul_assoc で q * (exp * D q) を作ると、h2 が q * -1 に変え、mul_neg と mul_one で -q になります。",
+        "have h2 := D_of_inv h, rw [D_exp] at h2, rw [h] at h2, apply eq_neg_of_add_eq_zero at h2, rw [← one_mul (D q)], rw [← h], rw [mul_comm exp q], rw [mul_assoc], rw [h2], rw [mul_neg], rw [mul_one], rfl"
+      ]
+    },
+    "chance.1": {
+      "name": "重ならない二つの事象",
+      "teaches": "事象と確率 P。ルールカード P_add：重ならない二つの事象は確率を足す",
+      "hints": [
+        "新しい木に来ました。A、B は事象です。「サイコロで偶数が出る」のようなものです。A ∪ B は「A または B」、A ∩ B は「A かつ B」で、∅ は起こりえない事象です。P A は A が起こる確率で、環の数です。だから足し算と掛け算のカードは環で使ったものをそのまま使います。最初のルールは P_add です。二つの事象が同時に起こらないなら(A ∩ B = ∅)、「A または B」の確率は二つの確率の和です。",
+        "ゴールの右辺は P B + P A で、順番が逆です。add_comm で P A + P B に変えて apply に P_add を置くと、残るゴールは A ∩ B = ∅ です。仮定 h がまさにそれです。",
+        "rw [add_comm], apply P_add, exact h"
+      ]
+    },
+    "chance.2": {
+      "name": "練習: 三つの事象",
+      "teaches": "仮定に P_add を当てると、その仮定が確率の式に変わる",
+      "hints": [
+        "どの二つも重ならない三つの事象です。P_add は仮定にも当てられます。「重ならない」という仮定に当てると、その仮定が「合わせたものの確率は確率の和」という式に変わります。",
+        "apply で P_add を h2 に当てると h2 が P (A ∪ B ∪ C) = P (A ∪ B) + P C になります。h2 でゴールを書き換え、h1 にも同じことをします。",
+        "apply P_add at h2, rw [h2], apply P_add at h1, rw [h1], rfl"
+      ]
+    },
+    "chance.3": {
+      "name": "起こるか、起こらないか",
+      "teaches": "余事象 Aᶜ と全事象 Ω。A の確率と A でない確率を足すと 1",
+      "hints": [
+        "Aᶜ は「A が起こらない」という事象(余事象)です。Ω は必ず起こる事象で、その確率は 1 です(P_univ)。A と Aᶜ は同時に起こらず(inter_compl)、どちらかは必ず起こります(union_compl)。この三つから「起こる確率と起こらない確率を足すと 1」を示します。ゴールから始めず、わかっている事実を仮定として取り出して整えてみましょう。",
+        "have に inter_compl を置いて A を入れると h: A ∩ Aᶜ = ∅ ができます。P_add を h に当てると h が P (A ∪ Aᶜ) = P A + P Aᶜ になります。union_compl と P_univ で h の左辺を 1 にすると h: 1 = P A + P Aᶜ です。h を逆向きに使ってゴールを閉じます。",
+        "have h := inter_compl A, apply P_add at h, rw [union_compl] at h, rw [P_univ] at h, rw [← h], rfl"
+      ]
+    },
+    "chance.4": {
+      "name": "余事象の確率",
+      "teaches": "起こらない確率は、1 から起こる確率を引いたもの",
+      "hints": [
+        "「少なくとも一回 6 が出る確率」のように直接数えにくい確率は、反対側を数えて 1 から引きます。その式です。さっき作ったカードで 1 を書き直せばよいのです。",
+        "P_compl_add を逆向きに使って(A を入れます)1 を P A + P Aᶜ に変えます。add_comm で順番を入れ替えると P Aᶜ + P A - P A になり、環のカード add_sub_cancel が足して引いたものを消します。",
+        "rw [← P_compl_add A], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.5": {
+      "name": "練習: 必ず起こる事象の反対",
+      "teaches": "確率が 1 の事象の余事象は確率が 0",
+      "hints": [
+        "A の確率が 1 なら、A でない確率は 0 です。",
+        "P_compl で 1 - P A を作り、h で P A を 1 に変えます。sub_self が 1 - 1 を 0 にします。",
+        "rw [P_compl], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "chance.6": {
+      "name": "起こりえない事象",
+      "teaches": "起こりえない事象の確率は 0。ルールにはなく、導く必要がある",
+      "hints": [
+        "∅ の確率が 0 であることは当たり前に見えますが、ルールカードにはありません。導く必要があります。∅ は Ω の余事象です(compl_univ)。だから P_compl_add に Ω を入れると 1 + P ∅ = 1 が出ます。ここで両辺の 1 を消したいのですが、そのためには右辺も「1 足す何か」の形でなければなりません。",
+        "have に P_compl_add を置いて Ω を入れます。P_univ と compl_univ を h に使うと h: 1 + P ∅ = 1 です。add_zero を逆向きに使って二つ目の 1 だけを 1 + 0 に変えると(nth_rw 2)h: 1 + P ∅ = 1 + 0 です。add_left_cancel を h に当てると前の 1 が消えて h: P ∅ = 0 になります。",
+        "have h := P_compl_add Ω, rw [P_univ] at h, rw [compl_univ] at h, nth_rw 2 [← add_zero 1] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "chance.7": {
+      "name": "0 を引くと",
+      "teaches": "環のカードをもう一枚作る：0 を引いてもそのまま",
+      "hints": [
+        "確率が 0 のものを引く場面がもうすぐ出てきます。環のワールドで作らなかったカードなので、ここで作っておきます。a は事象ではなく数です。",
+        "sub_def で a + -0 を作り、neg_zero で -0 を 0 に、add_zero で a + 0 を a にします。",
+        "rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
+      ]
+    },
+    "chance.8": {
+      "name": "事象を二つに分ける",
+      "teaches": "A は「A かつ B」と「A かつ B でない」に分かれる。確率もそのように分かれる",
+      "hints": [
+        "事象 A は、B が起きたかどうかで二つの部分に分かれます。A ∩ B と A ∩ Bᶜ です。二つを合わせると A で(split)、二つは重なりません(split_disj)。だから A の確率は二つの部分の確率の和です。確率の計算でいちばんよく使う考え方です。",
+        "have に split_disj を置いて A、B を入れると、二つの部分が重ならないという h ができます。P_add を h に当て、split で h の左辺を P A にすると h: P A = P (A ∩ B) + P (A ∩ Bᶜ) です。h でゴールの P A を書き換えると両辺が同じになります。",
+        "have h := split_disj A B, apply P_add at h, rw [split] at h, rw [h], rfl"
+      ]
+    },
+    "chance.9": {
+      "name": "練習: A かつ B でない確率",
+      "teaches": "分けた式を引き算に書き直す",
+      "hints": [
+        "「A が起きて B が起きない確率」は、A の確率から両方起こる確率を引いたものです。余事象の確率を求めたときと同じ道です。",
+        "have に P_split を置いて A、B を入れ、h: P (A ∩ B) + P (A ∩ Bᶜ) = P A を取り出します。h を逆向きに使って P A を二つの部分の和に変えます。add_comm で二つの順番を入れ替えると、add_sub_cancel が足して引いたものを消します。",
+        "have h := P_split A B, rw [← h], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.10": {
+      "name": "練習: 重ならないなら",
+      "teaches": "作ったカード三枚をつなげて使う",
+      "hints": [
+        "A と B が同時に起こらないなら、「A かつ B でない」はただの A です。確率で確かめてみましょう。",
+        "P_inter_compl で P A - P (A ∩ B) を作り、h と P_empty で後ろを 0 に変えます。さっき作った sub_zero が引いた 0 を消します。",
+        "rw [P_inter_compl], rw [h], rw [P_empty], rw [sub_zero], rfl"
+      ]
+    },
+    "chance.11": {
+      "name": "合わせた事象を分ける",
+      "teaches": "A ∪ B は A と「B のうち A でない部分」に分かれる",
+      "hints": [
+        "A と B が重なるかもしれないときは、P_add をそのまま使えません。そこで A ∪ B を重ならない二つの部分に分け直します。A 全体と、B のうち A でない部分(B ∩ Aᶜ)です。二つを合わせると A ∪ B で(union_rest)、二つは重なりません(rest_disj)。",
+        "have に rest_disj を置いて A、B を入れます。P_add を h に当て、union_rest で h の左辺を P (A ∪ B) にすると、h はゴールと同じです。",
+        "have h := rest_disj A B, apply P_add at h, rw [union_rest] at h, exact h"
+      ]
+    },
+    "chance.12": {
+      "name": "練習: 足すものがなければ",
+      "teaches": "B が A の外に出ないなら、合わせても確率はそのまま",
+      "hints": [
+        "B のうち A でない部分がないというのは、B が A の中に入っているということです。それなら A に B を合わせても変わりません。",
+        "P_union_rest で P A + P (B ∩ Aᶜ) を作り、h と P_empty で後ろを 0 に変えます。add_zero で閉じます。",
+        "rw [P_union_rest], rw [h], rw [P_empty], rw [add_zero], rfl"
+      ]
+    },
+    "chance.13": {
+      "name": "でないものの、でないもの",
+      "teaches": "余事象の余事象の確率は元の確率。事象が等しいというルールなしに、確率だけで示す",
+      "hints": [
+        "「A でないことはない」は A と同じ事象のはずですが、そういうルールカードはありません。それでも確率が等しいことは示せます。P_compl を二回使うと 1 - (1 - P A) になります。残りは環の計算です。",
+        "P_compl を二回使うと 1 - (1 - P A) = P A です。sub_def 1 (1 - P A) で外側の引き算を 1 + -(1 - P A) に開き、neg_sub で -(1 - P A) を P A - 1 に入れ替えます。add_comm で P A - 1 + 1 を作ると sub_add_cancel が閉じます。",
+        "rw [P_compl], rw [P_compl], rw [sub_def 1 (1 - P A)], rw [neg_sub], rw [add_comm], rw [sub_add_cancel], rfl"
+      ]
+    },
+    "chance.14": {
+      "name": "ボス: 合わせたものと重なったもの",
+      "teaches": "二つの事象が重なるとき：合わせたものの確率と重なりの確率を足すと、二つの確率の和になる",
+      "hints": [
+        "P A と P B をそのまま足すと、重なった部分 A ∩ B を二回数えたことになります。だから P (A ∪ B) + P (A ∩ B) = P A + P B です。包除原理と呼ばれます。これまでに作った二つの分け方を使います。左辺の A ∪ B は A と残りに、右辺の B は A との重なりと残りに分けてみましょう。新しいルール inter_comm は A ∩ B と B ∩ A が同じ事象だと言っています。",
+        "P_union_rest で左辺を P A + P (B ∩ Aᶜ) + P (A ∩ B) にします。have に P_split を置いて B、A を入れて h: P (B ∩ A) + P (B ∩ Aᶜ) = P B を取り出し、h を逆向きに使って右辺の P B を分けます。inter_comm B A で B ∩ A を A ∩ B に変えると、両辺に同じ三つがあります。add_assoc で左辺の括弧を後ろに移し、add_comm で後ろの二つを入れ替えると同じ式です。",
+        "rw [P_union_rest], have h := P_split B A, rw [← h], rw [inter_comm B A], rw [add_assoc], rw [add_comm (P (B ∩ Aᶜ)) (P (A ∩ B))], rfl"
+      ]
+    },
+    "chance.c1": {
+      "name": "挑戦: 引き算で書いた形",
+      "teaches": "合わせた事象の確率：足してから重なりを一回引く",
+      "hints": [
+        "ボスで得た式を、教科書に出てくる形に書き直します。二つの確率を足して、重なった部分を一回引きます。",
+        "P_union_add_inter を逆向きに使って P A + P B を P (A ∪ B) + P (A ∩ B) に変えると、add_sub_cancel が閉じます。",
+        "rw [← P_union_add_inter], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.c2": {
+      "name": "挑戦: 重なりが A 全体なら",
+      "teaches": "重なった部分の確率が A の確率と等しければ、合わせたものの確率は B の確率",
+      "hints": [
+        "A ∩ B の確率が A の確率と等しいというのは、確率で見ると A が B の中に入っているということです。それなら A を合わせても B の確率のままです。ボスの式を仮定として取り出し、両辺から同じものを消してみましょう。",
+        "have に P_union_add_inter を置いて A、B を入れます。h で h2 の P (A ∩ B) を P A に変えると h2: P (A ∪ B) + P A = P A + P B です。add_comm (P A) (P B) で右辺を入れ替えると両辺の末尾が P A でそろい、add_right_cancel を h2 に当てると消えます。",
+        "have h2 := P_union_add_inter A B, rw [h] at h2, rw [add_comm (P A) (P B)] at h2, apply add_right_cancel at h2, exact h2"
+      ]
+    },
+    "chance.c3": {
+      "name": "挑戦: 三つの部分",
+      "teaches": "A ∪ B は「A だけ」「B だけ」「両方」の三つの部分",
+      "hints": [
+        "二つの事象を合わせたものは、重ならない三つの部分に分かれます。A だけが起きたもの、B だけが起きたもの、両方起きたものです。ベン図の三つの区画です。",
+        "P_union_rest で右辺を P A + P (B ∩ Aᶜ) にし、have に P_split を置いて A、B を入れて h を取り出したあと、h を逆向きに使って P A を P (A ∩ B) + P (A ∩ Bᶜ) に分けます。これで両辺に同じ三つが順番だけ違って並んでいます。左辺で add_comm を使って P (A ∩ B) を先頭に送り、add_assoc を逆向きに使って括弧を前に移します。",
+        "rw [P_union_rest], have h := P_split A B, rw [← h], rw [add_comm (P (A ∩ Bᶜ) + P (B ∩ Aᶜ)) (P (A ∩ B))], rw [← add_assoc], rfl"
+      ]
+    },
+    "chance.c4": {
+      "name": "挑戦: どちらも必ず起こるなら",
+      "teaches": "確率が 1 の二つの事象は、同時に起こる確率も 1",
+      "hints": [
+        "A も B も確率が 1 なら、二つが同時に起こる確率も 1 です。環には大小の比較がないので「確率は 1 を超えない」が使えません。そこで、合わせたものの確率が 1 であることは仮定として与えられています。",
+        "have に P_union_add_inter を置いて A、B を入れます。ha、hb、hu で h を 1 + P (A ∩ B) = 1 + 1 にし、add_left_cancel を h に当てると前の 1 が消えます。",
+        "have h := P_union_add_inter A B, rw [ha] at h, rw [hb] at h, rw [hu] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "cond.1": {
+      "name": "条件のついた確率",
+      "teaches": "新しい記号 Pc とルールカード mul_rule：条件付き確率に条件の確率を掛けると、両方起こる確率になる",
+      "hints": [
+        "Pc A B は「B が起きたとわかっているときに A が起こる確率」です。本では P(A | B) と書き、条件付き確率と呼びます。雨の日だけを見たときの遅刻の確率のようなものです。環には割り算がないので「P (A ∩ B) を P B で割ったもの」とは書けず、掛け算で書きます。mul_rule: Pc A B * P B = P (A ∩ B)。B が起きて、その中で A が起きれば、両方起きたことになります。",
+        "mul_rule で左辺を P (A ∩ B) に変え、inter_comm で順番を入れ替えます。",
+        "rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.2": {
+      "name": "条件がないのと同じ条件",
+      "teaches": "必ず起こる事象を条件にすると、ふつうの確率になる",
+      "hints": [
+        "Ω は必ず起こるので、「Ω が起きたとき」という条件は何も教えてくれません。だから Pc A Ω はただの P A です。新しいルール inter_univ は A ∩ Ω = A だと言っています。",
+        "have に mul_rule を置いて A、Ω を入れると h: Pc A Ω * P Ω = P (A ∩ Ω) です。P_univ と mul_one で左辺を Pc A Ω に、inter_univ で右辺を P A にします。",
+        "have h := mul_rule A Ω, rw [P_univ] at h, rw [mul_one] at h, rw [inter_univ] at h, exact h"
+      ]
+    },
+    "cond.3": {
+      "name": "練習: 自分自身が条件なら",
+      "teaches": "A が起きたときに A が起こる確率",
+      "hints": [
+        "A が起きたとわかっていれば、A は間違いなく起きています。割り算がないので「Pc A A = 1」とは書けず、P A を掛けた形で書いてあります。新しいルール inter_self は A ∩ A = A です。",
+        "mul_rule で P (A ∩ A) を作り、inter_self で縮めます。",
+        "rw [mul_rule], rw [inter_self], rfl"
+      ]
+    },
+    "cond.4": {
+      "name": "条件を入れ替える",
+      "teaches": "ベイズの定理：「B のとき A」と「A のとき B」をつなぐ式",
+      "hints": [
+        "「病気のとき検査が陽性になる確率」と「検査が陽性のとき病気である確率」は違います。二つをつなぐのがベイズの定理です。両辺とも「両方起こる確率」を別の書き方で書いただけです。",
+        "mul_rule を二回使うと P (A ∩ B) = P (B ∩ A) になり、inter_comm で閉じます。",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.5": {
+      "name": "練習: 同時に起こらないなら",
+      "teaches": "同時に起こらない事象の条件付き確率",
+      "hints": [
+        "A と B が同時に起こらないなら、B が起きたときに A が起こる道はありません。",
+        "mul_rule で P (A ∩ B) を作り、h と P_empty で 0 に変えます。",
+        "rw [mul_rule], rw [h], rw [P_empty], rfl"
+      ]
+    },
+    "cond.6": {
+      "name": "場合に分けて足す",
+      "teaches": "全確率の法則：B の場合と B でない場合に分けて足す",
+      "hints": [
+        "A の確率が直接わかりにくいときは、場合に分けます。雨の日の遅刻の確率と雨でない日の遅刻の確率に、それぞれの日の確率を掛けて足すと、全体の遅刻の確率です。事象と確率のワールドで作った分割のカード P_split をまた使います。",
+        "mul_rule を二回使うと P (A ∩ B) + P (A ∩ Bᶜ) になり、P_split がこれを P A にまとめます。",
+        "rw [mul_rule], rw [mul_rule], rw [P_split], rfl"
+      ]
+    },
+    "cond.7": {
+      "name": "練習: 三つの事象を順に",
+      "teaches": "条件付き確率を順に掛けると、すべて起こる確率になる",
+      "hints": [
+        "C が起き、そのとき B が起き、そのとき A が起こる確率を順に掛けます。カードを一枚ずつ引くときに使う計算です。",
+        "mul_rule を使うと括弧の中が P (B ∩ C) にまとまり、Pc A (B ∩ C) * P (B ∩ C) になるので、mul_rule をもう一度使えます。",
+        "rw [mul_rule], rw [mul_rule], rfl"
+      ]
+    },
+    "cond.8": {
+      "name": "ベイズの定理の完全な形",
+      "teaches": "条件を入れ替えるとき、分母は場合に分けて足したもの",
+      "hints": [
+        "検査の問題で実際に使う形です。わかっているのは「病気のとき陽性になる確率」と「病気でないとき陽性になる確率」だけで、陽性になる確率 P A はわかりません。その場所に、場合に分けて足したものが入ります。長く見えますが、作ったカード二枚で足ります。",
+        "P_total が括弧の中を P A にまとめます。残った Pc B A * P A = Pc A B * P B は、bayes で書き換えると同じ式です。",
+        "rw [P_total], rw [bayes], rfl"
+      ]
+    },
+    "cond.9": {
+      "name": "互いに関係のない事象",
+      "teaches": "独立：両方起こる確率が二つの確率の積であること。条件がついても確率は変わらない",
+      "hints": [
+        "コインを二回投げるとき、一回目の結果は二回目の結果に何の影響もありません。このような二つの事象を独立といい、式では P (A ∩ B) = P A * P B と書きます。仮定 h がそれです。独立なら、B が起きたとわかっても A の確率はそのままです(両辺に P B を掛けた形で書いてあります)。",
+        "mul_rule で左辺を P (A ∩ B) に変えると、仮定 h と同じ式です。",
+        "rw [mul_rule], exact h"
+      ]
+    },
+    "cond.10": {
+      "name": "独立はお互いさま",
+      "teaches": "A が B と独立なら、B も A と独立",
+      "hints": [
+        "独立は片方だけの性質ではありません。順番を入れ替えて書いても同じことです。",
+        "inter_comm で B ∩ A を A ∩ B に、mul_comm で P B * P A を P A * P B に入れ替えると h と同じです。",
+        "rw [inter_comm], rw [mul_comm], exact h"
+      ]
+    },
+    "cond.11": {
+      "name": "練習: 重ならないのに独立なら",
+      "teaches": "「同時に起こらない」と「独立」は別のこと",
+      "hints": [
+        "重ならないことと独立であることは混同しやすいものです。同時に起こらない二つの事象は、むしろ強く結びついています。一方が起きればもう一方は起きないのですから。両方が成り立つには、二つの確率の積が 0 でなければなりません。",
+        "h2 を逆向きに使って P A * P B を P (A ∩ B) に変え、h1 と P_empty で 0 にします。",
+        "rw [← h2], rw [h1], rw [P_empty], rfl"
+      ]
+    },
+    "cond.12": {
+      "name": "独立なら余事象とも独立",
+      "teaches": "A が B と独立なら、B が起こらないこととも独立",
+      "hints": [
+        "B が起こるかどうかが A と関係ないなら、B が起こらないかどうかも A と関係ありません。事象と確率のワールドのカード P_inter_compl と P_compl で両辺を書き直すと同じ式になります。",
+        "P_inter_compl で左辺を P A - P (A ∩ B) にし、h で P A - P A * P B に変えます。右辺は P_compl で P A * (1 - P B) になり、mul_sub と mul_one で開くと同じ式です。",
+        "rw [P_inter_compl], rw [h], rw [P_compl], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "cond.13": {
+      "name": "練習: 必ず起こる事象",
+      "teaches": "必ず起こる事象はすべての事象と独立",
+      "hints": [
+        "Ω はいつも起こるので、どの事象についても何も教えてくれません。だからすべての事象と独立です。",
+        "inter_univ で左辺を P A に、P_univ と mul_one で右辺を P A にします。",
+        "rw [inter_univ], rw [P_univ], rw [mul_one], rfl"
+      ]
+    },
+    "cond.14": {
+      "name": "ボス: どちらも起こらない",
+      "teaches": "A と B が独立なら、二つの余事象も独立。作ったカードを仮定に二回使う",
+      "hints": [
+        "A と B が独立なら、「A が起こらない」と「B が起こらない」も独立です。計算で押すと長くなります。代わりに、さっき作ったカード indep_compl を見てください。このカードは独立な組の後ろ側を余事象に変えてくれます。前側も変えるにはどうすればよいでしょう。",
+        "have に indep_compl を置いて h を入れると h2: P (A ∩ Bᶜ) = P A * P Bᶜ です。inter_comm と mul_comm で h2 の順番を入れ替えると h2: P (Bᶜ ∩ A) = P Bᶜ * P A、つまり Bᶜ と A が独立ということです。ここに indep_compl をもう一度使うと h3: P (Bᶜ ∩ Aᶜ) = P Bᶜ * P Aᶜ です。ゴールの順番を inter_comm と mul_comm で入れ替えると h3 と同じです。",
+        "have h2 := indep_compl h, rw [inter_comm] at h2, rw [mul_comm] at h2, have h3 := indep_compl h2, rw [inter_comm], rw [mul_comm], exact h3"
+      ]
+    },
+    "cond.c1": {
+      "name": "挑戦: 条件がついても確率",
+      "teaches": "同じ条件のもとで、A の確率と A でない確率を足すと 1(条件の確率を掛けた形)",
+      "hints": [
+        "B が起きたとき、A が起こる確率と起こらない確率を足すと 1 のはずです。条件がついても確率は確率です。割り算がないので、両辺に P B を掛けた形で書いてあります。今度は条件 B のほうを A で分けます。",
+        "mul_rule を二回使うと P (A ∩ B) + P (Aᶜ ∩ B) です。inter_comm A B と inter_comm Aᶜ B で両方とも B を前に送ると P (B ∩ A) + P (B ∩ Aᶜ) になり、P_split が P B にまとめます。",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm A B], rw [inter_comm Aᶜ B], rw [P_split], rfl"
+      ]
+    },
+    "cond.c2": {
+      "name": "挑戦: 自分自身と独立な事象",
+      "teaches": "自分自身と独立な事象の確率は 0 か 1 だけ",
+      "hints": [
+        "事象が自分自身と独立であることはあるでしょうか。それには P A = P A * P A でなければなりません。二乗して自分になる数は 0 と 1 だけなので、そのような事象は決して起こらないか、必ず起こります。環には「0 か 1」とうまく書く方法がないので、P A * (1 - P A) = 0 と書いてあります。",
+        "inter_self を h に使うと h: P A = P A * P A です。ゴールを mul_sub と mul_one で開くと P A - P A * P A になり、h を逆向きに使って P A * P A を P A に変えると sub_self が閉じます。",
+        "rw [inter_self] at h, rw [mul_sub], rw [mul_one], rw [← h], rw [sub_self], rfl"
+      ]
+    },
+    "cond.c3": {
+      "name": "挑戦: どちらでも同じ確率なら",
+      "teaches": "B が起きても起きなくても A の条件付き確率が同じ値なら、その値が A の確率",
+      "hints": [
+        "B が起きたときも起きなかったときも A の確率が同じ数 k なら、B について知らないときの確率も k です。場合に分けて足すカード P_total で P A を書き直すと、k が二回出てきます。k を外にくくり出しましょう。",
+        "have に P_total を置いて A、B を入れて h3 を取り出し、h3 を逆向きに使って P A を Pc A B * P B + Pc A Bᶜ * P Bᶜ に変えます。h1、h2 で条件付き確率を k に変えると k * P B + k * P Bᶜ です。mul_add を逆向きに使って k * (P B + P Bᶜ) にまとめ、P_compl_add と mul_one で閉じます。",
+        "have h3 := P_total A B, rw [← h3], rw [h1], rw [h2], rw [← mul_add], rw [P_compl_add], rw [mul_one], rfl"
+      ]
+    },
+    "expect.1": {
+      "name": "和の期待値",
+      "teaches": "確率変数と期待値 E。ルールカード E_add：和の期待値は期待値の和",
+      "hints": [
+        "このワールドでは環の文字を確率変数として読みます。X、Y、Z は「サイコロの目」のように、結果によって値が決まる数です。足し算と掛け算のカードは環で使ったものをそのまま使います。新しいのは E です。E X は X の期待値、つまり何度も試したときの平均です。最初のルールは E_add です。和の期待値は期待値の和です。二つの確率変数が互いに絡み合っていても成り立ちます。",
+        "X + Y + Z は (X + Y) + Z です。E_add を二回使います。",
+        "rw [E_add], rw [E_add], rfl"
+      ]
+    },
+    "expect.2": {
+      "name": "0 の期待値",
+      "teaches": "いつも 0 である確率変数の期待値は 0",
+      "hints": [
+        "いつも 0 である確率変数の平均は 0 です。ルールにはなく、E_add から出てきます。環のワールドで使ったカード eq_zero_of_add_self を思い出してください。",
+        "apply に eq_zero_of_add_self を置くと、ゴールが E 0 + E 0 = E 0 になります。E_add を逆向きに使って E (0 + 0) にまとめ、add_zero で縮めます。",
+        "apply eq_zero_of_add_self, rw [← E_add], rw [add_zero], rfl"
+      ]
+    },
+    "expect.3": {
+      "name": "符号を変えたものの期待値",
+      "teaches": "符号を変えた確率変数の期待値は、期待値の符号を変えたもの",
+      "hints": [
+        "反数であることを示すには、足して 0 になることを示せばよいのです(eq_neg_of_add_eq_zero)。",
+        "apply に eq_neg_of_add_eq_zero を置くと、ゴールが E X + E (-X) = 0 になります。E_add を逆向きに使って E (X + -X) にまとめ、add_neg と E_zero で閉じます。",
+        "apply eq_neg_of_add_eq_zero, rw [← E_add], rw [add_neg], rw [E_zero], rfl"
+      ]
+    },
+    "expect.4": {
+      "name": "差の期待値",
+      "teaches": "差の期待値は期待値の差",
+      "hints": [
+        "引き算は開いて扱い、また閉じます。",
+        "sub_def で E (X + -Y) を作り、E_add で分けます。E_neg が E (-Y) を -E Y に変えたら、sub_def を逆向きに使って引き算にまとめます。",
+        "rw [sub_def], rw [E_add], rw [E_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "expect.5": {
+      "name": "練習: 1 を引いたもの",
+      "teaches": "ルールカード E_one：いつも 1 である確率変数の期待値は 1",
+      "hints": [
+        "二つ目のルールは E_one です。いつも 1 である確率変数の平均は 1 です。微積分の木では D 1 = 0 を導けましたが、E 1 = 1 は導けないのでルールとして受け取ります。",
+        "E_sub で E X - E 1 を作り、E_one で書き換えます。",
+        "rw [E_sub], rw [E_one], rfl"
+      ]
+    },
+    "expect.6": {
+      "name": "期待値の期待値",
+      "teaches": "ルールカード E_E_mul：期待値は決まった数なので E の外に出る。期待値をもう一度とってもそのまま",
+      "hints": [
+        "三つ目で最後のルールです。E X はもう結果によって変わらない、決まった数です。決まった数を掛けたものの平均は、平均にその数を掛けたものです。E_E_mul: E (E X * Y) = E X * E Y。このルールで「期待値の期待値はそのまま」を示します。ところが E (E X) には掛け算がありません。掛け算を作ってやる必要があります。",
+        "mul_one を逆向きに使って、最初の E X だけを E X * 1 に変えます(nth_rw 1)。すると左辺が E (E X * 1) になり、E_E_mul が使えます。E X * E 1 になったら E_one と mul_one で閉じます。",
+        "nth_rw 1 [← mul_one (E X)], rw [E_E_mul], rw [E_one], rw [mul_one], rfl"
+      ]
+    },
+    "expect.7": {
+      "name": "練習: 平均を引いたもの",
+      "teaches": "確率変数からその平均を引くと、期待値が 0 になる",
+      "hints": [
+        "X からその平均を引くと、平均が 0 の確率変数になります。平均からどれだけ外れたかを測る値(偏差)で、あとで分散を扱うときに使います。",
+        "E_sub で E X - E (E X) を作り、E_E で後ろを E X に変えると sub_self が閉じます。",
+        "rw [E_sub], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.8": {
+      "name": "決まった数を掛けると",
+      "teaches": "期待値が自分自身であるもの(定数)は E の外に出る",
+      "hints": [
+        "E c = c という仮定は、c が結果によって変わらない決まった数(定数)だという意味です。平均をとってもそのままですから。定数は E の外に出ます。E_E_mul は「E 何か」の形しか外に出してくれないので、c をその形に書き直す必要があります。",
+        "hc を逆向きに使うと c がすべて E c に変わり、E (E c * X) = E c * E X になります。E_E_mul を使うと両辺が同じです。",
+        "rw [← hc], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.9": {
+      "name": "練習: 後ろに掛かった期待値",
+      "teaches": "期待値が後ろに掛かっていても外に出る",
+      "hints": [
+        "E_E_mul は期待値が前に掛かった形です。後ろに掛かった形もカードにしておきます。",
+        "mul_comm X (E Y) で順番を入れ替えて E (E Y * X) を作り、E_E_mul を使います。E Y * E X になったら mul_comm (E Y) (E X) でまた入れ替えます。",
+        "rw [mul_comm X (E Y)], rw [E_E_mul], rw [mul_comm (E Y) (E X)], rfl"
+      ]
+    },
+    "expect.10": {
+      "name": "分散",
+      "teaches": "新しい記号 Var(分散)とカード var_def：二乗の平均から平均の二乗を引いたもの。定数の分散は 0",
+      "hints": [
+        "Var X は X の分散です。値が平均からどれだけ散らばっているかを測ります。定義は var_def です。Var X = E (X * X) - E X * E X、つまり二乗の平均から平均の二乗を引いたものです。いつも同じ値の定数は散らばっていないので、分散は 0 のはずです。",
+        "var_def で開くと E (c * c) - E c * E c です。hc を逆向きに使って最初の c だけを E c に変えると(nth_rw 1)E (E c * c) になり、E_E_mul が E c * E c に変えます。同じものを引いているので sub_self が閉じます。",
+        "rw [var_def], nth_rw 1 [← hc], rw [E_E_mul], rw [sub_self], rfl"
+      ]
+    },
+    "expect.11": {
+      "name": "分散を見る別の目",
+      "teaches": "分散は「平均を引いたもの」に X を掛けたものの期待値",
+      "hints": [
+        "分散の定義には、平均を引いた値が見えません。ところが右辺を開いてみると定義と同じです。",
+        "var_def で左辺を開きます。右辺は sub_mul で E (X * X - E X * X) に開き、E_sub で分けてから E_E_mul で E (E X * X) を E X * E X に変えます。",
+        "rw [var_def], rw [sub_mul], rw [E_sub], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.12": {
+      "name": "共分散",
+      "teaches": "新しい記号 Cov(共分散)とカード cov_def。自分自身との共分散が分散",
+      "hints": [
+        "Cov X Y は X と Y の共分散です。二つが一緒に大きくなったり小さくなったりする度合いを測ります。定義は cov_def です。Cov X Y = E (X * Y) - E X * E Y。分散の定義に似ています。Y の場所に X を入れると分散です。",
+        "cov_def と var_def で両辺を開くと同じ式です。",
+        "rw [cov_def], rw [var_def], rfl"
+      ]
+    },
+    "expect.13": {
+      "name": "練習: 順番を入れ替えても",
+      "teaches": "共分散は順番を入れ替えても同じ",
+      "hints": [
+        "X と Y が一緒に動く度合いは、Y と X が一緒に動く度合いと同じです。",
+        "cov_def を二回使って両辺を開きます。mul_comm X Y と mul_comm (E X) (E Y) で左辺の積を入れ替えると同じ式です。",
+        "rw [cov_def], rw [cov_def], rw [mul_comm X Y], rw [mul_comm (E X) (E Y)], rfl"
+      ]
+    },
+    "expect.14": {
+      "name": "練習: 独立なら",
+      "teaches": "積の期待値が期待値の積なら、共分散は 0",
+      "hints": [
+        "二つの確率変数が独立なら、積の期待値は期待値の積です(仮定 h)。すると共分散は 0 です。互いに関係のない二つは一緒に動きません。",
+        "cov_def で開き、h で E (X * Y) を書き換えると、同じものを引いた形です。",
+        "rw [cov_def], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "expect.15": {
+      "name": "練習: 定数との共分散",
+      "teaches": "決まった数は、どの確率変数とも一緒に動かない",
+      "hints": [
+        "E Y は決まった数です。動かないものとの共分散は 0 です。",
+        "cov_def で開くと E (X * E Y) - E X * E (E Y) です。E_mul_E が前を E X * E Y に、E_E が後ろの E (E Y) を E Y に変えます。",
+        "rw [cov_def], rw [E_mul_E], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.16": {
+      "name": "ボス: 平均から外れたもの同士",
+      "teaches": "共分散の意味：それぞれが平均から外れた分を掛けたものの期待値",
+      "hints": [
+        "共分散がなぜ「一緒に動く度合い」なのかを示す式です。X が平均より大きいとき Y も平均より大きければ積は正で、食い違えば負です。その積の平均が共分散です。右辺を開いて定義に合わせます。後ろの括弧から開くと、「平均を引いたものの期待値は 0」(E_center)が一つの部分をまるごと消してくれます。",
+        "mul_sub で後ろの括弧を開いて E_sub で分けると E ((X - E X) * Y) - E ((X - E X) * E Y) です。E_mul_E で後ろを E (X - E X) * E Y として取り出すと E_center が 0 にし、zero_mul と sub_zero で消します。残った E ((X - E X) * Y) は sub_mul、E_sub、E_E_mul で E (X * Y) - E X * E Y になります。左辺を cov_def で開くと同じ式です。",
+        "rw [mul_sub], rw [E_sub], rw [E_mul_E], rw [E_center], rw [zero_mul], rw [sub_zero], rw [sub_mul], rw [E_sub], rw [E_E_mul], rw [cov_def], rfl"
+      ]
+    },
+    "expect.c1": {
+      "name": "挑戦: 分散の意味",
+      "teaches": "分散は、平均から外れた分の二乗の期待値",
+      "hints": [
+        "分散の本来の意味です。平均から外れた分を二乗して平均をとったものです。最初から開いてもよいのですが、ボスで得たカードがあります。分散は自分自身との共分散でした。",
+        "cov_self を逆向きに使って Var X を Cov X X に変え、cov_center で開くと同じ式です。",
+        "rw [← cov_self], rw [cov_center], rfl"
+      ]
+    },
+    "expect.c2": {
+      "name": "挑戦: 平均が 0 なら",
+      "teaches": "平均が 0 の確率変数の分散は、二乗の期待値",
+      "hints": [
+        "平均が 0 なら引くものがないので、分散は二乗の平均そのままです。",
+        "var_def で開き、h で E X を 0 に変えると E (X * X) - 0 * 0 です。mul_zero と sub_zero で消します。",
+        "rw [var_def], rw [h], rw [mul_zero], rw [sub_zero], rfl"
+      ]
+    },
+    "expect.c3": {
+      "name": "挑戦: 0 か 1 の確率変数",
+      "teaches": "二乗してもそのままの確率変数(0 か 1)の分散は p(1 - p)",
+      "hints": [
+        "ある事象が起きれば 1、起きなければ 0 になる確率変数があります。こういうものは二乗してもそのままです(仮定 h)。このとき期待値 E X は事象の確率 p で、分散は p(1 - p) です。コイン投げの分散はここから出てきます。",
+        "var_def で開き、h で X * X を X に変えると E X - E X * E X です。右辺を mul_sub と mul_one で開くと同じ式です。",
+        "rw [var_def], rw [h], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "expect.c4": {
+      "name": "挑戦: 定数倍の分散",
+      "teaches": "確率変数に定数を掛けると、分散は定数の二乗倍になる",
+      "hints": [
+        "値を二倍にすると、散らばり(分散)は四倍になります。一般に c 倍すると分散は c * c 倍です。両辺を定義で開くと長く見えますが、環のワールドで作ったカード mul_mul_self(a * b * (a * b) = a * a * (b * b))が積の順番を一度に整えてくれます。定数 c を E の外に出すには、c を E c に書き直す必要があります。",
+        "var_def を二回使って両辺を開きます。mul_mul_self で c * X * (c * X) を c * c * (X * X) に変え、mul_assoc で c * (c * (X * X)) に移します。hc を逆向きに使って c をすべて E c に変えると E_E_mul を三回使え、左辺が E c * (E c * E (X * X)) - E c * E X * (E c * E X) になります。右辺を mul_sub で開き、左辺の前は mul_assoc を逆向きに、後ろは mul_mul_self で合わせます。",
+        "rw [var_def], rw [var_def], rw [mul_mul_self], rw [mul_assoc], rw [← hc], rw [E_E_mul], rw [E_E_mul], rw [E_E_mul], rw [mul_sub], rw [← mul_assoc], rw [mul_mul_self], rfl"
+      ]
     }
   },
   "cards": {
@@ -5347,6 +7336,36 @@
     "Rng.add_mul_sub": {
       "about": "和と差の積は二乗の差です。"
     },
+    "Rng.mul_inv": {
+      "about": "体のルール: 0 でない数にその逆数（⁻¹）を掛けると 1 です。仮定 a ≠ 0 を入れると a * a⁻¹ = 1 が出てきます。0 には逆数がないので、0 でないという仮定を受け取らないと使えません。体なら必ず守るルールなので、証明せずに受け入れます。"
+    },
+    "Rng.inv_mul": {
+      "about": "0 でない数の逆数を前に掛けても 1 です。仮定 a ≠ 0 を入れると a⁻¹ * a = 1 が出てきます。mul_inv の相棒です。"
+    },
+    "Rng.mul_left_cancel": {
+      "about": "積の消しゴム: 両辺が 0 でない同じ数で始まっていれば、その数を消せます。仮定を二つ（a ≠ 0 と a * b = a * c）受け取るカードなので、have で使います。"
+    },
+    "Rng.zero_ne_one": {
+      "about": "体のルール: 0 と 1 は違う数です。仮定が 0 = 1 の形なら、このカードに入れて False（偽）に変えられます。体なら必ず守るルールなので、証明せずに受け入れます。"
+    },
+    "Rng.ne_zero_of_mul_eq_one": {
+      "about": "掛けて 1 になる相手がいる数は 0 ではありません。仮定 a * b = 1 を入れると a ≠ 0 が出てきます。"
+    },
+    "Rng.inv_ne_zero": {
+      "about": "0 でない数の逆数も 0 ではありません。仮定 a ≠ 0 を入れると a⁻¹ ≠ 0 が出てきます。逆数の逆数を使う前に取り出しておきます。"
+    },
+    "Rng.inv_inv": {
+      "about": "0 でない数は二回ひっくり返すと元に戻ります。仮定 a ≠ 0 を入れると a⁻¹⁻¹ = a が出てきます。"
+    },
+    "Rng.eq_zero_of_mul_eq_zero": {
+      "about": "0 でない数に掛けて 0 になったなら、掛けた数が 0 です。仮定を二つ（a ≠ 0 と a * b = 0）受け取るカードなので、have で使います。"
+    },
+    "Rng.eq_zero_or_ne": {
+      "about": "体のルール: どんな数も 0 か 0 でないかのどちらかです。have に置いて数の枠に a を入れると、仮定 a = 0 ∨ a ≠ 0 ができます。その仮定を cases で分ければ、a が 0 のときと 0 でないときに分けて証明できます。証明せずに受け入れます。"
+    },
+    "Rng.mul_eq_zero": {
+      "about": "積が 0 なら、どちらか一方は 0 です。仮定 a * b = 0 を入れると a = 0 ∨ b = 0 が出てきます。その仮定を cases で分けて使います。"
+    },
     "constructor": {
       "about": "ゴールが「…かつ…」（∧）の形のとき、二つに分けます。左と右を別々に証明します。「…であるのは、ちょうど…のとき」（↔）の形のゴールは二本の矢印に分かれます。"
     },
@@ -5421,6 +7440,339 @@
     },
     "Sets.inter_union_sub": {
       "about": "共通部分を和集合の上に分配します。apply で仮定 x ∈ A ∩ (B ∪ C) に当てると x ∈ A ∩ B ∪ A ∩ C になります。"
+    },
+    "MyNat.two_le_of_prime": {
+      "about": "素数は 2 以上です。仮定 Prime p を入れると 2 ≤ p が出てきます。素数の後ろの文（約数は 1 と自分自身だけ）も使うときは cases で分けてください。"
+    },
+    "MyNat.dvd_prime": {
+      "about": "素数の約数は 1 か自分自身です。仮定 Prime p と d ∣ p を受け取るカードなので have で使います。出てきた「または」の仮定は cases で分けます。"
+    },
+    "MyNat.not_prime_one": {
+      "about": "1 は素数ではありません。素数は 2 以上だからです。仮定 Prime 1 を入れると False（偽）が出てきます。"
+    },
+    "MyNat.two_ne_one": {
+      "about": "2 は 1 ではありません。仮定 2 = 1 を入れると False（偽）が出てきます。素数の約数を分けたときに出る「2 = 1」の枝を閉じるのに使います。"
+    },
+    "MyNat.eq_zero_of_zero_dvd": {
+      "about": "0 が割り切る数は 0 だけです。0 に何を掛けても 0 だからです。仮定 0 ∣ a を入れると a = 0 が出てきます。"
+    },
+    "MyNat.le_of_dvd": {
+      "about": "約数はその数より大きくなりません。ただし 0 はすべての数の倍数なので、a ∣ b ならば a ≤ b または b = 0 です。仮定を入れると「または」の仮定が出てくるので、cases で分けます。"
+    },
+    "MyNat.le_two": {
+      "about": "2 以下の数は 0、1、2 だけです。仮定 a ≤ 2 を入れると三つの場合の「または」の仮定が出てきます。cases で分けると a = 0 と残り（a = 1 ∨ a = 2）に分かれます。"
+    },
+    "MyNat.dvd_two": {
+      "about": "2 の約数は 1 と 2 だけです。仮定 d ∣ 2 を入れると d = 1 ∨ d = 2 が出てきます。"
+    },
+    "MyNat.prime_two": {
+      "about": "2 は素数です。いちばん小さい素数で、ただ一つの偶数の素数です。"
+    },
+    "MyNat.dvd_one": {
+      "about": "1 の約数は 1 だけです。仮定 d ∣ 1 を入れると d = 1 が出てきます。"
+    },
+    "MyNat.coprime_succ": {
+      "about": "隣り合う二つの数 n と succ n を両方割り切る数は 1 だけです。仮定を二つ受け取るカードなので have で使います。素数は 1 ではないので、どの素数も隣り合う二つの数を両方割り切ることはできません。"
+    },
+    "MyNat.even_prime": {
+      "about": "偶数の素数は 2 だけです。仮定 Prime p と 2 ∣ p を受け取るカードなので have で使います。"
+    },
+    "MyNat.fact_zero": {
+      "about": "階乗の規則 1: 0 の階乗は 1 です。何も掛けていない値が 1 だからです。階乗はこの規則と fact_succ の 2 枚で決まります。定義なので証明せずに受け入れます。"
+    },
+    "MyNat.fact_succ": {
+      "about": "階乗の規則 2: 次の数 (succ n) の階乗は、n の階乗に succ n を掛けたものです。階乗はこの規則と fact_zero の 2 枚で決まります。定義なので証明せずに受け入れます。"
+    },
+    "MyNat.fact_one": {
+      "about": "1 の階乗は 1 です。"
+    },
+    "MyNat.fact_pos": {
+      "about": "階乗はいつも 1 以上です。1 以上の数だけを掛けるからです。have で取り出すときは数を入れます。"
+    },
+    "MyNat.dvd_fact": {
+      "about": "1 以上で n 以下の数 d は n の階乗を割り切ります。階乗は 1 から n までをすべて掛けた数だからです。仮定 1 ≤ d と d ≤ n を受け取るカードなので have で使います。"
+    },
+    "MyNat.prime_or_composite": {
+      "about": "2 以上の数は素数であるか、2 以上で自分より小さい約数を持ちます(d が n より小さいことは succ d ≤ n と書きます)。約数を一つずつ調べればわかる事実なので、証明せずに受け入れます。仮定 2 ≤ n を入れると「または」の仮定が出てきます。cases で分けます。"
+    },
+    "MyNat.prime_factor_self": {
+      "about": "素数 p の素因数は p 自身です。仮定 Prime p を入れると「p には素因数がある」が出てきます。"
+    },
+    "MyNat.prime_factor_of_dvd": {
+      "about": "d に素因数があり d が n を割り切るなら、n にも素因数があります。約数の約数は約数だからです。仮定を 2 つ受け取るカードなので have で使います。"
+    },
+    "MyNat.exists_prime_factor_lt": {
+      "about": "2 以上の数には素因数があります。帰納法が届くように「n より小さい m」(succ m ≤ n) についての文に広げて書いてあります。仮定 succ m ≤ n と 2 ≤ m を受け取るカードなので have で使います。m ひとつについて使うには、n の場所に succ m を置いて le_refl (succ m) を入れてください。"
+    },
+    "Rng.vadd_comm": {
+      "about": "ベクトルの規則: ベクトルを足す順番は入れ替えてもかまいません。環の add_comm と同じ規則で、ベクトルのものなので名前の前に v が付きます。"
+    },
+    "Rng.vadd_zero": {
+      "about": "ベクトルの規則: 零ベクトル 0 を足してもそのままです。ここの 0 は数ではなくベクトルです。"
+    },
+    "Rng.zero_vadd": {
+      "about": "零ベクトルを前に足してもそのままです。"
+    },
+    "Rng.vadd_assoc": {
+      "about": "ベクトルの規則: ベクトルを 3 つ足すとき、かっこはどこに付けてもかまいません。"
+    },
+    "Rng.vadd_neg": {
+      "about": "ベクトルの規則: -v は v の反対のベクトルです。v に足すと零ベクトルになります。"
+    },
+    "Rng.vsub_def": {
+      "about": "ベクトルの引き算 u - v は u + -v を短く書いたものです。引き算の入った式はこのカードでほどいて扱い、逆向きに使うとまたまとめられます。"
+    },
+    "Rng.vsub_self": {
+      "about": "ベクトルから自分自身を引くと零ベクトルです。"
+    },
+    "Rng.add_smul": {
+      "about": "伸ばす規則: (a + b) 倍は a 倍と b 倍を足したものです。数の側で分けます。"
+    },
+    "Rng.one_smul": {
+      "about": "伸ばす規則: 1 倍したベクトルはそのままです。"
+    },
+    "Rng.two_smul": {
+      "about": "(1 + 1) 倍したベクトルは、そのベクトルを 2 回足したものです。"
+    },
+    "Rng.eq_zero_of_vadd_self": {
+      "about": "自分自身を足してもそのままのベクトルは零ベクトルだけです。ゴールが「… = 0」のとき apply で当てると「自分を足してもそのままか」に変わります。環の eq_zero_of_add_self と同じ証明なので、証明せずに受け取ります。"
+    },
+    "Rng.zero_smul": {
+      "about": "数 0 を掛けると零ベクトルです。左の 0 は数で、右の 0 は零ベクトルです。"
+    },
+    "Rng.smul_add": {
+      "about": "伸ばす規則: 足したベクトルを伸ばすと、伸ばしたものどうしを足したものと同じです。ベクトルの側で分けます。"
+    },
+    "Rng.smul_zero": {
+      "about": "零ベクトルは何倍しても零ベクトルです。"
+    },
+    "Rng.eq_vneg_of_vadd_eq_zero": {
+      "about": "u に足して零ベクトルになるベクトルは -u です。ゴールが「… = -u」のとき apply で当てると「足すと零ベクトルか」に変わります。環の eq_neg_of_add_eq_zero と同じ証明なので、証明せずに受け取ります。"
+    },
+    "Rng.neg_smul": {
+      "about": "-a 倍したベクトルは、a 倍したベクトルの反対のベクトルです。"
+    },
+    "Rng.neg_one_smul": {
+      "about": "-1 倍したベクトルは反対のベクトルです。逆向きに使うと、反対のベクトルを -1 倍に書き換えて掛け算の規則を使えるようになります。"
+    },
+    "Rng.smul_neg": {
+      "about": "反対のベクトルを a 倍すると、a 倍したベクトルの反対のベクトルです。"
+    },
+    "Rng.mul_smul": {
+      "about": "伸ばす規則: (a * b) 倍は、b 倍してから a 倍したものです。"
+    },
+    "Rng.smul_comm": {
+      "about": "2 回伸ばすとき、順番は入れ替えてもかまいません。"
+    },
+    "Rng.smul_sub": {
+      "about": "引いたベクトルを伸ばすと、伸ばしたものどうしを引いたものと同じです。"
+    },
+    "Rng.sub_smul": {
+      "about": "(a - b) 倍は、a 倍から b 倍を引いたものです。"
+    },
+    "Rng.eq_of_vsub_eq_zero": {
+      "about": "引いたものが零ベクトルなら 2 つのベクトルは等しいです。仮定 u - v = 0 を入れると u = v が出てきます。環の eq_of_sub_eq_zero と同じ証明なので、証明せずに受け取ります。"
+    },
+    "Rng.f_add": {
+      "about": "線形写像の規則 1: f は足したものを足したものへ送ります。"
+    },
+    "Rng.f_smul": {
+      "about": "線形写像の規則 2: 伸ばしたものを送ると、送ったものを伸ばしたものと同じです。数が f の外に出ます。"
+    },
+    "Rng.f_zero": {
+      "about": "f は零ベクトルを零ベクトルへ送ります。"
+    },
+    "Rng.f_neg": {
+      "about": "f は反対のベクトルを反対のベクトルへ送ります。"
+    },
+    "Rng.f_sub": {
+      "about": "f は引いたものを引いたものへ送ります。"
+    },
+    "Rng.f_sub_eq_zero": {
+      "about": "f が 2 つのベクトルを同じ場所へ送るなら、その差は零ベクトルへ行きます。仮定 f u = f v を入れると f (u - v) = 0 が出てきます。"
+    },
+    "Rng.g_add": {
+      "about": "2 つめの線形写像 g の規則 1: g は足したものを足したものへ送ります。"
+    },
+    "Rng.g_smul": {
+      "about": "2 つめの線形写像 g の規則 2: 伸ばしたものを送ると、送ったものを伸ばしたものと同じです。"
+    },
+    "Rng.g_zero": {
+      "about": "g は零ベクトルを零ベクトルへ送ります。"
+    },
+    "Rng.D_add": {
+      "about": "微分のルール：足したものを微分すると、別々に微分して足したものと同じです。"
+    },
+    "Rng.D_zero": {
+      "about": "いつも 0 の関数を微分すると 0 です。"
+    },
+    "Rng.D_neg": {
+      "about": "符号を変えた関数の微分は、微分の符号を変えたものです。"
+    },
+    "Rng.D_sub": {
+      "about": "引いたものを微分すると、別々に微分して引いたものと同じです。"
+    },
+    "Rng.D_mul": {
+      "about": "微分のルール（積のルール）：積を微分するには、前を微分して後ろを掛けたものと、前に後ろの微分を掛けたものを足します。逆向きに使うと、その形の和を積の微分にまとめます。"
+    },
+    "Rng.D_X": {
+      "about": "微分のルール：関数 X（x を入れると x が出る関数）の微分は 1 です。"
+    },
+    "Rng.D_X_sq": {
+      "about": "x² の微分は 2x です。2x は X + X と書きます。"
+    },
+    "Rng.D_one": {
+      "about": "いつも 1 の関数を微分すると 0 です。"
+    },
+    "Rng.D_two_mul": {
+      "about": "2 倍した関数の微分は、微分の 2 倍です。"
+    },
+    "Rng.D_sq": {
+      "about": "2 乗の微分：p² を微分すると、2 · p に p の微分が掛かります。中に入っている関数の微分がついてきます。逆向きに使うと、その形を 2 乗の微分にまとめます。"
+    },
+    "Rng.D_X_mul": {
+      "about": "x を掛けた関数の微分です。"
+    },
+    "Rng.D_of_inv": {
+      "about": "掛けて 1 になる二つの関数は、交互に微分した和が 0 です。ゴールがその形のとき apply で当てると「積は 1 か」に変わります。have に仮定 p * q = 1 を入れて式を取り出すこともできます。"
+    },
+    "Rng.D_sin": {
+      "about": "微分のルール：sin を微分すると cos です。"
+    },
+    "Rng.D_cos": {
+      "about": "微分のルール：cos を微分すると -sin です。"
+    },
+    "Rng.D_D_sin": {
+      "about": "sin を 2 回微分すると -sin です。"
+    },
+    "Rng.D_D_cos": {
+      "about": "cos を 2 回微分すると -cos です。"
+    },
+    "Rng.D_sin_sq": {
+      "about": "sin² の微分です。"
+    },
+    "Rng.D_cos_sq": {
+      "about": "cos² の微分です。マイナスの符号がつきます。"
+    },
+    "Rng.D_exp": {
+      "about": "微分のルール：exp（指数関数 eˣ）は微分しても自分自身です。"
+    },
+    "Rng.P_add": {
+      "about": "確率のルール：同時に起こらない二つの事象は確率を足します。apply でゴール P (A ∪ B) = P A + P B に当てると「重ならないか」が残り、仮定 A ∩ B = ∅ に当てるとその仮定が確率の式に変わります。"
+    },
+    "Rng.inter_compl": {
+      "about": "事象のルール：A と A の余事象は同時に起こりません。have に置いて事象を入れ、仮定として取り出すこともできます。"
+    },
+    "Rng.union_compl": {
+      "about": "事象のルール：A と A の余事象のどちらかは必ず起こります。"
+    },
+    "Rng.P_univ": {
+      "about": "確率のルール：必ず起こる事象 Ω の確率は 1 です。"
+    },
+    "Rng.P_compl_add": {
+      "about": "起こる確率と起こらない確率を足すと 1 です。"
+    },
+    "Rng.P_compl": {
+      "about": "起こらない確率は、1 から起こる確率を引いたものです。"
+    },
+    "Rng.compl_univ": {
+      "about": "事象のルール：必ず起こる事象の余事象は、決して起こらない事象です。"
+    },
+    "Rng.P_empty": {
+      "about": "決して起こらない事象の確率は 0 です。"
+    },
+    "Rng.sub_zero": {
+      "about": "0 を引いてもそのままです。"
+    },
+    "Rng.split": {
+      "about": "事象のルール：A は「A かつ B」と「A かつ B でない」を合わせたものです。"
+    },
+    "Rng.split_disj": {
+      "about": "事象のルール：「A かつ B」と「A かつ B でない」は同時に起こりません。have に置いて事象を二つ入れ、仮定として取り出して使います。"
+    },
+    "Rng.P_split": {
+      "about": "A の確率は、B が起きた側と起きなかった側に分かれます。逆向きに使うと P A を二つの部分の和に分けます。"
+    },
+    "Rng.P_inter_compl": {
+      "about": "A が起きて B が起きない確率は、A の確率から両方起こる確率を引いたものです。"
+    },
+    "Rng.union_rest": {
+      "about": "事象のルール：A に「B のうち A でない部分」を合わせると A ∪ B です。"
+    },
+    "Rng.rest_disj": {
+      "about": "事象のルール：A と「B のうち A でない部分」は同時に起こりません。have に置いて事象を二つ入れ、仮定として取り出して使います。"
+    },
+    "Rng.P_union_rest": {
+      "about": "合わせた事象の確率を、重ならない二つの部分に分けます：A 全体と、B のうち A でない部分。"
+    },
+    "Rng.inter_comm": {
+      "about": "事象のルール：「A かつ B」と「B かつ A」は同じ事象です。"
+    },
+    "Rng.P_union_add_inter": {
+      "about": "包除原理：合わせたものの確率と重なりの確率を足すと、二つの確率の和になります。重なりを二回数えるからです。"
+    },
+    "Rng.mul_rule": {
+      "about": "条件付き確率のルール：B が起きたときの A の確率(Pc A B)に B の確率を掛けると、両方起こる確率になります。"
+    },
+    "Rng.inter_univ": {
+      "about": "事象のルール：必ず起こる事象と「かつ」で結んでもそのままです。"
+    },
+    "Rng.Pc_univ": {
+      "about": "必ず起こる事象を条件にすると、ふつうの確率になります。"
+    },
+    "Rng.inter_self": {
+      "about": "事象のルール：「A かつ A」は A です。"
+    },
+    "Rng.bayes": {
+      "about": "ベイズの定理：条件を入れ替えます。B のときの A の確率に B の確率を掛けたものは、A のときの B の確率に A の確率を掛けたものと等しくなります。"
+    },
+    "Rng.P_total": {
+      "about": "全確率の法則：B の場合と B でない場合に分けて足すと A の確率です。逆向きに使うと P A を場合に分けます。"
+    },
+    "Rng.indep_compl": {
+      "about": "A と B が独立なら、A と B の余事象も独立です。ゴールに apply で当てると「A と B は独立か」が残ります。have に独立の仮定を入れて式を取り出すこともできます。"
+    },
+    "Rng.E_add": {
+      "about": "期待値のルール：和の期待値は期待値の和です。"
+    },
+    "Rng.E_zero": {
+      "about": "いつも 0 である確率変数の期待値は 0 です。"
+    },
+    "Rng.E_neg": {
+      "about": "符号を変えた確率変数の期待値は、期待値の符号を変えたものです。"
+    },
+    "Rng.E_sub": {
+      "about": "差の期待値は期待値の差です。"
+    },
+    "Rng.E_one": {
+      "about": "期待値のルール：いつも 1 である確率変数の期待値は 1 です。"
+    },
+    "Rng.E_E_mul": {
+      "about": "期待値のルール：期待値は決まった数なので E の外に出ます。"
+    },
+    "Rng.E_E": {
+      "about": "期待値の期待値はそのままです。"
+    },
+    "Rng.E_center": {
+      "about": "確率変数からその平均を引いたものの期待値は 0 です。"
+    },
+    "Rng.E_mul_E": {
+      "about": "右から掛けた期待値も E の外に出ます。"
+    },
+    "Rng.var_def": {
+      "about": "分散の定義：二乗の期待値から期待値の二乗を引いたものです。逆向きに使うとその形を Var にまとめます。"
+    },
+    "Rng.cov_def": {
+      "about": "共分散の定義：積の期待値から期待値の積を引いたものです。逆向きに使うとその形を Cov にまとめます。"
+    },
+    "Rng.cov_self": {
+      "about": "自分自身との共分散は分散です。"
+    },
+    "Rng.cov_comm": {
+      "about": "共分散は順番を入れ替えても同じです。"
+    },
+    "Rng.cov_center": {
+      "about": "共分散は、それぞれが平均から外れた分を掛けたものの期待値です。"
     }
   }
 }

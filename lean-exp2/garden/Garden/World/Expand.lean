@@ -156,6 +156,7 @@ Stage "expand.11" "보스: 완전제곱" boss par: 8
   hints: "(a + b)의 제곱입니다. 넷으로 펴면 a * a, a * b, b * a, b * b가 나옵니다. 가운데 둘은 같은 수이므로 a * b 둘로 모으면 됩니다. 남은 일은 괄호를 오른쪽 모양에 맞추는 것뿐입니다. 차근차근 하면 어렵지 않습니다."
          "add_mul로 나누고 mul_add를 두 번 써서 a * a + a * b + (b * a + b * b)까지 편 다음, mul_comm으로 b * a를 a * b로 뒤집어 주세요. add_assoc로 a * a + (a * b + (a * b + b * b))로 옮긴 뒤, add_assoc를 거꾸로 두 번 써서(먼저 안쪽의 a * b + (a * b + b * b)를 고릅니다) 오른쪽 모양으로 묶으면 됩니다."
          "rw [add_mul], rw [mul_add], rw [mul_add], rw [mul_comm b a], rw [add_assoc], rw [← add_assoc (a * b) (a * b) (b * b)], rw [← add_assoc], rfl"
+  unlocks: ["field", "vec", "deriv", "chance"]
   no_card
   theorem add_mul_self (a b : R) : (a + b) * (a + b) = a * a + (a * b + a * b) + b * b := by
     rw [add_mul]

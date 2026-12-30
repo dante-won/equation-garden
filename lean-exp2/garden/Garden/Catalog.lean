@@ -209,6 +209,9 @@ structure CardPage where
   hyp : String := ""
   /-- A second hypothesis, called `h2`, for the cards that take two (`have h3 := le_trans h h2`). -/
   hyp2 : String := ""
+  /-- How `hyp` is shown on the page, when it has to be written for the reader of the
+  server in another way (the server reads no `∃`: `Exists fun q => …`). -/
+  hypShown : String := ""
   before : String
   tactic : String
   after : String
@@ -608,7 +611,239 @@ def cardPages : List (String × CardPage) := [
   ("Rng.mul_left_comm", { about := "괄호 밖의 수와 괄호 안의 앞 수를 바꿉니다. 긴 곱에서 같은 것끼리 모을 때 씁니다.", before := "a * (b * c) = d", tactic := "rw [mul_left_comm]", after := "b * (a * c) = d" }),
   ("Rng.mul_mul_self", { about := "곱의 제곱은 제곱의 곱입니다.", before := "a * b * (a * b) = c", tactic := "rw [mul_mul_self]", after := "a * a * (b * b) = c" }),
   ("Rng.inv_unique", { about := "곱해서 1이 되는 짝(역수)은 하나뿐입니다. 가정 둘을 받는 카드라서 have로 씁니다.", hyp := "a * b = 1", hyp2 := "a * c = 1", before := "b = c", tactic := "have h3 := inv_unique h h2", after := "b = c", hypAfter := "b = c", hypAfterName := "h3" }),
-  ("Rng.add_mul_sub", { about := "합과 차의 곱은 제곱의 차입니다.", before := "(a + b) * (a - b) = c", tactic := "rw [add_mul_sub]", after := "a * a - b * b = c" })]
+  ("Rng.add_mul_sub", { about := "합과 차의 곱은 제곱의 차입니다.", before := "(a + b) * (a - b) = c", tactic := "rw [add_mul_sub]", after := "a * a - b * b = c" }),
+  ("MyNat.two_le_of_prime", { about := "소수는 2 이상입니다. 가정 Prime p를 넣으면 2 ≤ p가 나옵니다. 소수의 뒤 문장(약수는 1과 자기 자신뿐)도 쓸 일이 있으면 cases로 가르세요.",
+                              hyp := "Prime p", before := "2 ≤ p", tactic := "apply two_le_of_prime at h", after := "2 ≤ p", hypAfter := "2 ≤ p", vars := ["p", "d", "n", "a", "b"] }),
+  ("MyNat.dvd_prime", { about := "소수의 약수는 1이거나 자기 자신입니다. 가정 Prime p와 d ∣ p를 받는 카드라서 have로 씁니다. 나온 \"또는\" 가정은 cases로 가릅니다.",
+                        hyp := "Prime p", hyp2 := "d ∣ p", before := "d = 1 ∨ d = p", tactic := "have h3 := dvd_prime h h2", after := "d = 1 ∨ d = p", hypAfter := "d = 1 ∨ d = p", hypAfterName := "h3", vars := ["p", "d", "n", "a", "b"] }),
+  ("MyNat.not_prime_one", { about := "1은 소수가 아닙니다. 소수는 2 이상이기 때문입니다. 가정 Prime 1을 넣으면 False(거짓)가 나옵니다.",
+                            hyp := "Prime 1", before := "a = b", tactic := "apply not_prime_one at h", after := "a = b", hypAfter := "False" }),
+  ("MyNat.two_ne_one", { about := "2는 1이 아닙니다. 가정 2 = 1을 넣으면 False(거짓)가 나옵니다. 소수의 약수를 가르다 나오는 \"2 = 1\" 갈래를 닫을 때 씁니다.",
+                         hyp := "(2 : MyNat) = 1", before := "a = b", tactic := "apply two_ne_one at h", after := "a = b", hypAfter := "False" }),
+  ("MyNat.eq_zero_of_zero_dvd", { about := "0이 나누는 수는 0뿐입니다. 0에 무엇을 곱해도 0이기 때문입니다. 가정 0 ∣ a를 넣으면 a = 0이 나옵니다.",
+                                  hyp := "0 ∣ a", before := "a = 0", tactic := "apply eq_zero_of_zero_dvd at h", after := "a = 0", hypAfter := "a = 0" }),
+  ("MyNat.le_of_dvd", { about := "약수는 그 수보다 크지 않습니다. 다만 0은 모든 수의 배수라서, a ∣ b이면 a ≤ b이거나 b = 0입니다. 가정을 넣으면 \"또는\" 가정이 나오고, cases로 가릅니다.",
+                        hyp := "a ∣ b", before := "c = d", tactic := "apply le_of_dvd at h", after := "c = d", hypAfter := "a ≤ b ∨ b = 0" }),
+  ("MyNat.le_two", { about := "2 이하인 수는 0, 1, 2뿐입니다. 가정 a ≤ 2를 넣으면 세 경우의 \"또는\" 가정이 나옵니다. cases로 가르면 a = 0과 나머지(a = 1 ∨ a = 2)로 나뉩니다.",
+                     hyp := "a ≤ 2", before := "c = d", tactic := "apply le_two at h", after := "c = d", hypAfter := "a = 0 ∨ a = 1 ∨ a = 2" }),
+  ("MyNat.dvd_two", { about := "2의 약수는 1과 2뿐입니다. 가정 d ∣ 2를 넣으면 d = 1 ∨ d = 2가 나옵니다.",
+                      hyp := "d ∣ 2", before := "a = b", tactic := "apply dvd_two at h", after := "a = b", hypAfter := "d = 1 ∨ d = 2" }),
+  ("MyNat.prime_two", { about := "2는 소수입니다. 가장 작은 소수이고, 하나뿐인 짝수 소수입니다.",
+                        before := "Prime 2", tactic := "apply prime_two", after := "" }),
+  ("MyNat.dvd_one", { about := "1의 약수는 1뿐입니다. 가정 d ∣ 1을 넣으면 d = 1이 나옵니다.",
+                      hyp := "d ∣ 1", before := "a = b", tactic := "apply dvd_one at h", after := "a = b", hypAfter := "d = 1" }),
+  ("MyNat.coprime_succ", { about := "이웃한 두 수 n과 succ n을 모두 나누는 수는 1뿐입니다. 가정 둘을 받는 카드라서 have로 씁니다. 소수는 1이 아니니, 어떤 소수도 이웃한 두 수를 함께 나누지 못합니다.",
+                           hyp := "d ∣ n", hyp2 := "d ∣ succ n", before := "d = 1", tactic := "have h3 := coprime_succ h h2", after := "d = 1", hypAfter := "d = 1", hypAfterName := "h3" }),
+  ("MyNat.even_prime", { about := "짝수인 소수는 2뿐입니다. 가정 Prime p와 2 ∣ p를 받는 카드라서 have로 씁니다.",
+                         hyp := "Prime p", hyp2 := "2 ∣ p", before := "p = 2", tactic := "have h3 := even_prime h h2", after := "p = 2", hypAfter := "p = 2", hypAfterName := "h3", vars := ["p", "d", "n", "a", "b"] }),
+  ("MyNat.fact_zero", { about := "계승의 규칙 1: 0의 계승은 1입니다. 아무것도 곱하지 않은 값이 1이기 때문입니다. 계승은 이 규칙과 fact_succ 두 장으로 정해집니다. 정의라서 증명하지 않고 받아들입니다.",
+                        before := "fact 0 * a = b", tactic := "rw [fact_zero]", after := "1 * a = b" }),
+  ("MyNat.fact_succ", { about := "계승의 규칙 2: 다음 수(succ n)의 계승은 n의 계승에 succ n을 곱한 것입니다. 계승은 이 규칙과 fact_zero 두 장으로 정해집니다. 정의라서 증명하지 않고 받아들입니다.",
+                        before := "fact (succ n) = a", tactic := "rw [fact_succ]", after := "succ n * fact n = a" }),
+  ("MyNat.fact_one", { about := "1의 계승은 1입니다.",
+                       before := "fact 1 * a = b", tactic := "rw [fact_one]", after := "1 * a = b" }),
+  ("MyNat.fact_pos", { about := "계승은 언제나 1 이상입니다. 1 이상인 수만 곱하기 때문입니다. have로 꺼내 쓸 때는 수를 넣습니다.",
+                       before := "1 ≤ fact n", tactic := "apply fact_pos", after := "" }),
+  ("MyNat.dvd_fact", { about := "1 이상이고 n 이하인 수 d는 n의 계승을 나눕니다. 계승이 1부터 n까지를 모두 곱한 수이기 때문입니다. 가정 1 ≤ d와 d ≤ n을 받는 카드라서 have로 씁니다.",
+                       hyp := "1 ≤ d", hyp2 := "d ≤ n", before := "d ∣ fact n", tactic := "have h3 := dvd_fact h h2", after := "d ∣ fact n", hypAfter := "d ∣ fact n", hypAfterName := "h3", vars := ["p", "d", "n", "a", "b", "m", "q"] }),
+  ("MyNat.prime_or_composite", { about := "2 이상인 수는 소수이거나, 2 이상이면서 자기보다 작은 약수를 가집니다(d가 n보다 작다는 것은 succ d ≤ n으로 적습니다). 약수를 하나하나 살펴보면 알 수 있는 사실이라 증명하지 않고 받아들입니다. 가정 2 ≤ n을 넣으면 \"또는\" 가정이 나오고, cases로 가릅니다.",
+                                 hyp := "2 ≤ n", before := "a = b", tactic := "apply prime_or_composite at h", after := "a = b", hypAfter := "Prime n ∨ ∃ d, d ∣ n ∧ 2 ≤ d ∧ succ d ≤ n", vars := ["p", "d", "n", "a", "b", "m", "q"] }),
+  ("MyNat.prime_factor_self", { about := "소수 p의 소인수는 p 자신입니다. 가정 Prime p를 넣으면 \"p에 소인수가 있다\"가 나옵니다.",
+                                hyp := "Prime p", before := "a = b", tactic := "apply prime_factor_self at h", after := "a = b", hypAfter := "∃ q, Prime q ∧ q ∣ p", vars := ["p", "d", "n", "a", "b", "m", "q"] }),
+  ("MyNat.prime_factor_of_dvd", { about := "d에 소인수가 있고 d가 n을 나누면 n에도 소인수가 있습니다. 약수의 약수는 약수이기 때문입니다. 가정 둘을 받는 카드라서 have로 씁니다.",
+                                  hyp := "(Exists fun q => And (Prime q) (q ∣ d))", hypShown := "∃ q, Prime q ∧ q ∣ d", hyp2 := "d ∣ n", before := "a = b", tactic := "have h3 := prime_factor_of_dvd h h2", after := "a = b", hypAfter := "∃ q, Prime q ∧ q ∣ n", hypAfterName := "h3", vars := ["d", "n", "a", "b"] }),
+  ("MyNat.exists_prime_factor_lt", { about := "2 이상인 수에는 소인수가 있습니다. 귀납법이 닿도록 \"n보다 작은 m\"(succ m ≤ n)에 대한 말로 넓혀 적었습니다. 가정 succ m ≤ n과 2 ≤ m을 받는 카드라서 have로 씁니다. m 하나에 대해 쓰려면 n 자리에 succ m을 두고 le_refl (succ m)을 넣으세요.",
+                                     hyp := "succ m ≤ n", hyp2 := "2 ≤ m", before := "a = b", tactic := "have h3 := exists_prime_factor_lt h h2", after := "a = b", hypAfter := "∃ q, Prime q ∧ q ∣ m", hypAfterName := "h3", vars := ["p", "d", "n", "a", "b", "m", "q"] }),
+  ("Rng.vadd_comm", { about := "벡터의 규칙: 벡터를 더하는 순서는 바꿔도 됩니다. 환의 add_comm과 같은 규칙이고, 벡터의 것이라 이름 앞에 v가 붙습니다.",
+                                        before := "u + v = w", tactic := "rw [vadd_comm]", after := "v + u = w", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.vadd_zero", { about := "벡터의 규칙: 영벡터 0을 더해도 그대로입니다. 여기서 0은 수가 아니라 벡터입니다.",
+                                        before := "u + 0 = v", tactic := "rw [vadd_zero]", after := "u = v", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.zero_vadd", { about := "영벡터를 앞에 더해도 그대로입니다.",
+                                        before := "0 + u = v", tactic := "rw [zero_vadd]", after := "u = v", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.vadd_assoc", { about := "벡터의 규칙: 벡터 셋을 더할 때 괄호는 어디에 쳐도 됩니다.",
+                                        before := "u + v + w = 0", tactic := "rw [vadd_assoc]", after := "u + (v + w) = 0", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.vadd_neg", { about := "벡터의 규칙: -v는 v의 반대 벡터입니다. v에 더하면 영벡터가 됩니다.",
+                                        before := "u + -u = v", tactic := "rw [vadd_neg]", after := "0 = v", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.vsub_def", { about := "벡터의 빼기 u - v는 u + -v를 줄여 적은 것입니다. 빼기가 든 식은 이 카드로 풀어서 다루고, 거꾸로 쓰면 다시 묶습니다.",
+                                        before := "u - v = w", tactic := "rw [vsub_def]", after := "u + -v = w", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.vsub_self", { about := "벡터에서 자기를 빼면 영벡터입니다.",
+                                        before := "u - u = v", tactic := "rw [vsub_self]", after := "0 = v", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.add_smul", { about := "늘이기의 규칙: (a + b)배는 a배와 b배를 더한 것입니다. 수 쪽으로 나눠 줍니다.",
+                                        before := "(a + b) * v = u", tactic := "rw [add_smul]", after := "a * v + b * v = u", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.one_smul", { about := "늘이기의 규칙: 1배 한 벡터는 그대로입니다.",
+                                        before := "(1 : R) * v = u", tactic := "rw [one_smul]", after := "v = u", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.two_smul", { about := "(1 + 1)배 한 벡터는 그 벡터를 두 번 더한 것입니다.",
+                                        before := "((1 : R) + 1) * v = u", tactic := "rw [two_smul]", after := "v + v = u", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.eq_zero_of_vadd_self", { about := "자기를 더해도 그대로인 벡터는 영벡터뿐입니다. 목표가 \"… = 0\"일 때 apply로 대면 \"자기를 더해도 그대로인가\"로 바뀝니다. 환의 eq_zero_of_add_self와 같은 증명이라 증명하지 않고 받습니다.",
+                                        before := "(0 : R) * v = 0", tactic := "apply eq_zero_of_vadd_self", after := "0 * v + 0 * v = 0 * v", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.zero_smul", { about := "수 0을 곱하면 영벡터입니다. 왼쪽의 0은 수이고 오른쪽의 0은 영벡터입니다.",
+                                        before := "(0 : R) * v = u", tactic := "rw [zero_smul]", after := "0 = u", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.smul_add", { about := "늘이기의 규칙: 더한 벡터를 늘이면 늘인 것끼리 더한 것과 같습니다. 벡터 쪽으로 나눠 줍니다.",
+                                        before := "a * (u + v) = w", tactic := "rw [smul_add]", after := "a * u + a * v = w", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.smul_zero", { about := "영벡터는 몇 배를 해도 영벡터입니다.",
+                                        before := "a * (0 : V) = u", tactic := "rw [smul_zero]", after := "0 = u", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.eq_vneg_of_vadd_eq_zero", { about := "u에 더해서 영벡터가 되는 벡터는 -u입니다. 목표가 \"… = -u\"일 때 apply로 대면 \"더하면 영벡터인가\"로 바뀝니다. 환의 eq_neg_of_add_eq_zero와 같은 증명이라 증명하지 않고 받습니다.",
+                                        before := "-a * v = -(a * v)", tactic := "apply eq_vneg_of_vadd_eq_zero", after := "a * v + -a * v = 0", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.neg_smul", { about := "-a배 한 벡터는 a배 한 벡터의 반대 벡터입니다.",
+                                        before := "-a * v = u", tactic := "rw [neg_smul]", after := "-(a * v) = u", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.neg_one_smul", { about := "-1배 한 벡터는 반대 벡터입니다. 거꾸로 쓰면 반대 벡터를 -1배로 바꿔 곱하기의 규칙을 쓸 수 있습니다.",
+                                        before := "(-1 : R) * v = u", tactic := "rw [neg_one_smul]", after := "-v = u", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.smul_neg", { about := "반대 벡터를 a배 하면 a배 한 벡터의 반대 벡터입니다.",
+                                        before := "a * -v = u", tactic := "rw [smul_neg]", after := "-(a * v) = u", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.mul_smul", { about := "늘이기의 규칙: (a * b)배는 b배 한 뒤 a배 한 것입니다.",
+                                        before := "a * b * v = u", tactic := "rw [mul_smul]", after := "a * (b * v) = u", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.smul_comm", { about := "두 번 늘일 때 순서는 바꿔도 됩니다.",
+                                        before := "a * (b * v) = u", tactic := "rw [smul_comm]", after := "b * (a * v) = u", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.smul_sub", { about := "뺀 벡터를 늘이면 늘인 것끼리 뺀 것과 같습니다.",
+                                        before := "a * (u - v) = w", tactic := "rw [smul_sub]", after := "a * u - a * v = w", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.sub_smul", { about := "(a - b)배는 a배에서 b배를 뺀 것입니다.",
+                                        before := "(a - b) * v = u", tactic := "rw [sub_smul]", after := "a * v - b * v = u", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.eq_of_vsub_eq_zero", { about := "뺀 것이 영벡터이면 두 벡터는 같습니다. 가정 u - v = 0을 넣으면 u = v가 나옵니다. 환의 eq_of_sub_eq_zero와 같은 증명이라 증명하지 않고 받습니다.",
+                                        hyp := "u - v = 0", before := "a = b", tactic := "apply eq_of_vsub_eq_zero at h", after := "a = b", hypAfter := "u = v", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.f_add", { about := "선형사상의 규칙 1: f는 더한 것을 더한 것으로 보냅니다.",
+                                        before := "f (u + v) = w", tactic := "rw [f_add]", after := "f u + f v = w", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.f_smul", { about := "선형사상의 규칙 2: 늘인 것을 보내면 보낸 것을 늘인 것과 같습니다. 수가 f 밖으로 나옵니다.",
+                                        before := "f (a * v) = u", tactic := "rw [f_smul]", after := "a * f v = u", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.f_zero", { about := "f는 영벡터를 영벡터로 보냅니다.",
+                                        before := "f 0 = u", tactic := "rw [f_zero]", after := "0 = u", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.f_neg", { about := "f는 반대 벡터를 반대 벡터로 보냅니다.",
+                                        before := "f (-v) = u", tactic := "rw [f_neg]", after := "-f v = u", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.f_sub", { about := "f는 뺀 것을 뺀 것으로 보냅니다.",
+                                        before := "f (u - v) = w", tactic := "rw [f_sub]", after := "f u - f v = w", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.f_sub_eq_zero", { about := "f가 두 벡터를 같은 곳으로 보내면, 둘의 차는 영벡터로 갑니다. 가정 f u = f v를 넣으면 f (u - v) = 0이 나옵니다.",
+                                        hyp := "f u = f v", before := "a = b", tactic := "apply f_sub_eq_zero at h", after := "a = b", hypAfter := "f (u - v) = 0", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.g_add", { about := "둘째 선형사상 g의 규칙 1: g는 더한 것을 더한 것으로 보냅니다.",
+                                        before := "g (u + v) = w", tactic := "rw [g_add]", after := "g u + g v = w", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.g_smul", { about := "둘째 선형사상 g의 규칙 2: 늘인 것을 보내면 보낸 것을 늘인 것과 같습니다.",
+                                        before := "g (a * v) = u", tactic := "rw [g_smul]", after := "a * g v = u", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.g_zero", { about := "g는 영벡터를 영벡터로 보냅니다.",
+                                        before := "g 0 = u", tactic := "rw [g_zero]", after := "0 = u", binders := "(a b : R) (u v w : V)", vars := ["a", "b", "u", "v", "w"] }),
+  ("Rng.D_add", { about := "미분의 규칙: 더한 것을 미분하면 따로 미분해서 더한 것과 같습니다.",
+                                        before := "D (p + q) = r", tactic := "rw [D_add]", after := "D p + D q = r", binders := "(p q r : R)", vars := ["p", "q", "r"] }),
+  ("Rng.D_zero", { about := "늘 0인 함수를 미분하면 0입니다.",
+                                        before := "D 0 = p", tactic := "rw [D_zero]", after := "0 = p", binders := "(p q r : R)", vars := ["p", "q", "r"] }),
+  ("Rng.D_neg", { about := "부호를 바꾼 함수의 미분은 미분의 부호를 바꾼 것입니다.",
+                                        before := "D (-p) = q", tactic := "rw [D_neg]", after := "-D p = q", binders := "(p q r : R)", vars := ["p", "q", "r"] }),
+  ("Rng.D_sub", { about := "뺀 것을 미분하면 따로 미분해서 뺀 것과 같습니다.",
+                                        before := "D (p - q) = r", tactic := "rw [D_sub]", after := "D p - D q = r", binders := "(p q r : R)", vars := ["p", "q", "r"] }),
+  ("Rng.D_mul", { about := "미분의 규칙(곱의 규칙): 곱을 미분하면 앞을 미분한 것에 뒤를 곱하고, 앞에 뒤를 미분한 것을 곱해서 더합니다. 거꾸로 쓰면 그 모양의 합을 곱의 미분으로 묶습니다.",
+                                        before := "D (p * q) = r", tactic := "rw [D_mul]", after := "D p * q + p * D q = r", binders := "(p q r : R)", vars := ["p", "q", "r"] }),
+  ("Rng.D_X", { about := "미분의 규칙: 함수 X(x를 넣으면 x가 나오는 함수)의 미분은 1입니다.",
+                                        before := "D X = p", tactic := "rw [D_X]", after := "1 = p", binders := "(p q r : R)", vars := ["p", "q", "r"] }),
+  ("Rng.D_X_sq", { about := "x²의 미분은 2x입니다. 2x는 X + X로 적습니다.",
+                                        before := "D (X * X) = p", tactic := "rw [D_X_sq]", after := "X + X = p", binders := "(p q r : R)", vars := ["p", "q", "r"] }),
+  ("Rng.D_one", { about := "늘 1인 함수를 미분하면 0입니다.",
+                                        before := "D 1 = p", tactic := "rw [D_one]", after := "0 = p", binders := "(p q r : R)", vars := ["p", "q", "r"] }),
+  ("Rng.D_two_mul", { about := "두 배 한 함수의 미분은 미분의 두 배입니다.",
+                                        before := "D ((1 + 1) * p) = q", tactic := "rw [D_two_mul]", after := "(1 + 1) * D p = q", binders := "(p q r : R)", vars := ["p", "q", "r"] }),
+  ("Rng.D_sq", { about := "제곱의 미분: p²을 미분하면 2 · p에 p의 미분이 곱해집니다. 속에 든 함수의 미분이 따라 나옵니다. 거꾸로 쓰면 그 모양을 제곱의 미분으로 묶습니다.",
+                                        before := "D (p * p) = q", tactic := "rw [D_sq]", after := "(1 + 1) * (p * D p) = q", binders := "(p q r : R)", vars := ["p", "q", "r"] }),
+  ("Rng.D_X_mul", { about := "x를 곱한 함수의 미분입니다.",
+                                        before := "D (X * p) = q", tactic := "rw [D_X_mul]", after := "p + X * D p = q", binders := "(p q r : R)", vars := ["p", "q", "r"] }),
+  ("Rng.D_of_inv", { about := "곱해서 1이 되는 두 함수는 번갈아 미분한 합이 0입니다. 목표가 그 모양일 때 apply로 대면 \"곱이 1인가\"로 바뀝니다. have에 가정 p * q = 1을 넣어 식을 꺼낼 수도 있습니다.",
+                                        before := "D p * q + p * D q = 0", tactic := "apply D_of_inv", after := "p * q = 1", binders := "(p q r : R)", vars := ["p", "q", "r"] }),
+  ("Rng.D_sin", { about := "미분의 규칙: sin을 미분하면 cos입니다.",
+                                        before := "D sin = p", tactic := "rw [D_sin]", after := "cos = p", binders := "(p q r : R)", vars := ["p", "q", "r"] }),
+  ("Rng.D_cos", { about := "미분의 규칙: cos를 미분하면 -sin입니다.",
+                                        before := "D cos = p", tactic := "rw [D_cos]", after := "-sin = p", binders := "(p q r : R)", vars := ["p", "q", "r"] }),
+  ("Rng.D_D_sin", { about := "sin을 두 번 미분하면 -sin입니다.",
+                                        before := "D (D sin) = p", tactic := "rw [D_D_sin]", after := "-sin = p", binders := "(p q r : R)", vars := ["p", "q", "r"] }),
+  ("Rng.D_D_cos", { about := "cos를 두 번 미분하면 -cos입니다.",
+                                        before := "D (D cos) = p", tactic := "rw [D_D_cos]", after := "-cos = p", binders := "(p q r : R)", vars := ["p", "q", "r"] }),
+  ("Rng.D_sin_sq", { about := "sin²의 미분입니다.",
+                                        before := "D (sin * sin) = p", tactic := "rw [D_sin_sq]", after := "(1 + 1) * (sin * cos) = p", binders := "(p q r : R)", vars := ["p", "q", "r"] }),
+  ("Rng.D_cos_sq", { about := "cos²의 미분입니다. 음의 부호가 붙습니다.",
+                                        before := "D (cos * cos) = p", tactic := "rw [D_cos_sq]", after := "-((1 + 1) * (cos * sin)) = p", binders := "(p q r : R)", vars := ["p", "q", "r"] }),
+  ("Rng.D_exp", { about := "미분의 규칙: exp(지수함수 eˣ)는 미분해도 자기 자신입니다.",
+                                        before := "D exp = p", tactic := "rw [D_exp]", after := "exp = p", binders := "(p q r : R)", vars := ["p", "q", "r"] }),
+  ("Rng.P_add", { about := "확률의 규칙: 함께 일어날 수 없는 두 사건은 확률을 더합니다. apply로 목표 P (A ∪ B) = P A + P B에 대면 \"겹치지 않는가\"가 남고, 가정 A ∩ B = ∅에 대면 그 가정이 확률의 식으로 바뀝니다.",
+                                        hyp := "A ∩ B = ∅", before := "P (A ∪ B) = a", tactic := "apply P_add at h", after := "P (A ∪ B) = a", hypAfter := "P (A ∪ B) = P A + P B", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.inter_compl", { about := "사건의 규칙: A와 A의 여사건은 함께 일어날 수 없습니다. have에 올리고 사건을 넣어 가정으로 꺼내 쓰기도 합니다.",
+                                        before := "P (A ∩ Aᶜ) = a", tactic := "rw [inter_compl]", after := "P ∅ = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.union_compl", { about := "사건의 규칙: A와 A의 여사건 가운데 하나는 반드시 일어납니다.",
+                                        before := "P (A ∪ Aᶜ) = a", tactic := "rw [union_compl]", after := "P Ω = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.P_univ", { about := "확률의 규칙: 반드시 일어나는 사건 Ω의 확률은 1입니다.",
+                                        before := "P Ω = a", tactic := "rw [P_univ]", after := "1 = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.P_compl_add", { about := "일어날 확률과 일어나지 않을 확률을 더하면 1입니다.",
+                                        before := "P A + P Aᶜ = a", tactic := "rw [P_compl_add]", after := "1 = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.P_compl", { about := "일어나지 않을 확률은 1에서 일어날 확률을 뺀 것입니다.",
+                                        before := "P Aᶜ = a", tactic := "rw [P_compl]", after := "1 - P A = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.compl_univ", { about := "사건의 규칙: 반드시 일어나는 사건의 여사건은 일어날 수 없는 사건입니다.",
+                                        before := "P Ωᶜ = a", tactic := "rw [compl_univ]", after := "P ∅ = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.P_empty", { about := "일어날 수 없는 사건의 확률은 0입니다.",
+                                        before := "P ∅ = a", tactic := "rw [P_empty]", after := "0 = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.sub_zero", { about := "0을 빼도 그대로입니다.",
+                                        before := "a - 0 = P A", tactic := "rw [sub_zero]", after := "a = P A", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.split", { about := "사건의 규칙: A는 \"A이고 B\"와 \"A이고 B가 아님\"을 합친 것입니다.",
+                                        before := "P (A ∩ B ∪ A ∩ Bᶜ) = a", tactic := "rw [split]", after := "P A = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.split_disj", { about := "사건의 규칙: \"A이고 B\"와 \"A이고 B가 아님\"은 함께 일어날 수 없습니다. have에 올리고 사건 둘을 넣어 가정으로 꺼내 씁니다.",
+                                        before := "P (A ∩ B ∩ (A ∩ Bᶜ)) = a", tactic := "rw [split_disj]", after := "P ∅ = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.P_split", { about := "A의 확률은 B가 일어난 쪽과 일어나지 않은 쪽으로 나뉩니다. 거꾸로 쓰면 P A를 두 조각의 합으로 쪼갭니다.",
+                                        before := "P (A ∩ B) + P (A ∩ Bᶜ) = a", tactic := "rw [P_split]", after := "P A = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.P_inter_compl", { about := "A는 일어나고 B는 일어나지 않을 확률은, A의 확률에서 둘 다 일어날 확률을 뺀 것입니다.",
+                                        before := "P (A ∩ Bᶜ) = a", tactic := "rw [P_inter_compl]", after := "P A - P (A ∩ B) = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.union_rest", { about := "사건의 규칙: A에 \"B 가운데 A가 아닌 부분\"을 합치면 A ∪ B입니다.",
+                                        before := "P (A ∪ B ∩ Aᶜ) = a", tactic := "rw [union_rest]", after := "P (A ∪ B) = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.rest_disj", { about := "사건의 규칙: A와 \"B 가운데 A가 아닌 부분\"은 함께 일어날 수 없습니다. have에 올리고 사건 둘을 넣어 가정으로 꺼내 씁니다.",
+                                        before := "P (A ∩ (B ∩ Aᶜ)) = a", tactic := "rw [rest_disj]", after := "P ∅ = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.P_union_rest", { about := "합친 사건의 확률을 겹치지 않는 두 조각으로 나눕니다: A 전체와, B 가운데 A가 아닌 부분.",
+                                        before := "P (A ∪ B) = a", tactic := "rw [P_union_rest]", after := "P A + P (B ∩ Aᶜ) = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.inter_comm", { about := "사건의 규칙: \"A이고 B\"와 \"B이고 A\"는 같은 사건입니다.",
+                                        before := "P (A ∩ B) = a", tactic := "rw [inter_comm]", after := "P (B ∩ A) = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.P_union_add_inter", { about := "포함과 배제: 합친 것의 확률과 겹친 것의 확률을 더하면 두 확률의 합입니다. 겹친 부분을 두 번 세기 때문입니다.",
+                                        before := "P (A ∪ B) + P (A ∩ B) = a", tactic := "rw [P_union_add_inter]", after := "P A + P B = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.mul_rule", { about := "조건부 확률의 규칙: B가 일어났을 때 A의 확률(Pc A B)에 B의 확률을 곱하면 둘 다 일어날 확률입니다.",
+                                        before := "Pc A B * P B = a", tactic := "rw [mul_rule]", after := "P (A ∩ B) = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.inter_univ", { about := "사건의 규칙: 반드시 일어나는 사건과 \"그리고\"로 묶어도 그대로입니다.",
+                                        before := "P (A ∩ Ω) = a", tactic := "rw [inter_univ]", after := "P A = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.Pc_univ", { about := "반드시 일어나는 사건을 조건으로 걸면 보통의 확률입니다.",
+                                        before := "Pc A Ω = a", tactic := "rw [Pc_univ]", after := "P A = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.inter_self", { about := "사건의 규칙: \"A이고 A\"는 A입니다.",
+                                        before := "P (A ∩ A) = a", tactic := "rw [inter_self]", after := "P A = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.bayes", { about := "베이즈 정리: 조건을 뒤집습니다. B일 때 A의 확률에 B의 확률을 곱한 것은, A일 때 B의 확률에 A의 확률을 곱한 것과 같습니다.",
+                                        before := "Pc A B * P B = a", tactic := "rw [bayes]", after := "Pc B A * P A = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.P_total", { about := "전체 확률의 법칙: B인 경우와 B가 아닌 경우로 나눠 더하면 A의 확률입니다. 거꾸로 쓰면 P A를 경우로 나눕니다.",
+                                        before := "Pc A B * P B + Pc A Bᶜ * P Bᶜ = a", tactic := "rw [P_total]", after := "P A = a", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.indep_compl", { about := "A와 B가 독립이면 A와 B의 여사건도 독립입니다. 목표에 apply로 대면 \"A와 B가 독립인가\"가 남습니다. have에 독립이라는 가정을 넣어 식을 꺼낼 수도 있습니다.",
+                                        before := "P (A ∩ Bᶜ) = P A * P Bᶜ", tactic := "apply indep_compl", after := "P (A ∩ B) = P A * P B", binders := "(A B C : Ev) (a : R)", vars := ["A", "B", "C", "a"] }),
+  ("Rng.E_add", { about := "기댓값의 규칙: 더한 것의 기댓값은 기댓값을 더한 것입니다.",
+                                        before := "E (X + Y) = Z", tactic := "rw [E_add]", after := "E X + E Y = Z", binders := "(X Y Z : R)", vars := ["X", "Y", "Z"] }),
+  ("Rng.E_zero", { about := "늘 0인 확률변수의 기댓값은 0입니다.",
+                                        before := "E 0 = X", tactic := "rw [E_zero]", after := "0 = X", binders := "(X Y Z : R)", vars := ["X", "Y", "Z"] }),
+  ("Rng.E_neg", { about := "부호를 바꾼 확률변수의 기댓값은 기댓값의 부호를 바꾼 것입니다.",
+                                        before := "E (-X) = Y", tactic := "rw [E_neg]", after := "-E X = Y", binders := "(X Y Z : R)", vars := ["X", "Y", "Z"] }),
+  ("Rng.E_sub", { about := "뺀 것의 기댓값은 기댓값을 뺀 것입니다.",
+                                        before := "E (X - Y) = Z", tactic := "rw [E_sub]", after := "E X - E Y = Z", binders := "(X Y Z : R)", vars := ["X", "Y", "Z"] }),
+  ("Rng.E_one", { about := "기댓값의 규칙: 늘 1인 확률변수의 기댓값은 1입니다.",
+                                        before := "E 1 = X", tactic := "rw [E_one]", after := "1 = X", binders := "(X Y Z : R)", vars := ["X", "Y", "Z"] }),
+  ("Rng.E_E_mul", { about := "기댓값의 규칙: 기댓값은 정해진 수라서 E 밖으로 나옵니다.",
+                                        before := "E (E X * Y) = Z", tactic := "rw [E_E_mul]", after := "E X * E Y = Z", binders := "(X Y Z : R)", vars := ["X", "Y", "Z"] }),
+  ("Rng.E_E", { about := "기댓값의 기댓값은 그대로입니다.",
+                                        before := "E (E X) = Y", tactic := "rw [E_E]", after := "E X = Y", binders := "(X Y Z : R)", vars := ["X", "Y", "Z"] }),
+  ("Rng.E_center", { about := "확률변수에서 그 평균을 뺀 것의 기댓값은 0입니다.",
+                                        before := "E (X - E X) = Y", tactic := "rw [E_center]", after := "0 = Y", binders := "(X Y Z : R)", vars := ["X", "Y", "Z"] }),
+  ("Rng.E_mul_E", { about := "뒤에 곱해진 기댓값도 E 밖으로 나옵니다.",
+                                        before := "E (X * E Y) = Z", tactic := "rw [E_mul_E]", after := "E X * E Y = Z", binders := "(X Y Z : R)", vars := ["X", "Y", "Z"] }),
+  ("Rng.var_def", { about := "분산의 정의: 제곱의 기댓값에서 기댓값의 제곱을 뺀 것입니다. 거꾸로 쓰면 그 모양을 Var로 묶습니다.",
+                                        before := "Var X = Y", tactic := "rw [var_def]", after := "E (X * X) - E X * E X = Y", binders := "(X Y Z : R)", vars := ["X", "Y", "Z"] }),
+  ("Rng.cov_def", { about := "공분산의 정의: 곱의 기댓값에서 기댓값의 곱을 뺀 것입니다. 거꾸로 쓰면 그 모양을 Cov로 묶습니다.",
+                                        before := "Cov X Y = Z", tactic := "rw [cov_def]", after := "E (X * Y) - E X * E Y = Z", binders := "(X Y Z : R)", vars := ["X", "Y", "Z"] }),
+  ("Rng.cov_self", { about := "자기 자신과의 공분산은 분산입니다.",
+                                        before := "Cov X X = Y", tactic := "rw [cov_self]", after := "Var X = Y", binders := "(X Y Z : R)", vars := ["X", "Y", "Z"] }),
+  ("Rng.cov_comm", { about := "공분산은 순서를 바꿔도 같습니다.",
+                                        before := "Cov X Y = Z", tactic := "rw [cov_comm]", after := "Cov Y X = Z", binders := "(X Y Z : R)", vars := ["X", "Y", "Z"] }),
+  ("Rng.cov_center", { about := "공분산은 각자 평균에서 벗어난 값을 곱한 것의 기댓값입니다.",
+                                        before := "Cov X Y = Z", tactic := "rw [cov_center]", after := "E ((X - E X) * (Y - E Y)) = Z", binders := "(X Y Z : R)", vars := ["X", "Y", "Z"] }),
+  ("Rng.mul_inv", { about := "체의 규칙: 0이 아닌 수에 그 역수(⁻¹)를 곱하면 1입니다. 가정 a ≠ 0을 넣으면 a * a⁻¹ = 1이 나옵니다. 0에는 역수가 없어서, 0이 아니라는 가정을 받아야 쓸 수 있습니다. 체라면 지키는 규칙이라 증명하지 않고 받아들입니다.", hyp := "a ≠ 0", before := "a * a⁻¹ * b = b", tactic := "apply mul_inv at h", after := "a * a⁻¹ * b = b", hypAfter := "a * a⁻¹ = 1" }),
+  ("Rng.inv_mul", { about := "0이 아닌 수의 역수를 앞에 곱해도 1입니다. 가정 a ≠ 0을 넣으면 a⁻¹ * a = 1이 나옵니다. mul_inv의 짝입니다.", hyp := "a ≠ 0", before := "a⁻¹ * a * b = b", tactic := "apply inv_mul at h", after := "a⁻¹ * a * b = b", hypAfter := "a⁻¹ * a = 1" }),
+  ("Rng.mul_left_cancel", { about := "곱의 지우개: 양변이 0이 아닌 같은 수로 시작하면 그 수를 지울 수 있습니다. 가정 둘(a ≠ 0과 a * b = a * c)을 받는 카드라서 have로 씁니다.", hyp := "a ≠ 0", hyp2 := "a * b = a * c", before := "b = c", tactic := "have h3 := mul_left_cancel h h2", after := "b = c", hypAfter := "b = c", hypAfterName := "h3" }),
+  ("Rng.zero_ne_one", { about := "체의 규칙: 0과 1은 다른 수입니다. 가정이 0 = 1 모양이면 이 카드에 넣어 False(거짓)로 바꿀 수 있습니다. 체라면 지키는 규칙이라 증명하지 않고 받아들입니다.", hyp := "(0 : R) = 1", before := "a = b", tactic := "apply zero_ne_one at h", after := "a = b", hypAfter := "False" }),
+  ("Rng.ne_zero_of_mul_eq_one", { about := "곱해서 1이 되는 짝이 있는 수는 0이 아닙니다. 가정 a * b = 1을 넣으면 a ≠ 0이 나옵니다.", hyp := "a * b = 1", before := "a ≠ 0", tactic := "apply ne_zero_of_mul_eq_one at h", after := "a ≠ 0", hypAfter := "a ≠ 0" }),
+  ("Rng.inv_ne_zero", { about := "0이 아닌 수의 역수도 0이 아닙니다. 가정 a ≠ 0을 넣으면 a⁻¹ ≠ 0이 나옵니다. 역수의 역수를 쓰기 전에 꺼내 둡니다.", hyp := "a ≠ 0", before := "a⁻¹ ≠ 0", tactic := "apply inv_ne_zero at h", after := "a⁻¹ ≠ 0", hypAfter := "a⁻¹ ≠ 0" }),
+  ("Rng.inv_inv", { about := "0이 아닌 수는 두 번 뒤집으면 제자리입니다. 가정 a ≠ 0을 넣으면 a⁻¹⁻¹ = a가 나옵니다.", hyp := "a ≠ 0", before := "a⁻¹⁻¹ * b = c", tactic := "apply inv_inv at h", after := "a⁻¹⁻¹ * b = c", hypAfter := "a⁻¹⁻¹ = a" }),
+  ("Rng.eq_zero_of_mul_eq_zero", { about := "0이 아닌 수에 곱해서 0이 됐다면 곱한 수가 0입니다. 가정 둘(a ≠ 0과 a * b = 0)을 받는 카드라서 have로 씁니다.", hyp := "a ≠ 0", hyp2 := "a * b = 0", before := "b = 0", tactic := "have h3 := eq_zero_of_mul_eq_zero h h2", after := "b = 0", hypAfter := "b = 0", hypAfterName := "h3" }),
+  ("Rng.eq_zero_or_ne", { about := "체의 규칙: 어떤 수든 0이거나 0이 아니거나 둘 중 하나입니다. have에 올리고 수 칸에 a를 넣으면 가정 a = 0 ∨ a ≠ 0이 생깁니다. 그 가정을 cases로 가르면 a가 0일 때와 아닐 때로 나눠 증명할 수 있습니다. 증명하지 않고 받아들입니다.", before := "a * b = c", tactic := "have h := eq_zero_or_ne a", after := "a * b = c", hypAfter := "a = 0 ∨ a ≠ 0" }),
+  ("Rng.mul_eq_zero", { about := "곱이 0이면 둘 중 하나는 0입니다. 가정 a * b = 0을 넣으면 a = 0 ∨ b = 0이 나옵니다. 그 가정을 cases로 갈라 쓰면 됩니다.", hyp := "a * b = 0", before := "c = d", tactic := "apply mul_eq_zero at h", after := "c = d", hypAfter := "a = 0 ∨ b = 0" })]
 
 private def page? (id : String) : Option CardPage :=
   (cardPages.find? (·.1 == id)).map (·.2)
@@ -616,13 +851,13 @@ private def page? (id : String) : Option CardPage :=
 /-- A hypothesis of a page as the screen shows it: a numeral that had to be written with its
 type (`(2 : MyNat) ∣ 1`, where no letter says which numbers these are) loses the annotation. -/
 private def shownHyp (hyp : String) : String :=
-  ["0", "1", "2", "3", "4", "5"].foldl (fun s n => (s.replace s!"({n} : MyNat)" n).replace s!"({n} : G)" n) hyp
+  ["0", "1", "2", "3", "4", "5"].foldl (fun s n => ((s.replace s!"({n} : MyNat)" n).replace s!"({n} : G)" n).replace s!"({n} : R)" n) hyp
 
 /-- The page fields of a card in `worlds.json`. `before` is the goal as Lean prints it. -/
 private def pageFields (p : CardPage) (before : String) : List (String × Json) :=
   let second : List (String × Json) := if p.hyp2.isEmpty then [] else [("hyp2", Json.str (shownHyp p.hyp2))]
   let shownExample : List (String × Json) :=
-    [("hyp", Json.str (shownHyp p.hyp))] ++ second ++
+    [("hyp", Json.str (if p.hypShown.isEmpty then shownHyp p.hyp else p.hypShown))] ++ second ++
     [("before", Json.str before), ("tactic", Json.str p.tactic), ("after", Json.str p.after)]
   let hypAfter : List (String × Json) := if p.hypAfter.isEmpty then [] else
     [("hypAfter", Json.str p.hypAfter)] ++ (if p.hypAfterName == "h" then [] else [("hypAfterName", Json.str p.hypAfterName)])
@@ -641,8 +876,9 @@ def checkPage (env : Environment) (cfg : Server.Config) (id : String) (p : CardP
   let ns := rules.ns
   let text := if p.binders.isEmpty then s!"∀ ({" ".intercalate p.vars} : {rules.carrier}), {hyp}{p.before}"
     else s!"∀ {p.binders}, {hyp}{p.before}"
-  let .ok st ← openState cfg env (.shown text (p.vars.length + (if p.hyp.isEmpty then 0 else 1) + (if p.hyp2.isEmpty then 0 else 1))) rules
-    | return .error s!"card page `{id}`: `{text}` does not open"
+  let st ← match ← openState cfg env (.shown text (p.vars.length + (if p.hyp.isEmpty then 0 else 1) + (if p.hyp2.isEmpty then 0 else 1))) rules with
+    | .ok st => pure st
+    | .error f => return .error s!"card page `{id}`: `{text}` does not open: {f.message}"
   let hypShown (gs : List MVarId) : MetaM String := do
     let some g := gs.head? | return ""
     g.withContext do
@@ -810,8 +1046,13 @@ def build (env : Environment) (cfg : Server.Config) (worlds : List WorldData)
   let mut checked : List Checked := []
   let mut problems : List String := []
   let mut ids : List String := []
+  -- The tree whose hand the worlds of `tree` pile their cards on (`TreeData.hand`).
+  let handOf (tree : String) : String :=
+    match trees.find? (·.id == tree) with
+    | some t => if t.hand.isEmpty then tree else t.hand
+    | none => tree
   for w in worlds do
-    let mut hand : Hand := match hands.lookup w.tree with
+    let mut hand : Hand := match hands.lookup (handOf w.tree) with
       | some h => h
       | none => { tactics := ((w.requires.flatMap fun r => (tacticsAfter.lookup r).getD []).eraseDups).filter
                     (!natOnlyTactics.contains ·) }
@@ -821,7 +1062,7 @@ def build (env : Environment) (cfg : Server.Config) (worlds : List WorldData)
       hand := { tactics := (hand.tactics ++ st.givenTactics).eraseDups,
                 cards := (hand.cards ++ st.givenCards).eraseDups }
       -- 「정돈」 belongs to the natural number tree for now: its loadout holds that tree's cards.
-      let st := if w.tree == natTree then st else { st with tidyLocked := true }
+      let st := if handOf w.tree == natTree then st else { st with tidyLocked := true }
       -- A tree may hold more than one kind of number (the group `G` and the ring `R` of the
       -- algebra tree). A stage holds the cards about its own: the ones in its world's namespace.
       let c ← checkStage env cfg w.id st { hand with cards := hand.cards.filter ((w.ns ++ ".").isPrefixOf ·) }
@@ -832,14 +1073,15 @@ def build (env : Environment) (cfg : Server.Config) (worlds : List WorldData)
       if st.rewardCard && st.kind != "challenge" then
         hand := { hand with cards := (hand.cards ++ [st.thm]).eraseDups }
       tacticsAfter := (st.id, hand.tactics) :: tacticsAfter
-    hands := (w.tree, hand) :: hands.filter (·.1 != w.tree)
+    hands := (handOf w.tree, hand) :: hands.filter (·.1 != handOf w.tree)
   problems := problems ++ checkLinks worlds ++ checkBoards worlds ++ checkTrees worlds trees
   problems := problems ++ (← checkRflGuards env cfg)
   let (cards, cardProblems) ← cardsJson env cfg worlds
   problems := problems ++ cardProblems
   let body := [
     ("schema", (1 : Json)), ("lean", Json.str Lean.versionString),
-    ("trees", Json.arr (trees.toArray.map fun t => Json.mkObj [("id", t.id), ("name", t.name)])),
+    ("trees", Json.arr (trees.toArray.map fun t => Json.mkObj ([("id", Json.str t.id), ("name", Json.str t.name)] ++
+      (if t.hand.isEmpty then [] else [("hand", Json.str t.hand)])))),
     ("worlds", Json.arr (worlds.toArray.map worldJson)),
     ("stages", Json.arr (checked.toArray.map stageJson)),
     ("cards", Json.arr cards)]

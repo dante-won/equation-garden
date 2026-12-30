@@ -8,6 +8,18 @@
     },
     "logic": {
       "name": "Logika"
+    },
+    "prime": {
+      "name": "Bilangan Prima"
+    },
+    "linear": {
+      "name": "Aljabar Linear"
+    },
+    "calculus": {
+      "name": "Kalkulus"
+    },
+    "prob": {
+      "name": "Peluang"
     }
   },
   "worlds": {
@@ -71,6 +83,9 @@
     "expand": {
       "name": "Jabarkan dan Faktorkan"
     },
+    "field": {
+      "name": "Lapangan"
+    },
     "and": {
       "name": "Dan"
     },
@@ -88,6 +103,36 @@
     },
     "np1": {
       "name": "Bilangan Asli+"
+    },
+    "fn": {
+      "name": "Fungsi"
+    },
+    "prime": {
+      "name": "Pembagi dan Bilangan Prima"
+    },
+    "factor": {
+      "name": "Faktor Prima dan Faktorial"
+    },
+    "vec": {
+      "name": "Vektor"
+    },
+    "linmap": {
+      "name": "Pemetaan Linear"
+    },
+    "deriv": {
+      "name": "Turunan"
+    },
+    "wave": {
+      "name": "Eksponen dan Gelombang"
+    },
+    "chance": {
+      "name": "Kejadian dan Peluang"
+    },
+    "cond": {
+      "name": "Peluang Bersyarat"
+    },
+    "expect": {
+      "name": "Nilai Harapan"
     }
   },
   "stages": {
@@ -2863,6 +2908,141 @@
         "rw [mul_comm (a - b) (a + b)], rw [add_mul_sub], rw [h], rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
       ]
     },
+    "field.1": {
+      "name": "Kebalikan bilangan bukan nol",
+      "teaches": "Kebalikan a⁻¹ dan kartu aturan mul_inv: dipakai pada hipotesis a ≠ 0, ia memberi a * a⁻¹ = 1",
+      "hints": [
+        "Bilangan ini sekarang punya kebalikan (⁻¹). Kebalikan adalah pasangan yang dikalikan menghasilkan 1. Tapi 0 tidak punya pasangan seperti itu, jadi kartu aturan mul_inv baru memberi persamaannya kalau menerima hipotesis yang berkata 'a bukan 0'. Hipotesis h persis itu.",
+        "Pasang mul_inv pada apply dan pakai pada h, dan h jadi a * a⁻¹ = 1. Dengan h itu ubah a * a⁻¹ di tujuan jadi 1, lalu hapus 1 dengan one_mul.",
+        "apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.2": {
+      "name": "Dari depan juga 1",
+      "teaches": "Kebalikan yang dikalikan di depan juga menghasilkan 1. Balik dulu tujuan ke bentuk yang diberi kartu",
+      "hints": [
+        "Dengan kebalikan di depan pun hasil kalinya 1. Untuk bilangan ini urutan hasil kali bisa ditukar, jadi membalik tujuan memberi bentuk yang dihasilkan mul_inv.",
+        "Balik tujuan jadi a * a⁻¹ = 1 dengan mul_comm. Pakai mul_inv pada h dan h jadi persamaan itu juga. Tunjukkan apa adanya.",
+        "rw [mul_comm], apply mul_inv at h, exact h"
+      ]
+    },
+    "field.3": {
+      "name": "Latihan: Kalikan lalu kembalikan",
+      "teaches": "Untuk bilangan bukan nol, perkalian bisa dikembalikan dengan kebalikan",
+      "hints": [
+        "Kalikan dengan a, lalu dengan kebalikan a, dan kamu kembali ke awal. Itulah yang dilakukan pembagian. Pindahkan kurung supaya kebalikan bertemu a.",
+        "Pakai inv_mul, kartu dari level sebelumnya, pada h dan h jadi a⁻¹ * a = 1. Pakai mul_assoc secara terbalik untuk mengelompokkan jadi a⁻¹ * a * b, ubah itu jadi 1 dengan h, lalu hapus 1 dengan one_mul.",
+        "apply inv_mul at h, rw [← mul_assoc], rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.4": {
+      "name": "Yang bukan 0 bisa dihapus",
+      "teaches": "Penghapus untuk hasil kali: bilangan yang dikalikan di kedua ruas bisa dihapus kalau bukan 0",
+      "hints": [
+        "Kedua ruas dikalikan dengan bilangan a yang sama. Kalau a bukan 0, ia bisa dihapus. Kalau 0, tidak bisa (0 * 1 = 0 * 2, padahal 1 dan 2 berbeda). Tulis b sebagai 1 * b dan ubah 1 itu jadi a⁻¹ * a, maka ada tempat untuk hipotesis h.",
+        "Pakai inv_mul pada ha dan ha jadi a⁻¹ * a = 1. Pakai one_mul secara terbalik untuk mengubah b di tujuan jadi 1 * b (masukkan b ke slot bilangan), lalu pakai ha secara terbalik untuk mengubah 1 jadi a⁻¹ * a. Pindahkan kurung ke belakang untuk mendapat a⁻¹ * (a * b), dan h mengubah a * b jadi a * c. Kembalikan kurungnya dan hapus dengan ha dan one_mul, maka tersisa c.",
+        "apply inv_mul at ha, rw [← one_mul b], rw [← ha], rw [mul_assoc], rw [h], rw [← mul_assoc], rw [ha], rw [one_mul], rfl"
+      ]
+    },
+    "field.5": {
+      "name": "0 dan 1 berbeda",
+      "teaches": "Kartu aturan zero_ne_one. ≠ di tujuan diambil dengan intro, dan 0 = 1 adalah kontradiksi",
+      "hints": [
+        "Satu kartu aturan lagi. Di lapangan, 0 dan 1 adalah bilangan yang berbeda (zero_ne_one). Dengan kartu ini bisa ditunjukkan bahwa bilangan yang punya kebalikan bukan 0. ≠ di tujuan adalah panah. Andaikan a adalah 0 dan turunkan kontradiksi.",
+        "Ambil h2: a = 0 dengan intro dan tujuannya False. Ubah a di h jadi 0 dengan h2 dan sederhanakan dengan zero_mul, maka h berbunyi 0 = 1. Pakai zero_ne_one pada h dan ia jadi False.",
+        "intro, rw [h2] at h, rw [zero_mul] at h, apply zero_ne_one at h, exact h"
+      ]
+    },
+    "field.6": {
+      "name": "Kebalikan bukan 0",
+      "teaches": "Kebalikan bilangan bukan nol juga bukan 0. Ubah hipotesis dua kali dengan kartu",
+      "hints": [
+        "Kalau a bukan 0, kebalikannya juga bukan 0, karena kebalikan itu punya pasangan (a) yang dikalikan dengannya menghasilkan 1. Kartu dari level sebelumnya berkata persis itu.",
+        "Pakai inv_mul pada h dan h jadi a⁻¹ * a = 1. Pakai ne_zero_of_mul_eq_one padanya dan h jadi a⁻¹ ≠ 0.",
+        "apply inv_mul at h, apply ne_zero_of_mul_eq_one at h, exact h"
+      ]
+    },
+    "field.7": {
+      "name": "Kebalikan dari kebalikan",
+      "teaches": "Membalik bilangan bukan nol dua kali mengembalikannya. a⁻¹⁻¹ dan a sama-sama kebalikan a⁻¹, dan kebalikan hanya ada satu",
+      "hints": [
+        "Kebalikan dari kebalikan adalah bilangan semula. Ada dua bilangan yang dikalikan dengan a⁻¹ menghasilkan 1: yang satu a⁻¹⁻¹ dan yang lain a. Level 4 Jabarkan dan Faktorkan menunjukkan bahwa kebalikan hanya ada satu. Hipotesis h dipakai dua kali, jadi keluarkan sekali dengan have. Hipotesis yang dimasukkan ke have tidak hilang.",
+        "Pasang inv_mul pada have dengan h dan kamu mendapat h2: a⁻¹ * a = 1, dan h tetap ada. Pakai inv_ne_zero pada h yang tersisa dan ia jadi a⁻¹ ≠ 0, lalu pakai mul_inv padanya dan ia jadi a⁻¹ * a⁻¹⁻¹ = 1. Pasang inv_unique pada have dengan h lalu h2, dan keluar a⁻¹⁻¹ = a.",
+        "have h2 := inv_mul h, apply inv_ne_zero at h, apply mul_inv at h, have h3 := inv_unique h h2, exact h3"
+      ]
+    },
+    "field.8": {
+      "name": "Kalau bilangan bukan nol kali b adalah 0",
+      "teaches": "Menulis 0 sebagai a * 0 memberi bentuk yang diterima penghapus",
+      "hints": [
+        "a yang bukan 0 dikali b menghasilkan 0. Maka b adalah 0. Penghapus dari level 4, mul_left_cancel, butuh kedua ruas diawali a. Tulis 0 di hipotesis sebagai hasil kali dengan a.",
+        "Pakai mul_zero secara terbalik untuk mengubah 0 di h jadi a * 0 (masukkan a ke slot bilangan). Setelah h berbunyi a * b = a * 0, pasang mul_left_cancel pada have dengan ha dan h untuk mendapat b = 0.",
+        "rw [← mul_zero a] at h, have h2 := mul_left_cancel ha h, exact h2"
+      ]
+    },
+    "field.9": {
+      "name": "Kalau salah satu 0, hasil kalinya juga",
+      "teaches": "Hipotesis 'atau' dibelah dengan cases, dan tiap cabang dibuktikan sendiri-sendiri",
+      "hints": [
+        "Hipotesis h berkata 'a adalah 0 atau b adalah 0'. Yang mana yang berlaku tidak diketahui, jadi kedua kasus harus dibuktikan. cases membelah hipotesis dan membuat dua tujuan.",
+        "Belah h dengan cases: di cabang pertama h adalah a = 0, di cabang kedua h adalah b = 0. Di tiap cabang ubah huruf di tujuan jadi 0 dengan h, lalu selesaikan cabang pertama dengan zero_mul dan cabang kedua dengan mul_zero.",
+        "cases h, rw [h], rw [zero_mul], rfl, rw [h], rw [mul_zero], rfl"
+      ]
+    },
+    "field.10": {
+      "name": "Nol atau bukan nol",
+      "teaches": "Kartu aturan eq_zero_or_ne: setiap bilangan adalah 0 atau bukan 0. Keluarkan dengan have dan belah dengan cases",
+      "hints": [
+        "Kali ini tidak ada hipotesis yang berkata apakah a adalah 0. Persamaannya berlaku di kedua kasus. Kartu aturan terakhir, eq_zero_or_ne, memberi 'a adalah 0 atau a bukan 0'. Keluarkan dan belah jadi dua kasus.",
+        "Pasang eq_zero_or_ne pada have dan masukkan a ke slot bilangan, dan kamu mendapat h: a = 0 ∨ a ≠ 0. Belah dengan cases. Di cabang pertama ubah setiap a jadi 0 dengan h dan selesaikan dengan mul_zero. Di cabang kedua pakai mul_inv pada h dan selesaikan seperti level 1.",
+        "have h := eq_zero_or_ne a, cases h, rw [h], rw [mul_zero], rfl, apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.11": {
+      "name": "Pilih satu sisi",
+      "teaches": "Untuk tujuan 'atau', pilih sisi yang dibuktikan dengan left atau right",
+      "hints": [
+        "Tujuannya berkata 'a adalah 0 atau b adalah 0'. Membuktikan salah satunya sudah cukup. a bukan 0, jadi sisi yang bisa dibuktikan sudah tertentu.",
+        "Pilih sisi kanan b = 0 dengan right. Pasang eq_zero_of_mul_eq_zero, kartu dari level 8, pada have dengan ha dan h, dan keluar b = 0.",
+        "right, have h2 := eq_zero_of_mul_eq_zero ha h, exact h2"
+      ]
+    },
+    "field.12": {
+      "name": "Bos: Kalau hasil kali adalah 0",
+      "teaches": "Di lapangan, kalau hasil kali adalah 0 maka salah satu dari dua faktornya adalah 0",
+      "hints": [
+        "Kalau dua bilangan dikalikan menghasilkan 0, salah satunya adalah 0. Karena itulah persamaan bisa diselesaikan dengan memfaktorkan. Kali ini tidak diketahui apakah a adalah 0. Kalau tidak diketahui, belah jadi kasus.",
+        "Pasang eq_zero_or_ne pada have dengan a untuk mendapat h2: a = 0 ∨ a ≠ 0 dan belah dengan cases. Di cabang pertama pilih left dan h2 adalah tujuan itu sendiri. Di cabang kedua pilih right dan, seperti level sebelumnya, pasang eq_zero_of_mul_eq_zero pada have dengan h2 dan h.",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, have h3 := eq_zero_of_mul_eq_zero h2 h, exact h3"
+      ]
+    },
+    "field.c1": {
+      "name": "Tantangan: Hasil kali dua bilangan bukan nol",
+      "teaches": "Bilangan bukan nol dikalikan menghasilkan bilangan bukan nol",
+      "hints": [
+        "Hasil kali dua bilangan bukan nol bukan 0. Ini bos yang dibaca dari arah sebaliknya. ≠ di tujuan bisa diambil dengan intro.",
+        "Ambil h: a * b = 0 dengan intro, lalu pasang eq_zero_of_mul_eq_zero pada have dengan ha dan h untuk mendapat h2: b = 0. Pakai hb pada h2 dan ia jadi False.",
+        "intro, have h2 := eq_zero_of_mul_eq_zero ha h, apply hb at h2, exact h2"
+      ]
+    },
+    "field.c2": {
+      "name": "Tantangan: Bilangan yang sama dengan kuadratnya",
+      "teaches": "Di lapangan, bilangan yang sama dengan kuadratnya sendiri hanya 0 dan 1",
+      "hints": [
+        "Bos Gelanggang membahas gelanggang yang setiap bilangannya sama dengan kuadratnya. Di lapangan hanya 0 dan 1 yang seperti itu. Kalau a bukan 0, satu a bisa dihapus dari kedua ruas.",
+        "Belah jadi kasus a adalah 0 dan a bukan 0 dengan eq_zero_or_ne. Kalau 0, pilih left. Kalau tidak, pilih right dan pakai mul_one secara terbalik untuk mengubah hanya a ketiga di h jadi a * 1. Setelah h berbunyi a * a = a * 1, pasang mul_left_cancel pada have dengan h2 dan h untuk mendapat a = 1.",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, nth_rw 3 [← mul_one a] at h, have h3 := mul_left_cancel h2 h, exact h3"
+      ]
+    },
+    "field.c3": {
+      "name": "Tantangan: Bilangan yang kuadratnya 1",
+      "teaches": "Di lapangan, bilangan yang kuadratnya 1 hanya 1 dan -1. Faktorkan, lalu belah dengan kartu bos",
+      "hints": [
+        "Dicari bilangan yang kuadratnya 1. Di sekolah, a * a - 1 = 0 difaktorkan jadi (a + 1) * (a - 1) = 0. Di sini sama. Kartu dari level 7 Jabarkan dan Faktorkan melakukan pemfaktoran, dan kartu bos membelah hasil kalinya.",
+        "Pasang add_mul_sub pada have dengan a dan 1 dan kamu mendapat h2: (a + 1) * (a - 1) = a * a - 1 * 1. Pakai h, mul_one, dan sub_self pada h2 berturut-turut dan ruas kanannya jadi 0. Pakai mul_eq_zero pada h2 dan belah dengan cases. Di cabang pertama, a + 1 = 0, pilih right, balik jadi 1 + a = 0 dengan add_comm, lalu pakai eq_neg_of_add_eq_zero, kartu dari level 6 Gelanggang. Di cabang kedua, a - 1 = 0, pilih left dan pakai eq_of_sub_eq_zero.",
+        "have h2 := add_mul_sub a 1, rw [h] at h2, rw [mul_one] at h2, rw [sub_self] at h2, apply mul_eq_zero at h2, cases h2, right, rw [add_comm] at h2, apply eq_neg_of_add_eq_zero at h2, exact h2, left, apply eq_of_sub_eq_zero at h2, exact h2"
+      ]
+    },
     "and.1": {
       "name": "Yang kiri dari dua",
       "teaches": "Proposisi P, Q dan 'dan' (∧). cases membelah hipotesis jadi dua baris",
@@ -4752,6 +4932,1815 @@
         "Keluarkan le_total a b dengan have dan belah dengan cases. Di tiap cabang, keluarkan c dengan obtain, tulis ulang bilangan yang lebih besar, lalu berikan c * c dengan use: tersisa satu persamaan. Ubah kelipatan dua menjadi jumlah dua salinan dengan mul_comm dan mul_two, jabarkan semuanya dengan add_mul dan mul_add, lalu samakan urutan penjumlahannya. Kalau kamu lebih dulu membuat teorema \"(a + c) * (a + c) yang dijabarkan\" di rumah kaca, buktinya jadi jauh lebih pendek.",
         "have h := le_total a b, cases h, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [mul_add], rw [mul_comm c a], rw [add_assoc], rw [add_assoc], rw [add_left_comm (a * c) (a * a + a * c) (c * c)], rfl, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [add_mul], rw [add_mul], rw [mul_comm b c], rw [add_right_comm (b * b + c * b) (c * b + c * c) (b * b)], rw [← add_assoc], rw [add_assoc], rfl"
       ]
+    },
+    "fn.1": {
+      "name": "Masuk sama, keluar sama",
+      "teaches": "Huruf baru f: fungsi yang mengirim elemen ke elemen. Masuk sama, keluar sama",
+      "hints": [
+        "Muncul huruf baru, f. f adalah fungsi. Masukkan elemen a dan keluar elemen f a; kita katakan \"f mengirim a ke f a\". Fungsi apa f itu tidak ditentukan. Yang diketahui hanya hipotesis h: a dan b sama.",
+        "Tulis ulang a di tujuan jadi b dengan h, dan kedua sisi jadi f b.",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.2": {
+      "name": "Mengirim berturut-turut",
+      "teaches": "Pakai dua fungsi berturut-turut. g (f a) adalah a yang dikirim f lalu dikirim g",
+      "hints": [
+        "Ada satu fungsi lagi. g (f a) adalah a yang dikirim dulu oleh f, lalu hasilnya dikirim lagi oleh g. Ini disebut komposisi f dan g. Kalau f mengirim a dan b ke tempat yang sama, setelah g pun keduanya pergi ke tempat yang sama.",
+        "Tulis ulang f a di tujuan jadi f b dengan h, dan kedua sisi jadi identik.",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.3": {
+      "name": "Injektif",
+      "teaches": "Injektif: dua yang pergi ke tempat yang sama adalah elemen yang sama. Pakai hipotesis hf seperti kartu panah",
+      "hints": [
+        "Hipotesis hf mengatakan bahwa \"kalau f x dan f y sama, maka x dan y sama\" berlaku untuk semua x dan y. Artinya f tidak pernah mengirim dua yang berbeda ke tempat yang sama; fungsi seperti ini disebut injektif. hf bisa dipakai seperti kartu panah.",
+        "Pasang hf pada apply dan pakai pada h, dan h jadi a = b. Serahkan begitu saja.",
+        "apply hf at h, exact h"
+      ]
+    },
+    "fn.inj2": {
+      "name": "Latihan: Kupas dua lapis",
+      "teaches": "Pakai hipotesis injektif dua kali",
+      "hints": [
+        "f yang dipakai dua kali memberi hasil yang sama. Hipotesis injektif hf mengupas satu lapis f.",
+        "Pakai hf pada h dan h jadi f a = f b; pakai sekali lagi dan h jadi a = b.",
+        "apply hf at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.4": {
+      "name": "Yang berbeda pergi ke tempat berbeda",
+      "teaches": "Baca injektif dari arah sebaliknya: dua yang berbeda pergi ke tempat yang berbeda",
+      "hints": [
+        "Kalau f injektif dan a serta b berbeda, maka f a dan f b juga berbeda. Tujuan f a ≠ f b adalah panah \"f a = f b berujung kontradiksi\", jadi intro bisa menerimanya.",
+        "Terima h2: f a = f b dengan intro dan tujuannya False. Pakai hf pada h2 untuk mendapat a = b, lalu pakai h padanya untuk mendapat False.",
+        "intro, apply hf at h2, apply h at h2, exact h2"
+      ]
+    },
+    "fn.5": {
+      "name": "Injektif pada tujuan",
+      "teaches": "Pakai hipotesis injektif pada tujuan a = b dan tujuan jadi f a = f b",
+      "hints": [
+        "Kali ini hf dipakai pada tujuan. Untuk menunjukkan a = b cukup menunjukkan f a = f b, karena f injektif.",
+        "Pasang hf pada apply dan pakai pada tujuan; tujuan jadi f a = f b. Tulis ulang f a jadi c dengan h, lalu tulis ulang f b dengan h2 supaya kedua sisi cocok.",
+        "apply hf, rw [h], rw [h2], rfl"
+      ]
+    },
+    "fn.6": {
+      "name": "Fungsi yang mengembalikan",
+      "teaches": "g mengembalikan f (g (f x) = x). Pakai hipotesis hg seperti kartu tulis ulang",
+      "hints": [
+        "Hipotesis hg mengatakan bahwa g mengembalikan ke tempatnya apa yang dikirim f. Ia berakhir dengan persamaan, jadi bisa dipakai untuk menulis ulang. Dari f a = b, dapatkan g b = a.",
+        "Pakai h secara terbalik untuk mengubah b di tujuan jadi f a, sehingga jadi g (f a) = a. Tulis ulang sisi kiri jadi a dengan hg, dan selesai.",
+        "rw [← h], rw [hg], rfl"
+      ]
+    },
+    "fn.7": {
+      "name": "Bisa dikembalikan berarti injektif",
+      "teaches": "Fungsi yang bisa dikembalikan itu injektif. Pakai have untuk memasukkan elemen ke hipotesis",
+      "hints": [
+        "Kalau g mengembalikan f, maka f injektif: saat f a = f b, mengembalikan kedua sisi dengan g memberi a = b. Mulailah dari hg yang dimasuki a, yaitu persamaan g (f a) = a.",
+        "Pasang hg pada have dan masukkan a untuk mendapat h2: g (f a) = a. Tulis ulang f a di h2 jadi f b dengan h, lalu g (f b) jadi b dengan hg, dan h2 berbunyi b = a. Tulis ulang b di tujuan jadi a dengan h2, dan selesai.",
+        "have h2 := hg a, rw [h] at h2, rw [hg] at h2, rw [h2], rfl"
+      ]
+    },
+    "fn.8": {
+      "name": "Nilai dari f",
+      "teaches": "Taktik baru use: untuk tujuan \"ada suatu x\", berikan x itu",
+      "hints": [
+        "Tujuan ∃ x, f x = b berarti \"ada x yang dikirim f ke b\". Cari x seperti itu dan berikan. Taktik baru use melakukan itu.",
+        "Hipotesis h mengatakan f a = b. Berikan a dengan use dan tujuan jadi f a = b.",
+        "use a, exact h"
+      ]
+    },
+    "fn.use2": {
+      "name": "Latihan: Nilai dari komposisi",
+      "teaches": "Berikan dengan use, lalu cocokkan persamaan yang tersisa",
+      "hints": [
+        "Cari elemen yang pergi ke g b kalau dikirim f lalu g. Hipotesis h adalah petunjuknya.",
+        "Berikan a dengan use dan tujuan jadi g (f a) = g b. Tulis ulang f a jadi b dengan h, dan kedua sisi jadi identik.",
+        "use a, rw [h], rfl"
+      ]
+    },
+    "fn.9": {
+      "name": "Surjektif",
+      "teaches": "Surjektif: setiap elemen adalah nilai dari f. Keluarkan x itu dengan taktik baru obtain",
+      "hints": [
+        "Hipotesis hf mengatakan bahwa untuk y apa pun ada x dengan f x = y. Artinya setiap elemen adalah nilai dari f; fungsi seperti ini disebut surjektif. Masukkan b ke hf untuk mendapat \"ada x dengan f x = b\", dan taktik baru obtain mengeluarkan x itu.",
+        "Pasang hf pada have dan masukkan b untuk mendapat h: ∃ x, f x = b. Keluarkan elemen c dan hc: f c = b dari h dengan obtain. Berikan c dengan use, tulis ulang dengan hc, dan selesai.",
+        "have h := hf b, obtain h, use c, rw [hc], rfl"
+      ]
+    },
+    "fn.obtain2": {
+      "name": "Latihan: Mundur dua kali",
+      "teaches": "Pakai hipotesis surjektif dua kali. Keluarkan satu lagi dari yang sudah dikeluarkan",
+      "hints": [
+        "Kalau f surjektif, f yang dipakai dua kali juga surjektif. Keluarkan elemen yang pergi ke a, lalu keluarkan elemen yang pergi ke elemen itu.",
+        "Masukkan a ke hf dengan have dan pakai obtain untuk mendapat c dan hc: f c = a. Masukkan c ke hf dengan have sekali lagi dan pakai obtain untuk mendapat d dan hd: f d = c. Berikan d dengan use, tulis ulang dengan hd, lalu serahkan hc.",
+        "have h := hf a, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.10": {
+      "name": "Dikembalikan dari kanan berarti surjektif",
+      "teaches": "Kalau f (g y) = y, maka f surjektif. Elemen yang diberikan adalah g y",
+      "hints": [
+        "Kali ini f mengembalikan g (f (g y) = y). Maka f surjektif. Tujuan diawali \"untuk semua y\", jadi terima y dengan intro dulu, lalu cari elemen yang dikirim f ke y.",
+        "Terima y dengan intro dan tujuannya ∃ x, f x = y. Berikan g y dengan use dan tujuan jadi f (g y) = y; tulis ulang dengan hg, dan selesai.",
+        "intro, use g y, rw [hg], rfl"
+      ]
+    },
+    "fn.11": {
+      "name": "Injektif setelah injektif",
+      "teaches": "Komposisi fungsi injektif itu injektif. Kupas fungsi luar lebih dulu",
+      "hints": [
+        "Kalau f dan g sama-sama injektif, mengirim dengan yang satu lalu yang lain juga injektif. Terima x, y, dan hipotesis tujuan dengan intro, lalu kupas g yang di luar lebih dulu.",
+        "Pakai intro tiga kali untuk mendapat h: g (f x) = g (f y). Pakai hg pada h untuk mendapat f x = f y, lalu hf untuk mendapat x = y.",
+        "intro, intro, intro, apply hg at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.12": {
+      "name": "Surjektif setelah surjektif",
+      "teaches": "Komposisi fungsi surjektif itu surjektif. Mundur lewat fungsi luar lebih dulu",
+      "hints": [
+        "Kalau f dan g sama-sama surjektif, mengirim dengan yang satu lalu yang lain juga surjektif. Setelah menerima y, keluarkan dulu elemen yang dikirim g ke y, lalu keluarkan elemen yang dikirim f ke elemen itu.",
+        "Terima y dengan intro, masukkan y ke hg dengan have dan pakai obtain untuk mendapat c dan hc: g c = y. Masukkan c ke hf dengan have dan pakai obtain untuk mendapat d dan hd: f d = c. Berikan d dengan use, tulis ulang dengan hd, lalu serahkan hc.",
+        "intro, have h := hg y, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.13": {
+      "name": "Kalau komposisinya injektif",
+      "teaches": "Kalau suatu komposisi injektif, fungsi yang dipakai lebih dulu injektif",
+      "hints": [
+        "Kalau f yang diikuti g injektif, maka f injektif: kalau f mengirim dua elemen ke tempat yang sama, setelah g pun keduanya pergi ke tempat yang sama. Pakai hipotesis h pada tujuan dan tujuan jadi terbungkus g.",
+        "Pakai intro tiga kali untuk mendapat h2: f x = f y; tujuannya x = y. Pakai h pada tujuan dan ia jadi g (f x) = g (f y); tulis ulang dengan h2 dan kedua sisi jadi identik.",
+        "intro, intro, intro, apply h, rw [h2], rfl"
+      ]
+    },
+    "fn.14": {
+      "name": "Kalau komposisinya surjektif",
+      "teaches": "Kalau suatu komposisi surjektif, fungsi yang dipakai terakhir surjektif. Elemen yang diberikan adalah f c",
+      "hints": [
+        "Kalau f yang diikuti g surjektif, maka g surjektif. Kalau ada c dengan g (f c) = y, cari elemen yang dikirim g ke y.",
+        "Terima y dengan intro, masukkan y ke h dengan have dan pakai obtain untuk mendapat c dan hc: g (f c) = y. Berikan f c dengan use dan tujuannya sama dengan hc.",
+        "intro, have h2 := h y, obtain h2, use f c, exact hc"
+      ]
+    },
+    "fn.15": {
+      "name": "Dua kali sama dengan sekali",
+      "teaches": "Kalau f (f x) = f x dan f injektif, maka f tidak memindahkan apa pun",
+      "hints": [
+        "Hipotesis h mengatakan bahwa memakai f dua kali sama dengan memakainya sekali. Kalau f juga injektif, maka f x = x. Buat tujuan jadi bentuk dengan f membungkus kedua sisi.",
+        "Terima x dengan intro dan pakai hf pada tujuan; tujuan jadi f (f x) = f x. Tulis ulang dengan h dan kedua sisi jadi identik.",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.16": {
+      "name": "Bos: Fungsi yang punya pasangan",
+      "teaches": "Fungsi yang bisa dikembalikan dari kedua sisi itu injektif dan surjektif",
+      "hints": [
+        "g mengembalikan f (h1) dan f mengembalikan g (h2). f seperti ini injektif sekaligus surjektif. Tujuannya \"dan\", jadi bagi dua dengan constructor. Paruh pertama adalah pekerjaan level 8, paruh kedua pekerjaan level 13.",
+        "Setelah constructor, pada tujuan pertama pakai intro tiga kali untuk menerima x, y, dan h: f x = f y, lalu masukkan x ke h1 dengan have dan selesaikan seperti level 8. Pada tujuan kedua terima y dengan intro, berikan g y dengan use, lalu tulis ulang dengan h2.",
+        "constructor, intro, intro, intro, have h3 := h1 x, rw [h] at h3, rw [h1] at h3, rw [h3], rfl, intro, use g y, rw [h2], rfl"
+      ]
+    },
+    "fn.c1": {
+      "name": "Tantangan: Pasangan satu sisi, pasangan dua sisi",
+      "teaches": "Kalau f injektif dan f (g y) = y, maka g (f x) = x",
+      "hints": [
+        "f mengembalikan g. Kalau f juga injektif, maka g juga mengembalikan f. Buat tujuan jadi bentuk dengan f membungkus kedua sisi.",
+        "Terima x dengan intro dan pakai hf pada tujuan; tujuan jadi f (g (f x)) = f x. Tulis ulang dengan h dan kedua sisi jadi identik.",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.c2": {
+      "name": "Tantangan: Surjektif dan dua kali sama dengan sekali",
+      "teaches": "Kalau f (f x) = f x dan f surjektif, maka f tidak memindahkan apa pun",
+      "hints": [
+        "Level 18 punya injektif; yang ini punya surjektif. Pakai fakta bahwa y adalah nilai dari f untuk menulis y di tujuan dalam bentuk f c.",
+        "Terima y dengan intro, masukkan y ke hf dengan have dan pakai obtain untuk mendapat c dan hc: f c = y. Pakai hc secara terbalik untuk mengubah y di tujuan jadi f c, sehingga jadi f (f c) = f c; tulis ulang dengan h dan kedua sisi jadi identik.",
+        "intro, have h2 := hf y, obtain h2, rw [← hc], rw [h], rfl"
+      ]
+    },
+    "fn.c3": {
+      "name": "Tantangan: Depan surjektif, belakang injektif",
+      "teaches": "Kalau suatu komposisi injektif dan fungsi yang dipakai lebih dulu surjektif, maka fungsi yang dipakai terakhir injektif",
+      "hints": [
+        "Kalau f yang diikuti g injektif dan f surjektif, maka g injektif. Dua elemen a, b dengan g a = g b sama-sama nilai dari f, jadi bisa ditulis dalam bentuk f c dan f d.",
+        "Pakai intro tiga kali untuk menerima x, y, dan h2: g x = g y. Dengan have dan obtain keluarkan c, hc: f c = x dan d, hd: f d = y dari hf. Pakai hc dan hd secara terbalik untuk mengubah h2 jadi g (f c) = g (f d), lalu pakai h padanya untuk mendapat c = d. Tulis ulang x dan y di tujuan dengan cara yang sama, lalu cocokkan dengan h2.",
+        "intro, intro, intro, have h3 := hf x, obtain h3, have h3 := hf y, obtain h3, rw [← hc] at h2, rw [← hd] at h2, apply h at h2, rw [← hc], rw [← hd], rw [h2], rfl"
+      ]
+    },
+    "fn.c4": {
+      "name": "Tantangan: Diagonal Cantor",
+      "teaches": "Pasangkan tiap elemen dengan satu himpunan, dan tetap ada himpunan yang terlewat (teorema Cantor)",
+      "hints": [
+        "F memasangkan tiap elemen x dengan satu himpunan F x. D adalah himpunan \"elemen yang tidak ada di himpunan pasangannya\" (hipotesis hD). D ini tidak bisa jadi pasangan elemen mana pun. Kalau D pasangan dari c (hipotesis hc), menanyakan apakah c ada di D berujung kontradiksi.",
+        "Masukkan c ke hD dengan have untuk mendapat h: c ∈ D ↔ ¬c ∈ F c. Pakai hc secara terbalik untuk mengubah D di h jadi F c, lalu bagi dengan cases: h mengatakan \"kalau c ∈ F c maka bukan c ∈ F c\", dan h2 arah sebaliknya. Pakai h pada tujuan False dan yang tersisa adalah menunjukkan c ∈ F c dua kali. Setiap kali pakai h2, lalu bawa hipotesis yang diterima dengan intro ke kontradiksi dengan h.",
+        "have h := hD c, rw [← hc] at h, cases h, apply h, apply h2, intro, apply h, exact h3, exact h3, apply h2, intro, apply h, exact h3, exact h3"
+      ]
+    },
+    "prime.1": {
+      "name": "Apa itu bilangan prima",
+      "teaches": "Prime p adalah nama untuk dua pernyataan yang diikat jadi satu. Pisahkan dengan cases dan jadilah dua baris",
+      "hints": [
+        "Kamu sampai di pohon baru. Pohon ini tentang bilangan prima. Prime p adalah singkatan dari \"p paling kecil 2, dan pembagi p hanyalah 1 dan p\". Keluarkan kedua pernyataan itu dari namanya.",
+        "Pilih kartu cases dan ketuk hipotesis h: ia terpisah menjadi dua baris. Pernyataan pertama, 2 ≤ p, tetap bernama h. Pernyataan kedua, \"untuk setiap d, jika d ∣ p maka d = 1 atau d = p\", muncul sebagai h2. Tujuannya persis h, jadi sodorkan dengan exact.",
+        "cases h, exact h"
+      ]
+    },
+    "prime.2": {
+      "name": "Pembagi bilangan prima",
+      "teaches": "Baris kedua setelah dipisah adalah panah: \"pembagi adalah 1 atau bilangan itu sendiri\"",
+      "hints": [
+        "Kali ini pakai separuh kedua dari sifat prima. Pembagi d dari p adalah 1 atau p sendiri.",
+        "Pisahkan h dengan cases dan h2 adalah panah \"jika d ∣ p maka d = 1 ∨ d = p\". Terapkan h2 pada hipotesis hd dan hd menjadi d = 1 ∨ d = p, yaitu tujuannya. Menyelesaikan level ini memberimu kartu dvd_prime, yang melakukan hal yang sama dalam satu langkah.",
+        "cases h, apply h2 at hd, exact hd"
+      ]
+    },
+    "prime.3": {
+      "name": "1 bukan bilangan prima",
+      "teaches": "Bilangan prima paling kecil 2, jadi 1 bukan bilangan prima",
+      "hints": [
+        "Kalau 1 bilangan prima, separuh pertama sifat prima akan berkata 2 ≤ 1. Itu tidak mungkin.",
+        "Pisahkan h dengan cases dan h adalah 2 ≤ 1. Tulis 2 sebagai succ 1 dengan two_eq_succ_one sehingga menjadi succ 1 ≤ 1, masukkan ke not_succ_le dari dunia Urutan, dan keluarlah False.",
+        "cases h, rw [two_eq_succ_one] at h, apply not_succ_le at h, exact h"
+      ]
+    },
+    "prime.4": {
+      "name": "Latihan: 0 juga bukan bilangan prima",
+      "teaches": "Gagasan yang sama untuk 0",
+      "hints": [
+        "Kalau 0 bilangan prima, 2 ≤ 0 harus berlaku. Satu-satunya bilangan yang paling besar 0 adalah 0.",
+        "Setelah dipisah dengan cases, masukkan h ke le_zero untuk mendapat 2 = 0. Tulis 2 sebagai succ 1 dan masukkan ke succ_ne_zero untuk mendapat False.",
+        "cases h, apply le_zero at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.5": {
+      "name": "2 bukan 1",
+      "teaches": "Tulis bilangan dengan succ dan kupas satu lapis: bilangan yang berbeda memperlihatkan kontradiksinya",
+      "hints": [
+        "Pembagi bilangan prima adalah 1 atau bilangan prima itu sendiri, jadi cabang seperti \"2 = 1\" akan sering muncul. Buat kartu yang menutupnya.",
+        "Tulis 2 sebagai succ 1 dan 1 sebagai succ 0 sehingga menjadi succ (succ 0) = succ 0. Kupas satu lapis dengan succ_inj menjadi succ 0 = 0, lalu succ_ne_zero mengubahnya menjadi False.",
+        "rw [two_eq_succ_one] at h, rw [one_eq_succ_zero] at h, apply succ_inj at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.6": {
+      "name": "0 hanya membagi 0",
+      "teaches": "Satu-satunya kelipatan 0 adalah 0",
+      "hints": [
+        "0 ∣ a berarti \"0 kali suatu bilangan menghasilkan a\". 0 kali apa pun adalah 0.",
+        "Pakai obtain pada h untuk mengeluarkan c dan hc : 0 * c = a. zero_mul menjadikannya 0 = a, dan setelah dibalik dengan eq_symm itulah tujuannya.",
+        "obtain h, rw [zero_mul] at hc, apply eq_symm at hc, exact hc"
+      ]
+    },
+    "prime.7": {
+      "name": "Pembagi tidak lebih besar",
+      "teaches": "Pembagi paling besar sama dengan bilangannya. Tetapi 0 adalah kelipatan semua bilangan, jadi kasus itu dipisahkan",
+      "hints": [
+        "Jika a membagi b, maka a tidak lebih besar daripada b. Ada satu pengecualian: 0 habis dibagi bilangan apa pun, jadi kalau b adalah 0, a boleh apa saja. Pisahkan menurut apakah hasil bagi yang dikeluarkan itu 0 atau bukan.",
+        "Pakai obtain untuk mengeluarkan c dan hc : a * c = b, lalu pisahkan c dengan cases. Jika c adalah 0, pilih kanan (right): mul_zero mengubah hc menjadi 0 = b, jadi balikkan dan sodorkan. Jika c adalah succ d, pilih kiri (left): tulis ulang b menjadi a * succ d dengan hc secara terbalik dan jabarkan dengan mul_succ sehingga menjadi a ≤ a * d + a. Taruh a di depan dengan add_comm dan le_add_right menutupnya.",
+        "obtain h, cases c, right, rw [mul_zero] at hc, apply eq_symm at hc, exact hc, left, rw [← hc], rw [mul_succ], rw [add_comm], apply le_add_right"
+      ]
+    },
+    "prime.8": {
+      "name": "Hanya tiga bilangan sampai 2",
+      "teaches": "Pisahkan \"paling besar\" selangkah demi selangkah dan bilangan yang mungkin bisa dihitung satu per satu",
+      "hints": [
+        "Bilangan sampai 2 adalah 0, 1, dan 2, tidak ada yang lain. le_succ_split dari dunia Urutan memisahkan a ≤ succ b menjadi \"a ≤ b atau a = succ b\". Dipakai dua kali, keluarlah tiga kasus.",
+        "Tulis 2 sebagai succ 1, masukkan ke le_succ_split, dan pisahkan dengan cases. Di cabang a ≤ 1, tulis 1 sebagai succ 0, pisahkan sekali lagi, dan pakai cases lagi. a ≤ 0 menjadi a = 0 dengan le_zero. Di tiap cabang pilih tempat yang tepat dengan left dan right. Kalau pilihannya tiga, setelah right kamu memilih left atau right lagi. Cocokkan succ 0 dan succ 1 di sisi tujuan dengan one_eq_succ_zero dan two_eq_succ_one.",
+        "rw [two_eq_succ_one] at h, apply le_succ_split at h, cases h, rw [one_eq_succ_zero] at h, apply le_succ_split at h, cases h, apply le_zero at h, left, exact h, right, left, rw [one_eq_succ_zero], exact h, right, right, rw [two_eq_succ_one], exact h"
+      ]
+    },
+    "prime.9": {
+      "name": "Pembagi 2",
+      "teaches": "Pembagi tidak lebih besar, jadi calonnya hanya beberapa. Coret satu per satu",
+      "hints": [
+        "Pembagi 2 paling besar 2. Jadi calonnya 0, 1, dan 2, dan 0 tidak membagi 2.",
+        "Taruh le_of_dvd di have dan masukkan h untuk mendapat h2 : d ≤ 2 ∨ 2 = 0. Pisahkan dengan cases. Di cabang d ≤ 2, buat tiga kasus dengan le_two dan pisahkan lagi. Jika d = 0, h menjadi 0 ∣ 2 dan eq_zero_of_zero_dvd memberi 2 = 0. Tulis 2 sebagai succ 1, buat False dengan succ_ne_zero, dan tutup dengan contradiction. Yang tersisa, d = 1 ∨ d = 2, adalah tujuannya. Tutup cabang 2 = 0 dengan cara yang sama.",
+        "have h2 := le_of_dvd h, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, contradiction, exact h2, rw [two_eq_succ_one] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.10": {
+      "name": "2 adalah bilangan prima",
+      "teaches": "constructor: untuk menunjukkan suatu bilangan prima, buktikan kedua pernyataannya satu per satu",
+      "hints": [
+        "Buat bilangan prima pertama. Untuk menunjukkan Prime 2 kamu harus menunjukkan \"2 ≤ 2\" dan juga \"pembagi 2 adalah 1 atau 2\". Kartu baru constructor membagi tujuan menjadi dua itu.",
+        "Bagi tujuan dengan constructor. Tujuan pertama, 2 ≤ 2, adalah le_refl. Tujuan kedua diawali \"untuk setiap d\", jadi terima d dengan intro, lalu terima hipotesis h : d ∣ 2 dengan satu intro lagi. Masukkan h ke dvd_two dari level sebelumnya dan ia cocok dengan tujuan.",
+        "constructor, apply le_refl, intro, intro, apply dvd_two at h, exact h"
+      ]
+    },
+    "prime.11": {
+      "name": "Latihan: Menunjukkan bahwa suatu bilangan prima",
+      "teaches": "Sodorkan yang kamu punya ke dua tujuan yang dibuat constructor",
+      "hints": [
+        "Kedua pernyataan sifat prima sudah kamu pegang sebagai hipotesis. Tinggal diikat.",
+        "Bagi tujuan menjadi dua dengan constructor, lalu sodorkan h1 ke tujuan pertama dan h2 ke tujuan kedua dengan exact.",
+        "constructor, exact h1, exact h2"
+      ]
+    },
+    "prime.12": {
+      "name": "Satu-satunya pembagi 1 adalah 1",
+      "teaches": "Pakai cara menghitung pembagi 2 untuk bilangan 1",
+      "hints": [
+        "Pembagi 1 paling besar 1, jadi 0 atau 1. 0 tidak membagi 1. Caranya sama dengan pembagi 2.",
+        "Keluarkan d ≤ 1 ∨ 1 = 0 dengan have h2 := le_of_dvd h dan pisahkan. Di cabang d ≤ 1, tulis 1 sebagai succ 0, pisahkan dengan le_succ_split, dan pakai cases lagi. Jika d ≤ 0, le_zero memberi d = 0, h menjadi 0 ∣ 1, lalu eq_zero_of_zero_dvd, one_eq_succ_zero, dan succ_ne_zero memberi False. Jika d = succ 0, tulis 1 di tujuan sebagai succ 0 agar cocok. Tutup juga cabang 1 = 0 dengan succ_ne_zero.",
+        "have h2 := le_of_dvd h, cases h2, rw [one_eq_succ_zero] at h2, apply le_succ_split at h2, cases h2, apply le_zero at h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, rw [one_eq_succ_zero], exact h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.13": {
+      "name": "Latihan: Dua tetangga hanya punya pembagi bersama 1",
+      "teaches": "Sambungkan kartu dari dunia Genap dan Ganjil dengan kartu yang baru kamu buat",
+      "hints": [
+        "Bilangan yang membagi n dan succ n juga membagi 1 (dvd_one_of_dvd_succ dari dunia Genap dan Ganjil). Dan satu-satunya bilangan yang membagi 1 adalah 1.",
+        "Taruh dvd_one_of_dvd_succ di have dan masukkan h1 dan h2 untuk mendapat h3 : d ∣ 1. Masukkan ke dvd_one dan ia menjadi d = 1.",
+        "have h3 := dvd_one_of_dvd_succ h1 h2, apply dvd_one at h3, exact h3"
+      ]
+    },
+    "prime.14": {
+      "name": "Latihan: Tidak ada bilangan prima yang membagi dua tetangga",
+      "teaches": "Satu-satunya pembagi bersama dua tetangga adalah 1, dan 1 bukan bilangan prima",
+      "hints": [
+        "Jika bilangan prima p membagi n dan succ n, maka p harus 1. Tetapi 1 bukan bilangan prima. Fakta ini adalah kunci dari \"bilangan prima tak terhingga banyaknya\".",
+        "Dapatkan p = 1 dengan have h3 := coprime_succ h1 h2. Tulis ulang p di hp menjadi 1 dengan h3 sehingga menjadi Prime 1, lalu not_prime_one mengubahnya menjadi False.",
+        "have h3 := coprime_succ h1 h2, rw [h3] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "prime.15": {
+      "name": "Satu-satunya bilangan prima genap adalah 2",
+      "teaches": "Pakai kartu pembagi bilangan prima untuk 2",
+      "hints": [
+        "Jika 2 membagi bilangan prima p, maka 2 adalah 1 atau p sendiri. 2 bukan 1.",
+        "Dapatkan 2 = 1 ∨ 2 = p dengan have h2 := dvd_prime hp h dan pisahkan. 2 = 1 menjadi False dengan two_ne_one, jadi tutup dengan contradiction. Balikkan 2 = p dengan eq_symm dan itulah tujuannya.",
+        "have h2 := dvd_prime hp h, cases h2, apply two_ne_one at h2, contradiction, apply eq_symm at h2, exact h2"
+      ]
+    },
+    "prime.16": {
+      "name": "Latihan: Ketika bilangan prima membagi bilangan prima",
+      "teaches": "Pembagi bilangan prima adalah 1 atau bilangan itu sendiri, dan bilangan prima bukan 1",
+      "hints": [
+        "Jika bilangan prima p membagi bilangan prima q, maka p adalah 1 atau q. Karena p prima, ia tidak mungkin 1.",
+        "Dapatkan p = 1 ∨ p = q dengan have h2 := dvd_prime hq h dan pisahkan. Jika p = 1, hp menjadi Prime 1 dan not_prime_one memberi False. p = q sudah merupakan tujuannya.",
+        "have h2 := dvd_prime hq h, cases h2, rw [h2] at hp, apply not_prime_one at hp, contradiction, exact h2"
+      ]
+    },
+    "prime.17": {
+      "name": "Bos: Hasil kali bukan bilangan prima",
+      "teaches": "Tidak ada yang baru. Masukkan pembagi a ke kartu pembagi bilangan prima dan tutup cabang yang tersisa lewat ukuran",
+      "hints": [
+        "Hasil kali dua bilangan yang paling kecil 2 bukan bilangan prima. a adalah pembagi a * b, jadi kalau a * b prima, a adalah 1 atau a * b sendiri. Yang pertama bertentangan dengan 2 ≤ a. Yang kedua bertentangan dengan kenyataan bahwa a * b harus lebih besar daripada a, karena b paling kecil 2.",
+        "Dapatkan a = 1 ∨ a = a * b dengan have h2 := dvd_mul_right a b dan have h3 := dvd_prime h h2, lalu pisahkan. Jika a = 1, ha menjadi 2 ≤ 1 dan not_succ_le menutupnya. Jika a = a * b, masukkan hb dan a ke mul_le_mul_left dari Pucuk Pohon untuk membuat h4 : a * 2 ≤ a * b, dan tulis ulang menjadi a * 2 ≤ a dengan h3 secara terbalik. Setelah mul_two menjadikannya a + a ≤ a, keluarkan a + a + c = a dengan obtain dan dapatkan a = 0 dengan add_assoc, add_right_eq_self, dan eq_zero_of_add_eq_zero. Maka ha menjadi 2 ≤ 0, suatu kontradiksi.",
+        "have h2 := dvd_mul_right a b, have h3 := dvd_prime h h2, cases h3, rw [h3] at ha, rw [two_eq_succ_one] at ha, apply not_succ_le at ha, exact ha, have h4 := mul_le_mul_left hb a, rw [← h3] at h4, rw [mul_two] at h4, obtain h4, rw [add_assoc] at hc, apply add_right_eq_self at hc, apply eq_zero_of_add_eq_zero at hc, rw [hc] at ha, apply le_zero at ha, rw [two_eq_succ_one] at ha, apply succ_ne_zero at ha, exact ha"
+      ]
+    },
+    "prime.c1": {
+      "name": "Tantangan: Dua bilangan yang saling membagi",
+      "teaches": "Pakai kartu \"pembagi tidak lebih besar\" ke dua arah. Cabang dengan 0 ditutup tersendiri",
+      "hints": [
+        "Jika dua bilangan saling membagi, keduanya sama. Pembagi tidak lebih besar, jadi a ≤ b dan b ≤ a. Tetapi le_of_dvd datang dengan cabang \"kalau 0\".",
+        "Pakai le_of_dvd pada h1 dan pada h2 untuk mendapat h3 : a ≤ b ∨ b = 0 dan h4 : b ≤ a ∨ a = 0, lalu pisahkan keduanya. Jika keduanya berkata \"paling besar\", itu le_antisymm. Di cabang a = 0, h1 menjadi 0 ∣ b sehingga b = 0; di cabang b = 0, h2 menjadi 0 ∣ a sehingga a = 0. Tulis ulang kedua ruas menjadi 0 dan tutup dengan rfl.",
+        "have h3 := le_of_dvd h1, have h4 := le_of_dvd h2, cases h3, cases h4, have h5 := le_antisymm h3 h4, exact h5, rw [h4] at h1, apply eq_zero_of_zero_dvd at h1, rw [h4], rw [h1], rfl, rw [h3] at h2, apply eq_zero_of_zero_dvd at h2, rw [h2], rw [h3], rfl"
+      ]
+    },
+    "prime.c2": {
+      "name": "Tantangan: Bilangan prima yang lebih dari 2 itu ganjil",
+      "teaches": "Pisahkan dengan kartu genap-atau-ganjil dan tutup cabang genap dengan \"satu-satunya bilangan prima genap adalah 2\"",
+      "hints": [
+        "Setiap bilangan prima yang paling kecil 3 itu ganjil. Di permainan ini bilangan ganjil adalah \"bilangan yang penerusnya genap\" (2 ∣ succ p). Setiap bilangan genap atau ganjil, jadi cukup tunjukkan bahwa ia tidak mungkin genap.",
+        "Keluarkan dengan have h2 := even_or_succ_even p dan pisahkan. Jika p genap, even_prime memberi p = 2. Maka h menjadi 3 ≤ 2; tulis 3 sebagai succ 2 dan buat False dengan not_succ_le. Cabang lainnya sudah merupakan tujuannya.",
+        "have h2 := even_or_succ_even p, cases h2, have h3 := even_prime hp h2, rw [h3] at h, rw [three_eq_succ_two] at h, apply not_succ_le at h, contradiction, exact h2"
+      ]
+    },
+    "prime.c3": {
+      "name": "Tantangan: Bilangan prima yang bertetangga hanya 2 dan 3",
+      "teaches": "Salah satu dari dua tetangga itu genap, dan satu-satunya bilangan prima genap adalah 2",
+      "hints": [
+        "Jika p dan succ p sama-sama prima, maka p adalah 2. Salah satu dari dua tetangga itu genap, dan satu-satunya bilangan prima genap adalah 2. Pikirkan mengapa succ p tidak bisa menjadi 2 itu.",
+        "Pisahkan dengan have h := even_or_succ_even p. Jika p genap, even_prime hp h adalah tujuannya. Jika succ p genap, even_prime hq h memberi succ p = 2. Tulis 2 sebagai succ 1 dan kupas dengan succ_inj untuk mendapat p = 1; maka hp menjadi Prime 1, kontradiksi menurut not_prime_one.",
+        "have h := even_or_succ_even p, cases h, have h2 := even_prime hp h, exact h2, have h2 := even_prime hq h, rw [two_eq_succ_one] at h2, apply succ_inj at h2, rw [h2] at hp, apply not_prime_one at hp, contradiction"
+      ]
+    },
+    "prime.c4": {
+      "name": "Tantangan: 3 adalah bilangan prima",
+      "teaches": "Periksa calon 0, 1, 2, 3 satu per satu. Mengapa 2 tidak membagi 3 adalah soal genap dan ganjil",
+      "hints": [
+        "Calon pembagi 3 adalah 0, 1, 2, dan 3. 0 tidak membagi 3, sedangkan 1 dan 3 tidak bermasalah. Tinggal 2. 3 adalah succ 2 dan 2 genap, jadi 3 ganjil. Level ini panjang, jadi kamu bisa membuat dulu \"2 tidak membagi 3\" di rumah kaca lalu membawanya.",
+        "Bagi dengan constructor. Untuk 2 ≤ 3, tulis 3 sebagai succ 2 dan itu le_succ_self. Untuk tujuan kedua, setelah dua intro keluarkan d ≤ 3 ∨ 3 = 0 dengan le_of_dvd dan pisahkan. Pisahkan d ≤ succ 2 dengan le_succ_split, dan buat tiga kasus dari d ≤ 2 dengan le_two. Tutup d = 0 dengan eq_zero_of_zero_dvd dan d = 2 dengan not_even_and_odd. Buat 2 ∣ 2 dengan have h3 := dvd_mul_right 2 1 dan mul_one. d = 1 adalah left, dan d = succ 2 adalah right.",
+        "constructor, rw [three_eq_succ_two], apply le_succ_self, intro, intro, have h2 := le_of_dvd h, cases h2, rw [three_eq_succ_two] at h2, apply le_succ_split at h2, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [three_eq_succ_two] at h, apply succ_ne_zero at h, contradiction, cases h2, left, exact h2, rw [h2] at h, rw [three_eq_succ_two] at h, have h3 := dvd_mul_right 2 1, rw [mul_one] at h3, have h4 := not_even_and_odd h3 h, contradiction, right, rw [three_eq_succ_two], exact h2, rw [three_eq_succ_two] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "factor.1": {
+      "name": "Faktorial",
+      "teaches": "Faktorial fact n: hasil kali dari 1 sampai n. Dua kartu aturan menghitungnya",
+      "hints": [
+        "Kata baru muncul: fact. fact n adalah hasil kali semua bilangan dari 1 sampai n, dan dalam matematika ditulis n!. Kamu menerima dua kartu aturan. fact_zero berkata fact 0 = 1, dan fact_succ berkata fact (succ n) = succ n * fact n. Seperti kartu aturan perpangkatan, bukalah satu lapis demi satu lapis.",
+        "Tulis 1 sebagai succ 0, lalu fact_succ membukanya menjadi succ 0 * fact 0. Ubah fact 0 menjadi 1 dengan fact_zero, rapikan dengan mul_one, dan tinggal succ 0 = succ 0.",
+        "rw [one_eq_succ_zero], rw [fact_succ], rw [fact_zero], rw [mul_one], rfl"
+      ]
+    },
+    "factor.2": {
+      "name": "Latihan: Faktorial dari 2",
+      "teaches": "Buka satu lapis dan pakai nilai yang sudah kamu temukan",
+      "hints": [
+        "2! = 2 × 1!. Nilai 1! sudah kamu temukan di level sebelumnya.",
+        "Tulis 2 sebagai succ 1 dan buka dengan fact_succ untuk mendapat succ 1 * fact 1. Ubah fact 1 menjadi 1 dengan kartu fact_one dari level sebelumnya dan pakai mul_one.",
+        "rw [two_eq_succ_one], rw [fact_succ], rw [fact_one], rw [mul_one], rfl"
+      ]
+    },
+    "factor.3": {
+      "name": "Latihan: Faktorial adalah kelipatan bilangannya",
+      "teaches": "Kalau faktorial dibuka satu lapis, ia menjadi hasil kali, dan kartu teori bilangan mengenal hasil kali",
+      "hints": [
+        "Faktorial dari succ n adalah succ n dikali sesuatu. Jadi ia kelipatan succ n.",
+        "Buka dengan fact_succ untuk mendapat succ n ∣ succ n * fact n. Itulah yang dikatakan dvd_mul_right dari level pertama teori bilangan.",
+        "rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.4": {
+      "name": "Faktorial paling sedikit 1",
+      "teaches": "Ukur faktorial dengan induksi. Keluarkan \"berapa yang harus ditambahkan\" dari asumsi induksi dan pakai",
+      "hints": [
+        "Faktorial hanya mengalikan bilangan yang paling sedikit 1, jadi ia selalu paling sedikit 1. Pakai induksi pada n. Pada langkahnya, buka fact (succ k) sampai fact k terlihat sendiri. Dengan begitu asumsi induksi bisa dipakai.",
+        "Pada 0 pakai fact_zero dan le_refl. Pada langkahnya, buat k * fact k + fact k dengan fact_succ dan succ_mul, lalu bawa fact k ke depan dengan add_comm. Keluarkan c dan hc : 1 + c = fact k dari ih dengan obtain, dan pakai hc secara terbalik untuk mengubah fact k menjadi 1 + c. Buat bentuk 1 + (…) dengan add_assoc dan le_add_right menutupnya.",
+        "induction n, rw [fact_zero], apply le_refl, rw [fact_succ], rw [succ_mul], rw [add_comm], obtain ih, rw [← hc], rw [add_assoc], apply le_add_right"
+      ]
+    },
+    "factor.5": {
+      "name": "Latihan: Faktorial bukan 0",
+      "teaches": "Keluarkan kartu yang baru kamu buat dengan have",
+      "hints": [
+        "Faktorial paling sedikit 1. Kalau ia 0, kamu mendapat 1 ≤ 0.",
+        "Keluarkan 1 ≤ fact n dengan have h2 := fact_pos n dan ubah fact n menjadi 0 dengan h. le_zero memberi 1 = 0, dan setelah 1 ditulis sebagai succ 0, succ_ne_zero mengubahnya menjadi False.",
+        "have h2 := fact_pos n, rw [h] at h2, apply le_zero at h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, exact h2"
+      ]
+    },
+    "factor.6": {
+      "name": "Latihan: Faktorial paling sedikit sebesar bilangannya",
+      "teaches": "Mengalikan dengan sesuatu yang paling sedikit 1 tidak membuat bilangan mengecil (kartu Pucuk Pohon)",
+      "hints": [
+        "n! adalah n dikali (n − 1)!, dan faktorial paling sedikit 1. Mengalikan dengan sesuatu yang paling sedikit 1 tidak membuat bilangan mengecil. Hanya 0 yang perlu dilihat tersendiri.",
+        "Pisahkan n dengan cases. Pada 0 pakai zero_le. Pada succ d, buka dengan fact_succ untuk mendapat succ d ≤ succ d * fact d. Keluarkan 1 ≤ fact d dengan have h := fact_pos d, lalu masukkan h dan succ d ke le_mul_of_one_le dari Pucuk Pohon: h2 yang keluar adalah tujuannya.",
+        "cases n, apply zero_le, rw [fact_succ], have h := fact_pos d, have h2 := le_mul_of_one_le h (succ d), exact h2"
+      ]
+    },
+    "factor.7": {
+      "name": "Bilangan sampai n membagi n!",
+      "teaches": "Lakukan induksi dengan \"untuk setiap d\" tetap di tujuan. Dengan begitu asumsi induksi juga berbicara tentang setiap d",
+      "hints": [
+        "Setiap bilangan dari 1 sampai n membagi n!. Kali ini tujuannya diawali \"untuk setiap d\". Sebelum menerima d, pakai dulu induksi pada n. Dengan begitu asumsi induksi ih juga diawali \"untuk setiap d\" dan bisa dipakai untuk d mana pun.",
+        "Setelah induction n, terima d, h : 1 ≤ d, dan h2 dengan tiga intro di tiap cabang. Pada 0, h2 : d ≤ 0 memberi d = 0, dan h menjadi 1 ≤ 0, sebuah kontradiksi. Pada langkahnya, pisahkan h2 menjadi d ≤ k dan d = succ k dengan le_succ_split. Kalau d ≤ k, buka dengan fact_succ, kecilkan tujuan menjadi d ∣ fact k dengan dvd_mul_of_dvd_right, lalu pakai apply ih. Dua tujuan yang tersisa adalah h dan h2. Kalau d = succ k, tulis ulang tujuannya dan tutup dengan fact_succ dan dvd_mul_right.",
+        "induction n, intro, intro, intro, apply le_zero at h2, rw [h2] at h, apply le_zero at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h2, cases h2, rw [fact_succ], apply dvd_mul_of_dvd_right, apply ih, exact h, exact h2, rw [h2], rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.8": {
+      "name": "Latihan: Mulai dari 2, faktorial itu genap",
+      "teaches": "Masukkan dua asumsi ke kartu dari level sebelumnya. Yang belum ada, buat dulu",
+      "hints": [
+        "dvd_fact menerima 1 ≤ d dan d ≤ n lalu memberi d ∣ fact n. Buat dulu 1 ≤ 2 yang diperlukan untuk d = 2.",
+        "Keluarkan 1 ≤ succ 1 dengan have h2 := one_le_succ 1 dan perbaiki menjadi 1 ≤ 2 dengan memakai two_eq_succ_one secara terbalik. have h3 := dvd_fact h2 h adalah tujuannya.",
+        "have h2 := one_le_succ 1, rw [← two_eq_succ_one] at h2, have h3 := dvd_fact h2 h, exact h3"
+      ]
+    },
+    "factor.9": {
+      "name": "Prima, atau punya pembagi yang lebih kecil",
+      "teaches": "Kartu yang diterima, prime_or_composite: bilangan yang paling sedikit 2 adalah bilangan prima, atau punya pembagi yang paling sedikit 2 dan lebih kecil darinya",
+      "hints": [
+        "Kamu menerima kartu baru, prime_or_composite. Bilangan n yang paling sedikit 2 adalah bilangan prima, atau punya pembagi d yang paling sedikit 2 dan lebih kecil dari n (d < n ditulis succ d ≤ n). Ini terlihat kalau pembaginya diperiksa satu per satu, tetapi langkah-langkah permainan ini tidak bisa menuliskan \"periksa satu per satu\", jadi kamu menerimanya tanpa membuktikannya.",
+        "Keluarkan dengan have h2 := prime_or_composite h dan pisahkan dengan cases. Di cabang bilangan prima, masukkan ke hn untuk mendapat False dan tutup dengan contradiction. Cabang lainnya adalah tujuan itu sendiri.",
+        "have h2 := prime_or_composite h, cases h2, apply hn at h2, contradiction, exact h2"
+      ]
+    },
+    "factor.10": {
+      "name": "Bilangan prima adalah faktor primanya sendiri",
+      "teaches": "Untuk tujuan \"ada faktor prima\", ajukan satu bilangan prima dan tunjukkan dua hal (ia prima, ia membagi)",
+      "hints": [
+        "Bilangan prima yang membagi suatu bilangan disebut faktor prima bilangan itu. \"Ada faktor prima\" ditulis ∃ q, Prime q ∧ q ∣ p. Kalau p prima, p sendiri adalah faktor prima.",
+        "Ajukan p dengan use dan tersisa Prime p ∧ p ∣ p. Pisahkan dengan constructor. Bagian pertama adalah h. Untuk bagian kedua, ajukan 1 dan tutup dengan mul_one.",
+        "use p, constructor, exact h, use 1, rw [mul_one], rfl"
+      ]
+    },
+    "factor.11": {
+      "name": "Latihan: Faktor prima bilangan genap",
+      "teaches": "Ajukan sendiri sebuah faktor prima",
+      "hints": [
+        "Satu faktor prima dari 2 * a langsung terlihat.",
+        "Ajukan 2 dengan use dan pisahkan dengan constructor. Prime 2 adalah prime_two dari dunia sebelumnya, dan 2 ∣ 2 * a adalah dvd_mul_right.",
+        "use 2, constructor, apply prime_two, apply dvd_mul_right"
+      ]
+    },
+    "factor.12": {
+      "name": "Faktor prima dari pembagi adalah faktor primaku juga",
+      "teaches": "Ajukan faktor prima yang kamu keluarkan apa adanya. Sambung hubungan membagi dengan dvd_trans",
+      "hints": [
+        "Kalau d punya faktor prima dan d membagi n, faktor prima itu juga faktor prima dari n, karena pembagi dari pembagi adalah pembagi.",
+        "Keluarkan c dan hc : Prime c ∧ c ∣ d dari h1 dengan obtain dan pisahkan dengan cases: kamu mendapat hc : Prime c dan h3 : c ∣ d. Setelah use c dan constructor, tujuan pertama adalah hc. Buat yang kedua dengan have h4 := dvd_trans h3 h2.",
+        "obtain h1, cases hc, use c, constructor, exact hc, have h4 := dvd_trans h3 h2, exact h4"
+      ]
+    },
+    "factor.13": {
+      "name": "Bos: Bilangan mulai dari 2 punya faktor prima",
+      "teaches": "Perluas pernyataannya lalu pakai induksi: \"untuk setiap m yang lebih kecil dari n\". Dengan begitu asumsi induksi menjangkau bilangan yang jauh lebih kecil juga",
+      "hints": [
+        "Bilangan m yang paling sedikit 2 punya faktor prima. Kalau m bukan prima, ia punya pembagi yang lebih kecil c, dan faktor prima dari c adalah faktor prima dari m. Tetapi c bukan bilangan tepat sebelum m. Ia bisa jauh lebih kecil, sehingga asumsi induksi biasa tidak menjangkaunya. Karena itu pernyataannya diperluas menjadi \"untuk setiap m yang lebih kecil dari n\" (succ m ≤ n), dan induksinya pada n. Dengan begitu asumsi induksi berbicara tentang setiap bilangan yang lebih kecil dari k.",
+        "Setelah induction n, terima m, h, dan h2 dengan tiga intro di tiap cabang. Pada 0, h : succ m ≤ 0 adalah kontradiksi lewat le_zero dan succ_ne_zero. Pada langkahnya, pisahkan h dengan le_succ_split. Kalau succ m ≤ k, masukkan h ke ih lalu h2 ke hasilnya, dan selesai. Kalau succ m = succ k, dapatkan m = k dengan succ_inj dan pisahkan prime_or_composite h2. Kalau prima, pakai prime_factor_self. Kalau tidak, keluarkan hc : c ∣ m, h3 : 2 ≤ c, dan h4 : succ c ≤ m dengan obtain dan dua kali cases. Ubah m di h4 menjadi k dengan h, lalu ia bisa masuk ke ih. Masukkan h3 ke situ dan keluar faktor prima dari c. prime_factor_of_dvd memindahkannya ke m.",
+        "induction n, intro, intro, intro, apply le_zero at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h, cases h, apply ih at h, apply h at h2, exact h2, apply succ_inj at h, have h3 := prime_or_composite h2, cases h3, have h4 := prime_factor_self h3, exact h4, obtain h3, cases hc, cases h3, rw [h] at h4, apply ih at h4, apply h4 at h3, have h5 := prime_factor_of_dvd h3 hc, exact h5"
+      ]
+    },
+    "factor.c1": {
+      "name": "Tantangan: Dari pernyataan yang diperluas kembali ke yang asli",
+      "teaches": "Masukkan \"n lebih kecil dari succ n\" ke kartu pernyataan yang diperluas dan pernyataan aslinya keluar",
+      "hints": [
+        "Kartu bos berkata \"kalau succ m ≤ n dan 2 ≤ m, maka m punya faktor prima\". Keluarkan dari situ apa yang sebenarnya ingin kita katakan. n lebih kecil dari succ n.",
+        "Buat succ n ≤ succ n dengan have h2 := le_refl (succ n). have h3 := exists_prime_factor_lt h2 h adalah tujuannya.",
+        "have h2 := le_refl (succ n), have h3 := exists_prime_factor_lt h2 h, exact h3"
+      ]
+    },
+    "factor.c2": {
+      "name": "Tantangan: Bilangan prima sampai n tidak membagi n! + 1",
+      "teaches": "Bilangan sampai n membagi n!, dan satu-satunya pembagi bersama dua bilangan bertetangga adalah 1",
+      "hints": [
+        "Kalau p paling banyak n, p membagi n!. Kalau p seperti itu juga membagi n! + 1 (succ (fact n)), ia membagi dua bilangan bertetangga. Itu tidak mungkin terjadi pada bilangan prima.",
+        "dvd_fact memerlukan 1 ≤ p. Buat 2 ≤ p dengan two_le_of_prime hp dan 1 ≤ 2 dengan one_le_succ 1 dan two_eq_succ_one, lalu sambung dengan le_trans. have h5 := dvd_fact h4 h adalah p ∣ fact n, dan coprime_succ h5 hd memberi p = 1. Begitu hp menjadi Prime 1, not_prime_one menyelesaikannya.",
+        "have h2 := two_le_of_prime hp, have h3 := one_le_succ 1, rw [← two_eq_succ_one] at h3, have h4 := le_trans h3 h2, have h5 := dvd_fact h4 h, have h6 := coprime_succ h5 hd, rw [h6] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "factor.c3": {
+      "name": "Tantangan: Bilangan prima tak terhingga banyaknya",
+      "teaches": "Bukti Euklides: faktor prima dari n! + 1 lebih besar dari n",
+      "hints": [
+        "Euklides membuktikan teorema ini 2300 tahun yang lalu. Bilangan n mana pun yang kamu ambil, ada bilangan prima yang lebih besar dari n. Jadi bilangan prima tidak pernah habis. Kuncinya adalah n! + 1. Bilangan ini punya faktor prima, dan faktor prima itu tidak mungkin n atau kurang: setiap bilangan sampai n membagi n!, dan bilangan prima tidak bisa membagi dua bilangan bertetangga.",
+        "Pertama buat 2 ≤ succ (fact n): kenakan succ_le_succ pada fact_pos n dan pakai two_eq_succ_one secara terbalik. Masukkan ke exists_prime_factor_lt bersama le_refl (succ (succ (fact n))) dan keluar faktor prima dari succ (fact n). Keluarkan c, hc : Prime c, dan h3 : c ∣ succ (fact n) dengan obtain dan cases, lalu use c, constructor, exact hc. Pisahkan succ n ≤ c yang tersisa dengan have h4 := le_or_lt c n. Kalau c ≤ n, buat 1 ≤ c, dapatkan c ∣ fact n dengan dvd_fact, dan coprime_succ memberi c = 1. hc menjadi Prime 1, sebuah kontradiksi. Cabang lainnya adalah tujuan itu sendiri.",
+        "have h := fact_pos n, apply succ_le_succ at h, rw [← two_eq_succ_one] at h, have h2 := le_refl (succ (succ (fact n))), have h3 := exists_prime_factor_lt h2 h, obtain h3, cases hc, use c, constructor, exact hc, have h4 := le_or_lt c n, cases h4, have h5 := two_le_of_prime hc, have h6 := one_le_succ 1, rw [← two_eq_succ_one] at h6, have h7 := le_trans h6 h5, have h8 := dvd_fact h7 h4, have h9 := coprime_succ h8 h3, rw [h9] at hc, apply not_prime_one at hc, contradiction, exact h4"
+      ]
+    },
+    "vec.1": {
+      "name": "Menambahkan 0 di depan",
+      "teaches": "Jenis benda baru, vektor (u, v, w), dan aturan menjumlahkannya. Menambahkan vektor nol 0 tidak mengubah apa pun",
+      "hints": [
+        "Kamu sampai di pohon baru. Tokoh utamanya adalah vektor. Vektor ditulis u, v, w, dan bisa kamu bayangkan sebagai panah yang punya arah dan panjang. Vektor bisa dijumlahkan, dan ada vektor 0 (vektor nol) yang tidak mengubah apa pun saat ditambahkan. Bilangan a, b, c dari gelanggang juga muncul, tetapi jenisnya berbeda. Kartu penjumlahan vektor diawali v pada namanya (vadd_comm, vadd_zero). Tunjukkan bahwa vektor nol yang ditambahkan di depan juga tidak mengubah apa pun.",
+        "Buktinya sama dengan level 1 di \"Plus dan Minus\". Balik 0 + v menjadi v + 0 dengan vadd_comm, lalu hilangkan 0 dengan vadd_zero.",
+        "rw [vadd_comm], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.2": {
+      "name": "Latihan: Tanda kurung dan urutan",
+      "teaches": "Dalam penjumlahan vektor tanda kurung juga bisa dipindah (vadd_assoc)",
+      "hints": [
+        "Saat menjumlahkan tiga vektor, tanda kurung boleh diletakkan di mana saja (vadd_assoc). Bersama aturan urutan, kamu bisa menjumlahkan dalam urutan apa pun.",
+        "Pakai vadd_assoc terbalik untuk mendapat u + v + w, balik hanya dua yang pertama dengan vadd_comm u v, lalu kembalikan tanda kurungnya dengan vadd_assoc.",
+        "rw [← vadd_assoc], rw [vadd_comm u v], rw [vadd_assoc], rfl"
+      ]
+    },
+    "vec.3": {
+      "name": "Dikurangi dirinya sendiri",
+      "teaches": "Vektor lawan -v dan pengurangan. u - v adalah tulisan pendek untuk u + -v",
+      "hints": [
+        "-v adalah vektor lawan dari v. Panjangnya sama dan arahnya berlawanan, jadi dijumlahkan dengan v hasilnya vektor nol (vadd_neg). Pengurangan u - v adalah tulisan pendek untuk u + -v (vsub_def).",
+        "Buka v - v menjadi v + -v dengan vsub_def, dan vadd_neg mengubahnya menjadi 0.",
+        "rw [vsub_def], rw [vadd_neg], rfl"
+      ]
+    },
+    "vec.4": {
+      "name": "Dua kali lipat",
+      "teaches": "Bilangan meregangkan vektor. a * v adalah v yang dibuat a kali lebih panjang",
+      "hints": [
+        "Vektor bisa dikalikan dengan bilangan dari gelanggang. a * v adalah vektor v yang diregangkan a kali. Penulisannya selalu bilangan * vektor, dengan urutan itu. Kamu menerima dua kartu aturan. add_smul berkata (a + b) * v = a * v + b * v dan one_smul berkata 1 * v = v. Tunjukkan bahwa (1 + 1) kali v adalah v dijumlahkan dengan dirinya sendiri.",
+        "Bagi (1 + 1) * v menjadi 1 * v + 1 * v dengan add_smul, lalu ubah 1 * v menjadi v dengan one_smul. rw mengubah semua bentuk yang sama sekaligus.",
+        "rw [add_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.5": {
+      "name": "0 kali adalah vektor nol",
+      "teaches": "0 kali suatu vektor adalah vektor nol. Tukar \"apakah ini vektor nol?\" dengan \"apakah ia tetap sama saat dijumlahkan dengan dirinya sendiri?\"",
+      "hints": [
+        "Mengalikan dengan bilangan 0 menghasilkan vektor nol. 0 di kiri tanda sama dengan adalah bilangan dan 0 di kanan adalah vektor nol. Ini teorema, bukan aturan. Kartu yang kamu terima, eq_zero_of_vadd_self, berkata \"jika v + v = v maka v = 0\". Ini gagasan yang kamu pakai di dunia gelanggang untuk menunjukkan a * 0 = 0, dan buktinya sama, jadi kamu menerimanya begitu saja.",
+        "Taruh eq_zero_of_vadd_self pada apply dan tujuannya menjadi 0 * v + 0 * v = 0 * v. Pakai add_smul terbalik untuk menggabungkannya menjadi (0 + 0) * v, dan kartu gelanggang add_zero menyusutkan 0 + 0 menjadi 0.",
+        "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
+      ]
+    },
+    "vec.6": {
+      "name": "Meregangkan vektor nol",
+      "teaches": "Vektor nol tetap vektor nol, seberapa pun diregangkan. Aturan smul_add membagi di sisi vektor",
+      "hints": [
+        "Seberapa pun kamu meregangkan vektor nol, ia tetap vektor nol. Kartu aturan baru smul_add berkata a * (u + v) = a * u + a * v. Pakai gagasan level sebelumnya, kali ini di sisi vektor.",
+        "Setelah apply eq_zero_of_vadd_self, pakai smul_add terbalik untuk menggabungkan tujuan menjadi a * (0 + 0), lalu susutkan bagian dalamnya menjadi 0 dengan vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← smul_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.7": {
+      "name": "Mengalikan dengan bilangan lawan",
+      "teaches": "Bilangan lawan menghasilkan vektor lawan. Tukar \"apakah ini vektor lawan?\" dengan \"apakah jumlahnya vektor nol?\"",
+      "hints": [
+        "-a kali suatu vektor adalah lawan dari a kali vektor itu. Kartu yang kamu terima, eq_vneg_of_vadd_eq_zero, berkata \"jika u + v = 0 maka v = -u\". Untuk menunjukkan sesuatu adalah vektor lawan, tunjukkan bahwa jumlahnya vektor nol.",
+        "Taruh eq_vneg_of_vadd_eq_zero pada apply dan tujuannya menjadi a * v + -a * v = 0. Pakai add_smul terbalik untuk menggabungkannya menjadi (a + -a) * v, buat 0 * v dengan add_neg, lalu pakai zero_smul yang kamu buat tadi.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
+      ]
+    },
+    "vec.8": {
+      "name": "-1 kali adalah vektor lawan",
+      "teaches": "Vektor yang diregangkan -1 kali adalah vektor lawan",
+      "hints": [
+        "Vektor lawan -v adalah v yang diregangkan -1 kali. Dengan kartu ini, pekerjaan tentang vektor lawan bisa dilakukan dengan aturan perkalian. Kamu akan memakainya pada bos dunia ini.",
+        "Ubah -1 * v menjadi -(1 * v) dengan neg_smul, lalu susutkan 1 * v menjadi v dengan one_smul.",
+        "rw [neg_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.9": {
+      "name": "Meregangkan vektor lawan",
+      "teaches": "Meregangkan vektor lawan menghasilkan vektor lawan",
+      "hints": [
+        "Ini pasangan level 7. Kali ini tanda minusnya ada pada vektor. Pakai gagasan yang sama dengan smul_add.",
+        "Setelah apply eq_vneg_of_vadd_eq_zero tujuannya adalah a * v + a * -v = 0. Pakai smul_add terbalik untuk menggabungkannya menjadi a * (v + -v), lalu tutup dengan vadd_neg dan smul_zero.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← smul_add], rw [vadd_neg], rw [smul_zero], rfl"
+      ]
+    },
+    "vec.10": {
+      "name": "Latihan: Memindahkan tanda",
+      "teaches": "Tanda pada bilangan sama saja dengan tanda pada vektor",
+      "hints": [
+        "a * -v dan -a * v keduanya adalah -(a * v).",
+        "Ubah ruas kiri menjadi -(a * v) dengan smul_neg dan ruas kanan dengan neg_smul.",
+        "rw [smul_neg], rw [neg_smul], rfl"
+      ]
+    },
+    "vec.11": {
+      "name": "Urutan meregangkan",
+      "teaches": "Meregangkan dua kali sama dengan meregangkan sekali dengan hasil kalinya (mul_smul)",
+      "hints": [
+        "Kartu aturan baru mul_smul berkata a * b * v = a * (b * v). Meregangkan b kali lalu a kali sama dengan meregangkan a * b kali. Hasil kali bilangan bisa dibalik (mul_comm), jadi urutan meregangkan juga bisa.",
+        "Pakai mul_smul terbalik untuk menggabungkannya menjadi a * b * v, balik menjadi b * a * v dengan kartu gelanggang mul_comm, lalu buka lagi dengan mul_smul.",
+        "rw [← mul_smul], rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.12": {
+      "name": "Latihan: Membuka hasil kali",
+      "teaches": "Balik hasil kalinya, lalu buka",
+      "hints": [
+        "a * b * v adalah vektor yang diregangkan (a * b) kali. Balik dulu hasil kali bilangannya.",
+        "Buat b * a * v dengan mul_comm, lalu buka menjadi b * (a * v) dengan mul_smul.",
+        "rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.13": {
+      "name": "Meregangkan selisih",
+      "teaches": "Buka pengurangannya, kerjakan, lalu tutup lagi",
+      "hints": [
+        "Meregangkan selisih vektor menghasilkan selisih vektor yang sudah diregangkan. Buka pengurangan menjadi penjumlahan dengan vektor lawan, lalu tutup lagi menjadi pengurangan setelah pekerjaannya selesai.",
+        "Buat a * (u + -v) dengan vsub_def dan bagi dengan smul_add. Setelah smul_neg mengubah a * -v menjadi -(a * v), pakai vsub_def terbalik untuk menutupnya menjadi pengurangan.",
+        "rw [vsub_def], rw [smul_add], rw [smul_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.14": {
+      "name": "Meregangkan dengan selisih",
+      "teaches": "Pengurangan bilangan caranya sama",
+      "hints": [
+        "Kali ini pengurangannya ada di sisi bilangan. Pengurangan bilangan dibuka dengan kartu gelanggang sub_def.",
+        "Buat (a + -b) * v dengan sub_def dan bagi dengan add_smul. Setelah neg_smul mengubah -b * v menjadi -(b * v), pakai vsub_def terbalik untuk menutupnya.",
+        "rw [sub_def], rw [add_smul], rw [neg_smul], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.15": {
+      "name": "Jika selisihnya meregangkan sampai nol",
+      "teaches": "Kartu yang diterima, eq_of_vsub_eq_zero: jika selisihnya vektor nol, kedua vektor itu sama",
+      "hints": [
+        "Kartu yang kamu terima, eq_of_vsub_eq_zero, berkata \"jika u - v = 0 maka u = v\". Buktinya sama dengan di gelanggang, jadi kamu menerimanya begitu saja. Tunjukkan bahwa jika (a - b) kali v adalah vektor nol, maka a kali v dan b kali v sama.",
+        "Pakai sub_smul pada asumsi h dan ia menjadi a * v - b * v = 0. Terapkan eq_of_vsub_eq_zero pada h dan ia menjadi a * v = b * v.",
+        "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "vec.16": {
+      "name": "Latihan: Arah sebaliknya",
+      "teaches": "Arah sebaliknya juga berlaku",
+      "hints": [
+        "Ini level sebelumnya yang dibalik. Kali ini kerjakan tujuannya.",
+        "Buka tujuan menjadi a * v - b * v = 0 dengan sub_smul, ubah a * v menjadi b * v dengan h, dan vsub_self menutupnya.",
+        "rw [sub_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.17": {
+      "name": "Bos: Lawan dari suatu jumlah",
+      "teaches": "Lihat vektor lawan sebagai -1 kali, dan satu aturan membagi menyelesaikannya",
+      "hints": [
+        "Lawan dari suatu jumlah adalah jumlah dari lawan-lawannya. Di gelanggang kamu membuktikannya lewat jalan panjang, hanya dengan aturan penjumlahan. Pada vektor ada jalan pintas. neg_one_smul dari level 8 berkata bahwa -v adalah -1 * v. Lihat vektor lawan sebagai -1 kali.",
+        "Pakai neg_one_smul terbalik dan -(u + v) di kiri menjadi -1 * (u + v). Bagi menjadi -1 * u + -1 * v dengan smul_add, lalu pakai neg_one_smul dua kali untuk mengembalikannya ke -u + -v.",
+        "rw [← neg_one_smul], rw [smul_add], rw [neg_one_smul], rw [neg_one_smul], rfl"
+      ]
+    },
+    "vec.c1": {
+      "name": "Tantangan: Jika dua kali lipatnya sama",
+      "teaches": "Kerjakan dengan selisih vektor yang sudah diregangkan",
+      "hints": [
+        "Ini dua vektor yang dua kali lipatnya sama. Dua kali lipat selisihnya adalah vektor nol.",
+        "Bagi menjadi (1 + 1) * u - (1 + 1) * v dengan smul_sub, lalu buat u + u - (v + v) dengan two_smul dua kali. Tulis ulang dengan h dan vsub_self menutupnya.",
+        "rw [smul_sub], rw [two_smul], rw [two_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.c2": {
+      "name": "Tantangan: Lawan dari lawan",
+      "teaches": "Lihat lawan dari lawan sebagai -1 * -1 = 1",
+      "hints": [
+        "Lawan dari vektor lawan adalah vektor semula. Meregangkan -1 kali sebanyak dua kali sama dengan meregangkan (-1 * -1) kali, yaitu 1 kali. Tetapi Lean tidak menghitung -1 * -1 sendiri. Cari jalan memutar dengan kartu yang kamu punya.",
+        "Pakai neg_one_smul v terbalik untuk mengubah -v di dalam menjadi -1 * v, hasilnya -(-1 * v). Pakai neg_smul terbalik untuk mendapat - -1 * v, dan kartu gelanggang neg_neg menyusutkan - -1 menjadi 1. Selesaikan dengan one_smul.",
+        "rw [← neg_one_smul v], rw [← neg_smul], rw [neg_neg], rw [one_smul], rfl"
+      ]
+    },
+    "vec.c3": {
+      "name": "Tantangan: Jika dua kali dan tiga kalinya nol",
+      "teaches": "Tiga kali adalah dua kali ditambah satu kali",
+      "hints": [
+        "Vektor yang dua kali dan tiga kalinya sama-sama vektor nol adalah vektor nol, sebab jika dua kalinya diambil dari tiga kalinya, yang tersisa adalah vektor itu sendiri.",
+        "Pakai add_smul pada h2 dan ia terbagi menjadi (1 + 1) * v + 1 * v = 0. Ubah bagian depan menjadi 0 dengan h, rapikan dengan zero_vadd dan one_smul, dan h2 menjadi v = 0.",
+        "rw [add_smul] at h2, rw [h] at h2, rw [zero_vadd] at h2, rw [one_smul] at h2, exact h2"
+      ]
+    },
+    "vec.c4": {
+      "name": "Tantangan: Regangan yang bisa dibatalkan",
+      "teaches": "Bilangan yang punya pasangan dengan hasil kali 1 bisa dibatalkan",
+      "hints": [
+        "Kamu tidak bisa membagi dengan bilangan di gelanggang. Jadi dari a * v = 0 kamu tidak boleh berkata v = 0. Tetapi boleh jika a punya pasangan b dengan a * b = 1. v adalah 1 * v, dan 1 adalah a * b.",
+        "Pakai one_smul v terbalik agar tujuannya menjadi 1 * v = 0, lalu pakai h terbalik untuk mengubah 1 menjadi a * b. Buat b * a * v dengan mul_comm dan buka menjadi b * (a * v) dengan mul_smul. Lalu h2 mengubah a * v menjadi 0 dan smul_zero menutupnya.",
+        "rw [← one_smul v], rw [← h], rw [mul_comm], rw [mul_smul], rw [h2], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.1": {
+      "name": "Mengirim jumlah",
+      "teaches": "Huruf baru f dan kartu aturan f_add: f mengirim jumlah ke jumlah",
+      "hints": [
+        "Tokoh utama dunia ini adalah pemetaan linear f. f adalah fungsi yang menerima vektor dan memberi vektor, dan ia menaati dua aturan. Yang pertama adalah f_add: mengirim suatu jumlah hasilnya sama dengan menjumlahkan yang sudah dikirim. Memutar, meregangkan, dan menjatuhkan bayangan adalah fungsi seperti ini.",
+        "u + v + w adalah (u + v) + w. Pakai f_add sekali dan kamu mendapat f (u + v) + f w. Pakai lagi dan f (u + v) juga terbagi.",
+        "rw [f_add], rw [f_add], rfl"
+      ]
+    },
+    "linmap.2": {
+      "name": "Vektor nol ke vektor nol",
+      "teaches": "f mengirim vektor nol ke vektor nol",
+      "hints": [
+        "Fungsi yang mengirim jumlah ke jumlah mengirim vektor nol ke vektor nol. Ingat kartu yang menukar \"apakah ini vektor nol?\" dengan \"apakah ia tetap sama saat dijumlahkan dengan dirinya sendiri?\".",
+        "Setelah apply eq_zero_of_vadd_self tujuannya adalah f 0 + f 0 = f 0. Pakai f_add terbalik untuk menggabungkannya menjadi f (0 + 0), lalu susutkan dengan vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← f_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.3": {
+      "name": "Vektor lawan ke vektor lawan",
+      "teaches": "f mengirim vektor lawan ke vektor lawan",
+      "hints": [
+        "Untuk menunjukkan sesuatu adalah vektor lawan, tunjukkan bahwa jumlahnya vektor nol.",
+        "Setelah apply eq_vneg_of_vadd_eq_zero tujuannya adalah f v + f (-v) = 0. Pakai f_add terbalik untuk menggabungkannya menjadi f (v + -v), lalu tutup dengan vadd_neg dan f_zero dari level sebelumnya.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← f_add], rw [vadd_neg], rw [f_zero], rfl"
+      ]
+    },
+    "linmap.4": {
+      "name": "Mengirim vektor yang diregangkan",
+      "teaches": "Aturan kedua, f_smul: mengirim vektor yang diregangkan sama dengan meregangkan vektor yang dikirim",
+      "hints": [
+        "Aturan kedua pemetaan linear adalah f_smul: f (a * v) = a * f v. Gabungkan kedua aturan dan f mengirim \"diregangkan lalu dijumlahkan\" ke \"diregangkan lalu dijumlahkan\". Itulah arti kata linear.",
+        "Bagi menjadi f (a * u) + f (b * v) dengan f_add, lalu keluarkan bilangannya dengan f_smul dua kali.",
+        "rw [f_add], rw [f_smul], rw [f_smul], rfl"
+      ]
+    },
+    "linmap.5": {
+      "name": "Mengirim selisih",
+      "teaches": "f mengirim selisih ke selisih",
+      "hints": [
+        "Buka pengurangannya, kerjakan, lalu tutup lagi. Langkahnya sama dengan level 13 di dunia vektor.",
+        "Buat f (u + -v) dengan vsub_def dan bagi dengan f_add. Setelah f_neg mengubah f (-v) menjadi -f v, pakai vsub_def terbalik untuk menutupnya.",
+        "rw [vsub_def], rw [f_add], rw [f_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "linmap.6": {
+      "name": "Vektor yang dikirim ke vektor nol",
+      "teaches": "Kernel: vektor-vektor yang dikirim f ke vektor nol. Jumlah dua vektor di kernel ada di kernel",
+      "hints": [
+        "Vektor-vektor yang dikirim f ke vektor nol disebut kernel dari f. Jika f menjatuhkan bayangan, kernelnya adalah vektor-vektor yang searah dengan cahaya. Tunjukkan bahwa jumlah dua vektor di kernel juga ada di kernel.",
+        "Bagi menjadi f u + f v dengan f_add, lalu ubah keduanya menjadi 0 dengan h1 dan h2. vadd_zero menyusutkan 0 + 0.",
+        "rw [f_add], rw [h1], rw [h2], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.7": {
+      "name": "Latihan: Diregangkan pun tetap ke nol",
+      "teaches": "Vektor di kernel tetap di kernel saat diregangkan",
+      "hints": [
+        "Seberapa pun kamu meregangkan vektor di kernel, f tetap mengirimnya ke vektor nol.",
+        "Buat a * f v dengan f_smul, ubah f v menjadi 0 dengan h, dan smul_zero dari dunia vektor menutupnya.",
+        "rw [f_smul], rw [h], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.8": {
+      "name": "Selisih dua vektor yang ke tempat sama",
+      "teaches": "Selisih dua vektor yang pergi ke tempat yang sama ada di kernel",
+      "hints": [
+        "Jika f mengirim u dan v ke tempat yang sama, f mengirim selisihnya u - v ke vektor nol. Kernel mengumpulkan \"perbedaan yang tidak terlihat oleh f\".",
+        "Bagi menjadi f u - f v dengan f_sub, ubah f u menjadi f v dengan h, dan vsub_self menutupnya.",
+        "rw [f_sub], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.9": {
+      "name": "Latihan: Jika selisihnya ke nol",
+      "teaches": "Sebaliknya: jika selisihnya ada di kernel, keduanya pergi ke tempat yang sama",
+      "hints": [
+        "Ini level sebelumnya yang dibalik. Kerjakan asumsinya.",
+        "Pakai f_sub pada h dan ia menjadi f u - f v = 0. Terapkan eq_of_vsub_eq_zero pada h dan ia menjadi f u = f v.",
+        "rw [f_sub] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.10": {
+      "name": "Jika hanya vektor nol yang ke nol",
+      "teaches": "Jika kernel hanya berisi vektor nol, f mengirim vektor berbeda ke tempat berbeda",
+      "hints": [
+        "Ini salah satu fakta yang paling sering dipakai dalam aljabar linear. Asumsi hk berkata \"satu-satunya yang dikirim f ke vektor nol adalah vektor nol\". Maka dua vektor yang pergi ke tempat yang sama adalah vektor yang sama. Kamu tidak perlu membandingkan nilai fungsi satu per satu. Cukup lihat kernelnya.",
+        "Terapkan kartu f_sub_eq_zero dari level 8 pada h dan h menjadi f (u - v) = 0. Terapkan hk pada h dan jadilah u - v = 0, terapkan eq_of_vsub_eq_zero dan jadilah u = v.",
+        "apply f_sub_eq_zero at h, apply hk at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.11": {
+      "name": "Latihan: Dari belakang",
+      "teaches": "Sebaliknya: jika f mengirim vektor berbeda ke tempat berbeda, kernel hanya berisi vektor nol",
+      "hints": [
+        "0 di kanan pada f w = 0 bisa dibaca sebagai f 0, sebab f mengirim vektor nol ke vektor nol.",
+        "Pakai f_zero terbalik untuk mengubah h menjadi f w = f 0, terapkan hi pada h, dan ia menjadi w = 0.",
+        "rw [← f_zero] at h, apply hi at h, exact h"
+      ]
+    },
+    "linmap.12": {
+      "name": "Pemetaan kedua, g",
+      "teaches": "Pemetaan linear kedua g. Bukti untuk f berlaku juga dengan huruf yang diganti",
+      "hints": [
+        "Satu pemetaan linear lagi datang. g menaati dua aturan yang sama (g_add, g_smul). Yang sudah dibuktikan tentang f bisa dibuktikan tentang g dengan cara yang sama.",
+        "Sama seperti level 2. Setelah apply eq_zero_of_vadd_self, pakai g_add terbalik dan susutkan dengan vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← g_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.13": {
+      "name": "Satu pemetaan setelah yang lain",
+      "teaches": "Komposisi: kirim dengan f, lalu dengan g. Ia juga mengirim jumlah ke jumlah",
+      "hints": [
+        "g (f v) adalah v yang dikirim f, lalu hasilnya dikirim lagi oleh g. Dua pemetaan linear berturut-turut membentuk pemetaan linear. Kerjakan dari dalam ke luar.",
+        "Bagi bagian dalam menjadi f u + f v dengan f_add sehingga jadi g (f u + f v), lalu g_add membagi bagian luar.",
+        "rw [f_add], rw [g_add], rfl"
+      ]
+    },
+    "linmap.14": {
+      "name": "Latihan: Tetap nol setelah yang kedua",
+      "teaches": "Kernel f ada di dalam kernel komposisi",
+      "hints": [
+        "Vektor yang dikirim f ke vektor nol tetap vektor nol setelah g.",
+        "Ubah f v menjadi 0 dengan h, lalu pakai g_zero.",
+        "rw [h], rw [g_zero], rfl"
+      ]
+    },
+    "linmap.15": {
+      "name": "Vektor yang hanya diregangkan",
+      "teaches": "Vektor eigen: vektor yang arahnya dibiarkan f dan hanya diregangkan a kali",
+      "hints": [
+        "Vektor v dengan f v = a * v disebut vektor eigen dari f, dan a nilai eigennya. Artinya f tidak menyentuh arah v dan hanya membuatnya a kali lebih panjang. Tunjukkan bahwa jumlah dua vektor yang diregangkan dengan faktor yang sama juga diregangkan dengan faktor itu.",
+        "Bagi dengan f_add, lalu buat a * u + a * v dengan h1 dan h2. Buka ruas kanan dengan smul_add dan kedua ruas sama.",
+        "rw [f_add], rw [h1], rw [h2], rw [smul_add], rfl"
+      ]
+    },
+    "linmap.16": {
+      "name": "Latihan: Dikirim dua kali",
+      "teaches": "Menerapkan f dua kali pada vektor eigen meregangkannya a * a kali",
+      "hints": [
+        "Terapkan f dua kali pada vektor yang diregangkan a kali, dan ia diregangkan a * a kali.",
+        "Ubah f v di dalam menjadi a * v dengan h sehingga jadi f (a * v). Buat a * f v dengan f_smul, lalu pakai h lagi untuk mendapat a * (a * v). Buka ruas kanan dengan mul_smul dan keduanya cocok.",
+        "rw [h], rw [f_smul], rw [h], rw [mul_smul], rfl"
+      ]
+    },
+    "linmap.17": {
+      "name": "Dua faktor untuk satu vektor",
+      "teaches": "Jika satu vektor diregangkan a kali dan juga b kali",
+      "hints": [
+        "Misalkan f meregangkan vektor yang sama a kali dan juga b kali. Maka a * v dan b * v adalah vektor yang sama, jadi selisihnya (a - b) * v adalah vektor nol.",
+        "Buka menjadi a * v - b * v = 0 dengan sub_smul. Pakai h1 terbalik untuk mengubah a * v menjadi f v dan h2 terbalik untuk mengubah b * v menjadi f v, dan vsub_self menutupnya.",
+        "rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.18": {
+      "name": "Pemetaan yang hasilnya sama jika dilakukan dua kali",
+      "teaches": "Proyeksi: pemetaan yang hasilnya sama dilakukan dua kali maupun sekali",
+      "hints": [
+        "Bayangan dari bayangan adalah bayangan yang sama. Pemetaan dengan f (f w) = f w disebut proyeksi. Asumsi hp mengatakan itu. Pada proyeksi, vektor dikurangi bayangannya sendiri, v - f v, ada di kernel.",
+        "Bagi menjadi f v - f (f v) dengan f_sub, ubah f (f v) menjadi f v dengan hp, dan vsub_self menutupnya.",
+        "rw [f_sub], rw [hp], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.19": {
+      "name": "Bos: Pemetaan yang lenyap jika dilakukan dua kali",
+      "teaches": "Jika f dilakukan dua kali menghasilkan vektor nol, \"tambah f\" bisa dibatalkan dengan \"kurang f\"",
+      "hints": [
+        "Asumsi hn berkata bahwa menerapkan f dua kali mengubah apa pun menjadi vektor nol. Misalkan f seperti itu memindahkan vektor v ke v + f v. Ambil f dari vektor yang sudah dipindah, dan kamu kembali ke v. Ini sama dengan (1 + x)(1 - x) = 1 - x * x pada bilangan.",
+        "Bagi f (v + f v) menjadi f v + f (f v) dengan f_add, lalu sisakan hanya f v dengan hn dan vadd_zero. Buka sisanya, v + f v - f v = v, dengan vsub_def, kumpulkan f v + -f v dengan vadd_assoc, lalu hilangkan dengan vadd_neg dan vadd_zero.",
+        "rw [f_add], rw [hn], rw [vadd_zero], rw [vsub_def], rw [vadd_assoc], rw [vadd_neg], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.c1": {
+      "name": "Tantangan: Kembali ke tempat jika dilakukan dua kali",
+      "teaches": "Pada pemetaan yang kembali ke awal jika dilakukan dua kali, v + f v tidak bergerak",
+      "hints": [
+        "Ada pemetaan yang kembali ke awal jika dilakukan dua kali, seperti pencerminan pada cermin (hi). f seperti itu membiarkan v + f v di tempatnya.",
+        "Bagi menjadi f v + f (f v) dengan f_add dan ubah f (f v) menjadi v dengan hi sehingga jadi f v + v. Balik dengan vadd_comm.",
+        "rw [f_add], rw [hi], rw [vadd_comm], rfl"
+      ]
+    },
+    "linmap.c2": {
+      "name": "Tantangan: Dua pemetaan yang bisa ditukar",
+      "teaches": "Jika f dan g bisa ditukar, g mengirim vektor eigen f ke vektor eigen",
+      "hints": [
+        "Asumsi hc berkata bahwa f dan g memberi hasil yang sama dalam urutan mana pun. Jika f meregangkan v a kali, maka f juga meregangkan g v a kali.",
+        "Ubah f (g v) menjadi g (f v) dengan hc, dan f v menjadi a * v dengan h. g_smul mengeluarkan a.",
+        "rw [hc], rw [h], rw [g_smul], rfl"
+      ]
+    },
+    "linmap.c3": {
+      "name": "Tantangan: Jika ada pemetaan yang membatalkan f",
+      "teaches": "Jika ada pemetaan yang membatalkan f, f mengirim vektor berbeda ke tempat berbeda",
+      "hints": [
+        "Asumsi hl berkata bahwa g mengembalikan apa yang dikirim f ke tempatnya. Maka dua vektor yang dikirim f ke tempat yang sama adalah vektor yang sama. Keluarkan hl untuk u.",
+        "Keluarkan g (f u) = u dengan have h2 := hl u. Ubah f u menjadi f v dengan h sehingga jadi g (f v) = u, susutkan ruas kiri menjadi v dengan hl, dan h2 menjadi v = u. Ubah v pada tujuan menjadi u dengan h2 dan selesai.",
+        "have h2 := hl u, rw [h] at h2, rw [hl] at h2, rw [h2], rfl"
+      ]
+    },
+    "linmap.c4": {
+      "name": "Tantangan: Dengan faktor berbeda, hanya vektor nol yang diregangkan oleh keduanya",
+      "teaches": "Nilai eigen berbeda, vektor eigen berbeda, saat selisihnya bisa \"dibagi\"",
+      "hints": [
+        "Jika f meregangkan suatu vektor a kali dan juga b kali, maka (a - b) * v = 0 (level 17). Untuk berkata v = 0 dari situ kamu harus membagi dengan a - b, padahal di gelanggang tidak bisa membagi. Karena itu asumsi hc memberi pasangan c yang dikalikan dengan a - b hasilnya 1. v adalah 1 * v, dan 1 adalah c * (a - b).",
+        "Pakai one_smul v terbalik agar tujuannya menjadi 1 * v = 0, lalu pakai hc terbalik untuk mengubahnya menjadi c * (a - b) * v. Buka menjadi c * ((a - b) * v) dengan mul_smul dan bagi bagian dalamnya menjadi a * v - b * v dengan sub_smul. Pakai h1 dan h2 terbalik untuk mengubah keduanya menjadi f v, dan vsub_self serta smul_zero menutupnya.",
+        "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
+      ]
+    },
+    "deriv.1": {
+      "name": "Menurunkan jumlah",
+      "teaches": "Simbol baru D (turunan) dan kartu aturan D_add: turunan dari jumlah adalah jumlah dari turunan",
+      "hints": [
+        "Kamu sampai di pohon baru. Di sini huruf-huruf gelanggang dibaca sebagai fungsi dari x. p, q, dan r adalah fungsi, sedangkan 0 dan 1 adalah fungsi yang selalu bernilai itu (fungsi konstan). Kartu penjumlahan dan perkalian sama dengan yang ada di gelanggang. Yang baru hanya D. D p adalah turunan dari p: seberapa cepat p berubah. Limit tidak dipakai. Kamu menghitung hanya dengan aturan yang dipatuhi D. Aturan pertama adalah D_add: menurunkan jumlah sama dengan menurunkan tiap bagian lalu menjumlahkannya.",
+        "p + q + r adalah (p + q) + r. Pakai D_add sekali dan kamu mendapat D (p + q) + D r. Pakai sekali lagi dan D (p + q) juga terpisah.",
+        "rw [D_add], rw [D_add], rfl"
+      ]
+    },
+    "deriv.2": {
+      "name": "Turunan dari 0",
+      "teaches": "Turunan dari fungsi yang selalu bernilai 0 adalah 0. Tukar \"apakah ini 0?\" dengan \"apakah ini tetap sama kalau ditambahkan ke dirinya sendiri?\"",
+      "hints": [
+        "Fungsi yang selalu bernilai 0 tidak pernah berubah, jadi turunannya 0. Ini bukan aturan. Ini teorema yang mengikuti dari D_add. Ingat kartu eq_zero_of_add_self yang menunjukkan a * 0 = 0 di dunia gelanggang.",
+        "Taruh eq_zero_of_add_self di apply dan tujuan menjadi D 0 + D 0 = D 0. Pakai D_add terbalik untuk melipatnya menjadi D (0 + 0), lalu sederhanakan dengan add_zero.",
+        "apply eq_zero_of_add_self, rw [← D_add], rw [add_zero], rfl"
+      ]
+    },
+    "deriv.3": {
+      "name": "Turunan dari lawan",
+      "teaches": "Turunan dari fungsi yang tandanya dibalik adalah turunan yang tandanya dibalik",
+      "hints": [
+        "Untuk menunjukkan bahwa sesuatu adalah lawan, tunjukkan bahwa jumlahnya 0. Kartu gelanggang eq_neg_of_add_eq_zero melakukannya.",
+        "Taruh eq_neg_of_add_eq_zero di apply dan tujuan menjadi D p + D (-p) = 0. Pakai D_add terbalik untuk melipatnya menjadi D (p + -p), lalu selesaikan dengan add_neg dan D_zero yang baru kamu buat.",
+        "apply eq_neg_of_add_eq_zero, rw [← D_add], rw [add_neg], rw [D_zero], rfl"
+      ]
+    },
+    "deriv.4": {
+      "name": "Menurunkan selisih",
+      "teaches": "Turunan dari selisih adalah selisih dari turunan",
+      "hints": [
+        "Buka pengurangannya, kerjakan, lalu lipat kembali. p - q adalah tulisan singkat dari p + -q (sub_def).",
+        "Dapatkan D (p + -q) dengan sub_def dan pisahkan dengan D_add. Setelah D_neg mengubah D (-q) menjadi -D q, pakai sub_def terbalik untuk melipatnya menjadi pengurangan.",
+        "rw [sub_def], rw [D_add], rw [D_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "deriv.5": {
+      "name": "Turunan dari x²",
+      "teaches": "Fungsi X dan aturan perkalian D_mul: turunan yang pertama kali yang kedua, ditambah yang pertama kali turunan yang kedua",
+      "hints": [
+        "X adalah fungsi yang mengembalikan x. Turunan dari X adalah 1 (D_X). Dan inilah aturan turunan yang paling penting, aturan perkalian D_mul: D (p * q) = D p * q + p * D q. Untuk menurunkan hasil kali, turunkan satu faktor setiap kali lalu jumlahkan. Pakai keduanya untuk menunjukkan bahwa turunan dari x² adalah 2x. 2x ditulis X + X.",
+        "Dapatkan D X * X + X * D X dengan D_mul, lalu ubah D X menjadi 1 dengan D_X. Hilangkan angka 1 dengan one_mul dan mul_one dan tersisa X + X.",
+        "rw [D_mul], rw [D_X], rw [one_mul], rw [mul_one], rfl"
+      ]
+    },
+    "deriv.6": {
+      "name": "Latihan: Turunan dari x² + x",
+      "teaches": "Turunkan polinomial dengan kartu yang sudah kamu buat",
+      "hints": [
+        "Turunan dari x² + x adalah 2x + 1. Pakai kartu D_X_sq yang baru kamu buat.",
+        "Pisahkan dengan D_add, lalu ubah tiap bagian dengan D_X_sq dan D_X.",
+        "rw [D_add], rw [D_X_sq], rw [D_X], rfl"
+      ]
+    },
+    "deriv.7": {
+      "name": "Turunan dari 1",
+      "teaches": "Turunan dari fungsi yang selalu bernilai 1 juga 0. Kali ini asalnya dari aturan perkalian",
+      "hints": [
+        "Fungsi yang selalu bernilai 1 juga tidak pernah berubah, jadi turunannya seharusnya 0. Tetapi itu tidak ada di kartu aturan mana pun. Angka 1 milik perkalian, jadi harus didapat dari aturan perkalian. Kuncinya adalah 1 = 1 * 1. Turunkan 1 * 1 dengan aturan perkalian dan D 1 muncul dua kali.",
+        "Taruh eq_zero_of_add_self di apply dan tujuannya D 1 + D 1 = D 1. Pakai mul_one terbalik untuk mengubah hanya angka 1 yang ketiga menjadi 1 * 1 (nth_rw 3), buka dengan D_mul dan ruas kanan menjadi D 1 * 1 + 1 * D 1. Hilangkan angka 1 dengan mul_one dan one_mul dan kedua ruas sama.",
+        "apply eq_zero_of_add_self, nth_rw 3 [← mul_one 1], rw [D_mul], rw [mul_one], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.8": {
+      "name": "Latihan: Konstanta kali fungsi",
+      "teaches": "Fungsi yang turunannya 0 (konstanta) keluar dari turunan",
+      "hints": [
+        "Fungsi yang turunannya 0 disebut konstanta. Hipotesis h mengatakan bahwa c adalah konstanta. Saat menurunkan konstanta kali fungsi, konstantanya tetap di luar.",
+        "Dapatkan D c * p + c * D p dengan D_mul, lalu ubah D c menjadi 0 dengan h. Hilangkan bagian depan dengan zero_mul dan zero_add.",
+        "rw [D_mul], rw [h], rw [zero_mul], rw [zero_add], rfl"
+      ]
+    },
+    "deriv.9": {
+      "name": "Turunan dari dua kali",
+      "teaches": "1 + 1 juga konstanta. Turunan dari dua kali sebuah fungsi adalah dua kali turunannya",
+      "hints": [
+        "1 + 1 adalah fungsi yang selalu bernilai 2. Turunan dari 1 adalah 0, jadi turunan dari 1 + 1 juga 0.",
+        "Buka dengan D_mul dan kamu mendapat D (1 + 1) * p + (1 + 1) * D p. Ubah D (1 + 1) menjadi 0 + 0 dengan D_add dan D_one, sederhanakan dengan add_zero, lalu hilangkan bagian depan dengan zero_mul dan zero_add.",
+        "rw [D_mul], rw [D_add], rw [D_one], rw [add_zero], rw [zero_mul], rw [zero_add], rfl"
+      ]
+    },
+    "deriv.10": {
+      "name": "Turunan dari kuadrat",
+      "teaches": "Turunan dari p² adalah 2 · p · p'. Pandangan pertama pada aturan rantai",
+      "hints": [
+        "Turunan dari x² tadi 2x. Bagaimana kalau fungsi p apa saja menggantikan X? Hasilnya bukan 2p. 2p dikalikan sekali lagi dengan turunan p. Turunan dari fungsi di dalamnya ikut serta. Ini pandangan pertama pada aturan rantai.",
+        "Dapatkan D p * p + p * D p dengan D_mul. Balik bagian depan menjadi p * D p dengan mul_comm (D p) p dan hal yang sama muncul dua kali. Pisahkan ruas kanan menjadi 1 * (p * D p) + 1 * (p * D p) dengan add_mul, hilangkan angka 1 dengan one_mul, dan kedua ruas sama.",
+        "rw [D_mul], rw [mul_comm (D p) p], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.11": {
+      "name": "Latihan: x kali fungsi",
+      "teaches": "Turunan dari x kali sebuah fungsi",
+      "hints": [
+        "Turunkan x · p. Dengan aturan perkalian, X diturunkan dan menjadi 1.",
+        "Dapatkan D X * p + X * D p dengan D_mul, lalu sederhanakan bagian depan menjadi p dengan D_X dan one_mul.",
+        "rw [D_mul], rw [D_X], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.12": {
+      "name": "Turunkan lalu kalikan, kalikan lalu turunkan",
+      "teaches": "\"Kalikan dengan x lalu turunkan\" dan \"turunkan lalu kalikan dengan x\" berbeda. Selisihnya selalu fungsi yang semula",
+      "hints": [
+        "Mengalikan fungsi dengan x lalu menurunkannya tidak sama dengan menurunkannya lalu mengalikan dengan x. Urutannya mengubah hasil. Yang mengejutkan, selisih keduanya selalu fungsi p yang semula. Inilah persamaan yang dipakai mekanika kuantum untuk mengatakan bahwa posisi dan momentum tidak bisa ditukar urutannya.",
+        "Ubah D (X * p) menjadi p + X * D p dengan D_X_mul yang baru kamu buat dan kamu punya p + X * D p - X * D p. Kartu gelanggang add_sub_cancel menghilangkan yang ditambah lalu dikurangi.",
+        "rw [D_X_mul], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "deriv.13": {
+      "name": "Hasil kali tiga",
+      "teaches": "Turunan dari hasil kali tiga: turunkan satu per satu",
+      "hints": [
+        "Hasil kali tiga mengikuti aturan yang sama. Turunkan satu faktor setiap kali dan jumlahkan ketiga hasilnya.",
+        "p * q * r adalah (p * q) * r. Pakai D_mul dua kali dan kamu mendapat (D p * q + p * D q) * r + p * q * D r, lalu pisahkan bagian depan dengan add_mul.",
+        "rw [D_mul], rw [D_mul], rw [add_mul], rfl"
+      ]
+    },
+    "deriv.14": {
+      "name": "Turunan dari x³",
+      "teaches": "Turunan dari x³ adalah 3x². Pangkatnya turun ke depan",
+      "hints": [
+        "Turunan dari x³ adalah 3x². Baca x³ sebagai x² · x dan aturan perkalian membawa kembali turunan dari x². Bentangkan kedua ruas menjadi X * X yang dijumlahkan tiga kali dan keduanya cocok.",
+        "Pakai D_mul, D_X_sq, D_X, dan mul_one berurutan dan ruas kiri menjadi (X + X) * X + X * X. Pakai add_mul sekali dan ruas kiri terbentang menjadi X * X + X * X + X * X. Pakai dua kali lagi dan ruas kanan terpisah menjadi 1 * (X * X) yang dijumlahkan tiga kali. Hilangkan angka 1 dengan one_mul dan bentuknya sama.",
+        "rw [D_mul], rw [D_X_sq], rw [D_X], rw [mul_one], rw [add_mul], rw [add_mul], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.15": {
+      "name": "Dua fungsi yang hasil kalinya 1",
+      "teaches": "Baca aturan perkalian secara terbalik. Kalau hasil kali konstan, jumlah turunan bergantian adalah 0",
+      "hints": [
+        "Gelanggang tidak punya pembagian, jadi 1/p tidak bisa ditulis. Sebagai gantinya, sebuah hipotesis memberi q yang hasil kalinya dengan p adalah 1. Ruas kiri tujuan persis seperti ruas kanan aturan perkalian. Baca aturannya secara terbalik.",
+        "Pakai D_mul terbalik dan ruas kiri terlipat menjadi D (p * q). Ubah p * q menjadi 1 dengan h dan selesaikan dengan D_one.",
+        "rw [← D_mul], rw [h], rw [D_one], rfl"
+      ]
+    },
+    "deriv.16": {
+      "name": "Latihan: Turunan dari kebalikan",
+      "teaches": "Taruh kartu yang baru kamu buat pada tujuan",
+      "hints": [
+        "Ini fakta yang sama, ditulis dengan lawan. Itulah sebabnya turunan dari 1/p punya tanda minus.",
+        "Taruh eq_neg_of_add_eq_zero di apply dan tujuannya p * D q + D p * q = 0. Balik urutannya dengan add_comm dan bentuknya seperti D_of_inv, jadi taruh kartu itu di apply dan tutup p * q = 1 yang tersisa dengan h.",
+        "apply eq_neg_of_add_eq_zero, rw [add_comm], apply D_of_inv, exact h"
+      ]
+    },
+    "deriv.17": {
+      "name": "Bos: Hasil kali diturunkan dua kali",
+      "teaches": "Turunkan hasil kali dua kali dan suku tengahnya muncul dua kali. Bentuknya sama dengan (a + b)² = a² + 2ab + b²",
+      "hints": [
+        "Turunkan hasil kali dua kali. Satu turunan memberi dua suku, dan menurunkan masing-masing lagi dengan aturan perkalian memberi empat. Di antaranya D p * D q muncul dua kali, dengan alasan yang sama seperti ab muncul dua kali saat (a + b)² dijabarkan. Ini disebut aturan Leibniz.",
+        "Pakai D_mul, D_add, D_mul, dan D_mul berurutan dan ruas kiri menjadi D (D p) * q + D p * D q + (D p * D q + p * D (D q)). Di kanan, bentangkan (1 + 1) * (D p * D q) menjadi D p * D q yang dijumlahkan dua kali dengan add_mul dan one_mul. Yang tersisa hanya tanda kurung. Pakai add_assoc tiga kali dan tanda kurung di kedua ruas berkumpul di belakang.",
+        "rw [D_mul], rw [D_add], rw [D_mul], rw [D_mul], rw [add_mul], rw [one_mul], rw [add_assoc], rw [add_assoc], rw [add_assoc], rfl"
+      ]
+    },
+    "deriv.c1": {
+      "name": "Tantangan: Hasil kali konstanta",
+      "teaches": "Hasil kali konstanta adalah konstanta",
+      "hints": [
+        "Kalikan dua fungsi yang turunannya 0 dan turunannya tetap 0.",
+        "Buka dengan D_mul dan ubah turunannya menjadi 0 dengan h1 dan h2. Rapikan dengan zero_mul, mul_zero, dan add_zero.",
+        "rw [D_mul], rw [h1], rw [h2], rw [zero_mul], rw [mul_zero], rw [add_zero], rfl"
+      ]
+    },
+    "deriv.c2": {
+      "name": "Tantangan: Integral parsial",
+      "teaches": "Cari fungsi yang turunannya p · q'. Rumus integral parsial",
+      "hints": [
+        "Mengintegralkan adalah menurunkan secara terbalik. Kamu mencari fungsi yang turunannya p * D q. Kalau kamu tahu integral r dari D p * q (hipotesis h), jawabannya p * q - r. Cara ini disebut integral parsial.",
+        "Buka dengan D_sub dan D_mul dan kamu mendapat D p * q + p * D q - D r. Ubah D r menjadi D p * q dengan h, balik jumlah di depan dengan add_comm, dan add_sub_cancel menutupnya.",
+        "rw [D_sub], rw [D_mul], rw [h], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "deriv.c3": {
+      "name": "Tantangan: Fungsi yang kuadratnya x",
+      "teaches": "Turunan dari √x. Turunan bisa diketahui tanpa tahu rumusnya",
+      "hints": [
+        "Misalkan kuadrat dari fungsi p adalah x. Itu √x. Tanpa tahu seperti apa p, kamu bisa mengatakan turunannya: 2 · p · p' = 1, yaitu p' = 1/(2√x). Pikirkan di mana kamu pernah melihat ruas kiri tujuan.",
+        "Ruas kiri adalah ruas kanan D_sq. Pakai D_sq terbalik untuk mendapat D (p * p), ubah p * p menjadi X dengan h, lalu selesaikan dengan D_X.",
+        "rw [← D_sq], rw [h], rw [D_X], rfl"
+      ]
+    },
+    "deriv.c4": {
+      "name": "Tantangan: Turunan dari pangkat tiga",
+      "teaches": "Turunan dari p³ adalah 3 · p² · p'",
+      "hints": [
+        "Turunkan p³ dan kamu mendapat 3p² kali turunan p. Baca p³ sebagai p² · p dan pakai aturan perkalian dan D_sq. Setelah itu tinggal mencocokkan urutan dan tanda kurung perkalian. Pisahkan 1 + 1 + 1 di kanan menjadi (1 + 1) dan 1 supaya lebih mudah dibandingkan dengan kiri.",
+        "Ubah ruas kiri menjadi (1 + 1) * (p * D p) * p + p * p * D p dengan D_mul dan D_sq. Pisahkan ruas kanan menjadi (1 + 1) * (p * p * D p) + 1 * (p * p * D p) dengan add_mul dan hilangkan angka 1 dengan one_mul. Pakai mul_assoc dua kali, cocokkan urutan dengan mul_comm (D p) p, lalu pakai mul_assoc terbalik pada p * (p * D p) untuk mencocokkan tanda kurung.",
+        "rw [D_mul], rw [D_sq], rw [add_mul (1 + 1) 1 (p * p * D p)], rw [one_mul], rw [mul_assoc], rw [mul_assoc], rw [mul_comm (D p) p], rw [← mul_assoc p p (D p)], rfl"
+      ]
+    },
+    "wave.1": {
+      "name": "Sinus dan kosinus",
+      "teaches": "Fungsi baru sin dan cos dan kartu aturan D_sin dan D_cos: turunan sinus adalah kosinus, turunan kosinus adalah minus sinus",
+      "hints": [
+        "Dua fungsi baru datang. sin dan cos naik turun seperti gelombang. Untuk titik yang berputar pada lingkaran, sin adalah tingginya dan cos adalah posisi mendatarnya. Di sini kamu hanya tahu dua aturan, bukan bentuknya. Turunan dari sin adalah cos (D_sin), dan turunan dari cos adalah -sin (D_cos).",
+        "Pisahkan dengan D_add dan ubah dengan D_sin dan D_cos sehingga menjadi cos + -sin. Pakai sub_def terbalik untuk melipatnya menjadi pengurangan.",
+        "rw [D_add], rw [D_sin], rw [D_cos], rw [← sub_def], rfl"
+      ]
+    },
+    "wave.2": {
+      "name": "Sinus diturunkan dua kali",
+      "teaches": "Turunkan sinus dua kali dan ia kembali dengan hanya tandanya yang berubah",
+      "hints": [
+        "Turunkan sin dua kali dan kamu mendapat -sin. Kembali dengan hanya tanda yang berubah setelah dua turunan adalah persamaan dari benda yang bergetar: pegas, bandul, bunyi.",
+        "Ubah bagian dalam menjadi cos dengan D_sin, lalu turunkan sekali lagi dengan D_cos.",
+        "rw [D_sin], rw [D_cos], rfl"
+      ]
+    },
+    "wave.3": {
+      "name": "Latihan: Kosinus diturunkan dua kali",
+      "teaches": "Hal yang sama berlaku untuk kosinus",
+      "hints": [
+        "cos yang diturunkan dua kali juga -cos. Kali ini turunan dari lawan ada di tengah.",
+        "Dapatkan D (-sin) dengan D_cos, ubah menjadi -D sin dengan D_neg dari dunia turunan, lalu pakai D_sin.",
+        "rw [D_cos], rw [D_neg], rw [D_sin], rfl"
+      ]
+    },
+    "wave.4": {
+      "name": "Sinus kali kosinus",
+      "teaches": "Pakai aturan perkalian pada fungsi trigonometri",
+      "hints": [
+        "Turunkan sin · cos. Aturan perkalian memberi cos² - sin².",
+        "Dapatkan cos * cos + sin * -sin dengan D_mul, D_sin, dan D_cos. Tarik tandanya keluar dengan kartu gelanggang mul_neg, lalu pakai sub_def terbalik untuk melipatnya menjadi pengurangan.",
+        "rw [D_mul], rw [D_sin], rw [D_cos], rw [mul_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "wave.5": {
+      "name": "Kuadrat sinus",
+      "teaches": "Pakai kartu kuadrat D_sq",
+      "hints": [
+        "Ini turunan dari sin². D_sq yang dibuat di dunia turunan adalah kartu untuk ini.",
+        "Dapatkan (1 + 1) * (sin * D sin) dengan D_sq, lalu ubah dengan D_sin.",
+        "rw [D_sq], rw [D_sin], rfl"
+      ]
+    },
+    "wave.6": {
+      "name": "Latihan: Kuadrat kosinus",
+      "teaches": "Tarik tandanya keluar",
+      "hints": [
+        "Turunan dari cos² punya tanda minus.",
+        "Dapatkan (1 + 1) * (cos * -sin) dengan D_sq dan D_cos, lalu pakai mul_neg dua kali untuk menarik tandanya sampai ke luar.",
+        "rw [D_sq], rw [D_cos], rw [mul_neg], rw [mul_neg], rfl"
+      ]
+    },
+    "wave.7": {
+      "name": "sin² + cos² tidak berubah",
+      "teaches": "Turunan dari sin² + cos² adalah 0. Titik yang berputar pada lingkaran tetap berjarak sama dari pusat",
+      "hints": [
+        "Mungkin kamu pernah mendengar persamaan sin² + cos² = 1. Persamaan itu mengatakan bahwa titik yang berputar pada lingkaran selalu berjarak sama dari pusat. Di sini kamu tidak bisa mengatakan nilainya 1, tetapi kamu bisa membuktikan bahwa nilainya tidak berubah: turunannya 0.",
+        "Pisahkan dengan D_add dan ubah dengan D_sin_sq dan D_cos_sq sehingga menjadi (1 + 1) * (sin * cos) + -((1 + 1) * (cos * sin)). Cocokkan urutan dengan mul_comm cos sin dan add_neg menutupnya.",
+        "rw [D_add], rw [D_sin_sq], rw [D_cos_sq], rw [mul_comm cos sin], rw [add_neg], rfl"
+      ]
+    },
+    "wave.8": {
+      "name": "Fungsi eksponen",
+      "teaches": "Fungsi baru exp dan kartu aturan D_exp: fungsi yang merupakan turunannya sendiri",
+      "hints": [
+        "exp adalah fungsi eksponen eˣ. Aturannya hanya satu: turunannya adalah dirinya sendiri (D_exp). Makin besar nilainya, makin cepat ia tumbuh, seperti bunga majemuk atau jumlah bakteri. Turunkan kuadrat exp dan kamu mendapat dua kali kuadratnya.",
+        "Dapatkan (1 + 1) * (exp * D exp) dengan D_sq, lalu ubah dengan D_exp.",
+        "rw [D_sq], rw [D_exp], rfl"
+      ]
+    },
+    "wave.9": {
+      "name": "x kali eksponen",
+      "teaches": "Aturan perkalian dan D_exp",
+      "hints": [
+        "Turunan dari x · eˣ adalah (1 + x) · eˣ.",
+        "Dapatkan 1 * exp + X * exp dengan D_mul, D_X, dan D_exp. Pisahkan ruas kanan dengan add_mul dan ekspresinya sama.",
+        "rw [D_mul], rw [D_X], rw [D_exp], rw [add_mul], rfl"
+      ]
+    },
+    "wave.10": {
+      "name": "Latihan: Eksponen kali sinus",
+      "teaches": "Pakai tiga aturan bersama",
+      "hints": [
+        "eˣ · sin x adalah fungsi yang getarannya makin besar.",
+        "Dapatkan exp * sin + exp * cos dengan D_mul, D_exp, dan D_sin. Pisahkan ruas kanan dengan mul_add dan ekspresinya sama.",
+        "rw [D_mul], rw [D_exp], rw [D_sin], rw [mul_add], rfl"
+      ]
+    },
+    "wave.11": {
+      "name": "Fungsi yang merupakan turunannya sendiri",
+      "teaches": "Persamaan diferensial D p = p. Jumlah dua solusi adalah solusi",
+      "hints": [
+        "Mulai dari sini, hipotesis hanya mengatakan apa yang dilakukan turunan, bukan seperti apa fungsinya. Persamaan seperti itu disebut persamaan diferensial. D p = p mengatakan \"turunannya adalah fungsi itu sendiri\", dan exp adalah salah satu solusinya. Tunjukkan bahwa jumlah dua solusi juga solusi.",
+        "Pisahkan dengan D_add dan ubah dengan h1 dan h2.",
+        "rw [D_add], rw [h1], rw [h2], rfl"
+      ]
+    },
+    "wave.12": {
+      "name": "Latihan: Konstanta kali solusi",
+      "teaches": "Konstanta kali solusi adalah solusi",
+      "hints": [
+        "Solusi kali konstanta juga solusi. Jadi D p = p bukan punya satu solusi melainkan sangat banyak, berbentuk c · eˣ.",
+        "Buka dengan D_mul dan ubah D c menjadi 0 dengan hc. Hilangkan bagian depan dengan zero_mul dan zero_add, lalu ubah D p menjadi p dengan h.",
+        "rw [D_mul], rw [hc], rw [zero_mul], rw [zero_add], rw [h], rfl"
+      ]
+    },
+    "wave.13": {
+      "name": "Fungsi yang tumbuh kali fungsi yang menyusut",
+      "teaches": "eˣ · e⁻ˣ konstan",
+      "hints": [
+        "p adalah fungsi yang merupakan turunannya sendiri (tumbuh seperti eˣ), dan q adalah fungsi yang turunannya adalah lawannya (menyusut seperti e⁻ˣ). Kalikan keduanya dan yang menyusut mengimbangi yang tumbuh, jadi hasil kalinya tidak berubah.",
+        "Buka dengan D_mul dan ubah dengan h1 dan h2 sehingga menjadi p * q + p * -q. Tarik tandanya keluar dengan mul_neg dan add_neg menutupnya.",
+        "rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [add_neg], rfl"
+      ]
+    },
+    "wave.14": {
+      "name": "Pasangan seperti sinus dan kosinus",
+      "teaches": "Untuk pasangan yang turunannya saling menjadi yang lain, jumlah kuadratnya tidak berubah",
+      "hints": [
+        "Di level 7 kamu menunjukkan bahwa sin² + cos² tidak berubah. Yang diperlukan hanya \"turunan sin adalah cos, turunan cos adalah -sin\". Jadi untuk pasangan apa pun dengan hubungan yang sama, jumlah kuadratnya tidak berubah. Untuk pegas, ini berarti energinya kekal.",
+        "Pisahkan dengan D_add dan pakai D_sq dua kali. Ubah turunannya dengan h1 dan h2 sehingga menjadi (1 + 1) * (p * q) + (1 + 1) * (q * -p). Tarik tandanya keluar dengan mul_neg dua kali, cocokkan urutan dengan mul_comm q p, dan add_neg menutupnya.",
+        "rw [D_add], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_neg], rw [mul_neg], rw [mul_comm q p], rw [add_neg], rfl"
+      ]
+    },
+    "wave.15": {
+      "name": "Latihan: Fungsi yang menyusut, diturunkan dua kali",
+      "teaches": "Pakai hipotesis dua kali",
+      "hints": [
+        "Fungsi yang turunannya adalah lawannya kembali menjadi dirinya sendiri setelah dua turunan.",
+        "Ubah bagian dalam menjadi -q dengan h dan dapatkan -D q dengan D_neg. Pakai h lagi untuk mendapat - -q, dan neg_neg menghilangkan tandanya.",
+        "rw [h], rw [D_neg], rw [h], rw [neg_neg], rfl"
+      ]
+    },
+    "wave.16": {
+      "name": "Persamaan getaran",
+      "teaches": "Fungsi yang turunan keduanya adalah lawannya. Jumlah dua fungsi seperti itu juga begitu",
+      "hints": [
+        "D (D p) = -p adalah persamaan getaran. sin dan cos adalah solusinya (level 2 dan 3). Jumlah dua solusi juga solusi. Itulah sebabnya dua gelombang yang bertumpuk tetap menjadi gelombang.",
+        "Pakai D_add dua kali untuk memisahkan menjadi D (D p) + D (D q) dan ubah dengan h1 dan h2. Bentangkan ruas kanan menjadi -p + -q dengan kartu gelanggang neg_add_distrib.",
+        "rw [D_add], rw [D_add], rw [h1], rw [h2], rw [neg_add_distrib], rfl"
+      ]
+    },
+    "wave.17": {
+      "name": "Bos: Yang dijaga dua gelombang",
+      "teaches": "Untuk dua solusi p, q dari persamaan getaran, p · q' - p' · q tidak berubah",
+      "hints": [
+        "Ini dua solusi dari persamaan getaran. Kamu tidak tahu seperti apa bentuknya. Meski begitu, besaran p * D q - D p * q tidak berubah. Kalau p adalah cos dan q adalah sin, besaran ini tepat cos² + sin². Namanya Wronskian, dan dipakai untuk mengetahui apakah dua solusi benar-benar berbeda.",
+        "Pisahkan dengan D_sub dan pakai D_mul dua kali sehingga menjadi D p * D q + p * D (D q) - (D (D p) * q + D p * D q). Ubah turunan kedua dengan h1 dan h2, tarik tandanya keluar dengan mul_neg dan neg_mul, dan kamu punya D p * D q + -(p * q) - (-(p * q) + D p * D q). Balik jumlah di depan dengan add_comm dan kamu mengurangkan sesuatu dari dirinya sendiri, jadi sub_self menutupnya.",
+        "rw [D_sub], rw [D_mul], rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [neg_mul], rw [add_comm], rw [sub_self], rfl"
+      ]
+    },
+    "wave.c1": {
+      "name": "Tantangan: x sin x + cos x",
+      "teaches": "Periksa integral dari x cos x",
+      "hints": [
+        "Turunkan x · sin x + cos x dan sin hilang, hanya tersisa x · cos x. Dibaca terbalik, kamu menemukan integral dari x · cos x.",
+        "Pisahkan dengan D_add dan ubah dengan D_X_mul, D_sin, dan D_cos sehingga menjadi sin + X * cos + -sin. Kirim -sin ke depan dengan add_comm dan kartu gelanggang neg_add_cancel_left menghilangkan sin.",
+        "rw [D_add], rw [D_X_mul], rw [D_sin], rw [D_cos], rw [add_comm], rw [neg_add_cancel_left], rfl"
+      ]
+    },
+    "wave.c2": {
+      "name": "Tantangan: Integral dari x eˣ",
+      "teaches": "Fungsi yang turunannya x · eˣ",
+      "hints": [
+        "Fungsi yang turunannya x · eˣ adalah x · eˣ - eˣ. Integral parsial menemukan jawaban ini. Di sini kamu memeriksanya dengan menurunkan.",
+        "Pisahkan dengan D_sub dan ubah dengan D_X_mul dan D_exp sehingga menjadi exp + X * exp - exp. Balik jumlah di depan dengan add_comm dan add_sub_cancel menutupnya.",
+        "rw [D_sub], rw [D_X_mul], rw [D_exp], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "wave.c3": {
+      "name": "Tantangan: Pasangan yang saling menjadi yang lain",
+      "teaches": "Untuk pasangan yang turunannya saling menjadi yang lain tanpa tanda, selisih kuadratnya tidak berubah",
+      "hints": [
+        "Pasangan ini tidak punya tanda minus. Turunan masing-masing adalah yang satunya. Fungsi hiperbolik cosh dan sinh adalah pasangan seperti itu. Sekarang yang tidak berubah adalah selisih kuadratnya, bukan jumlahnya.",
+        "Pisahkan dengan D_sub dan pakai D_sq dua kali. Ubah dengan h1 dan h2 sehingga menjadi (1 + 1) * (p * q) - (1 + 1) * (q * p). Cocokkan urutan dengan mul_comm q p dan sub_self menutupnya.",
+        "rw [D_sub], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_comm q p], rw [sub_self], rfl"
+      ]
+    },
+    "wave.c4": {
+      "name": "Tantangan: Kebalikan dari eksponen",
+      "teaches": "Fungsi yang hasil kalinya dengan eˣ adalah 1 punya lawannya sebagai turunan. Turunan dari e⁻ˣ",
+      "hints": [
+        "Ini fungsi q yang hasil kalinya dengan exp adalah 1. Itu e⁻ˣ. Tunjukkan bahwa turunannya -q. Kamu hanya tahu exp * q = 1. Beri hipotesis h ke D_of_inv dari dunia turunan dan kamu mendapat persamaan yang memuat D q. Supaya hanya D q yang tersisa, exp harus dihilangkan, dan karena tidak ada pembagian, exp dihilangkan dengan mengalikan dengan q.",
+        "Dapatkan D exp * q + exp * D q = 0 dengan have h2 := D_of_inv h. Sederhanakan menjadi 1 + exp * D q = 0 dengan D_exp dan h, terapkan eq_neg_of_add_eq_zero padanya dan h2 menjadi exp * D q = -1. Pakai one_mul terbalik untuk menulis D q di tujuan sebagai 1 * D q, dan pakai h terbalik untuk mengubah 1 menjadi exp * q. Dapatkan q * (exp * D q) dengan mul_comm exp q dan mul_assoc, lalu h2 mengubahnya menjadi q * -1, dan mul_neg dan mul_one menjadikannya -q.",
+        "have h2 := D_of_inv h, rw [D_exp] at h2, rw [h] at h2, apply eq_neg_of_add_eq_zero at h2, rw [← one_mul (D q)], rw [← h], rw [mul_comm exp q], rw [mul_assoc], rw [h2], rw [mul_neg], rw [mul_one], rfl"
+      ]
+    },
+    "chance.1": {
+      "name": "Dua kejadian yang tidak beririsan",
+      "teaches": "Kejadian dan peluang P. Kartu aturan P_add: jika dua kejadian tidak beririsan, peluangnya dijumlahkan",
+      "hints": [
+        "Kamu tiba di pohon baru. A dan B adalah kejadian, misalnya \"dadu menunjukkan bilangan genap\". A ∪ B adalah \"A atau B\", A ∩ B adalah \"A dan B\", dan ∅ adalah kejadian yang tidak mungkin terjadi. P A adalah peluang A terjadi, dan itu bilangan di gelanggang. Jadi kartu penjumlahan dan perkalian sama dengan yang dipakai di gelanggang. Aturan pertama adalah P_add: jika dua kejadian tidak bisa terjadi bersamaan (A ∩ B = ∅), peluang \"A atau B\" adalah jumlah kedua peluang.",
+        "Ruas kanan tujuan adalah P B + P A, urutannya terbalik. Ubah menjadi P A + P B dengan add_comm lalu taruh P_add di apply; tujuan yang tersisa adalah A ∩ B = ∅, tepat hipotesis h.",
+        "rw [add_comm], apply P_add, exact h"
+      ]
+    },
+    "chance.2": {
+      "name": "Latihan: Tiga kejadian",
+      "teaches": "Memakai P_add pada hipotesis mengubah hipotesis itu menjadi persamaan peluang",
+      "hints": [
+        "Di sini ada tiga kejadian yang sepasang-sepasang tidak beririsan. P_add juga bisa dipakai pada hipotesis. Jika dipakai pada hipotesis \"tidak beririsan\", hipotesis itu berubah menjadi \"peluang gabungan adalah jumlah peluang\".",
+        "Dengan apply, pakai P_add pada h2 dan h2 menjadi P (A ∪ B ∪ C) = P (A ∪ B) + P C. Tulis ulang tujuan dengan h2 dan lakukan hal yang sama dengan h1.",
+        "apply P_add at h2, rw [h2], apply P_add at h1, rw [h1], rfl"
+      ]
+    },
+    "chance.3": {
+      "name": "Terjadi atau tidak terjadi",
+      "teaches": "Komplemen Aᶜ dan kejadian pasti Ω. Peluang A ditambah peluang bukan A sama dengan 1",
+      "hints": [
+        "Aᶜ adalah kejadian \"A tidak terjadi\" (komplemen). Ω adalah kejadian yang pasti terjadi, dan peluangnya 1 (P_univ). A dan Aᶜ tidak terjadi bersamaan (inter_compl), dan salah satunya pasti terjadi (union_compl). Dengan tiga hal ini, tunjukkan bahwa peluang terjadi ditambah peluang tidak terjadi sama dengan 1. Jangan mulai dari tujuan: ambil fakta yang sudah diketahui sebagai hipotesis lalu olah.",
+        "Taruh inter_compl di have dan isi A; kamu mendapat h: A ∩ Aᶜ = ∅. Pakai P_add pada h dan h menjadi P (A ∪ Aᶜ) = P A + P Aᶜ. Dengan union_compl dan P_univ ruas kiri h menjadi 1, yaitu h: 1 = P A + P Aᶜ. Pakai h terbalik untuk menutup tujuan.",
+        "have h := inter_compl A, apply P_add at h, rw [union_compl] at h, rw [P_univ] at h, rw [← h], rfl"
+      ]
+    },
+    "chance.4": {
+      "name": "Peluang komplemen",
+      "teaches": "Peluang tidak terjadi adalah 1 dikurangi peluang terjadi",
+      "hints": [
+        "Peluang yang sulit dihitung langsung, seperti \"muncul 6 paling sedikit sekali\", dihitung lewat kebalikannya lalu dikurangkan dari 1. Inilah rumusnya. Cukup tulis ulang 1 dengan kartu yang baru kamu buat.",
+        "Pakai P_compl_add terbalik (isi A) untuk mengubah 1 menjadi P A + P Aᶜ. Tukar urutannya dengan add_comm sehingga menjadi P Aᶜ + P A - P A; kartu gelanggang add_sub_cancel menghapus yang ditambah lalu dikurang.",
+        "rw [← P_compl_add A], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.5": {
+      "name": "Latihan: Kebalikan kejadian pasti",
+      "teaches": "Jika peluang suatu kejadian 1, peluang komplemennya 0",
+      "hints": [
+        "Jika peluang A adalah 1, peluang bukan A adalah 0.",
+        "Dengan P_compl kamu mendapat 1 - P A, dan dengan h ubah P A menjadi 1. sub_self mengubah 1 - 1 menjadi 0.",
+        "rw [P_compl], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "chance.6": {
+      "name": "Kejadian mustahil",
+      "teaches": "Peluang kejadian mustahil adalah 0. Ini tidak ada di aturan, harus diturunkan",
+      "hints": [
+        "Peluang ∅ adalah 0 tampak jelas, tetapi tidak ada di kartu aturan. Ini harus diturunkan. ∅ adalah komplemen Ω (compl_univ). Jadi jika Ω diisi ke P_compl_add, keluar 1 + P ∅ = 1. Sekarang kamu ingin menghapus 1 di kedua ruas, tetapi untuk itu ruas kanan juga harus berbentuk \"1 ditambah sesuatu\".",
+        "Taruh P_compl_add di have dan isi Ω. Pakai P_univ dan compl_univ pada h sehingga h: 1 + P ∅ = 1. Pakai add_zero terbalik untuk mengubah hanya 1 yang kedua menjadi 1 + 0 (nth_rw 2); jadinya h: 1 + P ∅ = 1 + 0. Pakai add_left_cancel pada h dan 1 di depan hilang: h: P ∅ = 0.",
+        "have h := P_compl_add Ω, rw [P_univ] at h, rw [compl_univ] at h, nth_rw 2 [← add_zero 1] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "chance.7": {
+      "name": "Mengurangi 0",
+      "teaches": "Satu kartu gelanggang lagi: mengurangi 0 tidak mengubah apa pun",
+      "hints": [
+        "Sebentar lagi kamu akan mengurangi sesuatu yang peluangnya 0. Kartu ini belum dibuat di dunia gelanggang, jadi buat di sini. a adalah bilangan, bukan kejadian.",
+        "Dengan sub_def kamu mendapat a + -0; neg_zero mengubah -0 menjadi 0 dan add_zero mengubah a + 0 menjadi a.",
+        "rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
+      ]
+    },
+    "chance.8": {
+      "name": "Memecah kejadian menjadi dua",
+      "teaches": "A terpecah menjadi \"A dan B\" dan \"A dan bukan B\". Peluangnya terpecah dengan cara yang sama",
+      "hints": [
+        "Kejadian A terbagi menjadi dua bagian menurut B terjadi atau tidak: A ∩ B dan A ∩ Bᶜ. Jika digabung hasilnya A (split), dan keduanya tidak beririsan (split_disj). Jadi peluang A adalah jumlah peluang kedua bagian. Inilah gagasan yang paling sering dipakai dalam menghitung peluang.",
+        "Taruh split_disj di have dan isi A dan B; kamu mendapat h yang mengatakan kedua bagian tidak beririsan. Pakai P_add pada h, lalu split agar ruas kiri h menjadi P A; jadinya h: P A = P (A ∩ B) + P (A ∩ Bᶜ). Tulis ulang P A di tujuan dengan h dan kedua ruas sama.",
+        "have h := split_disj A B, apply P_add at h, rw [split] at h, rw [h], rfl"
+      ]
+    },
+    "chance.9": {
+      "name": "Latihan: Peluang A dan bukan B",
+      "teaches": "Menulis ulang rumus pecahan sebagai pengurangan",
+      "hints": [
+        "Peluang A terjadi dan B tidak adalah peluang A dikurangi peluang keduanya terjadi. Jalannya sama dengan peluang komplemen.",
+        "Taruh P_split di have dan isi A dan B untuk mengambil h: P (A ∩ B) + P (A ∩ Bᶜ) = P A. Pakai h terbalik untuk mengubah P A menjadi jumlah dua bagian. Tukar urutan keduanya dengan add_comm, lalu add_sub_cancel menghapus yang ditambah lalu dikurang.",
+        "have h := P_split A B, rw [← h], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.10": {
+      "name": "Latihan: Jika tidak beririsan",
+      "teaches": "Memakai tiga kartu buatanmu berturut-turut",
+      "hints": [
+        "Jika A dan B tidak bisa terjadi bersamaan, \"A dan bukan B\" hanyalah A. Periksa dengan peluang.",
+        "Dengan P_inter_compl kamu mendapat P A - P (A ∩ B); dengan h dan P_empty bagian belakang menjadi 0. Kartu sub_zero yang baru kamu buat menghapus 0 yang dikurangkan.",
+        "rw [P_inter_compl], rw [h], rw [P_empty], rw [sub_zero], rfl"
+      ]
+    },
+    "chance.11": {
+      "name": "Memecah gabungan",
+      "teaches": "A ∪ B terpecah menjadi A dan \"bagian B yang bukan A\"",
+      "hints": [
+        "Ketika A dan B mungkin beririsan, P_add tidak bisa langsung dipakai. Jadi A ∪ B dipecah ulang menjadi dua bagian yang tidak beririsan: seluruh A dan bagian B yang bukan A (B ∩ Aᶜ). Jika digabung hasilnya A ∪ B (union_rest), dan keduanya tidak beririsan (rest_disj).",
+        "Taruh rest_disj di have dan isi A dan B. Pakai P_add pada h, lalu union_rest agar ruas kiri h menjadi P (A ∪ B); h sama dengan tujuan.",
+        "have h := rest_disj A B, apply P_add at h, rw [union_rest] at h, exact h"
+      ]
+    },
+    "chance.12": {
+      "name": "Latihan: Jika tidak ada yang ditambahkan",
+      "teaches": "Jika B tidak keluar dari A, menggabungkannya tidak mengubah peluang",
+      "hints": [
+        "Tidak ada bagian B di luar A berarti B berada di dalam A. Maka menggabungkan B ke A tidak mengubah apa pun.",
+        "Dengan P_union_rest kamu mendapat P A + P (B ∩ Aᶜ); dengan h dan P_empty bagian belakang menjadi 0. Tutup dengan add_zero.",
+        "rw [P_union_rest], rw [h], rw [P_empty], rw [add_zero], rfl"
+      ]
+    },
+    "chance.13": {
+      "name": "Komplemen dari komplemen",
+      "teaches": "Peluang komplemen dari komplemen adalah peluang semula. Ditunjukkan hanya dengan peluang, tanpa aturan bahwa kejadiannya sama",
+      "hints": [
+        "\"Tidak benar bahwa A tidak terjadi\" seharusnya kejadian yang sama dengan A, tetapi tidak ada kartu aturan seperti itu. Meski begitu, bisa ditunjukkan bahwa peluangnya sama. Pakai P_compl dua kali dan keluar 1 - (1 - P A). Sisanya hitungan di gelanggang.",
+        "Pakai P_compl dua kali sehingga 1 - (1 - P A) = P A. Dengan sub_def 1 (1 - P A), buka pengurangan luar menjadi 1 + -(1 - P A), lalu dengan neg_sub balik -(1 - P A) menjadi P A - 1. Dengan add_comm kamu mendapat P A - 1 + 1, dan sub_add_cancel menutupnya.",
+        "rw [P_compl], rw [P_compl], rw [sub_def 1 (1 - P A)], rw [neg_sub], rw [add_comm], rw [sub_add_cancel], rfl"
+      ]
+    },
+    "chance.14": {
+      "name": "Bos: Gabungan dan irisan",
+      "teaches": "Ketika dua kejadian beririsan: peluang gabungan ditambah peluang irisan sama dengan jumlah kedua peluang",
+      "hints": [
+        "Jika P A dan P B langsung dijumlahkan, bagian bersama A ∩ B terhitung dua kali. Karena itu P (A ∪ B) + P (A ∩ B) = P A + P B. Ini disebut prinsip inklusi-eksklusi. Pakai dua cara memecah yang sudah kamu buat: di kiri, pecah A ∪ B menjadi A dan sisanya; di kanan, pecah B menjadi bagian bersama A dan sisanya. Aturan baru inter_comm mengatakan A ∩ B dan B ∩ A adalah kejadian yang sama.",
+        "Dengan P_union_rest ruas kiri menjadi P A + P (B ∩ Aᶜ) + P (A ∩ B). Taruh P_split di have dan isi B dan A untuk mengambil h: P (B ∩ A) + P (B ∩ Aᶜ) = P B; pakai h terbalik untuk memecah P B di kanan. Dengan inter_comm B A ubah B ∩ A menjadi A ∩ B, dan kedua ruas punya tiga suku yang sama. Geser kurung di kiri ke belakang dengan add_assoc dan tukar dua suku terakhir dengan add_comm; jadinya bentuk yang sama.",
+        "rw [P_union_rest], have h := P_split B A, rw [← h], rw [inter_comm B A], rw [add_assoc], rw [add_comm (P (B ∩ Aᶜ)) (P (A ∩ B))], rfl"
+      ]
+    },
+    "chance.c1": {
+      "name": "Tantangan: Bentuk dengan pengurangan",
+      "teaches": "Peluang gabungan: jumlahkan lalu kurangi irisannya sekali",
+      "hints": [
+        "Tulis ulang rumus dari bos ke bentuk yang ada di buku pelajaran: jumlahkan kedua peluang lalu kurangi bagian bersama sekali.",
+        "Pakai P_union_add_inter terbalik untuk mengubah P A + P B menjadi P (A ∪ B) + P (A ∩ B), dan add_sub_cancel menutupnya.",
+        "rw [← P_union_add_inter], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.c2": {
+      "name": "Tantangan: Jika bagian bersama adalah seluruh A",
+      "teaches": "Jika peluang irisan sama dengan peluang A, peluang gabungan adalah peluang B",
+      "hints": [
+        "Peluang A ∩ B sama dengan peluang A berarti, dari sisi peluang, A berada di dalam B. Maka setelah A digabungkan, peluangnya tetap peluang B. Ambil rumus dari bos sebagai hipotesis dan hapus hal yang sama dari kedua ruas.",
+        "Taruh P_union_add_inter di have dan isi A dan B. Dengan h ubah P (A ∩ B) menjadi P A di h2 sehingga h2: P (A ∪ B) + P A = P A + P B. Dengan add_comm (P A) (P B) tukar ruas kanan; kedua ruas berakhir dengan P A, dan add_right_cancel pada h2 menghapusnya.",
+        "have h2 := P_union_add_inter A B, rw [h] at h2, rw [add_comm (P A) (P B)] at h2, apply add_right_cancel at h2, exact h2"
+      ]
+    },
+    "chance.c3": {
+      "name": "Tantangan: Tiga bagian",
+      "teaches": "A ∪ B adalah tiga bagian: \"hanya A\", \"hanya B\", dan \"keduanya\"",
+      "hints": [
+        "Gabungan dua kejadian terbagi menjadi tiga bagian yang tidak beririsan: hanya A terjadi, hanya B terjadi, keduanya terjadi. Itulah tiga daerah pada diagram Venn.",
+        "Dengan P_union_rest ruas kanan menjadi P A + P (B ∩ Aᶜ). Taruh P_split di have, isi A dan B untuk mengambil h, lalu pakai h terbalik untuk memecah P A menjadi P (A ∩ B) + P (A ∩ Bᶜ). Sekarang kedua ruas punya tiga suku yang sama dengan urutan berbeda. Di ruas kiri, bawa P (A ∩ B) ke depan dengan add_comm dan geser kurung ke depan dengan add_assoc terbalik.",
+        "rw [P_union_rest], have h := P_split A B, rw [← h], rw [add_comm (P (A ∩ Bᶜ) + P (B ∩ Aᶜ)) (P (A ∩ B))], rw [← add_assoc], rfl"
+      ]
+    },
+    "chance.c4": {
+      "name": "Tantangan: Jika keduanya pasti terjadi",
+      "teaches": "Dua kejadian berpeluang 1 terjadi bersamaan dengan peluang 1 juga",
+      "hints": [
+        "Jika peluang A dan B sama-sama 1, peluang keduanya terjadi bersamaan juga 1. Di gelanggang tidak ada perbandingan besar-kecil, jadi kamu tidak bisa memakai \"peluang tidak lebih dari 1\". Karena itu, peluang gabungan sama dengan 1 diberikan sebagai hipotesis.",
+        "Taruh P_union_add_inter di have dan isi A dan B. Dengan ha, hb, dan hu ubah h menjadi 1 + P (A ∩ B) = 1 + 1; add_left_cancel pada h menghapus 1 di depan.",
+        "have h := P_union_add_inter A B, rw [ha] at h, rw [hb] at h, rw [hu] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "cond.1": {
+      "name": "Peluang dengan syarat",
+      "teaches": "Lambang baru Pc dan kartu aturan mul_rule: peluang bersyarat dikali peluang syaratnya adalah peluang keduanya terjadi",
+      "hints": [
+        "Pc A B adalah \"peluang A terjadi jika diketahui B sudah terjadi\". Di buku ditulis P(A | B) dan disebut peluang bersyarat. Misalnya peluang terlambat jika hanya melihat hari hujan. Di gelanggang tidak ada pembagian, jadi tidak bisa ditulis \"P (A ∩ B) dibagi P B\"; ditulis dengan perkalian. mul_rule: Pc A B * P B = P (A ∩ B). B terjadi dan di dalamnya A terjadi: keduanya terjadi.",
+        "Dengan mul_rule ruas kiri menjadi P (A ∩ B); tukar urutannya dengan inter_comm.",
+        "rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.2": {
+      "name": "Syarat yang sama saja dengan tanpa syarat",
+      "teaches": "Dengan kejadian pasti sebagai syarat, hasilnya peluang biasa",
+      "hints": [
+        "Ω pasti terjadi, jadi syarat \"ketika Ω terjadi\" tidak memberi tahu apa-apa. Karena itu Pc A Ω hanyalah P A. Aturan baru inter_univ mengatakan A ∩ Ω = A.",
+        "Taruh mul_rule di have dan isi A dan Ω; kamu mendapat h: Pc A Ω * P Ω = P (A ∩ Ω). Dengan P_univ dan mul_one ruas kiri menjadi Pc A Ω, dan dengan inter_univ ruas kanan menjadi P A.",
+        "have h := mul_rule A Ω, rw [P_univ] at h, rw [mul_one] at h, rw [inter_univ] at h, exact h"
+      ]
+    },
+    "cond.3": {
+      "name": "Latihan: Dirinya sendiri sebagai syarat",
+      "teaches": "Peluang A ketika A terjadi",
+      "hints": [
+        "Jika diketahui A sudah terjadi, A jelas terjadi. Tanpa pembagian, \"Pc A A = 1\" tidak bisa ditulis, jadi ditulis dalam bentuk dikali P A. Aturan baru inter_self adalah A ∩ A = A.",
+        "Dengan mul_rule kamu mendapat P (A ∩ A); sederhanakan dengan inter_self.",
+        "rw [mul_rule], rw [inter_self], rfl"
+      ]
+    },
+    "cond.4": {
+      "name": "Membalik syarat",
+      "teaches": "Teorema Bayes: rumus yang menghubungkan \"A jika B\" dengan \"B jika A\"",
+      "hints": [
+        "\"Peluang tes positif jika sakit\" dan \"peluang sakit jika tes positif\" itu berbeda. Teorema Bayes menghubungkan keduanya. Kedua ruas hanyalah \"peluang keduanya terjadi\" yang ditulis dengan cara berbeda.",
+        "Pakai mul_rule dua kali sehingga P (A ∩ B) = P (B ∩ A); tutup dengan inter_comm.",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.5": {
+      "name": "Latihan: Jika tidak terjadi bersamaan",
+      "teaches": "Peluang bersyarat kejadian yang tidak terjadi bersamaan",
+      "hints": [
+        "Jika A dan B tidak bisa terjadi bersamaan, ketika B terjadi tidak ada jalan bagi A untuk terjadi.",
+        "Dengan mul_rule kamu mendapat P (A ∩ B); dengan h dan P_empty jadinya 0.",
+        "rw [mul_rule], rw [h], rw [P_empty], rfl"
+      ]
+    },
+    "cond.6": {
+      "name": "Pisahkan kasus lalu jumlahkan",
+      "teaches": "Hukum peluang total: pisahkan kasus B dan kasus bukan B lalu jumlahkan",
+      "hints": [
+        "Ketika peluang A sulit diketahui langsung, pisahkan menjadi kasus. Peluang terlambat di hari hujan dan peluang terlambat di hari tidak hujan, masing-masing dikali peluang hari seperti itu, dijumlahkan menjadi peluang terlambat seluruhnya. Kartu pemecah P_split dari dunia kejadian dipakai lagi.",
+        "Pakai mul_rule dua kali sehingga P (A ∩ B) + P (A ∩ Bᶜ); P_split melipatnya menjadi P A.",
+        "rw [mul_rule], rw [mul_rule], rw [P_split], rfl"
+      ]
+    },
+    "cond.7": {
+      "name": "Latihan: Tiga kejadian berurutan",
+      "teaches": "Mengalikan peluang bersyarat berurutan memberi peluang semuanya terjadi",
+      "hints": [
+        "C terjadi, lalu B terjadi, lalu A terjadi: peluang-peluang itu dikalikan berurutan. Ini hitungan yang dipakai saat mengambil kartu satu per satu.",
+        "Pakai mul_rule dan isi kurung terlipat menjadi P (B ∩ C); jadinya Pc A (B ∩ C) * P (B ∩ C) dan kamu bisa memakai mul_rule sekali lagi.",
+        "rw [mul_rule], rw [mul_rule], rfl"
+      ]
+    },
+    "cond.8": {
+      "name": "Bentuk lengkap teorema Bayes",
+      "teaches": "Saat membalik syarat, penyebutnya adalah jumlah per kasus",
+      "hints": [
+        "Inilah bentuk yang benar-benar dipakai dalam soal tes. Yang diketahui hanya \"peluang tes positif jika sakit\" dan \"peluang tes positif jika tidak sakit\"; peluang tes positif, P A, tidak diketahui. Di tempatnya masuk jumlah per kasus. Kelihatannya panjang, tetapi dua kartu buatanmu sudah cukup.",
+        "P_total melipat isi kurung menjadi P A. Yang tersisa, Pc B A * P A = Pc A B * P B, setelah ditulis ulang dengan bayes menjadi bentuk yang sama.",
+        "rw [P_total], rw [bayes], rfl"
+      ]
+    },
+    "cond.9": {
+      "name": "Kejadian yang tidak saling berkaitan",
+      "teaches": "Saling bebas: peluang keduanya terjadi adalah hasil kali kedua peluang. Dengan syarat pun peluangnya tidak berubah",
+      "hints": [
+        "Saat koin dilempar dua kali, hasil pertama tidak berpengaruh pada hasil kedua. Dua kejadian seperti itu disebut saling bebas, dan ditulis P (A ∩ B) = P A * P B. Itulah yang dikatakan hipotesis h. Jika saling bebas, mengetahui B terjadi tidak mengubah peluang A (ditulis dengan kedua ruas dikali P B).",
+        "Dengan mul_rule ruas kiri menjadi P (A ∩ B), persamaan yang sama dengan hipotesis h.",
+        "rw [mul_rule], exact h"
+      ]
+    },
+    "cond.10": {
+      "name": "Saling bebas berlaku dua arah",
+      "teaches": "Jika A bebas dari B, B juga bebas dari A",
+      "hints": [
+        "Saling bebas bukan sifat satu pihak. Ditulis dengan urutan ditukar, artinya sama.",
+        "Dengan inter_comm balik B ∩ A menjadi A ∩ B, dan dengan mul_comm balik P B * P A menjadi P A * P B; jadinya sama dengan h.",
+        "rw [inter_comm], rw [mul_comm], exact h"
+      ]
+    },
+    "cond.11": {
+      "name": "Latihan: Tidak beririsan tetapi saling bebas",
+      "teaches": "\"Tidak terjadi bersamaan\" dan \"saling bebas\" adalah dua hal berbeda",
+      "hints": [
+        "Tidak beririsan dan saling bebas mudah tertukar. Dua kejadian yang tidak bisa terjadi bersamaan justru sangat berkaitan: jika satu terjadi, yang lain tidak. Agar keduanya berlaku, hasil kali kedua peluang harus 0.",
+        "Pakai h2 terbalik untuk mengubah P A * P B menjadi P (A ∩ B), lalu dengan h1 dan P_empty jadinya 0.",
+        "rw [← h2], rw [h1], rw [P_empty], rfl"
+      ]
+    },
+    "cond.12": {
+      "name": "Bebas juga dari komplemennya",
+      "teaches": "Jika A bebas dari B, A juga bebas dari B tidak terjadi",
+      "hints": [
+        "Jika terjadinya B tidak berkaitan dengan A, tidak terjadinya B juga tidak berkaitan dengan A. Tulis ulang kedua ruas dengan kartu P_inter_compl dan P_compl dari dunia kejadian, dan hasilnya sama.",
+        "Dengan P_inter_compl ruas kiri menjadi P A - P (A ∩ B), lalu dengan h menjadi P A - P A * P B. Ruas kanan menjadi P A * (1 - P B) dengan P_compl; buka dengan mul_sub dan mul_one dan bentuknya sama.",
+        "rw [P_inter_compl], rw [h], rw [P_compl], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "cond.13": {
+      "name": "Latihan: Kejadian pasti",
+      "teaches": "Kejadian pasti saling bebas dengan semua kejadian",
+      "hints": [
+        "Ω selalu terjadi, jadi tidak memberi tahu apa-apa tentang kejadian mana pun. Karena itu ia saling bebas dengan semua kejadian.",
+        "Dengan inter_univ ruas kiri menjadi P A; dengan P_univ dan mul_one ruas kanan menjadi P A.",
+        "rw [inter_univ], rw [P_univ], rw [mul_one], rfl"
+      ]
+    },
+    "cond.14": {
+      "name": "Bos: Keduanya tidak terjadi",
+      "teaches": "Jika A dan B saling bebas, kedua komplemennya juga. Pakai kartu buatanmu dua kali pada hipotesis",
+      "hints": [
+        "Jika A dan B saling bebas, \"A tidak terjadi\" dan \"B tidak terjadi\" juga saling bebas. Kalau dipaksa dengan hitungan, jadinya panjang. Lebih baik lihat kartu indep_compl yang baru kamu buat: kartu ini mengganti kejadian kedua dari pasangan saling bebas dengan komplemennya. Bagaimana cara mengganti yang pertama juga?",
+        "Taruh indep_compl di have dan isi h; kamu mendapat h2: P (A ∩ Bᶜ) = P A * P Bᶜ. Tukar urutan di h2 dengan inter_comm dan mul_comm sehingga h2: P (Bᶜ ∩ A) = P Bᶜ * P A, artinya Bᶜ dan A saling bebas. Pakai indep_compl sekali lagi pada itu dan kamu mendapat h3: P (Bᶜ ∩ Aᶜ) = P Bᶜ * P Aᶜ. Tukar urutan di tujuan dengan inter_comm dan mul_comm, dan jadinya sama dengan h3.",
+        "have h2 := indep_compl h, rw [inter_comm] at h2, rw [mul_comm] at h2, have h3 := indep_compl h2, rw [inter_comm], rw [mul_comm], exact h3"
+      ]
+    },
+    "cond.c1": {
+      "name": "Tantangan: Dengan syarat pun tetap peluang",
+      "teaches": "Dengan syarat yang sama, peluang A ditambah peluang bukan A sama dengan 1 (dalam bentuk dikali peluang syaratnya)",
+      "hints": [
+        "Ketika B terjadi, peluang A terjadi ditambah peluang A tidak terjadi seharusnya 1. Dengan syarat pun, peluang tetap peluang. Tanpa pembagian, ditulis dengan kedua ruas dikali P B. Kali ini syarat B yang dipecah menurut A.",
+        "Pakai mul_rule dua kali sehingga P (A ∩ B) + P (Aᶜ ∩ B). Dengan inter_comm A B dan inter_comm Aᶜ B bawa B ke depan di keduanya sehingga P (B ∩ A) + P (B ∩ Aᶜ); P_split melipatnya menjadi P B.",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm A B], rw [inter_comm Aᶜ B], rw [P_split], rfl"
+      ]
+    },
+    "cond.c2": {
+      "name": "Tantangan: Kejadian yang bebas dari dirinya sendiri",
+      "teaches": "Kejadian yang bebas dari dirinya sendiri hanya berpeluang 0 atau 1",
+      "hints": [
+        "Bisakah suatu kejadian bebas dari dirinya sendiri? Untuk itu perlu P A = P A * P A. Bilangan yang sama dengan kuadratnya hanya 0 dan 1, jadi kejadian seperti itu tidak pernah terjadi atau pasti terjadi. Di gelanggang tidak ada cara yang baik untuk menulis \"0 atau 1\", jadi ditulis P A * (1 - P A) = 0.",
+        "Pakai inter_self pada h sehingga h: P A = P A * P A. Buka tujuan dengan mul_sub dan mul_one menjadi P A - P A * P A; pakai h terbalik untuk mengubah P A * P A menjadi P A, dan sub_self menutupnya.",
+        "rw [inter_self] at h, rw [mul_sub], rw [mul_one], rw [← h], rw [sub_self], rfl"
+      ]
+    },
+    "cond.c3": {
+      "name": "Tantangan: Peluang yang sama di kedua kasus",
+      "teaches": "Jika peluang bersyarat A bernilai sama entah B terjadi atau tidak, nilai itulah peluang A",
+      "hints": [
+        "Jika peluang A adalah bilangan yang sama k baik ketika B terjadi maupun tidak, peluangnya juga k ketika tidak tahu apa-apa tentang B. Tulis ulang P A dengan kartu P_total dan k muncul dua kali. Keluarkan k sebagai faktor.",
+        "Taruh P_total di have dan isi A dan B untuk mengambil h3; pakai h3 terbalik untuk mengubah P A menjadi Pc A B * P B + Pc A Bᶜ * P Bᶜ. Dengan h1 dan h2 ubah peluang bersyarat menjadi k sehingga k * P B + k * P Bᶜ. Pakai mul_add terbalik untuk melipatnya menjadi k * (P B + P Bᶜ), lalu tutup dengan P_compl_add dan mul_one.",
+        "have h3 := P_total A B, rw [← h3], rw [h1], rw [h2], rw [← mul_add], rw [P_compl_add], rw [mul_one], rfl"
+      ]
+    },
+    "expect.1": {
+      "name": "Nilai harapan dari jumlah",
+      "teaches": "Peubah acak dan nilai harapan E. Kartu aturan E_add: nilai harapan dari jumlah adalah jumlah dari nilai harapan",
+      "hints": [
+        "Di dunia ini huruf-huruf gelanggang dibaca sebagai peubah acak. X, Y, Z adalah bilangan yang nilainya bergantung pada hasil, seperti \"mata dadu yang muncul\". Kartu penjumlahan dan perkalian sama dengan yang dipakai di gelanggang. Yang baru adalah E. E X adalah nilai harapan X, yaitu rata-rata jika dicoba berkali-kali. Aturan pertama adalah E_add: nilai harapan dari jumlah adalah jumlah dari nilai harapan. Ini berlaku meskipun kedua peubah acak saling berkaitan.",
+        "X + Y + Z adalah (X + Y) + Z. Pakai E_add dua kali.",
+        "rw [E_add], rw [E_add], rfl"
+      ]
+    },
+    "expect.2": {
+      "name": "Nilai harapan dari 0",
+      "teaches": "Nilai harapan peubah acak yang selalu 0 adalah 0",
+      "hints": [
+        "Rata-rata peubah acak yang selalu 0 adalah 0. Ini tidak ada di aturan, tetapi keluar dari E_add. Ingat kartu eq_zero_of_add_self dari dunia gelanggang.",
+        "Taruh eq_zero_of_add_self di apply dan tujuan menjadi E 0 + E 0 = E 0. Pakai E_add terbalik untuk melipatnya menjadi E (0 + 0), lalu sederhanakan dengan add_zero.",
+        "apply eq_zero_of_add_self, rw [← E_add], rw [add_zero], rfl"
+      ]
+    },
+    "expect.3": {
+      "name": "Nilai harapan dengan tanda dibalik",
+      "teaches": "Nilai harapan peubah acak yang tandanya dibalik adalah nilai harapan yang tandanya dibalik",
+      "hints": [
+        "Untuk menunjukkan sesuatu adalah lawan, cukup tunjukkan bahwa jumlahnya 0 (eq_neg_of_add_eq_zero).",
+        "Taruh eq_neg_of_add_eq_zero di apply dan tujuan menjadi E X + E (-X) = 0. Pakai E_add terbalik untuk melipatnya menjadi E (X + -X), lalu tutup dengan add_neg dan E_zero.",
+        "apply eq_neg_of_add_eq_zero, rw [← E_add], rw [add_neg], rw [E_zero], rfl"
+      ]
+    },
+    "expect.4": {
+      "name": "Nilai harapan dari selisih",
+      "teaches": "Nilai harapan dari selisih adalah selisih dari nilai harapan",
+      "hints": [
+        "Pengurangan dibuka, diolah, lalu ditutup lagi.",
+        "Dengan sub_def kamu mendapat E (X + -Y), lalu pisahkan dengan E_add. Setelah E_neg mengubah E (-Y) menjadi -E Y, pakai sub_def terbalik untuk melipatnya menjadi pengurangan.",
+        "rw [sub_def], rw [E_add], rw [E_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "expect.5": {
+      "name": "Latihan: Dikurangi 1",
+      "teaches": "Kartu aturan E_one: nilai harapan peubah acak yang selalu 1 adalah 1",
+      "hints": [
+        "Aturan kedua adalah E_one: rata-rata peubah acak yang selalu 1 adalah 1. Di pohon kalkulus D 1 = 0 bisa diturunkan, tetapi E 1 = 1 tidak bisa, jadi diterima sebagai aturan.",
+        "Dengan E_sub kamu mendapat E X - E 1; tulis ulang dengan E_one.",
+        "rw [E_sub], rw [E_one], rfl"
+      ]
+    },
+    "expect.6": {
+      "name": "Nilai harapan dari nilai harapan",
+      "teaches": "Kartu aturan E_E_mul: nilai harapan adalah bilangan tetap, jadi bisa keluar dari E. Mengambil nilai harapan sekali lagi tidak mengubah apa pun",
+      "hints": [
+        "Ini aturan ketiga dan terakhir. E X tidak lagi bergantung pada hasil: ia bilangan tetap. Rata-rata dari bilangan tetap dikali sesuatu adalah bilangan itu dikali rata-ratanya. E_E_mul: E (E X * Y) = E X * E Y. Dengan aturan ini ditunjukkan bahwa nilai harapan dari nilai harapan tetap sama. Tetapi di E (E X) tidak ada perkalian. Kamu harus membuatnya.",
+        "Pakai mul_one terbalik untuk mengubah hanya E X yang pertama menjadi E X * 1 (nth_rw 1). Maka ruas kiri menjadi E (E X * 1) dan kamu bisa memakai E_E_mul. Setelah menjadi E X * E 1, tutup dengan E_one dan mul_one.",
+        "nth_rw 1 [← mul_one (E X)], rw [E_E_mul], rw [E_one], rw [mul_one], rfl"
+      ]
+    },
+    "expect.7": {
+      "name": "Latihan: Dikurangi rata-rata",
+      "teaches": "Jika peubah acak dikurangi rata-ratanya, nilai harapannya menjadi 0",
+      "hints": [
+        "Jika X dikurangi rata-ratanya, hasilnya peubah acak dengan rata-rata 0. Ia mengukur seberapa jauh menyimpang dari rata-rata (simpangan), dan akan dipakai nanti untuk variansi.",
+        "Dengan E_sub kamu mendapat E X - E (E X); dengan E_E bagian belakang menjadi E X, dan sub_self menutupnya.",
+        "rw [E_sub], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.8": {
+      "name": "Dikali bilangan tetap",
+      "teaches": "Yang sama dengan nilai harapannya sendiri (konstanta) bisa keluar dari E",
+      "hints": [
+        "Hipotesis E c = c berarti c adalah bilangan tetap yang tidak bergantung pada hasil (konstanta): dirata-rata pun tetap sama. Konstanta bisa keluar dari E. E_E_mul hanya mengeluarkan bentuk \"E dari sesuatu\", jadi c harus ditulis ulang ke bentuk itu.",
+        "Pakai hc terbalik dan semua c menjadi E c; jadinya E (E c * X) = E c * E X. Pakai E_E_mul dan kedua ruas sama.",
+        "rw [← hc], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.9": {
+      "name": "Latihan: Nilai harapan yang dikalikan di belakang",
+      "teaches": "Nilai harapan yang dikalikan di belakang juga bisa keluar",
+      "hints": [
+        "E_E_mul adalah bentuk dengan nilai harapan di depan. Buat juga kartu untuk bentuk dengan nilai harapan di belakang.",
+        "Dengan mul_comm X (E Y) tukar urutannya menjadi E (E Y * X), lalu pakai E_E_mul. Setelah menjadi E Y * E X, tukar lagi dengan mul_comm (E Y) (E X).",
+        "rw [mul_comm X (E Y)], rw [E_E_mul], rw [mul_comm (E Y) (E X)], rfl"
+      ]
+    },
+    "expect.10": {
+      "name": "Variansi",
+      "teaches": "Lambang baru Var (variansi) dan kartu var_def: rata-rata kuadrat dikurangi kuadrat rata-rata. Variansi konstanta adalah 0",
+      "hints": [
+        "Var X adalah variansi X. Ia mengukur seberapa tersebar nilai-nilainya di sekitar rata-rata. Definisinya var_def: Var X = E (X * X) - E X * E X, yaitu rata-rata kuadrat dikurangi kuadrat rata-rata. Konstanta selalu bernilai sama dan tidak tersebar sama sekali, jadi variansinya seharusnya 0.",
+        "Buka dengan var_def sehingga E (c * c) - E c * E c. Pakai hc terbalik untuk mengubah hanya c yang pertama menjadi E c (nth_rw 1); jadinya E (E c * c), dan E_E_mul mengubahnya menjadi E c * E c. Yang dikurangkan sama, jadi sub_self menutupnya.",
+        "rw [var_def], nth_rw 1 [← hc], rw [E_E_mul], rw [sub_self], rfl"
+      ]
+    },
+    "expect.11": {
+      "name": "Cara lain melihat variansi",
+      "teaches": "Variansi adalah nilai harapan dari \"X dikurangi rata-rata\" dikali X",
+      "hints": [
+        "Dalam definisi variansi, nilai dikurangi rata-rata tidak terlihat. Tetapi jika ruas kanan dibuka, hasilnya definisi itu.",
+        "Buka ruas kiri dengan var_def. Ruas kanan dibuka dengan sub_mul menjadi E (X * X - E X * X); pisahkan dengan E_sub, lalu ubah E (E X * X) menjadi E X * E X dengan E_E_mul.",
+        "rw [var_def], rw [sub_mul], rw [E_sub], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.12": {
+      "name": "Kovariansi",
+      "teaches": "Lambang baru Cov (kovariansi) dan kartu cov_def. Kovariansi dengan dirinya sendiri adalah variansi",
+      "hints": [
+        "Cov X Y adalah kovariansi X dan Y. Ia mengukur seberapa keduanya membesar dan mengecil bersama. Definisinya cov_def: Cov X Y = E (X * Y) - E X * E Y. Mirip dengan definisi variansi: taruh X di tempat Y dan hasilnya variansi.",
+        "Buka kedua ruas dengan cov_def dan var_def, dan bentuknya sama.",
+        "rw [cov_def], rw [var_def], rfl"
+      ]
+    },
+    "expect.13": {
+      "name": "Latihan: Menukar urutan",
+      "teaches": "Kovariansi tidak berubah jika urutannya ditukar",
+      "hints": [
+        "Seberapa X dan Y bergerak bersama sama saja dengan seberapa Y dan X bergerak bersama.",
+        "Pakai cov_def dua kali untuk membuka kedua ruas. Dengan mul_comm X Y dan mul_comm (E X) (E Y) tukar hasil kali di ruas kiri, dan bentuknya sama.",
+        "rw [cov_def], rw [cov_def], rw [mul_comm X Y], rw [mul_comm (E X) (E Y)], rfl"
+      ]
+    },
+    "expect.14": {
+      "name": "Latihan: Jika saling bebas",
+      "teaches": "Jika nilai harapan dari hasil kali adalah hasil kali dari nilai harapan, kovariansinya 0",
+      "hints": [
+        "Jika dua peubah acak saling bebas, nilai harapan dari hasil kali adalah hasil kali dari nilai harapan (hipotesis h). Maka kovariansinya 0: dua hal yang tidak berkaitan tidak bergerak bersama.",
+        "Buka dengan cov_def dan tulis ulang E (X * Y) dengan h; jadinya sesuatu dikurangi dirinya sendiri.",
+        "rw [cov_def], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "expect.15": {
+      "name": "Latihan: Kovariansi dengan konstanta",
+      "teaches": "Bilangan tetap tidak bergerak bersama peubah acak mana pun",
+      "hints": [
+        "E Y adalah bilangan tetap. Kovariansi dengan sesuatu yang tidak bergerak adalah 0.",
+        "Buka dengan cov_def sehingga E (X * E Y) - E X * E (E Y). E_mul_E mengubah bagian depan menjadi E X * E Y, dan E_E mengubah E (E Y) menjadi E Y.",
+        "rw [cov_def], rw [E_mul_E], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.16": {
+      "name": "Bos: Simpangan dari rata-rata",
+      "teaches": "Makna kovariansi: nilai harapan dari hasil kali simpangan masing-masing terhadap rata-ratanya",
+      "hints": [
+        "Rumus ini menunjukkan mengapa kovariansi mengukur \"seberapa dua besaran bergerak bersama\". Jika Y di atas rata-ratanya ketika X juga di atas rata-ratanya, hasil kalinya positif; jika berlawanan, negatif. Rata-rata hasil kali itulah kovariansi. Buka ruas kanan sampai ke definisi. Jika mulai dari kurung belakang, \"nilai harapan sesuatu dikurangi rata-ratanya adalah 0\" (E_center) menghapus satu bagian utuh.",
+        "Buka kurung belakang dengan mul_sub dan pisahkan dengan E_sub; jadinya E ((X - E X) * Y) - E ((X - E X) * E Y). Dengan E_mul_E keluarkan bagian belakang menjadi E (X - E X) * E Y; E_center mengubahnya menjadi 0, lalu zero_mul dan sub_zero menghapusnya. Yang tersisa, E ((X - E X) * Y), menjadi E (X * Y) - E X * E Y dengan sub_mul, E_sub, dan E_E_mul. Buka ruas kiri dengan cov_def dan bentuknya sama.",
+        "rw [mul_sub], rw [E_sub], rw [E_mul_E], rw [E_center], rw [zero_mul], rw [sub_zero], rw [sub_mul], rw [E_sub], rw [E_E_mul], rw [cov_def], rfl"
+      ]
+    },
+    "expect.c1": {
+      "name": "Tantangan: Makna variansi",
+      "teaches": "Variansi adalah nilai harapan dari kuadrat simpangan terhadap rata-rata",
+      "hints": [
+        "Inilah makna asli variansi: simpangan dari rata-rata dikuadratkan lalu dirata-rata. Kamu bisa membuka semuanya dari awal, tetapi kamu punya kartu dari bos. Variansi adalah kovariansi dengan dirinya sendiri.",
+        "Pakai cov_self terbalik untuk mengubah Var X menjadi Cov X X, lalu buka dengan cov_center; bentuknya sama.",
+        "rw [← cov_self], rw [cov_center], rfl"
+      ]
+    },
+    "expect.c2": {
+      "name": "Tantangan: Jika rata-ratanya 0",
+      "teaches": "Variansi peubah acak dengan rata-rata 0 adalah nilai harapan dari kuadratnya",
+      "hints": [
+        "Jika rata-ratanya 0, tidak ada yang dikurangkan, dan variansinya hanyalah rata-rata kuadrat.",
+        "Buka dengan var_def dan ubah E X menjadi 0 dengan h; jadinya E (X * X) - 0 * 0. Hapus dengan mul_zero dan sub_zero.",
+        "rw [var_def], rw [h], rw [mul_zero], rw [sub_zero], rfl"
+      ]
+    },
+    "expect.c3": {
+      "name": "Tantangan: Peubah acak bernilai 0 atau 1",
+      "teaches": "Variansi peubah acak yang tidak berubah jika dikuadratkan (0 atau 1) adalah p(1 - p)",
+      "hints": [
+        "Ada peubah acak yang bernilai 1 jika suatu kejadian terjadi dan 0 jika tidak. Peubah seperti ini tidak berubah jika dikuadratkan (hipotesis h). Maka nilai harapan E X adalah peluang kejadian p, dan variansinya p(1 - p). Dari sinilah variansi lemparan koin berasal.",
+        "Buka dengan var_def dan ubah X * X menjadi X dengan h; jadinya E X - E X * E X. Buka ruas kanan dengan mul_sub dan mul_one, dan bentuknya sama.",
+        "rw [var_def], rw [h], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "expect.c4": {
+      "name": "Tantangan: Variansi kelipatan",
+      "teaches": "Mengalikan peubah acak dengan konstanta mengalikan variansinya dengan kuadrat konstanta itu",
+      "hints": [
+        "Jika nilainya digandakan, sebarannya (variansi) menjadi empat kali. Secara umum, dikali c membuat variansi dikali c * c. Membuka kedua ruas dengan definisi kelihatannya panjang, tetapi kartu mul_mul_self dari dunia gelanggang (a * b * (a * b) = a * a * (b * b)) merapikan urutan perkalian sekaligus. Untuk mengeluarkan konstanta c dari E, c harus ditulis ulang sebagai E c.",
+        "Pakai var_def dua kali untuk membuka kedua ruas. Dengan mul_mul_self ubah c * X * (c * X) menjadi c * c * (X * X), lalu geser dengan mul_assoc menjadi c * (c * (X * X)). Pakai hc terbalik untuk mengubah semua c menjadi E c; sekarang E_E_mul bisa dipakai tiga kali dan ruas kiri menjadi E c * (E c * E (X * X)) - E c * E X * (E c * E X). Buka ruas kanan dengan mul_sub; di kiri, cocokkan bagian depan dengan mul_assoc terbalik dan bagian belakang dengan mul_mul_self.",
+        "rw [var_def], rw [var_def], rw [mul_mul_self], rw [mul_assoc], rw [← hc], rw [E_E_mul], rw [E_E_mul], rw [E_E_mul], rw [mul_sub], rw [← mul_assoc], rw [mul_mul_self], rfl"
+      ]
     }
   },
   "cards": {
@@ -5347,6 +7336,36 @@
     "Rng.add_mul_sub": {
       "about": "Jumlah kali selisih adalah selisih kuadrat."
     },
+    "Rng.mul_inv": {
+      "about": "Aturan lapangan: bilangan bukan nol dikali kebalikannya (⁻¹) adalah 1. Masukkan hipotesis a ≠ 0 dan kamu mendapat a * a⁻¹ = 1. 0 tidak punya kebalikan, jadi kartu ini butuh hipotesis bahwa bilangannya bukan 0. Setiap lapangan mematuhi aturan ini, jadi kita menerimanya tanpa bukti."
+    },
+    "Rng.inv_mul": {
+      "about": "Kebalikan bilangan bukan nol yang dikalikan di depan juga menghasilkan 1. Masukkan hipotesis a ≠ 0 dan kamu mendapat a⁻¹ * a = 1. Pasangan dari mul_inv."
+    },
+    "Rng.mul_left_cancel": {
+      "about": "Penghapus untuk hasil kali: jika kedua ruas diawali bilangan bukan nol yang sama, kamu bisa menghapusnya. Kartu ini menerima dua hipotesis (a ≠ 0 dan a * b = a * c), jadi pakai dengan have."
+    },
+    "Rng.zero_ne_one": {
+      "about": "Aturan lapangan: 0 dan 1 adalah bilangan yang berbeda. Jika sebuah hipotesis berbentuk 0 = 1, masukkan ke kartu ini untuk mengubahnya menjadi False. Setiap lapangan mematuhi aturan ini, jadi kita menerimanya tanpa bukti."
+    },
+    "Rng.ne_zero_of_mul_eq_one": {
+      "about": "Bilangan yang punya pasangan yang dikalikan menghasilkan 1 bukan 0. Masukkan hipotesis a * b = 1 dan kamu mendapat a ≠ 0."
+    },
+    "Rng.inv_ne_zero": {
+      "about": "Kebalikan bilangan bukan nol juga bukan 0. Masukkan hipotesis a ≠ 0 dan kamu mendapat a⁻¹ ≠ 0. Keluarkan sebelum bekerja dengan kebalikan dari kebalikan."
+    },
+    "Rng.inv_inv": {
+      "about": "Membalik bilangan bukan nol dua kali mengembalikannya. Masukkan hipotesis a ≠ 0 dan kamu mendapat a⁻¹⁻¹ = a."
+    },
+    "Rng.eq_zero_of_mul_eq_zero": {
+      "about": "Jika bilangan bukan nol dikali bilangan lain adalah 0, bilangan lain itu adalah 0. Kartu ini menerima dua hipotesis (a ≠ 0 dan a * b = 0), jadi pakai dengan have."
+    },
+    "Rng.eq_zero_or_ne": {
+      "about": "Aturan lapangan: setiap bilangan adalah 0 atau bukan 0. Pasang pada have dan masukkan a ke slot bilangan, dan muncul hipotesis a = 0 ∨ a ≠ 0. Belah hipotesis itu dengan cases dan kamu bisa membuktikan kasus a adalah 0 dan kasus a bukan 0 sendiri-sendiri. Kita menerimanya tanpa bukti."
+    },
+    "Rng.mul_eq_zero": {
+      "about": "Jika hasil kali adalah 0, salah satu dari dua faktornya adalah 0. Masukkan hipotesis a * b = 0 dan kamu mendapat a = 0 ∨ b = 0. Belah hipotesis itu dengan cases."
+    },
     "constructor": {
       "about": "Ketika tujuan berbentuk '… dan …' (∧), membelahnya menjadi dua. Buktikan yang kiri dan yang kanan secara terpisah. Tujuan berbentuk '… tepat ketika …' (↔) terbelah menjadi dua panah."
     },
@@ -5421,6 +7440,339 @@
     },
     "Sets.inter_union_sub": {
       "about": "Membagi rata irisan ke gabungan. Pakai pada hipotesis x ∈ A ∩ (B ∪ C) dengan apply dan ia menjadi x ∈ A ∩ B ∪ A ∩ C."
+    },
+    "MyNat.two_le_of_prime": {
+      "about": "Bilangan prima paling kecil 2. Masukkan hipotesis Prime p dan keluarlah 2 ≤ p. Kalau separuh keduanya juga diperlukan (pembaginya hanya 1 dan dirinya sendiri), pisahkan hipotesis itu dengan cases."
+    },
+    "MyNat.dvd_prime": {
+      "about": "Pembagi bilangan prima adalah 1 atau bilangan prima itu sendiri. Kartu ini menerima hipotesis Prime p dan d ∣ p, jadi dipakai dengan have. Hipotesis \"atau\" yang keluar dipisahkan dengan cases."
+    },
+    "MyNat.not_prime_one": {
+      "about": "1 bukan bilangan prima, karena bilangan prima paling kecil 2. Masukkan hipotesis Prime 1 dan keluarlah False."
+    },
+    "MyNat.two_ne_one": {
+      "about": "2 bukan 1. Masukkan hipotesis 2 = 1 dan keluarlah False. Dipakai untuk menutup cabang \"2 = 1\" yang muncul saat pembagi bilangan prima dipisahkan."
+    },
+    "MyNat.eq_zero_of_zero_dvd": {
+      "about": "Satu-satunya bilangan yang dibagi habis oleh 0 adalah 0, karena 0 kali apa pun adalah 0. Masukkan hipotesis 0 ∣ a dan keluarlah a = 0."
+    },
+    "MyNat.le_of_dvd": {
+      "about": "Pembagi tidak lebih besar daripada bilangannya. Tetapi 0 adalah kelipatan semua bilangan, jadi a ∣ b memberi a ≤ b atau b = 0. Masukkan hipotesisnya untuk mendapat hipotesis \"atau\", lalu pisahkan dengan cases."
+    },
+    "MyNat.le_two": {
+      "about": "Bilangan yang paling besar 2 hanyalah 0, 1, dan 2. Masukkan hipotesis a ≤ 2 dan keluarlah hipotesis \"atau\" dengan tiga kasus. Dipisahkan dengan cases, hasilnya a = 0 dan sisanya (a = 1 ∨ a = 2)."
+    },
+    "MyNat.dvd_two": {
+      "about": "Pembagi 2 hanyalah 1 dan 2. Masukkan hipotesis d ∣ 2 dan keluarlah d = 1 ∨ d = 2."
+    },
+    "MyNat.prime_two": {
+      "about": "2 adalah bilangan prima. Ia bilangan prima terkecil dan satu-satunya yang genap."
+    },
+    "MyNat.dvd_one": {
+      "about": "Satu-satunya pembagi 1 adalah 1. Masukkan hipotesis d ∣ 1 dan keluarlah d = 1."
+    },
+    "MyNat.coprime_succ": {
+      "about": "Satu-satunya bilangan yang membagi dua tetangga n dan succ n adalah 1. Kartu ini menerima dua hipotesis, jadi dipakai dengan have. Bilangan prima bukan 1, jadi tidak ada bilangan prima yang membagi dua bilangan bertetangga."
+    },
+    "MyNat.even_prime": {
+      "about": "Satu-satunya bilangan prima genap adalah 2. Kartu ini menerima hipotesis Prime p dan 2 ∣ p, jadi dipakai dengan have."
+    },
+    "MyNat.fact_zero": {
+      "about": "Aturan faktorial 1: faktorial dari 0 adalah 1, karena hasil kali tanpa apa pun adalah 1. Faktorial didefinisikan oleh aturan ini dan fact_succ. Ini definisi, jadi kamu menerimanya tanpa bukti."
+    },
+    "MyNat.fact_succ": {
+      "about": "Aturan faktorial 2: faktorial dari bilangan berikutnya (succ n) adalah faktorial dari n dikali succ n. Faktorial didefinisikan oleh aturan ini dan fact_zero. Ini definisi, jadi kamu menerimanya tanpa bukti."
+    },
+    "MyNat.fact_one": {
+      "about": "Faktorial dari 1 adalah 1."
+    },
+    "MyNat.fact_pos": {
+      "about": "Faktorial selalu paling sedikit 1, karena yang dikalikan hanya bilangan yang paling sedikit 1. Saat mengeluarkannya dengan have, masukkan sebuah bilangan."
+    },
+    "MyNat.dvd_fact": {
+      "about": "Bilangan d yang paling sedikit 1 dan paling banyak n membagi faktorial dari n, karena faktorial adalah hasil kali semua bilangan dari 1 sampai n. Kartu ini menerima asumsi 1 ≤ d dan d ≤ n, jadi pakailah dengan have."
+    },
+    "MyNat.prime_or_composite": {
+      "about": "Bilangan yang paling sedikit 2 adalah bilangan prima, atau punya pembagi yang paling sedikit 2 dan lebih kecil darinya (d lebih kecil dari n ditulis succ d ≤ n). Ini terlihat kalau pembaginya diperiksa satu per satu, jadi kamu menerimanya tanpa bukti. Masukkan asumsi 2 ≤ n dan keluar asumsi \"atau\". Pisahkan dengan cases."
+    },
+    "MyNat.prime_factor_self": {
+      "about": "Faktor prima dari bilangan prima p adalah p sendiri. Masukkan asumsi Prime p dan keluar \"p punya faktor prima\"."
+    },
+    "MyNat.prime_factor_of_dvd": {
+      "about": "Kalau d punya faktor prima dan d membagi n, maka n juga punya faktor prima, karena pembagi dari pembagi adalah pembagi. Kartu ini menerima dua asumsi, jadi pakailah dengan have."
+    },
+    "MyNat.exists_prime_factor_lt": {
+      "about": "Bilangan yang paling sedikit 2 punya faktor prima. Supaya induksi bisa menjangkau, pernyataannya diperluas menjadi tentang \"m yang lebih kecil dari n\" (succ m ≤ n). Kartu ini menerima asumsi succ m ≤ n dan 2 ≤ m, jadi pakailah dengan have. Untuk memakainya pada satu m saja, taruh succ m di tempat n dan beri le_refl (succ m)."
+    },
+    "Rng.vadd_comm": {
+      "about": "Aturan vektor: urutan menjumlahkan vektor tidak penting. Ini aturan yang sama dengan add_comm pada gelanggang. Karena milik vektor, namanya diawali v."
+    },
+    "Rng.vadd_zero": {
+      "about": "Aturan vektor: menambahkan vektor nol 0 tidak mengubah apa pun. 0 di sini adalah vektor, bukan bilangan."
+    },
+    "Rng.zero_vadd": {
+      "about": "Menambahkan vektor nol di depan juga tidak mengubah apa pun."
+    },
+    "Rng.vadd_assoc": {
+      "about": "Aturan vektor: saat menjumlahkan tiga vektor, tanda kurung boleh diletakkan di mana saja."
+    },
+    "Rng.vadd_neg": {
+      "about": "Aturan vektor: -v adalah vektor lawan dari v. Dijumlahkan dengan v hasilnya vektor nol."
+    },
+    "Rng.vsub_def": {
+      "about": "Pengurangan vektor u - v adalah tulisan pendek untuk u + -v. Buka pengurangan dengan kartu ini untuk mengerjakannya, dan pakai secara terbalik untuk menutupnya lagi."
+    },
+    "Rng.vsub_self": {
+      "about": "Vektor dikurangi dirinya sendiri adalah vektor nol."
+    },
+    "Rng.add_smul": {
+      "about": "Aturan meregangkan: (a + b) kali suatu vektor adalah a kali ditambah b kali. Membagi di sisi bilangan."
+    },
+    "Rng.one_smul": {
+      "about": "Aturan meregangkan: 1 kali suatu vektor adalah vektor itu sendiri."
+    },
+    "Rng.two_smul": {
+      "about": "(1 + 1) kali suatu vektor adalah vektor itu dijumlahkan dengan dirinya sendiri."
+    },
+    "Rng.eq_zero_of_vadd_self": {
+      "about": "Satu-satunya vektor yang tetap sama saat dijumlahkan dengan dirinya sendiri adalah vektor nol. Saat tujuannya \"… = 0\", apply menukarnya menjadi \"apakah ia tetap sama saat dijumlahkan dengan dirinya sendiri?\". Buktinya sama dengan eq_zero_of_add_self pada gelanggang, jadi kartu ini diterima tanpa bukti."
+    },
+    "Rng.zero_smul": {
+      "about": "Bilangan 0 kali suatu vektor adalah vektor nol. 0 di kiri adalah bilangan dan 0 di kanan adalah vektor nol."
+    },
+    "Rng.smul_add": {
+      "about": "Aturan meregangkan: meregangkan jumlah vektor sama dengan menjumlahkan vektor yang sudah diregangkan. Membagi di sisi vektor."
+    },
+    "Rng.smul_zero": {
+      "about": "Vektor nol tetap vektor nol, seberapa pun diregangkan."
+    },
+    "Rng.eq_vneg_of_vadd_eq_zero": {
+      "about": "Vektor yang menghasilkan vektor nol saat dijumlahkan dengan u adalah -u. Saat tujuannya \"… = -u\", apply menukarnya menjadi \"apakah jumlahnya vektor nol?\". Buktinya sama dengan eq_neg_of_add_eq_zero pada gelanggang, jadi kartu ini diterima tanpa bukti."
+    },
+    "Rng.neg_smul": {
+      "about": "-a kali suatu vektor adalah lawan dari a kali vektor itu."
+    },
+    "Rng.neg_one_smul": {
+      "about": "-1 kali suatu vektor adalah vektor lawannya. Dipakai terbalik, kartu ini mengubah vektor lawan menjadi perkalian dengan -1, sehingga aturan meregangkan bisa dipakai."
+    },
+    "Rng.smul_neg": {
+      "about": "a kali vektor lawan adalah lawan dari a kali vektor itu."
+    },
+    "Rng.mul_smul": {
+      "about": "Aturan meregangkan: (a * b) kali suatu vektor adalah b kali, lalu a kali hasilnya."
+    },
+    "Rng.smul_comm": {
+      "about": "Saat meregangkan dua kali, urutannya tidak penting."
+    },
+    "Rng.smul_sub": {
+      "about": "Meregangkan selisih vektor sama dengan mengurangkan vektor yang sudah diregangkan."
+    },
+    "Rng.sub_smul": {
+      "about": "(a - b) kali suatu vektor adalah a kali dikurangi b kali."
+    },
+    "Rng.eq_of_vsub_eq_zero": {
+      "about": "Jika selisihnya vektor nol, kedua vektor itu sama. Masukkan asumsi u - v = 0 dan keluar u = v. Buktinya sama dengan eq_of_sub_eq_zero pada gelanggang, jadi kartu ini diterima tanpa bukti."
+    },
+    "Rng.f_add": {
+      "about": "Aturan 1 pemetaan linear: f mengirim jumlah ke jumlah."
+    },
+    "Rng.f_smul": {
+      "about": "Aturan 2 pemetaan linear: mengirim vektor yang diregangkan sama dengan meregangkan vektor yang dikirim. Bilangannya keluar dari f."
+    },
+    "Rng.f_zero": {
+      "about": "f mengirim vektor nol ke vektor nol."
+    },
+    "Rng.f_neg": {
+      "about": "f mengirim vektor lawan ke vektor lawan."
+    },
+    "Rng.f_sub": {
+      "about": "f mengirim selisih ke selisih."
+    },
+    "Rng.f_sub_eq_zero": {
+      "about": "Jika f mengirim dua vektor ke tempat yang sama, f mengirim selisihnya ke vektor nol. Masukkan asumsi f u = f v dan keluar f (u - v) = 0."
+    },
+    "Rng.g_add": {
+      "about": "Aturan 1 pemetaan linear kedua g: g mengirim jumlah ke jumlah."
+    },
+    "Rng.g_smul": {
+      "about": "Aturan 2 pemetaan linear kedua g: mengirim vektor yang diregangkan sama dengan meregangkan vektor yang dikirim."
+    },
+    "Rng.g_zero": {
+      "about": "g mengirim vektor nol ke vektor nol."
+    },
+    "Rng.D_add": {
+      "about": "Aturan turunan: turunan dari jumlah adalah jumlah dari turunan."
+    },
+    "Rng.D_zero": {
+      "about": "Turunan dari fungsi yang selalu bernilai 0 adalah 0."
+    },
+    "Rng.D_neg": {
+      "about": "Turunan dari fungsi yang tandanya dibalik adalah turunan yang tandanya dibalik."
+    },
+    "Rng.D_sub": {
+      "about": "Turunan dari selisih adalah selisih dari turunan."
+    },
+    "Rng.D_mul": {
+      "about": "Aturan turunan (aturan perkalian): untuk menurunkan hasil kali, turunkan yang pertama lalu kalikan dengan yang kedua, kemudian kalikan yang pertama dengan turunan yang kedua, lalu jumlahkan. Dipakai terbalik, kartu ini melipat jumlah berbentuk seperti itu menjadi turunan dari hasil kali."
+    },
+    "Rng.D_X": {
+      "about": "Aturan turunan: turunan dari fungsi X (yang mengembalikan x) adalah 1."
+    },
+    "Rng.D_X_sq": {
+      "about": "Turunan dari x² adalah 2x. 2x ditulis X + X."
+    },
+    "Rng.D_one": {
+      "about": "Turunan dari fungsi yang selalu bernilai 1 adalah 0."
+    },
+    "Rng.D_two_mul": {
+      "about": "Turunan dari dua kali sebuah fungsi adalah dua kali turunannya."
+    },
+    "Rng.D_sq": {
+      "about": "Turunan kuadrat: menurunkan p² menghasilkan 2 · p kali turunan p. Turunan dari fungsi di dalamnya ikut serta. Dipakai terbalik, kartu ini melipat bentuk itu menjadi turunan dari kuadrat."
+    },
+    "Rng.D_X_mul": {
+      "about": "Turunan dari x kali sebuah fungsi."
+    },
+    "Rng.D_of_inv": {
+      "about": "Untuk dua fungsi yang hasil kalinya 1, jumlah dari dua turunan bergantian adalah 0. Kalau tujuan berbentuk seperti itu, apply menukarnya dengan \"apakah hasil kalinya 1?\". Kamu juga bisa memberi hipotesis p * q = 1 ke have untuk mengeluarkan persamaannya."
+    },
+    "Rng.D_sin": {
+      "about": "Aturan turunan: turunan dari sin adalah cos."
+    },
+    "Rng.D_cos": {
+      "about": "Aturan turunan: turunan dari cos adalah -sin."
+    },
+    "Rng.D_D_sin": {
+      "about": "Menurunkan sin dua kali menghasilkan -sin."
+    },
+    "Rng.D_D_cos": {
+      "about": "Menurunkan cos dua kali menghasilkan -cos."
+    },
+    "Rng.D_sin_sq": {
+      "about": "Turunan dari sin²."
+    },
+    "Rng.D_cos_sq": {
+      "about": "Turunan dari cos². Ada tanda minusnya."
+    },
+    "Rng.D_exp": {
+      "about": "Aturan turunan: exp (fungsi eksponen eˣ) adalah turunannya sendiri."
+    },
+    "Rng.P_add": {
+      "about": "Aturan peluang: jika dua kejadian tidak bisa terjadi bersamaan, peluangnya dijumlahkan. Dengan apply pada tujuan P (A ∪ B) = P A + P B, yang tersisa adalah \"apakah keduanya tidak beririsan\"; pada hipotesis A ∩ B = ∅, hipotesis itu berubah menjadi persamaan peluang."
+    },
+    "Rng.inter_compl": {
+      "about": "Aturan kejadian: A dan komplemen A tidak terjadi bersamaan. Kamu juga bisa menaruhnya di have, mengisi kejadiannya, dan mengambilnya sebagai hipotesis."
+    },
+    "Rng.union_compl": {
+      "about": "Aturan kejadian: dari A dan komplemen A, salah satunya pasti terjadi."
+    },
+    "Rng.P_univ": {
+      "about": "Aturan peluang: peluang kejadian pasti Ω adalah 1."
+    },
+    "Rng.P_compl_add": {
+      "about": "Peluang terjadi ditambah peluang tidak terjadi sama dengan 1."
+    },
+    "Rng.P_compl": {
+      "about": "Peluang tidak terjadi adalah 1 dikurangi peluang terjadi."
+    },
+    "Rng.compl_univ": {
+      "about": "Aturan kejadian: komplemen kejadian pasti adalah kejadian mustahil."
+    },
+    "Rng.P_empty": {
+      "about": "Peluang kejadian mustahil adalah 0."
+    },
+    "Rng.sub_zero": {
+      "about": "Mengurangi 0 tidak mengubah apa pun."
+    },
+    "Rng.split": {
+      "about": "Aturan kejadian: A adalah gabungan \"A dan B\" dengan \"A dan bukan B\"."
+    },
+    "Rng.split_disj": {
+      "about": "Aturan kejadian: \"A dan B\" dan \"A dan bukan B\" tidak terjadi bersamaan. Taruh di have, isi dua kejadian, dan pakai sebagai hipotesis."
+    },
+    "Rng.P_split": {
+      "about": "Peluang A terbagi menjadi sisi ketika B terjadi dan sisi ketika B tidak terjadi. Jika dipakai terbalik, P A dipecah menjadi jumlah dua bagian."
+    },
+    "Rng.P_inter_compl": {
+      "about": "Peluang A terjadi dan B tidak adalah peluang A dikurangi peluang keduanya terjadi."
+    },
+    "Rng.union_rest": {
+      "about": "Aturan kejadian: A digabung dengan \"bagian B yang bukan A\" adalah A ∪ B."
+    },
+    "Rng.rest_disj": {
+      "about": "Aturan kejadian: A dan \"bagian B yang bukan A\" tidak terjadi bersamaan. Taruh di have, isi dua kejadian, dan pakai sebagai hipotesis."
+    },
+    "Rng.P_union_rest": {
+      "about": "Memecah peluang gabungan menjadi dua bagian yang tidak beririsan: seluruh A dan bagian B yang bukan A."
+    },
+    "Rng.inter_comm": {
+      "about": "Aturan kejadian: \"A dan B\" dan \"B dan A\" adalah kejadian yang sama."
+    },
+    "Rng.P_union_add_inter": {
+      "about": "Prinsip inklusi-eksklusi: peluang gabungan ditambah peluang irisan sama dengan jumlah kedua peluang, karena bagian yang beririsan dihitung dua kali."
+    },
+    "Rng.mul_rule": {
+      "about": "Aturan peluang bersyarat: peluang A ketika B terjadi (Pc A B) dikali peluang B adalah peluang keduanya terjadi."
+    },
+    "Rng.inter_univ": {
+      "about": "Aturan kejadian: menghubungkan dengan \"dan\" ke kejadian pasti tidak mengubah apa pun."
+    },
+    "Rng.Pc_univ": {
+      "about": "Dengan kejadian pasti sebagai syarat, hasilnya peluang biasa."
+    },
+    "Rng.inter_self": {
+      "about": "Aturan kejadian: \"A dan A\" adalah A."
+    },
+    "Rng.bayes": {
+      "about": "Teorema Bayes: membalik syarat. Peluang A dengan syarat B dikali peluang B sama dengan peluang B dengan syarat A dikali peluang A."
+    },
+    "Rng.P_total": {
+      "about": "Hukum peluang total: pisahkan kasus B dan kasus bukan B lalu jumlahkan, hasilnya peluang A. Jika dipakai terbalik, P A dipecah menjadi kasus."
+    },
+    "Rng.indep_compl": {
+      "about": "Jika A dan B saling bebas, A dan komplemen B juga saling bebas. Dengan apply pada tujuan, yang tersisa adalah \"apakah A dan B saling bebas\". Kamu juga bisa mengisi hipotesis saling bebas ke have dan mengambil persamaannya."
+    },
+    "Rng.E_add": {
+      "about": "Aturan nilai harapan: nilai harapan dari jumlah adalah jumlah dari nilai harapan."
+    },
+    "Rng.E_zero": {
+      "about": "Nilai harapan peubah acak yang selalu 0 adalah 0."
+    },
+    "Rng.E_neg": {
+      "about": "Nilai harapan peubah acak yang tandanya dibalik adalah nilai harapan yang tandanya dibalik."
+    },
+    "Rng.E_sub": {
+      "about": "Nilai harapan dari selisih adalah selisih dari nilai harapan."
+    },
+    "Rng.E_one": {
+      "about": "Aturan nilai harapan: nilai harapan peubah acak yang selalu 1 adalah 1."
+    },
+    "Rng.E_E_mul": {
+      "about": "Aturan nilai harapan: nilai harapan adalah bilangan tetap, jadi bisa keluar dari E."
+    },
+    "Rng.E_E": {
+      "about": "Nilai harapan dari nilai harapan adalah nilai harapan itu sendiri."
+    },
+    "Rng.E_center": {
+      "about": "Nilai harapan peubah acak dikurangi rata-ratanya adalah 0."
+    },
+    "Rng.E_mul_E": {
+      "about": "Nilai harapan yang dikalikan dari kanan juga bisa keluar dari E."
+    },
+    "Rng.var_def": {
+      "about": "Definisi variansi: nilai harapan dari kuadrat dikurangi kuadrat dari nilai harapan. Jika dipakai terbalik, bentuk itu dilipat menjadi Var."
+    },
+    "Rng.cov_def": {
+      "about": "Definisi kovariansi: nilai harapan dari hasil kali dikurangi hasil kali dari nilai harapan. Jika dipakai terbalik, bentuk itu dilipat menjadi Cov."
+    },
+    "Rng.cov_self": {
+      "about": "Kovariansi dengan dirinya sendiri adalah variansi."
+    },
+    "Rng.cov_comm": {
+      "about": "Kovariansi tidak berubah jika urutannya ditukar."
+    },
+    "Rng.cov_center": {
+      "about": "Kovariansi adalah nilai harapan dari hasil kali simpangan masing-masing terhadap rata-ratanya."
     }
   }
 }

@@ -295,6 +295,8 @@
     <string name="goal_ring_element">환의 원소</string>
     <string name="goal_proposition">명제</string>
     <string name="goal_set_element">원소</string>
+    <string name="goal_vector">벡터</string>
+    <string name="goal_event">사건</string>
     <string name="goal_set">집합</string>
     <string name="goal_false">거짓 (False)</string>
     <string name="goal_tab">목표 %1$d</string>

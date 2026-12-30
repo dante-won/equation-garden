@@ -1,0 +1,39 @@
+{"constants":0,"event":"ready","lean":"4.33.0","us":0}
+{"cmd":"start","contentVersion":"<contentVersion>","customTheorems":[],"id":0}
+{"contentVersion":"<contentVersion>","failedTheorems":[],"id":0,"lean":"4.33.0","ok":true,"protocol":1,"us":0}
+{"cards":["Sets.inter_subset_left","Sets.subset_trans","Sets.subset_union_left","Sets.inter_swap","Sets.subset_antisymm","Sets.compl_union_sub","Sets.union_compl_sub","Sets.inter_union_sub"],"cmd":"openLevel","id":1,"tactics":["rfl","rw","nth_rw","exact","at","intro","apply","cases","cases_and","constructor","have","left","right","cases_or","contradiction","use","obtain"],"theorem":"Sets.surj_of_undo","tidy":[]}
+{"done":false,"goals":[{"case":"","chips":{"nums":[],"ops":[{"kind":"prefix","text":"f"},{"kind":"prefix","text":"g"}],"vars":[]},"hyps":[{"name":"hg","tree":{"args":[{"args":[{"args":[{"args":[{"path":[0,0,0,0],"str":"y","var":"y"}],"op":"g","path":[0,0,0],"str":"g y"}],"op":"f","path":[0,0],"str":"f (g y)"},{"path":[0,1],"str":"y","var":"y"}],"op":"=","path":[0],"str":"f (g y) = y"}],"op":"∀","path":[],"str":"∀ (y : U), f (g y) = y"},"type":"∀ (y : U), f (g y) = y"}],"target":"∀ (y : U), ∃ x, f x = y","tree":{"args":[{"args":[{"args":[{"args":[{"path":[0,0,0,0],"str":"x","var":"x"}],"op":"f","path":[0,0,0],"str":"f x"},{"path":[0,0,1],"str":"y","var":"y"}],"op":"=","path":[0,0],"str":"f x = y"}],"binder":"x","op":"∃","path":[0],"str":"∃ x, f x = y"}],"op":"∀","path":[],"str":"∀ (y : U), ∃ x, f x = y"}}],"id":1,"ok":true,"stateId":0,"us":0}
+{"cmd":"runTactic","id":2,"stateId":0,"tactic":"rw ["}
+{"error":{"kind":"parse","message":"<garden>:1:4: unexpected end of input; expected ']'","pos":4},"id":2,"ok":false,"us":0}
+{"cmd":"runTactic","id":3,"stateId":0,"tactic":"decide"}
+{"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `decide` 를 쓸 수 없습니다","name":"decide","pos":0},"id":3,"ok":false,"us":0}
+{"cmd":"runTactic","id":4,"stateId":0,"tactic":"rw [add_zeroo]"}
+{"error":{"kind":"unknown_name","message":"Unknown identifier `add_zeroo`","name":"add_zeroo","pos":4},"id":4,"ok":false,"us":0}
+{"cmd":"runTactic","id":5,"stateId":0,"tactic":"rw [one_eq_succ_zero]"}
+{"error":{"kind":"unknown_name","message":"Unknown identifier `one_eq_succ_zero`","name":"one_eq_succ_zero","pos":4},"id":5,"ok":false,"us":0}
+{"cmd":"runTactic","id":6,"stateId":0,"tactic":"rw [← inter_union_sub]"}
+{"error":{"kind":"other","message":"Invalid rewrite argument: Expected an equality or iff proof or definition name, but\n  Sets.inter_union_sub ?A ?B ?C ?x ?a✝\nis a proof of\n  ?x ∈ ?A ∩ ?B ∪ ?A ∩ ?C","pos":4},"id":6,"ok":false,"us":0}
+{"cmd":"runTactic","id":7,"stateId":0,"tactic":"induction hg"}
+{"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `induction` 를 쓸 수 없습니다","name":"induction","pos":0},"id":7,"ok":false,"us":0}
+{"cmd":"runTactic","id":8,"stateId":0,"tactic":"exact hg"}
+{"error":{"kind":"mismatch","message":"Type mismatch\n  hg\nhas type\n  ∀ (y : Sets.U), Sets.f (Sets.g y) = y\nbut is expected to have type\n  ∀ (y : Sets.U), Exists fun x => Sets.f x = y","pos":0},"id":8,"ok":false,"us":0}
+{"cmd":"applicableCards","goal":0,"id":9,"stateId":0}
+{"cards":[],"id":9,"moves":["intro"],"ok":true,"us":0}
+{"cmd":"runTactic","id":10,"stateId":0,"tactic":"intro"}
+{"done":false,"goals":[{"case":"","chips":{"nums":[],"ops":[{"kind":"prefix","text":"f"},{"kind":"prefix","text":"g"}],"vars":["y"]},"hyps":[{"name":"hg","tree":{"args":[{"args":[{"args":[{"args":[{"path":[0,0,0,0],"str":"y","var":"y"}],"op":"g","path":[0,0,0],"str":"g y"}],"op":"f","path":[0,0],"str":"f (g y)"},{"path":[0,1],"str":"y","var":"y"}],"op":"=","path":[0],"str":"f (g y) = y"}],"op":"∀","path":[],"str":"∀ (y : U), f (g y) = y"},"type":"∀ (y : U), f (g y) = y"},{"name":"y","type":"U"}],"target":"∃ x, f x = y","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"x","var":"x"}],"op":"f","path":[0,0],"str":"f x"},{"path":[0,1],"str":"y","var":"y"}],"op":"=","path":[0],"str":"f x = y"}],"binder":"x","op":"∃","path":[],"str":"∃ x, f x = y"},"witness":{"body":"f ☐ = y","nums":[],"ops":[{"kind":"prefix","text":"f"},{"kind":"prefix","text":"g"}],"tree":{"args":[{"args":[{"path":[0,0],"str":"☐","var":"☐"}],"op":"f","path":[0],"str":"f ☐"},{"path":[1],"str":"y","var":"y"}],"op":"=","path":[],"str":"f ☐ = y"},"var":"☐","vars":["y"]}}],"id":10,"ok":true,"stateId":1,"us":0}
+{"cmd":"applicableCards","goal":0,"id":11,"stateId":1}
+{"cards":[],"id":11,"ok":true,"us":0}
+{"cmd":"runTactic","id":12,"preview":true,"stateId":1,"tactic":"use g y"}
+{"done":false,"goals":[{"case":"","chips":{"nums":[],"ops":[{"kind":"prefix","text":"f"},{"kind":"prefix","text":"g"}],"vars":["y"]},"hyps":[{"name":"hg","tree":{"args":[{"args":[{"args":[{"args":[{"path":[0,0,0,0],"str":"y","var":"y"}],"op":"g","path":[0,0,0],"str":"g y"}],"op":"f","path":[0,0],"str":"f (g y)"},{"path":[0,1],"str":"y","var":"y"}],"op":"=","path":[0],"str":"f (g y) = y"}],"op":"∀","path":[],"str":"∀ (y : U), f (g y) = y"},"type":"∀ (y : U), f (g y) = y"},{"name":"y","type":"U"}],"target":"f (g y) = y","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"y","var":"y"}],"op":"g","path":[0,0],"str":"g y"}],"op":"f","path":[0],"str":"f (g y)"},{"path":[1],"str":"y","var":"y"}],"op":"=","path":[],"str":"f (g y) = y"}}],"id":12,"ok":true,"us":0}
+{"cmd":"runTactic","id":13,"stateId":1,"tactic":"use g y"}
+{"done":false,"goals":[{"case":"","chips":{"nums":[],"ops":[{"kind":"prefix","text":"f"},{"kind":"prefix","text":"g"}],"vars":["y"]},"hyps":[{"name":"hg","tree":{"args":[{"args":[{"args":[{"args":[{"path":[0,0,0,0],"str":"y","var":"y"}],"op":"g","path":[0,0,0],"str":"g y"}],"op":"f","path":[0,0],"str":"f (g y)"},{"path":[0,1],"str":"y","var":"y"}],"op":"=","path":[0],"str":"f (g y) = y"}],"op":"∀","path":[],"str":"∀ (y : U), f (g y) = y"},"type":"∀ (y : U), f (g y) = y"},{"name":"y","type":"U"}],"target":"f (g y) = y","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"y","var":"y"}],"op":"g","path":[0,0],"str":"g y"}],"op":"f","path":[0],"str":"f (g y)"},{"path":[1],"str":"y","var":"y"}],"op":"=","path":[],"str":"f (g y) = y"}}],"id":13,"ok":true,"stateId":2,"us":0}
+{"cmd":"applicableCards","goal":0,"id":14,"stateId":2}
+{"cards":[],"id":14,"moves":["apply hg"],"ok":true,"us":0}
+{"cmd":"runTactic","id":15,"stateId":2,"tactic":"rw [hg]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":[],"ops":[{"kind":"prefix","text":"f"},{"kind":"prefix","text":"g"}],"vars":["y"]},"hyps":[{"name":"hg","tree":{"args":[{"args":[{"args":[{"args":[{"path":[0,0,0,0],"str":"y","var":"y"}],"op":"g","path":[0,0,0],"str":"g y"}],"op":"f","path":[0,0],"str":"f (g y)"},{"path":[0,1],"str":"y","var":"y"}],"op":"=","path":[0],"str":"f (g y) = y"}],"op":"∀","path":[],"str":"∀ (y : U), f (g y) = y"},"type":"∀ (y : U), f (g y) = y"},{"name":"y","type":"U"}],"target":"y = y","tree":{"args":[{"path":[0],"str":"y","var":"y"},{"path":[1],"str":"y","var":"y"}],"op":"=","path":[],"str":"y = y"}}],"id":15,"ok":true,"stateId":3,"us":0}
+{"cmd":"applicableCards","goal":0,"id":16,"stateId":3}
+{"cards":[],"id":16,"ok":true,"us":0}
+{"cmd":"runTactic","id":17,"stateId":3,"tactic":"rfl"}
+{"done":true,"goals":[],"id":17,"ok":true,"proofOk":true,"stateId":4,"us":0,"uses":["Sets.U","Eq","Sets.f","Sets.g","Exists.intro","Eq.mpr","id","congrArg","Eq.refl"]}
+{"cmd":"release","id":18}
+{"id":18,"ok":true,"states":0,"us":0}

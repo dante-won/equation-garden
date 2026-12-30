@@ -47,11 +47,32 @@ object Tips {
         Concept("image", stages = setOf("hom.14")),
         Concept("commutator", stages = setOf("commute.9", "commute.10")),
         Concept("ring", world = "plus"),
+        Concept("field", world = "field"),
         // 부분집합 목표는 intro 가 원소를 먼저 받는다. 힌트를 열지 않으면 알 길이 없어서 그 목표가 처음 나오는 판에서 알려 준다.
         Concept("subset", stages = setOf("set.7"), example = CardExample(before = "A ⊆ B", tactic = "intro", after = "x ∈ A → x ∈ B")),
         // 정수론에는 새 택틱이 없어 짚어 주는 것이 없는데, ∣ 는 처음 보는 기호이고 그 안의 "어떤 수가 있다"는 화면에 보이지 않는다.
         // 뜻과, 그 수를 use 로 내놓는다는 것을 월드의 첫 판에서 알려 준다.
         Concept("dvd", world = "integer", example = CardExample(before = "a ∣ a * b", tactic = "use b", after = "a * b = a * b")),
+        // 함수 월드: 새 글자 f, g 와 풀어 적은 "단사", "전사". 낱말은 화면의 식에 나오지 않아서 그 모양의 가정이 처음 나오는 판에서 알려 준다.
+        Concept("function", world = "fn"),
+        Concept("injective", stages = setOf("fn.3"), example = CardExample(hyp = "f a = f b", before = "a = b", tactic = "apply hf at h", after = "a = b", hypAfter = "a = b")),
+        Concept("surjective", stages = setOf("fn.9")),
+        // 소수 나무: Prime p 는 문장 둘을 묶은 이름이라 화면의 글만으로는 뜻을 알 수 없다. 뜻과 가르는 법을 첫 월드에서 알려 준다.
+        Concept("prime", world = "prime", example = CardExample(hyp = "Prime p", before = "2 ≤ p", tactic = "cases h", after = "2 ≤ p", hypAfter = "2 ≤ p")),
+        Concept("factorial", world = "factor", example = CardExample(before = "fact (succ n) = a", tactic = "rw [fact_succ]", after = "succ n * fact n = a")),
+        Concept("vector", world = "vec", example = CardExample(before = "(a + b) * v = u", tactic = "rw [add_smul]", after = "a * v + b * v = u")),
+        Concept("linmap", world = "linmap", example = CardExample(before = "f (u + v) = w", tactic = "rw [f_add]", after = "f u + f v = w")),
+        Concept("nullspace", stages = setOf("linmap.6")),
+        Concept("eigen", stages = setOf("linmap.15")),
+        Concept("derivative", world = "deriv", example = CardExample(before = "D (p * q) = r", tactic = "rw [D_mul]", after = "D p * q + p * D q = r")),
+        Concept("trig", world = "wave", example = CardExample(before = "D sin = p", tactic = "rw [D_sin]", after = "cos = p")),
+        Concept("expfn", stages = setOf("wave.8")),
+        Concept("diffeq", stages = setOf("wave.11")),
+        Concept("probability", world = "chance", example = CardExample(before = "P Aᶜ = a", tactic = "rw [P_compl]", after = "1 - P A = a")),
+        Concept("conditional", world = "cond", example = CardExample(before = "Pc A B * P B = a", tactic = "rw [mul_rule]", after = "P (A ∩ B) = a")),
+        Concept("independent", stages = setOf("cond.9")),
+        Concept("expectation", world = "expect", example = CardExample(before = "E (X + Y) = Z", tactic = "rw [E_add]", after = "E X + E Y = Z")),
+        Concept("variance", stages = setOf("expect.10")),
     )
 
     /**

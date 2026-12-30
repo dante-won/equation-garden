@@ -8,6 +8,18 @@
     },
     "logic": {
       "name": "Logic"
+    },
+    "prime": {
+      "name": "Primes"
+    },
+    "linear": {
+      "name": "Linear Algebra"
+    },
+    "calculus": {
+      "name": "Calculus"
+    },
+    "prob": {
+      "name": "Probability"
     }
   },
   "worlds": {
@@ -71,6 +83,9 @@
     "expand": {
       "name": "Expand and Factor"
     },
+    "field": {
+      "name": "Fields"
+    },
     "and": {
       "name": "And"
     },
@@ -88,6 +103,36 @@
     },
     "np1": {
       "name": "Naturals+"
+    },
+    "fn": {
+      "name": "Functions"
+    },
+    "prime": {
+      "name": "Divisors and Primes"
+    },
+    "factor": {
+      "name": "Prime Factors and Factorials"
+    },
+    "vec": {
+      "name": "Vectors"
+    },
+    "linmap": {
+      "name": "Linear Maps"
+    },
+    "deriv": {
+      "name": "Derivatives"
+    },
+    "wave": {
+      "name": "Exponentials and Waves"
+    },
+    "chance": {
+      "name": "Events and Probability"
+    },
+    "cond": {
+      "name": "Conditional Probability"
+    },
+    "expect": {
+      "name": "Expected Value"
     }
   },
   "stages": {
@@ -2863,6 +2908,141 @@
         "rw [mul_comm (a - b) (a + b)], rw [add_mul_sub], rw [h], rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
       ]
     },
+    "field.1": {
+      "name": "Reciprocals of nonzero numbers",
+      "teaches": "The reciprocal a⁻¹ and the rule card mul_inv: used on a hypothesis a ≠ 0 it gives a * a⁻¹ = 1",
+      "hints": [
+        "These numbers now have reciprocals (⁻¹). A reciprocal is the partner that multiplies to 1. But 0 has no such partner, so the rule card mul_inv gives its equation only when it takes a hypothesis saying 'a is not 0'. Hypothesis h is exactly that.",
+        "Put mul_inv on apply and use it on h, and h becomes a * a⁻¹ = 1. Turn the a * a⁻¹ in the goal into 1 with that h, then erase the 1 with one_mul.",
+        "apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.2": {
+      "name": "1 from the front as well",
+      "teaches": "A reciprocal multiplied in front gives 1 too. First flip the goal into the shape the card gives",
+      "hints": [
+        "The product is 1 with the reciprocal in front as well. The order of a product can be swapped for these numbers, so flipping the goal gives the shape mul_inv produces.",
+        "Flip the goal into a * a⁻¹ = 1 with mul_comm. Use mul_inv on h and h becomes that very equation. Hand it in as it is.",
+        "rw [mul_comm], apply mul_inv at h, exact h"
+      ]
+    },
+    "field.3": {
+      "name": "Practice: Multiply and undo",
+      "teaches": "For a nonzero number, multiplying can be undone with the reciprocal",
+      "hints": [
+        "Multiply by a, then by the reciprocal of a, and you are back where you started. That is what division does. Move the parentheses so that the reciprocal meets a.",
+        "Use inv_mul, the card from the previous level, on h and h becomes a⁻¹ * a = 1. Use mul_assoc backwards to group it as a⁻¹ * a * b, turn that into 1 with h, and erase the 1 with one_mul.",
+        "apply inv_mul at h, rw [← mul_assoc], rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.4": {
+      "name": "Nonzero numbers can be erased",
+      "teaches": "Eraser for products: a number multiplied on both sides can be erased if it is not 0",
+      "hints": [
+        "Both sides are multiplied by the same number a. If a is not 0, it can be erased. If it is 0, it cannot (0 * 1 = 0 * 2, yet 1 and 2 differ). Write b as 1 * b and turn that 1 into a⁻¹ * a, and there is a place for hypothesis h.",
+        "Use inv_mul on ha and ha becomes a⁻¹ * a = 1. Use one_mul backwards to turn the b in the goal into 1 * b (put b into the number slot), then use ha backwards to turn the 1 into a⁻¹ * a. Move the parentheses to the back to get a⁻¹ * (a * b), and h turns a * b into a * c. Move the parentheses back and erase with ha and one_mul, and c is left.",
+        "apply inv_mul at ha, rw [← one_mul b], rw [← ha], rw [mul_assoc], rw [h], rw [← mul_assoc], rw [ha], rw [one_mul], rfl"
+      ]
+    },
+    "field.5": {
+      "name": "0 and 1 are different",
+      "teaches": "Rule card zero_ne_one. A ≠ in the goal is taken in with intro, and 0 = 1 is a contradiction",
+      "hints": [
+        "One more rule card. In a field, 0 and 1 are different numbers (zero_ne_one). With it you can show that a number with a reciprocal is not 0. A ≠ in the goal is an arrow. Suppose a is 0 and derive a contradiction.",
+        "Take in h2: a = 0 with intro and the goal is False. Turn the a in h into 0 with h2 and reduce with zero_mul, and h reads 0 = 1. Use zero_ne_one on h and it becomes False.",
+        "intro, rw [h2] at h, rw [zero_mul] at h, apply zero_ne_one at h, exact h"
+      ]
+    },
+    "field.6": {
+      "name": "A reciprocal is not 0",
+      "teaches": "The reciprocal of a nonzero number is not 0 either. Change the hypothesis twice with cards",
+      "hints": [
+        "If a is not 0, its reciprocal is not 0 either, because the reciprocal has a partner (a) that multiplies with it to give 1. The card from the previous level says just that.",
+        "Use inv_mul on h and h becomes a⁻¹ * a = 1. Use ne_zero_of_mul_eq_one on it and h becomes a⁻¹ ≠ 0.",
+        "apply inv_mul at h, apply ne_zero_of_mul_eq_one at h, exact h"
+      ]
+    },
+    "field.7": {
+      "name": "The reciprocal of a reciprocal",
+      "teaches": "Flipping a nonzero number twice gives it back. Both a⁻¹⁻¹ and a are reciprocals of a⁻¹, and a reciprocal is unique",
+      "hints": [
+        "The reciprocal of the reciprocal is the original number. There are two numbers that multiply with a⁻¹ to give 1: one is a⁻¹⁻¹ and the other is a. Level 4 of Expand and Factor showed that a reciprocal is unique. Hypothesis h is needed twice, so take it out once with have. A hypothesis put into have stays on the board.",
+        "Put inv_mul on have with h and you get h2: a⁻¹ * a = 1, and h stays. Use inv_ne_zero on the h that is left and it becomes a⁻¹ ≠ 0, then use mul_inv on it and it becomes a⁻¹ * a⁻¹⁻¹ = 1. Put inv_unique on have with h and then h2, and a⁻¹⁻¹ = a comes out.",
+        "have h2 := inv_mul h, apply inv_ne_zero at h, apply mul_inv at h, have h3 := inv_unique h h2, exact h3"
+      ]
+    },
+    "field.8": {
+      "name": "If a nonzero number times b is 0",
+      "teaches": "Writing 0 as a * 0 gives the shape the eraser takes",
+      "hints": [
+        "A nonzero a times b gave 0. Then b is 0. The eraser from level 4, mul_left_cancel, needs both sides to start with a. Write the 0 in the hypothesis as a product with a.",
+        "Use mul_zero backwards to turn the 0 in h into a * 0 (put a into the number slot). Once h reads a * b = a * 0, put mul_left_cancel on have with ha and h to get b = 0.",
+        "rw [← mul_zero a] at h, have h2 := mul_left_cancel ha h, exact h2"
+      ]
+    },
+    "field.9": {
+      "name": "If one is 0, so is the product",
+      "teaches": "An 'or' hypothesis is split with cases, and each branch is proved separately",
+      "hints": [
+        "Hypothesis h says 'a is 0 or b is 0'. Which of the two holds is not known, so both cases must be proved. cases splits the hypothesis and makes two goals.",
+        "Split h with cases: in the first branch h is a = 0, in the second h is b = 0. In each branch turn the letter in the goal into 0 with h, then finish the first branch with zero_mul and the second with mul_zero.",
+        "cases h, rw [h], rw [zero_mul], rfl, rw [h], rw [mul_zero], rfl"
+      ]
+    },
+    "field.10": {
+      "name": "Zero or not zero",
+      "teaches": "Rule card eq_zero_or_ne: every number is 0 or is not 0. Take it out with have and split it with cases",
+      "hints": [
+        "This time no hypothesis says whether a is 0. The equation holds either way. The last rule card, eq_zero_or_ne, gives 'a is 0 or a is not 0'. Take it out and split into the two cases.",
+        "Put eq_zero_or_ne on have and put a into the number slot, and you get h: a = 0 ∨ a ≠ 0. Split it with cases. In the first branch turn every a into 0 with h and finish with mul_zero. In the second branch use mul_inv on h and solve it as in level 1.",
+        "have h := eq_zero_or_ne a, cases h, rw [h], rw [mul_zero], rfl, apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.11": {
+      "name": "Pick a side",
+      "teaches": "For an 'or' goal, choose the side to prove with left or right",
+      "hints": [
+        "The goal says 'a is 0 or b is 0'. Proving one of the two is enough. a is not 0, so the side that can be proved is determined.",
+        "Choose the right side b = 0 with right. Put eq_zero_of_mul_eq_zero, the card from level 8, on have with ha and h, and b = 0 comes out.",
+        "right, have h2 := eq_zero_of_mul_eq_zero ha h, exact h2"
+      ]
+    },
+    "field.12": {
+      "name": "Boss: If a product is 0",
+      "teaches": "In a field, if a product is 0 then one of the two factors is 0",
+      "hints": [
+        "If two numbers multiply to 0, one of them is 0. This is why equations can be solved by factoring. This time it is not known whether a is 0. When it is not known, split into cases.",
+        "Put eq_zero_or_ne on have with a to get h2: a = 0 ∨ a ≠ 0 and split it with cases. In the first branch choose left and h2 is the goal itself. In the second branch choose right and, as in the previous level, put eq_zero_of_mul_eq_zero on have with h2 and h.",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, have h3 := eq_zero_of_mul_eq_zero h2 h, exact h3"
+      ]
+    },
+    "field.c1": {
+      "name": "Challenge: A product of two nonzero numbers",
+      "teaches": "Nonzero numbers multiply to a nonzero number",
+      "hints": [
+        "The product of two nonzero numbers is not 0. It is the boss read the other way around. A ≠ in the goal can be taken in with intro.",
+        "Take in h: a * b = 0 with intro, then put eq_zero_of_mul_eq_zero on have with ha and h to get h2: b = 0. Use hb on h2 and it becomes False.",
+        "intro, have h2 := eq_zero_of_mul_eq_zero ha h, apply hb at h2, exact h2"
+      ]
+    },
+    "field.c2": {
+      "name": "Challenge: Numbers equal to their square",
+      "teaches": "In a field, the only numbers equal to their own square are 0 and 1",
+      "hints": [
+        "The boss of Rings was about a ring where every number equals its square. In a field only 0 and 1 are like that. When a is not 0, one a can be erased from both sides.",
+        "Split into the cases a is 0 and a is not 0 with eq_zero_or_ne. If it is 0, choose left. Otherwise choose right, and use mul_one backwards to turn only the third a in h into a * 1. Once h reads a * a = a * 1, put mul_left_cancel on have with h2 and h to get a = 1.",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, nth_rw 3 [← mul_one a] at h, have h3 := mul_left_cancel h2 h, exact h3"
+      ]
+    },
+    "field.c3": {
+      "name": "Challenge: Numbers whose square is 1",
+      "teaches": "In a field, the only numbers whose square is 1 are 1 and -1. Factor, then split with the boss's card",
+      "hints": [
+        "Find the numbers whose square is 1. At school, a * a - 1 = 0 was factored into (a + 1) * (a - 1) = 0. It is the same here. The card from level 7 of Expand and Factor does the factoring, and the boss's card splits the product.",
+        "Put add_mul_sub on have with a and 1 and you get h2: (a + 1) * (a - 1) = a * a - 1 * 1. Use h, mul_one and sub_self on h2 in turn and its right side becomes 0. Use mul_eq_zero on h2 and split it with cases. In the first branch, a + 1 = 0, choose right, flip it into 1 + a = 0 with add_comm, then use eq_neg_of_add_eq_zero, the card from level 6 of Rings. In the second branch, a - 1 = 0, choose left and use eq_of_sub_eq_zero.",
+        "have h2 := add_mul_sub a 1, rw [h] at h2, rw [mul_one] at h2, rw [sub_self] at h2, apply mul_eq_zero at h2, cases h2, right, rw [add_comm] at h2, apply eq_neg_of_add_eq_zero at h2, exact h2, left, apply eq_of_sub_eq_zero at h2, exact h2"
+      ]
+    },
     "and.1": {
       "name": "The left of the two",
       "teaches": "Propositions P, Q and 'and' (∧). cases splits a hypothesis into two lines",
@@ -4752,6 +4932,1815 @@
         "Take out le_total a b with have and split with cases. In each branch take out c with obtain, rewrite the larger number, and provide c * c with use: an equation is left. Turn the doubling into a sum of two copies with mul_comm and mul_two, expand everything with add_mul and mul_add, then line up the order of adding. If you first make \"(a + c) * (a + c) expanded\" as a theorem in the greenhouse, the proof gets much shorter.",
         "have h := le_total a b, cases h, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [mul_add], rw [mul_comm c a], rw [add_assoc], rw [add_assoc], rw [add_left_comm (a * c) (a * a + a * c) (c * c)], rfl, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [add_mul], rw [add_mul], rw [mul_comm b c], rw [add_right_comm (b * b + c * b) (c * b + c * c) (b * b)], rw [← add_assoc], rw [add_assoc], rfl"
       ]
+    },
+    "fn.1": {
+      "name": "Same in, same out",
+      "teaches": "The new letter f: a function that sends elements to elements. Put the same thing in and the same thing comes out",
+      "hints": [
+        "A new letter f has appeared. f is a function. Put in an element a and the element f a comes out; we say \"f sends a to f a\". Which function f is has not been fixed. All that is known is the hypothesis h, that a and b are equal.",
+        "Rewrite the a in the goal to b with h, and both sides are f b.",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.2": {
+      "name": "One after another",
+      "teaches": "Use two functions in a row. g (f a) is a sent by f and then by g",
+      "hints": [
+        "There is one more function. g (f a) is a sent first by f, and the result sent again by g. This is called the composition of f and g. If f sent a and b to the same place, they still go to the same place after g.",
+        "Rewrite f a in the goal to f b with h, and both sides are identical.",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.3": {
+      "name": "Injective",
+      "teaches": "Injective: two that went to the same place are the same element. Use the hypothesis hf like an arrow card",
+      "hints": [
+        "The hypothesis hf says that \"if f x and f y are equal, then x and y are equal\" holds for all x and y. It means f never sends two different elements to the same place; such a function is called injective. hf can be used like an arrow card.",
+        "Put hf on apply and use it on h, and h becomes a = b. Hand it over as it is.",
+        "apply hf at h, exact h"
+      ]
+    },
+    "fn.inj2": {
+      "name": "Practice: Peel two layers",
+      "teaches": "Use the injectivity hypothesis twice",
+      "hints": [
+        "f applied twice gives equal results. The injectivity hypothesis hf peels off one layer of f.",
+        "Use hf on h and h becomes f a = f b; use it once more and h becomes a = b.",
+        "apply hf at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.4": {
+      "name": "Different in, different out",
+      "teaches": "Read injectivity the other way: two different elements go to different places",
+      "hints": [
+        "If f is injective and a and b are different, then f a and f b are different. The goal f a ≠ f b is the arrow \"f a = f b leads to a contradiction\", so intro can take it.",
+        "Take h2: f a = f b with intro and the goal is False. Use hf on h2 to get a = b, then use h on it to get False.",
+        "intro, apply hf at h2, apply h at h2, exact h2"
+      ]
+    },
+    "fn.5": {
+      "name": "Injectivity on the goal",
+      "teaches": "Use the injectivity hypothesis on the goal a = b and the goal becomes f a = f b",
+      "hints": [
+        "This time hf is used on the goal. To show a = b it is enough to show f a = f b, because f is injective.",
+        "Put hf on apply and use it on the goal; the goal becomes f a = f b. Rewrite f a to c with h, then rewrite f b with h2 to match.",
+        "apply hf, rw [h], rw [h2], rfl"
+      ]
+    },
+    "fn.6": {
+      "name": "A function that undoes",
+      "teaches": "g undoes f (g (f x) = x). Use the hypothesis hg like a rewrite card",
+      "hints": [
+        "The hypothesis hg says that g brings back what f sent. It ends in an equation, so it can be used for rewriting. From f a = b, get g b = a.",
+        "Use h backwards to turn the b in the goal into f a, giving g (f a) = a. Rewrite the left side to a with hg and the proof is done.",
+        "rw [← h], rw [hg], rfl"
+      ]
+    },
+    "fn.7": {
+      "name": "Undoable means injective",
+      "teaches": "A function that can be undone is injective. Use have to put an element into a hypothesis",
+      "hints": [
+        "If g undoes f, then f is injective: when f a = f b, undoing both sides with g gives a = b. Start from hg with a put in, the equation g (f a) = a.",
+        "Put hg on have and put a in to get h2: g (f a) = a. Rewrite f a in h2 to f b with h, then rewrite g (f b) to b with hg, and h2 reads b = a. Rewrite the b in the goal to a with h2 and the proof is done.",
+        "have h2 := hg a, rw [h] at h2, rw [hg] at h2, rw [h2], rfl"
+      ]
+    },
+    "fn.8": {
+      "name": "A value of f",
+      "teaches": "The new tactic use: for a goal \"there is an x\", provide that x",
+      "hints": [
+        "The goal ∃ x, f x = b means \"there is an x that f sends to b\". Find such an x and provide it. The new tactic use does that.",
+        "The hypothesis h says f a = b. Provide a with use and the goal becomes f a = b.",
+        "use a, exact h"
+      ]
+    },
+    "fn.use2": {
+      "name": "Practice: A value of the composition",
+      "teaches": "Provide with use, then match the equation that remains",
+      "hints": [
+        "Find an element that goes to g b when sent by f and then by g. The hypothesis h is the clue.",
+        "Provide a with use and the goal becomes g (f a) = g b. Rewrite f a to b with h, and both sides are identical.",
+        "use a, rw [h], rfl"
+      ]
+    },
+    "fn.9": {
+      "name": "Surjective",
+      "teaches": "Surjective: every element is a value of f. Take that x out with the new tactic obtain",
+      "hints": [
+        "The hypothesis hf says that for any y there is an x with f x = y. It means every element is a value of f; such a function is called surjective. Put b into hf to get \"there is an x with f x = b\", and the new tactic obtain takes that x out.",
+        "Put hf on have and put b in to get h: ∃ x, f x = b. Take the element c and hc: f c = b out of h with obtain. Provide c with use and rewrite with hc, and the proof is done.",
+        "have h := hf b, obtain h, use c, rw [hc], rfl"
+      ]
+    },
+    "fn.obtain2": {
+      "name": "Practice: Go back twice",
+      "teaches": "Use the surjectivity hypothesis twice. Take one more out of what was taken out",
+      "hints": [
+        "If f is surjective, then f applied twice is surjective too. Take out an element that goes to a, then take out an element that goes to that one.",
+        "Put a into hf with have and use obtain to get c and hc: f c = a. Put c into hf with have again and use obtain to get d and hd: f d = c. Provide d with use, rewrite with hd, then hand over hc.",
+        "have h := hf a, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.10": {
+      "name": "Undone from the right is surjective",
+      "teaches": "If f (g y) = y, then f is surjective. The element to provide is g y",
+      "hints": [
+        "This time f undoes g (f (g y) = y). Then f is surjective. The goal starts with \"for all y\", so take y with intro first, then find an element that f sends to y.",
+        "Take y with intro and the goal is ∃ x, f x = y. Provide g y with use and the goal becomes f (g y) = y; rewrite with hg and the proof is done.",
+        "intro, use g y, rw [hg], rfl"
+      ]
+    },
+    "fn.11": {
+      "name": "Injective after injective",
+      "teaches": "The composition of injective functions is injective. Peel the outer function first",
+      "hints": [
+        "If f and g are both injective, then sending by one after the other is injective too. Take x, y and the hypothesis of the goal with intro, then peel off the outer g first.",
+        "Use intro three times to get h: g (f x) = g (f y). Use hg on h to get f x = f y, then hf to get x = y.",
+        "intro, intro, intro, apply hg at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.12": {
+      "name": "Surjective after surjective",
+      "teaches": "The composition of surjective functions is surjective. Go back through the outer function first",
+      "hints": [
+        "If f and g are both surjective, then sending by one after the other is surjective too. After taking y, first take out an element that g sends to y, then take out one that f sends to that element.",
+        "Take y with intro, put y into hg with have and use obtain to get c and hc: g c = y. Put c into hf with have and use obtain to get d and hd: f d = c. Provide d with use, rewrite with hd, then hand over hc.",
+        "intro, have h := hg y, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.13": {
+      "name": "If the composition is injective",
+      "teaches": "If a composition is injective, the function applied first is injective",
+      "hints": [
+        "If f followed by g is injective, then f is injective: if f sent two elements to the same place, they still go to the same place after g. Use the hypothesis h on the goal and g is wrapped around the goal.",
+        "Use intro three times to get h2: f x = f y, and the goal is x = y. Use h on the goal and it becomes g (f x) = g (f y); rewrite with h2 and both sides are identical.",
+        "intro, intro, intro, apply h, rw [h2], rfl"
+      ]
+    },
+    "fn.14": {
+      "name": "If the composition is surjective",
+      "teaches": "If a composition is surjective, the function applied last is surjective. The element to provide is f c",
+      "hints": [
+        "If f followed by g is surjective, then g is surjective. Given a c with g (f c) = y, find an element that g sends to y.",
+        "Take y with intro, put y into h with have and use obtain to get c and hc: g (f c) = y. Provide f c with use and the goal is the same as hc.",
+        "intro, have h2 := h y, obtain h2, use f c, exact hc"
+      ]
+    },
+    "fn.15": {
+      "name": "Twice is the same as once",
+      "teaches": "If f (f x) = f x and f is injective, then f moves nothing",
+      "hints": [
+        "The hypothesis h says that applying f twice is the same as applying it once. If f is also injective, then f x = x. Make the goal into one with f around both sides.",
+        "Take x with intro and use hf on the goal; the goal becomes f (f x) = f x. Rewrite with h and both sides are identical.",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.16": {
+      "name": "Boss: A function with a partner",
+      "teaches": "A function that can be undone from both sides is injective and surjective",
+      "hints": [
+        "g undoes f (h1) and f undoes g (h2). Such an f is both injective and surjective. The goal is an \"and\", so split it in two with constructor. The first half is the work of level 8, the second that of level 13.",
+        "After constructor, for the first goal use intro three times to take x, y and h: f x = f y, then put x into h1 with have and finish as in level 8. For the second goal take y with intro, provide g y with use, then rewrite with h2.",
+        "constructor, intro, intro, intro, have h3 := h1 x, rw [h] at h3, rw [h1] at h3, rw [h3], rfl, intro, use g y, rw [h2], rfl"
+      ]
+    },
+    "fn.c1": {
+      "name": "Challenge: One-sided partner, two-sided partner",
+      "teaches": "If f is injective and f (g y) = y, then g (f x) = x",
+      "hints": [
+        "f undoes g. If f is also injective, then g undoes f as well. Make the goal into one with f around both sides.",
+        "Take x with intro and use hf on the goal; the goal becomes f (g (f x)) = f x. Rewrite with h and both sides are identical.",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.c2": {
+      "name": "Challenge: Surjective and twice is once",
+      "teaches": "If f (f x) = f x and f is surjective, then f moves nothing",
+      "hints": [
+        "Level 18 had injectivity; this one has surjectivity. Use the fact that y is a value of f to write the y in the goal in the form f c.",
+        "Take y with intro, put y into hf with have and use obtain to get c and hc: f c = y. Use hc backwards to turn the y in the goal into f c, giving f (f c) = f c; rewrite with h and both sides are identical.",
+        "intro, have h2 := hf y, obtain h2, rw [← hc], rw [h], rfl"
+      ]
+    },
+    "fn.c3": {
+      "name": "Challenge: Surjective first, injective last",
+      "teaches": "If a composition is injective and the function applied first is surjective, then the function applied last is injective",
+      "hints": [
+        "If f followed by g is injective and f is surjective, then g is injective. Two elements a, b with g a = g b are both values of f, so they can be written in the forms f c and f d.",
+        "Use intro three times to take x, y and h2: g x = g y. With have and obtain take c, hc: f c = x and d, hd: f d = y out of hf. Use hc and hd backwards to turn h2 into g (f c) = g (f d), then use h on it to get c = d. Rewrite the x and y in the goal the same way, then match with h2.",
+        "intro, intro, intro, have h3 := hf x, obtain h3, have h3 := hf y, obtain h3, rw [← hc] at h2, rw [← hd] at h2, apply h at h2, rw [← hc], rw [← hd], rw [h2], rfl"
+      ]
+    },
+    "fn.c4": {
+      "name": "Challenge: Cantor's diagonal",
+      "teaches": "Pair every element with a set, and some set is still left out (Cantor's theorem)",
+      "hints": [
+        "F pairs every element x with a set F x. D is the set of \"the elements that are not in the set they are paired with\" (hypothesis hD). This D cannot be the partner of any element. If D were the partner of c (hypothesis hc), asking whether c is in D leads to a contradiction.",
+        "Put c into hD with have to get h: c ∈ D ↔ ¬c ∈ F c. Use hc backwards to turn the D in h into F c, then split with cases: h says \"if c ∈ F c then not c ∈ F c\", and h2 is the other direction. Use h on the goal False and what remains is to show c ∈ F c twice. Each time use h2, then lead the hypothesis taken with intro to a contradiction with h.",
+        "have h := hD c, rw [← hc] at h, cases h, apply h, apply h2, intro, apply h, exact h3, exact h3, apply h2, intro, apply h, exact h3, exact h3"
+      ]
+    },
+    "prime.1": {
+      "name": "What a prime is",
+      "teaches": "Prime p is a name for two statements tied together. Split it with cases and you get two lines",
+      "hints": [
+        "You have come to a new tree. This one is about prime numbers. Prime p is short for \"p is at least 2, and the only divisors of p are 1 and p\". Take the two statements out of the name.",
+        "Pick the cases card and tap the hypothesis h: it splits into two lines. The first statement, 2 ≤ p, stays as h. The second, \"for every d, if d ∣ p then d = 1 or d = p\", appears as h2. The goal is exactly h, so offer it with exact.",
+        "cases h, exact h"
+      ]
+    },
+    "prime.2": {
+      "name": "Divisors of a prime",
+      "teaches": "The second line after splitting is an arrow: \"a divisor is 1 or the number itself\"",
+      "hints": [
+        "This time use the second half of being prime. A divisor d of p is 1 or p itself.",
+        "Split h with cases and h2 is the arrow \"if d ∣ p then d = 1 ∨ d = p\". Apply h2 to the hypothesis hd and hd becomes d = 1 ∨ d = p, which is the goal. Clearing this level gives you the card dvd_prime, which does the same in one move.",
+        "cases h, apply h2 at hd, exact hd"
+      ]
+    },
+    "prime.3": {
+      "name": "1 is not a prime",
+      "teaches": "A prime is at least 2, so 1 is not a prime",
+      "hints": [
+        "If 1 were a prime, the first half of being prime would say 2 ≤ 1. That cannot be.",
+        "Split h with cases and h is 2 ≤ 1. Write 2 as succ 1 with two_eq_succ_one to get succ 1 ≤ 1, then put it into not_succ_le from the Order world and False comes out.",
+        "cases h, rw [two_eq_succ_one] at h, apply not_succ_le at h, exact h"
+      ]
+    },
+    "prime.4": {
+      "name": "Practice: 0 is not a prime either",
+      "teaches": "Use the same idea on 0",
+      "hints": [
+        "If 0 were a prime, 2 ≤ 0 would have to hold. The only number that is at most 0 is 0.",
+        "After splitting with cases, put h into le_zero to get 2 = 0. Write 2 as succ 1 and put it into succ_ne_zero to get False.",
+        "cases h, apply le_zero at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.5": {
+      "name": "2 is not 1",
+      "teaches": "Write the numbers out with succ and peel one layer: different numbers show their contradiction",
+      "hints": [
+        "A divisor of a prime is 1 or the prime itself, so branches like \"2 = 1\" will come up often. Make a card that closes them.",
+        "Write 2 as succ 1 and 1 as succ 0 to get succ (succ 0) = succ 0. Peel one layer with succ_inj to get succ 0 = 0, and succ_ne_zero turns it into False.",
+        "rw [two_eq_succ_one] at h, rw [one_eq_succ_zero] at h, apply succ_inj at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.6": {
+      "name": "0 divides only 0",
+      "teaches": "The only multiple of 0 is 0",
+      "hints": [
+        "0 ∣ a means \"0 times some number gives a\". 0 times anything is 0.",
+        "Use obtain on h to take out c and hc : 0 * c = a. zero_mul makes it 0 = a, and flipping it with eq_symm gives the goal.",
+        "obtain h, rw [zero_mul] at hc, apply eq_symm at hc, exact hc"
+      ]
+    },
+    "prime.7": {
+      "name": "A divisor is not larger",
+      "teaches": "A divisor is at most the number. But 0 is a multiple of every number, so that case is set aside",
+      "hints": [
+        "If a divides b, then a is not larger than b. There is one exception: 0 is divisible by every number, so when b is 0, a can be anything. Split on whether the quotient you take out is 0 or not.",
+        "Use obtain to take out c and hc : a * c = b, then split c with cases. If c is 0, go right: mul_zero turns hc into 0 = b, so flip it and offer it. If c is succ d, go left: rewrite b as a * succ d with hc backwards and expand with mul_succ to get a ≤ a * d + a. Put a in front with add_comm and le_add_right closes it.",
+        "obtain h, cases c, right, rw [mul_zero] at hc, apply eq_symm at hc, exact hc, left, rw [← hc], rw [mul_succ], rw [add_comm], apply le_add_right"
+      ]
+    },
+    "prime.8": {
+      "name": "Only three numbers up to 2",
+      "teaches": "Split \"at most\" one step at a time and you can count the possible numbers one by one",
+      "hints": [
+        "The numbers up to 2 are 0, 1 and 2 and no others. le_succ_split from the Order world splits a ≤ succ b into \"a ≤ b or a = succ b\". Use it twice and three cases come out.",
+        "Write 2 as succ 1, put it into le_succ_split and split with cases. In the branch a ≤ 1, write 1 as succ 0, split once more and use cases again. a ≤ 0 becomes a = 0 with le_zero. In each branch pick the right place with left and right. With three alternatives, after right you choose left or right again. Match succ 0 and succ 1 on the goal side with one_eq_succ_zero and two_eq_succ_one.",
+        "rw [two_eq_succ_one] at h, apply le_succ_split at h, cases h, rw [one_eq_succ_zero] at h, apply le_succ_split at h, cases h, apply le_zero at h, left, exact h, right, left, rw [one_eq_succ_zero], exact h, right, right, rw [two_eq_succ_one], exact h"
+      ]
+    },
+    "prime.9": {
+      "name": "Divisors of 2",
+      "teaches": "A divisor is not larger, so there are only a few candidates. Cross them off one by one",
+      "hints": [
+        "A divisor of 2 is at most 2. So the candidates are 0, 1 and 2, and 0 does not divide 2.",
+        "Put le_of_dvd on have and put in h to get h2 : d ≤ 2 ∨ 2 = 0. Split it with cases. In the branch d ≤ 2, make three cases with le_two and split again. If d = 0, h becomes 0 ∣ 2 and eq_zero_of_zero_dvd gives 2 = 0. Write 2 as succ 1, make False with succ_ne_zero and close with contradiction. What is left, d = 1 ∨ d = 2, is the goal. Close the branch 2 = 0 the same way.",
+        "have h2 := le_of_dvd h, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, contradiction, exact h2, rw [two_eq_succ_one] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.10": {
+      "name": "2 is a prime",
+      "teaches": "constructor: to show a number is prime, prove the two statements one at a time",
+      "hints": [
+        "Make the first prime. To show Prime 2 you must show both \"2 ≤ 2\" and \"a divisor of 2 is 1 or 2\". The new card constructor splits the goal into those two.",
+        "Split the goal with constructor. The first goal, 2 ≤ 2, is le_refl. The second goal starts with \"for every d\", so take d with intro, and take the hypothesis h : d ∣ 2 with one more intro. Put h into dvd_two from the last level and it matches the goal.",
+        "constructor, apply le_refl, intro, intro, apply dvd_two at h, exact h"
+      ]
+    },
+    "prime.11": {
+      "name": "Practice: To show a number is prime",
+      "teaches": "Offer what you have to the two goals constructor makes",
+      "hints": [
+        "You already hold the two statements of being prime as hypotheses. All you need to do is tie them together.",
+        "Split the goal in two with constructor, then offer h1 to the first goal and h2 to the second with exact.",
+        "constructor, exact h1, exact h2"
+      ]
+    },
+    "prime.12": {
+      "name": "The only divisor of 1 is 1",
+      "teaches": "Use the method that counted the divisors of 2 on 1",
+      "hints": [
+        "A divisor of 1 is at most 1, so it is 0 or 1. 0 does not divide 1. It is the same method as for the divisors of 2.",
+        "Take out d ≤ 1 ∨ 1 = 0 with have h2 := le_of_dvd h and split it. In the branch d ≤ 1, write 1 as succ 0, split with le_succ_split and use cases again. If d ≤ 0, le_zero gives d = 0, h becomes 0 ∣ 1, and eq_zero_of_zero_dvd, one_eq_succ_zero and succ_ne_zero give False. If d = succ 0, write the 1 in the goal as succ 0 to match. Close the branch 1 = 0 with succ_ne_zero too.",
+        "have h2 := le_of_dvd h, cases h2, rw [one_eq_succ_zero] at h2, apply le_succ_split at h2, cases h2, apply le_zero at h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, rw [one_eq_succ_zero], exact h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.13": {
+      "name": "Practice: Neighbours share only the divisor 1",
+      "teaches": "Join a card from the Even and Odd world with the one you just made",
+      "hints": [
+        "A number that divides both n and succ n also divides 1 (dvd_one_of_dvd_succ from the Even and Odd world). And the only number that divides 1 is 1.",
+        "Put dvd_one_of_dvd_succ on have and put in h1 and h2 to get h3 : d ∣ 1. Put it into dvd_one and it becomes d = 1.",
+        "have h3 := dvd_one_of_dvd_succ h1 h2, apply dvd_one at h3, exact h3"
+      ]
+    },
+    "prime.14": {
+      "name": "Practice: No prime divides two neighbours",
+      "teaches": "The only common divisor of two neighbours is 1, and 1 is not a prime",
+      "hints": [
+        "If a prime p divides both n and succ n, then p must be 1. But 1 is not a prime. This fact is the key to \"there are infinitely many primes\".",
+        "Get p = 1 with have h3 := coprime_succ h1 h2. Rewrite the p in hp to 1 with h3 to get Prime 1, and not_prime_one turns it into False.",
+        "have h3 := coprime_succ h1 h2, rw [h3] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "prime.15": {
+      "name": "The only even prime is 2",
+      "teaches": "Use the divisors-of-a-prime card on 2",
+      "hints": [
+        "If 2 divides a prime p, then 2 is 1 or p itself. 2 is not 1.",
+        "Get 2 = 1 ∨ 2 = p with have h2 := dvd_prime hp h and split it. 2 = 1 becomes False with two_ne_one, so close it with contradiction. Flip 2 = p with eq_symm and it is the goal.",
+        "have h2 := dvd_prime hp h, cases h2, apply two_ne_one at h2, contradiction, apply eq_symm at h2, exact h2"
+      ]
+    },
+    "prime.16": {
+      "name": "Practice: When a prime divides a prime",
+      "teaches": "A divisor of a prime is 1 or the prime itself, and a prime is not 1",
+      "hints": [
+        "If a prime p divides a prime q, then p is 1 or q. Since p is a prime, it cannot be 1.",
+        "Get p = 1 ∨ p = q with have h2 := dvd_prime hq h and split it. If p = 1, hp becomes Prime 1 and not_prime_one gives False. p = q is the goal as it stands.",
+        "have h2 := dvd_prime hq h, cases h2, rw [h2] at hp, apply not_prime_one at hp, contradiction, exact h2"
+      ]
+    },
+    "prime.17": {
+      "name": "Boss: A product is not a prime",
+      "teaches": "Nothing new. Put the divisor a into the divisors-of-a-prime card and close the remaining branch by size",
+      "hints": [
+        "The product of two numbers that are at least 2 is not a prime. a is a divisor of a * b, so if a * b were a prime, a would be 1 or a * b itself. The first contradicts 2 ≤ a. The second contradicts the fact that a * b must be larger than a, because b is at least 2.",
+        "Get a = 1 ∨ a = a * b with have h2 := dvd_mul_right a b and have h3 := dvd_prime h h2, then split it. If a = 1, ha becomes 2 ≤ 1 and not_succ_le closes it. If a = a * b, put hb and a into mul_le_mul_left from the Treetop to make h4 : a * 2 ≤ a * b, and rewrite it to a * 2 ≤ a with h3 backwards. Once mul_two makes it a + a ≤ a, take out a + a + c = a with obtain and get a = 0 with add_assoc, add_right_eq_self and eq_zero_of_add_eq_zero. Then ha becomes 2 ≤ 0, a contradiction.",
+        "have h2 := dvd_mul_right a b, have h3 := dvd_prime h h2, cases h3, rw [h3] at ha, rw [two_eq_succ_one] at ha, apply not_succ_le at ha, exact ha, have h4 := mul_le_mul_left hb a, rw [← h3] at h4, rw [mul_two] at h4, obtain h4, rw [add_assoc] at hc, apply add_right_eq_self at hc, apply eq_zero_of_add_eq_zero at hc, rw [hc] at ha, apply le_zero at ha, rw [two_eq_succ_one] at ha, apply succ_ne_zero at ha, exact ha"
+      ]
+    },
+    "prime.c1": {
+      "name": "Challenge: Two numbers that divide each other",
+      "teaches": "Use the card \"a divisor is not larger\" in both directions. Close the branches with 0 separately",
+      "hints": [
+        "If each of two numbers divides the other, they are equal. A divisor is not larger, so a ≤ b and b ≤ a. But le_of_dvd comes with the branch \"when it is 0\".",
+        "Use le_of_dvd on h1 and on h2 to get h3 : a ≤ b ∨ b = 0 and h4 : b ≤ a ∨ a = 0, and split both. If both say \"at most\", it is le_antisymm. In the branch a = 0, h1 becomes 0 ∣ b so b = 0; in the branch b = 0, h2 becomes 0 ∣ a so a = 0. Rewrite both sides to 0 and close with rfl.",
+        "have h3 := le_of_dvd h1, have h4 := le_of_dvd h2, cases h3, cases h4, have h5 := le_antisymm h3 h4, exact h5, rw [h4] at h1, apply eq_zero_of_zero_dvd at h1, rw [h4], rw [h1], rfl, rw [h3] at h2, apply eq_zero_of_zero_dvd at h2, rw [h2], rw [h3], rfl"
+      ]
+    },
+    "prime.c2": {
+      "name": "Challenge: A prime larger than 2 is odd",
+      "teaches": "Split with the even-or-odd card and close the even branch with \"the only even prime is 2\"",
+      "hints": [
+        "Every prime that is at least 3 is odd. In this game an odd number is \"a number whose successor is even\" (2 ∣ succ p). Every number is even or odd, so you only need to show it cannot be even.",
+        "Take it out with have h2 := even_or_succ_even p and split. If p is even, even_prime gives p = 2. Then h becomes 3 ≤ 2; write 3 as succ 2 and make False with not_succ_le. The other branch is the goal as it stands.",
+        "have h2 := even_or_succ_even p, cases h2, have h3 := even_prime hp h2, rw [h3] at h, rw [three_eq_succ_two] at h, apply not_succ_le at h, contradiction, exact h2"
+      ]
+    },
+    "prime.c3": {
+      "name": "Challenge: The only neighbouring primes are 2 and 3",
+      "teaches": "One of two neighbours is even, and the only even prime is 2",
+      "hints": [
+        "If p and succ p are both primes, then p is 2. One of two neighbours is even, and the only even prime is 2. Think about why succ p cannot be the 2.",
+        "Split with have h := even_or_succ_even p. If p is even, even_prime hp h is the goal. If succ p is even, even_prime hq h gives succ p = 2. Write 2 as succ 1 and peel with succ_inj to get p = 1; then hp becomes Prime 1, a contradiction by not_prime_one.",
+        "have h := even_or_succ_even p, cases h, have h2 := even_prime hp h, exact h2, have h2 := even_prime hq h, rw [two_eq_succ_one] at h2, apply succ_inj at h2, rw [h2] at hp, apply not_prime_one at hp, contradiction"
+      ]
+    },
+    "prime.c4": {
+      "name": "Challenge: 3 is a prime",
+      "teaches": "Look at the candidates 0, 1, 2, 3 one by one. Why 2 does not divide 3 is a matter of even and odd",
+      "hints": [
+        "The candidate divisors of 3 are 0, 1, 2 and 3. 0 does not divide 3, and 1 and 3 are fine. That leaves 2. 3 is succ 2 and 2 is even, so 3 is odd. This is a long level, so you may want to make \"2 does not divide 3\" in the greenhouse first and bring it along.",
+        "Split with constructor. For 2 ≤ 3, write 3 as succ 2 and it is le_succ_self. For the second goal, after two intros take out d ≤ 3 ∨ 3 = 0 with le_of_dvd and split. Split d ≤ succ 2 with le_succ_split, and make three cases from d ≤ 2 with le_two. Close d = 0 with eq_zero_of_zero_dvd and d = 2 with not_even_and_odd. Make 2 ∣ 2 with have h3 := dvd_mul_right 2 1 and mul_one. d = 1 is left, and d = succ 2 is right.",
+        "constructor, rw [three_eq_succ_two], apply le_succ_self, intro, intro, have h2 := le_of_dvd h, cases h2, rw [three_eq_succ_two] at h2, apply le_succ_split at h2, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [three_eq_succ_two] at h, apply succ_ne_zero at h, contradiction, cases h2, left, exact h2, rw [h2] at h, rw [three_eq_succ_two] at h, have h3 := dvd_mul_right 2 1, rw [mul_one] at h3, have h4 := not_even_and_odd h3 h, contradiction, right, rw [three_eq_succ_two], exact h2, rw [three_eq_succ_two] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "factor.1": {
+      "name": "Factorial",
+      "teaches": "The factorial fact n: the product of 1 up to n. Two rule cards compute it",
+      "hints": [
+        "A new word, fact, has appeared. fact n is the product of all the numbers from 1 to n, and in mathematics it is written n!. You have received two rule cards. fact_zero says fact 0 = 1, and fact_succ says fact (succ n) = succ n * fact n. As with the rule cards of powers, you unfold one layer at a time.",
+        "Write 1 as succ 0 and fact_succ unfolds it to succ 0 * fact 0. Turn fact 0 into 1 with fact_zero, tidy up with mul_one, and you have succ 0 = succ 0.",
+        "rw [one_eq_succ_zero], rw [fact_succ], rw [fact_zero], rw [mul_one], rfl"
+      ]
+    },
+    "factor.2": {
+      "name": "Practice: The factorial of 2",
+      "teaches": "Unfold one layer and use the value you already found",
+      "hints": [
+        "2! = 2 × 1!. You found 1! in the last stage.",
+        "Write 2 as succ 1 and unfold with fact_succ to get succ 1 * fact 1. Turn fact 1 into 1 with the card fact_one from the last stage and use mul_one.",
+        "rw [two_eq_succ_one], rw [fact_succ], rw [fact_one], rw [mul_one], rfl"
+      ]
+    },
+    "factor.3": {
+      "name": "Practice: A factorial is a multiple of its number",
+      "teaches": "Unfold a factorial one layer and it is a product, and the number theory cards know products",
+      "hints": [
+        "The factorial of succ n is succ n times something. So it is a multiple of succ n.",
+        "Unfold with fact_succ to get succ n ∣ succ n * fact n. That is exactly what dvd_mul_right from the first number theory stage says.",
+        "rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.4": {
+      "name": "A factorial is at least 1",
+      "teaches": "Measure a factorial by induction. Take \"how much to add\" out of the induction hypothesis and use it",
+      "hints": [
+        "A factorial multiplies only numbers that are at least 1, so it is always at least 1. Use induction on n. In the step, unfold fact (succ k) until fact k stands on its own. Then the induction hypothesis can be used.",
+        "At 0 it is fact_zero and le_refl. In the step, make k * fact k + fact k with fact_succ and succ_mul, and bring fact k to the front with add_comm. Take c and hc : 1 + c = fact k out of ih with obtain, and use hc backwards to turn fact k into 1 + c. Make the shape 1 + (…) with add_assoc and le_add_right closes it.",
+        "induction n, rw [fact_zero], apply le_refl, rw [fact_succ], rw [succ_mul], rw [add_comm], obtain ih, rw [← hc], rw [add_assoc], apply le_add_right"
+      ]
+    },
+    "factor.5": {
+      "name": "Practice: A factorial is not 0",
+      "teaches": "Take the card you just made out with have",
+      "hints": [
+        "A factorial is at least 1. If it were 0, you would have 1 ≤ 0.",
+        "Take out 1 ≤ fact n with have h2 := fact_pos n and turn fact n into 0 with h. le_zero gives 1 = 0, and once 1 is written as succ 0, succ_ne_zero turns it into False.",
+        "have h2 := fact_pos n, rw [h] at h2, apply le_zero at h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, exact h2"
+      ]
+    },
+    "factor.6": {
+      "name": "Practice: A factorial is at least its number",
+      "teaches": "Multiplying by something that is at least 1 does not make a number smaller (a Treetop card)",
+      "hints": [
+        "n! is n times (n − 1)!, and a factorial is at least 1. Multiplying by something that is at least 1 does not make a number smaller. Only 0 needs to be looked at separately.",
+        "Split n with cases. At 0 it is zero_le. At succ d, unfold with fact_succ to get succ d ≤ succ d * fact d. Take out 1 ≤ fact d with have h := fact_pos d, and put h and succ d into le_mul_of_one_le from the Treetop: the h2 that comes out is the goal.",
+        "cases n, apply zero_le, rw [fact_succ], have h := fact_pos d, have h2 := le_mul_of_one_le h (succ d), exact h2"
+      ]
+    },
+    "factor.7": {
+      "name": "Numbers up to n divide n!",
+      "teaches": "Do the induction with \"for every d\" left in the goal. Then the induction hypothesis is about every d too",
+      "hints": [
+        "Every number from 1 to n divides n!. This time the goal begins with \"for every d\". Before you take d in, use induction on n first. Then the induction hypothesis ih also begins with \"for every d\", and you can use it for any d.",
+        "After induction n, take in d, h : 1 ≤ d and h2 with three intros in each branch. At 0, h2 : d ≤ 0 gives d = 0, and h becomes 1 ≤ 0, a contradiction. In the step, split h2 into d ≤ k and d = succ k with le_succ_split. If d ≤ k, unfold with fact_succ, reduce the goal to d ∣ fact k with dvd_mul_of_dvd_right, and use apply ih. The two goals that remain are h and h2. If d = succ k, rewrite the goal and close it with fact_succ and dvd_mul_right.",
+        "induction n, intro, intro, intro, apply le_zero at h2, rw [h2] at h, apply le_zero at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h2, cases h2, rw [fact_succ], apply dvd_mul_of_dvd_right, apply ih, exact h, exact h2, rw [h2], rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.8": {
+      "name": "Practice: From 2 on, a factorial is even",
+      "teaches": "Put two hypotheses into the card from the last stage. Make the one you do not have first",
+      "hints": [
+        "dvd_fact takes 1 ≤ d and d ≤ n and gives d ∣ fact n. Make the 1 ≤ 2 that you need for d = 2 first.",
+        "Take out 1 ≤ succ 1 with have h2 := one_le_succ 1 and fix it to 1 ≤ 2 by using two_eq_succ_one backwards. have h3 := dvd_fact h2 h is the goal.",
+        "have h2 := one_le_succ 1, rw [← two_eq_succ_one] at h2, have h3 := dvd_fact h2 h, exact h3"
+      ]
+    },
+    "factor.9": {
+      "name": "A prime, or a smaller divisor",
+      "teaches": "A given card, prime_or_composite: a number that is at least 2 is a prime, or has a divisor that is at least 2 and smaller than itself",
+      "hints": [
+        "You have received a new card, prime_or_composite. A number n that is at least 2 is a prime, or it has a divisor d that is at least 2 and smaller than n (d < n is written succ d ≤ n). You could see this by looking at the divisors one by one, but the moves of this game cannot write \"look at them one by one\", so you receive it without proving it.",
+        "Take it out with have h2 := prime_or_composite h and split it with cases. In the prime branch, put it into hn to get False and close it with contradiction. The other branch is the goal as it is.",
+        "have h2 := prime_or_composite h, cases h2, apply hn at h2, contradiction, exact h2"
+      ]
+    },
+    "factor.10": {
+      "name": "A prime is its own prime factor",
+      "teaches": "For a goal \"there is a prime factor\", offer a prime and show two things (it is a prime, it divides)",
+      "hints": [
+        "A prime that divides a number is called a prime factor of that number. \"There is a prime factor\" is written ∃ q, Prime q ∧ q ∣ p. If p is a prime, p itself is a prime factor.",
+        "Offer p with use and Prime p ∧ p ∣ p remains. Split it with constructor. The first part is h. For the second, offer 1 and close it with mul_one.",
+        "use p, constructor, exact h, use 1, rw [mul_one], rfl"
+      ]
+    },
+    "factor.11": {
+      "name": "Practice: A prime factor of an even number",
+      "teaches": "Offer a prime factor yourself",
+      "hints": [
+        "One prime factor of 2 * a is in plain sight.",
+        "Offer 2 with use and split with constructor. Prime 2 is prime_two from the last world, and 2 ∣ 2 * a is dvd_mul_right.",
+        "use 2, constructor, apply prime_two, apply dvd_mul_right"
+      ]
+    },
+    "factor.12": {
+      "name": "A prime factor of a divisor is a prime factor of mine",
+      "teaches": "Offer the prime factor you took out as it is. Chain the divisions with dvd_trans",
+      "hints": [
+        "If d has a prime factor and d divides n, that prime factor is a prime factor of n as well, because a divisor of a divisor is a divisor.",
+        "Take c and hc : Prime c ∧ c ∣ d out of h1 with obtain and split it with cases: you get hc : Prime c and h3 : c ∣ d. After use c and constructor, the first goal is hc. Make the second with have h4 := dvd_trans h3 h2.",
+        "obtain h1, cases hc, use c, constructor, exact hc, have h4 := dvd_trans h3 h2, exact h4"
+      ]
+    },
+    "factor.13": {
+      "name": "Boss: A number from 2 on has a prime factor",
+      "teaches": "Widen the statement and then use induction: \"for every m smaller than n\". Then the induction hypothesis reaches much smaller numbers too",
+      "hints": [
+        "A number m that is at least 2 has a prime factor. If m is not a prime, it has a smaller divisor c, and a prime factor of c is a prime factor of m. But c is not the number just before m. It can be much smaller, so the ordinary induction hypothesis does not reach it. So the statement is widened to \"for every m smaller than n\" (succ m ≤ n), and the induction is on n. Then the induction hypothesis speaks about every number smaller than k.",
+        "After induction n, take in m, h and h2 with three intros in each branch. At 0, h : succ m ≤ 0 is a contradiction by le_zero and succ_ne_zero. In the step, split h with le_succ_split. If succ m ≤ k, put h into ih and then h2 into that, and you are done. If succ m = succ k, get m = k with succ_inj and split prime_or_composite h2. If it is a prime, use prime_factor_self. If not, take out hc : c ∣ m, h3 : 2 ≤ c and h4 : succ c ≤ m with obtain and cases twice. Turn the m in h4 into k with h, and it goes into ih. Put h3 into that and a prime factor of c comes out. prime_factor_of_dvd carries it over to m.",
+        "induction n, intro, intro, intro, apply le_zero at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h, cases h, apply ih at h, apply h at h2, exact h2, apply succ_inj at h, have h3 := prime_or_composite h2, cases h3, have h4 := prime_factor_self h3, exact h4, obtain h3, cases hc, cases h3, rw [h] at h4, apply ih at h4, apply h4 at h3, have h5 := prime_factor_of_dvd h3 hc, exact h5"
+      ]
+    },
+    "factor.c1": {
+      "name": "Challenge: From the wide statement back to the original",
+      "teaches": "Put \"n is smaller than succ n\" into the card of the wide statement and the original statement comes out",
+      "hints": [
+        "The boss card says \"if succ m ≤ n and 2 ≤ m, then m has a prime factor\". Take what we really wanted to say out of it. n is smaller than succ n.",
+        "Make succ n ≤ succ n with have h2 := le_refl (succ n). have h3 := exists_prime_factor_lt h2 h is the goal.",
+        "have h2 := le_refl (succ n), have h3 := exists_prime_factor_lt h2 h, exact h3"
+      ]
+    },
+    "factor.c2": {
+      "name": "Challenge: A prime up to n does not divide n! + 1",
+      "teaches": "Numbers up to n divide n!, and the only common divisor of two neighbours is 1",
+      "hints": [
+        "If p is at most n, p divides n!. If such a p also divided n! + 1 (succ (fact n)), it would divide two neighbouring numbers. That cannot happen to a prime.",
+        "dvd_fact needs 1 ≤ p. Make 2 ≤ p with two_le_of_prime hp and 1 ≤ 2 with one_le_succ 1 and two_eq_succ_one, and join them with le_trans. have h5 := dvd_fact h4 h is p ∣ fact n, and coprime_succ h5 hd gives p = 1. Once hp becomes Prime 1, not_prime_one finishes it.",
+        "have h2 := two_le_of_prime hp, have h3 := one_le_succ 1, rw [← two_eq_succ_one] at h3, have h4 := le_trans h3 h2, have h5 := dvd_fact h4 h, have h6 := coprime_succ h5 hd, rw [h6] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "factor.c3": {
+      "name": "Challenge: There are infinitely many primes",
+      "teaches": "Euclid's proof: a prime factor of n! + 1 is larger than n",
+      "hints": [
+        "Euclid proved this theorem 2300 years ago. Whatever number n you take, there is a prime larger than n. So the primes never end. The key is n! + 1. This number has a prime factor, and that prime factor cannot be n or less: every number up to n divides n!, and a prime cannot divide two neighbouring numbers.",
+        "First make 2 ≤ succ (fact n): apply succ_le_succ to fact_pos n and use two_eq_succ_one backwards. Put it into exists_prime_factor_lt together with le_refl (succ (succ (fact n))) and a prime factor of succ (fact n) comes out. Take out c, hc : Prime c and h3 : c ∣ succ (fact n) with obtain and cases, then use c, constructor, exact hc. Split the remaining succ n ≤ c with have h4 := le_or_lt c n. If c ≤ n, make 1 ≤ c, get c ∣ fact n with dvd_fact, and coprime_succ gives c = 1. hc becomes Prime 1, a contradiction. The other branch is the goal as it is.",
+        "have h := fact_pos n, apply succ_le_succ at h, rw [← two_eq_succ_one] at h, have h2 := le_refl (succ (succ (fact n))), have h3 := exists_prime_factor_lt h2 h, obtain h3, cases hc, use c, constructor, exact hc, have h4 := le_or_lt c n, cases h4, have h5 := two_le_of_prime hc, have h6 := one_le_succ 1, rw [← two_eq_succ_one] at h6, have h7 := le_trans h6 h5, have h8 := dvd_fact h7 h4, have h9 := coprime_succ h8 h3, rw [h9] at hc, apply not_prime_one at hc, contradiction, exact h4"
+      ]
+    },
+    "vec.1": {
+      "name": "Adding 0 in front",
+      "teaches": "A new kind of thing, vectors (u, v, w), and the rules of adding them. Adding the zero vector 0 changes nothing",
+      "hints": [
+        "You have come to a new tree. Its heroes are vectors. Vectors are written u, v, w, and you can think of them as arrows with a direction and a length. Vectors can be added, and there is a vector 0 (the zero vector) that changes nothing when added. The numbers a, b, c of the ring appear too, but they are a different kind from vectors. The addition cards for vectors have a v in front of their names (vadd_comm, vadd_zero). Show that adding the zero vector in front changes nothing.",
+        "It is the same proof as stage 1 of \"Plus and Minus\". Flip 0 + v into v + 0 with vadd_comm and remove the 0 with vadd_zero.",
+        "rw [vadd_comm], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.2": {
+      "name": "Practice: Brackets and order",
+      "teaches": "Brackets move in vector addition too (vadd_assoc)",
+      "hints": [
+        "When three vectors are added, the brackets can go anywhere (vadd_assoc). Together with the order rule you can add them in any order you like.",
+        "Use vadd_assoc backwards to get u + v + w, flip only the first two with vadd_comm u v, then move the brackets back with vadd_assoc.",
+        "rw [← vadd_assoc], rw [vadd_comm u v], rw [vadd_assoc], rfl"
+      ]
+    },
+    "vec.3": {
+      "name": "Minus itself",
+      "teaches": "The opposite vector -v and subtraction. u - v is short for u + -v",
+      "hints": [
+        "-v is the opposite vector of v. It has the same length and the opposite direction, so added to v it gives the zero vector (vadd_neg). The subtraction u - v is short for u + -v (vsub_def).",
+        "Unfold v - v into v + -v with vsub_def and vadd_neg turns it into 0.",
+        "rw [vsub_def], rw [vadd_neg], rfl"
+      ]
+    },
+    "vec.4": {
+      "name": "Twice",
+      "teaches": "A number stretches a vector. a * v is v made a times as long",
+      "hints": [
+        "A vector can be multiplied by a number of the ring. a * v is the vector v stretched a times. It is always written number * vector, in that order. You have received two rule cards. add_smul says (a + b) * v = a * v + b * v, and one_smul says 1 * v = v. Show that (1 + 1) times v is v added to itself.",
+        "Split (1 + 1) * v into 1 * v + 1 * v with add_smul, and turn 1 * v into v with one_smul. rw changes every copy of the same shape at once.",
+        "rw [add_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.5": {
+      "name": "0 times is the zero vector",
+      "teaches": "0 times a vector is the zero vector. Turn \"is it the zero vector?\" into \"does it stay the same when added to itself?\"",
+      "hints": [
+        "Multiplying by the number 0 gives the zero vector. The 0 on the left of the equals sign is a number and the 0 on the right is the zero vector. This is a theorem, not a rule. The card you received, eq_zero_of_vadd_self, says \"if v + v = v then v = 0\". It is the idea you used in the ring world to show a * 0 = 0, and the proof is the same, so you receive it as it is.",
+        "Put eq_zero_of_vadd_self on apply and the goal becomes 0 * v + 0 * v = 0 * v. Use add_smul backwards to fold it into (0 + 0) * v, and the ring card add_zero shrinks 0 + 0 to 0.",
+        "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
+      ]
+    },
+    "vec.6": {
+      "name": "Stretching the zero vector",
+      "teaches": "The zero vector stays the zero vector however much it is stretched. The rule smul_add splits on the vector side",
+      "hints": [
+        "However much you stretch the zero vector, it stays the zero vector. The new rule card smul_add says a * (u + v) = a * u + a * v. Use the idea of the last stage, this time on the vector side.",
+        "After apply eq_zero_of_vadd_self, use smul_add backwards to fold the goal into a * (0 + 0), and shrink the inside to 0 with vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← smul_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.7": {
+      "name": "Multiplying by the opposite number",
+      "teaches": "The opposite number gives the opposite vector. Turn \"is it the opposite vector?\" into \"is the sum the zero vector?\"",
+      "hints": [
+        "-a times a vector is the opposite of a times the vector. The card you received, eq_vneg_of_vadd_eq_zero, says \"if u + v = 0 then v = -u\". To show something is the opposite vector, show that the sum is the zero vector.",
+        "Put eq_vneg_of_vadd_eq_zero on apply and the goal becomes a * v + -a * v = 0. Use add_smul backwards to fold it into (a + -a) * v, make 0 * v with add_neg, and use the zero_smul you made earlier.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
+      ]
+    },
+    "vec.8": {
+      "name": "-1 times is the opposite vector",
+      "teaches": "The vector stretched -1 times is the opposite vector",
+      "hints": [
+        "The opposite vector -v is v stretched -1 times. With this card, work on opposite vectors can be done by the rules of multiplying. You will use it in the boss of this world.",
+        "Turn -1 * v into -(1 * v) with neg_smul and shrink 1 * v to v with one_smul.",
+        "rw [neg_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.9": {
+      "name": "Stretching the opposite vector",
+      "teaches": "Stretching the opposite vector gives the opposite vector",
+      "hints": [
+        "This is the partner of stage 7. This time the minus sign is on the vector. Use the same idea with smul_add.",
+        "After apply eq_vneg_of_vadd_eq_zero the goal is a * v + a * -v = 0. Use smul_add backwards to fold it into a * (v + -v) and close it with vadd_neg and smul_zero.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← smul_add], rw [vadd_neg], rw [smul_zero], rfl"
+      ]
+    },
+    "vec.10": {
+      "name": "Practice: Moving the sign",
+      "teaches": "The sign is the same on the number as on the vector",
+      "hints": [
+        "a * -v and -a * v are both -(a * v).",
+        "Turn the left side into -(a * v) with smul_neg and the right side with neg_smul.",
+        "rw [smul_neg], rw [neg_smul], rfl"
+      ]
+    },
+    "vec.11": {
+      "name": "The order of stretching",
+      "teaches": "Stretching twice is stretching once by the product (mul_smul)",
+      "hints": [
+        "The new rule card mul_smul says a * b * v = a * (b * v). Stretching b times and then a times is stretching a * b times. A product of numbers can be flipped (mul_comm), so the order of stretching can be flipped too.",
+        "Use mul_smul backwards to fold it into a * b * v, flip it to b * a * v with the ring card mul_comm, and unfold it again with mul_smul.",
+        "rw [← mul_smul], rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.12": {
+      "name": "Practice: Unfolding a product",
+      "teaches": "Flip the product, then unfold it",
+      "hints": [
+        "a * b * v is the vector stretched (a * b) times. Flip the product of numbers first.",
+        "Make b * a * v with mul_comm and unfold it into b * (a * v) with mul_smul.",
+        "rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.13": {
+      "name": "Stretching a difference",
+      "teaches": "Unfold a subtraction, do the work, and fold it again",
+      "hints": [
+        "Stretching a difference of vectors gives the difference of the stretched vectors. Unfold the subtraction into addition and an opposite vector, and fold it back into a subtraction when the work is done.",
+        "Make a * (u + -v) with vsub_def and split it with smul_add. Once smul_neg has turned a * -v into -(a * v), use vsub_def backwards to fold it into a subtraction.",
+        "rw [vsub_def], rw [smul_add], rw [smul_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.14": {
+      "name": "Stretching by a difference",
+      "teaches": "Subtraction of numbers works the same way",
+      "hints": [
+        "This time the subtraction is on the number side. Subtraction of numbers is unfolded with the ring card sub_def.",
+        "Make (a + -b) * v with sub_def and split it with add_smul. Once neg_smul has turned -b * v into -(b * v), use vsub_def backwards to fold it.",
+        "rw [sub_def], rw [add_smul], rw [neg_smul], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.15": {
+      "name": "If the difference stretches to zero",
+      "teaches": "A given card, eq_of_vsub_eq_zero: if the difference is the zero vector, the two vectors are equal",
+      "hints": [
+        "The card you received, eq_of_vsub_eq_zero, says \"if u - v = 0 then u = v\". The proof is the same as in the ring, so you receive it as it is. Show that if (a - b) times v is the zero vector, then a times v and b times v are equal.",
+        "Use sub_smul on the hypothesis h and it becomes a * v - b * v = 0. Apply eq_of_vsub_eq_zero to h and it turns into a * v = b * v.",
+        "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "vec.16": {
+      "name": "Practice: The other way round",
+      "teaches": "It works backwards too",
+      "hints": [
+        "This is the last stage turned round. This time work on the goal.",
+        "Unfold the goal into a * v - b * v = 0 with sub_smul, turn a * v into b * v with h, and vsub_self closes it.",
+        "rw [sub_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.17": {
+      "name": "Boss: The opposite of a sum",
+      "teaches": "See the opposite vector as -1 times, and one splitting rule finishes it",
+      "hints": [
+        "The opposite of a sum is the sum of the opposites. In the ring you proved this the long way, with the rules of adding alone. With vectors there is a shortcut. neg_one_smul from stage 8 said that -v is -1 * v. See the opposite vector as -1 times.",
+        "Use neg_one_smul backwards and the -(u + v) on the left becomes -1 * (u + v). Split it into -1 * u + -1 * v with smul_add, and use neg_one_smul twice to turn it back into -u + -v.",
+        "rw [← neg_one_smul], rw [smul_add], rw [neg_one_smul], rw [neg_one_smul], rfl"
+      ]
+    },
+    "vec.c1": {
+      "name": "Challenge: If the doubles are equal",
+      "teaches": "Work with the difference of the stretched vectors",
+      "hints": [
+        "Here are two vectors whose doubles are equal. Twice their difference is the zero vector.",
+        "Split into (1 + 1) * u - (1 + 1) * v with smul_sub, and make u + u - (v + v) with two_smul twice. Rewrite with h and vsub_self closes it.",
+        "rw [smul_sub], rw [two_smul], rw [two_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.c2": {
+      "name": "Challenge: The opposite of the opposite",
+      "teaches": "See the opposite of the opposite as -1 * -1 = 1",
+      "hints": [
+        "The opposite of the opposite vector is the vector you started with. Stretching -1 times twice is stretching (-1 * -1) times, which is 1 times. But Lean does not work out -1 * -1 by itself. Find a way round with the cards you have.",
+        "Use neg_one_smul v backwards to turn the inner -v into -1 * v, giving -(-1 * v). Use neg_smul backwards to get - -1 * v, and the ring card neg_neg shrinks - -1 to 1. Finish with one_smul.",
+        "rw [← neg_one_smul v], rw [← neg_smul], rw [neg_neg], rw [one_smul], rfl"
+      ]
+    },
+    "vec.c3": {
+      "name": "Challenge: If twice and three times are both zero",
+      "teaches": "Three times is twice plus once",
+      "hints": [
+        "A vector whose double and triple are both the zero vector is the zero vector, because taking the double away from the triple leaves the vector itself.",
+        "Use add_smul on h2 and it splits into (1 + 1) * v + 1 * v = 0. Turn the first part into 0 with h, tidy up with zero_vadd and one_smul, and h2 is v = 0.",
+        "rw [add_smul] at h2, rw [h] at h2, rw [zero_vadd] at h2, rw [one_smul] at h2, exact h2"
+      ]
+    },
+    "vec.c4": {
+      "name": "Challenge: A stretch that can be undone",
+      "teaches": "A number with a partner that multiplies to 1 can be undone",
+      "hints": [
+        "You cannot divide by a number of the ring. So a * v = 0 does not let you say v = 0. But it does if a has a partner b with a * b = 1. v is 1 * v, and 1 is a * b.",
+        "Use one_smul v backwards to make the goal 1 * v = 0, and use h backwards to turn 1 into a * b. Make b * a * v with mul_comm and unfold it into b * (a * v) with mul_smul. Then h2 turns a * v into 0 and smul_zero closes it.",
+        "rw [← one_smul v], rw [← h], rw [mul_comm], rw [mul_smul], rw [h2], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.1": {
+      "name": "Sending a sum",
+      "teaches": "A new letter f and the rule card f_add: f sends a sum to the sum",
+      "hints": [
+        "The hero of this world is the linear map f. f is a function that takes a vector and gives a vector, and it keeps two rules. The first is f_add: sending a sum gives the same result as adding what was sent. Rotating, stretching and casting a shadow are all functions like this.",
+        "u + v + w is (u + v) + w. Use f_add once and you get f (u + v) + f w. Use it once more and f (u + v) splits too.",
+        "rw [f_add], rw [f_add], rfl"
+      ]
+    },
+    "linmap.2": {
+      "name": "The zero vector goes to the zero vector",
+      "teaches": "f sends the zero vector to the zero vector",
+      "hints": [
+        "A function that sends sums to sums sends the zero vector to the zero vector. Remember the card that turns \"is it the zero vector?\" into \"does it stay the same when added to itself?\".",
+        "After apply eq_zero_of_vadd_self the goal is f 0 + f 0 = f 0. Use f_add backwards to fold it into f (0 + 0) and shrink it with vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← f_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.3": {
+      "name": "Opposite goes to opposite",
+      "teaches": "f sends an opposite vector to the opposite vector",
+      "hints": [
+        "To show something is the opposite vector, show that the sum is the zero vector.",
+        "After apply eq_vneg_of_vadd_eq_zero the goal is f v + f (-v) = 0. Use f_add backwards to fold it into f (v + -v), and close it with vadd_neg and f_zero from the last stage.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← f_add], rw [vadd_neg], rw [f_zero], rfl"
+      ]
+    },
+    "linmap.4": {
+      "name": "Sending a stretched vector",
+      "teaches": "The second rule, f_smul: sending a stretched vector is the same as stretching the sent one",
+      "hints": [
+        "The second rule of a linear map is f_smul: f (a * v) = a * f v. Put the two rules together and f sends \"stretched and added\" to \"stretched and added\". That is what the word linear means.",
+        "Split into f (a * u) + f (b * v) with f_add and take the numbers outside with f_smul twice.",
+        "rw [f_add], rw [f_smul], rw [f_smul], rfl"
+      ]
+    },
+    "linmap.5": {
+      "name": "Sending a difference",
+      "teaches": "f sends a difference to the difference",
+      "hints": [
+        "Unfold the subtraction, do the work, and fold it again. These are the same steps as stage 13 of the Vectors world.",
+        "Make f (u + -v) with vsub_def and split it with f_add. Once f_neg has turned f (-v) into -f v, use vsub_def backwards to fold it.",
+        "rw [vsub_def], rw [f_add], rw [f_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "linmap.6": {
+      "name": "Vectors sent to the zero vector",
+      "teaches": "The kernel: the vectors f sends to the zero vector. The sum of two vectors of the kernel is in the kernel",
+      "hints": [
+        "The vectors that f sends to the zero vector are called the kernel of f. If f casts a shadow, the kernel is the vectors standing along the light. Show that the sum of two vectors of the kernel is in the kernel too.",
+        "Split into f u + f v with f_add and turn both into 0 with h1 and h2. vadd_zero shrinks 0 + 0.",
+        "rw [f_add], rw [h1], rw [h2], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.7": {
+      "name": "Practice: Stretched, it still goes to zero",
+      "teaches": "A vector of the kernel stays in the kernel when stretched",
+      "hints": [
+        "However much you stretch a vector of the kernel, f still sends it to the zero vector.",
+        "Make a * f v with f_smul, turn f v into 0 with h, and smul_zero from the Vectors world closes it.",
+        "rw [f_smul], rw [h], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.8": {
+      "name": "The difference of two that go to the same place",
+      "teaches": "The difference of two vectors that go to the same place is in the kernel",
+      "hints": [
+        "If f sends u and v to the same place, it sends their difference u - v to the zero vector. The kernel collects \"the differences f cannot tell apart\".",
+        "Split into f u - f v with f_sub, turn f u into f v with h, and vsub_self closes it.",
+        "rw [f_sub], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.9": {
+      "name": "Practice: If the difference goes to zero",
+      "teaches": "The other way round: if the difference is in the kernel, they go to the same place",
+      "hints": [
+        "This is the last stage turned round. Work on the hypothesis.",
+        "Use f_sub on h and it becomes f u - f v = 0. Apply eq_of_vsub_eq_zero to h and it turns into f u = f v.",
+        "rw [f_sub] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.10": {
+      "name": "If only the zero vector goes to zero",
+      "teaches": "If the kernel holds only the zero vector, f sends different vectors to different places",
+      "hints": [
+        "This is one of the most used facts of linear algebra. The hypothesis hk says \"the only thing f sends to the zero vector is the zero vector\". Then two vectors that went to the same place are the same vector. You do not have to compare the values of the function one by one. Looking at the kernel is enough.",
+        "Apply the card f_sub_eq_zero from stage 8 to h and h becomes f (u - v) = 0. Apply hk to h and it is u - v = 0, and apply eq_of_vsub_eq_zero and it is u = v.",
+        "apply f_sub_eq_zero at h, apply hk at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.11": {
+      "name": "Practice: Backwards",
+      "teaches": "The other way round: if f sends different vectors to different places, the kernel holds only the zero vector",
+      "hints": [
+        "The 0 on the right of f w = 0 can be seen as f 0, because f sends the zero vector to the zero vector.",
+        "Use f_zero backwards to turn h into f w = f 0, apply hi to h, and it becomes w = 0.",
+        "rw [← f_zero] at h, apply hi at h, exact h"
+      ]
+    },
+    "linmap.12": {
+      "name": "A second map, g",
+      "teaches": "A second linear map g. A proof made for f works with the letter changed",
+      "hints": [
+        "One more linear map has arrived. g keeps the same two rules (g_add, g_smul). What was proved about f is proved about g in the same way.",
+        "It is the same as stage 2. After apply eq_zero_of_vadd_self, use g_add backwards and shrink with vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← g_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.13": {
+      "name": "One map after the other",
+      "teaches": "Composition: send with f, then with g. This sends sums to sums too",
+      "hints": [
+        "g (f v) is v sent by f and the result sent again by g. Two linear maps one after the other make a linear map. Work from the inside out.",
+        "Split the inside into f u + f v with f_add to get g (f u + f v), and g_add splits the outside.",
+        "rw [f_add], rw [g_add], rfl"
+      ]
+    },
+    "linmap.14": {
+      "name": "Practice: Still zero after the second map",
+      "teaches": "The kernel of f lies in the kernel of the composed map",
+      "hints": [
+        "A vector that f sent to the zero vector is still the zero vector after g.",
+        "Turn f v into 0 with h and use g_zero.",
+        "rw [h], rw [g_zero], rfl"
+      ]
+    },
+    "linmap.15": {
+      "name": "Vectors that are only stretched",
+      "teaches": "Eigenvectors: vectors whose direction f keeps, stretching them a times",
+      "hints": [
+        "A vector v with f v = a * v is called an eigenvector of f, and a its eigenvalue. It means f does not touch the direction of v and only makes it a times as long. Show that the sum of two vectors stretched by the same factor is stretched by that factor too.",
+        "Split with f_add and make a * u + a * v with h1 and h2. Unfold the right side with smul_add and the two sides are the same.",
+        "rw [f_add], rw [h1], rw [h2], rw [smul_add], rfl"
+      ]
+    },
+    "linmap.16": {
+      "name": "Practice: Sent twice",
+      "teaches": "Applying f twice to an eigenvector stretches it a * a times",
+      "hints": [
+        "Apply f twice to a vector that is stretched a times and it is stretched a * a times.",
+        "Turn the inner f v into a * v with h to get f (a * v). Make a * f v with f_smul and use h once more to get a * (a * v). Unfold the right side with mul_smul and they agree.",
+        "rw [h], rw [f_smul], rw [h], rw [mul_smul], rfl"
+      ]
+    },
+    "linmap.17": {
+      "name": "Two factors for one vector",
+      "teaches": "If one vector is stretched both a times and b times",
+      "hints": [
+        "Say the same vector is stretched by f both a times and b times. Then a * v and b * v are the same vector, so their difference (a - b) * v is the zero vector.",
+        "Unfold into a * v - b * v = 0 with sub_smul. Use h1 backwards to turn a * v into f v and h2 backwards to turn b * v into f v, and vsub_self closes it.",
+        "rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.18": {
+      "name": "A map that does the same when done twice",
+      "teaches": "Projection: a map that gives the same result done twice as done once",
+      "hints": [
+        "The shadow of a shadow is the same shadow. A map with f (f w) = f w is called a projection. The hypothesis hp says so. For a projection, a vector minus its own shadow, v - f v, is in the kernel.",
+        "Split into f v - f (f v) with f_sub, turn f (f v) into f v with hp, and vsub_self closes it.",
+        "rw [f_sub], rw [hp], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.19": {
+      "name": "Boss: A map that vanishes when done twice",
+      "teaches": "When f done twice gives the zero vector, \"plus f\" is undone by \"minus f\"",
+      "hints": [
+        "The hypothesis hn says that applying f twice turns anything into the zero vector. Say such an f moved a vector v to v + f v. Take away the f of the moved vector and you are back at v. It is the same thing as (1 + x)(1 - x) = 1 - x * x for numbers.",
+        "Split f (v + f v) into f v + f (f v) with f_add, and leave only f v with hn and vadd_zero. Unfold what remains, v + f v - f v = v, with vsub_def, group f v + -f v with vadd_assoc, and remove it with vadd_neg and vadd_zero.",
+        "rw [f_add], rw [hn], rw [vadd_zero], rw [vsub_def], rw [vadd_assoc], rw [vadd_neg], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.c1": {
+      "name": "Challenge: Back in place when done twice",
+      "teaches": "For a map that returns to the start when done twice, v + f v does not move",
+      "hints": [
+        "Some maps return to the start when done twice, like a reflection in a mirror (hi). Such an f leaves v + f v where it is.",
+        "Split into f v + f (f v) with f_add and turn f (f v) into v with hi to get f v + v. Flip it with vadd_comm.",
+        "rw [f_add], rw [hi], rw [vadd_comm], rfl"
+      ]
+    },
+    "linmap.c2": {
+      "name": "Challenge: Two maps that can be swapped",
+      "teaches": "If f and g can be swapped, g sends an eigenvector of f to an eigenvector",
+      "hints": [
+        "The hypothesis hc says f and g give the same result in either order. If v is stretched a times by f, then g v is stretched a times by f too.",
+        "Turn f (g v) into g (f v) with hc and f v into a * v with h. g_smul takes the a outside.",
+        "rw [hc], rw [h], rw [g_smul], rfl"
+      ]
+    },
+    "linmap.c3": {
+      "name": "Challenge: If a map undoes f",
+      "teaches": "If some map undoes f, f sends different vectors to different places",
+      "hints": [
+        "The hypothesis hl says that g puts back what f sent. Then two vectors that f sent to the same place are the same vector. Take hl out for u.",
+        "Take out g (f u) = u with have h2 := hl u. Turn f u into f v with h to get g (f v) = u, shrink the left side to v with hl, and h2 is v = u. Turn the v of the goal into u with h2 and you are done.",
+        "have h2 := hl u, rw [h] at h2, rw [hl] at h2, rw [h2], rfl"
+      ]
+    },
+    "linmap.c4": {
+      "name": "Challenge: With different factors, only the zero vector is stretched by both",
+      "teaches": "Different eigenvalues, different eigenvectors, when you can \"divide\" by the difference",
+      "hints": [
+        "If one vector is stretched by f both a times and b times, then (a - b) * v = 0 (stage 17). To say v = 0 from this you would divide by a - b, and in a ring you cannot divide. So the hypothesis hc gives a partner c that multiplies with a - b to 1. v is 1 * v, and 1 is c * (a - b).",
+        "Use one_smul v backwards to make the goal 1 * v = 0, and use hc backwards to turn it into c * (a - b) * v. Unfold into c * ((a - b) * v) with mul_smul and split the inside into a * v - b * v with sub_smul. Use h1 and h2 backwards to turn both into f v, and vsub_self and smul_zero close it.",
+        "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
+      ]
+    },
+    "deriv.1": {
+      "name": "Differentiating a sum",
+      "teaches": "A new symbol D (the derivative) and the rule card D_add: the derivative of a sum is the sum of the derivatives",
+      "hints": [
+        "You have come to a new tree. Here the letters of the ring are read as functions of x. p, q and r are functions, and 0 and 1 are the functions that always have that value (constant functions). The cards for adding and multiplying are the ones you used in the ring. The only new thing is D. D p is the derivative of p: how fast p changes. No limits are used. You compute only with the rules D obeys. The first rule is D_add: differentiating a sum gives the same as differentiating each part and adding.",
+        "p + q + r is (p + q) + r. Use D_add once and you get D (p + q) + D r. Use it again and D (p + q) splits too.",
+        "rw [D_add], rw [D_add], rfl"
+      ]
+    },
+    "deriv.2": {
+      "name": "The derivative of 0",
+      "teaches": "The derivative of the function that is always 0 is 0. Trade \"is it 0?\" for \"does it stay the same when added to itself?\"",
+      "hints": [
+        "The function that is always 0 never changes, so its derivative is 0. This is not a rule. It is a theorem that follows from D_add. Remember the card eq_zero_of_add_self that showed a * 0 = 0 in the ring world.",
+        "Put eq_zero_of_add_self on apply and the goal becomes D 0 + D 0 = D 0. Use D_add backwards to fold it into D (0 + 0), then shrink it with add_zero.",
+        "apply eq_zero_of_add_self, rw [← D_add], rw [add_zero], rfl"
+      ]
+    },
+    "deriv.3": {
+      "name": "The derivative of the opposite",
+      "teaches": "The derivative of a function with its sign flipped is the derivative with its sign flipped",
+      "hints": [
+        "To show something is the opposite, show that the sum is 0. The ring card eq_neg_of_add_eq_zero does that.",
+        "Put eq_neg_of_add_eq_zero on apply and the goal becomes D p + D (-p) = 0. Use D_add backwards to fold it into D (p + -p), then close it with add_neg and the D_zero you just made.",
+        "apply eq_neg_of_add_eq_zero, rw [← D_add], rw [add_neg], rw [D_zero], rfl"
+      ]
+    },
+    "deriv.4": {
+      "name": "Differentiating a difference",
+      "teaches": "The derivative of a difference is the difference of the derivatives",
+      "hints": [
+        "Unfold the subtraction, do the work, then fold it back. p - q is short for p + -q (sub_def).",
+        "Make D (p + -q) with sub_def and split it with D_add. Once D_neg has changed D (-q) into -D q, use sub_def backwards to fold it into a subtraction.",
+        "rw [sub_def], rw [D_add], rw [D_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "deriv.5": {
+      "name": "The derivative of x²",
+      "teaches": "The function X and the product rule D_mul: differentiate the first times the second, plus the first times the derivative of the second",
+      "hints": [
+        "X is the function that gives back x. The derivative of X is 1 (D_X). And here comes the most important rule of derivatives, the product rule D_mul: D (p * q) = D p * q + p * D q. To differentiate a product, differentiate one factor at a time and add. Use these two to show that the derivative of x² is 2x. 2x is written X + X.",
+        "Make D X * X + X * D X with D_mul, then change D X into 1 with D_X. Remove the 1s with one_mul and mul_one and you have X + X.",
+        "rw [D_mul], rw [D_X], rw [one_mul], rw [mul_one], rfl"
+      ]
+    },
+    "deriv.6": {
+      "name": "Practice: The derivative of x² + x",
+      "teaches": "Differentiate a polynomial with the cards you made",
+      "hints": [
+        "The derivative of x² + x is 2x + 1. Use the card D_X_sq you just made.",
+        "Split with D_add, then change each part with D_X_sq and D_X.",
+        "rw [D_add], rw [D_X_sq], rw [D_X], rfl"
+      ]
+    },
+    "deriv.7": {
+      "name": "The derivative of 1",
+      "teaches": "The derivative of the function that is always 1 is 0 too. This time it comes from the product rule",
+      "hints": [
+        "The function that is always 1 never changes either, so its derivative should be 0. But this is not on a rule card. 1 belongs to multiplication, so it has to come out of the product rule. The key is 1 = 1 * 1. Differentiate 1 * 1 with the product rule and D 1 shows up twice.",
+        "Put eq_zero_of_add_self on apply and the goal is D 1 + D 1 = D 1. Use mul_one backwards to turn only the third 1 into 1 * 1 (nth_rw 3), then open it with D_mul and the right side is D 1 * 1 + 1 * D 1. Remove the 1s with mul_one and one_mul and both sides are the same.",
+        "apply eq_zero_of_add_self, nth_rw 3 [← mul_one 1], rw [D_mul], rw [mul_one], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.8": {
+      "name": "Practice: A constant times a function",
+      "teaches": "A function whose derivative is 0 (a constant) comes out of the derivative",
+      "hints": [
+        "A function whose derivative is 0 is called a constant. The hypothesis h says c is a constant. When you differentiate a constant times a function, the constant stays outside.",
+        "Make D c * p + c * D p with D_mul, then change D c into 0 with h. Remove the front part with zero_mul and zero_add.",
+        "rw [D_mul], rw [h], rw [zero_mul], rw [zero_add], rfl"
+      ]
+    },
+    "deriv.9": {
+      "name": "The derivative of twice a function",
+      "teaches": "1 + 1 is a constant too. The derivative of twice a function is twice the derivative",
+      "hints": [
+        "1 + 1 is the function that is always 2. The derivative of 1 is 0, so the derivative of 1 + 1 is 0 as well.",
+        "Open with D_mul and you get D (1 + 1) * p + (1 + 1) * D p. Turn D (1 + 1) into 0 + 0 with D_add and D_one, shrink it with add_zero, then remove the front part with zero_mul and zero_add.",
+        "rw [D_mul], rw [D_add], rw [D_one], rw [add_zero], rw [zero_mul], rw [zero_add], rfl"
+      ]
+    },
+    "deriv.10": {
+      "name": "The derivative of a square",
+      "teaches": "The derivative of p² is 2 · p · p'. A first look at the chain rule",
+      "hints": [
+        "The derivative of x² was 2x. What happens when some function p stands where X was? It is not 2p. 2p gets multiplied once more by the derivative of p. The derivative of the function inside comes along. This is a first look at the chain rule.",
+        "Make D p * p + p * D p with D_mul. Flip the front part to p * D p with mul_comm (D p) p and the same thing stands twice. Split the right side into 1 * (p * D p) + 1 * (p * D p) with add_mul, remove the 1s with one_mul, and the sides are the same.",
+        "rw [D_mul], rw [mul_comm (D p) p], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.11": {
+      "name": "Practice: x times a function",
+      "teaches": "The derivative of x times a function",
+      "hints": [
+        "Differentiate x · p. With the product rule, X gets differentiated and becomes 1.",
+        "Make D X * p + X * D p with D_mul, then shrink the front part to p with D_X and one_mul.",
+        "rw [D_mul], rw [D_X], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.12": {
+      "name": "Differentiate then multiply, multiply then differentiate",
+      "teaches": "\"Multiply by x, then differentiate\" and \"differentiate, then multiply by x\" are different. The difference is always the function you started with",
+      "hints": [
+        "Multiplying a function by x and then differentiating is not the same as differentiating and then multiplying by x. The order changes the result. Surprisingly, the difference between the two is always the original function p. This is the very equation quantum mechanics uses to say that position and momentum cannot be swapped.",
+        "Change D (X * p) into p + X * D p with the D_X_mul you just made and you have p + X * D p - X * D p. The ring card add_sub_cancel removes what was added and then subtracted.",
+        "rw [D_X_mul], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "deriv.13": {
+      "name": "A product of three",
+      "teaches": "The derivative of a product of three: differentiate one at a time",
+      "hints": [
+        "A product of three follows the same rule. Differentiate one factor at a time and add the three results.",
+        "p * q * r is (p * q) * r. Use D_mul twice and you get (D p * q + p * D q) * r + p * q * D r, then split the front part with add_mul.",
+        "rw [D_mul], rw [D_mul], rw [add_mul], rfl"
+      ]
+    },
+    "deriv.14": {
+      "name": "The derivative of x³",
+      "teaches": "The derivative of x³ is 3x². The exponent comes down in front",
+      "hints": [
+        "The derivative of x³ is 3x². Read x³ as x² · x and the product rule brings back the derivative of x². Spread both sides into X * X added three times and they match.",
+        "Use D_mul, D_X_sq, D_X and mul_one in turn and the left side is (X + X) * X + X * X. Use add_mul once and the left side spreads into X * X + X * X + X * X. Use it twice more and the right side splits into 1 * (X * X) added three times. Remove the 1s with one_mul and the shapes are the same.",
+        "rw [D_mul], rw [D_X_sq], rw [D_X], rw [mul_one], rw [add_mul], rw [add_mul], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.15": {
+      "name": "Two functions that multiply to 1",
+      "teaches": "Read the product rule backwards. If a product is constant, the sum of the turn-by-turn derivatives is 0",
+      "hints": [
+        "A ring has no division, so 1/p cannot be written. Instead, a hypothesis gives a q that multiplies with p to 1. The left side of the goal looks exactly like the right side of the product rule. Read the rule backwards.",
+        "Use D_mul backwards and the left side folds into D (p * q). Change p * q into 1 with h and close it with D_one.",
+        "rw [← D_mul], rw [h], rw [D_one], rfl"
+      ]
+    },
+    "deriv.16": {
+      "name": "Practice: The derivative of a reciprocal",
+      "teaches": "Put the card you just made on the goal",
+      "hints": [
+        "This is the same fact written with an opposite. It is why the derivative of 1/p carries a minus sign.",
+        "Put eq_neg_of_add_eq_zero on apply and the goal is p * D q + D p * q = 0. Flip the order with add_comm and it has the shape of D_of_inv, so put that on apply and close the remaining p * q = 1 with h.",
+        "apply eq_neg_of_add_eq_zero, rw [add_comm], apply D_of_inv, exact h"
+      ]
+    },
+    "deriv.17": {
+      "name": "Boss: A product differentiated twice",
+      "teaches": "Differentiate a product twice and the middle term appears twice. The same shape as (a + b)² = a² + 2ab + b²",
+      "hints": [
+        "Differentiate a product twice. One derivative gives two terms, and differentiating each with the product rule again gives four. Among them D p * D q appears twice, for the same reason ab appears twice when you expand (a + b)². It is called Leibniz's rule.",
+        "Use D_mul, D_add, D_mul and D_mul in turn and the left side is D (D p) * q + D p * D q + (D p * D q + p * D (D q)). On the right, spread (1 + 1) * (D p * D q) into D p * D q added twice with add_mul and one_mul. Only brackets are left. Use add_assoc three times and the brackets on both sides gather at the back.",
+        "rw [D_mul], rw [D_add], rw [D_mul], rw [D_mul], rw [add_mul], rw [one_mul], rw [add_assoc], rw [add_assoc], rw [add_assoc], rfl"
+      ]
+    },
+    "deriv.c1": {
+      "name": "Challenge: A product of constants",
+      "teaches": "A product of constants is a constant",
+      "hints": [
+        "Multiply two functions whose derivative is 0 and the derivative is still 0.",
+        "Open with D_mul and change the derivatives into 0 with h1 and h2. Tidy up with zero_mul, mul_zero and add_zero.",
+        "rw [D_mul], rw [h1], rw [h2], rw [zero_mul], rw [mul_zero], rw [add_zero], rfl"
+      ]
+    },
+    "deriv.c2": {
+      "name": "Challenge: Integration by parts",
+      "teaches": "Find a function whose derivative is p · q'. The formula of integration by parts",
+      "hints": [
+        "Integrating is differentiating backwards. You want a function whose derivative is p * D q. If you know an integral r of D p * q (hypothesis h), the answer is p * q - r. The method is called integration by parts.",
+        "Open with D_sub and D_mul and you get D p * q + p * D q - D r. Change D r into D p * q with h, flip the sum in front with add_comm, and add_sub_cancel closes it.",
+        "rw [D_sub], rw [D_mul], rw [h], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "deriv.c3": {
+      "name": "Challenge: A function whose square is x",
+      "teaches": "The derivative of √x. You can know the derivative without knowing the formula",
+      "hints": [
+        "Suppose a function p squares to x. That is √x. Without knowing what p looks like, you can tell what its derivative is: 2 · p · p' = 1, that is, p' = 1/(2√x). Think about where you have seen the left side of the goal before.",
+        "The left side is the right side of D_sq. Use D_sq backwards to get D (p * p), change p * p into X with h, and close it with D_X.",
+        "rw [← D_sq], rw [h], rw [D_X], rfl"
+      ]
+    },
+    "deriv.c4": {
+      "name": "Challenge: The derivative of a cube",
+      "teaches": "The derivative of p³ is 3 · p² · p'",
+      "hints": [
+        "Differentiate p³ and you get 3p² times the derivative of p. Read p³ as p² · p and use the product rule and D_sq. After that it is a matter of matching the order and brackets of the products. Split 1 + 1 + 1 on the right into (1 + 1) and 1 to make it easier to compare with the left.",
+        "Turn the left side into (1 + 1) * (p * D p) * p + p * p * D p with D_mul and D_sq. Split the right side into (1 + 1) * (p * p * D p) + 1 * (p * p * D p) with add_mul and remove the 1 with one_mul. Use mul_assoc twice, match the order with mul_comm (D p) p, then use mul_assoc backwards on p * (p * D p) to match the brackets.",
+        "rw [D_mul], rw [D_sq], rw [add_mul (1 + 1) 1 (p * p * D p)], rw [one_mul], rw [mul_assoc], rw [mul_assoc], rw [mul_comm (D p) p], rw [← mul_assoc p p (D p)], rfl"
+      ]
+    },
+    "wave.1": {
+      "name": "Sine and cosine",
+      "teaches": "New functions sin and cos and the rule cards D_sin and D_cos: the derivative of sine is cosine, the derivative of cosine is minus sine",
+      "hints": [
+        "Two new functions have arrived. sin and cos rise and fall like waves. For a point going around a circle, sin is its height and cos is its position across. Here you know only two rules, not what they look like. The derivative of sin is cos (D_sin), and the derivative of cos is -sin (D_cos).",
+        "Split with D_add and change with D_sin and D_cos to get cos + -sin. Use sub_def backwards to fold it into a subtraction.",
+        "rw [D_add], rw [D_sin], rw [D_cos], rw [← sub_def], rfl"
+      ]
+    },
+    "wave.2": {
+      "name": "Sine differentiated twice",
+      "teaches": "Differentiate sine twice and it comes back with only its sign flipped",
+      "hints": [
+        "Differentiate sin twice and you get -sin. Coming back with only the sign flipped after two derivatives is the equation of things that swing: springs, pendulums, sound.",
+        "Change the inside into cos with D_sin, then differentiate once more with D_cos.",
+        "rw [D_sin], rw [D_cos], rfl"
+      ]
+    },
+    "wave.3": {
+      "name": "Practice: Cosine differentiated twice",
+      "teaches": "The same goes for cosine",
+      "hints": [
+        "cos differentiated twice is -cos too. This time the derivative of an opposite sits in the middle.",
+        "Make D (-sin) with D_cos, change it into -D sin with the D_neg from the derivative world, then use D_sin.",
+        "rw [D_cos], rw [D_neg], rw [D_sin], rfl"
+      ]
+    },
+    "wave.4": {
+      "name": "Sine times cosine",
+      "teaches": "Use the product rule on trigonometric functions",
+      "hints": [
+        "Differentiate sin · cos. The product rule gives cos² - sin².",
+        "Make cos * cos + sin * -sin with D_mul, D_sin and D_cos. Pull the sign out with the ring card mul_neg, then use sub_def backwards to fold it into a subtraction.",
+        "rw [D_mul], rw [D_sin], rw [D_cos], rw [mul_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "wave.5": {
+      "name": "The square of sine",
+      "teaches": "Use the square card D_sq",
+      "hints": [
+        "This is the derivative of sin². The D_sq you made in the derivative world is the card for exactly this.",
+        "Make (1 + 1) * (sin * D sin) with D_sq, then change it with D_sin.",
+        "rw [D_sq], rw [D_sin], rfl"
+      ]
+    },
+    "wave.6": {
+      "name": "Practice: The square of cosine",
+      "teaches": "Pull the sign outside",
+      "hints": [
+        "The derivative of cos² carries a minus sign.",
+        "Make (1 + 1) * (cos * -sin) with D_sq and D_cos, then use mul_neg twice to pull the sign all the way out.",
+        "rw [D_sq], rw [D_cos], rw [mul_neg], rw [mul_neg], rfl"
+      ]
+    },
+    "wave.7": {
+      "name": "sin² + cos² does not change",
+      "teaches": "The derivative of sin² + cos² is 0. A point going around a circle stays at the same distance from the center",
+      "hints": [
+        "You may have heard the equation sin² + cos² = 1. It says a point going around a circle is always at the same distance from the center. Here you cannot say that the value is 1, but you can prove that it does not change: its derivative is 0.",
+        "Split with D_add and change with D_sin_sq and D_cos_sq to get (1 + 1) * (sin * cos) + -((1 + 1) * (cos * sin)). Match the order with mul_comm cos sin and add_neg closes it.",
+        "rw [D_add], rw [D_sin_sq], rw [D_cos_sq], rw [mul_comm cos sin], rw [add_neg], rfl"
+      ]
+    },
+    "wave.8": {
+      "name": "The exponential function",
+      "teaches": "A new function exp and the rule card D_exp: a function that is its own derivative",
+      "hints": [
+        "exp is the exponential function eˣ. It has one rule: its derivative is itself (D_exp). The bigger it is, the faster it grows, like compound interest or a number of bacteria. Differentiate the square of exp and you get twice the square.",
+        "Make (1 + 1) * (exp * D exp) with D_sq, then change it with D_exp.",
+        "rw [D_sq], rw [D_exp], rfl"
+      ]
+    },
+    "wave.9": {
+      "name": "x times the exponential",
+      "teaches": "The product rule and D_exp",
+      "hints": [
+        "The derivative of x · eˣ is (1 + x) · eˣ.",
+        "Make 1 * exp + X * exp with D_mul, D_X and D_exp. Split the right side with add_mul and it is the same expression.",
+        "rw [D_mul], rw [D_X], rw [D_exp], rw [add_mul], rfl"
+      ]
+    },
+    "wave.10": {
+      "name": "Practice: The exponential times sine",
+      "teaches": "Use three rules together",
+      "hints": [
+        "eˣ · sin x is a function that swings wider and wider.",
+        "Make exp * sin + exp * cos with D_mul, D_exp and D_sin. Split the right side with mul_add and it is the same expression.",
+        "rw [D_mul], rw [D_exp], rw [D_sin], rw [mul_add], rfl"
+      ]
+    },
+    "wave.11": {
+      "name": "Functions that are their own derivative",
+      "teaches": "The differential equation D p = p. The sum of two solutions is a solution",
+      "hints": [
+        "From here on, a hypothesis says only what the derivative does, not what the function looks like. Such an equation is called a differential equation. D p = p says \"the derivative is the function itself\", and exp is a solution. Show that the sum of two solutions is a solution too.",
+        "Split with D_add and change with h1 and h2.",
+        "rw [D_add], rw [h1], rw [h2], rfl"
+      ]
+    },
+    "wave.12": {
+      "name": "Practice: A constant times a solution",
+      "teaches": "A constant times a solution is a solution",
+      "hints": [
+        "A solution times a constant is a solution too. So D p = p does not have one solution but very many, of the form c · eˣ.",
+        "Open with D_mul and change D c into 0 with hc. Remove the front part with zero_mul and zero_add, then change D p into p with h.",
+        "rw [D_mul], rw [hc], rw [zero_mul], rw [zero_add], rw [h], rfl"
+      ]
+    },
+    "wave.13": {
+      "name": "A growing function times a shrinking one",
+      "teaches": "eˣ · e⁻ˣ is constant",
+      "hints": [
+        "p is a function that is its own derivative (growing like eˣ), and q is a function whose derivative is its opposite (shrinking like e⁻ˣ). Multiply them and the shrinking cancels the growing, so the product does not change.",
+        "Open with D_mul and change with h1 and h2 to get p * q + p * -q. Pull the sign out with mul_neg and add_neg closes it.",
+        "rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [add_neg], rfl"
+      ]
+    },
+    "wave.14": {
+      "name": "A pair like sine and cosine",
+      "teaches": "For a pair whose derivatives are each other, the sum of the squares does not change",
+      "hints": [
+        "In level 7 you showed that sin² + cos² does not change. All it used was \"the derivative of sin is cos, the derivative of cos is -sin\". So for any pair in the same relation, the sum of the squares does not change. For a spring this says that energy is conserved.",
+        "Split with D_add and use D_sq twice. Change the derivatives with h1 and h2 to get (1 + 1) * (p * q) + (1 + 1) * (q * -p). Pull the sign out with mul_neg twice, match the order with mul_comm q p, and add_neg closes it.",
+        "rw [D_add], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_neg], rw [mul_neg], rw [mul_comm q p], rw [add_neg], rfl"
+      ]
+    },
+    "wave.15": {
+      "name": "Practice: A shrinking function differentiated twice",
+      "teaches": "Use the hypothesis twice",
+      "hints": [
+        "A function whose derivative is its opposite comes back to itself after two derivatives.",
+        "Change the inside into -q with h and make -D q with D_neg. Use h once more to get - -q, and neg_neg removes the signs.",
+        "rw [h], rw [D_neg], rw [h], rw [neg_neg], rfl"
+      ]
+    },
+    "wave.16": {
+      "name": "The equation of swinging",
+      "teaches": "Functions whose second derivative is their opposite. The sum of two is one as well",
+      "hints": [
+        "D (D p) = -p is the equation of swinging. sin and cos were solutions (levels 2 and 3). The sum of two solutions is a solution too. That is why two waves on top of each other still make a wave.",
+        "Use D_add twice to split into D (D p) + D (D q) and change with h1 and h2. Spread the right side into -p + -q with the ring card neg_add_distrib.",
+        "rw [D_add], rw [D_add], rw [h1], rw [h2], rw [neg_add_distrib], rfl"
+      ]
+    },
+    "wave.17": {
+      "name": "Boss: What two waves keep",
+      "teaches": "For two solutions p, q of the equation of swinging, p · q' - p' · q does not change",
+      "hints": [
+        "Here are two solutions of the equation of swinging. You do not know what they look like. Even so, the quantity p * D q - D p * q does not change. When p is cos and q is sin, this quantity is exactly cos² + sin². It is called the Wronskian, and it is used to tell whether two solutions are really different.",
+        "Split with D_sub and use D_mul twice to get D p * D q + p * D (D q) - (D (D p) * q + D p * D q). Change the second derivatives with h1 and h2, pull the signs out with mul_neg and neg_mul, and you have D p * D q + -(p * q) - (-(p * q) + D p * D q). Flip the sum in front with add_comm and you are subtracting a thing from itself, so sub_self closes it.",
+        "rw [D_sub], rw [D_mul], rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [neg_mul], rw [add_comm], rw [sub_self], rfl"
+      ]
+    },
+    "wave.c1": {
+      "name": "Challenge: x sin x + cos x",
+      "teaches": "Check an integral of x cos x",
+      "hints": [
+        "Differentiate x · sin x + cos x and sin disappears, leaving only x · cos x. Read backwards, you have found an integral of x · cos x.",
+        "Split with D_add and change with D_X_mul, D_sin and D_cos to get sin + X * cos + -sin. Send -sin to the front with add_comm and the ring card neg_add_cancel_left removes sin.",
+        "rw [D_add], rw [D_X_mul], rw [D_sin], rw [D_cos], rw [add_comm], rw [neg_add_cancel_left], rfl"
+      ]
+    },
+    "wave.c2": {
+      "name": "Challenge: An integral of x eˣ",
+      "teaches": "A function whose derivative is x · eˣ",
+      "hints": [
+        "The function whose derivative is x · eˣ is x · eˣ - eˣ. Integration by parts finds this answer. Here you check it by differentiating.",
+        "Split with D_sub and change with D_X_mul and D_exp to get exp + X * exp - exp. Flip the sum in front with add_comm and add_sub_cancel closes it.",
+        "rw [D_sub], rw [D_X_mul], rw [D_exp], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "wave.c3": {
+      "name": "Challenge: A pair that become each other",
+      "teaches": "For a pair whose derivatives are each other with no sign, the difference of the squares does not change",
+      "hints": [
+        "This pair has no minus sign. The derivative of each is simply the other. The hyperbolic functions cosh and sinh are such a pair. Now it is the difference of the squares, not the sum, that does not change.",
+        "Split with D_sub and use D_sq twice. Change with h1 and h2 to get (1 + 1) * (p * q) - (1 + 1) * (q * p). Match the order with mul_comm q p and sub_self closes it.",
+        "rw [D_sub], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_comm q p], rw [sub_self], rfl"
+      ]
+    },
+    "wave.c4": {
+      "name": "Challenge: The reciprocal of the exponential",
+      "teaches": "A function that multiplies with eˣ to 1 has its opposite as derivative. The derivative of e⁻ˣ",
+      "hints": [
+        "Here is a function q that multiplies with exp to 1. That is e⁻ˣ. Show that its derivative is -q. All you know is exp * q = 1. Put the hypothesis h into D_of_inv from the derivative world and you get an equation that contains D q. To leave only D q you have to get rid of exp, and since there is no division, you get rid of it by multiplying by q.",
+        "Get D exp * q + exp * D q = 0 with have h2 := D_of_inv h. Shrink it to 1 + exp * D q = 0 with D_exp and h, put eq_neg_of_add_eq_zero on it and h2 is exp * D q = -1. Use one_mul backwards to write the D q of the goal as 1 * D q, and use h backwards to change the 1 into exp * q. Make q * (exp * D q) with mul_comm exp q and mul_assoc, then h2 changes it into q * -1, and mul_neg and mul_one turn that into -q.",
+        "have h2 := D_of_inv h, rw [D_exp] at h2, rw [h] at h2, apply eq_neg_of_add_eq_zero at h2, rw [← one_mul (D q)], rw [← h], rw [mul_comm exp q], rw [mul_assoc], rw [h2], rw [mul_neg], rw [mul_one], rfl"
+      ]
+    },
+    "chance.1": {
+      "name": "Two events that do not overlap",
+      "teaches": "Events and the probability P. Rule card P_add: for two events that do not overlap, the probabilities add",
+      "hints": [
+        "You have come to a new tree. A and B are events: things like \"the die shows an even number\". A ∪ B is \"A or B\", A ∩ B is \"A and B\", and ∅ is the event that cannot happen. P A is the probability that A happens, and it is a number of the ring, so the cards for adding and multiplying are the ones from the ring. The first rule is P_add: if two events cannot happen together (A ∩ B = ∅), the probability of \"A or B\" is the sum of the two probabilities.",
+        "The right side of the goal is P B + P A, in the other order. Turn it into P A + P B with add_comm and put P_add on apply. The goal that is left is A ∩ B = ∅, which is exactly the hypothesis h.",
+        "rw [add_comm], apply P_add, exact h"
+      ]
+    },
+    "chance.2": {
+      "name": "Practice: Three events",
+      "teaches": "P_add on a hypothesis turns it into an equation of probabilities",
+      "hints": [
+        "Here are three events, no two of which overlap. P_add can also go on a hypothesis. Put it on a hypothesis that says \"these do not overlap\" and that hypothesis becomes \"the probability of the union is the sum of the probabilities\".",
+        "Apply P_add at h2 and h2 becomes P (A ∪ B ∪ C) = P (A ∪ B) + P C. Rewrite the goal with h2, then do the same with h1.",
+        "apply P_add at h2, rw [h2], apply P_add at h1, rw [h1], rfl"
+      ]
+    },
+    "chance.3": {
+      "name": "It happens or it does not",
+      "teaches": "The complement Aᶜ and the sure event Ω. The probability of A plus the probability of not A is 1",
+      "hints": [
+        "Aᶜ is the event \"A does not happen\" (the complement). Ω is the event that always happens, and its probability is 1 (P_univ). A and Aᶜ cannot happen together (inter_compl), and one of the two always happens (union_compl). From these three, show that the probability that something happens plus the probability that it does not is 1. Do not start from the goal. Bring a known fact in as a hypothesis and work on it.",
+        "Put inter_compl on have with A and you get h: A ∩ Aᶜ = ∅. Apply P_add at h and h becomes P (A ∪ Aᶜ) = P A + P Aᶜ. Turn the left side of h into 1 with union_compl and P_univ, so h: 1 = P A + P Aᶜ. Use h backwards to close the goal.",
+        "have h := inter_compl A, apply P_add at h, rw [union_compl] at h, rw [P_univ] at h, rw [← h], rfl"
+      ]
+    },
+    "chance.4": {
+      "name": "The probability of the complement",
+      "teaches": "The probability that something does not happen is 1 minus the probability that it does",
+      "hints": [
+        "A probability that is hard to count directly, such as \"at least one six\", is found by counting the opposite and subtracting from 1. This is that equation. Write out the 1 with the card you just made.",
+        "Use P_compl_add backwards (with A) to turn 1 into P A + P Aᶜ. Flip the order with add_comm to get P Aᶜ + P A - P A, and the ring card add_sub_cancel removes what was added and subtracted.",
+        "rw [← P_compl_add A], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.5": {
+      "name": "Practice: The opposite of a sure thing",
+      "teaches": "The complement of an event with probability 1 has probability 0",
+      "hints": [
+        "If A has probability 1, the probability of not A is 0.",
+        "Get 1 - P A with P_compl and turn P A into 1 with h. sub_self reduces 1 - 1 to 0.",
+        "rw [P_compl], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "chance.6": {
+      "name": "The event that cannot happen",
+      "teaches": "The impossible event has probability 0. It is not a rule: it has to be derived",
+      "hints": [
+        "That ∅ has probability 0 looks obvious, but it is not on any rule card. It has to be derived. ∅ is the complement of Ω (compl_univ). So putting Ω into P_compl_add gives 1 + P ∅ = 1. You would like to remove the 1 from both sides, but for that the right side also has to look like \"1 plus something\".",
+        "Put P_compl_add on have with Ω. Use P_univ and compl_univ at h and h is 1 + P ∅ = 1. Use add_zero backwards to turn only the second 1 into 1 + 0 (nth_rw 2), so h: 1 + P ∅ = 1 + 0. Apply add_left_cancel at h and the leading 1 goes away, leaving h: P ∅ = 0.",
+        "have h := P_compl_add Ω, rw [P_univ] at h, rw [compl_univ] at h, nth_rw 2 [← add_zero 1] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "chance.7": {
+      "name": "Subtracting 0",
+      "teaches": "One more ring card: subtracting 0 changes nothing",
+      "hints": [
+        "Soon you will subtract something whose probability is 0. The ring worlds never made this card, so make it here. a is a number, not an event.",
+        "Get a + -0 with sub_def, turn -0 into 0 with neg_zero, and reduce a + 0 to a with add_zero.",
+        "rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
+      ]
+    },
+    "chance.8": {
+      "name": "Splitting an event in two",
+      "teaches": "A splits into \"A and B\" and \"A and not B\". The probability splits the same way",
+      "hints": [
+        "An event A splits into two pieces according to whether B happened: A ∩ B and A ∩ Bᶜ. Together the pieces make A (split), and the pieces do not overlap (split_disj). So the probability of A is the sum of the probabilities of the pieces. It is the idea used most often in computing probabilities.",
+        "Put split_disj on have with A and B and you get h, which says the two pieces do not overlap. Apply P_add at h and reduce the left side of h to P A with split, so h: P A = P (A ∩ B) + P (A ∩ Bᶜ). Rewrite P A in the goal with h and both sides are the same.",
+        "have h := split_disj A B, apply P_add at h, rw [split] at h, rw [h], rfl"
+      ]
+    },
+    "chance.9": {
+      "name": "Practice: A and not B",
+      "teaches": "Rewrite the split as a subtraction",
+      "hints": [
+        "The probability that A happens and B does not is the probability of A minus the probability that both happen. It is the same path as for the probability of a complement.",
+        "Put P_split on have with A and B to bring in h: P (A ∩ B) + P (A ∩ Bᶜ) = P A. Use h backwards to turn P A into the sum of the two pieces. Flip the two pieces with add_comm and add_sub_cancel removes what was added and subtracted.",
+        "have h := P_split A B, rw [← h], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.10": {
+      "name": "Practice: When they do not overlap",
+      "teaches": "Chain three cards you have made",
+      "hints": [
+        "If A and B cannot happen together, \"A and not B\" is just A. Check it with probabilities.",
+        "Get P A - P (A ∩ B) with P_inter_compl and turn the second part into 0 with h and P_empty. The sub_zero you just made removes the subtracted 0.",
+        "rw [P_inter_compl], rw [h], rw [P_empty], rw [sub_zero], rfl"
+      ]
+    },
+    "chance.11": {
+      "name": "Splitting a union",
+      "teaches": "A ∪ B splits into A and \"the part of B outside A\"",
+      "hints": [
+        "When A and B may overlap, P_add cannot be used directly. So split A ∪ B again into two pieces that do not overlap: all of A, and the part of B outside A (B ∩ Aᶜ). Together they make A ∪ B (union_rest), and they do not overlap (rest_disj).",
+        "Put rest_disj on have with A and B. Apply P_add at h and reduce the left side of h to P (A ∪ B) with union_rest, and h is the goal.",
+        "have h := rest_disj A B, apply P_add at h, rw [union_rest] at h, exact h"
+      ]
+    },
+    "chance.12": {
+      "name": "Practice: Nothing to add",
+      "teaches": "If B never leaves A, the union has the same probability",
+      "hints": [
+        "That no part of B lies outside A means B sits inside A. Then joining B to A changes nothing.",
+        "Get P A + P (B ∩ Aᶜ) with P_union_rest and turn the second part into 0 with h and P_empty. Close with add_zero.",
+        "rw [P_union_rest], rw [h], rw [P_empty], rw [add_zero], rfl"
+      ]
+    },
+    "chance.13": {
+      "name": "Not not",
+      "teaches": "The complement of the complement has the original probability. Shown from probabilities alone, with no rule that the events are equal",
+      "hints": [
+        "\"It is not the case that A does not happen\" should be the same event as A, but there is no such rule card. Still, you can show the probabilities are equal. Using P_compl twice gives 1 - (1 - P A). The rest is a ring computation.",
+        "Use P_compl twice and the goal is 1 - (1 - P A) = P A. Open the outer subtraction into 1 + -(1 - P A) with sub_def 1 (1 - P A), and flip -(1 - P A) into P A - 1 with neg_sub. Get P A - 1 + 1 with add_comm and sub_add_cancel closes it.",
+        "rw [P_compl], rw [P_compl], rw [sub_def 1 (1 - P A)], rw [neg_sub], rw [add_comm], rw [sub_add_cancel], rfl"
+      ]
+    },
+    "chance.14": {
+      "name": "Boss: The union and the overlap",
+      "teaches": "When two events overlap: the probability of the union plus the probability of the overlap is the sum of the two probabilities",
+      "hints": [
+        "Simply adding P A and P B counts the overlap A ∩ B twice. So P (A ∪ B) + P (A ∩ B) = P A + P B. It is called the principle of inclusion and exclusion. Use the two splits you have made. Split A ∪ B on the left into A and the rest, and split B on the right into its overlap with A and the rest. The new rule inter_comm says A ∩ B and B ∩ A are the same event.",
+        "Turn the left side into P A + P (B ∩ Aᶜ) + P (A ∩ B) with P_union_rest. Put P_split on have with B and A to bring in h: P (B ∩ A) + P (B ∩ Aᶜ) = P B, and use h backwards to split P B on the right. Turn B ∩ A into A ∩ B with inter_comm B A and both sides hold the same three terms. Move the brackets on the left to the back with add_assoc and flip the last two with add_comm, and the sides are the same.",
+        "rw [P_union_rest], have h := P_split B A, rw [← h], rw [inter_comm B A], rw [add_assoc], rw [add_comm (P (B ∩ Aᶜ)) (P (A ∩ B))], rfl"
+      ]
+    },
+    "chance.c1": {
+      "name": "Challenge: Written with a subtraction",
+      "teaches": "The probability of a union: add, then subtract the overlap once",
+      "hints": [
+        "Rewrite the equation from the boss in the form textbooks use. Add the two probabilities and subtract the overlap once.",
+        "Use P_union_add_inter backwards to turn P A + P B into P (A ∪ B) + P (A ∩ B), and add_sub_cancel closes it.",
+        "rw [← P_union_add_inter], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.c2": {
+      "name": "Challenge: When the overlap is all of A",
+      "teaches": "If the overlap has the same probability as A, the union has the probability of B",
+      "hints": [
+        "That A ∩ B has the same probability as A means that, as far as probability goes, A sits inside B. Then joining A leaves the probability of B. Bring the boss equation in as a hypothesis and cancel the same thing from both sides.",
+        "Put P_union_add_inter on have with A and B. Turn P (A ∩ B) in h2 into P A with h, so h2: P (A ∪ B) + P A = P A + P B. Flip the right side with add_comm (P A) (P B) so both sides end in P A, and apply add_right_cancel at h2 to remove it.",
+        "have h2 := P_union_add_inter A B, rw [h] at h2, rw [add_comm (P A) (P B)] at h2, apply add_right_cancel at h2, exact h2"
+      ]
+    },
+    "chance.c3": {
+      "name": "Challenge: Three pieces",
+      "teaches": "A ∪ B is three pieces: \"only A\", \"only B\", and \"both\"",
+      "hints": [
+        "The union of two events splits into three pieces that do not overlap: only A happened, only B happened, and both happened. They are the three regions of a Venn diagram.",
+        "Turn the right side into P A + P (B ∩ Aᶜ) with P_union_rest, put P_split on have with A and B to bring in h, and use h backwards to split P A into P (A ∩ B) + P (A ∩ Bᶜ). Now both sides hold the same three terms in different orders. On the left, send P (A ∩ B) to the front with add_comm, and use add_assoc backwards to move the brackets to the front.",
+        "rw [P_union_rest], have h := P_split A B, rw [← h], rw [add_comm (P (A ∩ Bᶜ) + P (B ∩ Aᶜ)) (P (A ∩ B))], rw [← add_assoc], rfl"
+      ]
+    },
+    "chance.c4": {
+      "name": "Challenge: When both are sure",
+      "teaches": "Two events with probability 1 happen together with probability 1",
+      "hints": [
+        "If A and B both have probability 1, the probability that they happen together is 1 too. A ring has no comparison of sizes, so \"a probability is never more than 1\" cannot be used. That the union has probability 1 is given as a hypothesis instead.",
+        "Put P_union_add_inter on have with A and B. Turn h into 1 + P (A ∩ B) = 1 + 1 with ha, hb and hu, and apply add_left_cancel at h to remove the leading 1.",
+        "have h := P_union_add_inter A B, rw [ha] at h, rw [hb] at h, rw [hu] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "cond.1": {
+      "name": "A probability with a condition",
+      "teaches": "A new symbol Pc and the rule card mul_rule: a conditional probability times the probability of the condition is the probability that both happen",
+      "hints": [
+        "Pc A B is the probability that A happens when you know that B happened. Books write it P(A | B) and call it a conditional probability. Think of the probability of being late, counted only over rainy days. A ring has no division, so it cannot be written as \"P (A ∩ B) divided by P B\". It is written with a multiplication instead. mul_rule: Pc A B * P B = P (A ∩ B). If B happens, and within that A happens, then both happened.",
+        "Turn the left side into P (A ∩ B) with mul_rule and flip the order with inter_comm.",
+        "rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.2": {
+      "name": "A condition that says nothing",
+      "teaches": "Conditioning on the event that always happens gives the ordinary probability",
+      "hints": [
+        "Ω always happens, so the condition \"given that Ω happened\" tells you nothing. So Pc A Ω is just P A. The new rule inter_univ says A ∩ Ω = A.",
+        "Put mul_rule on have with A and Ω and you get h: Pc A Ω * P Ω = P (A ∩ Ω). Reduce the left side to Pc A Ω with P_univ and mul_one, and the right side to P A with inter_univ.",
+        "have h := mul_rule A Ω, rw [P_univ] at h, rw [mul_one] at h, rw [inter_univ] at h, exact h"
+      ]
+    },
+    "cond.3": {
+      "name": "Practice: Conditioned on itself",
+      "teaches": "The probability of A given A",
+      "hints": [
+        "If you know A happened, then A certainly happened. With no division it cannot be written \"Pc A A = 1\", so it is written multiplied by P A. The new rule inter_self is A ∩ A = A.",
+        "Get P (A ∩ A) with mul_rule and reduce it with inter_self.",
+        "rw [mul_rule], rw [inter_self], rfl"
+      ]
+    },
+    "cond.4": {
+      "name": "Flipping the condition",
+      "teaches": "Bayes' theorem: the equation that links \"A given B\" and \"B given A\"",
+      "hints": [
+        "\"The probability that the test is positive when you are ill\" and \"the probability that you are ill when the test is positive\" are different. Bayes' theorem links the two. Both sides are just two ways of writing the probability that both happen.",
+        "Use mul_rule twice to get P (A ∩ B) = P (B ∩ A), and close with inter_comm.",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.5": {
+      "name": "Practice: When they cannot happen together",
+      "teaches": "The conditional probability of events that cannot happen together",
+      "hints": [
+        "If A and B cannot happen together, there is no way for A to happen once B has.",
+        "Get P (A ∩ B) with mul_rule and turn it into 0 with h and P_empty.",
+        "rw [mul_rule], rw [h], rw [P_empty], rfl"
+      ]
+    },
+    "cond.6": {
+      "name": "Adding up the cases",
+      "teaches": "The law of total probability: split into the case B and the case not B, and add",
+      "hints": [
+        "When the probability of A is hard to find directly, split into cases. The probability of being late on a rainy day and on a dry day, each multiplied by the probability of that kind of day and added, is the overall probability of being late. The splitting card P_split from the world of events is used again.",
+        "Use mul_rule twice to get P (A ∩ B) + P (A ∩ Bᶜ), and P_split folds that into P A.",
+        "rw [mul_rule], rw [mul_rule], rw [P_split], rfl"
+      ]
+    },
+    "cond.7": {
+      "name": "Practice: Three events in turn",
+      "teaches": "Multiplying conditional probabilities in turn gives the probability that all happen",
+      "hints": [
+        "Multiply in turn: C happens, then B happens given that, then A happens given those. It is the computation used when drawing cards one at a time.",
+        "Use mul_rule and the bracket folds into P (B ∩ C). That gives Pc A (B ∩ C) * P (B ∩ C), and mul_rule can be used once more.",
+        "rw [mul_rule], rw [mul_rule], rfl"
+      ]
+    },
+    "cond.8": {
+      "name": "Bayes' theorem in full",
+      "teaches": "When the condition is flipped, the denominator is the sum over the cases",
+      "hints": [
+        "This is the form actually used in the test problem. All you know is \"the probability of a positive when ill\" and \"the probability of a positive when not ill\". The probability P A of a positive is unknown, and the sum over the cases stands in its place. It looks long, but two cards you have made are enough.",
+        "P_total folds the bracket into P A. What is left, Pc B A * P A = Pc A B * P B, becomes the same on both sides with bayes.",
+        "rw [P_total], rw [bayes], rfl"
+      ]
+    },
+    "cond.9": {
+      "name": "Events that have nothing to do with each other",
+      "teaches": "Independence: the probability that both happen is the product of the two probabilities. A condition does not change the probability",
+      "hints": [
+        "When you toss a coin twice, the first result has no effect on the second. Two such events are called independent, and as an equation that is P (A ∩ B) = P A * P B. The hypothesis h says so. When they are independent, knowing that B happened leaves the probability of A as it was (written here with P B multiplied on both sides).",
+        "Turn the left side into P (A ∩ B) with mul_rule and it is the hypothesis h.",
+        "rw [mul_rule], exact h"
+      ]
+    },
+    "cond.10": {
+      "name": "Independence goes both ways",
+      "teaches": "If A is independent of B, then B is independent of A",
+      "hints": [
+        "Independence is not a property of one side only. Written in the other order it says the same thing.",
+        "Flip B ∩ A into A ∩ B with inter_comm and P B * P A into P A * P B with mul_comm, and it is h.",
+        "rw [inter_comm], rw [mul_comm], exact h"
+      ]
+    },
+    "cond.11": {
+      "name": "Practice: Not overlapping yet independent",
+      "teaches": "\"Cannot happen together\" and \"independent\" are different things",
+      "hints": [
+        "Not overlapping and being independent are easy to confuse. Two events that cannot happen together are in fact strongly tied: if one happens the other cannot. For both to hold, the product of the two probabilities has to be 0.",
+        "Use h2 backwards to turn P A * P B into P (A ∩ B), and make it 0 with h1 and P_empty.",
+        "rw [← h2], rw [h1], rw [P_empty], rfl"
+      ]
+    },
+    "cond.12": {
+      "name": "Independent of the complement too",
+      "teaches": "If A is independent of B, it is also independent of B not happening",
+      "hints": [
+        "If whether B happens has nothing to do with A, then whether B fails to happen has nothing to do with A either. Write out both sides with the cards P_inter_compl and P_compl from the world of events and they become the same.",
+        "Turn the left side into P A - P (A ∩ B) with P_inter_compl and into P A - P A * P B with h. The right side becomes P A * (1 - P B) with P_compl, and spreading it out with mul_sub and mul_one gives the same expression.",
+        "rw [P_inter_compl], rw [h], rw [P_compl], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "cond.13": {
+      "name": "Practice: The sure event",
+      "teaches": "The event that always happens is independent of every event",
+      "hints": [
+        "Ω always happens, so it tells you nothing about any event. So it is independent of every event.",
+        "Reduce the left side to P A with inter_univ, and the right side to P A with P_univ and mul_one.",
+        "rw [inter_univ], rw [P_univ], rw [mul_one], rfl"
+      ]
+    },
+    "cond.14": {
+      "name": "Boss: Neither happens",
+      "teaches": "If A and B are independent, so are the two complements. Use a card you made twice, on hypotheses",
+      "hints": [
+        "If A and B are independent, then \"A does not happen\" and \"B does not happen\" are independent too. Pushing through the computation gets long. Look instead at the card indep_compl you just made. It turns the second event of an independent pair into its complement. What would you have to do to turn the first one as well?",
+        "Put indep_compl on have with h and you get h2: P (A ∩ Bᶜ) = P A * P Bᶜ. Flip the order in h2 with inter_comm and mul_comm, so h2: P (Bᶜ ∩ A) = P Bᶜ * P A, which says Bᶜ and A are independent. Use indep_compl on it once more and h3: P (Bᶜ ∩ Aᶜ) = P Bᶜ * P Aᶜ. Flip the order in the goal with inter_comm and mul_comm and it is h3.",
+        "have h2 := indep_compl h, rw [inter_comm] at h2, rw [mul_comm] at h2, have h3 := indep_compl h2, rw [inter_comm], rw [mul_comm], exact h3"
+      ]
+    },
+    "cond.c1": {
+      "name": "Challenge: Still a probability under a condition",
+      "teaches": "Under the same condition, the probability of A plus the probability of not A is 1 (written multiplied by the probability of the condition)",
+      "hints": [
+        "Given that B happened, the probability that A happens plus the probability that it does not should be 1. A probability under a condition is still a probability. With no division, both sides are written multiplied by P B. This time the condition B is the one split by A.",
+        "Use mul_rule twice to get P (A ∩ B) + P (Aᶜ ∩ B). Send B to the front in both with inter_comm A B and inter_comm Aᶜ B, giving P (B ∩ A) + P (B ∩ Aᶜ), and P_split folds it into P B.",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm A B], rw [inter_comm Aᶜ B], rw [P_split], rfl"
+      ]
+    },
+    "cond.c2": {
+      "name": "Challenge: An event independent of itself",
+      "teaches": "An event independent of itself has probability 0 or 1",
+      "hints": [
+        "Can an event be independent of itself? Then P A = P A * P A would have to hold. The only numbers equal to their own square are 0 and 1, so such an event never happens or always happens. A ring has no good way to say \"0 or 1\", so it is written P A * (1 - P A) = 0.",
+        "Use inter_self at h and h is P A = P A * P A. Spread the goal out with mul_sub and mul_one to get P A - P A * P A, use h backwards to turn P A * P A into P A, and sub_self closes it.",
+        "rw [inter_self] at h, rw [mul_sub], rw [mul_one], rw [← h], rw [sub_self], rfl"
+      ]
+    },
+    "cond.c3": {
+      "name": "Challenge: The same probability either way",
+      "teaches": "If the conditional probability of A is the same value whether or not B happens, that value is the probability of A",
+      "hints": [
+        "If the probability of A is the same number k both when B happened and when it did not, then the probability without knowing about B is k as well. Write out P A with the card P_total, which adds up the cases, and k appears twice. Pull k out.",
+        "Put P_total on have with A and B to bring in h3, and use h3 backwards to turn P A into Pc A B * P B + Pc A Bᶜ * P Bᶜ. Turn the conditional probabilities into k with h1 and h2 to get k * P B + k * P Bᶜ. Use mul_add backwards to fold it into k * (P B + P Bᶜ), and close with P_compl_add and mul_one.",
+        "have h3 := P_total A B, rw [← h3], rw [h1], rw [h2], rw [← mul_add], rw [P_compl_add], rw [mul_one], rfl"
+      ]
+    },
+    "expect.1": {
+      "name": "The expected value of a sum",
+      "teaches": "Random variables and the expected value E. Rule card E_add: the expected value of a sum is the sum of the expected values",
+      "hints": [
+        "In this world the letters of the ring are read as random variables. X, Y and Z are numbers whose value depends on the outcome, like \"the number a die shows\". The cards for adding and multiplying are the ones from the ring. What is new is E. E X is the expected value of X: the average over many tries. The first rule is E_add: the expected value of a sum is the sum of the expected values. It holds even when the two random variables are tied to each other.",
+        "X + Y + Z is (X + Y) + Z. Use E_add twice.",
+        "rw [E_add], rw [E_add], rfl"
+      ]
+    },
+    "expect.2": {
+      "name": "The expected value of 0",
+      "teaches": "The random variable that is always 0 has expected value 0",
+      "hints": [
+        "The average of a random variable that is always 0 is 0. It is not a rule: it follows from E_add. Remember the card eq_zero_of_add_self from the ring world.",
+        "Put eq_zero_of_add_self on apply and the goal becomes E 0 + E 0 = E 0. Use E_add backwards to fold it into E (0 + 0), then reduce with add_zero.",
+        "apply eq_zero_of_add_self, rw [← E_add], rw [add_zero], rfl"
+      ]
+    },
+    "expect.3": {
+      "name": "The expected value of the negative",
+      "teaches": "The expected value of a random variable with its sign flipped is the expected value with its sign flipped",
+      "hints": [
+        "To show something is the negative, show that the sum is 0 (eq_neg_of_add_eq_zero).",
+        "Put eq_neg_of_add_eq_zero on apply and the goal becomes E X + E (-X) = 0. Use E_add backwards to fold it into E (X + -X), then close with add_neg and E_zero.",
+        "apply eq_neg_of_add_eq_zero, rw [← E_add], rw [add_neg], rw [E_zero], rfl"
+      ]
+    },
+    "expect.4": {
+      "name": "The expected value of a difference",
+      "teaches": "The expected value of a difference is the difference of the expected values",
+      "hints": [
+        "Unfold the subtraction, do the work, and fold it back.",
+        "Get E (X + -Y) with sub_def and split it with E_add. Once E_neg has turned E (-Y) into -E Y, use sub_def backwards to fold it into a subtraction.",
+        "rw [sub_def], rw [E_add], rw [E_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "expect.5": {
+      "name": "Practice: Minus one",
+      "teaches": "Rule card E_one: the random variable that is always 1 has expected value 1",
+      "hints": [
+        "The second rule is E_one: the average of the random variable that is always 1 is 1. In the calculus tree D 1 = 0 could be derived, but E 1 = 1 cannot, so it is given as a rule.",
+        "Get E X - E 1 with E_sub and rewrite with E_one.",
+        "rw [E_sub], rw [E_one], rfl"
+      ]
+    },
+    "expect.6": {
+      "name": "The expected value of an expected value",
+      "teaches": "Rule card E_E_mul: an expected value is a fixed number, so it comes out of E. Taking the expected value again changes nothing",
+      "hints": [
+        "This is the third and last rule. E X no longer depends on the outcome: it is a fixed number. The average of a fixed number times something is that number times the average. E_E_mul: E (E X * Y) = E X * E Y. Use it to show that the expected value of an expected value is the same. But E (E X) has no multiplication in it. You have to make one.",
+        "Use mul_one backwards to turn only the first E X into E X * 1 (nth_rw 1). Then the left side is E (E X * 1) and E_E_mul applies. When it is E X * E 1, close with E_one and mul_one.",
+        "nth_rw 1 [← mul_one (E X)], rw [E_E_mul], rw [E_one], rw [mul_one], rfl"
+      ]
+    },
+    "expect.7": {
+      "name": "Practice: Minus the average",
+      "teaches": "A random variable minus its average has expected value 0",
+      "hints": [
+        "Subtract its average from X and you get a random variable whose average is 0. It measures how far X is from its average (the deviation), and it is used later for the variance.",
+        "Get E X - E (E X) with E_sub, turn the second part into E X with E_E, and sub_self closes it.",
+        "rw [E_sub], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.8": {
+      "name": "Multiplying by a fixed number",
+      "teaches": "Something equal to its own expected value (a constant) comes out of E",
+      "hints": [
+        "The hypothesis E c = c says that c is a fixed number that does not depend on the outcome (a constant): averaging it leaves it as it is. A constant comes out of E. E_E_mul only pulls out things of the form \"E something\", so c has to be rewritten in that form.",
+        "Use hc backwards and every c becomes E c, giving E (E c * X) = E c * E X. Use E_E_mul and both sides are the same.",
+        "rw [← hc], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.9": {
+      "name": "Practice: An expected value on the right",
+      "teaches": "An expected value multiplied on the right comes out as well",
+      "hints": [
+        "E_E_mul has the expected value multiplied on the left. Make a card for the form with it on the right too.",
+        "Flip the order with mul_comm X (E Y) to get E (E Y * X) and use E_E_mul. When it is E Y * E X, flip it back with mul_comm (E Y) (E X).",
+        "rw [mul_comm X (E Y)], rw [E_E_mul], rw [mul_comm (E Y) (E X)], rfl"
+      ]
+    },
+    "expect.10": {
+      "name": "Variance",
+      "teaches": "A new symbol Var (variance) and the card var_def: the average of the square minus the square of the average. A constant has variance 0",
+      "hints": [
+        "Var X is the variance of X. It measures how far the values spread from the average. The definition is var_def: Var X = E (X * X) - E X * E X, the average of the square minus the square of the average. A constant, which always has the same value, does not spread at all, so its variance should be 0.",
+        "Open with var_def to get E (c * c) - E c * E c. Use hc backwards to turn only the first c into E c (nth_rw 1), giving E (E c * c), and E_E_mul turns it into E c * E c. The same thing is subtracted from itself, so sub_self closes it.",
+        "rw [var_def], nth_rw 1 [← hc], rw [E_E_mul], rw [sub_self], rfl"
+      ]
+    },
+    "expect.11": {
+      "name": "Another way to see the variance",
+      "teaches": "The variance is the expected value of \"X minus its average\" times X",
+      "hints": [
+        "The definition of variance shows no value with the average subtracted. Yet spreading out the right side gives the definition.",
+        "Open the left side with var_def. On the right, spread into E (X * X - E X * X) with sub_mul, split with E_sub, and turn E (E X * X) into E X * E X with E_E_mul.",
+        "rw [var_def], rw [sub_mul], rw [E_sub], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.12": {
+      "name": "Covariance",
+      "teaches": "A new symbol Cov (covariance) and the card cov_def. The covariance of something with itself is its variance",
+      "hints": [
+        "Cov X Y is the covariance of X and Y. It measures how much the two grow and shrink together. The definition is cov_def: Cov X Y = E (X * Y) - E X * E Y. It looks like the definition of variance. Put X in the place of Y and it is the variance.",
+        "Open both sides with cov_def and var_def and they are the same.",
+        "rw [cov_def], rw [var_def], rfl"
+      ]
+    },
+    "expect.13": {
+      "name": "Practice: In either order",
+      "teaches": "Covariance is the same in either order",
+      "hints": [
+        "How much X and Y move together is how much Y and X move together.",
+        "Use cov_def twice to open both sides. Flip the products on the left with mul_comm X Y and mul_comm (E X) (E Y) and the sides are the same.",
+        "rw [cov_def], rw [cov_def], rw [mul_comm X Y], rw [mul_comm (E X) (E Y)], rfl"
+      ]
+    },
+    "expect.14": {
+      "name": "Practice: When they are independent",
+      "teaches": "If the expected value of the product is the product of the expected values, the covariance is 0",
+      "hints": [
+        "When two random variables are independent, the expected value of the product is the product of the expected values (hypothesis h). Then the covariance is 0. Two things that have nothing to do with each other do not move together.",
+        "Open with cov_def and rewrite E (X * Y) with h. Something is subtracted from itself.",
+        "rw [cov_def], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "expect.15": {
+      "name": "Practice: Covariance with a constant",
+      "teaches": "A fixed number does not move together with any random variable",
+      "hints": [
+        "E Y is a fixed number. The covariance with something that does not move is 0.",
+        "Open with cov_def to get E (X * E Y) - E X * E (E Y). E_mul_E turns the first part into E X * E Y, and E_E turns E (E Y) in the second into E Y.",
+        "rw [cov_def], rw [E_mul_E], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.16": {
+      "name": "Boss: How far each is from its average",
+      "teaches": "What covariance means: the expected value of the product of how far each is from its own average",
+      "hints": [
+        "This equation shows why covariance is \"how much they move together\". When X is above its average and Y is above its average too, the product is positive, and when they go opposite ways it is negative. The average of that product is the covariance. Spread out the right side to match the definition. Start with the second bracket, and \"the expected value of something minus its average is 0\" (E_center) wipes out a whole piece.",
+        "Spread the second bracket with mul_sub and split with E_sub to get E ((X - E X) * Y) - E ((X - E X) * E Y). Pull the second part out as E (X - E X) * E Y with E_mul_E, and E_center makes it 0, which zero_mul and sub_zero remove. What is left, E ((X - E X) * Y), becomes E (X * Y) - E X * E Y with sub_mul, E_sub and E_E_mul. Open the left side with cov_def and the sides are the same.",
+        "rw [mul_sub], rw [E_sub], rw [E_mul_E], rw [E_center], rw [zero_mul], rw [sub_zero], rw [sub_mul], rw [E_sub], rw [E_E_mul], rw [cov_def], rfl"
+      ]
+    },
+    "expect.c1": {
+      "name": "Challenge: What variance means",
+      "teaches": "The variance is the expected value of the square of the distance from the average",
+      "hints": [
+        "This is what variance originally means: square the distance from the average and take the average. You could spread it all out from the start, but you have the card from the boss. The variance was the covariance of something with itself.",
+        "Use cov_self backwards to turn Var X into Cov X X, open it with cov_center, and the sides are the same.",
+        "rw [← cov_self], rw [cov_center], rfl"
+      ]
+    },
+    "expect.c2": {
+      "name": "Challenge: When the average is 0",
+      "teaches": "A random variable with average 0 has the expected value of its square as its variance",
+      "hints": [
+        "If the average is 0 there is nothing to subtract, so the variance is just the average of the square.",
+        "Open with var_def and turn E X into 0 with h to get E (X * X) - 0 * 0. Remove it with mul_zero and sub_zero.",
+        "rw [var_def], rw [h], rw [mul_zero], rw [sub_zero], rfl"
+      ]
+    },
+    "expect.c3": {
+      "name": "Challenge: A random variable that is 0 or 1",
+      "teaches": "A random variable equal to its own square (0 or 1) has variance p(1 - p)",
+      "hints": [
+        "Some random variables are 1 when an event happens and 0 when it does not. Such a variable equals its own square (hypothesis h). Its expected value E X is then the probability p of the event, and its variance is p(1 - p). This is where the variance of a coin toss comes from.",
+        "Open with var_def and turn X * X into X with h to get E X - E X * E X. Spread out the right side with mul_sub and mul_one and it is the same expression.",
+        "rw [var_def], rw [h], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "expect.c4": {
+      "name": "Challenge: The variance of a constant multiple",
+      "teaches": "Multiplying a random variable by a constant multiplies the variance by the square of the constant",
+      "hints": [
+        "Double the values and the spread (the variance) becomes four times as large. In general, multiplying by c multiplies the variance by c * c. Opening both sides with the definition looks long, but the card mul_mul_self from the ring world (a * b * (a * b) = a * a * (b * b)) sorts out the order of the products in one go. To pull the constant c out of E, c has to be rewritten as E c.",
+        "Use var_def twice to open both sides. Turn c * X * (c * X) into c * c * (X * X) with mul_mul_self and move it to c * (c * (X * X)) with mul_assoc. Use hc backwards to turn every c into E c, and E_E_mul can be used three times, making the left side E c * (E c * E (X * X)) - E c * E X * (E c * E X). Spread out the right side with mul_sub, then match the first part on the left with mul_assoc backwards and the second with mul_mul_self.",
+        "rw [var_def], rw [var_def], rw [mul_mul_self], rw [mul_assoc], rw [← hc], rw [E_E_mul], rw [E_E_mul], rw [E_E_mul], rw [mul_sub], rw [← mul_assoc], rw [mul_mul_self], rfl"
+      ]
     }
   },
   "cards": {
@@ -5347,6 +7336,36 @@
     "Rng.add_mul_sub": {
       "about": "Sum times difference is the difference of squares."
     },
+    "Rng.mul_inv": {
+      "about": "Rule of fields: a nonzero number times its reciprocal (⁻¹) is 1. Feed it the hypothesis a ≠ 0 and you get a * a⁻¹ = 1. 0 has no reciprocal, so the card needs the hypothesis that the number is not 0. Every field obeys this rule, so we accept it without proof."
+    },
+    "Rng.inv_mul": {
+      "about": "The reciprocal of a nonzero number multiplied in front gives 1 as well. Feed it the hypothesis a ≠ 0 and you get a⁻¹ * a = 1. The partner of mul_inv."
+    },
+    "Rng.mul_left_cancel": {
+      "about": "Eraser for products: if both sides start with the same nonzero number, you can erase it. This card takes two hypotheses (a ≠ 0 and a * b = a * c), so use it with have."
+    },
+    "Rng.zero_ne_one": {
+      "about": "Rule of fields: 0 and 1 are different numbers. If a hypothesis has the shape 0 = 1, feed it into this card to turn it into False. Every field obeys this rule, so we accept it without proof."
+    },
+    "Rng.ne_zero_of_mul_eq_one": {
+      "about": "A number with a partner that multiplies to 1 is not 0. Feed it the hypothesis a * b = 1 and you get a ≠ 0."
+    },
+    "Rng.inv_ne_zero": {
+      "about": "The reciprocal of a nonzero number is not 0 either. Feed it the hypothesis a ≠ 0 and you get a⁻¹ ≠ 0. Take it out before working with the reciprocal of a reciprocal."
+    },
+    "Rng.inv_inv": {
+      "about": "Flipping a nonzero number twice gives it back. Feed it the hypothesis a ≠ 0 and you get a⁻¹⁻¹ = a."
+    },
+    "Rng.eq_zero_of_mul_eq_zero": {
+      "about": "If a nonzero number times another number is 0, the other number is 0. This card takes two hypotheses (a ≠ 0 and a * b = 0), so use it with have."
+    },
+    "Rng.eq_zero_or_ne": {
+      "about": "Rule of fields: every number is either 0 or not 0. Put it on have and put a into the number slot, and the hypothesis a = 0 ∨ a ≠ 0 appears. Split that hypothesis with cases and you can prove the case a is 0 and the case a is not 0 separately. We accept it without proof."
+    },
+    "Rng.mul_eq_zero": {
+      "about": "If a product is 0, one of the two factors is 0. Feed it the hypothesis a * b = 0 and you get a = 0 ∨ b = 0. Split that hypothesis with cases."
+    },
     "constructor": {
       "about": "When the goal has the shape '… and …' (∧), splits it in two. Prove the left and the right separately. A goal of the shape '… exactly when …' (↔) splits into two arrows."
     },
@@ -5421,6 +7440,339 @@
     },
     "Sets.inter_union_sub": {
       "about": "Shares an intersection out over a union. Use it on the hypothesis x ∈ A ∩ (B ∪ C) with apply and it becomes x ∈ A ∩ B ∪ A ∩ C."
+    },
+    "MyNat.two_le_of_prime": {
+      "about": "A prime is at least 2. Put in the hypothesis Prime p and 2 ≤ p comes out. If you also need the second half of being prime (the only divisors are 1 and itself), split the hypothesis with cases."
+    },
+    "MyNat.dvd_prime": {
+      "about": "A divisor of a prime is 1 or the prime itself. The card takes the hypotheses Prime p and d ∣ p, so you use it with have. Split the resulting \"or\" hypothesis with cases."
+    },
+    "MyNat.not_prime_one": {
+      "about": "1 is not a prime, because a prime is at least 2. Put in the hypothesis Prime 1 and False comes out."
+    },
+    "MyNat.two_ne_one": {
+      "about": "2 is not 1. Put in the hypothesis 2 = 1 and False comes out. Use it to close the \"2 = 1\" branch that shows up when you split the divisors of a prime."
+    },
+    "MyNat.eq_zero_of_zero_dvd": {
+      "about": "The only number 0 divides is 0, because 0 times anything is 0. Put in the hypothesis 0 ∣ a and a = 0 comes out."
+    },
+    "MyNat.le_of_dvd": {
+      "about": "A divisor is not larger than the number. But 0 is a multiple of every number, so a ∣ b gives a ≤ b or b = 0. Put in the hypothesis to get an \"or\" hypothesis, then split it with cases."
+    },
+    "MyNat.le_two": {
+      "about": "The only numbers up to 2 are 0, 1 and 2. Put in the hypothesis a ≤ 2 and an \"or\" hypothesis with three cases comes out. Splitting it with cases gives a = 0 and the rest (a = 1 ∨ a = 2)."
+    },
+    "MyNat.dvd_two": {
+      "about": "The only divisors of 2 are 1 and 2. Put in the hypothesis d ∣ 2 and d = 1 ∨ d = 2 comes out."
+    },
+    "MyNat.prime_two": {
+      "about": "2 is a prime. It is the smallest prime and the only even one."
+    },
+    "MyNat.dvd_one": {
+      "about": "The only divisor of 1 is 1. Put in the hypothesis d ∣ 1 and d = 1 comes out."
+    },
+    "MyNat.coprime_succ": {
+      "about": "The only number that divides both of two neighbours n and succ n is 1. The card takes two hypotheses, so you use it with have. A prime is not 1, so no prime divides two neighbouring numbers."
+    },
+    "MyNat.even_prime": {
+      "about": "The only even prime is 2. The card takes the hypotheses Prime p and 2 ∣ p, so you use it with have."
+    },
+    "MyNat.fact_zero": {
+      "about": "Factorial rule 1: the factorial of 0 is 1, because a product of nothing is 1. The factorial is fixed by this rule and fact_succ. It is a definition, so it is accepted without proof."
+    },
+    "MyNat.fact_succ": {
+      "about": "Factorial rule 2: the factorial of the next number (succ n) is the factorial of n times succ n. The factorial is fixed by this rule and fact_zero. It is a definition, so it is accepted without proof."
+    },
+    "MyNat.fact_one": {
+      "about": "The factorial of 1 is 1."
+    },
+    "MyNat.fact_pos": {
+      "about": "A factorial is always at least 1, because only numbers that are at least 1 are multiplied. When you take it out with have, put in a number."
+    },
+    "MyNat.dvd_fact": {
+      "about": "A number d that is at least 1 and at most n divides the factorial of n, because the factorial is the product of everything from 1 to n. The card takes the hypotheses 1 ≤ d and d ≤ n, so use it with have."
+    },
+    "MyNat.prime_or_composite": {
+      "about": "A number that is at least 2 is a prime, or it has a divisor that is at least 2 and smaller than itself (d smaller than n is written succ d ≤ n). You could see this by looking at the divisors one by one, so it is accepted without proof. Put in the hypothesis 2 ≤ n and an \"or\" hypothesis comes out. Split it with cases."
+    },
+    "MyNat.prime_factor_self": {
+      "about": "The prime factor of a prime p is p itself. Put in the hypothesis Prime p and \"p has a prime factor\" comes out."
+    },
+    "MyNat.prime_factor_of_dvd": {
+      "about": "If d has a prime factor and d divides n, then n has a prime factor too, because a divisor of a divisor is a divisor. The card takes two hypotheses, so use it with have."
+    },
+    "MyNat.exists_prime_factor_lt": {
+      "about": "A number that is at least 2 has a prime factor. So that induction can reach, it is stated widely, about \"m smaller than n\" (succ m ≤ n). The card takes the hypotheses succ m ≤ n and 2 ≤ m, so use it with have. To use it for a single m, put succ m in the place of n and give it le_refl (succ m)."
+    },
+    "Rng.vadd_comm": {
+      "about": "A rule of vectors: the order in which vectors are added does not matter. It is the same rule as add_comm of the ring. It belongs to vectors, so its name has a v in front."
+    },
+    "Rng.vadd_zero": {
+      "about": "A rule of vectors: adding the zero vector 0 changes nothing. Here 0 is a vector, not a number."
+    },
+    "Rng.zero_vadd": {
+      "about": "Adding the zero vector in front changes nothing either."
+    },
+    "Rng.vadd_assoc": {
+      "about": "A rule of vectors: when three vectors are added, the brackets can go anywhere."
+    },
+    "Rng.vadd_neg": {
+      "about": "A rule of vectors: -v is the opposite vector of v. Added to v it gives the zero vector."
+    },
+    "Rng.vsub_def": {
+      "about": "Subtracting vectors: u - v is short for u + -v. Unfold a subtraction with this card to work on it, and use it backwards to fold it again."
+    },
+    "Rng.vsub_self": {
+      "about": "A vector minus itself is the zero vector."
+    },
+    "Rng.add_smul": {
+      "about": "A rule of stretching: (a + b) times a vector is a times it plus b times it. It splits on the number side."
+    },
+    "Rng.one_smul": {
+      "about": "A rule of stretching: 1 times a vector is the vector itself."
+    },
+    "Rng.two_smul": {
+      "about": "(1 + 1) times a vector is the vector added to itself."
+    },
+    "Rng.eq_zero_of_vadd_self": {
+      "about": "The only vector that stays the same when added to itself is the zero vector. When the goal is \"… = 0\", apply turns it into \"does it stay the same when added to itself?\". The proof is the same as for eq_zero_of_add_self of the ring, so the card is given without proof."
+    },
+    "Rng.zero_smul": {
+      "about": "The number 0 times a vector is the zero vector. The 0 on the left is a number and the 0 on the right is the zero vector."
+    },
+    "Rng.smul_add": {
+      "about": "A rule of stretching: stretching a sum of vectors is the sum of the stretched vectors. It splits on the vector side."
+    },
+    "Rng.smul_zero": {
+      "about": "The zero vector stays the zero vector however much it is stretched."
+    },
+    "Rng.eq_vneg_of_vadd_eq_zero": {
+      "about": "The vector that gives the zero vector when added to u is -u. When the goal is \"… = -u\", apply turns it into \"is the sum the zero vector?\". The proof is the same as for eq_neg_of_add_eq_zero of the ring, so the card is given without proof."
+    },
+    "Rng.neg_smul": {
+      "about": "-a times a vector is the opposite of a times the vector."
+    },
+    "Rng.neg_one_smul": {
+      "about": "-1 times a vector is its opposite vector. Used backwards, it turns an opposite vector into a product with -1, so the rules of stretching can work on it."
+    },
+    "Rng.smul_neg": {
+      "about": "a times the opposite vector is the opposite of a times the vector."
+    },
+    "Rng.mul_smul": {
+      "about": "A rule of stretching: (a * b) times a vector is b times it and then a times the result."
+    },
+    "Rng.smul_comm": {
+      "about": "When a vector is stretched twice, the order does not matter."
+    },
+    "Rng.smul_sub": {
+      "about": "Stretching a difference of vectors is the difference of the stretched vectors."
+    },
+    "Rng.sub_smul": {
+      "about": "(a - b) times a vector is a times it minus b times it."
+    },
+    "Rng.eq_of_vsub_eq_zero": {
+      "about": "If the difference is the zero vector, the two vectors are equal. Put in the hypothesis u - v = 0 and u = v comes out. The proof is the same as for eq_of_sub_eq_zero of the ring, so the card is given without proof."
+    },
+    "Rng.f_add": {
+      "about": "Rule 1 of the linear map: f sends a sum to the sum."
+    },
+    "Rng.f_smul": {
+      "about": "Rule 2 of the linear map: sending a stretched vector is the same as stretching the sent one. The number comes out of f."
+    },
+    "Rng.f_zero": {
+      "about": "f sends the zero vector to the zero vector."
+    },
+    "Rng.f_neg": {
+      "about": "f sends an opposite vector to the opposite vector."
+    },
+    "Rng.f_sub": {
+      "about": "f sends a difference to the difference."
+    },
+    "Rng.f_sub_eq_zero": {
+      "about": "If f sends two vectors to the same place, it sends their difference to the zero vector. Put in the hypothesis f u = f v and f (u - v) = 0 comes out."
+    },
+    "Rng.g_add": {
+      "about": "Rule 1 of the second linear map g: g sends a sum to the sum."
+    },
+    "Rng.g_smul": {
+      "about": "Rule 2 of the second linear map g: sending a stretched vector is the same as stretching the sent one."
+    },
+    "Rng.g_zero": {
+      "about": "g sends the zero vector to the zero vector."
+    },
+    "Rng.D_add": {
+      "about": "Rule of derivatives: the derivative of a sum is the sum of the derivatives."
+    },
+    "Rng.D_zero": {
+      "about": "The derivative of the function that is always 0 is 0."
+    },
+    "Rng.D_neg": {
+      "about": "The derivative of a function with its sign flipped is the derivative with its sign flipped."
+    },
+    "Rng.D_sub": {
+      "about": "The derivative of a difference is the difference of the derivatives."
+    },
+    "Rng.D_mul": {
+      "about": "Rule of derivatives (the product rule): to differentiate a product, differentiate the first and multiply by the second, then multiply the first by the derivative of the second, and add. Used backwards, it folds a sum of that shape into the derivative of a product."
+    },
+    "Rng.D_X": {
+      "about": "Rule of derivatives: the derivative of the function X (the one that gives back x) is 1."
+    },
+    "Rng.D_X_sq": {
+      "about": "The derivative of x² is 2x. 2x is written X + X."
+    },
+    "Rng.D_one": {
+      "about": "The derivative of the function that is always 1 is 0."
+    },
+    "Rng.D_two_mul": {
+      "about": "The derivative of twice a function is twice the derivative."
+    },
+    "Rng.D_sq": {
+      "about": "Derivative of a square: differentiating p² gives 2 · p times the derivative of p. The derivative of the function inside comes along. Used backwards, it folds that shape into the derivative of a square."
+    },
+    "Rng.D_X_mul": {
+      "about": "The derivative of x times a function."
+    },
+    "Rng.D_of_inv": {
+      "about": "For two functions that multiply to 1, the sum of the two turn-by-turn derivatives is 0. When the goal has that shape, apply changes it to \"is the product 1?\". You can also put the hypothesis p * q = 1 into have to get the equation out."
+    },
+    "Rng.D_sin": {
+      "about": "Rule of derivatives: the derivative of sin is cos."
+    },
+    "Rng.D_cos": {
+      "about": "Rule of derivatives: the derivative of cos is -sin."
+    },
+    "Rng.D_D_sin": {
+      "about": "Differentiating sin twice gives -sin."
+    },
+    "Rng.D_D_cos": {
+      "about": "Differentiating cos twice gives -cos."
+    },
+    "Rng.D_sin_sq": {
+      "about": "The derivative of sin²."
+    },
+    "Rng.D_cos_sq": {
+      "about": "The derivative of cos². It carries a minus sign."
+    },
+    "Rng.D_exp": {
+      "about": "Rule of derivatives: exp (the exponential function eˣ) is its own derivative."
+    },
+    "Rng.P_add": {
+      "about": "Rule of probability: for two events that cannot happen together, the probabilities add. With apply on the goal P (A ∪ B) = P A + P B it leaves \"do they overlap?\", and on a hypothesis A ∩ B = ∅ it turns that hypothesis into an equation of probabilities."
+    },
+    "Rng.inter_compl": {
+      "about": "Rule of events: A and its complement cannot happen together. You can also put it on have with an event to bring it in as a hypothesis."
+    },
+    "Rng.union_compl": {
+      "about": "Rule of events: one of A and its complement always happens."
+    },
+    "Rng.P_univ": {
+      "about": "Rule of probability: the event Ω, which always happens, has probability 1."
+    },
+    "Rng.P_compl_add": {
+      "about": "The probability that an event happens plus the probability that it does not is 1."
+    },
+    "Rng.P_compl": {
+      "about": "The probability that an event does not happen is 1 minus the probability that it does."
+    },
+    "Rng.compl_univ": {
+      "about": "Rule of events: the complement of the event that always happens is the event that never does."
+    },
+    "Rng.P_empty": {
+      "about": "The event that never happens has probability 0."
+    },
+    "Rng.sub_zero": {
+      "about": "Subtracting 0 changes nothing."
+    },
+    "Rng.split": {
+      "about": "Rule of events: A is \"A and B\" together with \"A and not B\"."
+    },
+    "Rng.split_disj": {
+      "about": "Rule of events: \"A and B\" and \"A and not B\" cannot happen together. Put it on have with two events to bring it in as a hypothesis."
+    },
+    "Rng.P_split": {
+      "about": "The probability of A splits into the part where B happens and the part where it does not. Used backwards it splits P A into the two pieces."
+    },
+    "Rng.P_inter_compl": {
+      "about": "The probability that A happens and B does not is the probability of A minus the probability that both happen."
+    },
+    "Rng.union_rest": {
+      "about": "Rule of events: A together with \"the part of B outside A\" is A ∪ B."
+    },
+    "Rng.rest_disj": {
+      "about": "Rule of events: A and \"the part of B outside A\" cannot happen together. Put it on have with two events to bring it in as a hypothesis."
+    },
+    "Rng.P_union_rest": {
+      "about": "Splits the probability of a union into two pieces that do not overlap: all of A, and the part of B outside A."
+    },
+    "Rng.inter_comm": {
+      "about": "Rule of events: \"A and B\" and \"B and A\" are the same event."
+    },
+    "Rng.P_union_add_inter": {
+      "about": "Inclusion and exclusion: the probability of the union plus the probability of the overlap is the sum of the two probabilities, because the overlap is counted twice."
+    },
+    "Rng.mul_rule": {
+      "about": "Rule of conditional probability: the probability of A given B (Pc A B) times the probability of B is the probability that both happen."
+    },
+    "Rng.inter_univ": {
+      "about": "Rule of events: \"and\" with the event that always happens changes nothing."
+    },
+    "Rng.Pc_univ": {
+      "about": "Conditioning on the event that always happens gives the ordinary probability."
+    },
+    "Rng.inter_self": {
+      "about": "Rule of events: \"A and A\" is A."
+    },
+    "Rng.bayes": {
+      "about": "Bayes' theorem: it flips the condition. The probability of A given B times the probability of B equals the probability of B given A times the probability of A."
+    },
+    "Rng.P_total": {
+      "about": "Law of total probability: adding the case where B happens and the case where it does not gives the probability of A. Used backwards it splits P A into cases."
+    },
+    "Rng.indep_compl": {
+      "about": "If A and B are independent, so are A and the complement of B. With apply on the goal it leaves \"are A and B independent?\". You can also give the independence hypothesis to have to bring the equation in."
+    },
+    "Rng.E_add": {
+      "about": "Rule of expected value: the expected value of a sum is the sum of the expected values."
+    },
+    "Rng.E_zero": {
+      "about": "The random variable that is always 0 has expected value 0."
+    },
+    "Rng.E_neg": {
+      "about": "The expected value of a random variable with its sign flipped is the expected value with its sign flipped."
+    },
+    "Rng.E_sub": {
+      "about": "The expected value of a difference is the difference of the expected values."
+    },
+    "Rng.E_one": {
+      "about": "Rule of expected value: the random variable that is always 1 has expected value 1."
+    },
+    "Rng.E_E_mul": {
+      "about": "Rule of expected value: an expected value is a fixed number, so it comes out of E."
+    },
+    "Rng.E_E": {
+      "about": "The expected value of an expected value is the same expected value."
+    },
+    "Rng.E_center": {
+      "about": "A random variable minus its average has expected value 0."
+    },
+    "Rng.E_mul_E": {
+      "about": "An expected value multiplied on the right also comes out of E."
+    },
+    "Rng.var_def": {
+      "about": "Definition of variance: the expected value of the square minus the square of the expected value. Used backwards it folds that shape into Var."
+    },
+    "Rng.cov_def": {
+      "about": "Definition of covariance: the expected value of the product minus the product of the expected values. Used backwards it folds that shape into Cov."
+    },
+    "Rng.cov_self": {
+      "about": "The covariance of a random variable with itself is its variance."
+    },
+    "Rng.cov_comm": {
+      "about": "Covariance is the same in either order."
+    },
+    "Rng.cov_center": {
+      "about": "Covariance is the expected value of the product of how far each one is from its own average."
     }
   }
 }

@@ -452,8 +452,14 @@ private val limbs = listOf(
     limb("plus") { moveTo(164f, 340f); cubicTo(132f, 338f, 94f, 332f, 60f, 318f) },
     limb("ring", dashed = true) { moveTo(60f, 318f); cubicTo(74f, 284f, 106f, 254f, 140f, 238f) },
     limb("expand") { moveTo(140f, 238f); cubicTo(172f, 216f, 208f, 198f, 236f, 180f) },
+    // 체: 줄기 맨 위에 있지만 여는 것은 펴고 묶기라서, 그 가지 끝에서 줄기 위로 점선이 올라간다(환으로 가는 점선과 같은 방식).
+    limb("field", dashed = true) { moveTo(236f, 180f); cubicTo(232f, 146f, 200f, 114f, 160f, 96f) },
     // 논리 나무: 집합은 또는 옆에서 오른쪽으로 자란다(함의 숲, 자리바꿈과 같은 길).
     limb("set") { moveTo(176f, 340f); cubicTo(210f, 330f, 240f, 318f, 262f, 300f) },
+    // 함수는 집합에서 위로 자란다(소거와 같은 길).
+    limb("fn") { moveTo(268f, 296f); cubicTo(282f, 268f, 290f, 240f, 290f, 206f) },
+    // 확률 나무: 기댓값은 확률의 덧셈 옆에서 오른쪽으로 자란다(함의 숲, 자리바꿈, 집합과 같은 길).
+    limb("expect") { moveTo(176f, 340f); cubicTo(210f, 330f, 240f, 318f, 262f, 300f) },
 )
 
 /** 잠긴 월드로 가는 가지의 옅기. */
