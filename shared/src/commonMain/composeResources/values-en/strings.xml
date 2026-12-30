@@ -300,6 +300,7 @@
     <string name="goal_false">False</string>
     <string name="goal_tab">Goal %1$d</string>
     <string name="goal_tab_closed">Goal %1$d ✓</string>
+    <string name="goal_viewing">Just looking. Your move goes to Goal %1$d.</string>
     <!-- Tray -->
     <string name="tray_raw">Typed</string>
     <string name="tray_drop_card">Tap a card to add it</string>

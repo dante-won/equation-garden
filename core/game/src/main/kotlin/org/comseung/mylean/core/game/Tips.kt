@@ -47,6 +47,7 @@ object Tips {
         Concept("image", stages = setOf("hom.14")),
         Concept("commutator", stages = setOf("commute.9", "commute.10")),
         Concept("ring", world = "plus"),
+        Concept("field", world = "field"),
         // 부분집합 목표는 intro 가 원소를 먼저 받는다. 힌트를 열지 않으면 알 길이 없어서 그 목표가 처음 나오는 판에서 알려 준다.
         Concept("subset", stages = setOf("set.7"), example = CardExample(before = "A ⊆ B", tactic = "intro", after = "x ∈ A → x ∈ B")),
         // 정수론에는 새 택틱이 없어 짚어 주는 것이 없는데, ∣ 는 처음 보는 기호이고 그 안의 "어떤 수가 있다"는 화면에 보이지 않는다.

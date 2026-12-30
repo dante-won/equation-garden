@@ -26,8 +26,10 @@ public section
 
 namespace Garden
 
-/-- A commutative ring: the laws the rule cards of the three ring worlds state. The worlds
-"더하기와 빼기" and "환" never hand out `mul_comm`, so what they prove holds in every ring. -/
+/-- A field: the laws the rule cards of the ring worlds and of the field world state. The worlds
+"더하기와 빼기" and "환" never hand out `mul_comm`, so what they prove holds in every ring. The
+last three laws (`inv`, `zero_ne_one`, `mul_inv`) are handed out by the world "체" only, so what
+the worlds before it prove holds in every commutative ring. -/
 structure RingData where
   carrier : Type
   add : carrier → carrier → carrier
@@ -43,18 +45,9 @@ structure RingData where
   mul_comm : ∀ a b, mul a b = mul b a
   mul_one : ∀ a, mul a one = a
   mul_add : ∀ a b c, mul a (add b c) = add (mul a b) (mul a c)
-  /-- The calculus tree reads the elements as functions of x: `D` is the derivative, `X` the function x. -/
-  D : carrier → carrier
-  X : carrier
-  sin : carrier
-  cos : carrier
-  exp : carrier
-  D_add : ∀ a b, D (add a b) = add (D a) (D b)
-  D_mul : ∀ a b, D (mul a b) = add (mul (D a) b) (mul a (D b))
-  D_X : D X = one
-  D_sin : D sin = cos
-  D_cos : D cos = neg sin
-  D_exp : D exp = exp
+  inv : carrier → carrier
+  zero_ne_one : zero ≠ one
+  mul_inv : ∀ a, a ≠ zero → mul a (inv a) = one
   /-- The probability tree: events and their probabilities (`P`, and `Pc A B` for A given B),
   and the elements read as random variables with their expected value `E`. -/
   ev : Type
@@ -83,21 +76,22 @@ structure RingData where
   E_one : E one = one
   E_E_mul : ∀ a b, E (mul (E a) b) = mul (E a) (E b)
 
-/-- There is a ring: the one with a single element. -/
+/-- There is a field: the one with two elements, `false` for 0 and `true` for 1. -/
 instance RingData.instNonempty : Nonempty RingData :=
-  ⟨{ carrier := Unit, add := fun _ _ => (), neg := fun _ => (), zero := (), mul := fun _ _ => (), one := (),
-     add_assoc := fun _ _ _ => rfl, add_comm := fun _ _ => rfl, add_zero := fun _ => rfl,
-     add_neg := fun _ => rfl, mul_assoc := fun _ _ _ => rfl, mul_comm := fun _ _ => rfl,
-     mul_one := fun _ => rfl, mul_add := fun _ _ _ => rfl,
-     D := fun _ => (), X := (), sin := (), cos := (), exp := (),
-     D_add := fun _ _ => rfl, D_mul := fun _ _ => rfl, D_X := rfl, D_sin := rfl, D_cos := rfl, D_exp := rfl,
-     ev := Unit, einter := fun _ _ => (), eunion := fun _ _ => (), ecompl := fun _ => (), enone := (), esure := (),
-     P := fun _ => (), Pc := fun _ _ => (), E := fun _ => (),
-     inter_comm := fun _ _ => rfl, inter_self := fun _ => rfl, inter_univ := fun _ => rfl,
-     union_compl := fun _ => rfl, inter_compl := fun _ => rfl, compl_univ := rfl,
-     split := fun _ _ => rfl, split_disj := fun _ _ => rfl, union_rest := fun _ _ => rfl, rest_disj := fun _ _ => rfl,
-     P_univ := rfl, P_add := fun _ _ _ => rfl, mul_rule := fun _ _ => rfl,
-     E_add := fun _ _ => rfl, E_one := rfl, E_E_mul := fun _ _ => rfl }⟩
+  ⟨{ carrier := Bool, add := fun a b => a != b, neg := fun a => a, zero := false,
+     mul := fun a b => a && b, one := true, inv := fun a => a,
+     add_assoc := by decide, add_comm := by decide, add_zero := by decide, add_neg := by decide,
+     mul_assoc := by decide, mul_comm := by decide, mul_one := by decide, mul_add := by decide,
+     zero_ne_one := fun h => Bool.noConfusion h,
+     mul_inv := fun a h => match a, h with | false, h => absurd rfl h | true, _ => rfl,
+     -- Two events, the impossible one and the sure one, with probabilities 0 and 1.
+     ev := Bool, einter := fun a b => a && b, eunion := fun a b => a || b, ecompl := fun a => !a,
+     enone := false, esure := true, P := fun a => a, Pc := fun a b => a && b, E := fun a => a,
+     inter_comm := by decide, inter_self := by decide, inter_univ := by decide,
+     union_compl := by decide, inter_compl := by decide, compl_univ := by decide,
+     split := by decide, split_disj := by decide, union_rest := by decide, rest_disj := by decide,
+     P_univ := rfl, P_add := by decide, mul_rule := by decide,
+     E_add := by decide, E_one := rfl, E_E_mul := by decide }⟩
 
 end Garden
 

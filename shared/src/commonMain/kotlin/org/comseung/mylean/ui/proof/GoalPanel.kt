@@ -55,6 +55,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import org.jetbrains.compose.resources.stringResource
@@ -90,7 +92,9 @@ import org.comseung.mylean.engine.api.Witness
 
 /**
  * 목표 패널: 진한 초록 한 판에 지금 증명할 식만 크게.
- * 갈라진 목표는 위쪽 탭으로, 끝난 목표는 체크로 남는다. 조립대의 카드가 바꿔 쓸 부분은 노란 바탕으로 표시한다.
+ * 갈라진 목표는 위쪽 탭으로, 끝난 목표는 체크로 남는다. 탭은 한 줄이고 넘치면 가로로 넘기며, 지금 푸는 탭이 보이는 곳으로 따라온다.
+ * 아직 남은 다른 목표의 탭을 누르면 그 목표의 식과 가정을 보기만 한다. 수는 언제나 지금 목표(첫 목표)에 둔다.
+ * 조립대의 카드가 바꿔 쓸 부분은 노란 바탕으로 표시한다.
  *
  * 자리 고르기(nth_rw)를 배운 뒤 고를 자리가 있으면([ProofUiState.placesPickable]) 식의 자리를 탭하거나
  * 식 아래의 "자리 n" 단추를 눌러 고른다([onPickPlace], 0부터). 고른 자리는 진하게, 나머지는 옅게 칠한다.
@@ -120,12 +124,17 @@ fun GoalPanel(
     /** 둔 수를 모두 지운다. 주면 둔 수가 둘 이상일 때 구분선 끝에 "모두 지우기"가 보인다. */
     onClearLog: (() -> Unit)? = null,
 ) {
-    val goal = state.goals.firstOrNull()
+    // 탭으로 들여다보는 다른 목표([ProofUiState.goals] 의 번호). 0 이면 지금 푸는 목표다.
+    // 수를 두거나 조립대를 건드리면 지금 목표로 돌아온다. 보는 동안에는 칠할 자리도 고를 것도 없다.
+    var viewed by remember(state.goals, state.draft) { mutableStateOf(0) }
+    val viewing = viewed in 1 until state.goals.size
+    val currentViewing by rememberUpdatedState(viewing)
+    val goal = if (viewing) state.goals[viewed] else state.goals.firstOrNull()
     val math = LocalMathView.current
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
-    val places = if (state.placesPickable) state.places else emptyList()
+    val places = if (state.placesPickable && !viewing) state.places else emptyList()
     // 자리가 가정 안의 것이면(`rw … at h`) 목표가 아니라 그 가정의 칩에 칠하고, 자리 단추의 글자도 그 가정에서 딴다.
-    val placesHyp = (state.placesAt as? Location.Hyp)?.name
+    val placesHyp = if (viewing) null else (state.placesAt as? Location.Hyp)?.name
     val onGoal = placesHyp == null
     val goalPlaces = if (onGoal) places else emptyList()
     // 자리는 식 트리 안의 길이다. 글자 범위는 지금 표기로 적은 글에서 찾는다(표기마다 글자 수가 다르다).
@@ -182,11 +191,41 @@ fun GoalPanel(
     ) {
         val total = state.closedGoals + state.goals.size
         if (total > 1) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(bottom = 6.dp)) {
+            // 탭은 한 줄에 두고 가로로 넘긴다. 줄에 다 들어가지 않으면(폭 360dp 에서 여섯째부터) 뒤의 탭이 눌려 글자가 세로로 쪼개졌다.
+            // 끝낸 목표의 탭이 앞에 쌓이므로, 지금 푸는 탭이 늘 보이게 그 자리로 따라간다. 줄은 오른쪽 위 구석의 전환 단추 앞에서 끝난다.
+            val tabScroll = rememberScrollState()
+            var currentTabX by remember { mutableStateOf(0) }
+            LaunchedEffect(state.closedGoals, total, currentTabX) { tabScroll.animateScrollTo(currentTabX) }
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                modifier = Modifier
+                    .padding(bottom = 6.dp, end = if (math.onToggle != null) CornerWidth else 0.dp)
+                    .horizontalScroll(tabScroll),
+            ) {
                 for (i in 0 until total) {
-                    GoalTab(number = i + 1, closed = i < state.closedGoals, current = i == state.closedGoals)
+                    val open = i - state.closedGoals
+                    GoalTab(
+                        number = i + 1,
+                        closed = open < 0,
+                        current = open == 0,
+                        viewed = viewing && open == viewed,
+                        // 끝낸 목표는 내용이 남아 있지 않아 누를 수 없다. 지금 목표의 탭을 누르면 보던 것을 접고 돌아온다.
+                        onTap = if (open >= 0) ({ viewed = open }) else null,
+                        modifier = (if (open == 0) Modifier.onPlaced { currentTabX = it.positionInParent().x.toInt() } else Modifier)
+                            .testTag(ProofTags.goalTab(i + 1)),
+                    )
                 }
             }
+        }
+        // 다른 목표를 들여다보는 동안에는 그 목표에 수를 둘 수 없다는 것을 식 위에 적는다.
+        if (viewing) {
+            Text(
+                stringResource(Res.string.goal_viewing, state.closedGoals + 1),
+                modifier = Modifier.padding(bottom = 2.dp).testTag(ProofTags.GOAL_VIEWING),
+                color = GardenPalette.Sun,
+                fontSize = GardenDimens.MinText,
+                lineHeight = 16.sp,
+            )
         }
         // 가정이 있는 판에서만 목표와 가정에 이름표를 단다. "가정을 알고 있을 때 목표를 보인다"는 관계를 처음 하는 사람도 읽게 한다.
         // 가정이 없는 판(덧셈, 곱셈의 대부분)은 지금처럼 식만 둔다.
@@ -204,8 +243,8 @@ fun GoalPanel(
                 for (at in full.added) addStyle(SpanStyle(color = GardenPalette.OnDeep.copy(alpha = 0.5f)), shift + at, shift + at + 1)
             }
             // `set` 으로 고른 식은 목표와 가정에서 그 식이 선 자리를 모두 칠한다.
-            state.naming -> highlighted(goalWritten ?: Written(goal.target, emptyList()), state.setMarks(Location.Goal), emptyList())
-            else -> highlighted(goalWritten ?: Written(goal.target, emptyList()), if (onGoal) state.highlights else emptyList(), goalPlaces)
+            state.naming && !viewing -> highlighted(goalWritten ?: Written(goal.target, emptyList()), state.setMarks(Location.Goal), emptyList())
+            else -> highlighted(goalWritten ?: Written(goal.target, emptyList()), if (onGoal && !viewing) state.highlights else emptyList(), goalPlaces)
         }
         // 한 줄을 조금 넘는 목표는 글자를 살짝 줄여 한 줄에 담는다. 집합 보스의 `A ∩ (B ∪ C) = A ∩ B ∪ A ∩ C` 는
         // 칠판 폭(1080px, 420dpi)에서 끝의 `∩ C` 만 다음 줄로 넘어가 식이 끊겨 읽혔다. 많이 넘는 식은 그대로 줄을 바꾼다.
@@ -260,7 +299,7 @@ fun GoalPanel(
         // `use` 를 고른 동안: 엔진이 준 빈칸 식. 값이 완성되면 엔진이 답한 "적용하면 바뀔 목표"를 흐리게 보여 준다.
         // 맞는지 틀리는지는 말하지 않는다. 틀린 값은 풀 수 없는 식으로 보일 뿐이다.
         val witness = state.witness
-        if (state.using && witness != null) {
+        if (state.using && witness != null && !viewing) {
             WitnessLine(witness, state.usePreview)
         }
         // 자리가 들어 있는 식: 목표, 또는 `at h` 로 고른 가정.
@@ -331,7 +370,7 @@ fun GoalPanel(
                 ) { buttons() }
             }
         }
-        if (state.naming && goal != null && state.setAll.isNotEmpty()) {
+        if (state.naming && !viewing && goal != null && state.setAll.isNotEmpty()) {
             // `set` 을 고른 동안: 이름을 붙일 수 있는 식의 버블. 무엇이 그런 식이고 어느 것을 먼저 보일지는 엔진이 정했다.
             // 두 번 넘게 나오는 큰 덩어리가 먼저 보이고, 나머지는 "더 보기" 뒤에 있다. 줄을 넘겨 모두 보이게 한다.
             val setInView = remember { BringIntoViewRequester() }
@@ -396,7 +435,7 @@ fun GoalPanel(
                         val marked = hyp.name == placesHyp
                         val prefix = "${hyp.name} : "
                         // `set` 으로 고른 식이 이 가정 안에 선 자리.
-                        val named = if (state.naming) state.setMarks(Location.Hyp(hyp.name)) else emptyList()
+                        val named = if (state.naming && !viewing) state.setMarks(Location.Hyp(hyp.name)) else emptyList()
                         Text(
                             when (hyp.type) {
                                 FALSE -> AnnotatedString(prefix + stringResource(Res.string.goal_false))
@@ -416,7 +455,7 @@ fun GoalPanel(
                                 .drawBehind { drawRect(GardenPalette.Sun, size = Size(HYP_BAR.toPx(), size.height)) }
                                 // 칩의 크기와 모양은 그대로 두고 누르기만 받는다. 주된 길은 손패의 가정 카드이고 이쪽은 지름길이라,
                                 // 단추로 알리지 않는다(`clickable` 이면 44dp 터치 영역 기준에 걸려 칩을 키워야 한다).
-                                .pointerInput(hyp.name) { detectTapGestures { currentOnTapHyp?.invoke(hyp.name) } }
+                                .pointerInput(hyp.name) { detectTapGestures { if (!currentViewing) currentOnTapHyp?.invoke(hyp.name) } }
                                 .padding(start = 9.dp + HYP_BAR, end = 9.dp, top = 4.dp, bottom = 4.dp)
                                 .testTag(ProofTags.hyp(hyp.name)),
                             color = GardenPalette.OnDeep,
@@ -634,15 +673,31 @@ private const val GOAL_PULSE_FROM = 0.45f
 private val LogMinHeight = 85.dp
 
 @Composable
-private fun GoalTab(number: Int, closed: Boolean, current: Boolean) {
+private fun GoalTab(
+    number: Int,
+    closed: Boolean,
+    current: Boolean,
+    /** 지금 칠판에 들여다보고 있는 다른 목표인지. 테두리와 글자가 노랗다. */
+    viewed: Boolean,
+    onTap: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
     val shape = RoundedCornerShape(50)
+    val currentOnTap by rememberUpdatedState(onTap)
     Text(
         stringResource(if (closed) Res.string.goal_tab_closed else Res.string.goal_tab, number),
-        modifier = Modifier
+        // 한 줄에 다 못 들어가도 글자를 쪼개지 않는다. 넘치는 탭은 줄을 가로로 넘겨서 본다.
+        maxLines = 1,
+        softWrap = false,
+        modifier = modifier
+            .clip(shape)
             .background(if (current) GardenPalette.OnDeep else Color.Transparent, shape)
-            .border(1.dp, if (current) GardenPalette.OnDeep else Color(0xFF3D6650), shape)
+            .border(1.dp, if (current) GardenPalette.OnDeep else if (viewed) GardenPalette.Sun else Color(0xFF3D6650), shape)
+            // 가정 칩처럼 크기는 그대로 두고 누르기만 받는다(`clickable` 이면 44dp 터치 영역 기준에 걸려 탭 줄이 두 배로 높아진다).
+            .pointerInput(Unit) { detectTapGestures { currentOnTap?.invoke() } }
+            .semantics { selected = viewed || current && !closed }
             .padding(horizontal = 8.dp, vertical = 1.dp),
-        color = if (current) GardenPalette.Deep else GardenPalette.OnDeepMute,
+        color = if (current) GardenPalette.Deep else if (viewed) GardenPalette.Sun else GardenPalette.OnDeepMute,
         fontWeight = if (current) FontWeight.Bold else FontWeight.Normal,
         fontSize = GardenDimens.MinText,
     )
@@ -765,6 +820,9 @@ object ProofTags {
     fun card(key: String) = "proof-card-$key"
     fun tab(id: String) = "proof-tab-$id"
     fun place(index: Int) = "proof-place-$index"
+    /** 갈라진 목표의 탭(1부터)과, 다른 목표를 들여다보는 동안 식 위에 뜨는 한 줄. */
+    fun goalTab(number: Int) = "proof-goal-tab-$number"
+    const val GOAL_VIEWING = "proof-goal-viewing"
 
     /** `set` 의 버블([ProofUiState.setAll] 의 번호)과 "더 보기", 조립대의 슬롯과 미리보기 줄. */
     fun setChoice(index: Int) = "proof-set-choice-$index"

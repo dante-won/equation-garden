@@ -1,6 +1,6 @@
 # export-content report
 
-contentVersion `4a317b8deb45cc0c`, Lean 4.33.0
+contentVersion `11b2a9e5a7f8d823`, Lean 4.33.0
 
 | stage | name | par | moves in the model proof | cards the proof uses |
 | --- | --- | --- | --- | --- |
@@ -445,6 +445,21 @@ contentVersion `4a317b8deb45cc0c`, Lean 4.33.0
 | expand.11 | 보스: 완전제곱 | 8 | 8 | add_mul, mul_add, mul_comm, add_assoc |
 | expand.c1 | 도전: 바꿔도 되는 닮은 수 | 4 | 4 | mul_mul_self |
 | expand.c2 | 도전: 차의 제곱에서 | 7 | 7 | mul_comm, add_mul_sub, sub_def, neg_zero, add_zero |
+| field.1 | 0이 아닌 수의 역수 | 4 | 4 | mul_inv, one_mul |
+| field.2 | 앞에서 곱해도 1 | 3 | 3 | mul_comm, mul_inv |
+| field.3 | 연습: 곱했다가 되돌리기 | 5 | 5 | mul_assoc, inv_mul, one_mul |
+| field.4 | 0이 아니면 지울 수 있다 | 9 | 9 | one_mul, inv_mul, mul_assoc |
+| field.5 | 0과 1은 다르다 | 5 | 5 | zero_ne_one, zero_mul |
+| field.6 | 역수는 0이 아니다 | 3 | 3 | ne_zero_of_mul_eq_one, inv_mul |
+| field.7 | 역수의 역수 | 5 | 5 | inv_unique, mul_inv, inv_ne_zero, inv_mul |
+| field.8 | 0이 아닌 수를 곱해 0이면 | 3 | 3 | mul_left_cancel, mul_zero |
+| field.9 | 하나가 0이면 곱도 0 | 7 | 7 | zero_mul, mul_zero |
+| field.10 | 0이거나 아니거나 | 9 | 9 | eq_zero_or_ne, mul_zero, mul_inv, one_mul |
+| field.11 | 한쪽을 고른다 | 3 | 3 | eq_zero_of_mul_eq_zero |
+| field.12 | 보스: 곱이 0이면 | 7 | 7 | eq_zero_or_ne, eq_zero_of_mul_eq_zero |
+| field.c1 | 도전: 0이 아닌 둘의 곱 | 4 | 4 | eq_zero_of_mul_eq_zero |
+| field.c2 | 도전: 제곱해도 그대로인 수 | 8 | 8 | eq_zero_or_ne, mul_left_cancel, mul_one |
+| field.c3 | 도전: 제곱해서 1인 수 | 13 | 13 | mul_eq_zero, sub_self, mul_one, add_mul_sub, eq_neg_of_add_eq_zero, add_comm, eq_of_sub_eq_zero |
 | and.1 | 둘 가운데 왼쪽 | 2 | 2 |  |
 | and.2 | 둘 가운데 오른쪽 | 2 | 2 |  |
 | and.3 | 둘을 묶기 | 3 | 3 |  |

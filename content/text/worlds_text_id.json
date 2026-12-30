@@ -83,6 +83,9 @@
     "expand": {
       "name": "Jabarkan dan Faktorkan"
     },
+    "field": {
+      "name": "Lapangan"
+    },
     "and": {
       "name": "Dan"
     },
@@ -2903,6 +2906,141 @@
         "Kali ini selisihnya di depan dan jumlahnya di belakang. Kartu dari level 7 hanya menerima bentuk dengan jumlah di depan. Ingat bahwa urutan perkalian bisa ditukar. Dan di akhir ada 'minus 0' yang harus dibereskan.",
         "Balik jadi (a + b) * (a - b) dengan mul_comm (pilih a - b dan a + b), lalu ubah jadi a * a - b * b dengan add_mul_sub. Ubah b * b jadi 0 dengan hipotesis h dan kamu punya a * a - 0. Buka dengan sub_def dan hapus dengan neg_zero dan add_zero.",
         "rw [mul_comm (a - b) (a + b)], rw [add_mul_sub], rw [h], rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
+      ]
+    },
+    "field.1": {
+      "name": "Kebalikan bilangan bukan nol",
+      "teaches": "Kebalikan a⁻¹ dan kartu aturan mul_inv: dipakai pada hipotesis a ≠ 0, ia memberi a * a⁻¹ = 1",
+      "hints": [
+        "Bilangan ini sekarang punya kebalikan (⁻¹). Kebalikan adalah pasangan yang dikalikan menghasilkan 1. Tapi 0 tidak punya pasangan seperti itu, jadi kartu aturan mul_inv baru memberi persamaannya kalau menerima hipotesis yang berkata 'a bukan 0'. Hipotesis h persis itu.",
+        "Pasang mul_inv pada apply dan pakai pada h, dan h jadi a * a⁻¹ = 1. Dengan h itu ubah a * a⁻¹ di tujuan jadi 1, lalu hapus 1 dengan one_mul.",
+        "apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.2": {
+      "name": "Dari depan juga 1",
+      "teaches": "Kebalikan yang dikalikan di depan juga menghasilkan 1. Balik dulu tujuan ke bentuk yang diberi kartu",
+      "hints": [
+        "Dengan kebalikan di depan pun hasil kalinya 1. Untuk bilangan ini urutan hasil kali bisa ditukar, jadi membalik tujuan memberi bentuk yang dihasilkan mul_inv.",
+        "Balik tujuan jadi a * a⁻¹ = 1 dengan mul_comm. Pakai mul_inv pada h dan h jadi persamaan itu juga. Tunjukkan apa adanya.",
+        "rw [mul_comm], apply mul_inv at h, exact h"
+      ]
+    },
+    "field.3": {
+      "name": "Latihan: Kalikan lalu kembalikan",
+      "teaches": "Untuk bilangan bukan nol, perkalian bisa dikembalikan dengan kebalikan",
+      "hints": [
+        "Kalikan dengan a, lalu dengan kebalikan a, dan kamu kembali ke awal. Itulah yang dilakukan pembagian. Pindahkan kurung supaya kebalikan bertemu a.",
+        "Pakai inv_mul, kartu dari level sebelumnya, pada h dan h jadi a⁻¹ * a = 1. Pakai mul_assoc secara terbalik untuk mengelompokkan jadi a⁻¹ * a * b, ubah itu jadi 1 dengan h, lalu hapus 1 dengan one_mul.",
+        "apply inv_mul at h, rw [← mul_assoc], rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.4": {
+      "name": "Yang bukan 0 bisa dihapus",
+      "teaches": "Penghapus untuk hasil kali: bilangan yang dikalikan di kedua ruas bisa dihapus kalau bukan 0",
+      "hints": [
+        "Kedua ruas dikalikan dengan bilangan a yang sama. Kalau a bukan 0, ia bisa dihapus. Kalau 0, tidak bisa (0 * 1 = 0 * 2, padahal 1 dan 2 berbeda). Tulis b sebagai 1 * b dan ubah 1 itu jadi a⁻¹ * a, maka ada tempat untuk hipotesis h.",
+        "Pakai inv_mul pada ha dan ha jadi a⁻¹ * a = 1. Pakai one_mul secara terbalik untuk mengubah b di tujuan jadi 1 * b (masukkan b ke slot bilangan), lalu pakai ha secara terbalik untuk mengubah 1 jadi a⁻¹ * a. Pindahkan kurung ke belakang untuk mendapat a⁻¹ * (a * b), dan h mengubah a * b jadi a * c. Kembalikan kurungnya dan hapus dengan ha dan one_mul, maka tersisa c.",
+        "apply inv_mul at ha, rw [← one_mul b], rw [← ha], rw [mul_assoc], rw [h], rw [← mul_assoc], rw [ha], rw [one_mul], rfl"
+      ]
+    },
+    "field.5": {
+      "name": "0 dan 1 berbeda",
+      "teaches": "Kartu aturan zero_ne_one. ≠ di tujuan diambil dengan intro, dan 0 = 1 adalah kontradiksi",
+      "hints": [
+        "Satu kartu aturan lagi. Di lapangan, 0 dan 1 adalah bilangan yang berbeda (zero_ne_one). Dengan kartu ini bisa ditunjukkan bahwa bilangan yang punya kebalikan bukan 0. ≠ di tujuan adalah panah. Andaikan a adalah 0 dan turunkan kontradiksi.",
+        "Ambil h2: a = 0 dengan intro dan tujuannya False. Ubah a di h jadi 0 dengan h2 dan sederhanakan dengan zero_mul, maka h berbunyi 0 = 1. Pakai zero_ne_one pada h dan ia jadi False.",
+        "intro, rw [h2] at h, rw [zero_mul] at h, apply zero_ne_one at h, exact h"
+      ]
+    },
+    "field.6": {
+      "name": "Kebalikan bukan 0",
+      "teaches": "Kebalikan bilangan bukan nol juga bukan 0. Ubah hipotesis dua kali dengan kartu",
+      "hints": [
+        "Kalau a bukan 0, kebalikannya juga bukan 0, karena kebalikan itu punya pasangan (a) yang dikalikan dengannya menghasilkan 1. Kartu dari level sebelumnya berkata persis itu.",
+        "Pakai inv_mul pada h dan h jadi a⁻¹ * a = 1. Pakai ne_zero_of_mul_eq_one padanya dan h jadi a⁻¹ ≠ 0.",
+        "apply inv_mul at h, apply ne_zero_of_mul_eq_one at h, exact h"
+      ]
+    },
+    "field.7": {
+      "name": "Kebalikan dari kebalikan",
+      "teaches": "Membalik bilangan bukan nol dua kali mengembalikannya. a⁻¹⁻¹ dan a sama-sama kebalikan a⁻¹, dan kebalikan hanya ada satu",
+      "hints": [
+        "Kebalikan dari kebalikan adalah bilangan semula. Ada dua bilangan yang dikalikan dengan a⁻¹ menghasilkan 1: yang satu a⁻¹⁻¹ dan yang lain a. Level 4 Jabarkan dan Faktorkan menunjukkan bahwa kebalikan hanya ada satu. Hipotesis h dipakai dua kali, jadi keluarkan sekali dengan have. Hipotesis yang dimasukkan ke have tidak hilang.",
+        "Pasang inv_mul pada have dengan h dan kamu mendapat h2: a⁻¹ * a = 1, dan h tetap ada. Pakai inv_ne_zero pada h yang tersisa dan ia jadi a⁻¹ ≠ 0, lalu pakai mul_inv padanya dan ia jadi a⁻¹ * a⁻¹⁻¹ = 1. Pasang inv_unique pada have dengan h lalu h2, dan keluar a⁻¹⁻¹ = a.",
+        "have h2 := inv_mul h, apply inv_ne_zero at h, apply mul_inv at h, have h3 := inv_unique h h2, exact h3"
+      ]
+    },
+    "field.8": {
+      "name": "Kalau bilangan bukan nol kali b adalah 0",
+      "teaches": "Menulis 0 sebagai a * 0 memberi bentuk yang diterima penghapus",
+      "hints": [
+        "a yang bukan 0 dikali b menghasilkan 0. Maka b adalah 0. Penghapus dari level 4, mul_left_cancel, butuh kedua ruas diawali a. Tulis 0 di hipotesis sebagai hasil kali dengan a.",
+        "Pakai mul_zero secara terbalik untuk mengubah 0 di h jadi a * 0 (masukkan a ke slot bilangan). Setelah h berbunyi a * b = a * 0, pasang mul_left_cancel pada have dengan ha dan h untuk mendapat b = 0.",
+        "rw [← mul_zero a] at h, have h2 := mul_left_cancel ha h, exact h2"
+      ]
+    },
+    "field.9": {
+      "name": "Kalau salah satu 0, hasil kalinya juga",
+      "teaches": "Hipotesis 'atau' dibelah dengan cases, dan tiap cabang dibuktikan sendiri-sendiri",
+      "hints": [
+        "Hipotesis h berkata 'a adalah 0 atau b adalah 0'. Yang mana yang berlaku tidak diketahui, jadi kedua kasus harus dibuktikan. cases membelah hipotesis dan membuat dua tujuan.",
+        "Belah h dengan cases: di cabang pertama h adalah a = 0, di cabang kedua h adalah b = 0. Di tiap cabang ubah huruf di tujuan jadi 0 dengan h, lalu selesaikan cabang pertama dengan zero_mul dan cabang kedua dengan mul_zero.",
+        "cases h, rw [h], rw [zero_mul], rfl, rw [h], rw [mul_zero], rfl"
+      ]
+    },
+    "field.10": {
+      "name": "Nol atau bukan nol",
+      "teaches": "Kartu aturan eq_zero_or_ne: setiap bilangan adalah 0 atau bukan 0. Keluarkan dengan have dan belah dengan cases",
+      "hints": [
+        "Kali ini tidak ada hipotesis yang berkata apakah a adalah 0. Persamaannya berlaku di kedua kasus. Kartu aturan terakhir, eq_zero_or_ne, memberi 'a adalah 0 atau a bukan 0'. Keluarkan dan belah jadi dua kasus.",
+        "Pasang eq_zero_or_ne pada have dan masukkan a ke slot bilangan, dan kamu mendapat h: a = 0 ∨ a ≠ 0. Belah dengan cases. Di cabang pertama ubah setiap a jadi 0 dengan h dan selesaikan dengan mul_zero. Di cabang kedua pakai mul_inv pada h dan selesaikan seperti level 1.",
+        "have h := eq_zero_or_ne a, cases h, rw [h], rw [mul_zero], rfl, apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.11": {
+      "name": "Pilih satu sisi",
+      "teaches": "Untuk tujuan 'atau', pilih sisi yang dibuktikan dengan left atau right",
+      "hints": [
+        "Tujuannya berkata 'a adalah 0 atau b adalah 0'. Membuktikan salah satunya sudah cukup. a bukan 0, jadi sisi yang bisa dibuktikan sudah tertentu.",
+        "Pilih sisi kanan b = 0 dengan right. Pasang eq_zero_of_mul_eq_zero, kartu dari level 8, pada have dengan ha dan h, dan keluar b = 0.",
+        "right, have h2 := eq_zero_of_mul_eq_zero ha h, exact h2"
+      ]
+    },
+    "field.12": {
+      "name": "Bos: Kalau hasil kali adalah 0",
+      "teaches": "Di lapangan, kalau hasil kali adalah 0 maka salah satu dari dua faktornya adalah 0",
+      "hints": [
+        "Kalau dua bilangan dikalikan menghasilkan 0, salah satunya adalah 0. Karena itulah persamaan bisa diselesaikan dengan memfaktorkan. Kali ini tidak diketahui apakah a adalah 0. Kalau tidak diketahui, belah jadi kasus.",
+        "Pasang eq_zero_or_ne pada have dengan a untuk mendapat h2: a = 0 ∨ a ≠ 0 dan belah dengan cases. Di cabang pertama pilih left dan h2 adalah tujuan itu sendiri. Di cabang kedua pilih right dan, seperti level sebelumnya, pasang eq_zero_of_mul_eq_zero pada have dengan h2 dan h.",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, have h3 := eq_zero_of_mul_eq_zero h2 h, exact h3"
+      ]
+    },
+    "field.c1": {
+      "name": "Tantangan: Hasil kali dua bilangan bukan nol",
+      "teaches": "Bilangan bukan nol dikalikan menghasilkan bilangan bukan nol",
+      "hints": [
+        "Hasil kali dua bilangan bukan nol bukan 0. Ini bos yang dibaca dari arah sebaliknya. ≠ di tujuan bisa diambil dengan intro.",
+        "Ambil h: a * b = 0 dengan intro, lalu pasang eq_zero_of_mul_eq_zero pada have dengan ha dan h untuk mendapat h2: b = 0. Pakai hb pada h2 dan ia jadi False.",
+        "intro, have h2 := eq_zero_of_mul_eq_zero ha h, apply hb at h2, exact h2"
+      ]
+    },
+    "field.c2": {
+      "name": "Tantangan: Bilangan yang sama dengan kuadratnya",
+      "teaches": "Di lapangan, bilangan yang sama dengan kuadratnya sendiri hanya 0 dan 1",
+      "hints": [
+        "Bos Gelanggang membahas gelanggang yang setiap bilangannya sama dengan kuadratnya. Di lapangan hanya 0 dan 1 yang seperti itu. Kalau a bukan 0, satu a bisa dihapus dari kedua ruas.",
+        "Belah jadi kasus a adalah 0 dan a bukan 0 dengan eq_zero_or_ne. Kalau 0, pilih left. Kalau tidak, pilih right dan pakai mul_one secara terbalik untuk mengubah hanya a ketiga di h jadi a * 1. Setelah h berbunyi a * a = a * 1, pasang mul_left_cancel pada have dengan h2 dan h untuk mendapat a = 1.",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, nth_rw 3 [← mul_one a] at h, have h3 := mul_left_cancel h2 h, exact h3"
+      ]
+    },
+    "field.c3": {
+      "name": "Tantangan: Bilangan yang kuadratnya 1",
+      "teaches": "Di lapangan, bilangan yang kuadratnya 1 hanya 1 dan -1. Faktorkan, lalu belah dengan kartu bos",
+      "hints": [
+        "Dicari bilangan yang kuadratnya 1. Di sekolah, a * a - 1 = 0 difaktorkan jadi (a + 1) * (a - 1) = 0. Di sini sama. Kartu dari level 7 Jabarkan dan Faktorkan melakukan pemfaktoran, dan kartu bos membelah hasil kalinya.",
+        "Pasang add_mul_sub pada have dengan a dan 1 dan kamu mendapat h2: (a + 1) * (a - 1) = a * a - 1 * 1. Pakai h, mul_one, dan sub_self pada h2 berturut-turut dan ruas kanannya jadi 0. Pakai mul_eq_zero pada h2 dan belah dengan cases. Di cabang pertama, a + 1 = 0, pilih right, balik jadi 1 + a = 0 dengan add_comm, lalu pakai eq_neg_of_add_eq_zero, kartu dari level 6 Gelanggang. Di cabang kedua, a - 1 = 0, pilih left dan pakai eq_of_sub_eq_zero.",
+        "have h2 := add_mul_sub a 1, rw [h] at h2, rw [mul_one] at h2, rw [sub_self] at h2, apply mul_eq_zero at h2, cases h2, right, rw [add_comm] at h2, apply eq_neg_of_add_eq_zero at h2, exact h2, left, apply eq_of_sub_eq_zero at h2, exact h2"
       ]
     },
     "and.1": {
@@ -7197,6 +7335,36 @@
     },
     "Rng.add_mul_sub": {
       "about": "Jumlah kali selisih adalah selisih kuadrat."
+    },
+    "Rng.mul_inv": {
+      "about": "Aturan lapangan: bilangan bukan nol dikali kebalikannya (⁻¹) adalah 1. Masukkan hipotesis a ≠ 0 dan kamu mendapat a * a⁻¹ = 1. 0 tidak punya kebalikan, jadi kartu ini butuh hipotesis bahwa bilangannya bukan 0. Setiap lapangan mematuhi aturan ini, jadi kita menerimanya tanpa bukti."
+    },
+    "Rng.inv_mul": {
+      "about": "Kebalikan bilangan bukan nol yang dikalikan di depan juga menghasilkan 1. Masukkan hipotesis a ≠ 0 dan kamu mendapat a⁻¹ * a = 1. Pasangan dari mul_inv."
+    },
+    "Rng.mul_left_cancel": {
+      "about": "Penghapus untuk hasil kali: jika kedua ruas diawali bilangan bukan nol yang sama, kamu bisa menghapusnya. Kartu ini menerima dua hipotesis (a ≠ 0 dan a * b = a * c), jadi pakai dengan have."
+    },
+    "Rng.zero_ne_one": {
+      "about": "Aturan lapangan: 0 dan 1 adalah bilangan yang berbeda. Jika sebuah hipotesis berbentuk 0 = 1, masukkan ke kartu ini untuk mengubahnya menjadi False. Setiap lapangan mematuhi aturan ini, jadi kita menerimanya tanpa bukti."
+    },
+    "Rng.ne_zero_of_mul_eq_one": {
+      "about": "Bilangan yang punya pasangan yang dikalikan menghasilkan 1 bukan 0. Masukkan hipotesis a * b = 1 dan kamu mendapat a ≠ 0."
+    },
+    "Rng.inv_ne_zero": {
+      "about": "Kebalikan bilangan bukan nol juga bukan 0. Masukkan hipotesis a ≠ 0 dan kamu mendapat a⁻¹ ≠ 0. Keluarkan sebelum bekerja dengan kebalikan dari kebalikan."
+    },
+    "Rng.inv_inv": {
+      "about": "Membalik bilangan bukan nol dua kali mengembalikannya. Masukkan hipotesis a ≠ 0 dan kamu mendapat a⁻¹⁻¹ = a."
+    },
+    "Rng.eq_zero_of_mul_eq_zero": {
+      "about": "Jika bilangan bukan nol dikali bilangan lain adalah 0, bilangan lain itu adalah 0. Kartu ini menerima dua hipotesis (a ≠ 0 dan a * b = 0), jadi pakai dengan have."
+    },
+    "Rng.eq_zero_or_ne": {
+      "about": "Aturan lapangan: setiap bilangan adalah 0 atau bukan 0. Pasang pada have dan masukkan a ke slot bilangan, dan muncul hipotesis a = 0 ∨ a ≠ 0. Belah hipotesis itu dengan cases dan kamu bisa membuktikan kasus a adalah 0 dan kasus a bukan 0 sendiri-sendiri. Kita menerimanya tanpa bukti."
+    },
+    "Rng.mul_eq_zero": {
+      "about": "Jika hasil kali adalah 0, salah satu dari dua faktornya adalah 0. Masukkan hipotesis a * b = 0 dan kamu mendapat a = 0 ∨ b = 0. Belah hipotesis itu dengan cases."
     },
     "constructor": {
       "about": "Ketika tujuan berbentuk '… dan …' (∧), membelahnya menjadi dua. Buktikan yang kiri dan yang kanan secara terpisah. Tujuan berbentuk '… tepat ketika …' (↔) terbelah menjadi dua panah."

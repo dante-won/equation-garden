@@ -18,29 +18,36 @@ import Garden.Tactic
   연쇄법칙은 제곱과 세제곱의 꼴(`D (p * p) = (1 + 1) * (p * D p)`)로만 나온다.
 * 미분방정식은 가정으로 적는다(`D p = p`, `D (D p) = -p`).
 
-`D` 와 함수들은 `Rng.model`(`Garden.RingData`) 안에 있다. 원소가 하나인 환이 본보기라서 규칙들이 모순 없이 함께 선다.
+`D` 와 함수들, 규칙 여섯은 Lean 의 공리(`axiom`)로 적었다. 수가 체가 된 뒤로(체 월드) 본보기는 유리함수의 체여야 하는데 이 패키지에 없다. 까닭은 아래 "Rule cards" 에 있다.
 -/
 
 public section
 
 namespace Rng
 
-/-- The derivative. Opaque: only the rule cards say anything about it. -/
-noncomputable def D (p : R) : R := model.D p
+/-- The derivative. Only the rule cards say anything about it. -/
+axiom D : R → R
 /-- The function x. -/
-noncomputable def X : R := model.X
-noncomputable def sin : R := model.sin
-noncomputable def cos : R := model.cos
-noncomputable def exp : R := model.exp
+axiom X : R
+axiom sin : R
+axiom cos : R
+axiom exp : R
 
-/-! ## Rule cards -/
+/-! ## Rule cards
 
-theorem D_add (p q : R) : D (p + q) = D p + D q := model.D_add p q
-theorem D_mul (p q : R) : D (p * q) = D p * q + p * D q := model.D_mul p q
-theorem D_X : D X = 1 := model.D_X
-theorem D_sin : D sin = cos := model.D_sin
-theorem D_cos : D cos = -sin := model.D_cos
-theorem D_exp : D exp = exp := model.D_exp
+These six are Lean axioms. The other trees take their rules out of a model, so Lean checks that
+the rules can hold together. Here the numbers are a field (the world "체"), and a field with a
+derivative and `D X = 1` is the field of rational functions, which is not built in this package.
+The rules hold there (with `sin`, `cos`, `exp` read as 0, or in any field of functions that has
+them). The tree is to be rebuilt on the real numbers, where the derivative is defined by a limit
+and these become theorems (docs/CALCULUS-TREE-DESIGN.md). -/
+
+axiom D_add (p q : R) : D (p + q) = D p + D q
+axiom D_mul (p q : R) : D (p * q) = D p * q + p * D q
+axiom D_X : D X = 1
+axiom D_sin : D sin = cos
+axiom D_cos : D cos = -sin
+axiom D_exp : D exp = exp
 
 Stage "deriv.1" "더한 것을 미분하면" theorem par: 3
   teaches: "새 기호 D(미분)와 규칙 카드 D_add: 더한 것의 미분은 미분한 것의 합이다"

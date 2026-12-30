@@ -312,6 +312,7 @@
     <string name="goal_false">False</string>
     <string name="goal_tab">But %1$d</string>
     <string name="goal_tab_closed">But %1$d ✓</string>
+    <string name="goal_viewing">Aperçu seulement. Ton coup s’applique au but %1$d.</string>
     <!-- Tray -->
     <string name="tray_raw">Saisi</string>
     <string name="tray_drop_card">Touche une carte pour l'ajouter</string>

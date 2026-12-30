@@ -83,6 +83,9 @@
     "expand": {
       "name": "展开与合并"
     },
+    "field": {
+      "name": "域"
+    },
     "and": {
       "name": "并且"
     },
@@ -2903,6 +2906,141 @@
         "这次差在前面，和在后面。第 7 关的卡牌只接受和在前面的形状。想一想：乘的顺序是可以交换的。最后还剩下“减去 0”要处理。",
         "用 mul_comm 翻成 (a + b) * (a - b)（选 a - b 和 a + b），再用 add_mul_sub 换成 a * a - b * b。用假设 h 把 b * b 换成 0，就是 a * a - 0。用 sub_def 拆开，再用 neg_zero 和 add_zero 擦掉就行。",
         "rw [mul_comm (a - b) (a + b)], rw [add_mul_sub], rw [h], rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
+      ]
+    },
+    "field.1": {
+      "name": "非 0 的数的倒数",
+      "teaches": "倒数 a⁻¹ 和规则卡 mul_inv：用在假设 a ≠ 0 上，得到 a * a⁻¹ = 1",
+      "hints": [
+        "这些数有了倒数（⁻¹），也就是相乘得 1 的搭档。不过 0 没有这样的搭档，所以规则卡 mul_inv 要接到“a 不是 0”这个假设才给出等式。假设 h 正是它。",
+        "把 mul_inv 放到 apply 上并用在 h 上，h 就变成 a * a⁻¹ = 1。用这个 h 把目标里的 a * a⁻¹ 换成 1，再用 one_mul 擦掉 1 就行。",
+        "apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.2": {
+      "name": "从前面乘也是 1",
+      "teaches": "倒数乘在前面也得 1。先把目标翻成卡牌给出的形状",
+      "hints": [
+        "倒数在前面，乘积也是 1。这些数乘的顺序可以交换，所以把目标翻过来，就是 mul_inv 给出的形状。",
+        "用 mul_comm 把目标翻成 a * a⁻¹ = 1，再把 mul_inv 用在 h 上，h 正好变成这个等式。直接交出去就行。",
+        "rw [mul_comm], apply mul_inv at h, exact h"
+      ]
+    },
+    "field.3": {
+      "name": "练习：乘了再还原",
+      "teaches": "非 0 的数乘上去之后，可以用倒数还原",
+      "hints": [
+        "乘以 a，再乘以 a 的倒数，就回到原处。除法做的就是这件事。挪动括号，让倒数和 a 碰到一起。",
+        "把上一关的卡牌 inv_mul 用在 h 上，h 变成 a⁻¹ * a = 1。反向使用 mul_assoc 合成 a⁻¹ * a * b，用 h 换成 1，再用 one_mul 擦掉就行。",
+        "apply inv_mul at h, rw [← mul_assoc], rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.4": {
+      "name": "不是 0 就能擦掉",
+      "teaches": "乘积的橡皮：两边乘着的数只要不是 0，就可以擦掉",
+      "hints": [
+        "两边都乘着同一个数 a。a 不是 0 就可以擦掉；是 0 就不行（0 * 1 = 0 * 2，但 1 和 2 不同）。把 b 写成 1 * b，再把那个 1 换成 a⁻¹ * a，就有了假设 h 能放进去的位置。",
+        "把 inv_mul 用在 ha 上，ha 变成 a⁻¹ * a = 1。反向使用 one_mul，把目标里的 b 换成 1 * b（数格里放 b），再反向使用 ha 把 1 换成 a⁻¹ * a。把括号挪到后面就是 a⁻¹ * (a * b)，可以用 h 把 a * b 换成 a * c。把括号挪回来，用 ha 和 one_mul 擦掉，就剩下 c。",
+        "apply inv_mul at ha, rw [← one_mul b], rw [← ha], rw [mul_assoc], rw [h], rw [← mul_assoc], rw [ha], rw [one_mul], rfl"
+      ]
+    },
+    "field.5": {
+      "name": "0 和 1 不同",
+      "teaches": "规则卡 zero_ne_one。目标里的 ≠ 用 intro 接收，出现 0 = 1 就是矛盾",
+      "hints": [
+        "又来了一张规则卡。在域里，0 和 1 是不同的数（zero_ne_one）。用它可以证明“有倒数的数不是 0”。目标里的 ≠ 是箭头：假设 a 是 0，推出矛盾就行。",
+        "用 intro 接收 h2: a = 0，目标是 False。用 h2 把 h 里的 a 换成 0，再用 zero_mul 化简，h 就是 0 = 1。把 zero_ne_one 用在 h 上，就变成 False。",
+        "intro, rw [h2] at h, rw [zero_mul] at h, apply zero_ne_one at h, exact h"
+      ]
+    },
+    "field.6": {
+      "name": "倒数不是 0",
+      "teaches": "非 0 的数的倒数也不是 0。用卡牌把假设变两次",
+      "hints": [
+        "a 不是 0，它的倒数也不是 0，因为倒数有一个相乘得 1 的搭档（a）。上一关的卡牌说的正是这件事。",
+        "把 inv_mul 用在 h 上，h 变成 a⁻¹ * a = 1。再把 ne_zero_of_mul_eq_one 用在它上面，h 就变成 a⁻¹ ≠ 0。",
+        "apply inv_mul at h, apply ne_zero_of_mul_eq_one at h, exact h"
+      ]
+    },
+    "field.7": {
+      "name": "倒数的倒数",
+      "teaches": "非 0 的数翻两次回到原处。a⁻¹⁻¹ 和 a 都是 a⁻¹ 的倒数，而倒数只有一个",
+      "hints": [
+        "倒数的倒数是原来的数。能找到两个和 a⁻¹ 相乘得 1 的数：一个是 a⁻¹⁻¹，一个是 a。“展开与合并”第 4 关证明过倒数只有一个。假设 h 要用两次，所以有一次用 have 拿出来用。放进 have 的假设不会消失。",
+        "把 inv_mul 放到 have 上并放入 h，得到 h2: a⁻¹ * a = 1，h 还留着。把 inv_ne_zero 用在留下的 h 上，它变成 a⁻¹ ≠ 0；再把 mul_inv 用在它上面，它变成 a⁻¹ * a⁻¹⁻¹ = 1。把 inv_unique 放到 have 上，依次放入 h 和 h2，就得到 a⁻¹⁻¹ = a。",
+        "have h2 := inv_mul h, apply inv_ne_zero at h, apply mul_inv at h, have h3 := inv_unique h h2, exact h3"
+      ]
+    },
+    "field.8": {
+      "name": "非 0 的数乘出 0",
+      "teaches": "把 0 写成 a * 0，就是橡皮接受的形状",
+      "hints": [
+        "不是 0 的 a 乘以 b 得到 0，那么 b 是 0。第 4 关的橡皮 mul_left_cancel 要求两边都以 a 开头。把假设里的 0 写成乘了 a 的形状。",
+        "反向使用 mul_zero，把 h 里的 0 换成 a * 0（数格里放 a）。h 变成 a * b = a * 0 之后，把 mul_left_cancel 放到 have 上并放入 ha 和 h，就得到 b = 0。",
+        "rw [← mul_zero a] at h, have h2 := mul_left_cancel ha h, exact h2"
+      ]
+    },
+    "field.9": {
+      "name": "有一个是 0，乘积就是 0",
+      "teaches": "“或者”假设用 cases 分开，每一支分别证明",
+      "hints": [
+        "假设 h 说“a 是 0 或者 b 是 0”。不知道是哪一个，所以两种情形都要证明。cases 会把假设分开，变成两个目标。",
+        "用 cases 分开 h：第一支里 h 是 a = 0，第二支里 h 是 b = 0。每一支都用 h 把目标里的字母换成 0，第一支用 zero_mul、第二支用 mul_zero 收尾就行。",
+        "cases h, rw [h], rw [zero_mul], rfl, rw [h], rw [mul_zero], rfl"
+      ]
+    },
+    "field.10": {
+      "name": "是 0 或者不是 0",
+      "teaches": "规则卡 eq_zero_or_ne：任何数不是 0 就是非 0。用 have 拿出来，再用 cases 分开",
+      "hints": [
+        "这次没有假设说 a 是不是 0。不过这个等式两种情形都成立。最后一张规则卡 eq_zero_or_ne 给出“a 是 0 或者 a 不是 0”。把它拿出来，分成两种情形。",
+        "把 eq_zero_or_ne 放到 have 上，在数格里放入 a，得到 h: a = 0 ∨ a ≠ 0。用 cases 分开。第一支里用 h 把所有 a 换成 0，再用 mul_zero 结束。第二支里把 mul_inv 用在 h 上，像第 1 关那样做就行。",
+        "have h := eq_zero_or_ne a, cases h, rw [h], rw [mul_zero], rfl, apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.11": {
+      "name": "选一边",
+      "teaches": "“或者”目标用 left 或 right 选要证明的一边",
+      "hints": [
+        "目标是“a 是 0 或者 b 是 0”。证明其中一个就够了。已知 a 不是 0，所以能证明的是哪一边已经确定。",
+        "用 right 选右边的 b = 0。把第 8 关的卡牌 eq_zero_of_mul_eq_zero 放到 have 上并放入 ha 和 h，就得到 b = 0。",
+        "right, have h2 := eq_zero_of_mul_eq_zero ha h, exact h2"
+      ]
+    },
+    "field.12": {
+      "name": "首领：乘积是 0",
+      "teaches": "在域里，乘积是 0，那么两个数里有一个是 0",
+      "hints": [
+        "两个数相乘得 0，其中一个就是 0。方程能用因式分解来解，原因就在这里。这次不知道 a 是不是 0。不知道，就分情形。",
+        "把 eq_zero_or_ne 放到 have 上并放入 a，得到 h2: a = 0 ∨ a ≠ 0，再用 cases 分开。第一支选 left，h2 就是目标。第二支选 right，像上一关那样把 h2 和 h 放进 eq_zero_of_mul_eq_zero 就行。",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, have h3 := eq_zero_of_mul_eq_zero h2 h, exact h3"
+      ]
+    },
+    "field.c1": {
+      "name": "挑战：两个非 0 的数的乘积",
+      "teaches": "非 0 的数相乘不是 0",
+      "hints": [
+        "两个不是 0 的数相乘，不是 0。这是把首领反过来读。目标里的 ≠ 可以用 intro 接收。",
+        "用 intro 接收 h: a * b = 0，把 eq_zero_of_mul_eq_zero 放到 have 上并放入 ha 和 h，得到 h2: b = 0。把 hb 用在 h2 上就是 False。",
+        "intro, have h2 := eq_zero_of_mul_eq_zero ha h, apply hb at h2, exact h2"
+      ]
+    },
+    "field.c2": {
+      "name": "挑战：平方后不变的数",
+      "teaches": "在域里，平方后不变的数只有 0 和 1",
+      "hints": [
+        "环的首领里见过每个数平方后都不变的环。在域里，这样的数只有 0 和 1 两个。a 不是 0 的时候，两边可以各擦掉一个 a。",
+        "用 eq_zero_or_ne 分成 a 是 0 和 a 不是 0 两种情形。是 0 就选 left。否则选 right，反向使用 mul_one，只把 h 里的第三个 a 换成 a * 1。h 变成 a * a = a * 1 之后，把 h2 和 h 放进 mul_left_cancel，得到 a = 1。",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, nth_rw 3 [← mul_one a] at h, have h3 := mul_left_cancel h2 h, exact h3"
+      ]
+    },
+    "field.c3": {
+      "name": "挑战：平方等于 1 的数",
+      "teaches": "在域里，平方等于 1 的数只有 1 和 -1。先因式分解，再用首领的卡牌分开",
+      "hints": [
+        "找出平方等于 1 的数。在学校里，把 a * a - 1 = 0 因式分解成 (a + 1) * (a - 1) = 0 来解。这里也一样。“展开与合并”第 7 关的卡牌负责因式分解，首领的卡牌负责把乘积分开。",
+        "把 add_mul_sub 放到 have 上并放入 a 和 1，得到 h2: (a + 1) * (a - 1) = a * a - 1 * 1。在 h2 里依次用 h、mul_one、sub_self，右边就变成 0。把 mul_eq_zero 用在 h2 上，再用 cases 分开。第一支 a + 1 = 0 里选 right，用 add_comm 翻成 1 + a = 0，再用环第 6 关的卡牌 eq_neg_of_add_eq_zero。第二支 a - 1 = 0 里选 left，用 eq_of_sub_eq_zero 就行。",
+        "have h2 := add_mul_sub a 1, rw [h] at h2, rw [mul_one] at h2, rw [sub_self] at h2, apply mul_eq_zero at h2, cases h2, right, rw [add_comm] at h2, apply eq_neg_of_add_eq_zero at h2, exact h2, left, apply eq_of_sub_eq_zero at h2, exact h2"
       ]
     },
     "and.1": {
@@ -7197,6 +7335,36 @@
     },
     "Rng.add_mul_sub": {
       "about": "和与差的乘积是平方差。"
+    },
+    "Rng.mul_inv": {
+      "about": "域的规则：不是 0 的数乘以它的倒数（⁻¹）得 1。放入假设 a ≠ 0，得到 a * a⁻¹ = 1。0 没有倒数，所以要接到“不是 0”的假设才能用。这是域都遵守的规则，所以不加证明直接接受。"
+    },
+    "Rng.inv_mul": {
+      "about": "非 0 的数的倒数乘在前面也得 1。放入假设 a ≠ 0，得到 a⁻¹ * a = 1。mul_inv 的搭档。"
+    },
+    "Rng.mul_left_cancel": {
+      "about": "乘积的橡皮：等式两边以同一个非 0 的数开头，就可以擦掉那个数。这张卡牌要两条假设（a ≠ 0 和 a * b = a * c），所以用 have 来用。"
+    },
+    "Rng.zero_ne_one": {
+      "about": "域的规则：0 和 1 是不同的数。假设是 0 = 1 的形状时，放进这张卡就能变成 False（假）。这是域都遵守的规则，所以不加证明直接接受。"
+    },
+    "Rng.ne_zero_of_mul_eq_one": {
+      "about": "有相乘得 1 的搭档的数不是 0。放入假设 a * b = 1，得到 a ≠ 0。"
+    },
+    "Rng.inv_ne_zero": {
+      "about": "非 0 的数的倒数也不是 0。放入假设 a ≠ 0，得到 a⁻¹ ≠ 0。用倒数的倒数之前先把它拿出来。"
+    },
+    "Rng.inv_inv": {
+      "about": "非 0 的数翻两次回到原处。放入假设 a ≠ 0，得到 a⁻¹⁻¹ = a。"
+    },
+    "Rng.eq_zero_of_mul_eq_zero": {
+      "about": "非 0 的数乘上某个数得 0，那么乘上去的数是 0。这张卡牌要两条假设（a ≠ 0 和 a * b = 0），所以用 have 来用。"
+    },
+    "Rng.eq_zero_or_ne": {
+      "about": "域的规则：任何数不是 0 就是非 0。把它放到 have 上，在数格里放入 a，就出现假设 a = 0 ∨ a ≠ 0。用 cases 分开这个假设，就可以分成 a 是 0 的时候和 a 不是 0 的时候来证明。不加证明直接接受。"
+    },
+    "Rng.mul_eq_zero": {
+      "about": "乘积是 0，那么两个数里有一个是 0。放入假设 a * b = 0，得到 a = 0 ∨ b = 0。再用 cases 分开这个假设来用。"
     },
     "constructor": {
       "about": "目标是“…并且…”（∧）的形状时，把它分成两个。左边和右边分别证明。“…当且仅当…”（↔）形状的目标分成两条箭头。"

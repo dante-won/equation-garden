@@ -22,6 +22,7 @@ public import Garden.World.Commute
 public import Garden.World.Plus
 public import Garden.World.Ring
 public import Garden.World.Expand
+public import Garden.World.Field
 public import Garden.World.And
 public import Garden.World.Or
 public import Garden.World.Not
@@ -66,7 +67,7 @@ def worlds : List WorldData :=
     List.cons World.canopy <| List.cons World.order <| List.cons World.parity <|
     List.cons World.suborder <| List.cons World.np1 <| List.cons World.group <| List.cons World.hom <|
     List.cons World.commute <| List.cons World.plus <| List.cons World.ring <|
-    List.cons World.expand <| List.cons World.and <|
+    List.cons World.expand <| List.cons World.field <| List.cons World.and <|
     List.cons World.or <| List.cons World.not <| List.cons World.set <| List.cons World.em <|
     List.cons World.fn <| List.cons World.prime <| List.cons World.factor <| List.cons World.vec <| List.cons World.linmap <|
     List.cons World.deriv <| List.cons World.wave <|

@@ -60,13 +60,12 @@ def baseConstants : List Name := [
   ``Grp.f, ``Grp.homModel, ``Garden.HomData, ``Garden.HomData.map,
   -- the ring of the algebra tree
   ``Rng.R, ``Rng.model, ``Rng.instAdd, ``Rng.instNeg, ``Rng.instSub, ``Rng.instMul,
-  ``Rng.instOfNatZero, ``Rng.instOfNatOne, ``Rng.sub, ``Neg.neg,
+  ``Rng.instOfNatZero, ``Rng.instOfNatOne, ``Rng.sub, ``Neg.neg, ``Rng.instInv,
   ``Garden.RingData, ``Garden.RingData.carrier, ``Garden.RingData.add, ``Garden.RingData.neg,
-  ``Garden.RingData.zero, ``Garden.RingData.mul, ``Garden.RingData.one,
+  ``Garden.RingData.zero, ``Garden.RingData.mul, ``Garden.RingData.one, ``Garden.RingData.inv,
   -- the vectors of the linear algebra tree and its two linear maps
   ``Rng.V, ``Rng.vecModel, ``Rng.instAddV, ``Rng.instNegV, ``Rng.instSubV, ``Rng.instOfNatZeroV, ``Rng.instHMulV,
-  ``Rng.D, ``Rng.X, ``Rng.sin, ``Rng.cos, ``Rng.exp, ``Garden.RingData.D, ``Garden.RingData.X,
-  ``Garden.RingData.sin, ``Garden.RingData.cos, ``Garden.RingData.exp,
+  ``Rng.D, ``Rng.X, ``Rng.sin, ``Rng.cos, ``Rng.exp,
   ``Rng.vsub, ``Rng.f, ``Rng.g, ``Garden.VecData, ``Garden.VecData.carrier, ``Garden.VecData.add,
   ``Garden.VecData.neg, ``Garden.VecData.zero, ``Garden.VecData.smul, ``Garden.VecData.f, ``Garden.VecData.g,
   -- the probability tree: events, their probabilities, and the expected value

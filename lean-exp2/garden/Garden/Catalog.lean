@@ -833,7 +833,17 @@ def cardPages : List (String × CardPage) := [
   ("Rng.cov_comm", { about := "공분산은 순서를 바꿔도 같습니다.",
                                         before := "Cov X Y = Z", tactic := "rw [cov_comm]", after := "Cov Y X = Z", binders := "(X Y Z : R)", vars := ["X", "Y", "Z"] }),
   ("Rng.cov_center", { about := "공분산은 각자 평균에서 벗어난 값을 곱한 것의 기댓값입니다.",
-                                        before := "Cov X Y = Z", tactic := "rw [cov_center]", after := "E ((X - E X) * (Y - E Y)) = Z", binders := "(X Y Z : R)", vars := ["X", "Y", "Z"] })]
+                                        before := "Cov X Y = Z", tactic := "rw [cov_center]", after := "E ((X - E X) * (Y - E Y)) = Z", binders := "(X Y Z : R)", vars := ["X", "Y", "Z"] }),
+  ("Rng.mul_inv", { about := "체의 규칙: 0이 아닌 수에 그 역수(⁻¹)를 곱하면 1입니다. 가정 a ≠ 0을 넣으면 a * a⁻¹ = 1이 나옵니다. 0에는 역수가 없어서, 0이 아니라는 가정을 받아야 쓸 수 있습니다. 체라면 지키는 규칙이라 증명하지 않고 받아들입니다.", hyp := "a ≠ 0", before := "a * a⁻¹ * b = b", tactic := "apply mul_inv at h", after := "a * a⁻¹ * b = b", hypAfter := "a * a⁻¹ = 1" }),
+  ("Rng.inv_mul", { about := "0이 아닌 수의 역수를 앞에 곱해도 1입니다. 가정 a ≠ 0을 넣으면 a⁻¹ * a = 1이 나옵니다. mul_inv의 짝입니다.", hyp := "a ≠ 0", before := "a⁻¹ * a * b = b", tactic := "apply inv_mul at h", after := "a⁻¹ * a * b = b", hypAfter := "a⁻¹ * a = 1" }),
+  ("Rng.mul_left_cancel", { about := "곱의 지우개: 양변이 0이 아닌 같은 수로 시작하면 그 수를 지울 수 있습니다. 가정 둘(a ≠ 0과 a * b = a * c)을 받는 카드라서 have로 씁니다.", hyp := "a ≠ 0", hyp2 := "a * b = a * c", before := "b = c", tactic := "have h3 := mul_left_cancel h h2", after := "b = c", hypAfter := "b = c", hypAfterName := "h3" }),
+  ("Rng.zero_ne_one", { about := "체의 규칙: 0과 1은 다른 수입니다. 가정이 0 = 1 모양이면 이 카드에 넣어 False(거짓)로 바꿀 수 있습니다. 체라면 지키는 규칙이라 증명하지 않고 받아들입니다.", hyp := "(0 : R) = 1", before := "a = b", tactic := "apply zero_ne_one at h", after := "a = b", hypAfter := "False" }),
+  ("Rng.ne_zero_of_mul_eq_one", { about := "곱해서 1이 되는 짝이 있는 수는 0이 아닙니다. 가정 a * b = 1을 넣으면 a ≠ 0이 나옵니다.", hyp := "a * b = 1", before := "a ≠ 0", tactic := "apply ne_zero_of_mul_eq_one at h", after := "a ≠ 0", hypAfter := "a ≠ 0" }),
+  ("Rng.inv_ne_zero", { about := "0이 아닌 수의 역수도 0이 아닙니다. 가정 a ≠ 0을 넣으면 a⁻¹ ≠ 0이 나옵니다. 역수의 역수를 쓰기 전에 꺼내 둡니다.", hyp := "a ≠ 0", before := "a⁻¹ ≠ 0", tactic := "apply inv_ne_zero at h", after := "a⁻¹ ≠ 0", hypAfter := "a⁻¹ ≠ 0" }),
+  ("Rng.inv_inv", { about := "0이 아닌 수는 두 번 뒤집으면 제자리입니다. 가정 a ≠ 0을 넣으면 a⁻¹⁻¹ = a가 나옵니다.", hyp := "a ≠ 0", before := "a⁻¹⁻¹ * b = c", tactic := "apply inv_inv at h", after := "a⁻¹⁻¹ * b = c", hypAfter := "a⁻¹⁻¹ = a" }),
+  ("Rng.eq_zero_of_mul_eq_zero", { about := "0이 아닌 수에 곱해서 0이 됐다면 곱한 수가 0입니다. 가정 둘(a ≠ 0과 a * b = 0)을 받는 카드라서 have로 씁니다.", hyp := "a ≠ 0", hyp2 := "a * b = 0", before := "b = 0", tactic := "have h3 := eq_zero_of_mul_eq_zero h h2", after := "b = 0", hypAfter := "b = 0", hypAfterName := "h3" }),
+  ("Rng.eq_zero_or_ne", { about := "체의 규칙: 어떤 수든 0이거나 0이 아니거나 둘 중 하나입니다. have에 올리고 수 칸에 a를 넣으면 가정 a = 0 ∨ a ≠ 0이 생깁니다. 그 가정을 cases로 가르면 a가 0일 때와 아닐 때로 나눠 증명할 수 있습니다. 증명하지 않고 받아들입니다.", before := "a * b = c", tactic := "have h := eq_zero_or_ne a", after := "a * b = c", hypAfter := "a = 0 ∨ a ≠ 0" }),
+  ("Rng.mul_eq_zero", { about := "곱이 0이면 둘 중 하나는 0입니다. 가정 a * b = 0을 넣으면 a = 0 ∨ b = 0이 나옵니다. 그 가정을 cases로 갈라 쓰면 됩니다.", hyp := "a * b = 0", before := "c = d", tactic := "apply mul_eq_zero at h", after := "c = d", hypAfter := "a = 0 ∨ b = 0" })]
 
 private def page? (id : String) : Option CardPage :=
   (cardPages.find? (·.1 == id)).map (·.2)
@@ -841,7 +851,7 @@ private def page? (id : String) : Option CardPage :=
 /-- A hypothesis of a page as the screen shows it: a numeral that had to be written with its
 type (`(2 : MyNat) ∣ 1`, where no letter says which numbers these are) loses the annotation. -/
 private def shownHyp (hyp : String) : String :=
-  ["0", "1", "2", "3", "4", "5"].foldl (fun s n => (s.replace s!"({n} : MyNat)" n).replace s!"({n} : G)" n) hyp
+  ["0", "1", "2", "3", "4", "5"].foldl (fun s n => ((s.replace s!"({n} : MyNat)" n).replace s!"({n} : G)" n).replace s!"({n} : R)" n) hyp
 
 /-- The page fields of a card in `worlds.json`. `before` is the goal as Lean prints it. -/
 private def pageFields (p : CardPage) (before : String) : List (String × Json) :=

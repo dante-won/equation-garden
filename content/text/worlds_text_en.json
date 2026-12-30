@@ -83,6 +83,9 @@
     "expand": {
       "name": "Expand and Factor"
     },
+    "field": {
+      "name": "Fields"
+    },
     "and": {
       "name": "And"
     },
@@ -2903,6 +2906,141 @@
         "This time the difference is in front and the sum is at the back. The card from level 7 only takes the shape with the sum in front. Recall that you can swap the order of a product. And at the end there's a 'minus 0' to deal with.",
         "Flip into (a + b) * (a - b) with mul_comm (pick a - b and a + b), then turn it into a * a - b * b with add_mul_sub. Turn b * b into 0 with hypothesis h and you have a * a - 0. Unfold with sub_def and erase with neg_zero and add_zero.",
         "rw [mul_comm (a - b) (a + b)], rw [add_mul_sub], rw [h], rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
+      ]
+    },
+    "field.1": {
+      "name": "Reciprocals of nonzero numbers",
+      "teaches": "The reciprocal a⁻¹ and the rule card mul_inv: used on a hypothesis a ≠ 0 it gives a * a⁻¹ = 1",
+      "hints": [
+        "These numbers now have reciprocals (⁻¹). A reciprocal is the partner that multiplies to 1. But 0 has no such partner, so the rule card mul_inv gives its equation only when it takes a hypothesis saying 'a is not 0'. Hypothesis h is exactly that.",
+        "Put mul_inv on apply and use it on h, and h becomes a * a⁻¹ = 1. Turn the a * a⁻¹ in the goal into 1 with that h, then erase the 1 with one_mul.",
+        "apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.2": {
+      "name": "1 from the front as well",
+      "teaches": "A reciprocal multiplied in front gives 1 too. First flip the goal into the shape the card gives",
+      "hints": [
+        "The product is 1 with the reciprocal in front as well. The order of a product can be swapped for these numbers, so flipping the goal gives the shape mul_inv produces.",
+        "Flip the goal into a * a⁻¹ = 1 with mul_comm. Use mul_inv on h and h becomes that very equation. Hand it in as it is.",
+        "rw [mul_comm], apply mul_inv at h, exact h"
+      ]
+    },
+    "field.3": {
+      "name": "Practice: Multiply and undo",
+      "teaches": "For a nonzero number, multiplying can be undone with the reciprocal",
+      "hints": [
+        "Multiply by a, then by the reciprocal of a, and you are back where you started. That is what division does. Move the parentheses so that the reciprocal meets a.",
+        "Use inv_mul, the card from the previous level, on h and h becomes a⁻¹ * a = 1. Use mul_assoc backwards to group it as a⁻¹ * a * b, turn that into 1 with h, and erase the 1 with one_mul.",
+        "apply inv_mul at h, rw [← mul_assoc], rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.4": {
+      "name": "Nonzero numbers can be erased",
+      "teaches": "Eraser for products: a number multiplied on both sides can be erased if it is not 0",
+      "hints": [
+        "Both sides are multiplied by the same number a. If a is not 0, it can be erased. If it is 0, it cannot (0 * 1 = 0 * 2, yet 1 and 2 differ). Write b as 1 * b and turn that 1 into a⁻¹ * a, and there is a place for hypothesis h.",
+        "Use inv_mul on ha and ha becomes a⁻¹ * a = 1. Use one_mul backwards to turn the b in the goal into 1 * b (put b into the number slot), then use ha backwards to turn the 1 into a⁻¹ * a. Move the parentheses to the back to get a⁻¹ * (a * b), and h turns a * b into a * c. Move the parentheses back and erase with ha and one_mul, and c is left.",
+        "apply inv_mul at ha, rw [← one_mul b], rw [← ha], rw [mul_assoc], rw [h], rw [← mul_assoc], rw [ha], rw [one_mul], rfl"
+      ]
+    },
+    "field.5": {
+      "name": "0 and 1 are different",
+      "teaches": "Rule card zero_ne_one. A ≠ in the goal is taken in with intro, and 0 = 1 is a contradiction",
+      "hints": [
+        "One more rule card. In a field, 0 and 1 are different numbers (zero_ne_one). With it you can show that a number with a reciprocal is not 0. A ≠ in the goal is an arrow. Suppose a is 0 and derive a contradiction.",
+        "Take in h2: a = 0 with intro and the goal is False. Turn the a in h into 0 with h2 and reduce with zero_mul, and h reads 0 = 1. Use zero_ne_one on h and it becomes False.",
+        "intro, rw [h2] at h, rw [zero_mul] at h, apply zero_ne_one at h, exact h"
+      ]
+    },
+    "field.6": {
+      "name": "A reciprocal is not 0",
+      "teaches": "The reciprocal of a nonzero number is not 0 either. Change the hypothesis twice with cards",
+      "hints": [
+        "If a is not 0, its reciprocal is not 0 either, because the reciprocal has a partner (a) that multiplies with it to give 1. The card from the previous level says just that.",
+        "Use inv_mul on h and h becomes a⁻¹ * a = 1. Use ne_zero_of_mul_eq_one on it and h becomes a⁻¹ ≠ 0.",
+        "apply inv_mul at h, apply ne_zero_of_mul_eq_one at h, exact h"
+      ]
+    },
+    "field.7": {
+      "name": "The reciprocal of a reciprocal",
+      "teaches": "Flipping a nonzero number twice gives it back. Both a⁻¹⁻¹ and a are reciprocals of a⁻¹, and a reciprocal is unique",
+      "hints": [
+        "The reciprocal of the reciprocal is the original number. There are two numbers that multiply with a⁻¹ to give 1: one is a⁻¹⁻¹ and the other is a. Level 4 of Expand and Factor showed that a reciprocal is unique. Hypothesis h is needed twice, so take it out once with have. A hypothesis put into have stays on the board.",
+        "Put inv_mul on have with h and you get h2: a⁻¹ * a = 1, and h stays. Use inv_ne_zero on the h that is left and it becomes a⁻¹ ≠ 0, then use mul_inv on it and it becomes a⁻¹ * a⁻¹⁻¹ = 1. Put inv_unique on have with h and then h2, and a⁻¹⁻¹ = a comes out.",
+        "have h2 := inv_mul h, apply inv_ne_zero at h, apply mul_inv at h, have h3 := inv_unique h h2, exact h3"
+      ]
+    },
+    "field.8": {
+      "name": "If a nonzero number times b is 0",
+      "teaches": "Writing 0 as a * 0 gives the shape the eraser takes",
+      "hints": [
+        "A nonzero a times b gave 0. Then b is 0. The eraser from level 4, mul_left_cancel, needs both sides to start with a. Write the 0 in the hypothesis as a product with a.",
+        "Use mul_zero backwards to turn the 0 in h into a * 0 (put a into the number slot). Once h reads a * b = a * 0, put mul_left_cancel on have with ha and h to get b = 0.",
+        "rw [← mul_zero a] at h, have h2 := mul_left_cancel ha h, exact h2"
+      ]
+    },
+    "field.9": {
+      "name": "If one is 0, so is the product",
+      "teaches": "An 'or' hypothesis is split with cases, and each branch is proved separately",
+      "hints": [
+        "Hypothesis h says 'a is 0 or b is 0'. Which of the two holds is not known, so both cases must be proved. cases splits the hypothesis and makes two goals.",
+        "Split h with cases: in the first branch h is a = 0, in the second h is b = 0. In each branch turn the letter in the goal into 0 with h, then finish the first branch with zero_mul and the second with mul_zero.",
+        "cases h, rw [h], rw [zero_mul], rfl, rw [h], rw [mul_zero], rfl"
+      ]
+    },
+    "field.10": {
+      "name": "Zero or not zero",
+      "teaches": "Rule card eq_zero_or_ne: every number is 0 or is not 0. Take it out with have and split it with cases",
+      "hints": [
+        "This time no hypothesis says whether a is 0. The equation holds either way. The last rule card, eq_zero_or_ne, gives 'a is 0 or a is not 0'. Take it out and split into the two cases.",
+        "Put eq_zero_or_ne on have and put a into the number slot, and you get h: a = 0 ∨ a ≠ 0. Split it with cases. In the first branch turn every a into 0 with h and finish with mul_zero. In the second branch use mul_inv on h and solve it as in level 1.",
+        "have h := eq_zero_or_ne a, cases h, rw [h], rw [mul_zero], rfl, apply mul_inv at h, rw [h], rw [one_mul], rfl"
+      ]
+    },
+    "field.11": {
+      "name": "Pick a side",
+      "teaches": "For an 'or' goal, choose the side to prove with left or right",
+      "hints": [
+        "The goal says 'a is 0 or b is 0'. Proving one of the two is enough. a is not 0, so the side that can be proved is determined.",
+        "Choose the right side b = 0 with right. Put eq_zero_of_mul_eq_zero, the card from level 8, on have with ha and h, and b = 0 comes out.",
+        "right, have h2 := eq_zero_of_mul_eq_zero ha h, exact h2"
+      ]
+    },
+    "field.12": {
+      "name": "Boss: If a product is 0",
+      "teaches": "In a field, if a product is 0 then one of the two factors is 0",
+      "hints": [
+        "If two numbers multiply to 0, one of them is 0. This is why equations can be solved by factoring. This time it is not known whether a is 0. When it is not known, split into cases.",
+        "Put eq_zero_or_ne on have with a to get h2: a = 0 ∨ a ≠ 0 and split it with cases. In the first branch choose left and h2 is the goal itself. In the second branch choose right and, as in the previous level, put eq_zero_of_mul_eq_zero on have with h2 and h.",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, have h3 := eq_zero_of_mul_eq_zero h2 h, exact h3"
+      ]
+    },
+    "field.c1": {
+      "name": "Challenge: A product of two nonzero numbers",
+      "teaches": "Nonzero numbers multiply to a nonzero number",
+      "hints": [
+        "The product of two nonzero numbers is not 0. It is the boss read the other way around. A ≠ in the goal can be taken in with intro.",
+        "Take in h: a * b = 0 with intro, then put eq_zero_of_mul_eq_zero on have with ha and h to get h2: b = 0. Use hb on h2 and it becomes False.",
+        "intro, have h2 := eq_zero_of_mul_eq_zero ha h, apply hb at h2, exact h2"
+      ]
+    },
+    "field.c2": {
+      "name": "Challenge: Numbers equal to their square",
+      "teaches": "In a field, the only numbers equal to their own square are 0 and 1",
+      "hints": [
+        "The boss of Rings was about a ring where every number equals its square. In a field only 0 and 1 are like that. When a is not 0, one a can be erased from both sides.",
+        "Split into the cases a is 0 and a is not 0 with eq_zero_or_ne. If it is 0, choose left. Otherwise choose right, and use mul_one backwards to turn only the third a in h into a * 1. Once h reads a * a = a * 1, put mul_left_cancel on have with h2 and h to get a = 1.",
+        "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, nth_rw 3 [← mul_one a] at h, have h3 := mul_left_cancel h2 h, exact h3"
+      ]
+    },
+    "field.c3": {
+      "name": "Challenge: Numbers whose square is 1",
+      "teaches": "In a field, the only numbers whose square is 1 are 1 and -1. Factor, then split with the boss's card",
+      "hints": [
+        "Find the numbers whose square is 1. At school, a * a - 1 = 0 was factored into (a + 1) * (a - 1) = 0. It is the same here. The card from level 7 of Expand and Factor does the factoring, and the boss's card splits the product.",
+        "Put add_mul_sub on have with a and 1 and you get h2: (a + 1) * (a - 1) = a * a - 1 * 1. Use h, mul_one and sub_self on h2 in turn and its right side becomes 0. Use mul_eq_zero on h2 and split it with cases. In the first branch, a + 1 = 0, choose right, flip it into 1 + a = 0 with add_comm, then use eq_neg_of_add_eq_zero, the card from level 6 of Rings. In the second branch, a - 1 = 0, choose left and use eq_of_sub_eq_zero.",
+        "have h2 := add_mul_sub a 1, rw [h] at h2, rw [mul_one] at h2, rw [sub_self] at h2, apply mul_eq_zero at h2, cases h2, right, rw [add_comm] at h2, apply eq_neg_of_add_eq_zero at h2, exact h2, left, apply eq_of_sub_eq_zero at h2, exact h2"
       ]
     },
     "and.1": {
@@ -7197,6 +7335,36 @@
     },
     "Rng.add_mul_sub": {
       "about": "Sum times difference is the difference of squares."
+    },
+    "Rng.mul_inv": {
+      "about": "Rule of fields: a nonzero number times its reciprocal (⁻¹) is 1. Feed it the hypothesis a ≠ 0 and you get a * a⁻¹ = 1. 0 has no reciprocal, so the card needs the hypothesis that the number is not 0. Every field obeys this rule, so we accept it without proof."
+    },
+    "Rng.inv_mul": {
+      "about": "The reciprocal of a nonzero number multiplied in front gives 1 as well. Feed it the hypothesis a ≠ 0 and you get a⁻¹ * a = 1. The partner of mul_inv."
+    },
+    "Rng.mul_left_cancel": {
+      "about": "Eraser for products: if both sides start with the same nonzero number, you can erase it. This card takes two hypotheses (a ≠ 0 and a * b = a * c), so use it with have."
+    },
+    "Rng.zero_ne_one": {
+      "about": "Rule of fields: 0 and 1 are different numbers. If a hypothesis has the shape 0 = 1, feed it into this card to turn it into False. Every field obeys this rule, so we accept it without proof."
+    },
+    "Rng.ne_zero_of_mul_eq_one": {
+      "about": "A number with a partner that multiplies to 1 is not 0. Feed it the hypothesis a * b = 1 and you get a ≠ 0."
+    },
+    "Rng.inv_ne_zero": {
+      "about": "The reciprocal of a nonzero number is not 0 either. Feed it the hypothesis a ≠ 0 and you get a⁻¹ ≠ 0. Take it out before working with the reciprocal of a reciprocal."
+    },
+    "Rng.inv_inv": {
+      "about": "Flipping a nonzero number twice gives it back. Feed it the hypothesis a ≠ 0 and you get a⁻¹⁻¹ = a."
+    },
+    "Rng.eq_zero_of_mul_eq_zero": {
+      "about": "If a nonzero number times another number is 0, the other number is 0. This card takes two hypotheses (a ≠ 0 and a * b = 0), so use it with have."
+    },
+    "Rng.eq_zero_or_ne": {
+      "about": "Rule of fields: every number is either 0 or not 0. Put it on have and put a into the number slot, and the hypothesis a = 0 ∨ a ≠ 0 appears. Split that hypothesis with cases and you can prove the case a is 0 and the case a is not 0 separately. We accept it without proof."
+    },
+    "Rng.mul_eq_zero": {
+      "about": "If a product is 0, one of the two factors is 0. Feed it the hypothesis a * b = 0 and you get a = 0 ∨ b = 0. Split that hypothesis with cases."
     },
     "constructor": {
       "about": "When the goal has the shape '… and …' (∧), splits it in two. Prove the left and the right separately. A goal of the shape '… exactly when …' (↔) splits into two arrows."
