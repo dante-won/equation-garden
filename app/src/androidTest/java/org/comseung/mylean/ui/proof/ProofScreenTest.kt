@@ -760,6 +760,41 @@ class ProofScreenTest {
     }
 
     /**
+     * 목표가 갈라지면 남은 목표의 탭을 눌러 그 목표를 보기만 할 수 있다. 지금 목표의 탭을 누르거나 수를 두면 돌아온다.
+     * 수는 보고 있던 목표가 아니라 지금 목표에 놓인다.
+     */
+    @Test
+    fun tappingAGoalTabShowsThatGoal() {
+        show("and.3") // hp : P, hq : Q ⊢ P ∧ Q
+        fun run(line: String) {
+            rule.openInput()
+            rule.onNodeWithTag(ProofTags.INPUT).performTextInput(line)
+            rule.onNodeWithTag(ProofTags.RUN).performClick()
+            rule.waitForIdle()
+        }
+        run("constructor")
+        rule.waitUntil(5_000) { state.value.goals.size == 2 }
+        val (first, second) = state.value.goals.map { it.target }
+        rule.onNodeWithTag(ProofTags.GOAL).assertTextContains(first, substring = true)
+        rule.onNodeWithTag(ProofTags.GOAL_VIEWING).assertDoesNotExist()
+
+        rule.onNodeWithTag(ProofTags.goalTab(2)).performScrollTo().performClick()
+        rule.onNodeWithTag(ProofTags.GOAL).assertTextContains(second, substring = true)
+        rule.onNodeWithTag(ProofTags.GOAL_VIEWING).assertExists()
+        rule.onNodeWithTag(ProofTags.goalTab(1)).performScrollTo().performClick()
+        rule.onNodeWithTag(ProofTags.GOAL).assertTextContains(first, substring = true)
+        rule.onNodeWithTag(ProofTags.GOAL_VIEWING).assertDoesNotExist()
+
+        rule.onNodeWithTag(ProofTags.goalTab(2)).performScrollTo().performClick()
+        rule.onNodeWithTag(ProofTags.GOAL_VIEWING).assertExists()
+        run("exact hp")
+        rule.waitUntil(5_000) { state.value.goals.size == 1 }
+        assertEquals(second, state.value.goals.single().target)
+        rule.onNodeWithTag(ProofTags.GOAL).assertTextContains(second, substring = true)
+        rule.onNodeWithTag(ProofTags.GOAL_VIEWING).assertDoesNotExist()
+    }
+
+    /**
      * 택틱 줄은 단추가 많으면 가로로 밀린다. 어느 판이든, 그 판에서 처음 생긴 단추는 판을 열었을 때 화면 안에 다 보인다
      * (함의 숲 5번의 `apply` 와 값 제시 시험장 1번의 `use` 가 줄 끝이라 화면 밖에 있었다).
      */

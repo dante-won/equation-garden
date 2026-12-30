@@ -310,6 +310,7 @@
     <string name="goal_false">False</string>
     <string name="goal_tab">Objetivo %1$d</string>
     <string name="goal_tab_closed">Objetivo %1$d ✓</string>
+    <string name="goal_viewing">Só para olhar. Sua jogada vai para o objetivo %1$d.</string>
     <!-- Tray -->
     <string name="tray_raw">Digitado</string>
     <string name="tray_drop_card">Toque em uma carta para adicioná-la</string>
