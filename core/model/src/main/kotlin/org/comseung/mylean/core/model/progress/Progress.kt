@@ -159,11 +159,12 @@ class Progress private constructor(
      */
     fun handFor(stage: Stage): List<OwnedCard> {
         // 손패는 나무 안에서만 쌓인다: 다른 나무에서 얻은 카드는 이 판의 수에 대한 것이 아니다.
-        val tree = worlds.treeOf(stage)
+        // 손패를 함께 쓰는 나무(자연수와 소수)는 한 나무로 친다.
+        val tree = worlds.handOf(stage)
         // 한 나무에 수의 종류가 둘일 수 있다(대수 나무의 군 `G` 와 환 `R`). 판에는 제 수에 대한 카드만 든다.
         val kind = namespaceOf(stage.theorem)
         var earned = cards.filter { owned ->
-            owned.card.playable && owned.source != null && worlds.treeOf(owned.group) == tree &&
+            owned.card.playable && owned.source != null && treeOf(owned) == tree &&
                 namespaceOf(owned.card.id) == kind && owned.card.id != stage.theorem
         }
         if (unlockAll) {
@@ -184,7 +185,7 @@ class Progress private constructor(
      * 판을 검사하는 기준은 그대로 `stage.tactics` 이고, 기록에 적는 스테이지별 버전도 그것으로 만든다.
      */
     fun tacticsFor(stage: Stage): List<String> {
-        val nat = worlds.treeOf(stage) == Tree.NAT
+        val nat = worlds.handOf(stage) == Tree.NAT
         return (stage.tactics + tactics.filter { nat || it != NAT_ONLY_TACTIC }).distinct()
     }
 
@@ -204,8 +205,8 @@ class Progress private constructor(
                 else owned.ns == ns
         }
 
-    /** [card] 가 속한 나무. 택틱 카드와 내 정리는 자연수 나무로 친다. */
-    fun treeOf(card: OwnedCard): TreeId = worlds.treeOf(card.group)
+    /** [card] 의 손패가 쌓이는 나무([Worlds.handOf]). 택틱 카드와 내 정리는 자연수 나무로 친다. */
+    fun treeOf(card: OwnedCard): TreeId = worlds.handOf(worlds.treeOf(card.group))
 
     companion object {
         const val CUSTOM_GROUP = "custom"

@@ -456,6 +456,10 @@ private val limbs = listOf(
     limb("field", dashed = true) { moveTo(236f, 180f); cubicTo(232f, 146f, 200f, 114f, 160f, 96f) },
     // 논리 나무: 집합은 또는 옆에서 오른쪽으로 자란다(함의 숲, 자리바꿈과 같은 길).
     limb("set") { moveTo(176f, 340f); cubicTo(210f, 330f, 240f, 318f, 262f, 300f) },
+    // 함수는 집합에서 위로 자란다(소거와 같은 길).
+    limb("fn") { moveTo(268f, 296f); cubicTo(282f, 268f, 290f, 240f, 290f, 206f) },
+    // 확률 나무: 기댓값은 확률의 덧셈 옆에서 오른쪽으로 자란다(함의 숲, 자리바꿈, 집합과 같은 길).
+    limb("expect") { moveTo(176f, 340f); cubicTo(210f, 330f, 240f, 318f, 262f, 300f) },
 )
 
 /** 잠긴 월드로 가는 가지의 옅기. */

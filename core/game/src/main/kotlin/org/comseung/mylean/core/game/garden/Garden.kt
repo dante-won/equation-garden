@@ -422,6 +422,10 @@ object TreeLayout {
         Tree.NAT -> PLANNED
         ALGEBRA -> ALGEBRA_PLANNED
         LOGIC -> LOGIC_PLANNED
+        PRIME -> PRIME_PLANNED
+        LINEAR -> LINEAR_PLANNED
+        CALCULUS -> CALCULUS_PLANNED
+        PROB -> PROB_PLANNED
         else -> emptyList()
     }
 
@@ -452,7 +456,7 @@ object TreeLayout {
 
     /**
      * 논리 나무(docs/AND-DESIGN.md). 줄기를 따라 그리고, 또는, 아니다가 오르고 맨 위가 "참 아니면 거짓"이다.
-     * 집합은 또는에서 오른쪽으로 난 가지이고 아직 콘텐츠가 없다.
+     * 집합은 또는에서 오른쪽으로 난 가지이고, 함수는 그 가지에서 위로 자란다.
      */
     val LOGIC_PLANNED: List<Slot> get() = listOf(
         Slot("and", GameText["world.and"], 170f, 452f, emptyList()),
@@ -460,6 +464,53 @@ object TreeLayout {
         Slot("not", GameText["world.not"], 140f, 238f, listOf("or")),
         Slot("set", GameText["world.set"], 262f, 300f, listOf("or")),
         Slot("em", GameText["world.em"], 160f, 96f, listOf("not")),
+        // 함수는 집합에서 위로 자란다(자연수 나무의 소거 자리).
+        Slot("fn", GameText["world.fn"], 290f, 206f, listOf("set")),
+    )
+
+    const val PRIME: TreeId = "prime"
+
+    /**
+     * 소수 나무. 줄기를 따라 아래에서 위로 건다: 약수와 소수, 그 위에 소인수와 계승.
+     * 첫 월드는 자연수 나무의 보스 셋(우듬지, 순서, 짝과 홀)이 연다.
+     */
+    val PRIME_PLANNED: List<Slot> get() = listOf(
+        Slot("prime", GameText["world.prime"], 170f, 452f, emptyList()),
+        Slot("factor", GameText["world.factor"], 170f, 352f, listOf("prime")),
+    )
+
+    const val LINEAR: TreeId = "linear"
+
+    /**
+     * 선형대수 나무. 줄기를 따라 아래에서 위로 건다: 벡터, 그 위에 선형사상.
+     * 첫 월드는 대수 나무의 "펴고 묶기" 보스가 연다.
+     */
+    val LINEAR_PLANNED: List<Slot> get() = listOf(
+        Slot("vec", GameText["world.vec"], 170f, 452f, emptyList()),
+        Slot("linmap", GameText["world.linmap"], 170f, 352f, listOf("vec")),
+    )
+
+    const val CALCULUS: TreeId = "calculus"
+
+    /**
+     * 미적분 나무. 줄기를 따라 아래에서 위로 건다: 미분, 그 위에 지수와 삼각함수.
+     * 첫 월드는 대수 나무의 "펴고 묶기" 보스가 연다.
+     */
+    val CALCULUS_PLANNED: List<Slot> get() = listOf(
+        Slot("deriv", GameText["world.deriv"], 170f, 452f, emptyList()),
+        Slot("wave", GameText["world.wave"], 170f, 352f, listOf("deriv")),
+    )
+
+    const val PROB: TreeId = "prob"
+
+    /**
+     * 확률 나무. 사건과 확률이 맨 아래이고, 그 보스가 둘을 연다: 줄기 위의 조건부 확률과 옆 가지의 기댓값.
+     * 첫 월드는 대수 나무의 "펴고 묶기" 보스가 연다.
+     */
+    val PROB_PLANNED: List<Slot> get() = listOf(
+        Slot("chance", GameText["world.chance"], 170f, 452f, emptyList()),
+        Slot("cond", GameText["world.cond"], 170f, 352f, listOf("chance")),
+        Slot("expect", GameText["world.expect"], 262f, 400f, listOf("chance")),
     )
 
     val PLANNED: List<Slot> get() = listOf(

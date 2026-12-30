@@ -281,6 +281,8 @@
     <string name="goal_ring_element">elemento del anillo</string>
     <string name="goal_proposition">proposición</string>
     <string name="goal_set_element">elemento</string>
+    <string name="goal_vector">vector</string>
+    <string name="goal_event">suceso</string>
     <string name="goal_set">conjunto</string>
     <string name="goal_false">Falso (False)</string>
     <string name="goal_tab">Objetivo %1$d</string>

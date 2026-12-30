@@ -84,7 +84,7 @@ object ExprText {
     }
 
     /** 수 앞에 적는 함수 이름과 그 뒤의 빈칸. */
-    private val FUNCTIONS = listOf("succ ", "f ")
+    private val FUNCTIONS = listOf("succ ", "fact ", "f ", "g ", "D ", "P ", "Pc ", "E ", "Var ", "Cov ")
 
     /** 곱셈 기호 양옆. 예쁜 표기의 가운뎃점(`succ a · b`)도 곱셈 기호다. */
     fun keepProductsTogether(expr: String): String {

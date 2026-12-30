@@ -1,0 +1,33 @@
+{"constants":0,"event":"ready","lean":"4.33.0","us":0}
+{"cmd":"start","contentVersion":"<contentVersion>","customTheorems":[],"id":0}
+{"contentVersion":"<contentVersion>","failedTheorems":[],"id":0,"lean":"4.33.0","ok":true,"protocol":1,"us":0}
+{"cards":["Rng.add_comm","Rng.add_zero","Rng.zero_add","Rng.add_neg","Rng.neg_add","Rng.add_assoc","Rng.add_neg_cancel_right","Rng.neg_add_cancel_left","Rng.add_left_cancel","Rng.add_right_cancel","Rng.neg_unique","Rng.neg_neg","Rng.neg_zero","Rng.neg_inj","Rng.neg_add_distrib","Rng.sub_def","Rng.sub_self","Rng.sub_add_cancel","Rng.add_sub_cancel","Rng.eq_of_sub_eq_zero","Rng.neg_sub","Rng.sub_add_sub","Rng.add_mul","Rng.one_mul","Rng.mul_add","Rng.mul_one","Rng.eq_zero_of_add_self","Rng.mul_zero","Rng.zero_mul","Rng.eq_neg_of_add_eq_zero","Rng.mul_neg","Rng.neg_mul","Rng.neg_mul_neg","Rng.mul_sub","Rng.sub_mul","Rng.mul_comm","Rng.mul_assoc","Rng.mul_left_comm","Rng.mul_mul_self","Rng.inv_unique","Rng.add_mul_sub","Rng.mul_inv","Rng.inv_mul","Rng.mul_left_cancel","Rng.zero_ne_one","Rng.ne_zero_of_mul_eq_one","Rng.inv_ne_zero","Rng.inv_inv","Rng.eq_zero_of_mul_eq_zero","Rng.eq_zero_or_ne","Rng.mul_eq_zero","Rng.vadd_comm","Rng.vadd_zero","Rng.zero_vadd","Rng.vadd_assoc","Rng.vadd_neg","Rng.vsub_def","Rng.vsub_self","Rng.add_smul","Rng.one_smul","Rng.two_smul","Rng.eq_zero_of_vadd_self","Rng.zero_smul","Rng.smul_add","Rng.smul_zero","Rng.eq_vneg_of_vadd_eq_zero","Rng.neg_smul","Rng.neg_one_smul","Rng.smul_neg","Rng.mul_smul","Rng.smul_comm","Rng.smul_sub","Rng.sub_smul","Rng.eq_of_vsub_eq_zero","Rng.f_add"],"cmd":"openLevel","id":1,"tactics":["rfl","rw","nth_rw","exact","at","intro","apply","contradiction","cases","set","have","use","cases_or","left","right"],"theorem":"Rng.f_zero","tidy":[]}
+{"done":false,"goals":[{"case":"","chips":{"nums":["0","1"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"-"},{"kind":"infix","text":"*"}],"vars":[]},"hyps":[],"set":[{"count":1,"hyp":"hc","line":"set c := f 0","name":"c","str":"f 0","top":false}],"target":"f 0 = 0","tree":{"args":[{"args":[{"lit":"0","path":[0,0],"str":"0"}],"op":"f","path":[0],"str":"f 0"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"f 0 = 0"}}],"id":1,"ok":true,"stateId":0,"us":0}
+{"cmd":"runTactic","id":2,"stateId":0,"tactic":"rw ["}
+{"error":{"kind":"parse","message":"<garden>:1:4: unexpected end of input; expected ']'","pos":4},"id":2,"ok":false,"us":0}
+{"cmd":"runTactic","id":3,"stateId":0,"tactic":"decide"}
+{"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `decide` 를 쓸 수 없습니다","name":"decide","pos":0},"id":3,"ok":false,"us":0}
+{"cmd":"runTactic","id":4,"stateId":0,"tactic":"rw [add_zeroo]"}
+{"error":{"kind":"unknown_name","message":"Unknown identifier `add_zeroo`","name":"add_zeroo","pos":4},"id":4,"ok":false,"us":0}
+{"cmd":"runTactic","id":5,"stateId":0,"tactic":"rw [one_eq_succ_zero]"}
+{"error":{"kind":"unknown_name","message":"Unknown identifier `one_eq_succ_zero`","name":"one_eq_succ_zero","pos":4},"id":5,"ok":false,"us":0}
+{"cmd":"runTactic","id":6,"stateId":0,"tactic":"rw [← f_add]"}
+{"error":{"kind":"rewrite_no_match","message":"Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  Rng.f ?u + Rng.f ?v\nin the target expression\n  Rng.f 0 = 0\n\n⊢ Rng.f 0 = 0","pos":4},"id":6,"ok":false,"us":0}
+{"cmd":"applicableCards","goal":0,"id":7,"stateId":0}
+{"cards":[],"id":7,"moves":["apply eq_zero_of_vadd_self","apply eq_of_vsub_eq_zero"],"ok":true,"us":0}
+{"cmd":"runTactic","id":8,"stateId":0,"tactic":"apply eq_zero_of_vadd_self"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["0","1"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"-"},{"kind":"infix","text":"*"}],"vars":[]},"hyps":[],"set":[{"count":3,"hyp":"hc","line":"set c := f 0","name":"c","str":"f 0","top":true},{"count":1,"hyp":"hc","line":"set c := f 0 + f 0","name":"c","str":"f 0 + f 0","top":false}],"target":"f 0 + f 0 = f 0","tree":{"args":[{"args":[{"args":[{"lit":"0","path":[0,0,0],"str":"0"}],"op":"f","path":[0,0],"str":"f 0"},{"args":[{"lit":"0","path":[0,1,0],"str":"0"}],"op":"f","path":[0,1],"str":"f 0"}],"op":"+","path":[0],"str":"f 0 + f 0"},{"args":[{"lit":"0","path":[1,0],"str":"0"}],"op":"f","path":[1],"str":"f 0"}],"op":"=","path":[],"str":"f 0 + f 0 = f 0"}}],"id":8,"ok":true,"stateId":1,"us":0}
+{"cmd":"applicableCards","goal":0,"id":9,"stateId":1}
+{"cards":[],"id":9,"moves":["apply eq_of_vsub_eq_zero"],"ok":true,"us":0}
+{"cmd":"runTactic","id":10,"stateId":1,"tactic":"rw [← f_add]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["0","1"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"-"},{"kind":"infix","text":"*"}],"vars":[]},"hyps":[],"set":[{"count":1,"hyp":"hc","line":"set c := f (0 + 0)","name":"c","str":"f (0 + 0)","top":false},{"count":1,"hyp":"hc","line":"set c := 0 + 0","name":"c","str":"0 + 0","top":false},{"count":1,"hyp":"hc","line":"set c := f 0","name":"c","str":"f 0","top":false}],"target":"f (0 + 0) = f 0","tree":{"args":[{"args":[{"args":[{"lit":"0","path":[0,0,0],"str":"0"},{"lit":"0","path":[0,0,1],"str":"0"}],"op":"+","path":[0,0],"str":"0 + 0"}],"op":"f","path":[0],"str":"f (0 + 0)"},{"args":[{"lit":"0","path":[1,0],"str":"0"}],"op":"f","path":[1],"str":"f 0"}],"op":"=","path":[],"str":"f (0 + 0) = f 0"}}],"id":10,"ok":true,"stateId":2,"us":0}
+{"cmd":"applicableCards","goal":0,"id":11,"stateId":2}
+{"cards":["Rng.vadd_zero","Rng.zero_vadd","Rng.f_add"],"id":11,"moves":["apply eq_of_vsub_eq_zero"],"ok":true,"us":0}
+{"cmd":"runTactic","id":12,"stateId":2,"tactic":"rw [vadd_zero]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["0","1"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"-"},{"kind":"infix","text":"*"}],"vars":[]},"hyps":[],"set":[{"count":2,"hyp":"hc","line":"set c := f 0","name":"c","str":"f 0","top":true}],"target":"f 0 = f 0","tree":{"args":[{"args":[{"lit":"0","path":[0,0],"str":"0"}],"op":"f","path":[0],"str":"f 0"},{"args":[{"lit":"0","path":[1,0],"str":"0"}],"op":"f","path":[1],"str":"f 0"}],"op":"=","path":[],"str":"f 0 = f 0"}}],"id":12,"ok":true,"stateId":3,"us":0}
+{"cmd":"applicableCards","goal":0,"id":13,"stateId":3}
+{"cards":[],"id":13,"moves":["apply eq_of_vsub_eq_zero"],"ok":true,"us":0}
+{"cmd":"runTactic","id":14,"stateId":3,"tactic":"rfl"}
+{"done":true,"goals":[],"id":14,"ok":true,"proofOk":true,"stateId":4,"us":0,"uses":["Rng.eq_zero_of_vadd_self","Rng.f","OfNat.ofNat","Rng.V","Rng.instOfNatZeroV","Eq.mpr","Eq","HAdd.hAdd","instHAdd","Rng.instAddV","id","congrArg","Eq.symm","Rng.f_add","Rng.vadd_zero","Eq.refl"]}
+{"cmd":"release","id":15}
+{"id":15,"ok":true,"states":0,"us":0}

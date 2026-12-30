@@ -42,7 +42,7 @@ def baseConstants : List Name := [
   -- "there is a number such that …" and the definitions that unfold to it
   ``Exists, ``LE.le, ``MyNat.le, ``MyNat.instLE,
   -- "divides": the number theory world's "there is a number such that a * c = b"
-  ``Dvd.dvd, ``MyNat.dvd, ``MyNat.instDvd,
+  ``Dvd.dvd, ``MyNat.dvd, ``MyNat.instDvd, ``MyNat.Prime, ``MyNat.fact,
   -- "this or that": the statements of the inequality world
   ``Or, ``And, ``Iff,
   -- a `↔` card in `rw` (`propext` turns it into an equation of statements) and in `apply`
@@ -63,11 +63,23 @@ def baseConstants : List Name := [
   ``Rng.instOfNatZero, ``Rng.instOfNatOne, ``Rng.sub, ``Neg.neg, ``Rng.instInv,
   ``Garden.RingData, ``Garden.RingData.carrier, ``Garden.RingData.add, ``Garden.RingData.neg,
   ``Garden.RingData.zero, ``Garden.RingData.mul, ``Garden.RingData.one, ``Garden.RingData.inv,
+  -- the vectors of the linear algebra tree and its two linear maps
+  ``Rng.V, ``Rng.vecModel, ``Rng.instAddV, ``Rng.instNegV, ``Rng.instSubV, ``Rng.instOfNatZeroV, ``Rng.instHMulV,
+  ``Rng.D, ``Rng.X, ``Rng.sin, ``Rng.cos, ``Rng.exp,
+  ``Rng.vsub, ``Rng.f, ``Rng.g, ``Garden.VecData, ``Garden.VecData.carrier, ``Garden.VecData.add,
+  ``Garden.VecData.neg, ``Garden.VecData.zero, ``Garden.VecData.smul, ``Garden.VecData.f, ``Garden.VecData.g,
+  -- the probability tree: events, their probabilities, and the expected value
+  ``Rng.Ev, ``Rng.instInterEv, ``Rng.instUnionEv, ``Rng.instEmptyEv, ``Rng.ecompl, ``Rng.Ω, ``Rng.P, ``Rng.Pc,
+  ``Rng.E, ``Rng.Var, ``Rng.Cov, ``EmptyCollection.emptyCollection,
+  ``Garden.RingData.ev, ``Garden.RingData.einter, ``Garden.RingData.eunion, ``Garden.RingData.ecompl,
+  ``Garden.RingData.enone, ``Garden.RingData.esure, ``Garden.RingData.P, ``Garden.RingData.Pc, ``Garden.RingData.E,
   -- the sets of the logic tree: what `∈`, `∩`, `∪`, `\`, `⊆` and `ᶜ` are made of
   ``Sets.Set, ``Sets.U, ``Sets.Set.Mem, ``Sets.instMembershipSet, ``Sets.Set.inter, ``Sets.instInterSet,
   ``Sets.Set.union, ``Sets.instUnionSet, ``Sets.Set.diff, ``Sets.instSDiffSet, ``Sets.Set.Subset,
   ``Sets.instHasSubsetSet, ``Sets.compl, ``Membership.mem, ``Inter.inter, ``Union.union, ``SDiff.sdiff,
-  ``HasSubset.Subset]
+  ``HasSubset.Subset,
+  -- the functions of the logic tree
+  ``Sets.f, ``Sets.g, ``Sets.F]
 
 /-- Constants a tactic card brings with it. -/
 def tacticConstants : String → List Name
@@ -221,7 +233,7 @@ also has a proposition in it is still about the group. -/
 def statementNamespace (type : Expr) : Name := Id.run do
   let used := type.getUsedConstants
   if used.contains ``Grp.G then return `Grp
-  if used.contains ``Rng.R then return `Rng
+  if used.contains ``Rng.R || used.contains ``Rng.V || used.contains ``Rng.Ev then return `Rng
   if used.contains ``Sets.U || used.contains ``Sets.Set then return `Sets
   let rec props : Expr → Bool
     | .forallE _ d b _ => d.isProp || props b
@@ -269,13 +281,18 @@ partial def valueProblem (rules : Rules) (lctx : LocalContext) (stx : Syntax) : 
       | some ld => return if (← isProp ld.type) then some stx else none
       | none =>
         -- A name Lean does not know is left to Lean, which reports it as a typo.
-        return if (← resolveGlobalName n).isEmpty then none else some stx
+        -- A named function of the level (`sin` in the calculus tree) is one of its number chips.
+        return if (← resolveGlobalName n).isEmpty || rules.useNums.contains (toString n) then none else some stx
     | .node _ k args =>
       if k == numLitKind then
         match stx.isNatLit? with
         | some n => return if rules.useChipsOnly && !rules.useNums.contains (toString n) then some stx else none
         | none => return some stx
       if k == ``Lean.Parser.Term.paren && args.size == 3 then return ← go args[1]!
+      -- `∅`, the event that never happens, is a number chip of the probability tree.
+      if args.size == 1 then
+        if let .atom _ a := args[0]! then
+          if a.trimAscii.toString == "∅" && rules.useNums.contains "∅" then return none
       if k == ``Lean.Parser.Term.app && args.size == 2 then
         if let .ident _ _ f _ := args[0]! then
           if prefixOps.contains (toString f.eraseMacroScopes) && args[1]!.getNumArgs == 1 then
@@ -283,8 +300,9 @@ partial def valueProblem (rules : Rules) (lctx : LocalContext) (stx : Syntax) : 
         return some stx
       if args.size == 2 then
         if let .atom _ op := args[1]! then
+          -- `ᶜ` is declared inside a namespace (`Rng.«term_ᶜ»`), `⁻¹` is not.
           if postfixOps.contains op.trimAscii.toString
-              && k == Name.mkSimple s!"term_{op.trimAscii}" then
+              && (match k with | .str _ s => s == s!"term_{op.trimAscii}" | _ => false) then
             return ← go args[0]!
       if args.size == 3 then
         if let .atom _ op := args[1]! then

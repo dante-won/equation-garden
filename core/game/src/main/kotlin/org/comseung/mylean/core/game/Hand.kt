@@ -204,14 +204,18 @@ object Hand {
     fun caseHypsOf(goal: Goal?, or: Boolean, and: Boolean): List<String> = goal?.hyps.orEmpty().filter {
         val e = Expr.parse(it.type) as? Expr.App
         val op = e?.let { logicOp(it) }
-        e != null && e.args.size == 2 && ((or && op == "∨") || (and && (op == "∧" || op == "↔")))
+        e != null && (e.args.size == 2 || e.op in STATEMENT_NAMES) && ((or && op == "∨") || (and && (op == "∧" || op == "↔")))
     }.map { it.name }
+
+    /** 두 문장을 묶어 붙인 이름. `Prime p` 는 "2 ≤ p, 그리고 약수는 1과 p뿐"이라서 `cases` 가 두 줄로 가른다(서버의 `statementNames`). */
+    private val STATEMENT_NAMES = setOf("Prime")
 
     /**
      * 가를 때 보는 논리 기호. 집합 명제는 정의 한 겹 아래의 명제로 읽는다(서버의 `setView?` 와 같다):
      * `x ∈ A ∩ B` 와 `x ∈ A \ B` 는 "그리고", `x ∈ A ∪ B` 는 "또는"이다.
      */
     private fun logicOp(e: Expr.App): String {
+        if (e.op in STATEMENT_NAMES && e.args.size == 1) return "∧"
         if (e.op != "∈") return e.op
         val set = e.args.getOrNull(1) as? Expr.App ?: return e.op
         if (set.args.size != 2) return e.op

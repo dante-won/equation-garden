@@ -193,6 +193,7 @@ Stage "parity.12" "보스: 짝수인 제곱수는 네 배수" boss par: 8
   hints: "n * n이 짝수이면 n * n은 4의 배수이기도 합니다. 먼저 n이 짝수라는 것을 꺼내고, n을 2 * c로 적어 보세요."
          "have에 even_of_even_sq를 올리고 h를 넣으면 2 ∣ n이 나옵니다. obtain으로 c를 꺼내고, hc를 거꾸로 써서 n을 2 * c로 바꿉니다. 목표 2 * 2 ∣ 2 * c * (2 * c)에서 mul_assoc와 mul_left_comm을 차례로 쓰면 오른쪽이 c * (2 * (2 * c))가 됩니다. dvd_mul_of_dvd_right로 앞의 c를 떼어 내고, ← mul_assoc로 2 * 2 * c를 만들면 dvd_mul_right로 닫을 수 있습니다."
          "have h2 := even_of_even_sq h, obtain h2, rw [← hc], rw [mul_assoc], rw [mul_left_comm], apply dvd_mul_of_dvd_right, rw [← mul_assoc], apply dvd_mul_right"
+  unlocks: ["prime"]
   no_card
   tidy_locked
   theorem four_dvd_of_even_sq (n : MyNat) (h : 2 ∣ n * n) : 2 * 2 ∣ n * n := by

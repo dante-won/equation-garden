@@ -206,6 +206,7 @@ Stage "order.13" "보스: 거듭제곱은 앞질러 간다" boss par: 12
   hints: "n < 2 ^ n을 이 게임에서는 succ n ≤ 2 ^ n이라고 적습니다. n에 귀납법을 써 보세요. 다음 수일 때 2 ^ succ k는 2 ^ k를 두 번 더한 거라서, 귀납 가정을 두 번 쓸 수 있습니다."
          "0일 때는 pow_zero와 one_eq_succ_zero로 양변을 같게 만들고 le_refl을 씁니다. 다음 수일 때는 pow_succ, mul_two로 2 ^ k + 2 ^ k를 만들고, ← add_one으로 왼쪽을 succ k + 1로 적습니다. add_le_add_both를 대면 목표가 succ k ≤ 2 ^ k와 1 ≤ 2 ^ k로 나뉩니다. 앞의 것은 ih고, 뒤의 것은 one_le_succ k를 꺼내서 ih와 le_trans로 이으면 나옵니다."
          "induction n, rw [pow_zero], rw [one_eq_succ_zero], apply le_refl, rw [pow_succ], rw [mul_two], rw [← add_one], apply add_le_add_both, exact ih, have h := one_le_succ k, have h2 := le_trans h ih, exact h2"
+  unlocks: ["prime"]
   no_card
   theorem lt_two_pow (n : MyNat) : succ n ≤ (2 : MyNat) ^ n := by
     induction n

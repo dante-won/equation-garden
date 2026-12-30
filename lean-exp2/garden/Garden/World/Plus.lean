@@ -48,32 +48,50 @@ structure RingData where
   inv : carrier → carrier
   zero_ne_one : zero ≠ one
   mul_inv : ∀ a, a ≠ zero → mul a (inv a) = one
+  /-- The probability tree: events and their probabilities (`P`, and `Pc A B` for A given B),
+  and the elements read as random variables with their expected value `E`. -/
+  ev : Type
+  einter : ev → ev → ev
+  eunion : ev → ev → ev
+  ecompl : ev → ev
+  enone : ev
+  esure : ev
+  P : ev → carrier
+  Pc : ev → ev → carrier
+  E : carrier → carrier
+  inter_comm : ∀ a b, einter a b = einter b a
+  inter_self : ∀ a, einter a a = a
+  inter_univ : ∀ a, einter a esure = a
+  union_compl : ∀ a, eunion a (ecompl a) = esure
+  inter_compl : ∀ a, einter a (ecompl a) = enone
+  compl_univ : ecompl esure = enone
+  split : ∀ a b, eunion (einter a b) (einter a (ecompl b)) = a
+  split_disj : ∀ a b, einter (einter a b) (einter a (ecompl b)) = enone
+  union_rest : ∀ a b, eunion a (einter b (ecompl a)) = eunion a b
+  rest_disj : ∀ a b, einter a (einter b (ecompl a)) = enone
+  P_univ : P esure = one
+  P_add : ∀ a b, einter a b = enone → P (eunion a b) = add (P a) (P b)
+  mul_rule : ∀ a b, mul (Pc a b) (P b) = P (einter a b)
+  E_add : ∀ a b, E (add a b) = add (E a) (E b)
+  E_one : E one = one
+  E_E_mul : ∀ a b, E (mul (E a) b) = mul (E a) (E b)
 
 /-- There is a field: the one with two elements, `false` for 0 and `true` for 1. -/
 instance RingData.instNonempty : Nonempty RingData :=
   ⟨{ carrier := Bool, add := fun a b => a != b, neg := fun a => a, zero := false,
      mul := fun a b => a && b, one := true, inv := fun a => a,
-     add_assoc := fun a b c => match a, b, c with
-       | false, false, false => rfl | false, false, true => rfl | false, true, false => rfl
-       | false, true, true => rfl | true, false, false => rfl | true, false, true => rfl
-       | true, true, false => rfl | true, true, true => rfl,
-     add_comm := fun a b => match a, b with
-       | false, false => rfl | false, true => rfl | true, false => rfl | true, true => rfl,
-     add_zero := fun a => match a with | false => rfl | true => rfl,
-     add_neg := fun a => match a with | false => rfl | true => rfl,
-     mul_assoc := fun a b c => match a, b, c with
-       | false, false, false => rfl | false, false, true => rfl | false, true, false => rfl
-       | false, true, true => rfl | true, false, false => rfl | true, false, true => rfl
-       | true, true, false => rfl | true, true, true => rfl,
-     mul_comm := fun a b => match a, b with
-       | false, false => rfl | false, true => rfl | true, false => rfl | true, true => rfl,
-     mul_one := fun a => match a with | false => rfl | true => rfl,
-     mul_add := fun a b c => match a, b, c with
-       | false, false, false => rfl | false, false, true => rfl | false, true, false => rfl
-       | false, true, true => rfl | true, false, false => rfl | true, false, true => rfl
-       | true, true, false => rfl | true, true, true => rfl,
+     add_assoc := by decide, add_comm := by decide, add_zero := by decide, add_neg := by decide,
+     mul_assoc := by decide, mul_comm := by decide, mul_one := by decide, mul_add := by decide,
      zero_ne_one := fun h => Bool.noConfusion h,
-     mul_inv := fun a h => match a, h with | false, h => absurd rfl h | true, _ => rfl }⟩
+     mul_inv := fun a h => match a, h with | false, h => absurd rfl h | true, _ => rfl,
+     -- Two events, the impossible one and the sure one, with probabilities 0 and 1.
+     ev := Bool, einter := fun a b => a && b, eunion := fun a b => a || b, ecompl := fun a => !a,
+     enone := false, esure := true, P := fun a => a, Pc := fun a b => a && b, E := fun a => a,
+     inter_comm := by decide, inter_self := by decide, inter_univ := by decide,
+     union_compl := by decide, inter_compl := by decide, compl_univ := by decide,
+     split := by decide, split_disj := by decide, union_rest := by decide, rest_disj := by decide,
+     P_univ := rfl, P_add := by decide, mul_rule := by decide,
+     E_add := by decide, E_one := rfl, E_E_mul := by decide }⟩
 
 end Garden
 

@@ -88,8 +88,8 @@ cards does not count. -/
 def Rules.allowsSet (r : Rules) : Bool :=
   (r.tactics.map (·.contains "set")).getD false
 
-/-- The operation chips that go behind one value (`a⁻¹`). -/
-def postfixOps : List String := ["⁻¹"]
+/-- The operation chips that go behind one value (`a⁻¹`, and `Aᶜ` for the events of the probability tree). -/
+def postfixOps : List String := ["⁻¹", "ᶜ"]
 
 /-- How an operation chip is written: a name goes in front of its value (`succ a`),
 a symbol goes between two values (`a + b`), and a few symbols go behind one (`a⁻¹`). -/

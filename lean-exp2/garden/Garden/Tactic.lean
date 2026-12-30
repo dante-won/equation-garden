@@ -32,11 +32,18 @@ The moves that read the shape of a goal or a hypothesis (`cases h`, `constructor
 `right`, `intro`, `apply h` on `False`) read it through `setView?`, one step at a time,
 and put the statement they read on screen in its place. -/
 
+/-- Names for a statement: `Prime p` is "2 ≤ p, and every divisor of p is 1 or p". The moves
+that read a shape read such a name as the statement it stands for, like a set statement. -/
+meta def statementNames : List Name := [`MyNat.Prime]
+
 /-- What a set statement says, one step unfolded, or `none` when `e` is not one. The
 result is definitionally equal to `e` (the definitions are made so), and its pieces are
 again written with `∈`. -/
 meta def setView? (e : Expr) : MetaM (Option Expr) := do
   let e ← instantiateMVars e
+  if let .const n _ := e.getAppFn then
+    if statementNames.contains n then
+      if let some v ← unfoldDefinition? e then return some v.headBeta
   if e.isAppOfArity ``Membership.mem 5 then
     let s := e.getArg! 3
     let x := e.getArg! 4
@@ -177,19 +184,39 @@ elab_rules : tactic
 
 /-- `apply h` on the goal `False`, where `h : ¬P` is a hypothesis on screen: the goal
 becomes `P`. `¬P` is the arrow `P → False`, but not as written, and the game's `apply`
-only sees what is written. Returns `false`, and does nothing, for anything else. -/
+only sees what is written. A hypothesis that ends in such a statement behind arrows
+(`h : Q → ¬P`) works the same way: the goals are `Q` and `P`, as `apply` gives them for
+`Q → P → False`. Returns `false`, and does nothing, for anything else. -/
 meta def evalApplyNot? (c : Syntax) : TacticM Bool := withMainContext do
   if !c.isIdent then return false
   let some d := (← getLCtx).findFromUserName? c.getId | return false
-  let type ← readShape d.type
-  unless type.isAppOfArity ``Not 1 do return false
   let goal ← getMainGoal
   unless (← instantiateMVars (← goal.getType)).isConstOf ``False do return false
+  -- The premises in front of the `¬`, as written: arrows only, no `∀`.
+  let rec premises (ty : Expr) (acc : Array Expr) (fuel : Nat) : MetaM (Option (Array Expr × Expr)) := do
+    let ty := ty.consumeMData
+    match fuel with
+    | 0 => return none
+    | fuel + 1 =>
+      if ty.isAppOfArity ``Not 1 then return some (acc, ty.appArg!)
+      match ty with
+      | .forallE _ q b _ =>
+        if b.hasLooseBVars || !(← isProp q) then return none
+        premises b (acc.push q) fuel
+      | _ => return none
+  let type ← readShape d.type
+  let some (qs, p) ← premises type #[] 8 | return false
   viewHyp d
   let goal ← getMainGoal
-  let inner ← mkFreshExprSyntheticOpaqueMVar type.appArg! (← goal.getTag)
-  goal.assign (mkApp d.toExpr inner)
-  replaceMainGoal [inner.mvarId!]
+  let tag ← goal.getTag
+  let mut pf := d.toExpr
+  let mut goals : Array MVarId := #[]
+  for q in qs.push p do
+    let m ← mkFreshExprSyntheticOpaqueMVar q tag
+    pf := mkApp pf m
+    goals := goals.push m.mvarId!
+  goal.assign pf
+  replaceMainGoal goals.toList
   return true
 
 /-- The game's `contradiction`: ends the goal when one of the hypotheses is `False`

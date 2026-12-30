@@ -300,6 +300,8 @@
     <string name="goal_ring_element">elemen gelanggang</string>
     <string name="goal_proposition">proposisi</string>
     <string name="goal_set_element">elemen</string>
+    <string name="goal_vector">vektor</string>
+    <string name="goal_event">kejadian</string>
     <string name="goal_set">himpunan</string>
     <string name="goal_false">False</string>
     <string name="goal_tab">Tujuan %1$d</string>

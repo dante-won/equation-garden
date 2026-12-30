@@ -25,6 +25,14 @@ class NotationTest {
 
     private fun pretty(text: String, explicit: Boolean = false) = shown(expr(text).write(pretty = true, explicit = explicit))
 
+    /** 여사건과 여집합의 `ᶜ` 는 예쁜 표기에서도 뒤에 붙는다 */
+    @Test
+    fun complementStaysBehind() {
+        assertEquals("P(A) + P(Aᶜ) = 1", expr("P A + P Aᶜ = 1").write(pretty = true).text)
+        assertEquals("x ∈ (A ∩ B)ᶜ", expr("x ∈ (A ∩ B)ᶜ").write(pretty = true).text)
+        assertEquals("A = Aᶜᶜ", expr("A = Aᶜᶜ").write(pretty = true).text)
+    }
+
     /** 지금 표기는 Lean 이 준 글 그대로다 */
     @Test
     fun plainIsWhatLeanPrints() {

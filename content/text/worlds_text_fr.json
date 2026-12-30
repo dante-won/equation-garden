@@ -8,6 +8,18 @@
     },
     "logic": {
       "name": "Logique"
+    },
+    "prime": {
+      "name": "Nombres premiers"
+    },
+    "linear": {
+      "name": "Algèbre linéaire"
+    },
+    "calculus": {
+      "name": "Analyse"
+    },
+    "prob": {
+      "name": "Probabilité"
     }
   },
   "worlds": {
@@ -91,6 +103,36 @@
     },
     "np1": {
       "name": "Naturels+"
+    },
+    "fn": {
+      "name": "Fonctions"
+    },
+    "prime": {
+      "name": "Diviseurs et nombres premiers"
+    },
+    "factor": {
+      "name": "Facteurs premiers et factorielles"
+    },
+    "vec": {
+      "name": "Vecteurs"
+    },
+    "linmap": {
+      "name": "Applications linéaires"
+    },
+    "deriv": {
+      "name": "Dérivées"
+    },
+    "wave": {
+      "name": "Exponentielles et ondes"
+    },
+    "chance": {
+      "name": "Événements et probabilité"
+    },
+    "cond": {
+      "name": "Probabilité conditionnelle"
+    },
+    "expect": {
+      "name": "Espérance"
     }
   },
   "stages": {
@@ -4890,6 +4932,1815 @@
         "Sors le_total a b avec have et coupe avec cases. Dans chaque branche, sors c avec obtain, réécris le plus grand nombre et fournis c * c avec use : il reste une égalité. Transforme le double en somme de deux copies avec mul_comm et mul_two, développe tout avec add_mul et mul_add, puis aligne l'ordre des additions. Si tu fabriques d'abord dans la serre le théorème « (a + c) * (a + c) développé », la preuve devient bien plus courte.",
         "have h := le_total a b, cases h, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [mul_add], rw [mul_comm c a], rw [add_assoc], rw [add_assoc], rw [add_left_comm (a * c) (a * a + a * c) (c * c)], rfl, obtain h, rw [← hc], use c * c, rw [mul_comm], rw [mul_two], rw [add_mul], rw [mul_add], rw [add_mul], rw [add_mul], rw [mul_comm b c], rw [add_right_comm (b * b + c * b) (c * b + c * c) (b * b)], rw [← add_assoc], rw [add_assoc], rfl"
       ]
+    },
+    "fn.1": {
+      "name": "Même entrée, même sortie",
+      "teaches": "La nouvelle lettre f : une fonction qui envoie des éléments sur des éléments. Même entrée, même sortie",
+      "hints": [
+        "Une nouvelle lettre f est apparue. f est une fonction. Si tu y mets un élément a, il en sort l'élément f a ; on dit « f envoie a sur f a ». Quelle fonction est f n'est pas fixé. On sait seulement l'hypothèse h : a et b sont égaux.",
+        "Réécris le a du but en b avec h, et les deux côtés sont f b.",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.2": {
+      "name": "Envoyer l'une après l'autre",
+      "teaches": "Utilise deux fonctions à la suite. g (f a) est a envoyé par f puis par g",
+      "hints": [
+        "Il y a une fonction de plus. g (f a) est a envoyé d'abord par f, puis le résultat envoyé encore par g. C'est ce qu'on appelle la composée de f et g. Si f a envoyé a et b au même endroit, ils vont encore au même endroit après g.",
+        "Réécris f a en f b dans le but avec h, et les deux côtés sont identiques.",
+        "rw [h], rfl"
+      ]
+    },
+    "fn.3": {
+      "name": "Injective",
+      "teaches": "Injective : deux éléments allés au même endroit sont le même. Utilise l'hypothèse hf comme une carte flèche",
+      "hints": [
+        "L'hypothèse hf dit que « si f x et f y sont égaux, alors x et y sont égaux » vaut pour tous x et y. Cela veut dire que f n'envoie jamais deux éléments différents au même endroit ; une telle fonction est dite injective. hf s'utilise comme une carte flèche.",
+        "Pose hf sur apply et utilise-la sur h, et h devient a = b. Donne-la telle quelle.",
+        "apply hf at h, exact h"
+      ]
+    },
+    "fn.inj2": {
+      "name": "Exercice : Enlever deux couches",
+      "teaches": "Utilise deux fois l'hypothèse d'injectivité",
+      "hints": [
+        "f appliquée deux fois donne des résultats égaux. L'hypothèse d'injectivité hf enlève une couche de f.",
+        "Utilise hf sur h et h devient f a = f b ; utilise-la encore et h devient a = b.",
+        "apply hf at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.4": {
+      "name": "Différents vont ailleurs",
+      "teaches": "Lis l'injectivité à l'envers : deux éléments différents vont à des endroits différents",
+      "hints": [
+        "Si f est injective et que a et b sont différents, alors f a et f b sont différents aussi. Le but f a ≠ f b est la flèche « f a = f b mène à une contradiction », donc intro peut la recevoir.",
+        "Reçois h2 : f a = f b avec intro et le but est False. Utilise hf sur h2 pour obtenir a = b, puis utilise h dessus pour obtenir False.",
+        "intro, apply hf at h2, apply h at h2, exact h2"
+      ]
+    },
+    "fn.5": {
+      "name": "L'injectivité sur le but",
+      "teaches": "Utilise l'hypothèse d'injectivité sur le but a = b et le but devient f a = f b",
+      "hints": [
+        "Cette fois hf s'utilise sur le but. Pour montrer a = b, il suffit de montrer f a = f b, puisque f est injective.",
+        "Pose hf sur apply et utilise-la sur le but ; le but devient f a = f b. Réécris f a en c avec h, puis réécris f b avec h2 pour faire coïncider les deux côtés.",
+        "apply hf, rw [h], rw [h2], rfl"
+      ]
+    },
+    "fn.6": {
+      "name": "Une fonction qui défait",
+      "teaches": "g défait f (g (f x) = x). Utilise l'hypothèse hg comme une carte de réécriture",
+      "hints": [
+        "L'hypothèse hg dit que g ramène à sa place ce que f a envoyé. Elle finit par une égalité, donc elle sert à réécrire. À partir de f a = b, obtiens g b = a.",
+        "Utilise h à l'envers pour changer le b du but en f a, ce qui donne g (f a) = a. Réécris le côté gauche en a avec hg et c'est fini.",
+        "rw [← h], rw [hg], rfl"
+      ]
+    },
+    "fn.7": {
+      "name": "Défaisable donc injective",
+      "teaches": "Une fonction que l'on peut défaire est injective. Utilise have pour mettre un élément dans une hypothèse",
+      "hints": [
+        "Si g défait f, alors f est injective : quand f a = f b, défaire les deux côtés avec g donne a = b. Pars de hg avec a dedans, l'égalité g (f a) = a.",
+        "Pose hg sur have et mets-y a pour obtenir h2 : g (f a) = a. Réécris f a en f b dans h2 avec h, puis g (f b) en b avec hg, et h2 se lit b = a. Réécris le b du but en a avec h2 et c'est fini.",
+        "have h2 := hg a, rw [h] at h2, rw [hg] at h2, rw [h2], rfl"
+      ]
+    },
+    "fn.8": {
+      "name": "Une valeur de f",
+      "teaches": "La nouvelle tactique use : pour un but « il existe un x », fournis ce x",
+      "hints": [
+        "Le but ∃ x, f x = b veut dire « il existe un x que f envoie sur b ». Trouve un tel x et fournis-le. La nouvelle tactique use fait cela.",
+        "L'hypothèse h dit f a = b. Fournis a avec use et le but devient f a = b.",
+        "use a, exact h"
+      ]
+    },
+    "fn.use2": {
+      "name": "Exercice : Une valeur de la composée",
+      "teaches": "Fournis avec use, puis fais coïncider l'égalité qui reste",
+      "hints": [
+        "Trouve un élément qui va sur g b quand il est envoyé par f puis par g. L'hypothèse h est l'indice.",
+        "Fournis a avec use et le but devient g (f a) = g b. Réécris f a en b avec h, et les deux côtés sont identiques.",
+        "use a, rw [h], rfl"
+      ]
+    },
+    "fn.9": {
+      "name": "Surjective",
+      "teaches": "Surjective : tout élément est une valeur de f. Sors ce x avec la nouvelle tactique obtain",
+      "hints": [
+        "L'hypothèse hf dit que pour tout y il existe un x avec f x = y. Cela veut dire que tout élément est une valeur de f ; une telle fonction est dite surjective. Mets b dans hf pour obtenir « il existe un x avec f x = b », et la nouvelle tactique obtain sort ce x.",
+        "Pose hf sur have et mets-y b pour obtenir h : ∃ x, f x = b. Sors de h l'élément c et hc : f c = b avec obtain. Fournis c avec use, réécris avec hc et c'est fini.",
+        "have h := hf b, obtain h, use c, rw [hc], rfl"
+      ]
+    },
+    "fn.obtain2": {
+      "name": "Exercice : Remonter deux fois",
+      "teaches": "Utilise deux fois l'hypothèse de surjectivité. Sors-en un de plus de ce que tu as sorti",
+      "hints": [
+        "Si f est surjective, f appliquée deux fois l'est aussi. Sors un élément qui va sur a, puis sors un élément qui va sur celui-là.",
+        "Mets a dans hf avec have et utilise obtain pour avoir c et hc : f c = a. Mets c dans hf avec have encore une fois et utilise obtain pour avoir d et hd : f d = c. Fournis d avec use, réécris avec hd, puis donne hc.",
+        "have h := hf a, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.10": {
+      "name": "Défaite par la droite donc surjective",
+      "teaches": "Si f (g y) = y, alors f est surjective. L'élément à fournir est g y",
+      "hints": [
+        "Cette fois f défait g (f (g y) = y). Alors f est surjective. Le but commence par « pour tout y », donc reçois d'abord y avec intro, puis trouve un élément que f envoie sur y.",
+        "Reçois y avec intro et le but est ∃ x, f x = y. Fournis g y avec use et le but devient f (g y) = y ; réécris avec hg et c'est fini.",
+        "intro, use g y, rw [hg], rfl"
+      ]
+    },
+    "fn.11": {
+      "name": "Injective après injective",
+      "teaches": "La composée de fonctions injectives est injective. Enlève d'abord la fonction extérieure",
+      "hints": [
+        "Si f et g sont toutes deux injectives, envoyer par l'une puis par l'autre est injectif aussi. Reçois x, y et l'hypothèse du but avec intro, puis enlève d'abord le g extérieur.",
+        "Utilise intro trois fois pour avoir h : g (f x) = g (f y). Utilise hg sur h pour obtenir f x = f y, puis hf pour obtenir x = y.",
+        "intro, intro, intro, apply hg at h, apply hf at h, exact h"
+      ]
+    },
+    "fn.12": {
+      "name": "Surjective après surjective",
+      "teaches": "La composée de fonctions surjectives est surjective. Remonte d'abord par la fonction extérieure",
+      "hints": [
+        "Si f et g sont toutes deux surjectives, envoyer par l'une puis par l'autre est surjectif aussi. Après avoir reçu y, sors d'abord un élément que g envoie sur y, puis sors-en un que f envoie sur cet élément.",
+        "Reçois y avec intro, mets y dans hg avec have et utilise obtain pour avoir c et hc : g c = y. Mets c dans hf avec have et utilise obtain pour avoir d et hd : f d = c. Fournis d avec use, réécris avec hd, puis donne hc.",
+        "intro, have h := hg y, obtain h, have h := hf c, obtain h, use d, rw [hd], exact hc"
+      ]
+    },
+    "fn.13": {
+      "name": "Si la composée est injective",
+      "teaches": "Si une composée est injective, la fonction appliquée en premier est injective",
+      "hints": [
+        "Si f suivie de g est injective, alors f est injective : si f a envoyé deux éléments au même endroit, ils vont encore au même endroit après g. Utilise l'hypothèse h sur le but et g vient entourer le but.",
+        "Utilise intro trois fois pour avoir h2 : f x = f y ; le but est x = y. Utilise h sur le but et il devient g (f x) = g (f y) ; réécris avec h2 et les deux côtés sont identiques.",
+        "intro, intro, intro, apply h, rw [h2], rfl"
+      ]
+    },
+    "fn.14": {
+      "name": "Si la composée est surjective",
+      "teaches": "Si une composée est surjective, la fonction appliquée en dernier est surjective. L'élément à fournir est f c",
+      "hints": [
+        "Si f suivie de g est surjective, alors g est surjective. Étant donné un c avec g (f c) = y, trouve un élément que g envoie sur y.",
+        "Reçois y avec intro, mets y dans h avec have et utilise obtain pour avoir c et hc : g (f c) = y. Fournis f c avec use et le but est le même que hc.",
+        "intro, have h2 := h y, obtain h2, use f c, exact hc"
+      ]
+    },
+    "fn.15": {
+      "name": "Deux fois comme une fois",
+      "teaches": "Si f (f x) = f x et que f est injective, alors f ne déplace rien",
+      "hints": [
+        "L'hypothèse h dit qu'appliquer f deux fois revient à l'appliquer une fois. Si en plus f est injective, alors f x = x. Mets le but sous une forme avec f autour des deux côtés.",
+        "Reçois x avec intro et utilise hf sur le but ; le but devient f (f x) = f x. Réécris avec h et les deux côtés sont identiques.",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.16": {
+      "name": "Boss : Une fonction avec un partenaire",
+      "teaches": "Une fonction que l'on peut défaire des deux côtés est injective et surjective",
+      "hints": [
+        "g défait f (h1) et f défait g (h2). Une telle f est à la fois injective et surjective. Le but est un « et », donc coupe-le en deux avec constructor. La première moitié est le travail du niveau 8, la seconde celui du niveau 13.",
+        "Après constructor, pour le premier but utilise intro trois fois pour recevoir x, y et h : f x = f y, puis mets x dans h1 avec have et termine comme au niveau 8. Pour le second but, reçois y avec intro, fournis g y avec use, puis réécris avec h2.",
+        "constructor, intro, intro, intro, have h3 := h1 x, rw [h] at h3, rw [h1] at h3, rw [h3], rfl, intro, use g y, rw [h2], rfl"
+      ]
+    },
+    "fn.c1": {
+      "name": "Défi : Partenaire d'un côté, partenaire des deux",
+      "teaches": "Si f est injective et f (g y) = y, alors g (f x) = x",
+      "hints": [
+        "f défait g. Si en plus f est injective, alors g défait f aussi. Mets le but sous une forme avec f autour des deux côtés.",
+        "Reçois x avec intro et utilise hf sur le but ; le but devient f (g (f x)) = f x. Réécris avec h et les deux côtés sont identiques.",
+        "intro, apply hf, rw [h], rfl"
+      ]
+    },
+    "fn.c2": {
+      "name": "Défi : Surjective et deux fois comme une",
+      "teaches": "Si f (f x) = f x et que f est surjective, alors f ne déplace rien",
+      "hints": [
+        "Le niveau 18 avait l'injectivité ; celui-ci a la surjectivité. Utilise le fait que y est une valeur de f pour écrire le y du but sous la forme f c.",
+        "Reçois y avec intro, mets y dans hf avec have et utilise obtain pour avoir c et hc : f c = y. Utilise hc à l'envers pour changer le y du but en f c, ce qui donne f (f c) = f c ; réécris avec h et les deux côtés sont identiques.",
+        "intro, have h2 := hf y, obtain h2, rw [← hc], rw [h], rfl"
+      ]
+    },
+    "fn.c3": {
+      "name": "Défi : Surjective devant, injective derrière",
+      "teaches": "Si une composée est injective et que la fonction appliquée en premier est surjective, alors celle appliquée en dernier est injective",
+      "hints": [
+        "Si f suivie de g est injective et que f est surjective, alors g est injective. Deux éléments a, b avec g a = g b sont tous deux des valeurs de f, donc ils s'écrivent sous les formes f c et f d.",
+        "Utilise intro trois fois pour recevoir x, y et h2 : g x = g y. Avec have et obtain, sors de hf c, hc : f c = x et d, hd : f d = y. Utilise hc et hd à l'envers pour changer h2 en g (f c) = g (f d), puis utilise h dessus pour obtenir c = d. Réécris le x et le y du but de la même façon, puis fais-les coïncider avec h2.",
+        "intro, intro, intro, have h3 := hf x, obtain h3, have h3 := hf y, obtain h3, rw [← hc] at h2, rw [← hd] at h2, apply h at h2, rw [← hc], rw [← hd], rw [h2], rfl"
+      ]
+    },
+    "fn.c4": {
+      "name": "Défi : La diagonale de Cantor",
+      "teaches": "Associe un ensemble à chaque élément, et il reste quand même un ensemble oublié (théorème de Cantor)",
+      "hints": [
+        "F associe à chaque élément x un ensemble F x. D est l'ensemble des « éléments qui ne sont pas dans l'ensemble qui leur est associé » (hypothèse hD). Ce D ne peut être associé à aucun élément. Si D était associé à c (hypothèse hc), se demander si c est dans D mène à une contradiction.",
+        "Mets c dans hD avec have pour obtenir h : c ∈ D ↔ ¬c ∈ F c. Utilise hc à l'envers pour changer le D de h en F c, puis coupe avec cases : h dit « si c ∈ F c alors non c ∈ F c », et h2 est l'autre sens. Utilise h sur le but False et il reste à montrer c ∈ F c deux fois. À chaque fois utilise h2, puis mène à une contradiction avec h l'hypothèse reçue avec intro.",
+        "have h := hD c, rw [← hc] at h, cases h, apply h, apply h2, intro, apply h, exact h3, exact h3, apply h2, intro, apply h, exact h3, exact h3"
+      ]
+    },
+    "prime.1": {
+      "name": "Ce qu'est un nombre premier",
+      "teaches": "Prime p est un nom pour deux énoncés liés ensemble. Scinde-le avec cases et tu obtiens deux lignes",
+      "hints": [
+        "Te voilà devant un nouvel arbre. Celui-ci parle des nombres premiers. Prime p abrège « p vaut au moins 2, et les seuls diviseurs de p sont 1 et p ». Sors les deux énoncés du nom.",
+        "Choisis la carte cases et touche l'hypothèse h : elle se scinde en deux lignes. Le premier énoncé, 2 ≤ p, reste h. Le second, « pour tout d, si d ∣ p alors d = 1 ou d = p », apparaît sous le nom h2. Le but est exactement h, présente-la donc avec exact.",
+        "cases h, exact h"
+      ]
+    },
+    "prime.2": {
+      "name": "Diviseurs d'un nombre premier",
+      "teaches": "La seconde ligne après la scission est une flèche : « un diviseur vaut 1 ou le nombre lui-même »",
+      "hints": [
+        "Cette fois, utilise la seconde moitié. Un diviseur d de p vaut 1 ou p lui-même.",
+        "Scinde h avec cases : h2 est la flèche « si d ∣ p alors d = 1 ∨ d = p ». Applique h2 à l'hypothèse hd et hd devient d = 1 ∨ d = p, c'est-à-dire le but. En réussissant ce niveau, tu reçois la carte dvd_prime, qui fait la même chose en un seul coup.",
+        "cases h, apply h2 at hd, exact hd"
+      ]
+    },
+    "prime.3": {
+      "name": "1 n'est pas premier",
+      "teaches": "Un nombre premier vaut au moins 2, donc 1 n'est pas premier",
+      "hints": [
+        "Si 1 était premier, la première moitié dirait 2 ≤ 1. C'est impossible.",
+        "Scinde h avec cases : h est 2 ≤ 1. Écris 2 comme succ 1 avec two_eq_succ_one pour obtenir succ 1 ≤ 1, mets-la dans not_succ_le du monde Ordre et False en sort.",
+        "cases h, rw [two_eq_succ_one] at h, apply not_succ_le at h, exact h"
+      ]
+    },
+    "prime.4": {
+      "name": "Exercice : 0 n'est pas premier non plus",
+      "teaches": "La même idée pour 0",
+      "hints": [
+        "Si 0 était premier, il faudrait 2 ≤ 0. Le seul nombre qui vaut au plus 0 est 0.",
+        "Après la scission avec cases, mets h dans le_zero pour obtenir 2 = 0. Écris 2 comme succ 1 et mets-la dans succ_ne_zero pour obtenir False.",
+        "cases h, apply le_zero at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.5": {
+      "name": "2 n'est pas 1",
+      "teaches": "Écris les nombres avec succ et enlève une couche : des nombres différents montrent leur contradiction",
+      "hints": [
+        "Un diviseur d'un nombre premier vaut 1 ou ce nombre, donc des branches comme « 2 = 1 » reviendront souvent. Fabrique une carte qui les ferme.",
+        "Écris 2 comme succ 1 et 1 comme succ 0 pour obtenir succ (succ 0) = succ 0. Enlève une couche avec succ_inj : il reste succ 0 = 0, que succ_ne_zero change en False.",
+        "rw [two_eq_succ_one] at h, rw [one_eq_succ_zero] at h, apply succ_inj at h, apply succ_ne_zero at h, exact h"
+      ]
+    },
+    "prime.6": {
+      "name": "0 ne divise que 0",
+      "teaches": "Le seul multiple de 0 est 0",
+      "hints": [
+        "0 ∣ a signifie « 0 fois un certain nombre donne a ». 0 fois n'importe quoi vaut 0.",
+        "Utilise obtain sur h pour sortir c et hc : 0 * c = a. zero_mul en fait 0 = a, et en la retournant avec eq_symm tu obtiens le but.",
+        "obtain h, rw [zero_mul] at hc, apply eq_symm at hc, exact hc"
+      ]
+    },
+    "prime.7": {
+      "name": "Un diviseur n'est pas plus grand",
+      "teaches": "Un diviseur vaut au plus le nombre. Mais 0 est multiple de tout nombre : ce cas est mis à part",
+      "hints": [
+        "Si a divise b, alors a n'est pas plus grand que b. Il y a une exception : 0 est divisible par n'importe quel nombre, donc quand b vaut 0, a peut être quelconque. Distingue selon que le quotient sorti vaut 0 ou non.",
+        "Utilise obtain pour sortir c et hc : a * c = b, puis scinde c avec cases. Si c vaut 0, va à droite (right) : mul_zero change hc en 0 = b, retourne-la et présente-la. Si c vaut succ d, va à gauche (left) : réécris b en a * succ d avec hc à l'envers et développe avec mul_succ pour obtenir a ≤ a * d + a. Mets a devant avec add_comm et le_add_right ferme.",
+        "obtain h, cases c, right, rw [mul_zero] at hc, apply eq_symm at hc, exact hc, left, rw [← hc], rw [mul_succ], rw [add_comm], apply le_add_right"
+      ]
+    },
+    "prime.8": {
+      "name": "Seulement trois nombres jusqu'à 2",
+      "teaches": "Scinde « au plus » pas à pas et tu peux compter un à un les nombres possibles",
+      "hints": [
+        "Les nombres jusqu'à 2 sont 0, 1 et 2, et aucun autre. le_succ_split du monde Ordre scinde a ≤ succ b en « a ≤ b ou a = succ b ». Utilisée deux fois, elle donne trois cas.",
+        "Écris 2 comme succ 1, mets-la dans le_succ_split et scinde avec cases. Dans la branche a ≤ 1, écris 1 comme succ 0, scinde encore et utilise de nouveau cases. a ≤ 0 devient a = 0 avec le_zero. Dans chaque branche, choisis la bonne place avec left et right. Avec trois possibilités, après right tu choisis encore left ou right. Ajuste succ 0 et succ 1 côté but avec one_eq_succ_zero et two_eq_succ_one.",
+        "rw [two_eq_succ_one] at h, apply le_succ_split at h, cases h, rw [one_eq_succ_zero] at h, apply le_succ_split at h, cases h, apply le_zero at h, left, exact h, right, left, rw [one_eq_succ_zero], exact h, right, right, rw [two_eq_succ_one], exact h"
+      ]
+    },
+    "prime.9": {
+      "name": "Diviseurs de 2",
+      "teaches": "Un diviseur n'est pas plus grand, il n'y a donc que quelques candidats. Barre-les un à un",
+      "hints": [
+        "Un diviseur de 2 vaut au plus 2. Les candidats sont donc 0, 1 et 2, et 0 ne divise pas 2.",
+        "Pose le_of_dvd sur have et mets h pour obtenir h2 : d ≤ 2 ∨ 2 = 0. Scinde-la avec cases. Dans la branche d ≤ 2, fais trois cas avec le_two et scinde encore. Si d = 0, h devient 0 ∣ 2 et eq_zero_of_zero_dvd donne 2 = 0. Écris 2 comme succ 1, obtiens False avec succ_ne_zero et ferme avec contradiction. Ce qui reste, d = 1 ∨ d = 2, est le but. Ferme la branche 2 = 0 de la même façon.",
+        "have h2 := le_of_dvd h, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, contradiction, exact h2, rw [two_eq_succ_one] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.10": {
+      "name": "2 est premier",
+      "teaches": "constructor : pour montrer qu'un nombre est premier, on démontre les deux énoncés l'un après l'autre",
+      "hints": [
+        "Fabrique le premier nombre premier. Pour montrer Prime 2, il faut montrer à la fois « 2 ≤ 2 » et « un diviseur de 2 vaut 1 ou 2 ». La nouvelle carte constructor scinde le but en ces deux parties.",
+        "Scinde le but avec constructor. Le premier but, 2 ≤ 2, c'est le_refl. Le second commence par « pour tout d » : prends d avec intro, puis l'hypothèse h : d ∣ 2 avec un autre intro. Mets h dans dvd_two du niveau précédent et elle coïncide avec le but.",
+        "constructor, apply le_refl, intro, intro, apply dvd_two at h, exact h"
+      ]
+    },
+    "prime.11": {
+      "name": "Exercice : Montrer qu'un nombre est premier",
+      "teaches": "Présente ce que tu as aux deux buts créés par constructor",
+      "hints": [
+        "Tu as déjà en hypothèses les deux énoncés d'un nombre premier. Il suffit de les lier.",
+        "Scinde le but en deux avec constructor, puis présente h1 au premier but et h2 au second avec exact.",
+        "constructor, exact h1, exact h2"
+      ]
+    },
+    "prime.12": {
+      "name": "Le seul diviseur de 1 est 1",
+      "teaches": "Utilise pour 1 la méthode qui a compté les diviseurs de 2",
+      "hints": [
+        "Un diviseur de 1 vaut au plus 1, c'est donc 0 ou 1. 0 ne divise pas 1. C'est la même méthode que pour les diviseurs de 2.",
+        "Sors d ≤ 1 ∨ 1 = 0 avec have h2 := le_of_dvd h et scinde-la. Dans la branche d ≤ 1, écris 1 comme succ 0, scinde avec le_succ_split et utilise encore cases. Si d ≤ 0, le_zero donne d = 0, h devient 0 ∣ 1, et eq_zero_of_zero_dvd, one_eq_succ_zero et succ_ne_zero donnent False. Si d = succ 0, écris le 1 du but comme succ 0. Ferme aussi la branche 1 = 0 avec succ_ne_zero.",
+        "have h2 := le_of_dvd h, cases h2, rw [one_eq_succ_zero] at h2, apply le_succ_split at h2, cases h2, apply le_zero at h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, rw [one_eq_succ_zero], exact h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "prime.13": {
+      "name": "Exercice : Deux voisins n'ont que 1 comme diviseur commun",
+      "teaches": "Relie une carte du monde Pair et impair à celle que tu viens de fabriquer",
+      "hints": [
+        "Un nombre qui divise n et succ n divise aussi 1 (dvd_one_of_dvd_succ du monde Pair et impair). Et le seul nombre qui divise 1 est 1.",
+        "Pose dvd_one_of_dvd_succ sur have et mets h1 et h2 pour obtenir h3 : d ∣ 1. Mets-la dans dvd_one et elle devient d = 1.",
+        "have h3 := dvd_one_of_dvd_succ h1 h2, apply dvd_one at h3, exact h3"
+      ]
+    },
+    "prime.14": {
+      "name": "Exercice : Aucun nombre premier ne divise deux voisins",
+      "teaches": "Le seul diviseur commun de deux voisins est 1, et 1 n'est pas premier",
+      "hints": [
+        "Si un nombre premier p divise n et succ n, alors p doit valoir 1. Mais 1 n'est pas premier. Ce fait est la clé de « il y a une infinité de nombres premiers ».",
+        "Obtiens p = 1 avec have h3 := coprime_succ h1 h2. Réécris le p de hp en 1 avec h3 pour obtenir Prime 1, que not_prime_one change en False.",
+        "have h3 := coprime_succ h1 h2, rw [h3] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "prime.15": {
+      "name": "Le seul nombre premier pair est 2",
+      "teaches": "Utilise la carte des diviseurs d'un nombre premier pour 2",
+      "hints": [
+        "Si 2 divise un nombre premier p, alors 2 vaut 1 ou p lui-même. 2 n'est pas 1.",
+        "Obtiens 2 = 1 ∨ 2 = p avec have h2 := dvd_prime hp h et scinde-la. 2 = 1 devient False avec two_ne_one, ferme donc avec contradiction. Retourne 2 = p avec eq_symm et c'est le but.",
+        "have h2 := dvd_prime hp h, cases h2, apply two_ne_one at h2, contradiction, apply eq_symm at h2, exact h2"
+      ]
+    },
+    "prime.16": {
+      "name": "Exercice : Quand un nombre premier en divise un autre",
+      "teaches": "Un diviseur d'un nombre premier vaut 1 ou ce nombre, et un nombre premier n'est pas 1",
+      "hints": [
+        "Si un nombre premier p divise un nombre premier q, alors p vaut 1 ou q. Comme p est premier, il ne peut pas valoir 1.",
+        "Obtiens p = 1 ∨ p = q avec have h2 := dvd_prime hq h et scinde-la. Si p = 1, hp devient Prime 1 et not_prime_one donne False. p = q est le but tel quel.",
+        "have h2 := dvd_prime hq h, cases h2, rw [h2] at hp, apply not_prime_one at hp, contradiction, exact h2"
+      ]
+    },
+    "prime.17": {
+      "name": "Boss : Un produit n'est pas premier",
+      "teaches": "Rien de nouveau. Mets le diviseur a dans la carte des diviseurs d'un nombre premier et ferme la branche restante par la taille",
+      "hints": [
+        "Le produit de deux nombres valant au moins 2 n'est pas premier. a est un diviseur de a * b ; si a * b était premier, a vaudrait 1 ou a * b lui-même. Le premier cas contredit 2 ≤ a. Le second contredit le fait que a * b doit être plus grand que a, puisque b vaut au moins 2.",
+        "Obtiens a = 1 ∨ a = a * b avec have h2 := dvd_mul_right a b et have h3 := dvd_prime h h2, puis scinde-la. Si a = 1, ha devient 2 ≤ 1 et not_succ_le ferme. Si a = a * b, mets hb et a dans mul_le_mul_left de la Cime pour fabriquer h4 : a * 2 ≤ a * b, et réécris-la en a * 2 ≤ a avec h3 à l'envers. Quand mul_two en fait a + a ≤ a, sors a + a + c = a avec obtain et obtiens a = 0 avec add_assoc, add_right_eq_self et eq_zero_of_add_eq_zero. Alors ha devient 2 ≤ 0, une contradiction.",
+        "have h2 := dvd_mul_right a b, have h3 := dvd_prime h h2, cases h3, rw [h3] at ha, rw [two_eq_succ_one] at ha, apply not_succ_le at ha, exact ha, have h4 := mul_le_mul_left hb a, rw [← h3] at h4, rw [mul_two] at h4, obtain h4, rw [add_assoc] at hc, apply add_right_eq_self at hc, apply eq_zero_of_add_eq_zero at hc, rw [hc] at ha, apply le_zero at ha, rw [two_eq_succ_one] at ha, apply succ_ne_zero at ha, exact ha"
+      ]
+    },
+    "prime.c1": {
+      "name": "Défi : Deux nombres qui se divisent l'un l'autre",
+      "teaches": "Utilise la carte « un diviseur n'est pas plus grand » dans les deux sens. Ferme à part les branches avec 0",
+      "hints": [
+        "Si deux nombres se divisent l'un l'autre, ils sont égaux. Un diviseur n'est pas plus grand, donc a ≤ b et b ≤ a. Mais le_of_dvd vient avec la branche « quand c'est 0 ».",
+        "Utilise le_of_dvd sur h1 et sur h2 pour obtenir h3 : a ≤ b ∨ b = 0 et h4 : b ≤ a ∨ a = 0, et scinde les deux. Si les deux disent « au plus », c'est le_antisymm. Dans la branche a = 0, h1 devient 0 ∣ b donc b = 0 ; dans la branche b = 0, h2 devient 0 ∣ a donc a = 0. Réécris les deux côtés en 0 et ferme avec rfl.",
+        "have h3 := le_of_dvd h1, have h4 := le_of_dvd h2, cases h3, cases h4, have h5 := le_antisymm h3 h4, exact h5, rw [h4] at h1, apply eq_zero_of_zero_dvd at h1, rw [h4], rw [h1], rfl, rw [h3] at h2, apply eq_zero_of_zero_dvd at h2, rw [h2], rw [h3], rfl"
+      ]
+    },
+    "prime.c2": {
+      "name": "Défi : Un nombre premier plus grand que 2 est impair",
+      "teaches": "Scinde avec la carte pair-ou-impair et ferme la branche paire avec « le seul nombre premier pair est 2 »",
+      "hints": [
+        "Tout nombre premier valant au moins 3 est impair. Dans ce jeu, un nombre impair est « un nombre dont le suivant est pair » (2 ∣ succ p). Tout nombre est pair ou impair, il suffit donc de montrer qu'il ne peut pas être pair.",
+        "Sors-la avec have h2 := even_or_succ_even p et scinde. Si p est pair, even_prime donne p = 2. Alors h devient 3 ≤ 2 ; écris 3 comme succ 2 et obtiens False avec not_succ_le. L'autre branche est le but tel quel.",
+        "have h2 := even_or_succ_even p, cases h2, have h3 := even_prime hp h2, rw [h3] at h, rw [three_eq_succ_two] at h, apply not_succ_le at h, contradiction, exact h2"
+      ]
+    },
+    "prime.c3": {
+      "name": "Défi : Les seuls nombres premiers voisins sont 2 et 3",
+      "teaches": "L'un de deux voisins est pair, et le seul nombre premier pair est 2",
+      "hints": [
+        "Si p et succ p sont tous deux premiers, alors p vaut 2. L'un de deux voisins est pair, et le seul nombre premier pair est 2. Demande-toi pourquoi succ p ne peut pas être le 2.",
+        "Scinde avec have h := even_or_succ_even p. Si p est pair, even_prime hp h est le but. Si succ p est pair, even_prime hq h donne succ p = 2. Écris 2 comme succ 1 et enlève une couche avec succ_inj pour obtenir p = 1 ; alors hp devient Prime 1, une contradiction par not_prime_one.",
+        "have h := even_or_succ_even p, cases h, have h2 := even_prime hp h, exact h2, have h2 := even_prime hq h, rw [two_eq_succ_one] at h2, apply succ_inj at h2, rw [h2] at hp, apply not_prime_one at hp, contradiction"
+      ]
+    },
+    "prime.c4": {
+      "name": "Défi : 3 est premier",
+      "teaches": "Regarde les candidats 0, 1, 2, 3 un à un. Si 2 ne divise pas 3, c'est une affaire de pair et d'impair",
+      "hints": [
+        "Les candidats pour diviser 3 sont 0, 1, 2 et 3. 0 ne divise pas 3, et 1 et 3 conviennent. Reste 2. 3 est succ 2 et 2 est pair, donc 3 est impair. Le niveau est long : tu peux d'abord fabriquer « 2 ne divise pas 3 » dans la serre et l'apporter.",
+        "Scinde avec constructor. Pour 2 ≤ 3, écris 3 comme succ 2 et c'est le_succ_self. Pour le second but, après deux intro, sors d ≤ 3 ∨ 3 = 0 avec le_of_dvd et scinde. Scinde d ≤ succ 2 avec le_succ_split et fais trois cas de d ≤ 2 avec le_two. Ferme d = 0 avec eq_zero_of_zero_dvd et d = 2 avec not_even_and_odd. Fabrique 2 ∣ 2 avec have h3 := dvd_mul_right 2 1 et mul_one. d = 1, c'est left, et d = succ 2, c'est right.",
+        "constructor, rw [three_eq_succ_two], apply le_succ_self, intro, intro, have h2 := le_of_dvd h, cases h2, rw [three_eq_succ_two] at h2, apply le_succ_split at h2, cases h2, apply le_two at h2, cases h2, rw [h2] at h, apply eq_zero_of_zero_dvd at h, rw [three_eq_succ_two] at h, apply succ_ne_zero at h, contradiction, cases h2, left, exact h2, rw [h2] at h, rw [three_eq_succ_two] at h, have h3 := dvd_mul_right 2 1, rw [mul_one] at h3, have h4 := not_even_and_odd h3 h, contradiction, right, rw [three_eq_succ_two], exact h2, rw [three_eq_succ_two] at h2, apply succ_ne_zero at h2, contradiction"
+      ]
+    },
+    "factor.1": {
+      "name": "Factorielle",
+      "teaches": "La factorielle fact n : le produit de 1 jusqu'à n. Deux cartes de règle la calculent",
+      "hints": [
+        "Un nouveau mot est apparu : fact. fact n est le produit de tous les nombres de 1 à n, et en mathématiques on l'écrit n!. Tu as reçu deux cartes de règle. fact_zero dit fact 0 = 1 et fact_succ dit fact (succ n) = succ n * fact n. Comme avec les cartes de règle des puissances, on déplie une couche à la fois.",
+        "Écris 1 sous la forme succ 0 et fact_succ le déplie en succ 0 * fact 0. Change fact 0 en 1 avec fact_zero, range avec mul_one et il reste succ 0 = succ 0.",
+        "rw [one_eq_succ_zero], rw [fact_succ], rw [fact_zero], rw [mul_one], rfl"
+      ]
+    },
+    "factor.2": {
+      "name": "Exercice : La factorielle de 2",
+      "teaches": "Déplie une couche et utilise la valeur déjà trouvée",
+      "hints": [
+        "2! = 2 × 1!. Tu as trouvé 1! au niveau précédent.",
+        "Écris 2 sous la forme succ 1 et déplie avec fact_succ pour obtenir succ 1 * fact 1. Change fact 1 en 1 avec la carte fact_one du niveau précédent et utilise mul_one.",
+        "rw [two_eq_succ_one], rw [fact_succ], rw [fact_one], rw [mul_one], rfl"
+      ]
+    },
+    "factor.3": {
+      "name": "Exercice : Une factorielle est un multiple de son nombre",
+      "teaches": "Dépliée d'une couche, une factorielle est un produit, et les cartes d'arithmétique connaissent les produits",
+      "hints": [
+        "La factorielle de succ n est succ n fois quelque chose. C'est donc un multiple de succ n.",
+        "Déplie avec fact_succ pour obtenir succ n ∣ succ n * fact n. C'est exactement ce que dit dvd_mul_right, du premier niveau d'arithmétique.",
+        "rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.4": {
+      "name": "Une factorielle vaut au moins 1",
+      "teaches": "Mesure une factorielle par récurrence. Sors de l'hypothèse de récurrence « combien il faut ajouter » et utilise-le",
+      "hints": [
+        "Une factorielle ne multiplie que des nombres qui valent au moins 1, donc elle vaut toujours au moins 1. Utilise la récurrence sur n. Dans l'étape, déplie fact (succ k) jusqu'à ce que fact k apparaisse seul. L'hypothèse de récurrence peut alors servir.",
+        "En 0, ce sont fact_zero et le_refl. Dans l'étape, fabrique k * fact k + fact k avec fact_succ et succ_mul, et amène fact k devant avec add_comm. Sors c et hc : 1 + c = fact k de ih avec obtain, et utilise hc à l'envers pour changer fact k en 1 + c. Donne-lui la forme 1 + (…) avec add_assoc et le_add_right ferme le but.",
+        "induction n, rw [fact_zero], apply le_refl, rw [fact_succ], rw [succ_mul], rw [add_comm], obtain ih, rw [← hc], rw [add_assoc], apply le_add_right"
+      ]
+    },
+    "factor.5": {
+      "name": "Exercice : Une factorielle n'est pas 0",
+      "teaches": "Sors avec have la carte que tu viens de fabriquer",
+      "hints": [
+        "Une factorielle vaut au moins 1. Si elle valait 0, tu aurais 1 ≤ 0.",
+        "Sors 1 ≤ fact n avec have h2 := fact_pos n et change fact n en 0 avec h. le_zero donne 1 = 0, et une fois 1 écrit succ 0, succ_ne_zero le transforme en False.",
+        "have h2 := fact_pos n, rw [h] at h2, apply le_zero at h2, rw [one_eq_succ_zero] at h2, apply succ_ne_zero at h2, exact h2"
+      ]
+    },
+    "factor.6": {
+      "name": "Exercice : Une factorielle vaut au moins son nombre",
+      "teaches": "Multiplier par quelque chose qui vaut au moins 1 ne rend pas un nombre plus petit (une carte de la Cime)",
+      "hints": [
+        "n! est n fois (n − 1)!, et une factorielle vaut au moins 1. Multiplier par quelque chose qui vaut au moins 1 ne rend pas un nombre plus petit. Seul 0 est à regarder à part.",
+        "Sépare n avec cases. En 0, c'est zero_le. En succ d, déplie avec fact_succ pour obtenir succ d ≤ succ d * fact d. Sors 1 ≤ fact d avec have h := fact_pos d et mets h et succ d dans le_mul_of_one_le, de la Cime : le h2 qui sort est le but.",
+        "cases n, apply zero_le, rw [fact_succ], have h := fact_pos d, have h2 := le_mul_of_one_le h (succ d), exact h2"
+      ]
+    },
+    "factor.7": {
+      "name": "Les nombres jusqu'à n divisent n!",
+      "teaches": "Fais la récurrence en laissant « pour tout d » dans le but. L'hypothèse de récurrence parle alors elle aussi de tout d",
+      "hints": [
+        "Tous les nombres de 1 à n divisent n!. Cette fois, le but commence par « pour tout d ». Avant de faire entrer d, utilise d'abord la récurrence sur n. L'hypothèse de récurrence ih commence alors elle aussi par « pour tout d », et tu peux l'utiliser pour n'importe quel d.",
+        "Après induction n, fais entrer d, h : 1 ≤ d et h2 avec trois intro dans chaque branche. En 0, h2 : d ≤ 0 donne d = 0 et h devient 1 ≤ 0, une contradiction. Dans l'étape, sépare h2 en d ≤ k et d = succ k avec le_succ_split. Si d ≤ k, déplie avec fact_succ, réduis le but à d ∣ fact k avec dvd_mul_of_dvd_right et utilise apply ih. Les deux buts qui restent sont h et h2. Si d = succ k, réécris le but et ferme-le avec fact_succ et dvd_mul_right.",
+        "induction n, intro, intro, intro, apply le_zero at h2, rw [h2] at h, apply le_zero at h, rw [one_eq_succ_zero] at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h2, cases h2, rw [fact_succ], apply dvd_mul_of_dvd_right, apply ih, exact h, exact h2, rw [h2], rw [fact_succ], apply dvd_mul_right"
+      ]
+    },
+    "factor.8": {
+      "name": "Exercice : À partir de 2, une factorielle est paire",
+      "teaches": "Mets deux hypothèses dans la carte du niveau précédent. Fabrique d'abord celle qui manque",
+      "hints": [
+        "dvd_fact prend 1 ≤ d et d ≤ n et donne d ∣ fact n. Fabrique d'abord le 1 ≤ 2 qu'il faut pour d = 2.",
+        "Sors 1 ≤ succ 1 avec have h2 := one_le_succ 1 et corrige-le en 1 ≤ 2 en utilisant two_eq_succ_one à l'envers. have h3 := dvd_fact h2 h est le but.",
+        "have h2 := one_le_succ 1, rw [← two_eq_succ_one] at h2, have h3 := dvd_fact h2 h, exact h3"
+      ]
+    },
+    "factor.9": {
+      "name": "Premier, ou un diviseur plus petit",
+      "teaches": "Une carte reçue, prime_or_composite : un nombre qui vaut au moins 2 est premier, ou bien il a un diviseur qui vaut au moins 2 et qui est plus petit que lui",
+      "hints": [
+        "Tu as reçu une nouvelle carte, prime_or_composite. Un nombre n qui vaut au moins 2 est premier, ou bien il a un diviseur d qui vaut au moins 2 et qui est plus petit que n (d < n s'écrit succ d ≤ n). On le voit en regardant les diviseurs un par un, mais les coups de ce jeu ne savent pas écrire « les regarder un par un », donc tu la reçois sans la prouver.",
+        "Sors-la avec have h2 := prime_or_composite h et sépare-la avec cases. Dans la branche du nombre premier, mets-la dans hn pour obtenir False et ferme avec contradiction. L'autre branche est le but tel quel.",
+        "have h2 := prime_or_composite h, cases h2, apply hn at h2, contradiction, exact h2"
+      ]
+    },
+    "factor.10": {
+      "name": "Un nombre premier est son propre facteur premier",
+      "teaches": "Face à un but « il y a un facteur premier », propose un nombre premier et montre deux choses (il est premier, il divise)",
+      "hints": [
+        "Un nombre premier qui divise un nombre s'appelle un facteur premier de ce nombre. « Il y a un facteur premier » s'écrit ∃ q, Prime q ∧ q ∣ p. Si p est premier, p lui-même est un facteur premier.",
+        "Propose p avec use et il reste Prime p ∧ p ∣ p. Sépare-le avec constructor. La première partie est h. Pour la seconde, propose 1 et ferme avec mul_one.",
+        "use p, constructor, exact h, use 1, rw [mul_one], rfl"
+      ]
+    },
+    "factor.11": {
+      "name": "Exercice : Un facteur premier d'un nombre pair",
+      "teaches": "Propose toi-même un facteur premier",
+      "hints": [
+        "Un facteur premier de 2 * a saute aux yeux.",
+        "Propose 2 avec use et sépare avec constructor. Prime 2 est prime_two, du monde précédent, et 2 ∣ 2 * a est dvd_mul_right.",
+        "use 2, constructor, apply prime_two, apply dvd_mul_right"
+      ]
+    },
+    "factor.12": {
+      "name": "Un facteur premier d'un diviseur est un facteur premier à moi",
+      "teaches": "Propose tel quel le facteur premier que tu as sorti. Enchaîne les divisions avec dvd_trans",
+      "hints": [
+        "Si d a un facteur premier et que d divise n, ce facteur premier est aussi un facteur premier de n, car un diviseur d'un diviseur est un diviseur.",
+        "Sors c et hc : Prime c ∧ c ∣ d de h1 avec obtain et sépare-la avec cases : tu obtiens hc : Prime c et h3 : c ∣ d. Après use c et constructor, le premier but est hc. Fabrique le second avec have h4 := dvd_trans h3 h2.",
+        "obtain h1, cases hc, use c, constructor, exact hc, have h4 := dvd_trans h3 h2, exact h4"
+      ]
+    },
+    "factor.13": {
+      "name": "Boss : Un nombre à partir de 2 a un facteur premier",
+      "teaches": "Élargis l'énoncé, puis utilise la récurrence : « pour tout m plus petit que n ». L'hypothèse de récurrence atteint alors aussi des nombres bien plus petits",
+      "hints": [
+        "Un nombre m qui vaut au moins 2 a un facteur premier. Si m n'est pas premier, il a un diviseur plus petit c, et un facteur premier de c est un facteur premier de m. Mais c n'est pas le nombre juste avant m. Il peut être bien plus petit, donc l'hypothèse de récurrence ordinaire ne l'atteint pas. L'énoncé est donc élargi en « pour tout m plus petit que n » (succ m ≤ n), et la récurrence porte sur n. L'hypothèse de récurrence parle alors de tous les nombres plus petits que k.",
+        "Après induction n, fais entrer m, h et h2 avec trois intro dans chaque branche. En 0, h : succ m ≤ 0 est une contradiction par le_zero et succ_ne_zero. Dans l'étape, sépare h avec le_succ_split. Si succ m ≤ k, mets h dans ih puis h2 dans le résultat, et c'est fini. Si succ m = succ k, obtiens m = k avec succ_inj et sépare prime_or_composite h2. S'il est premier, utilise prime_factor_self. Sinon, sors hc : c ∣ m, h3 : 2 ≤ c et h4 : succ c ≤ m avec obtain et deux cases. Change le m de h4 en k avec h et il entre dans ih. Mets-y h3 et un facteur premier de c sort. prime_factor_of_dvd le transporte vers m.",
+        "induction n, intro, intro, intro, apply le_zero at h, apply succ_ne_zero at h, contradiction, intro, intro, intro, apply le_succ_split at h, cases h, apply ih at h, apply h at h2, exact h2, apply succ_inj at h, have h3 := prime_or_composite h2, cases h3, have h4 := prime_factor_self h3, exact h4, obtain h3, cases hc, cases h3, rw [h] at h4, apply ih at h4, apply h4 at h3, have h5 := prime_factor_of_dvd h3 hc, exact h5"
+      ]
+    },
+    "factor.c1": {
+      "name": "Défi : De l'énoncé élargi à l'énoncé d'origine",
+      "teaches": "Mets « n est plus petit que succ n » dans la carte de l'énoncé élargi et l'énoncé d'origine sort",
+      "hints": [
+        "La carte du boss dit « si succ m ≤ n et 2 ≤ m, alors m a un facteur premier ». Sors-en ce que nous voulions vraiment dire. n est plus petit que succ n.",
+        "Fabrique succ n ≤ succ n avec have h2 := le_refl (succ n). have h3 := exists_prime_factor_lt h2 h est le but.",
+        "have h2 := le_refl (succ n), have h3 := exists_prime_factor_lt h2 h, exact h3"
+      ]
+    },
+    "factor.c2": {
+      "name": "Défi : Un nombre premier jusqu'à n ne divise pas n! + 1",
+      "teaches": "Les nombres jusqu'à n divisent n!, et le seul diviseur commun de deux voisins est 1",
+      "hints": [
+        "Si p vaut au plus n, p divise n!. Si un tel p divisait aussi n! + 1 (succ (fact n)), il diviserait deux nombres voisins. Cela ne peut pas arriver à un nombre premier.",
+        "dvd_fact a besoin de 1 ≤ p. Fabrique 2 ≤ p avec two_le_of_prime hp et 1 ≤ 2 avec one_le_succ 1 et two_eq_succ_one, puis relie-les avec le_trans. have h5 := dvd_fact h4 h est p ∣ fact n, et coprime_succ h5 hd donne p = 1. Une fois que hp devient Prime 1, not_prime_one termine.",
+        "have h2 := two_le_of_prime hp, have h3 := one_le_succ 1, rw [← two_eq_succ_one] at h3, have h4 := le_trans h3 h2, have h5 := dvd_fact h4 h, have h6 := coprime_succ h5 hd, rw [h6] at hp, apply not_prime_one at hp, exact hp"
+      ]
+    },
+    "factor.c3": {
+      "name": "Défi : Il y a une infinité de nombres premiers",
+      "teaches": "La preuve d'Euclide : un facteur premier de n! + 1 est plus grand que n",
+      "hints": [
+        "Euclide a démontré ce théorème il y a 2300 ans. Quel que soit le nombre n que tu prends, il y a un nombre premier plus grand que n. Les nombres premiers ne s'arrêtent donc jamais. La clé est n! + 1. Ce nombre a un facteur premier, et ce facteur premier ne peut pas valoir n ou moins : tous les nombres jusqu'à n divisent n!, et un nombre premier ne peut pas diviser deux nombres voisins.",
+        "Fabrique d'abord 2 ≤ succ (fact n) : applique succ_le_succ à fact_pos n et utilise two_eq_succ_one à l'envers. Mets-le dans exists_prime_factor_lt avec le_refl (succ (succ (fact n))) et un facteur premier de succ (fact n) sort. Sors c, hc : Prime c et h3 : c ∣ succ (fact n) avec obtain et cases, puis use c, constructor, exact hc. Sépare le succ n ≤ c qui reste avec have h4 := le_or_lt c n. Si c ≤ n, fabrique 1 ≤ c, obtiens c ∣ fact n avec dvd_fact, et coprime_succ donne c = 1. hc devient Prime 1, une contradiction. L'autre branche est le but tel quel.",
+        "have h := fact_pos n, apply succ_le_succ at h, rw [← two_eq_succ_one] at h, have h2 := le_refl (succ (succ (fact n))), have h3 := exists_prime_factor_lt h2 h, obtain h3, cases hc, use c, constructor, exact hc, have h4 := le_or_lt c n, cases h4, have h5 := two_le_of_prime hc, have h6 := one_le_succ 1, rw [← two_eq_succ_one] at h6, have h7 := le_trans h6 h5, have h8 := dvd_fact h7 h4, have h9 := coprime_succ h8 h3, rw [h9] at hc, apply not_prime_one at hc, contradiction, exact h4"
+      ]
+    },
+    "vec.1": {
+      "name": "Ajouter 0 devant",
+      "teaches": "Un nouveau genre d'objet, les vecteurs (u, v, w), et les règles pour les additionner. Ajouter le vecteur nul 0 ne change rien",
+      "hints": [
+        "Te voici devant un nouvel arbre. Ses personnages principaux sont les vecteurs. On les écrit u, v, w, et tu peux les voir comme des flèches avec une direction et une longueur. Les vecteurs s'additionnent, et il existe un vecteur 0 (le vecteur nul) qui ne change rien quand on l'ajoute. Les nombres a, b, c de l'anneau apparaissent aussi, mais ce sont des objets d'un autre genre. Les cartes d'addition des vecteurs ont un v devant leur nom (vadd_comm, vadd_zero). Montre qu'ajouter le vecteur nul devant ne change rien non plus.",
+        "C'est la même preuve que le niveau 1 de « Plus et moins ». Retourne 0 + v en v + 0 avec vadd_comm, puis enlève le 0 avec vadd_zero.",
+        "rw [vadd_comm], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.2": {
+      "name": "Exercice : Parenthèses et ordre",
+      "teaches": "Dans l'addition des vecteurs aussi, les parenthèses se déplacent (vadd_assoc)",
+      "hints": [
+        "Quand on additionne trois vecteurs, les parenthèses peuvent se mettre n'importe où (vadd_assoc). Avec la règle de l'ordre, tu peux additionner dans l'ordre que tu veux.",
+        "Utilise vadd_assoc à l'envers pour obtenir u + v + w, retourne seulement les deux premiers avec vadd_comm u v, puis remets les parenthèses avec vadd_assoc.",
+        "rw [← vadd_assoc], rw [vadd_comm u v], rw [vadd_assoc], rfl"
+      ]
+    },
+    "vec.3": {
+      "name": "Moins soi-même",
+      "teaches": "Le vecteur opposé -v et la soustraction. u - v est une écriture courte de u + -v",
+      "hints": [
+        "-v est le vecteur opposé de v. Il a la même longueur et la direction contraire, donc ajouté à v il donne le vecteur nul (vadd_neg). La soustraction u - v est une écriture courte de u + -v (vsub_def).",
+        "Déplie v - v en v + -v avec vsub_def, et vadd_neg en fait 0.",
+        "rw [vsub_def], rw [vadd_neg], rfl"
+      ]
+    },
+    "vec.4": {
+      "name": "Le double",
+      "teaches": "Un nombre étire un vecteur. a * v est v rendu a fois plus long",
+      "hints": [
+        "Un vecteur peut se multiplier par un nombre de l'anneau. a * v est le vecteur v étiré a fois. On écrit toujours nombre * vecteur, dans cet ordre. Tu as reçu deux cartes de règle. add_smul dit (a + b) * v = a * v + b * v et one_smul dit 1 * v = v. Montre que (1 + 1) fois v, c'est v ajouté à lui-même.",
+        "Partage (1 + 1) * v en 1 * v + 1 * v avec add_smul, puis change 1 * v en v avec one_smul. rw réécrit d'un coup toutes les copies de la même forme.",
+        "rw [add_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.5": {
+      "name": "0 fois, c'est le vecteur nul",
+      "teaches": "0 fois un vecteur est le vecteur nul. Échange « est-ce le vecteur nul ? » contre « reste-t-il le même quand on l'ajoute à lui-même ? »",
+      "hints": [
+        "Multiplier par le nombre 0 donne le vecteur nul. Le 0 à gauche du signe égal est un nombre, celui de droite est le vecteur nul. C'est un théorème, pas une règle. La carte que tu as reçue, eq_zero_of_vadd_self, dit « si v + v = v alors v = 0 ». C'est l'idée qui t'a servi dans le monde de l'anneau pour montrer a * 0 = 0, et la preuve est la même, donc tu la reçois telle quelle.",
+        "Pose eq_zero_of_vadd_self sur apply et le but devient 0 * v + 0 * v = 0 * v. Utilise add_smul à l'envers pour le replier en (0 + 0) * v, et la carte add_zero de l'anneau réduit 0 + 0 à 0.",
+        "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
+      ]
+    },
+    "vec.6": {
+      "name": "Étirer le vecteur nul",
+      "teaches": "Le vecteur nul reste le vecteur nul, quel que soit l'étirement. La règle smul_add partage du côté du vecteur",
+      "hints": [
+        "Tu as beau étirer le vecteur nul, il reste le vecteur nul. La nouvelle carte de règle smul_add dit a * (u + v) = a * u + a * v. Reprends l'idée du niveau précédent, cette fois du côté du vecteur.",
+        "Après apply eq_zero_of_vadd_self, utilise smul_add à l'envers pour replier le but en a * (0 + 0), puis réduis l'intérieur à 0 avec vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← smul_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.7": {
+      "name": "Multiplier par le nombre opposé",
+      "teaches": "Le nombre opposé donne le vecteur opposé. Échange « est-ce le vecteur opposé ? » contre « la somme est-elle le vecteur nul ? »",
+      "hints": [
+        "-a fois un vecteur est l'opposé de a fois le vecteur. La carte que tu as reçue, eq_vneg_of_vadd_eq_zero, dit « si u + v = 0 alors v = -u ». Pour montrer qu'une chose est le vecteur opposé, montre que la somme est le vecteur nul.",
+        "Pose eq_vneg_of_vadd_eq_zero sur apply et le but devient a * v + -a * v = 0. Utilise add_smul à l'envers pour le replier en (a + -a) * v, obtiens 0 * v avec add_neg, puis utilise le zero_smul que tu as fabriqué plus tôt.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
+      ]
+    },
+    "vec.8": {
+      "name": "-1 fois, c'est le vecteur opposé",
+      "teaches": "Le vecteur étiré -1 fois est le vecteur opposé",
+      "hints": [
+        "Le vecteur opposé -v est v étiré -1 fois. Avec cette carte, le travail sur les vecteurs opposés peut se faire avec les règles de la multiplication. Tu t'en serviras contre le boss de ce monde.",
+        "Change -1 * v en -(1 * v) avec neg_smul, puis réduis 1 * v à v avec one_smul.",
+        "rw [neg_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.9": {
+      "name": "Étirer le vecteur opposé",
+      "teaches": "Étirer le vecteur opposé donne le vecteur opposé",
+      "hints": [
+        "C'est le partenaire du niveau 7. Cette fois le signe moins est sur le vecteur. Reprends la même idée avec smul_add.",
+        "Après apply eq_vneg_of_vadd_eq_zero, le but est a * v + a * -v = 0. Utilise smul_add à l'envers pour le replier en a * (v + -v), puis ferme avec vadd_neg et smul_zero.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← smul_add], rw [vadd_neg], rw [smul_zero], rfl"
+      ]
+    },
+    "vec.10": {
+      "name": "Exercice : Déplacer le signe",
+      "teaches": "Le signe est le même sur le nombre ou sur le vecteur",
+      "hints": [
+        "a * -v et -a * v valent tous les deux -(a * v).",
+        "Change le côté gauche en -(a * v) avec smul_neg et le côté droit avec neg_smul.",
+        "rw [smul_neg], rw [neg_smul], rfl"
+      ]
+    },
+    "vec.11": {
+      "name": "L'ordre des étirements",
+      "teaches": "Étirer deux fois, c'est étirer une fois par le produit (mul_smul)",
+      "hints": [
+        "La nouvelle carte de règle mul_smul dit a * b * v = a * (b * v). Étirer b fois puis a fois, c'est étirer a * b fois. Un produit de nombres se retourne (mul_comm), donc l'ordre des étirements aussi.",
+        "Utilise mul_smul à l'envers pour replier en a * b * v, retourne-le en b * a * v avec la carte mul_comm de l'anneau, puis déplie de nouveau avec mul_smul.",
+        "rw [← mul_smul], rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.12": {
+      "name": "Exercice : Déplier un produit",
+      "teaches": "Retourne le produit, puis déplie-le",
+      "hints": [
+        "a * b * v est le vecteur étiré (a * b) fois. Retourne d'abord le produit de nombres.",
+        "Obtiens b * a * v avec mul_comm, puis déplie en b * (a * v) avec mul_smul.",
+        "rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.13": {
+      "name": "Étirer une différence",
+      "teaches": "Déplie la soustraction, fais le travail, puis replie-la",
+      "hints": [
+        "Étirer une différence de vecteurs donne la différence des vecteurs étirés. Déplie la soustraction en une addition et un vecteur opposé, puis replie-la en soustraction une fois le travail fait.",
+        "Obtiens a * (u + -v) avec vsub_def et partage avec smul_add. Quand smul_neg a changé a * -v en -(a * v), utilise vsub_def à l'envers pour replier en soustraction.",
+        "rw [vsub_def], rw [smul_add], rw [smul_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.14": {
+      "name": "Étirer par une différence",
+      "teaches": "La soustraction de nombres marche pareil",
+      "hints": [
+        "Cette fois la soustraction est du côté du nombre. La soustraction de nombres se déplie avec la carte sub_def de l'anneau.",
+        "Obtiens (a + -b) * v avec sub_def et partage avec add_smul. Quand neg_smul a changé -b * v en -(b * v), utilise vsub_def à l'envers pour replier.",
+        "rw [sub_def], rw [add_smul], rw [neg_smul], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.15": {
+      "name": "Si la différence étire jusqu'à zéro",
+      "teaches": "Une carte reçue, eq_of_vsub_eq_zero : si la différence est le vecteur nul, les deux vecteurs sont égaux",
+      "hints": [
+        "La carte que tu as reçue, eq_of_vsub_eq_zero, dit « si u - v = 0 alors u = v ». La preuve est la même que dans l'anneau, donc tu la reçois telle quelle. Montre que si (a - b) fois v est le vecteur nul, alors a fois v et b fois v sont égaux.",
+        "Utilise sub_smul sur l'hypothèse h et elle devient a * v - b * v = 0. Applique eq_of_vsub_eq_zero à h et elle devient a * v = b * v.",
+        "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "vec.16": {
+      "name": "Exercice : Dans l'autre sens",
+      "teaches": "Ça marche aussi dans l'autre sens",
+      "hints": [
+        "C'est le niveau précédent retourné. Cette fois, travaille sur le but.",
+        "Déplie le but en a * v - b * v = 0 avec sub_smul, change a * v en b * v avec h, et vsub_self le ferme.",
+        "rw [sub_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.17": {
+      "name": "Boss : L'opposé d'une somme",
+      "teaches": "Vois le vecteur opposé comme -1 fois, et une seule règle de partage suffit",
+      "hints": [
+        "L'opposé d'une somme est la somme des opposés. Dans l'anneau, tu l'as prouvé par le long chemin, avec les seules règles de l'addition. Avec les vecteurs il y a un raccourci. neg_one_smul, du niveau 8, disait que -v vaut -1 * v. Vois le vecteur opposé comme -1 fois.",
+        "Utilise neg_one_smul à l'envers et le -(u + v) de gauche devient -1 * (u + v). Partage-le en -1 * u + -1 * v avec smul_add, puis utilise neg_one_smul deux fois pour revenir à -u + -v.",
+        "rw [← neg_one_smul], rw [smul_add], rw [neg_one_smul], rw [neg_one_smul], rfl"
+      ]
+    },
+    "vec.c1": {
+      "name": "Défi : Si les doubles sont égaux",
+      "teaches": "Travaille avec la différence des vecteurs étirés",
+      "hints": [
+        "Voici deux vecteurs dont les doubles sont égaux. Le double de leur différence est le vecteur nul.",
+        "Partage en (1 + 1) * u - (1 + 1) * v avec smul_sub, puis obtiens u + u - (v + v) avec two_smul deux fois. Réécris avec h et vsub_self le ferme.",
+        "rw [smul_sub], rw [two_smul], rw [two_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.c2": {
+      "name": "Défi : L'opposé de l'opposé",
+      "teaches": "Vois l'opposé de l'opposé comme -1 * -1 = 1",
+      "hints": [
+        "L'opposé du vecteur opposé est le vecteur du départ. Étirer -1 fois deux fois, c'est étirer (-1 * -1) fois, donc 1 fois. Mais Lean ne calcule pas -1 * -1 tout seul. Trouve un détour avec les cartes que tu as.",
+        "Utilise neg_one_smul v à l'envers pour changer le -v de l'intérieur en -1 * v, ce qui donne -(-1 * v). Utilise neg_smul à l'envers pour obtenir - -1 * v, et la carte neg_neg de l'anneau réduit - -1 à 1. Termine avec one_smul.",
+        "rw [← neg_one_smul v], rw [← neg_smul], rw [neg_neg], rw [one_smul], rfl"
+      ]
+    },
+    "vec.c3": {
+      "name": "Défi : Si le double et le triple sont nuls",
+      "teaches": "Le triple, c'est le double plus une fois",
+      "hints": [
+        "Un vecteur dont le double et le triple sont le vecteur nul est le vecteur nul, car si l'on retire le double du triple, il reste le vecteur lui-même.",
+        "Utilise add_smul sur h2 et elle se partage en (1 + 1) * v + 1 * v = 0. Change la première partie en 0 avec h, range avec zero_vadd et one_smul, et h2 est v = 0.",
+        "rw [add_smul] at h2, rw [h] at h2, rw [zero_vadd] at h2, rw [one_smul] at h2, exact h2"
+      ]
+    },
+    "vec.c4": {
+      "name": "Défi : Un étirement qu'on peut défaire",
+      "teaches": "Un nombre qui a un partenaire donnant 1 par multiplication peut se défaire",
+      "hints": [
+        "On ne peut pas diviser par un nombre de l'anneau. Donc a * v = 0 ne te permet pas de dire v = 0. Mais c'est possible si a a un partenaire b avec a * b = 1. v vaut 1 * v, et 1 vaut a * b.",
+        "Utilise one_smul v à l'envers pour que le but soit 1 * v = 0, puis utilise h à l'envers pour changer le 1 en a * b. Obtiens b * a * v avec mul_comm et déplie en b * (a * v) avec mul_smul. Alors h2 change a * v en 0 et smul_zero le ferme.",
+        "rw [← one_smul v], rw [← h], rw [mul_comm], rw [mul_smul], rw [h2], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.1": {
+      "name": "Envoyer une somme",
+      "teaches": "Une nouvelle lettre f et la carte de règle f_add : f envoie une somme sur la somme",
+      "hints": [
+        "Le personnage principal de ce monde est l'application linéaire f. f est une fonction qui prend un vecteur et rend un vecteur, et elle respecte deux règles. La première est f_add : envoyer une somme donne la même chose qu'additionner ce qui a été envoyé. Tourner, étirer et projeter une ombre sont des fonctions de ce genre.",
+        "u + v + w vaut (u + v) + w. Utilise f_add une fois et tu obtiens f (u + v) + f w. Utilise-la encore et f (u + v) se partage aussi.",
+        "rw [f_add], rw [f_add], rfl"
+      ]
+    },
+    "linmap.2": {
+      "name": "Le vecteur nul va sur le vecteur nul",
+      "teaches": "f envoie le vecteur nul sur le vecteur nul",
+      "hints": [
+        "Une fonction qui envoie les sommes sur les sommes envoie le vecteur nul sur le vecteur nul. Souviens-toi de la carte qui échange « est-ce le vecteur nul ? » contre « reste-t-il le même quand on l'ajoute à lui-même ? ».",
+        "Après apply eq_zero_of_vadd_self, le but est f 0 + f 0 = f 0. Utilise f_add à l'envers pour le replier en f (0 + 0), puis réduis avec vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← f_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.3": {
+      "name": "L'opposé va sur l'opposé",
+      "teaches": "f envoie un vecteur opposé sur le vecteur opposé",
+      "hints": [
+        "Pour montrer qu'une chose est le vecteur opposé, montre que la somme est le vecteur nul.",
+        "Après apply eq_vneg_of_vadd_eq_zero, le but est f v + f (-v) = 0. Utilise f_add à l'envers pour le replier en f (v + -v), puis ferme avec vadd_neg et le f_zero du niveau précédent.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← f_add], rw [vadd_neg], rw [f_zero], rfl"
+      ]
+    },
+    "linmap.4": {
+      "name": "Envoyer un vecteur étiré",
+      "teaches": "La deuxième règle, f_smul : envoyer un vecteur étiré revient à étirer le vecteur envoyé",
+      "hints": [
+        "La deuxième règle d'une application linéaire est f_smul : f (a * v) = a * f v. Mets les deux règles ensemble et f envoie « étiré puis additionné » sur « étiré puis additionné ». C'est le sens du mot linéaire.",
+        "Partage en f (a * u) + f (b * v) avec f_add, puis fais sortir les nombres avec f_smul deux fois.",
+        "rw [f_add], rw [f_smul], rw [f_smul], rfl"
+      ]
+    },
+    "linmap.5": {
+      "name": "Envoyer une différence",
+      "teaches": "f envoie une différence sur la différence",
+      "hints": [
+        "Déplie la soustraction, fais le travail, puis replie-la. Ce sont les mêmes pas qu'au niveau 13 du monde des vecteurs.",
+        "Obtiens f (u + -v) avec vsub_def et partage avec f_add. Quand f_neg a changé f (-v) en -f v, utilise vsub_def à l'envers pour replier.",
+        "rw [vsub_def], rw [f_add], rw [f_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "linmap.6": {
+      "name": "Les vecteurs envoyés sur le vecteur nul",
+      "teaches": "Le noyau : les vecteurs que f envoie sur le vecteur nul. La somme de deux vecteurs du noyau est dans le noyau",
+      "hints": [
+        "Les vecteurs que f envoie sur le vecteur nul forment le noyau de f. Si f projette une ombre, le noyau est fait des vecteurs qui suivent la direction de la lumière. Montre que la somme de deux vecteurs du noyau est encore dans le noyau.",
+        "Partage en f u + f v avec f_add et change les deux en 0 avec h1 et h2. vadd_zero réduit 0 + 0.",
+        "rw [f_add], rw [h1], rw [h2], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.7": {
+      "name": "Exercice : Étiré, il va toujours sur zéro",
+      "teaches": "Un vecteur du noyau reste dans le noyau quand on l'étire",
+      "hints": [
+        "Tu as beau étirer un vecteur du noyau, f l'envoie toujours sur le vecteur nul.",
+        "Obtiens a * f v avec f_smul, change f v en 0 avec h, et smul_zero, du monde des vecteurs, le ferme.",
+        "rw [f_smul], rw [h], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.8": {
+      "name": "La différence de deux vecteurs qui vont au même endroit",
+      "teaches": "La différence de deux vecteurs qui vont au même endroit est dans le noyau",
+      "hints": [
+        "Si f envoie u et v au même endroit, elle envoie leur différence u - v sur le vecteur nul. Le noyau rassemble « les différences que f ne voit pas ».",
+        "Partage en f u - f v avec f_sub, change f u en f v avec h, et vsub_self le ferme.",
+        "rw [f_sub], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.9": {
+      "name": "Exercice : Si la différence va sur zéro",
+      "teaches": "Dans l'autre sens : si la différence est dans le noyau, ils vont au même endroit",
+      "hints": [
+        "C'est le niveau précédent retourné. Travaille sur l'hypothèse.",
+        "Utilise f_sub sur h et elle devient f u - f v = 0. Applique eq_of_vsub_eq_zero à h et elle devient f u = f v.",
+        "rw [f_sub] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.10": {
+      "name": "Si seul le vecteur nul va sur zéro",
+      "teaches": "Si le noyau ne contient que le vecteur nul, f envoie des vecteurs différents à des endroits différents",
+      "hints": [
+        "C'est l'un des faits les plus utilisés de l'algèbre linéaire. L'hypothèse hk dit « la seule chose que f envoie sur le vecteur nul est le vecteur nul ». Alors deux vecteurs qui sont allés au même endroit sont le même vecteur. Pas besoin de comparer les valeurs de la fonction une à une. Il suffit de regarder le noyau.",
+        "Applique la carte f_sub_eq_zero du niveau 8 à h et h devient f (u - v) = 0. Applique hk à h et c'est u - v = 0, applique eq_of_vsub_eq_zero et c'est u = v.",
+        "apply f_sub_eq_zero at h, apply hk at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.11": {
+      "name": "Exercice : À rebours",
+      "teaches": "Dans l'autre sens : si f envoie des vecteurs différents à des endroits différents, le noyau ne contient que le vecteur nul",
+      "hints": [
+        "Le 0 à droite de f w = 0 peut se lire f 0, car f envoie le vecteur nul sur le vecteur nul.",
+        "Utilise f_zero à l'envers pour changer h en f w = f 0, applique hi à h, et elle devient w = 0.",
+        "rw [← f_zero] at h, apply hi at h, exact h"
+      ]
+    },
+    "linmap.12": {
+      "name": "Une deuxième application, g",
+      "teaches": "Une deuxième application linéaire g. Une preuve faite pour f marche en changeant la lettre",
+      "hints": [
+        "Une autre application linéaire est arrivée. g respecte les deux mêmes règles (g_add, g_smul). Ce qui a été prouvé sur f se prouve sur g de la même façon.",
+        "C'est comme au niveau 2. Après apply eq_zero_of_vadd_self, utilise g_add à l'envers et réduis avec vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← g_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.13": {
+      "name": "Une application après l'autre",
+      "teaches": "Composition : envoyer par f, puis par g. Elle envoie aussi les sommes sur les sommes",
+      "hints": [
+        "g (f v) est v envoyé par f, puis le résultat envoyé encore par g. Deux applications linéaires l'une après l'autre forment une application linéaire. Travaille de l'intérieur vers l'extérieur.",
+        "Partage l'intérieur en f u + f v avec f_add pour obtenir g (f u + f v), et g_add partage l'extérieur.",
+        "rw [f_add], rw [g_add], rfl"
+      ]
+    },
+    "linmap.14": {
+      "name": "Exercice : Toujours nul après la deuxième",
+      "teaches": "Le noyau de f est dans le noyau de la composition",
+      "hints": [
+        "Un vecteur que f a envoyé sur le vecteur nul est toujours le vecteur nul après g.",
+        "Change f v en 0 avec h, puis utilise g_zero.",
+        "rw [h], rw [g_zero], rfl"
+      ]
+    },
+    "linmap.15": {
+      "name": "Les vecteurs qui sont seulement étirés",
+      "teaches": "Vecteurs propres : des vecteurs dont f garde la direction et qu'elle étire seulement a fois",
+      "hints": [
+        "Un vecteur v avec f v = a * v s'appelle un vecteur propre de f, et a sa valeur propre. Cela veut dire que f ne touche pas à la direction de v et le rend seulement a fois plus long. Montre que la somme de deux vecteurs étirés par le même facteur est étirée par ce facteur aussi.",
+        "Partage avec f_add et obtiens a * u + a * v avec h1 et h2. Déplie le côté droit avec smul_add et les deux côtés sont les mêmes.",
+        "rw [f_add], rw [h1], rw [h2], rw [smul_add], rfl"
+      ]
+    },
+    "linmap.16": {
+      "name": "Exercice : Envoyé deux fois",
+      "teaches": "Appliquer f deux fois à un vecteur propre l'étire a * a fois",
+      "hints": [
+        "Applique f deux fois à un vecteur étiré a fois, et il est étiré a * a fois.",
+        "Change le f v de l'intérieur en a * v avec h pour obtenir f (a * v). Obtiens a * f v avec f_smul, puis utilise h encore pour obtenir a * (a * v). Déplie le côté droit avec mul_smul et ils coïncident.",
+        "rw [h], rw [f_smul], rw [h], rw [mul_smul], rfl"
+      ]
+    },
+    "linmap.17": {
+      "name": "Deux facteurs pour un vecteur",
+      "teaches": "Si un vecteur est étiré a fois et aussi b fois",
+      "hints": [
+        "Suppose que f étire le même vecteur a fois et aussi b fois. Alors a * v et b * v sont le même vecteur, donc leur différence (a - b) * v est le vecteur nul.",
+        "Déplie en a * v - b * v = 0 avec sub_smul. Utilise h1 à l'envers pour changer a * v en f v et h2 à l'envers pour changer b * v en f v, et vsub_self le ferme.",
+        "rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.18": {
+      "name": "Une application qui donne la même chose faite deux fois",
+      "teaches": "Projection : une application qui donne le même résultat faite deux fois ou une fois",
+      "hints": [
+        "L'ombre d'une ombre est la même ombre. Une application avec f (f w) = f w s'appelle une projection. L'hypothèse hp le dit. Pour une projection, un vecteur moins sa propre ombre, v - f v, est dans le noyau.",
+        "Partage en f v - f (f v) avec f_sub, change f (f v) en f v avec hp, et vsub_self le ferme.",
+        "rw [f_sub], rw [hp], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.19": {
+      "name": "Boss : Une application qui disparaît faite deux fois",
+      "teaches": "Quand f faite deux fois donne le vecteur nul, « plus f » se défait par « moins f »",
+      "hints": [
+        "L'hypothèse hn dit qu'appliquer f deux fois transforme tout en vecteur nul. Suppose qu'une telle f a déplacé un vecteur v en v + f v. Retire le f du vecteur déplacé et tu reviens à v. C'est la même chose que (1 + x)(1 - x) = 1 - x * x avec des nombres.",
+        "Partage f (v + f v) en f v + f (f v) avec f_add, puis ne garde que f v avec hn et vadd_zero. Déplie ce qui reste, v + f v - f v = v, avec vsub_def, regroupe f v + -f v avec vadd_assoc, puis enlève-le avec vadd_neg et vadd_zero.",
+        "rw [f_add], rw [hn], rw [vadd_zero], rw [vsub_def], rw [vadd_assoc], rw [vadd_neg], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.c1": {
+      "name": "Défi : De retour à sa place faite deux fois",
+      "teaches": "Pour une application qui revient au départ faite deux fois, v + f v ne bouge pas",
+      "hints": [
+        "Certaines applications reviennent au départ quand on les fait deux fois, comme le reflet dans un miroir (hi). Une telle f laisse v + f v à sa place.",
+        "Partage en f v + f (f v) avec f_add et change f (f v) en v avec hi pour obtenir f v + v. Retourne-le avec vadd_comm.",
+        "rw [f_add], rw [hi], rw [vadd_comm], rfl"
+      ]
+    },
+    "linmap.c2": {
+      "name": "Défi : Deux applications qu'on peut échanger",
+      "teaches": "Si f et g peuvent s'échanger, g envoie un vecteur propre de f sur un vecteur propre",
+      "hints": [
+        "L'hypothèse hc dit que f et g donnent la même chose dans les deux ordres. Si f étire v a fois, alors f étire aussi g v a fois.",
+        "Change f (g v) en g (f v) avec hc, et f v en a * v avec h. g_smul fait sortir le a.",
+        "rw [hc], rw [h], rw [g_smul], rfl"
+      ]
+    },
+    "linmap.c3": {
+      "name": "Défi : Si une application défait f",
+      "teaches": "Si une application défait f, f envoie des vecteurs différents à des endroits différents",
+      "hints": [
+        "L'hypothèse hl dit que g remet à sa place ce que f a envoyé. Alors deux vecteurs que f a envoyés au même endroit sont le même vecteur. Sors hl pour u.",
+        "Sors g (f u) = u avec have h2 := hl u. Change f u en f v avec h pour obtenir g (f v) = u, réduis le côté gauche à v avec hl, et h2 est v = u. Change le v du but en u avec h2 et c'est fini.",
+        "have h2 := hl u, rw [h] at h2, rw [hl] at h2, rw [h2], rfl"
+      ]
+    },
+    "linmap.c4": {
+      "name": "Défi : Avec des facteurs différents, seul le vecteur nul est étiré par les deux",
+      "teaches": "Valeurs propres différentes, vecteurs propres différents, quand on peut « diviser » par la différence",
+      "hints": [
+        "Si f étire un vecteur a fois et aussi b fois, alors (a - b) * v = 0 (niveau 17). Pour en tirer v = 0 il faudrait diviser par a - b, et dans un anneau on ne peut pas diviser. L'hypothèse hc donne donc un partenaire c qui, multiplié par a - b, donne 1. v vaut 1 * v, et 1 vaut c * (a - b).",
+        "Utilise one_smul v à l'envers pour que le but soit 1 * v = 0, puis utilise hc à l'envers pour le changer en c * (a - b) * v. Déplie en c * ((a - b) * v) avec mul_smul et partage l'intérieur en a * v - b * v avec sub_smul. Utilise h1 et h2 à l'envers pour changer les deux en f v, et vsub_self et smul_zero le ferment.",
+        "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
+      ]
+    },
+    "deriv.1": {
+      "name": "Dériver une somme",
+      "teaches": "Un nouveau symbole D (la dérivée) et la carte de règle D_add : la dérivée d'une somme est la somme des dérivées",
+      "hints": [
+        "Te voici devant un nouvel arbre. Ici les lettres de l'anneau se lisent comme des fonctions de x. p, q et r sont des fonctions, et 0 et 1 sont les fonctions qui valent toujours cela (fonctions constantes). Les cartes d'addition et de multiplication sont celles de l'anneau. La seule nouveauté est D. D p est la dérivée de p : la vitesse à laquelle p change. On n'utilise pas de limites. On calcule seulement avec les règles que suit D. La première règle est D_add : dériver une somme revient à dériver chaque partie puis additionner.",
+        "p + q + r vaut (p + q) + r. Utilise D_add une fois et tu obtiens D (p + q) + D r. Utilise-la encore et D (p + q) se partage aussi.",
+        "rw [D_add], rw [D_add], rfl"
+      ]
+    },
+    "deriv.2": {
+      "name": "La dérivée de 0",
+      "teaches": "La dérivée de la fonction qui vaut toujours 0 est 0. Échange « est-ce 0 ? » contre « reste-t-elle la même quand on l'ajoute à elle-même ? »",
+      "hints": [
+        "La fonction qui vaut toujours 0 ne change pas, donc sa dérivée est 0. Ce n'est pas une règle. C'est un théorème qui découle de D_add. Souviens-toi de la carte eq_zero_of_add_self qui a montré a * 0 = 0 dans le monde de l'anneau.",
+        "Pose eq_zero_of_add_self sur apply et le but devient D 0 + D 0 = D 0. Utilise D_add à l'envers pour le replier en D (0 + 0), puis réduis avec add_zero.",
+        "apply eq_zero_of_add_self, rw [← D_add], rw [add_zero], rfl"
+      ]
+    },
+    "deriv.3": {
+      "name": "La dérivée de l'opposé",
+      "teaches": "La dérivée d'une fonction dont on a changé le signe est la dérivée dont on a changé le signe",
+      "hints": [
+        "Pour montrer qu'une chose est l'opposé, montre que la somme vaut 0. La carte de l'anneau eq_neg_of_add_eq_zero s'en charge.",
+        "Pose eq_neg_of_add_eq_zero sur apply et le but devient D p + D (-p) = 0. Utilise D_add à l'envers pour le replier en D (p + -p), puis ferme avec add_neg et le D_zero que tu viens de fabriquer.",
+        "apply eq_neg_of_add_eq_zero, rw [← D_add], rw [add_neg], rw [D_zero], rfl"
+      ]
+    },
+    "deriv.4": {
+      "name": "Dériver une différence",
+      "teaches": "La dérivée d'une différence est la différence des dérivées",
+      "hints": [
+        "Déplie la soustraction, fais le travail, puis replie-la. p - q est une écriture courte de p + -q (sub_def).",
+        "Obtiens D (p + -q) avec sub_def et partage avec D_add. Quand D_neg a changé D (-q) en -D q, utilise sub_def à l'envers pour replier en soustraction.",
+        "rw [sub_def], rw [D_add], rw [D_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "deriv.5": {
+      "name": "La dérivée de x²",
+      "teaches": "La fonction X et la règle du produit D_mul : la dérivée du premier fois le second, plus le premier fois la dérivée du second",
+      "hints": [
+        "X est la fonction qui rend x. La dérivée de X est 1 (D_X). Et voici la règle la plus importante des dérivées, la règle du produit D_mul : D (p * q) = D p * q + p * D q. Pour dériver un produit, dérive un facteur à la fois et additionne. Sers-toi des deux pour montrer que la dérivée de x² est 2x. 2x est écrit X + X.",
+        "Obtiens D X * X + X * D X avec D_mul, puis change D X en 1 avec D_X. Enlève les 1 avec one_mul et mul_one et il reste X + X.",
+        "rw [D_mul], rw [D_X], rw [one_mul], rw [mul_one], rfl"
+      ]
+    },
+    "deriv.6": {
+      "name": "Exercice : La dérivée de x² + x",
+      "teaches": "Dérive un polynôme avec les cartes que tu as fabriquées",
+      "hints": [
+        "La dérivée de x² + x est 2x + 1. Utilise la carte D_X_sq que tu viens de fabriquer.",
+        "Partage avec D_add, puis change chaque partie avec D_X_sq et D_X.",
+        "rw [D_add], rw [D_X_sq], rw [D_X], rfl"
+      ]
+    },
+    "deriv.7": {
+      "name": "La dérivée de 1",
+      "teaches": "La dérivée de la fonction qui vaut toujours 1 est 0 aussi. Cette fois cela vient de la règle du produit",
+      "hints": [
+        "La fonction qui vaut toujours 1 ne change pas non plus, donc sa dérivée devrait être 0. Mais ce n'est sur aucune carte de règle. Le 1 appartient à la multiplication, donc il faut le tirer de la règle du produit. La clé est 1 = 1 * 1. Dérive 1 * 1 avec la règle du produit et D 1 apparaît deux fois.",
+        "Pose eq_zero_of_add_self sur apply et le but est D 1 + D 1 = D 1. Utilise mul_one à l'envers pour changer seulement le troisième 1 en 1 * 1 (nth_rw 3), ouvre avec D_mul et le côté droit est D 1 * 1 + 1 * D 1. Enlève les 1 avec mul_one et one_mul et les deux côtés sont les mêmes.",
+        "apply eq_zero_of_add_self, nth_rw 3 [← mul_one 1], rw [D_mul], rw [mul_one], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.8": {
+      "name": "Exercice : Une constante fois une fonction",
+      "teaches": "Une fonction dont la dérivée est 0 (une constante) sort de la dérivée",
+      "hints": [
+        "Une fonction dont la dérivée est 0 s'appelle une constante. L'hypothèse h dit que c est une constante. Quand on dérive une constante fois une fonction, la constante reste dehors.",
+        "Obtiens D c * p + c * D p avec D_mul, puis change D c en 0 avec h. Enlève la partie de devant avec zero_mul et zero_add.",
+        "rw [D_mul], rw [h], rw [zero_mul], rw [zero_add], rfl"
+      ]
+    },
+    "deriv.9": {
+      "name": "La dérivée du double",
+      "teaches": "1 + 1 est aussi une constante. La dérivée du double d'une fonction est le double de la dérivée",
+      "hints": [
+        "1 + 1 est la fonction qui vaut toujours 2. La dérivée de 1 est 0, donc celle de 1 + 1 est 0 aussi.",
+        "Ouvre avec D_mul et tu obtiens D (1 + 1) * p + (1 + 1) * D p. Change D (1 + 1) en 0 + 0 avec D_add et D_one, réduis avec add_zero, puis enlève la partie de devant avec zero_mul et zero_add.",
+        "rw [D_mul], rw [D_add], rw [D_one], rw [add_zero], rw [zero_mul], rw [zero_add], rfl"
+      ]
+    },
+    "deriv.10": {
+      "name": "La dérivée d'un carré",
+      "teaches": "La dérivée de p² est 2 · p · p'. Un premier aperçu de la règle de la chaîne",
+      "hints": [
+        "La dérivée de x² était 2x. Que se passe-t-il si une fonction p quelconque prend la place de X ? Ce n'est pas 2p. 2p est multiplié une fois de plus par la dérivée de p. La dérivée de la fonction du dedans suit. C'est un premier aperçu de la règle de la chaîne.",
+        "Obtiens D p * p + p * D p avec D_mul. Retourne la partie de devant en p * D p avec mul_comm (D p) p et la même chose apparaît deux fois. Partage le côté droit en 1 * (p * D p) + 1 * (p * D p) avec add_mul, enlève les 1 avec one_mul, et les côtés sont les mêmes.",
+        "rw [D_mul], rw [mul_comm (D p) p], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.11": {
+      "name": "Exercice : x fois une fonction",
+      "teaches": "La dérivée de x fois une fonction",
+      "hints": [
+        "Dérive x · p. Avec la règle du produit, X est dérivé et devient 1.",
+        "Obtiens D X * p + X * D p avec D_mul, puis réduis la partie de devant à p avec D_X et one_mul.",
+        "rw [D_mul], rw [D_X], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.12": {
+      "name": "Dériver puis multiplier, multiplier puis dériver",
+      "teaches": "« Multiplier par x puis dériver » et « dériver puis multiplier par x » sont différents. La différence est toujours la fonction du départ",
+      "hints": [
+        "Multiplier une fonction par x puis dériver, ce n'est pas la même chose que dériver puis multiplier par x. L'ordre change le résultat. Chose étonnante, la différence entre les deux est toujours la fonction p du départ. C'est l'équation même par laquelle la mécanique quantique dit que position et impulsion ne s'échangent pas.",
+        "Change D (X * p) en p + X * D p avec le D_X_mul que tu viens de fabriquer et tu as p + X * D p - X * D p. La carte de l'anneau add_sub_cancel enlève ce qui a été ajouté puis retiré.",
+        "rw [D_X_mul], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "deriv.13": {
+      "name": "Un produit de trois",
+      "teaches": "La dérivée d'un produit de trois : dérive un facteur à la fois",
+      "hints": [
+        "Un produit de trois suit la même règle. Dérive un facteur à la fois et additionne les trois résultats.",
+        "p * q * r vaut (p * q) * r. Utilise D_mul deux fois et tu obtiens (D p * q + p * D q) * r + p * q * D r, puis partage la partie de devant avec add_mul.",
+        "rw [D_mul], rw [D_mul], rw [add_mul], rfl"
+      ]
+    },
+    "deriv.14": {
+      "name": "La dérivée de x³",
+      "teaches": "La dérivée de x³ est 3x². L'exposant descend devant",
+      "hints": [
+        "La dérivée de x³ est 3x². Lis x³ comme x² · x et la règle du produit ramène la dérivée de x². Étale les deux côtés en X * X ajouté trois fois et ils coïncident.",
+        "Utilise D_mul, D_X_sq, D_X et mul_one dans l'ordre et le côté gauche est (X + X) * X + X * X. Utilise add_mul une fois et le côté gauche s'étale en X * X + X * X + X * X. Utilise-la encore deux fois et le côté droit se partage en 1 * (X * X) ajouté trois fois. Enlève les 1 avec one_mul et les formes sont les mêmes.",
+        "rw [D_mul], rw [D_X_sq], rw [D_X], rw [mul_one], rw [add_mul], rw [add_mul], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "deriv.15": {
+      "name": "Deux fonctions dont le produit vaut 1",
+      "teaches": "Lis la règle du produit à l'envers. Si un produit est constant, la somme des dérivées prises tour à tour est 0",
+      "hints": [
+        "Un anneau n'a pas de division, donc 1/p ne s'écrit pas. À la place, une hypothèse donne un q dont le produit avec p vaut 1. Le côté gauche du but ressemble exactement au côté droit de la règle du produit. Lis la règle à l'envers.",
+        "Utilise D_mul à l'envers et le côté gauche se replie en D (p * q). Change p * q en 1 avec h et ferme avec D_one.",
+        "rw [← D_mul], rw [h], rw [D_one], rfl"
+      ]
+    },
+    "deriv.16": {
+      "name": "Exercice : La dérivée d'un inverse",
+      "teaches": "Pose sur le but la carte que tu viens de fabriquer",
+      "hints": [
+        "C'est le même fait écrit avec un opposé. Voilà pourquoi la dérivée de 1/p porte un signe moins.",
+        "Pose eq_neg_of_add_eq_zero sur apply et le but est p * D q + D p * q = 0. Retourne l'ordre avec add_comm et il a la forme de D_of_inv, donc pose-la sur apply et ferme le p * q = 1 qui reste avec h.",
+        "apply eq_neg_of_add_eq_zero, rw [add_comm], apply D_of_inv, exact h"
+      ]
+    },
+    "deriv.17": {
+      "name": "Boss : Un produit dérivé deux fois",
+      "teaches": "Dérive un produit deux fois et le terme du milieu apparaît deux fois. La même forme que (a + b)² = a² + 2ab + b²",
+      "hints": [
+        "Dérive un produit deux fois. Une dérivée donne deux termes, et dériver chacun de nouveau avec la règle du produit en donne quatre. Parmi eux D p * D q apparaît deux fois, pour la même raison que ab apparaît deux fois quand on développe (a + b)². On l'appelle la règle de Leibniz.",
+        "Utilise D_mul, D_add, D_mul et D_mul dans l'ordre et le côté gauche est D (D p) * q + D p * D q + (D p * D q + p * D (D q)). À droite, étale (1 + 1) * (D p * D q) en D p * D q ajouté deux fois avec add_mul et one_mul. Il ne reste que des parenthèses. Utilise add_assoc trois fois et les parenthèses des deux côtés se rassemblent à la fin.",
+        "rw [D_mul], rw [D_add], rw [D_mul], rw [D_mul], rw [add_mul], rw [one_mul], rw [add_assoc], rw [add_assoc], rw [add_assoc], rfl"
+      ]
+    },
+    "deriv.c1": {
+      "name": "Défi : Un produit de constantes",
+      "teaches": "Un produit de constantes est une constante",
+      "hints": [
+        "Multiplie deux fonctions dont la dérivée est 0 et la dérivée est toujours 0.",
+        "Ouvre avec D_mul et change les dérivées en 0 avec h1 et h2. Range avec zero_mul, mul_zero et add_zero.",
+        "rw [D_mul], rw [h1], rw [h2], rw [zero_mul], rw [mul_zero], rw [add_zero], rfl"
+      ]
+    },
+    "deriv.c2": {
+      "name": "Défi : Intégration par parties",
+      "teaches": "Trouve une fonction dont la dérivée est p · q'. La formule de l'intégration par parties",
+      "hints": [
+        "Intégrer, c'est dériver à l'envers. Tu veux une fonction dont la dérivée est p * D q. Si tu connais une intégrale r de D p * q (hypothèse h), la réponse est p * q - r. La méthode s'appelle l'intégration par parties.",
+        "Ouvre avec D_sub et D_mul et tu obtiens D p * q + p * D q - D r. Change D r en D p * q avec h, retourne la somme de devant avec add_comm, et add_sub_cancel le ferme.",
+        "rw [D_sub], rw [D_mul], rw [h], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "deriv.c3": {
+      "name": "Défi : Une fonction dont le carré est x",
+      "teaches": "La dérivée de √x. On peut connaître la dérivée sans connaître la formule",
+      "hints": [
+        "Suppose qu'une fonction p a pour carré x. C'est √x. Sans savoir à quoi ressemble p, tu peux dire ce qu'est sa dérivée : 2 · p · p' = 1, c'est-à-dire p' = 1/(2√x). Demande-toi où tu as déjà vu le côté gauche du but.",
+        "Le côté gauche est le côté droit de D_sq. Utilise D_sq à l'envers pour obtenir D (p * p), change p * p en X avec h, puis ferme avec D_X.",
+        "rw [← D_sq], rw [h], rw [D_X], rfl"
+      ]
+    },
+    "deriv.c4": {
+      "name": "Défi : La dérivée d'un cube",
+      "teaches": "La dérivée de p³ est 3 · p² · p'",
+      "hints": [
+        "Dérive p³ et tu obtiens 3p² fois la dérivée de p. Lis p³ comme p² · p et utilise la règle du produit et D_sq. Ensuite il s'agit de faire coïncider l'ordre et les parenthèses des produits. Partage 1 + 1 + 1 à droite en (1 + 1) et 1 pour le comparer plus facilement avec la gauche.",
+        "Transforme le côté gauche en (1 + 1) * (p * D p) * p + p * p * D p avec D_mul et D_sq. Partage le côté droit en (1 + 1) * (p * p * D p) + 1 * (p * p * D p) avec add_mul et enlève le 1 avec one_mul. Utilise mul_assoc deux fois, ajuste l'ordre avec mul_comm (D p) p, puis utilise mul_assoc à l'envers sur p * (p * D p) pour ajuster les parenthèses.",
+        "rw [D_mul], rw [D_sq], rw [add_mul (1 + 1) 1 (p * p * D p)], rw [one_mul], rw [mul_assoc], rw [mul_assoc], rw [mul_comm (D p) p], rw [← mul_assoc p p (D p)], rfl"
+      ]
+    },
+    "wave.1": {
+      "name": "Sinus et cosinus",
+      "teaches": "De nouvelles fonctions sin et cos et les cartes de règle D_sin et D_cos : la dérivée du sinus est le cosinus, celle du cosinus est moins sinus",
+      "hints": [
+        "Deux nouvelles fonctions sont arrivées. sin et cos montent et descendent comme des vagues. Pour un point qui tourne sur un cercle, sin est sa hauteur et cos sa position en largeur. Ici tu ne connais que deux règles, pas leur allure. La dérivée de sin est cos (D_sin), et la dérivée de cos est -sin (D_cos).",
+        "Partage avec D_add et change avec D_sin et D_cos pour obtenir cos + -sin. Utilise sub_def à l'envers pour replier en soustraction.",
+        "rw [D_add], rw [D_sin], rw [D_cos], rw [← sub_def], rfl"
+      ]
+    },
+    "wave.2": {
+      "name": "Le sinus dérivé deux fois",
+      "teaches": "Dérive le sinus deux fois et il revient avec seulement le signe changé",
+      "hints": [
+        "Dérive sin deux fois et tu obtiens -sin. Revenir avec seulement le signe changé après deux dérivées, c'est l'équation de ce qui oscille : ressorts, pendules, son.",
+        "Change l'intérieur en cos avec D_sin, puis dérive encore une fois avec D_cos.",
+        "rw [D_sin], rw [D_cos], rfl"
+      ]
+    },
+    "wave.3": {
+      "name": "Exercice : Le cosinus dérivé deux fois",
+      "teaches": "Il en va de même pour le cosinus",
+      "hints": [
+        "cos dérivé deux fois vaut -cos aussi. Cette fois la dérivée d'un opposé se trouve au milieu.",
+        "Obtiens D (-sin) avec D_cos, change-le en -D sin avec le D_neg du monde des dérivées, puis utilise D_sin.",
+        "rw [D_cos], rw [D_neg], rw [D_sin], rfl"
+      ]
+    },
+    "wave.4": {
+      "name": "Sinus fois cosinus",
+      "teaches": "Utilise la règle du produit sur des fonctions trigonométriques",
+      "hints": [
+        "Dérive sin · cos. La règle du produit donne cos² - sin².",
+        "Obtiens cos * cos + sin * -sin avec D_mul, D_sin et D_cos. Sors le signe avec la carte de l'anneau mul_neg, puis utilise sub_def à l'envers pour replier en soustraction.",
+        "rw [D_mul], rw [D_sin], rw [D_cos], rw [mul_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "wave.5": {
+      "name": "Le carré du sinus",
+      "teaches": "Utilise la carte du carré D_sq",
+      "hints": [
+        "C'est la dérivée de sin². Le D_sq fabriqué dans le monde des dérivées est la carte faite pour cela.",
+        "Obtiens (1 + 1) * (sin * D sin) avec D_sq, puis change avec D_sin.",
+        "rw [D_sq], rw [D_sin], rfl"
+      ]
+    },
+    "wave.6": {
+      "name": "Exercice : Le carré du cosinus",
+      "teaches": "Sors le signe",
+      "hints": [
+        "La dérivée de cos² porte un signe moins.",
+        "Obtiens (1 + 1) * (cos * -sin) avec D_sq et D_cos, puis utilise mul_neg deux fois pour sortir le signe tout à fait.",
+        "rw [D_sq], rw [D_cos], rw [mul_neg], rw [mul_neg], rfl"
+      ]
+    },
+    "wave.7": {
+      "name": "sin² + cos² ne change pas",
+      "teaches": "La dérivée de sin² + cos² est 0. Un point qui tourne sur un cercle reste à la même distance du centre",
+      "hints": [
+        "Tu as peut-être entendu l'équation sin² + cos² = 1. Elle dit qu'un point qui tourne sur un cercle est toujours à la même distance du centre. Ici tu ne peux pas dire que la valeur est 1, mais tu peux prouver qu'elle ne change pas : sa dérivée est 0.",
+        "Partage avec D_add et change avec D_sin_sq et D_cos_sq pour obtenir (1 + 1) * (sin * cos) + -((1 + 1) * (cos * sin)). Ajuste l'ordre avec mul_comm cos sin et add_neg le ferme.",
+        "rw [D_add], rw [D_sin_sq], rw [D_cos_sq], rw [mul_comm cos sin], rw [add_neg], rfl"
+      ]
+    },
+    "wave.8": {
+      "name": "La fonction exponentielle",
+      "teaches": "Une nouvelle fonction exp et la carte de règle D_exp : une fonction qui est sa propre dérivée",
+      "hints": [
+        "exp est la fonction exponentielle eˣ. Elle a une seule règle : sa dérivée est elle-même (D_exp). Plus elle est grande, plus elle grandit vite, comme des intérêts composés ou un nombre de bactéries. Dérive le carré de exp et tu obtiens le double du carré.",
+        "Obtiens (1 + 1) * (exp * D exp) avec D_sq, puis change avec D_exp.",
+        "rw [D_sq], rw [D_exp], rfl"
+      ]
+    },
+    "wave.9": {
+      "name": "x fois l'exponentielle",
+      "teaches": "La règle du produit et D_exp",
+      "hints": [
+        "La dérivée de x · eˣ est (1 + x) · eˣ.",
+        "Obtiens 1 * exp + X * exp avec D_mul, D_X et D_exp. Partage le côté droit avec add_mul et c'est la même expression.",
+        "rw [D_mul], rw [D_X], rw [D_exp], rw [add_mul], rfl"
+      ]
+    },
+    "wave.10": {
+      "name": "Exercice : L'exponentielle fois le sinus",
+      "teaches": "Utilise trois règles ensemble",
+      "hints": [
+        "eˣ · sin x est une fonction qui oscille de plus en plus fort.",
+        "Obtiens exp * sin + exp * cos avec D_mul, D_exp et D_sin. Partage le côté droit avec mul_add et c'est la même expression.",
+        "rw [D_mul], rw [D_exp], rw [D_sin], rw [mul_add], rfl"
+      ]
+    },
+    "wave.11": {
+      "name": "Des fonctions qui sont leur propre dérivée",
+      "teaches": "L'équation différentielle D p = p. La somme de deux solutions est une solution",
+      "hints": [
+        "À partir d'ici, une hypothèse dit seulement ce que fait la dérivée, pas à quoi ressemble la fonction. Une telle équation s'appelle une équation différentielle. D p = p dit « la dérivée est la fonction elle-même », et exp est une solution. Montre que la somme de deux solutions est aussi une solution.",
+        "Partage avec D_add et change avec h1 et h2.",
+        "rw [D_add], rw [h1], rw [h2], rfl"
+      ]
+    },
+    "wave.12": {
+      "name": "Exercice : Une constante fois une solution",
+      "teaches": "Une constante fois une solution est une solution",
+      "hints": [
+        "Une solution fois une constante est aussi une solution. Ainsi D p = p n'a pas une solution mais énormément, de la forme c · eˣ.",
+        "Ouvre avec D_mul et change D c en 0 avec hc. Enlève la partie de devant avec zero_mul et zero_add, puis change D p en p avec h.",
+        "rw [D_mul], rw [hc], rw [zero_mul], rw [zero_add], rw [h], rfl"
+      ]
+    },
+    "wave.13": {
+      "name": "Une fonction qui grandit fois une qui diminue",
+      "teaches": "eˣ · e⁻ˣ est constant",
+      "hints": [
+        "p est une fonction qui est sa propre dérivée (elle grandit comme eˣ), et q est une fonction dont la dérivée est son opposé (elle diminue comme e⁻ˣ). Multiplie-les et ce qui diminue compense ce qui grandit, donc le produit ne change pas.",
+        "Ouvre avec D_mul et change avec h1 et h2 pour obtenir p * q + p * -q. Sors le signe avec mul_neg et add_neg le ferme.",
+        "rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [add_neg], rfl"
+      ]
+    },
+    "wave.14": {
+      "name": "Une paire comme le sinus et le cosinus",
+      "teaches": "Pour une paire dont les dérivées sont l'une l'autre, la somme des carrés ne change pas",
+      "hints": [
+        "Au niveau 7 tu as montré que sin² + cos² ne change pas. Il n'a fallu que « la dérivée de sin est cos, celle de cos est -sin ». Donc pour toute paire dans la même relation, la somme des carrés ne change pas. Pour un ressort, cela dit que l'énergie se conserve.",
+        "Partage avec D_add et utilise D_sq deux fois. Change les dérivées avec h1 et h2 pour obtenir (1 + 1) * (p * q) + (1 + 1) * (q * -p). Sors le signe avec mul_neg deux fois, ajuste l'ordre avec mul_comm q p, et add_neg le ferme.",
+        "rw [D_add], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_neg], rw [mul_neg], rw [mul_comm q p], rw [add_neg], rfl"
+      ]
+    },
+    "wave.15": {
+      "name": "Exercice : Une fonction qui diminue, dérivée deux fois",
+      "teaches": "Utilise l'hypothèse deux fois",
+      "hints": [
+        "Une fonction dont la dérivée est son opposé redevient elle-même après deux dérivées.",
+        "Change l'intérieur en -q avec h et obtiens -D q avec D_neg. Utilise h encore pour obtenir - -q, et neg_neg enlève les signes.",
+        "rw [h], rw [D_neg], rw [h], rw [neg_neg], rfl"
+      ]
+    },
+    "wave.16": {
+      "name": "L'équation de l'oscillation",
+      "teaches": "Des fonctions dont la dérivée seconde est leur opposé. La somme de deux en est une aussi",
+      "hints": [
+        "D (D p) = -p est l'équation de l'oscillation. sin et cos en étaient des solutions (niveaux 2 et 3). La somme de deux solutions est aussi une solution. Voilà pourquoi deux vagues l'une sur l'autre font encore une vague.",
+        "Utilise D_add deux fois pour partager en D (D p) + D (D q) et change avec h1 et h2. Étale le côté droit en -p + -q avec la carte de l'anneau neg_add_distrib.",
+        "rw [D_add], rw [D_add], rw [h1], rw [h2], rw [neg_add_distrib], rfl"
+      ]
+    },
+    "wave.17": {
+      "name": "Boss : Ce que gardent deux ondes",
+      "teaches": "Pour deux solutions p, q de l'équation de l'oscillation, p · q' - p' · q ne change pas",
+      "hints": [
+        "Voici deux solutions de l'équation de l'oscillation. Tu ne sais pas à quoi elles ressemblent. Pourtant la quantité p * D q - D p * q ne change pas. Quand p est cos et q est sin, cette quantité est exactement cos² + sin². On l'appelle le wronskien, et il sert à savoir si deux solutions sont vraiment différentes.",
+        "Partage avec D_sub et utilise D_mul deux fois pour obtenir D p * D q + p * D (D q) - (D (D p) * q + D p * D q). Change les dérivées secondes avec h1 et h2, sors les signes avec mul_neg et neg_mul, et tu as D p * D q + -(p * q) - (-(p * q) + D p * D q). Retourne la somme de devant avec add_comm et tu retires une chose d'elle-même, donc sub_self le ferme.",
+        "rw [D_sub], rw [D_mul], rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [neg_mul], rw [add_comm], rw [sub_self], rfl"
+      ]
+    },
+    "wave.c1": {
+      "name": "Défi : x sin x + cos x",
+      "teaches": "Vérifie une intégrale de x cos x",
+      "hints": [
+        "Dérive x · sin x + cos x et sin disparaît, il ne reste que x · cos x. Lu à l'envers, tu as trouvé une intégrale de x · cos x.",
+        "Partage avec D_add et change avec D_X_mul, D_sin et D_cos pour obtenir sin + X * cos + -sin. Envoie -sin devant avec add_comm et la carte de l'anneau neg_add_cancel_left enlève sin.",
+        "rw [D_add], rw [D_X_mul], rw [D_sin], rw [D_cos], rw [add_comm], rw [neg_add_cancel_left], rfl"
+      ]
+    },
+    "wave.c2": {
+      "name": "Défi : Une intégrale de x eˣ",
+      "teaches": "Une fonction dont la dérivée est x · eˣ",
+      "hints": [
+        "La fonction dont la dérivée est x · eˣ est x · eˣ - eˣ. L'intégration par parties trouve cette réponse. Ici tu la vérifies en dérivant.",
+        "Partage avec D_sub et change avec D_X_mul et D_exp pour obtenir exp + X * exp - exp. Retourne la somme de devant avec add_comm et add_sub_cancel le ferme.",
+        "rw [D_sub], rw [D_X_mul], rw [D_exp], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "wave.c3": {
+      "name": "Défi : Une paire qui devient l'une l'autre",
+      "teaches": "Pour une paire dont les dérivées sont l'une l'autre sans signe, la différence des carrés ne change pas",
+      "hints": [
+        "Cette paire n'a pas de signe moins. La dérivée de chacune est simplement l'autre. Les fonctions hyperboliques cosh et sinh forment une telle paire. C'est maintenant la différence des carrés, et non la somme, qui ne change pas.",
+        "Partage avec D_sub et utilise D_sq deux fois. Change avec h1 et h2 pour obtenir (1 + 1) * (p * q) - (1 + 1) * (q * p). Ajuste l'ordre avec mul_comm q p et sub_self le ferme.",
+        "rw [D_sub], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_comm q p], rw [sub_self], rfl"
+      ]
+    },
+    "wave.c4": {
+      "name": "Défi : L'inverse de l'exponentielle",
+      "teaches": "Une fonction dont le produit avec eˣ vaut 1 a pour dérivée son opposé. La dérivée de e⁻ˣ",
+      "hints": [
+        "Voici une fonction q dont le produit avec exp vaut 1. C'est e⁻ˣ. Montre que sa dérivée est -q. Tu sais seulement que exp * q = 1. Donne l'hypothèse h à D_of_inv, du monde des dérivées, et tu obtiens une équation qui contient D q. Pour ne garder que D q il faut se débarrasser de exp, et comme il n'y a pas de division, on s'en débarrasse en multipliant par q.",
+        "Obtiens D exp * q + exp * D q = 0 avec have h2 := D_of_inv h. Réduis-la à 1 + exp * D q = 0 avec D_exp et h, applique-lui eq_neg_of_add_eq_zero et h2 est exp * D q = -1. Utilise one_mul à l'envers pour écrire le D q du but comme 1 * D q, et utilise h à l'envers pour changer le 1 en exp * q. Obtiens q * (exp * D q) avec mul_comm exp q et mul_assoc, puis h2 le change en q * -1, et mul_neg et mul_one en font -q.",
+        "have h2 := D_of_inv h, rw [D_exp] at h2, rw [h] at h2, apply eq_neg_of_add_eq_zero at h2, rw [← one_mul (D q)], rw [← h], rw [mul_comm exp q], rw [mul_assoc], rw [h2], rw [mul_neg], rw [mul_one], rfl"
+      ]
+    },
+    "chance.1": {
+      "name": "Deux événements qui ne se chevauchent pas",
+      "teaches": "Les événements et la probabilité P. Carte de règle P_add : si deux événements ne se chevauchent pas, leurs probabilités s'ajoutent",
+      "hints": [
+        "Te voici devant un nouvel arbre. A et B sont des événements, comme « le dé donne un nombre pair ». A ∪ B est « A ou B », A ∩ B est « A et B », et ∅ est l'événement qui ne peut pas se produire. P A est la probabilité que A se produise, et c'est un nombre de l'anneau. Les cartes d'addition et de multiplication sont donc celles de l'anneau. La première règle est P_add : si deux événements ne peuvent pas se produire en même temps (A ∩ B = ∅), la probabilité de « A ou B » est la somme des deux probabilités.",
+        "Le côté droit du but est P B + P A, dans l'autre ordre. Change-le en P A + P B avec add_comm, puis pose P_add sur apply ; le but qui reste est A ∩ B = ∅, exactement l'hypothèse h.",
+        "rw [add_comm], apply P_add, exact h"
+      ]
+    },
+    "chance.2": {
+      "name": "Exercice : Trois événements",
+      "teaches": "Utiliser P_add sur une hypothèse change cette hypothèse en une égalité de probabilités",
+      "hints": [
+        "Voici trois événements dont deux quelconques ne se chevauchent pas. P_add s'utilise aussi sur une hypothèse. Sur une hypothèse « ne se chevauchent pas », elle la change en « la probabilité de la réunion est la somme des probabilités ».",
+        "Avec apply, utilise P_add sur h2 et h2 devient P (A ∪ B ∪ C) = P (A ∪ B) + P C. Réécris le but avec h2 et fais de même avec h1.",
+        "apply P_add at h2, rw [h2], apply P_add at h1, rw [h1], rfl"
+      ]
+    },
+    "chance.3": {
+      "name": "Cela se produit, ou non",
+      "teaches": "L'événement contraire Aᶜ et l'événement certain Ω. La probabilité de A plus celle de non A vaut 1",
+      "hints": [
+        "Aᶜ est l'événement « A ne se produit pas » (le contraire). Ω est l'événement qui se produit à coup sûr, et sa probabilité est 1 (P_univ). A et Aᶜ ne se produisent pas en même temps (inter_compl), et l'un des deux se produit à coup sûr (union_compl). Avec ces trois faits, montre que la probabilité que cela se produise plus celle que cela ne se produise pas vaut 1. Ne pars pas du but : sors un fait connu comme hypothèse et travaille-le.",
+        "Pose inter_compl sur have et donne A ; tu obtiens h : A ∩ Aᶜ = ∅. Utilise P_add sur h et h devient P (A ∪ Aᶜ) = P A + P Aᶜ. Avec union_compl et P_univ, le côté gauche de h devient 1, donc h : 1 = P A + P Aᶜ. Utilise h à l'envers pour fermer le but.",
+        "have h := inter_compl A, apply P_add at h, rw [union_compl] at h, rw [P_univ] at h, rw [← h], rfl"
+      ]
+    },
+    "chance.4": {
+      "name": "La probabilité du contraire",
+      "teaches": "La probabilité que cela ne se produise pas vaut 1 moins celle que cela se produise",
+      "hints": [
+        "Une probabilité difficile à compter directement, comme « obtenir au moins un 6 », se calcule en comptant le contraire et en le retirant de 1. Voici cette formule. Il suffit de réécrire le 1 avec la carte que tu viens de fabriquer.",
+        "Utilise P_compl_add à l'envers (donne A) pour changer 1 en P A + P Aᶜ. Échange l'ordre avec add_comm et tu as P Aᶜ + P A - P A ; la carte d'anneau add_sub_cancel enlève ce qui est ajouté puis retiré.",
+        "rw [← P_compl_add A], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.5": {
+      "name": "Exercice : Le contraire d'un événement certain",
+      "teaches": "Si un événement a la probabilité 1, son contraire a la probabilité 0",
+      "hints": [
+        "Si la probabilité de A est 1, celle de non A est 0.",
+        "Avec P_compl tu obtiens 1 - P A, et avec h tu changes P A en 1. sub_self change 1 - 1 en 0.",
+        "rw [P_compl], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "chance.6": {
+      "name": "L'événement impossible",
+      "teaches": "La probabilité de l'événement impossible est 0. Ce n'est pas dans les règles : il faut le déduire",
+      "hints": [
+        "Que la probabilité de ∅ soit 0 semble évident, mais ce n'est sur aucune carte de règle. Il faut le déduire. ∅ est le contraire de Ω (compl_univ). En donnant Ω à P_compl_add, on obtient donc 1 + P ∅ = 1. Tu voudrais maintenant enlever le 1 des deux côtés, mais pour cela le côté droit doit aussi avoir la forme « 1 plus quelque chose ».",
+        "Pose P_compl_add sur have et donne Ω. Utilise P_univ et compl_univ sur h et tu as h : 1 + P ∅ = 1. Utilise add_zero à l'envers pour changer seulement le deuxième 1 en 1 + 0 (nth_rw 2) ; tu as h : 1 + P ∅ = 1 + 0. Utilise add_left_cancel sur h et le 1 de devant disparaît : h : P ∅ = 0.",
+        "have h := P_compl_add Ω, rw [P_univ] at h, rw [compl_univ] at h, nth_rw 2 [← add_zero 1] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "chance.7": {
+      "name": "Soustraire 0",
+      "teaches": "Encore une carte d'anneau : soustraire 0 ne change rien",
+      "hints": [
+        "Il faudra bientôt soustraire quelque chose de probabilité 0. Cette carte n'a pas été fabriquée dans les mondes de l'anneau, alors fabrique-la ici. a est un nombre, pas un événement.",
+        "Avec sub_def tu obtiens a + -0 ; neg_zero change -0 en 0 et add_zero change a + 0 en a.",
+        "rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
+      ]
+    },
+    "chance.8": {
+      "name": "Découper un événement en deux",
+      "teaches": "A se découpe en « A et B » et « A et non B ». La probabilité se découpe de la même façon",
+      "hints": [
+        "L'événement A se divise en deux morceaux selon que B se produit ou non : A ∩ B et A ∩ Bᶜ. Réunis, ils donnent A (split), et ils ne se chevauchent pas (split_disj). La probabilité de A est donc la somme des probabilités des deux morceaux. C'est l'idée la plus utilisée dans les calculs de probabilités.",
+        "Pose split_disj sur have et donne A et B ; tu obtiens h, qui dit que les deux morceaux ne se chevauchent pas. Utilise P_add sur h, puis split pour que le côté gauche de h soit P A ; tu as h : P A = P (A ∩ B) + P (A ∩ Bᶜ). Réécris P A dans le but avec h et les deux côtés sont identiques.",
+        "have h := split_disj A B, apply P_add at h, rw [split] at h, rw [h], rfl"
+      ]
+    },
+    "chance.9": {
+      "name": "Exercice : La probabilité de A et non B",
+      "teaches": "Réécrire la formule découpée sous forme de soustraction",
+      "hints": [
+        "La probabilité que A se produise et pas B est celle de A moins celle que les deux se produisent. C'est le même chemin que pour la probabilité du contraire.",
+        "Pose P_split sur have et donne A et B pour sortir h : P (A ∩ B) + P (A ∩ Bᶜ) = P A. Utilise h à l'envers pour changer P A en la somme des deux morceaux. Échange les deux avec add_comm, et add_sub_cancel enlève ce qui est ajouté puis retiré.",
+        "have h := P_split A B, rw [← h], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.10": {
+      "name": "Exercice : S'ils ne se chevauchent pas",
+      "teaches": "Enchaîner trois cartes que tu as fabriquées",
+      "hints": [
+        "Si A et B ne peuvent pas se produire en même temps, « A et non B » est simplement A. Vérifie-le avec les probabilités.",
+        "Avec P_inter_compl tu obtiens P A - P (A ∩ B) ; avec h et P_empty la fin devient 0. La carte sub_zero que tu viens de fabriquer enlève le 0 soustrait.",
+        "rw [P_inter_compl], rw [h], rw [P_empty], rw [sub_zero], rfl"
+      ]
+    },
+    "chance.11": {
+      "name": "Découper la réunion",
+      "teaches": "A ∪ B se découpe en A et « la partie de B qui n'est pas dans A »",
+      "hints": [
+        "Quand A et B peuvent se chevaucher, on ne peut pas utiliser P_add directement. On redécoupe donc A ∪ B en deux morceaux qui ne se chevauchent pas : A tout entier et la partie de B qui n'est pas dans A (B ∩ Aᶜ). Réunis, ils donnent A ∪ B (union_rest), et ils ne se chevauchent pas (rest_disj).",
+        "Pose rest_disj sur have et donne A et B. Utilise P_add sur h, puis union_rest pour que le côté gauche de h soit P (A ∪ B) ; h est alors identique au but.",
+        "have h := rest_disj A B, apply P_add at h, rw [union_rest] at h, exact h"
+      ]
+    },
+    "chance.12": {
+      "name": "Exercice : S'il n'y a rien à ajouter",
+      "teaches": "Si B ne dépasse pas de A, la réunion ne change pas la probabilité",
+      "hints": [
+        "Dire qu'il n'y a pas de partie de B hors de A, c'est dire que B est dans A. Réunir B à A ne change alors rien.",
+        "Avec P_union_rest tu obtiens P A + P (B ∩ Aᶜ) ; avec h et P_empty la fin devient 0. Ferme avec add_zero.",
+        "rw [P_union_rest], rw [h], rw [P_empty], rw [add_zero], rfl"
+      ]
+    },
+    "chance.13": {
+      "name": "Le contraire du contraire",
+      "teaches": "La probabilité du contraire du contraire est celle de départ. On le montre avec les probabilités seules, sans règle disant que les événements sont égaux",
+      "hints": [
+        "« Il n'est pas vrai que A ne se produit pas » devrait être le même événement que A, mais aucune carte de règle ne le dit. On peut pourtant montrer que les probabilités sont égales. En utilisant P_compl deux fois, on obtient 1 - (1 - P A). Le reste est du calcul dans l'anneau.",
+        "Utilise P_compl deux fois et tu as 1 - (1 - P A) = P A. Avec sub_def 1 (1 - P A), ouvre la soustraction extérieure en 1 + -(1 - P A), puis retourne -(1 - P A) en P A - 1 avec neg_sub. Avec add_comm tu obtiens P A - 1 + 1, et sub_add_cancel ferme.",
+        "rw [P_compl], rw [P_compl], rw [sub_def 1 (1 - P A)], rw [neg_sub], rw [add_comm], rw [sub_add_cancel], rfl"
+      ]
+    },
+    "chance.14": {
+      "name": "Boss : Réunion et intersection",
+      "teaches": "Quand deux événements se chevauchent : la probabilité de la réunion plus celle de l'intersection est la somme des deux probabilités",
+      "hints": [
+        "Si tu ajoutes simplement P A et P B, tu comptes deux fois la partie commune A ∩ B. D'où P (A ∪ B) + P (A ∩ B) = P A + P B. C'est le principe d'inclusion-exclusion. Sers-toi des deux découpages que tu as fabriqués : à gauche, découpe A ∪ B en A et le reste ; à droite, découpe B en sa partie commune avec A et le reste. La nouvelle règle inter_comm dit que A ∩ B et B ∩ A sont le même événement.",
+        "Avec P_union_rest, le côté gauche devient P A + P (B ∩ Aᶜ) + P (A ∩ B). Pose P_split sur have et donne B et A pour sortir h : P (B ∩ A) + P (B ∩ Aᶜ) = P B ; utilise h à l'envers pour découper P B à droite. Avec inter_comm B A, change B ∩ A en A ∩ B et les deux côtés ont les mêmes trois termes. Déplace la parenthèse de gauche vers l'arrière avec add_assoc et échange les deux derniers avec add_comm ; c'est la même expression.",
+        "rw [P_union_rest], have h := P_split B A, rw [← h], rw [inter_comm B A], rw [add_assoc], rw [add_comm (P (B ∩ Aᶜ)) (P (A ∩ B))], rfl"
+      ]
+    },
+    "chance.c1": {
+      "name": "Défi : La forme avec une soustraction",
+      "teaches": "La probabilité de la réunion : ajouter, puis retirer une fois le chevauchement",
+      "hints": [
+        "Réécris la formule du boss sous la forme des manuels : ajoute les deux probabilités et retire une fois la partie commune.",
+        "Utilise P_union_add_inter à l'envers pour changer P A + P B en P (A ∪ B) + P (A ∩ B), et add_sub_cancel ferme.",
+        "rw [← P_union_add_inter], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.c2": {
+      "name": "Défi : Si la partie commune est A tout entier",
+      "teaches": "Si la probabilité de l'intersection est égale à celle de A, celle de la réunion est celle de B",
+      "hints": [
+        "Dire que A ∩ B a la même probabilité que A, c'est dire que, pour les probabilités, A est dans B. En réunissant A, on garde donc la probabilité de B. Sors la formule du boss comme hypothèse et enlève la même chose des deux côtés.",
+        "Pose P_union_add_inter sur have et donne A et B. Avec h, change P (A ∩ B) en P A dans h2 et tu as h2 : P (A ∪ B) + P A = P A + P B. Avec add_comm (P A) (P B), échange le côté droit ; les deux côtés finissent par P A, et add_right_cancel sur h2 l'enlève.",
+        "have h2 := P_union_add_inter A B, rw [h] at h2, rw [add_comm (P A) (P B)] at h2, apply add_right_cancel at h2, exact h2"
+      ]
+    },
+    "chance.c3": {
+      "name": "Défi : Trois morceaux",
+      "teaches": "A ∪ B, c'est trois morceaux : « A seul », « B seul » et « les deux »",
+      "hints": [
+        "La réunion de deux événements se divise en trois morceaux qui ne se chevauchent pas : A seul se produit, B seul se produit, les deux se produisent. Ce sont les trois régions du diagramme de Venn.",
+        "Avec P_union_rest, le côté droit devient P A + P (B ∩ Aᶜ). Pose P_split sur have, donne A et B pour sortir h, puis utilise h à l'envers pour découper P A en P (A ∩ B) + P (A ∩ Bᶜ). Les deux côtés ont maintenant les mêmes trois termes dans un ordre différent. À gauche, amène P (A ∩ B) en tête avec add_comm et déplace la parenthèse vers l'avant avec add_assoc à l'envers.",
+        "rw [P_union_rest], have h := P_split A B, rw [← h], rw [add_comm (P (A ∩ Bᶜ) + P (B ∩ Aᶜ)) (P (A ∩ B))], rw [← add_assoc], rfl"
+      ]
+    },
+    "chance.c4": {
+      "name": "Défi : Si les deux se produisent à coup sûr",
+      "teaches": "Deux événements de probabilité 1 se produisent ensemble avec la probabilité 1",
+      "hints": [
+        "Si A et B ont tous deux la probabilité 1, la probabilité qu'ils se produisent ensemble est aussi 1. Dans un anneau on ne compare pas les grandeurs, donc tu ne peux pas utiliser « une probabilité ne dépasse pas 1 ». C'est pourquoi on donne en hypothèse que la réunion a la probabilité 1.",
+        "Pose P_union_add_inter sur have et donne A et B. Avec ha, hb et hu, change h en 1 + P (A ∩ B) = 1 + 1 ; add_left_cancel sur h enlève le 1 de devant.",
+        "have h := P_union_add_inter A B, rw [ha] at h, rw [hb] at h, rw [hu] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "cond.1": {
+      "name": "Une probabilité avec condition",
+      "teaches": "Le nouveau symbole Pc et la carte de règle mul_rule : la probabilité conditionnelle fois la probabilité de la condition est la probabilité que les deux se produisent",
+      "hints": [
+        "Pc A B est « la probabilité que A se produise sachant que B s'est produit ». Dans les livres on écrit P(A | B) et on parle de probabilité conditionnelle. Par exemple, la probabilité d'être en retard en ne regardant que les jours de pluie. Dans un anneau il n'y a pas de division, donc on ne peut pas écrire « P (A ∩ B) divisé par P B » ; on l'écrit avec un produit. mul_rule : Pc A B * P B = P (A ∩ B). B se produit et, là-dedans, A se produit : les deux se sont produits.",
+        "Avec mul_rule, le côté gauche devient P (A ∩ B) ; échange l'ordre avec inter_comm.",
+        "rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.2": {
+      "name": "Une condition qui n'en est pas une",
+      "teaches": "Conditionner par l'événement certain donne la probabilité ordinaire",
+      "hints": [
+        "Ω se produit à coup sûr, donc la condition « quand Ω s'est produit » n'apprend rien. Pc A Ω est donc simplement P A. La nouvelle règle inter_univ dit que A ∩ Ω = A.",
+        "Pose mul_rule sur have et donne A et Ω ; tu obtiens h : Pc A Ω * P Ω = P (A ∩ Ω). Avec P_univ et mul_one le côté gauche devient Pc A Ω, et avec inter_univ le côté droit devient P A.",
+        "have h := mul_rule A Ω, rw [P_univ] at h, rw [mul_one] at h, rw [inter_univ] at h, exact h"
+      ]
+    },
+    "cond.3": {
+      "name": "Exercice : Se prendre soi-même pour condition",
+      "teaches": "La probabilité de A quand A s'est produit",
+      "hints": [
+        "Si tu sais que A s'est produit, A s'est produit sans aucun doute. Sans division, on ne peut pas écrire « Pc A A = 1 » ; c'est donc écrit multiplié par P A. La nouvelle règle inter_self est A ∩ A = A.",
+        "Avec mul_rule tu obtiens P (A ∩ A) ; réduis avec inter_self.",
+        "rw [mul_rule], rw [inter_self], rfl"
+      ]
+    },
+    "cond.4": {
+      "name": "Retourner la condition",
+      "teaches": "Théorème de Bayes : la formule qui relie « A sachant B » et « B sachant A »",
+      "hints": [
+        "« La probabilité d'un test positif quand on est malade » et « la probabilité d'être malade quand le test est positif » sont différentes. Le théorème de Bayes relie les deux. Les deux côtés sont la même « probabilité que les deux se produisent », écrite de deux façons.",
+        "Utilise mul_rule deux fois et tu as P (A ∩ B) = P (B ∩ A) ; ferme avec inter_comm.",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.5": {
+      "name": "Exercice : S'ils ne se produisent pas ensemble",
+      "teaches": "La probabilité conditionnelle d'événements qui ne se produisent pas ensemble",
+      "hints": [
+        "Si A et B ne peuvent pas se produire en même temps, A n'a aucun moyen de se produire quand B s'est produit.",
+        "Avec mul_rule tu obtiens P (A ∩ B) ; avec h et P_empty cela devient 0.",
+        "rw [mul_rule], rw [h], rw [P_empty], rfl"
+      ]
+    },
+    "cond.6": {
+      "name": "Séparer en cas et ajouter",
+      "teaches": "Formule des probabilités totales : séparer le cas B et le cas non B, puis ajouter",
+      "hints": [
+        "Quand la probabilité de A est difficile à voir directement, on sépare en cas. La probabilité d'être en retard un jour de pluie et celle d'être en retard un jour sans pluie, chacune multipliée par la probabilité d'un tel jour, donnent ensemble la probabilité totale d'être en retard. La carte de découpage P_split du monde des événements sert de nouveau.",
+        "Utilise mul_rule deux fois et tu as P (A ∩ B) + P (A ∩ Bᶜ) ; P_split le replie en P A.",
+        "rw [mul_rule], rw [mul_rule], rw [P_split], rfl"
+      ]
+    },
+    "cond.7": {
+      "name": "Exercice : Trois événements à la suite",
+      "teaches": "Multiplier les probabilités conditionnelles à la suite donne la probabilité que tout se produise",
+      "hints": [
+        "C se produit, puis B, puis A : on multiplie ces probabilités à la suite. C'est le calcul qu'on fait en tirant des cartes une à une.",
+        "Utilise mul_rule et l'intérieur de la parenthèse se replie en P (B ∩ C) ; tu as Pc A (B ∩ C) * P (B ∩ C) et tu peux utiliser mul_rule encore une fois.",
+        "rw [mul_rule], rw [mul_rule], rfl"
+      ]
+    },
+    "cond.8": {
+      "name": "La forme complète du théorème de Bayes",
+      "teaches": "Quand on retourne la condition, le dénominateur est la somme sur les cas",
+      "hints": [
+        "C'est la forme qu'on utilise vraiment dans les problèmes de tests. On connaît seulement « la probabilité d'un test positif quand on est malade » et « celle d'un test positif quand on ne l'est pas » ; la probabilité d'un test positif, P A, est inconnue. À sa place vient la somme sur les cas. Cela paraît long, mais deux cartes déjà fabriquées suffisent.",
+        "P_total replie l'intérieur de la parenthèse en P A. Ce qui reste, Pc B A * P A = Pc A B * P B, devient la même expression une fois réécrit avec bayes.",
+        "rw [P_total], rw [bayes], rfl"
+      ]
+    },
+    "cond.9": {
+      "name": "Des événements sans rapport",
+      "teaches": "Indépendance : la probabilité que les deux se produisent est le produit des deux probabilités. Avec la condition, la probabilité ne change pas",
+      "hints": [
+        "Quand on lance une pièce deux fois, le premier résultat n'a aucun effet sur le second. Deux événements de ce genre sont dits indépendants, ce qui s'écrit P (A ∩ B) = P A * P B. C'est ce que dit l'hypothèse h. S'ils sont indépendants, savoir que B s'est produit laisse la probabilité de A inchangée (c'est écrit avec les deux côtés multipliés par P B).",
+        "Avec mul_rule, le côté gauche devient P (A ∩ B) ; c'est la même égalité que l'hypothèse h.",
+        "rw [mul_rule], exact h"
+      ]
+    },
+    "cond.10": {
+      "name": "L'indépendance est réciproque",
+      "teaches": "Si A est indépendant de B, B est indépendant de A",
+      "hints": [
+        "L'indépendance n'est pas une propriété à sens unique. Écrite dans l'autre ordre, elle dit la même chose.",
+        "Avec inter_comm, retourne B ∩ A en A ∩ B, et avec mul_comm, retourne P B * P A en P A * P B ; c'est identique à h.",
+        "rw [inter_comm], rw [mul_comm], exact h"
+      ]
+    },
+    "cond.11": {
+      "name": "Exercice : Sans chevauchement et pourtant indépendants",
+      "teaches": "« Ne pas se produire ensemble » et « indépendants » sont deux choses différentes",
+      "hints": [
+        "On confond facilement ne pas se chevaucher et être indépendants. Deux événements qui ne peuvent pas se produire ensemble sont au contraire étroitement liés : si l'un se produit, l'autre non. Pour que les deux propriétés soient vraies, le produit des deux probabilités doit être 0.",
+        "Utilise h2 à l'envers pour changer P A * P B en P (A ∩ B), puis avec h1 et P_empty cela devient 0.",
+        "rw [← h2], rw [h1], rw [P_empty], rfl"
+      ]
+    },
+    "cond.12": {
+      "name": "Indépendant aussi du contraire",
+      "teaches": "Si A est indépendant de B, il l'est aussi du fait que B ne se produise pas",
+      "hints": [
+        "Si le fait que B se produise n'a pas de rapport avec A, le fait que B ne se produise pas non plus. En réécrivant les deux côtés avec les cartes P_inter_compl et P_compl du monde des événements, on obtient la même chose.",
+        "Avec P_inter_compl, le côté gauche devient P A - P (A ∩ B), puis avec h, P A - P A * P B. Le côté droit devient P A * (1 - P B) avec P_compl ; ouvre-le avec mul_sub et mul_one et c'est la même expression.",
+        "rw [P_inter_compl], rw [h], rw [P_compl], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "cond.13": {
+      "name": "Exercice : L'événement certain",
+      "teaches": "L'événement certain est indépendant de tout événement",
+      "hints": [
+        "Ω se produit toujours, donc il n'apprend rien sur aucun événement. Il est donc indépendant de tous.",
+        "Avec inter_univ le côté gauche devient P A ; avec P_univ et mul_one le côté droit devient P A.",
+        "rw [inter_univ], rw [P_univ], rw [mul_one], rfl"
+      ]
+    },
+    "cond.14": {
+      "name": "Boss : Aucun des deux ne se produit",
+      "teaches": "Si A et B sont indépendants, leurs deux contraires le sont aussi. Utilise deux fois sur des hypothèses une carte que tu as fabriquée",
+      "hints": [
+        "Si A et B sont indépendants, « A ne se produit pas » et « B ne se produit pas » le sont aussi. En forçant par le calcul, c'est long. Regarde plutôt la carte indep_compl que tu viens de fabriquer : elle remplace par son contraire le second d'une paire indépendante. Comment remplacer aussi le premier ?",
+        "Pose indep_compl sur have et donne h ; tu obtiens h2 : P (A ∩ Bᶜ) = P A * P Bᶜ. Échange l'ordre dans h2 avec inter_comm et mul_comm et tu as h2 : P (Bᶜ ∩ A) = P Bᶜ * P A, c'est-à-dire que Bᶜ et A sont indépendants. Utilise indep_compl une nouvelle fois là-dessus et tu obtiens h3 : P (Bᶜ ∩ Aᶜ) = P Bᶜ * P Aᶜ. Échange l'ordre dans le but avec inter_comm et mul_comm et c'est identique à h3.",
+        "have h2 := indep_compl h, rw [inter_comm] at h2, rw [mul_comm] at h2, have h3 := indep_compl h2, rw [inter_comm], rw [mul_comm], exact h3"
+      ]
+    },
+    "cond.c1": {
+      "name": "Défi : Avec une condition, cela reste une probabilité",
+      "teaches": "Sous la même condition, la probabilité de A plus celle de non A vaut 1 (multiplié par la probabilité de la condition)",
+      "hints": [
+        "Quand B s'est produit, la probabilité que A se produise plus celle que A ne se produise pas devrait valoir 1. Même avec une condition, une probabilité reste une probabilité. Sans division, c'est écrit avec les deux côtés multipliés par P B. Cette fois, c'est la condition B qu'on découpe selon A.",
+        "Utilise mul_rule deux fois et tu as P (A ∩ B) + P (Aᶜ ∩ B). Avec inter_comm A B et inter_comm Aᶜ B, amène B devant dans les deux et tu as P (B ∩ A) + P (B ∩ Aᶜ) ; P_split le replie en P B.",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm A B], rw [inter_comm Aᶜ B], rw [P_split], rfl"
+      ]
+    },
+    "cond.c2": {
+      "name": "Défi : Un événement indépendant de lui-même",
+      "teaches": "Un événement indépendant de lui-même n'a que la probabilité 0 ou 1",
+      "hints": [
+        "Un événement peut-il être indépendant de lui-même ? Il faudrait P A = P A * P A. Les seuls nombres égaux à leur carré sont 0 et 1, donc un tel événement ne se produit jamais ou se produit à coup sûr. Dans un anneau il n'y a pas de bonne façon d'écrire « 0 ou 1 » ; c'est donc écrit P A * (1 - P A) = 0.",
+        "Utilise inter_self sur h et tu as h : P A = P A * P A. Ouvre le but avec mul_sub et mul_one pour avoir P A - P A * P A ; utilise h à l'envers pour changer P A * P A en P A, et sub_self ferme.",
+        "rw [inter_self] at h, rw [mul_sub], rw [mul_one], rw [← h], rw [sub_self], rfl"
+      ]
+    },
+    "cond.c3": {
+      "name": "Défi : La même probabilité dans les deux cas",
+      "teaches": "Si la probabilité conditionnelle de A a la même valeur que B se produise ou non, cette valeur est la probabilité de A",
+      "hints": [
+        "Si la probabilité de A est le même nombre k que B se produise ou non, elle vaut aussi k quand on ne sait rien de B. En réécrivant P A avec la carte P_total, k apparaît deux fois. Mets k en facteur.",
+        "Pose P_total sur have et donne A et B pour sortir h3 ; utilise h3 à l'envers pour changer P A en Pc A B * P B + Pc A Bᶜ * P Bᶜ. Avec h1 et h2, change les probabilités conditionnelles en k et tu as k * P B + k * P Bᶜ. Utilise mul_add à l'envers pour le replier en k * (P B + P Bᶜ), puis ferme avec P_compl_add et mul_one.",
+        "have h3 := P_total A B, rw [← h3], rw [h1], rw [h2], rw [← mul_add], rw [P_compl_add], rw [mul_one], rfl"
+      ]
+    },
+    "expect.1": {
+      "name": "L'espérance d'une somme",
+      "teaches": "Les variables aléatoires et l'espérance E. Carte de règle E_add : l'espérance d'une somme est la somme des espérances",
+      "hints": [
+        "Dans ce monde, on lit les lettres de l'anneau comme des variables aléatoires. X, Y, Z sont des nombres dont la valeur dépend du résultat, comme « le nombre donné par le dé ». Les cartes d'addition et de multiplication sont celles de l'anneau. La nouveauté est E. E X est l'espérance de X, c'est-à-dire la moyenne sur un grand nombre d'essais. La première règle est E_add : l'espérance d'une somme est la somme des espérances. Elle vaut même si les deux variables sont liées entre elles.",
+        "X + Y + Z est (X + Y) + Z. Utilise E_add deux fois.",
+        "rw [E_add], rw [E_add], rfl"
+      ]
+    },
+    "expect.2": {
+      "name": "L'espérance de 0",
+      "teaches": "L'espérance de la variable qui vaut toujours 0 est 0",
+      "hints": [
+        "La moyenne d'une variable aléatoire qui vaut toujours 0 est 0. Ce n'est pas dans les règles : cela vient de E_add. Souviens-toi de la carte eq_zero_of_add_self des mondes de l'anneau.",
+        "Pose eq_zero_of_add_self sur apply et le but devient E 0 + E 0 = E 0. Utilise E_add à l'envers pour le replier en E (0 + 0), puis réduis avec add_zero.",
+        "apply eq_zero_of_add_self, rw [← E_add], rw [add_zero], rfl"
+      ]
+    },
+    "expect.3": {
+      "name": "L'espérance avec le signe changé",
+      "teaches": "L'espérance d'une variable dont on change le signe est l'espérance dont on change le signe",
+      "hints": [
+        "Pour montrer qu'une chose est l'opposé d'une autre, il suffit de montrer que leur somme est 0 (eq_neg_of_add_eq_zero).",
+        "Pose eq_neg_of_add_eq_zero sur apply et le but devient E X + E (-X) = 0. Utilise E_add à l'envers pour le replier en E (X + -X), puis ferme avec add_neg et E_zero.",
+        "apply eq_neg_of_add_eq_zero, rw [← E_add], rw [add_neg], rw [E_zero], rfl"
+      ]
+    },
+    "expect.4": {
+      "name": "L'espérance d'une différence",
+      "teaches": "L'espérance d'une différence est la différence des espérances",
+      "hints": [
+        "On ouvre la soustraction, on travaille, puis on la referme.",
+        "Avec sub_def tu obtiens E (X + -Y), que tu sépares avec E_add. Quand E_neg a changé E (-Y) en -E Y, utilise sub_def à l'envers pour replier en une soustraction.",
+        "rw [sub_def], rw [E_add], rw [E_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "expect.5": {
+      "name": "Exercice : Retirer 1",
+      "teaches": "Carte de règle E_one : l'espérance de la variable qui vaut toujours 1 est 1",
+      "hints": [
+        "La deuxième règle est E_one : la moyenne d'une variable aléatoire qui vaut toujours 1 est 1. Dans l'arbre du calcul, D 1 = 0 pouvait se déduire, mais E 1 = 1 ne le peut pas ; on le reçoit donc comme règle.",
+        "Avec E_sub tu obtiens E X - E 1 ; réécris avec E_one.",
+        "rw [E_sub], rw [E_one], rfl"
+      ]
+    },
+    "expect.6": {
+      "name": "L'espérance d'une espérance",
+      "teaches": "Carte de règle E_E_mul : une espérance est un nombre fixé, donc elle sort de E. Prendre l'espérance une seconde fois ne change rien",
+      "hints": [
+        "C'est la troisième et dernière règle. E X ne dépend plus du résultat : c'est un nombre fixé. La moyenne d'un nombre fixé fois quelque chose est ce nombre fois la moyenne. E_E_mul : E (E X * Y) = E X * E Y. Avec cette règle, on montre que l'espérance d'une espérance est la même. Mais dans E (E X) il n'y a pas de produit. Il faut en fabriquer un.",
+        "Utilise mul_one à l'envers pour changer seulement le premier E X en E X * 1 (nth_rw 1). Le côté gauche est alors E (E X * 1) et tu peux utiliser E_E_mul. Quand tu as E X * E 1, ferme avec E_one et mul_one.",
+        "nth_rw 1 [← mul_one (E X)], rw [E_E_mul], rw [E_one], rw [mul_one], rfl"
+      ]
+    },
+    "expect.7": {
+      "name": "Exercice : Retirer la moyenne",
+      "teaches": "Si on retire à une variable aléatoire sa moyenne, l'espérance devient 0",
+      "hints": [
+        "Si tu retires à X sa moyenne, tu obtiens une variable aléatoire de moyenne 0. Elle mesure de combien on s'écarte de la moyenne (l'écart) et servira plus tard pour la variance.",
+        "Avec E_sub tu obtiens E X - E (E X) ; avec E_E la fin devient E X, et sub_self ferme.",
+        "rw [E_sub], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.8": {
+      "name": "Multiplier par un nombre fixé",
+      "teaches": "Ce qui est égal à sa propre espérance (une constante) sort de E",
+      "hints": [
+        "L'hypothèse E c = c signifie que c est un nombre fixé qui ne dépend pas du résultat (une constante) : en faire la moyenne ne le change pas. Les constantes sortent de E. E_E_mul ne fait sortir que la forme « E de quelque chose » ; il faut donc réécrire c sous cette forme.",
+        "Utilise hc à l'envers et tous les c deviennent E c ; tu as E (E c * X) = E c * E X. Utilise E_E_mul et les deux côtés sont identiques.",
+        "rw [← hc], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.9": {
+      "name": "Exercice : Une espérance multipliée à l'arrière",
+      "teaches": "Une espérance multipliée à l'arrière sort aussi",
+      "hints": [
+        "E_E_mul est la forme avec l'espérance devant. Fabrique aussi une carte pour la forme avec l'espérance derrière.",
+        "Avec mul_comm X (E Y), échange l'ordre pour avoir E (E Y * X), puis utilise E_E_mul. Quand tu as E Y * E X, échange de nouveau avec mul_comm (E Y) (E X).",
+        "rw [mul_comm X (E Y)], rw [E_E_mul], rw [mul_comm (E Y) (E X)], rfl"
+      ]
+    },
+    "expect.10": {
+      "name": "La variance",
+      "teaches": "Le nouveau symbole Var (variance) et la carte var_def : la moyenne du carré moins le carré de la moyenne. La variance d'une constante est 0",
+      "hints": [
+        "Var X est la variance de X. Elle mesure à quel point les valeurs sont dispersées autour de la moyenne. La définition est var_def : Var X = E (X * X) - E X * E X, c'est-à-dire la moyenne du carré moins le carré de la moyenne. Une constante, qui vaut toujours la même chose, n'est pas dispersée du tout ; sa variance devrait donc être 0.",
+        "Ouvre avec var_def et tu as E (c * c) - E c * E c. Utilise hc à l'envers pour changer seulement le premier c en E c (nth_rw 1) ; tu as E (E c * c), que E_E_mul change en E c * E c. On retire la même chose, donc sub_self ferme.",
+        "rw [var_def], nth_rw 1 [← hc], rw [E_E_mul], rw [sub_self], rfl"
+      ]
+    },
+    "expect.11": {
+      "name": "Un autre regard sur la variance",
+      "teaches": "La variance est l'espérance de « X moins sa moyenne » fois X",
+      "hints": [
+        "Dans la définition de la variance, on ne voit pas la valeur moins la moyenne. Pourtant, en ouvrant le côté droit, on retrouve la définition.",
+        "Ouvre le côté gauche avec var_def. Le côté droit s'ouvre avec sub_mul en E (X * X - E X * X) ; sépare avec E_sub, puis change E (E X * X) en E X * E X avec E_E_mul.",
+        "rw [var_def], rw [sub_mul], rw [E_sub], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.12": {
+      "name": "La covariance",
+      "teaches": "Le nouveau symbole Cov (covariance) et la carte cov_def. La covariance avec soi-même est la variance",
+      "hints": [
+        "Cov X Y est la covariance de X et Y. Elle mesure à quel point les deux grandissent et diminuent ensemble. La définition est cov_def : Cov X Y = E (X * Y) - E X * E Y. Elle ressemble à la définition de la variance : en mettant X à la place de Y, on obtient la variance.",
+        "Ouvre les deux côtés avec cov_def et var_def, et c'est la même expression.",
+        "rw [cov_def], rw [var_def], rfl"
+      ]
+    },
+    "expect.13": {
+      "name": "Exercice : Échanger l'ordre",
+      "teaches": "La covariance ne change pas quand on échange l'ordre",
+      "hints": [
+        "La façon dont X et Y bougent ensemble est la même que celle dont Y et X bougent ensemble.",
+        "Utilise cov_def deux fois pour ouvrir les deux côtés. Avec mul_comm X Y et mul_comm (E X) (E Y), échange les produits du côté gauche et c'est la même expression.",
+        "rw [cov_def], rw [cov_def], rw [mul_comm X Y], rw [mul_comm (E X) (E Y)], rfl"
+      ]
+    },
+    "expect.14": {
+      "name": "Exercice : Si elles sont indépendantes",
+      "teaches": "Si l'espérance du produit est le produit des espérances, la covariance est 0",
+      "hints": [
+        "Si deux variables aléatoires sont indépendantes, l'espérance du produit est le produit des espérances (hypothèse h). La covariance est alors 0 : deux choses sans rapport ne bougent pas ensemble.",
+        "Ouvre avec cov_def et réécris E (X * Y) avec h ; on retire alors une chose à elle-même.",
+        "rw [cov_def], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "expect.15": {
+      "name": "Exercice : La covariance avec une constante",
+      "teaches": "Un nombre fixé ne bouge avec aucune variable aléatoire",
+      "hints": [
+        "E Y est un nombre fixé. La covariance avec quelque chose qui ne bouge pas est 0.",
+        "Ouvre avec cov_def et tu as E (X * E Y) - E X * E (E Y). E_mul_E change le début en E X * E Y, et E_E change E (E Y) en E Y.",
+        "rw [cov_def], rw [E_mul_E], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.16": {
+      "name": "Boss : Les écarts à la moyenne",
+      "teaches": "Le sens de la covariance : l'espérance du produit des écarts de chacune à sa moyenne",
+      "hints": [
+        "Cette formule montre pourquoi la covariance mesure « à quel point deux grandeurs bougent ensemble ». Si Y est au-dessus de sa moyenne quand X l'est aussi, le produit est positif ; si elles vont en sens contraire, il est négatif. La moyenne de ce produit est la covariance. Ouvre le côté droit jusqu'à la définition. En commençant par la parenthèse de derrière, « l'espérance d'une chose moins sa moyenne est 0 » (E_center) efface un morceau entier.",
+        "Ouvre la parenthèse de derrière avec mul_sub et sépare avec E_sub ; tu as E ((X - E X) * Y) - E ((X - E X) * E Y). Avec E_mul_E, sors la fin sous la forme E (X - E X) * E Y ; E_center la change en 0, et zero_mul et sub_zero l'enlèvent. Ce qui reste, E ((X - E X) * Y), devient E (X * Y) - E X * E Y avec sub_mul, E_sub et E_E_mul. Ouvre le côté gauche avec cov_def et c'est la même expression.",
+        "rw [mul_sub], rw [E_sub], rw [E_mul_E], rw [E_center], rw [zero_mul], rw [sub_zero], rw [sub_mul], rw [E_sub], rw [E_E_mul], rw [cov_def], rfl"
+      ]
+    },
+    "expect.c1": {
+      "name": "Défi : Le sens de la variance",
+      "teaches": "La variance est l'espérance du carré de l'écart à la moyenne",
+      "hints": [
+        "Voici le sens premier de la variance : on met au carré l'écart à la moyenne, puis on prend la moyenne. Tu peux tout ouvrir depuis le début, mais tu as la carte du boss. La variance était la covariance avec soi-même.",
+        "Utilise cov_self à l'envers pour changer Var X en Cov X X, puis ouvre avec cov_center ; c'est la même expression.",
+        "rw [← cov_self], rw [cov_center], rfl"
+      ]
+    },
+    "expect.c2": {
+      "name": "Défi : Si la moyenne est 0",
+      "teaches": "La variance d'une variable de moyenne 0 est l'espérance du carré",
+      "hints": [
+        "Si la moyenne est 0, il n'y a rien à retirer, et la variance est simplement la moyenne du carré.",
+        "Ouvre avec var_def et change E X en 0 avec h ; tu as E (X * X) - 0 * 0. Enlève-le avec mul_zero et sub_zero.",
+        "rw [var_def], rw [h], rw [mul_zero], rw [sub_zero], rfl"
+      ]
+    },
+    "expect.c3": {
+      "name": "Défi : Une variable qui vaut 0 ou 1",
+      "teaches": "La variance d'une variable inchangée par le carré (0 ou 1) est p(1 - p)",
+      "hints": [
+        "Certaines variables aléatoires valent 1 si un événement se produit et 0 sinon. Elles ne changent pas quand on les met au carré (hypothèse h). L'espérance E X est alors la probabilité p de l'événement, et la variance est p(1 - p). C'est de là que vient la variance du lancer d'une pièce.",
+        "Ouvre avec var_def et change X * X en X avec h ; tu as E X - E X * E X. Ouvre le côté droit avec mul_sub et mul_one, et c'est la même expression.",
+        "rw [var_def], rw [h], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "expect.c4": {
+      "name": "Défi : La variance d'un multiple",
+      "teaches": "Multiplier une variable aléatoire par une constante multiplie la variance par le carré de la constante",
+      "hints": [
+        "Si tu doubles les valeurs, la dispersion (la variance) est multipliée par quatre. En général, multiplier par c multiplie la variance par c * c. Ouvrir les deux côtés par la définition paraît long, mais la carte mul_mul_self des mondes de l'anneau (a * b * (a * b) = a * a * (b * b)) range les produits d'un seul coup. Pour sortir la constante c de E, il faut réécrire c en E c.",
+        "Utilise var_def deux fois pour ouvrir les deux côtés. Avec mul_mul_self, change c * X * (c * X) en c * c * (X * X), puis déplace-le en c * (c * (X * X)) avec mul_assoc. Utilise hc à l'envers pour changer tous les c en E c ; tu peux alors utiliser E_E_mul trois fois et le côté gauche est E c * (E c * E (X * X)) - E c * E X * (E c * E X). Ouvre le côté droit avec mul_sub ; à gauche, ajuste le début avec mul_assoc à l'envers et la fin avec mul_mul_self.",
+        "rw [var_def], rw [var_def], rw [mul_mul_self], rw [mul_assoc], rw [← hc], rw [E_E_mul], rw [E_E_mul], rw [E_E_mul], rw [mul_sub], rw [← mul_assoc], rw [mul_mul_self], rfl"
+      ]
     }
   },
   "cards": {
@@ -5589,6 +7440,339 @@
     },
     "Sets.inter_union_sub": {
       "about": "Répartit une intersection sur une réunion. Utilise-la sur l'hypothèse x ∈ A ∩ (B ∪ C) avec apply et elle devient x ∈ A ∩ B ∪ A ∩ C."
+    },
+    "MyNat.two_le_of_prime": {
+      "about": "Un nombre premier vaut au moins 2. Mets l'hypothèse Prime p et 2 ≤ p en sort. Si tu as aussi besoin de la seconde moitié (les seuls diviseurs sont 1 et lui-même), scinde l'hypothèse avec cases."
+    },
+    "MyNat.dvd_prime": {
+      "about": "Un diviseur d'un nombre premier vaut 1 ou ce nombre premier. La carte prend les hypothèses Prime p et d ∣ p, elle s'utilise donc avec have. Scinde avec cases l'hypothèse « ou » obtenue."
+    },
+    "MyNat.not_prime_one": {
+      "about": "1 n'est pas premier, car un nombre premier vaut au moins 2. Mets l'hypothèse Prime 1 et False en sort."
+    },
+    "MyNat.two_ne_one": {
+      "about": "2 n'est pas 1. Mets l'hypothèse 2 = 1 et False en sort. Sers-t'en pour fermer la branche « 2 = 1 » qui apparaît quand on scinde les diviseurs d'un nombre premier."
+    },
+    "MyNat.eq_zero_of_zero_dvd": {
+      "about": "Le seul nombre que 0 divise est 0, car 0 fois n'importe quoi vaut 0. Mets l'hypothèse 0 ∣ a et a = 0 en sort."
+    },
+    "MyNat.le_of_dvd": {
+      "about": "Un diviseur n'est pas plus grand que le nombre. Mais 0 est multiple de tout nombre, donc a ∣ b donne a ≤ b ou b = 0. Mets l'hypothèse pour obtenir une hypothèse « ou », puis scinde-la avec cases."
+    },
+    "MyNat.le_two": {
+      "about": "Les seuls nombres jusqu'à 2 sont 0, 1 et 2. Mets l'hypothèse a ≤ 2 et une hypothèse « ou » à trois cas en sort. Scindée avec cases, elle donne a = 0 et le reste (a = 1 ∨ a = 2)."
+    },
+    "MyNat.dvd_two": {
+      "about": "Les seuls diviseurs de 2 sont 1 et 2. Mets l'hypothèse d ∣ 2 et d = 1 ∨ d = 2 en sort."
+    },
+    "MyNat.prime_two": {
+      "about": "2 est premier. C'est le plus petit nombre premier et le seul qui soit pair."
+    },
+    "MyNat.dvd_one": {
+      "about": "Le seul diviseur de 1 est 1. Mets l'hypothèse d ∣ 1 et d = 1 en sort."
+    },
+    "MyNat.coprime_succ": {
+      "about": "Le seul nombre qui divise deux voisins n et succ n est 1. La carte prend deux hypothèses, elle s'utilise donc avec have. Un nombre premier n'est pas 1, donc aucun nombre premier ne divise deux nombres voisins."
+    },
+    "MyNat.even_prime": {
+      "about": "Le seul nombre premier pair est 2. La carte prend les hypothèses Prime p et 2 ∣ p, elle s'utilise donc avec have."
+    },
+    "MyNat.fact_zero": {
+      "about": "Règle de la factorielle 1 : la factorielle de 0 vaut 1, car un produit de rien vaut 1. La factorielle est définie par cette règle et fact_succ. C'est une définition, donc tu l'acceptes sans preuve."
+    },
+    "MyNat.fact_succ": {
+      "about": "Règle de la factorielle 2 : la factorielle du nombre suivant (succ n) est la factorielle de n multipliée par succ n. La factorielle est définie par cette règle et fact_zero. C'est une définition, donc tu l'acceptes sans preuve."
+    },
+    "MyNat.fact_one": {
+      "about": "La factorielle de 1 vaut 1."
+    },
+    "MyNat.fact_pos": {
+      "about": "Une factorielle vaut toujours au moins 1, car on ne multiplie que des nombres qui valent au moins 1. Quand tu la sors avec have, mets un nombre."
+    },
+    "MyNat.dvd_fact": {
+      "about": "Un nombre d qui vaut au moins 1 et au plus n divise la factorielle de n, car la factorielle est le produit de tout ce qui va de 1 à n. La carte prend les hypothèses 1 ≤ d et d ≤ n, donc elle s'utilise avec have."
+    },
+    "MyNat.prime_or_composite": {
+      "about": "Un nombre qui vaut au moins 2 est premier, ou bien il a un diviseur qui vaut au moins 2 et qui est plus petit que lui (d plus petit que n s'écrit succ d ≤ n). On le voit en regardant les diviseurs un par un, donc tu l'acceptes sans preuve. Mets l'hypothèse 2 ≤ n et une hypothèse « ou » sort. Sépare-la avec cases."
+    },
+    "MyNat.prime_factor_self": {
+      "about": "Le facteur premier d'un nombre premier p est p lui-même. Mets l'hypothèse Prime p et « p a un facteur premier » sort."
+    },
+    "MyNat.prime_factor_of_dvd": {
+      "about": "Si d a un facteur premier et que d divise n, alors n a aussi un facteur premier, car un diviseur d'un diviseur est un diviseur. La carte prend deux hypothèses, donc elle s'utilise avec have."
+    },
+    "MyNat.exists_prime_factor_lt": {
+      "about": "Un nombre qui vaut au moins 2 a un facteur premier. Pour que la récurrence puisse l'atteindre, l'énoncé est élargi : il parle de « m plus petit que n » (succ m ≤ n). La carte prend les hypothèses succ m ≤ n et 2 ≤ m, donc elle s'utilise avec have. Pour l'utiliser avec un seul m, mets succ m à la place de n et donne-lui le_refl (succ m)."
+    },
+    "Rng.vadd_comm": {
+      "about": "Règle des vecteurs : l'ordre dans lequel on additionne des vecteurs ne compte pas. C'est la même règle que add_comm de l'anneau. Elle appartient aux vecteurs, d'où le v devant son nom."
+    },
+    "Rng.vadd_zero": {
+      "about": "Règle des vecteurs : ajouter le vecteur nul 0 ne change rien. Ce 0 est un vecteur, pas un nombre."
+    },
+    "Rng.zero_vadd": {
+      "about": "Ajouter le vecteur nul devant ne change rien non plus."
+    },
+    "Rng.vadd_assoc": {
+      "about": "Règle des vecteurs : quand on additionne trois vecteurs, les parenthèses peuvent se mettre n'importe où."
+    },
+    "Rng.vadd_neg": {
+      "about": "Règle des vecteurs : -v est le vecteur opposé de v. Ajouté à v, il donne le vecteur nul."
+    },
+    "Rng.vsub_def": {
+      "about": "La soustraction de vecteurs u - v est une écriture courte de u + -v. Déplie une soustraction avec cette carte pour travailler dessus, et utilise-la à l'envers pour la replier."
+    },
+    "Rng.vsub_self": {
+      "about": "Un vecteur moins lui-même est le vecteur nul."
+    },
+    "Rng.add_smul": {
+      "about": "Règle d'étirement : (a + b) fois un vecteur, c'est a fois plus b fois. Elle partage du côté du nombre."
+    },
+    "Rng.one_smul": {
+      "about": "Règle d'étirement : 1 fois un vecteur, c'est le vecteur lui-même."
+    },
+    "Rng.two_smul": {
+      "about": "(1 + 1) fois un vecteur, c'est le vecteur ajouté à lui-même."
+    },
+    "Rng.eq_zero_of_vadd_self": {
+      "about": "Le seul vecteur qui reste le même quand on l'ajoute à lui-même est le vecteur nul. Quand le but est « … = 0 », apply le change en « reste-t-il le même quand on l'ajoute à lui-même ? ». La preuve est la même que celle de eq_zero_of_add_self de l'anneau, donc la carte est donnée sans preuve."
+    },
+    "Rng.zero_smul": {
+      "about": "Le nombre 0 fois un vecteur est le vecteur nul. Le 0 de gauche est un nombre, celui de droite est le vecteur nul."
+    },
+    "Rng.smul_add": {
+      "about": "Règle d'étirement : étirer une somme de vecteurs, c'est additionner les vecteurs étirés. Elle partage du côté du vecteur."
+    },
+    "Rng.smul_zero": {
+      "about": "Le vecteur nul reste le vecteur nul, quel que soit l'étirement."
+    },
+    "Rng.eq_vneg_of_vadd_eq_zero": {
+      "about": "Le vecteur qui donne le vecteur nul quand on l'ajoute à u est -u. Quand le but est « … = -u », apply le change en « la somme est-elle le vecteur nul ? ». La preuve est la même que celle de eq_neg_of_add_eq_zero de l'anneau, donc la carte est donnée sans preuve."
+    },
+    "Rng.neg_smul": {
+      "about": "-a fois un vecteur est l'opposé de a fois le vecteur."
+    },
+    "Rng.neg_one_smul": {
+      "about": "-1 fois un vecteur est son vecteur opposé. Utilisée à l'envers, elle transforme un vecteur opposé en produit par -1, et les règles d'étirement s'appliquent."
+    },
+    "Rng.smul_neg": {
+      "about": "a fois le vecteur opposé est l'opposé de a fois le vecteur."
+    },
+    "Rng.mul_smul": {
+      "about": "Règle d'étirement : (a * b) fois un vecteur, c'est b fois, puis a fois le résultat."
+    },
+    "Rng.smul_comm": {
+      "about": "Quand on étire deux fois, l'ordre ne compte pas."
+    },
+    "Rng.smul_sub": {
+      "about": "Étirer une différence de vecteurs, c'est soustraire les vecteurs étirés."
+    },
+    "Rng.sub_smul": {
+      "about": "(a - b) fois un vecteur, c'est a fois moins b fois."
+    },
+    "Rng.eq_of_vsub_eq_zero": {
+      "about": "Si la différence est le vecteur nul, les deux vecteurs sont égaux. Donne l'hypothèse u - v = 0 et il sort u = v. La preuve est la même que celle de eq_of_sub_eq_zero de l'anneau, donc la carte est donnée sans preuve."
+    },
+    "Rng.f_add": {
+      "about": "Règle 1 de l'application linéaire : f envoie une somme sur la somme."
+    },
+    "Rng.f_smul": {
+      "about": "Règle 2 de l'application linéaire : envoyer un vecteur étiré revient à étirer le vecteur envoyé. Le nombre sort de f."
+    },
+    "Rng.f_zero": {
+      "about": "f envoie le vecteur nul sur le vecteur nul."
+    },
+    "Rng.f_neg": {
+      "about": "f envoie un vecteur opposé sur le vecteur opposé."
+    },
+    "Rng.f_sub": {
+      "about": "f envoie une différence sur la différence."
+    },
+    "Rng.f_sub_eq_zero": {
+      "about": "Si f envoie deux vecteurs au même endroit, elle envoie leur différence sur le vecteur nul. Donne l'hypothèse f u = f v et il sort f (u - v) = 0."
+    },
+    "Rng.g_add": {
+      "about": "Règle 1 de la deuxième application linéaire g : g envoie une somme sur la somme."
+    },
+    "Rng.g_smul": {
+      "about": "Règle 2 de la deuxième application linéaire g : envoyer un vecteur étiré revient à étirer le vecteur envoyé."
+    },
+    "Rng.g_zero": {
+      "about": "g envoie le vecteur nul sur le vecteur nul."
+    },
+    "Rng.D_add": {
+      "about": "Règle des dérivées : la dérivée d'une somme est la somme des dérivées."
+    },
+    "Rng.D_zero": {
+      "about": "La dérivée de la fonction qui vaut toujours 0 est 0."
+    },
+    "Rng.D_neg": {
+      "about": "La dérivée d'une fonction dont on a changé le signe est la dérivée dont on a changé le signe."
+    },
+    "Rng.D_sub": {
+      "about": "La dérivée d'une différence est la différence des dérivées."
+    },
+    "Rng.D_mul": {
+      "about": "Règle des dérivées (règle du produit) : pour dériver un produit, dérive le premier et multiplie par le second, puis multiplie le premier par la dérivée du second, et additionne. Utilisée à l'envers, elle replie une somme de cette forme en dérivée d'un produit."
+    },
+    "Rng.D_X": {
+      "about": "Règle des dérivées : la dérivée de la fonction X (celle qui rend x) est 1."
+    },
+    "Rng.D_X_sq": {
+      "about": "La dérivée de x² est 2x. 2x s'écrit X + X."
+    },
+    "Rng.D_one": {
+      "about": "La dérivée de la fonction qui vaut toujours 1 est 0."
+    },
+    "Rng.D_two_mul": {
+      "about": "La dérivée du double d'une fonction est le double de la dérivée."
+    },
+    "Rng.D_sq": {
+      "about": "Dérivée d'un carré : dériver p² donne 2 · p fois la dérivée de p. La dérivée de la fonction du dedans suit. Utilisée à l'envers, elle replie cette forme en dérivée d'un carré."
+    },
+    "Rng.D_X_mul": {
+      "about": "La dérivée de x fois une fonction."
+    },
+    "Rng.D_of_inv": {
+      "about": "Pour deux fonctions dont le produit vaut 1, la somme des deux dérivées prises tour à tour est 0. Quand le but a cette forme, apply le change en « le produit vaut-il 1 ? ». Tu peux aussi donner l'hypothèse p * q = 1 à have pour en sortir l'équation."
+    },
+    "Rng.D_sin": {
+      "about": "Règle des dérivées : la dérivée de sin est cos."
+    },
+    "Rng.D_cos": {
+      "about": "Règle des dérivées : la dérivée de cos est -sin."
+    },
+    "Rng.D_D_sin": {
+      "about": "Dériver sin deux fois donne -sin."
+    },
+    "Rng.D_D_cos": {
+      "about": "Dériver cos deux fois donne -cos."
+    },
+    "Rng.D_sin_sq": {
+      "about": "La dérivée de sin²."
+    },
+    "Rng.D_cos_sq": {
+      "about": "La dérivée de cos². Elle porte un signe moins."
+    },
+    "Rng.D_exp": {
+      "about": "Règle des dérivées : exp (la fonction exponentielle eˣ) est sa propre dérivée."
+    },
+    "Rng.P_add": {
+      "about": "Règle des probabilités : si deux événements ne peuvent pas se produire en même temps, leurs probabilités s'ajoutent. Avec apply sur le but P (A ∪ B) = P A + P B, il reste « ne se chevauchent-ils pas ? » ; sur l'hypothèse A ∩ B = ∅, cette hypothèse devient l'égalité des probabilités."
+    },
+    "Rng.inter_compl": {
+      "about": "Règle des événements : A et le contraire de A ne se produisent pas en même temps. Tu peux aussi la poser sur have, donner l'événement et la sortir comme hypothèse."
+    },
+    "Rng.union_compl": {
+      "about": "Règle des événements : de A et du contraire de A, l'un des deux se produit à coup sûr."
+    },
+    "Rng.P_univ": {
+      "about": "Règle des probabilités : la probabilité de l'événement certain Ω est 1."
+    },
+    "Rng.P_compl_add": {
+      "about": "La probabilité que cela se produise plus celle que cela ne se produise pas vaut 1."
+    },
+    "Rng.P_compl": {
+      "about": "La probabilité que cela ne se produise pas vaut 1 moins celle que cela se produise."
+    },
+    "Rng.compl_univ": {
+      "about": "Règle des événements : le contraire de l'événement certain est l'événement impossible."
+    },
+    "Rng.P_empty": {
+      "about": "La probabilité de l'événement impossible est 0."
+    },
+    "Rng.sub_zero": {
+      "about": "Soustraire 0 ne change rien."
+    },
+    "Rng.split": {
+      "about": "Règle des événements : A est la réunion de « A et B » et de « A et non B »."
+    },
+    "Rng.split_disj": {
+      "about": "Règle des événements : « A et B » et « A et non B » ne se produisent pas en même temps. Pose-la sur have, donne deux événements et utilise-la comme hypothèse."
+    },
+    "Rng.P_split": {
+      "about": "La probabilité de A se partage entre le côté où B se produit et celui où B ne se produit pas. À l'envers, elle découpe P A en la somme des deux morceaux."
+    },
+    "Rng.P_inter_compl": {
+      "about": "La probabilité que A se produise et pas B est celle de A moins celle que les deux se produisent."
+    },
+    "Rng.union_rest": {
+      "about": "Règle des événements : A réuni avec « la partie de B qui n'est pas dans A » donne A ∪ B."
+    },
+    "Rng.rest_disj": {
+      "about": "Règle des événements : A et « la partie de B qui n'est pas dans A » ne se produisent pas en même temps. Pose-la sur have, donne deux événements et utilise-la comme hypothèse."
+    },
+    "Rng.P_union_rest": {
+      "about": "Découpe la probabilité de la réunion en deux morceaux qui ne se chevauchent pas : A tout entier et la partie de B qui n'est pas dans A."
+    },
+    "Rng.inter_comm": {
+      "about": "Règle des événements : « A et B » et « B et A » sont le même événement."
+    },
+    "Rng.P_union_add_inter": {
+      "about": "Principe d'inclusion-exclusion : la probabilité de la réunion plus celle de l'intersection est la somme des deux probabilités, car le chevauchement est compté deux fois."
+    },
+    "Rng.mul_rule": {
+      "about": "Règle de la probabilité conditionnelle : la probabilité de A quand B s'est produit (Pc A B), multipliée par celle de B, est la probabilité que les deux se produisent."
+    },
+    "Rng.inter_univ": {
+      "about": "Règle des événements : relier par « et » à l'événement certain ne change rien."
+    },
+    "Rng.Pc_univ": {
+      "about": "Conditionner par l'événement certain donne la probabilité ordinaire."
+    },
+    "Rng.inter_self": {
+      "about": "Règle des événements : « A et A » est A."
+    },
+    "Rng.bayes": {
+      "about": "Théorème de Bayes : il retourne la condition. La probabilité de A sachant B fois celle de B est égale à la probabilité de B sachant A fois celle de A."
+    },
+    "Rng.P_total": {
+      "about": "Formule des probabilités totales : sépare le cas B et le cas non B, puis ajoute ; on obtient la probabilité de A. À l'envers, elle découpe P A en cas."
+    },
+    "Rng.indep_compl": {
+      "about": "Si A et B sont indépendants, A et le contraire de B le sont aussi. Avec apply sur le but, il reste « A et B sont-ils indépendants ? ». Tu peux aussi donner l'hypothèse d'indépendance à have et sortir l'égalité."
+    },
+    "Rng.E_add": {
+      "about": "Règle de l'espérance : l'espérance d'une somme est la somme des espérances."
+    },
+    "Rng.E_zero": {
+      "about": "L'espérance de la variable aléatoire qui vaut toujours 0 est 0."
+    },
+    "Rng.E_neg": {
+      "about": "L'espérance d'une variable dont on change le signe est l'espérance dont on change le signe."
+    },
+    "Rng.E_sub": {
+      "about": "L'espérance d'une différence est la différence des espérances."
+    },
+    "Rng.E_one": {
+      "about": "Règle de l'espérance : l'espérance de la variable aléatoire qui vaut toujours 1 est 1."
+    },
+    "Rng.E_E_mul": {
+      "about": "Règle de l'espérance : une espérance est un nombre fixé, donc elle sort de E."
+    },
+    "Rng.E_E": {
+      "about": "L'espérance d'une espérance est la même espérance."
+    },
+    "Rng.E_center": {
+      "about": "L'espérance d'une variable aléatoire moins sa moyenne est 0."
+    },
+    "Rng.E_mul_E": {
+      "about": "Une espérance multipliée à droite sort aussi de E."
+    },
+    "Rng.var_def": {
+      "about": "Définition de la variance : l'espérance du carré moins le carré de l'espérance. À l'envers, elle replie cette forme en Var."
+    },
+    "Rng.cov_def": {
+      "about": "Définition de la covariance : l'espérance du produit moins le produit des espérances. À l'envers, elle replie cette forme en Cov."
+    },
+    "Rng.cov_self": {
+      "about": "La covariance d'une variable avec elle-même est sa variance."
+    },
+    "Rng.cov_comm": {
+      "about": "La covariance ne change pas quand on échange l'ordre."
+    },
+    "Rng.cov_center": {
+      "about": "La covariance est l'espérance du produit des écarts de chacune à sa moyenne."
     }
   }
 }

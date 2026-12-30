@@ -132,6 +132,7 @@ Stage "canopy.9" "보스: 곱셈에서 지우기" boss par: 12
   hints: "c는 b에 d를 더한 수입니다. 그 d가 0이라는 것을 보이면 됩니다."
          "hle를 펼쳐서 hd : b + d = c를 꺼내고, hd를 거꾸로 써서 h의 c를 b + d로 바꾼 다음 mul_add로 펼치면 succ a * b = succ a * b + succ a * d가 됩니다. add_zero를 거꾸로 써서 왼쪽을 succ a * b + 0으로 만들면 add_left_cancel로 0 = succ a * d가 남습니다. 이제 cases로 d를 나눕니다. d가 0이면 hd를 add_zero로 다듬은 것이 목표입니다. d가 다음 수이면 mul_succ와 add_succ로 h의 오른쪽이 다음 수가 돼서 모순입니다."
          "obtain hle, rw [← hd] at h, rw [mul_add] at h, nth_rw 1 [← add_zero (succ a * b)] at h, apply add_left_cancel at h, cases d, rw [add_zero] at hd, exact hd, rw [mul_succ] at h, rw [add_succ] at h, apply zero_ne_succ at h, contradiction"
+  unlocks: ["prime"]
   no_card
   theorem mul_left_cancel_of_le (a b c : MyNat) (h : succ a * b = succ a * c) (hle : b ≤ c) : b = c := by
     obtain hle
