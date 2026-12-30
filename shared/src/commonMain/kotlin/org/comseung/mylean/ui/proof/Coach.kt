@@ -23,6 +23,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshots.SnapshotStateMap
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -302,8 +304,12 @@ internal fun CoachOverlay(
     }
 }
 
-/** 밝힌 곳의 위아래에 남은 높이가 모두 이보다 낮으면 말풍선을 옆에 세운다. 말풍선 글 네 줄과 단추 줄, 여백의 높이다(네 줄짜리가 180dp 에서 아랫줄이 잘렸다). */
-private val BubbleMinHeight = 200.dp
+/**
+ * 밝힌 곳의 위아래에 남은 높이가 모두 이보다 낮으면 말풍선을 옆에 세운다. 글 두세 줄과 단추 줄의 높이다.
+ * 이보다 높지만 글이 다 들어가지 않는 자리(눕힌 폰의 택틱 줄 위 180dp 에 네 줄짜리 글)에서는 옆으로 보내지 않고
+ * 말풍선 안에서 글을 민다. 옆은 칠판이라 거기 세우면 글이 말하는 식과 가정을 덮는다.
+ */
+private val BubbleMinHeight = 150.dp
 
 /** 말풍선을 옆에 세우려면 옆에 적어도 이만큼의 폭이 있어야 한다. */
 private val BubbleMinWidth = 240.dp
@@ -325,7 +331,9 @@ private fun CoachBubble(text: String, count: String, onNext: (() -> Unit)?, acti
         // 낱말 가운데에서 줄이 바뀌지 않게 그린다. 읽어 주는 글과 테스트가 보는 글은 원문이다.
         Text(
             text.keepWords(), color = GardenPalette.Ink, fontSize = 16.sp, lineHeight = 24.sp,
-            modifier = Modifier.padding(end = 8.dp).testTag(ProofTags.COACH_TEXT).clearAndSetSemantics { this.text = AnnotatedString(text) },
+            // 자리가 낮으면 글만 줄어들고 그 안에서 밀린다. 걸음 수와 단추 줄은 늘 보인다.
+            modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(end = 8.dp)
+                .testTag(ProofTags.COACH_TEXT).clearAndSetSemantics { this.text = AnnotatedString(text) },
         )
         Row(
             modifier = Modifier.padding(top = if (buttons) 0.dp else 6.dp),

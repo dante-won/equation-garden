@@ -286,11 +286,15 @@ fun ProofScreen(
             MessageLine(state.message, modifier = Modifier.heightIn(max = most).verticalScroll(rememberScrollState()))
         }
         // 택틱 줄 머리의 단추들: 손패 작게 보기, 택틱 목록, 입력줄 펴기.
+        // 낮고 넓은 창(눕힌 폰)에서는 "택틱" 머리 줄을 두지 않고 그 단추들을 택틱 줄 끝에 붙인다. 머리 줄 한 줄(44dp)이면
+        // 손패 카드의 아랫줄이 화면 밖으로 나간다. 택틱 단추에 폭을 남기려고 그 단추들은 글 없이 그림만 둔다.
+        val oneLineTactics = wide && isShortWindow()
         val toggles: @Composable () -> Unit = {
-            CompactToggle()
+            CompactToggle(iconOnly = oneLineTactics)
             // 택틱이 다섯 개를 넘으면 줄이 화면 밖으로 넘친다. 그때 목록 단추로 모두 펼쳐 고른다.
-            if (state.tactics.size > TACTIC_LIST_FROM) TacticListButton(onClick = { tacticList = true })
-            TypeToggle(open = typingOpen, onClick = {
+            // 한 줄로 붙인 줄은 더 좁아서 셋부터 넘친다.
+            if (state.tactics.size > (if (oneLineTactics) ONE_LINE_TACTIC_LIST_FROM else TACTIC_LIST_FROM)) TacticListButton(onClick = { tacticList = true })
+            TypeToggle(open = typingOpen, iconOnly = oneLineTactics, onClick = {
                 if (typingOpen) {
                     closeTyping()
                 } else {
@@ -313,9 +317,6 @@ fun ProofScreen(
                 ),
             )
         }
-        // 낮고 넓은 창(눕힌 폰)에서는 "택틱" 머리 줄을 두지 않고 그 단추들을 택틱 줄 끝에 붙인다. 머리 줄 한 줄(44dp)이면
-        // 손패 카드의 아랫줄이 화면 밖으로 나간다.
-        val oneLineTactics = wide && isShortWindow()
         val lower: @Composable ColumnScope.() -> Unit = {
             if (oneLineTactics) {
                 Row(modifier = Modifier.fillMaxWidth().padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -529,6 +530,9 @@ fun ProofScreen(
     }
 }
 
+/** 택틱 줄 끝에 단추들을 붙인 좁은 줄에서는 택틱이 이보다 많으면 목록 단추를 둔다. */
+private const val ONE_LINE_TACTIC_LIST_FROM = 2
+
 /** 가로로 넓은 창에서 칠판 칸이 오른쪽 칸보다 넓은 정도. */
 private const val WIDE_BOARD_WEIGHT = 1.15f
 
@@ -580,7 +584,7 @@ private fun Modifier.foldBy(fraction: () -> Float): Modifier = this
 
 /** "택틱" 줄 오른쪽의 작은 버튼. 접힌 입력줄을 펴고 접는다. */
 @Composable
-private fun TypeToggle(open: Boolean, onClick: () -> Unit) {
+private fun TypeToggle(open: Boolean, onClick: () -> Unit, /** 글 없이 그림만 둔다(자리가 좁은 줄). */ iconOnly: Boolean = false) {
     val label = stringResource(if (open) Res.string.proof_type_close else Res.string.proof_type_open)
     val shape = RoundedCornerShape(50)
     Box(
@@ -593,7 +597,7 @@ private fun TypeToggle(open: Boolean, onClick: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            "⌨ $label",
+            if (iconOnly) "⌨" else "⌨ $label",
             modifier = Modifier
                 .background(if (open) GardenPalette.Deep else GardenPalette.Panel, shape)
                 .border(BorderStroke(1.dp, if (open) GardenPalette.Deep else Color(0xFFD3DDCC)), shape)

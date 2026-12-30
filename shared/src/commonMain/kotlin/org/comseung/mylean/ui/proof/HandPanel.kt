@@ -477,7 +477,7 @@ val LocalHandView = compositionLocalOf { HandView() }
 
 /** "택틱" 줄 머리의 작은 단추. 손패를 큰 카드와 이름만 적은 칩 사이에서 바꾼다. 고른 쪽은 다음에도 그대로다. */
 @Composable
-fun CompactToggle(modifier: Modifier = Modifier) {
+fun CompactToggle(modifier: Modifier = Modifier, /** 글 없이 그림만 둔다(자리가 좁은 줄). 읽어 주는 글은 그대로다. */ iconOnly: Boolean = false) {
     val view = LocalHandView.current
     val onToggle = view.onToggle ?: return
     val label = stringResource(if (view.compact) Res.string.hand_view_large else Res.string.hand_view_compact)
@@ -494,7 +494,7 @@ fun CompactToggle(modifier: Modifier = Modifier) {
     ) {
         Text(
             // 칩 여러 줄(▤)과 큰 카드(▭). 글자는 고르면 바뀔 모습을 말한다.
-            (if (view.compact) "▭ " else "▤ ") + label,
+            (if (view.compact) "▭" else "▤") + if (iconOnly) "" else " $label",
             modifier = Modifier
                 .background(if (view.compact) GardenPalette.Deep else GardenPalette.Panel, shape)
                 .border(BorderStroke(1.dp, if (view.compact) GardenPalette.Deep else Color(0xFFD3DDCC)), shape)
