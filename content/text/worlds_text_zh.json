@@ -17,6 +17,9 @@
     },
     "calculus": {
       "name": "微积分"
+    },
+    "prob": {
+      "name": "概率"
     }
   },
   "worlds": {
@@ -118,6 +121,15 @@
     },
     "wave": {
       "name": "指数函数与三角函数"
+    },
+    "chance": {
+      "name": "事件与概率"
+    },
+    "cond": {
+      "name": "条件概率"
+    },
+    "expect": {
+      "name": "期望"
     }
   },
   "stages": {
@@ -6096,6 +6108,501 @@
         "用 have h2 := D_of_inv h 得到 D exp * q + exp * D q = 0。用 D_exp 和 h 缩成 1 + exp * D q = 0，放上 eq_neg_of_add_eq_zero，h2 就是 exp * D q = -1。反向使用 one_mul 把目标里的 D q 写成 1 * D q，再反向使用 h 把 1 变成 exp * q。用 mul_comm exp q 和 mul_assoc 得到 q * (exp * D q)，h2 把它变成 q * -1，再用 mul_neg 和 mul_one 得到 -q。",
         "have h2 := D_of_inv h, rw [D_exp] at h2, rw [h] at h2, apply eq_neg_of_add_eq_zero at h2, rw [← one_mul (D q)], rw [← h], rw [mul_comm exp q], rw [mul_assoc], rw [h2], rw [mul_neg], rw [mul_one], rfl"
       ]
+    },
+    "chance.1": {
+      "name": "两个不重叠的事件",
+      "teaches": "事件与概率 P。规则卡 P_add：两个不重叠的事件，概率相加",
+      "hints": [
+        "你来到了一棵新树。A、B 是事件，比如\"骰子掷出偶数\"。A ∪ B 是\"A 或 B\"，A ∩ B 是\"A 且 B\"，∅ 是不可能发生的事件。P A 是 A 发生的概率，它是环里的数。所以加法和乘法的卡牌就是环里用过的那些。第一条规则是 P_add：如果两个事件不能同时发生(A ∩ B = ∅)，\"A 或 B\"的概率就是两个概率之和。",
+        "目标的右边是 P B + P A，顺序是反的。用 add_comm 变成 P A + P B，再把 P_add 放到 apply 上，剩下的目标是 A ∩ B = ∅，正好是假设 h。",
+        "rw [add_comm], apply P_add, exact h"
+      ]
+    },
+    "chance.2": {
+      "name": "练习：三个事件",
+      "teaches": "把 P_add 用在假设上，这个假设就变成概率的式子",
+      "hints": [
+        "这里有三个两两不重叠的事件。P_add 也可以用在假设上。把它用在\"不重叠\"的假设上，这个假设就变成\"并的概率等于概率之和\"。",
+        "用 apply 把 P_add 用在 h2 上，h2 变成 P (A ∪ B ∪ C) = P (A ∪ B) + P C。用 h2 改写目标，再对 h1 做同样的事。",
+        "apply P_add at h2, rw [h2], apply P_add at h1, rw [h1], rfl"
+      ]
+    },
+    "chance.3": {
+      "name": "发生，或者不发生",
+      "teaches": "对立事件 Aᶜ 与必然事件 Ω。A 的概率加上非 A 的概率等于 1",
+      "hints": [
+        "Aᶜ 是\"A 不发生\"这个事件(对立事件)。Ω 是必然发生的事件，它的概率是 1(P_univ)。A 和 Aᶜ 不能同时发生(inter_compl)，两者中必有一个发生(union_compl)。用这三条证明\"发生的概率加上不发生的概率等于 1\"。不要从目标出发，把已知的事实取出来当假设，再加工它。",
+        "把 inter_compl 放到 have 上并填入 A，得到 h: A ∩ Aᶜ = ∅。把 P_add 用在 h 上，h 变成 P (A ∪ Aᶜ) = P A + P Aᶜ。用 union_compl 和 P_univ 把 h 的左边变成 1，得到 h: 1 = P A + P Aᶜ。反向使用 h 关闭目标。",
+        "have h := inter_compl A, apply P_add at h, rw [union_compl] at h, rw [P_univ] at h, rw [← h], rfl"
+      ]
+    },
+    "chance.4": {
+      "name": "对立事件的概率",
+      "teaches": "不发生的概率等于 1 减去发生的概率",
+      "hints": [
+        "像\"至少掷出一次 6 的概率\"这样难以直接数的概率，可以数它的反面再用 1 去减。就是这个式子。用刚做好的卡牌把 1 展开就行。",
+        "反向使用 P_compl_add(填入 A)，把 1 变成 P A + P Aᶜ。用 add_comm 交换顺序得到 P Aᶜ + P A - P A，环的卡牌 add_sub_cancel 会消去加了又减的部分。",
+        "rw [← P_compl_add A], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.5": {
+      "name": "练习：必然事件的反面",
+      "teaches": "概率为 1 的事件，它的对立事件概率为 0",
+      "hints": [
+        "如果 A 的概率是 1，那么非 A 的概率是 0。",
+        "用 P_compl 得到 1 - P A，用 h 把 P A 变成 1。sub_self 把 1 - 1 化成 0。",
+        "rw [P_compl], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "chance.6": {
+      "name": "不可能发生的事件",
+      "teaches": "不可能事件的概率是 0。规则里没有，需要推出来",
+      "hints": [
+        "∅ 的概率是 0 看起来理所当然，但规则卡上没有。需要推出来。∅ 是 Ω 的对立事件(compl_univ)。所以把 Ω 填进 P_compl_add 就得到 1 + P ∅ = 1。想把两边的 1 消掉，但那需要右边也是\"1 加某个东西\"的形状。",
+        "把 P_compl_add 放到 have 上并填入 Ω。对 h 使用 P_univ 和 compl_univ，得到 h: 1 + P ∅ = 1。反向使用 add_zero，只把第二个 1 变成 1 + 0(nth_rw 2)，得到 h: 1 + P ∅ = 1 + 0。把 add_left_cancel 用在 h 上，前面的 1 被消去，得到 h: P ∅ = 0。",
+        "have h := P_compl_add Ω, rw [P_univ] at h, rw [compl_univ] at h, nth_rw 2 [← add_zero 1] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "chance.7": {
+      "name": "减去 0",
+      "teaches": "再做一张环的卡牌：减去 0 不变",
+      "hints": [
+        "马上就要减去概率为 0 的东西了。环的世界里没做过这张卡牌，所以在这里做出来。a 是数，不是事件。",
+        "用 sub_def 得到 a + -0，用 neg_zero 把 -0 变成 0，用 add_zero 把 a + 0 化成 a。",
+        "rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
+      ]
+    },
+    "chance.8": {
+      "name": "把事件分成两块",
+      "teaches": "A 分成\"A 且 B\"和\"A 且非 B\"。概率也这样分",
+      "hints": [
+        "事件 A 按 B 是否发生分成两块：A ∩ B 和 A ∩ Bᶜ。两块合起来是 A(split)，两块不重叠(split_disj)。所以 A 的概率是两块概率之和。这是计算概率时最常用的想法。",
+        "把 split_disj 放到 have 上并填入 A、B，得到说两块不重叠的 h。把 P_add 用在 h 上，再用 split 把 h 的左边化成 P A，得到 h: P A = P (A ∩ B) + P (A ∩ Bᶜ)。用 h 改写目标里的 P A，两边就相同了。",
+        "have h := split_disj A B, apply P_add at h, rw [split] at h, rw [h], rfl"
+      ]
+    },
+    "chance.9": {
+      "name": "练习：A 且非 B 的概率",
+      "teaches": "把拆开的式子改写成减法",
+      "hints": [
+        "\"A 发生而 B 不发生的概率\"等于 A 的概率减去两者都发生的概率。和求对立事件概率时是同一条路。",
+        "把 P_split 放到 have 上并填入 A、B，取出 h: P (A ∩ B) + P (A ∩ Bᶜ) = P A。反向使用 h，把 P A 变成两块之和。用 add_comm 交换两块的顺序，add_sub_cancel 就会消去加了又减的部分。",
+        "have h := P_split A B, rw [← h], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.10": {
+      "name": "练习：如果不重叠",
+      "teaches": "把做好的三张卡牌接起来用",
+      "hints": [
+        "如果 A 和 B 不能同时发生，\"A 且非 B\"就是 A 本身。用概率验证一下。",
+        "用 P_inter_compl 得到 P A - P (A ∩ B)，用 h 和 P_empty 把后面变成 0。刚做好的 sub_zero 会消去减掉的 0。",
+        "rw [P_inter_compl], rw [h], rw [P_empty], rw [sub_zero], rfl"
+      ]
+    },
+    "chance.11": {
+      "name": "把并事件分开",
+      "teaches": "A ∪ B 分成 A 和\"B 中不属于 A 的部分\"",
+      "hints": [
+        "当 A 和 B 可能重叠时，不能直接用 P_add。所以把 A ∪ B 重新分成不重叠的两块：整个 A，以及 B 中不属于 A 的部分(B ∩ Aᶜ)。两块合起来是 A ∪ B(union_rest)，两块不重叠(rest_disj)。",
+        "把 rest_disj 放到 have 上并填入 A、B。把 P_add 用在 h 上，再用 union_rest 把 h 的左边化成 P (A ∪ B)，h 就和目标一样了。",
+        "have h := rest_disj A B, apply P_add at h, rw [union_rest] at h, exact h"
+      ]
+    },
+    "chance.12": {
+      "name": "练习：没有可加的",
+      "teaches": "如果 B 不超出 A，合起来概率不变",
+      "hints": [
+        "B 中没有不属于 A 的部分，意思是 B 在 A 里面。那么把 B 并到 A 上不会有变化。",
+        "用 P_union_rest 得到 P A + P (B ∩ Aᶜ)，用 h 和 P_empty 把后面变成 0。用 add_zero 关闭。",
+        "rw [P_union_rest], rw [h], rw [P_empty], rw [add_zero], rfl"
+      ]
+    },
+    "chance.13": {
+      "name": "非的非",
+      "teaches": "对立事件的对立事件，概率是原来的概率。不用\"事件相等\"的规则，只用概率来证明",
+      "hints": [
+        "\"不是 A 不发生\"应该和 A 是同一个事件，但没有这样的规则卡。即便如此，仍然可以证明概率相等。用两次 P_compl 得到 1 - (1 - P A)。剩下的是环里的计算。",
+        "用两次 P_compl，目标是 1 - (1 - P A) = P A。用 sub_def 1 (1 - P A) 把外层的减法展开成 1 + -(1 - P A)，用 neg_sub 把 -(1 - P A) 翻成 P A - 1。用 add_comm 得到 P A - 1 + 1，sub_add_cancel 就能关闭。",
+        "rw [P_compl], rw [P_compl], rw [sub_def 1 (1 - P A)], rw [neg_sub], rw [add_comm], rw [sub_add_cancel], rfl"
+      ]
+    },
+    "chance.14": {
+      "name": "首领：并与交",
+      "teaches": "两个事件重叠时：并的概率加上交的概率，等于两个概率之和",
+      "hints": [
+        "直接把 P A 和 P B 相加，重叠的部分 A ∩ B 就被数了两次。所以 P (A ∪ B) + P (A ∩ B) = P A + P B。这叫容斥原理。用前面做的两种拆法。把左边的 A ∪ B 拆成 A 和剩下的部分，把右边的 B 拆成与 A 重叠的部分和剩下的部分。新规则 inter_comm 说 A ∩ B 和 B ∩ A 是同一个事件。",
+        "用 P_union_rest 把左边变成 P A + P (B ∩ Aᶜ) + P (A ∩ B)。把 P_split 放到 have 上并填入 B、A，取出 h: P (B ∩ A) + P (B ∩ Aᶜ) = P B，再反向使用 h 把右边的 P B 拆开。用 inter_comm B A 把 B ∩ A 变成 A ∩ B，两边就有相同的三项。用 add_assoc 把左边的括号移到后面，用 add_comm 交换后两项，两边就一样了。",
+        "rw [P_union_rest], have h := P_split B A, rw [← h], rw [inter_comm B A], rw [add_assoc], rw [add_comm (P (B ∩ Aᶜ)) (P (A ∩ B))], rfl"
+      ]
+    },
+    "chance.c1": {
+      "name": "挑战：用减法写的形式",
+      "teaches": "并事件的概率：先相加，再减去一次重叠",
+      "hints": [
+        "把首领关得到的式子改写成课本上的形式。把两个概率相加，再减去一次重叠的部分。",
+        "反向使用 P_union_add_inter，把 P A + P B 变成 P (A ∪ B) + P (A ∩ B)，add_sub_cancel 就能关闭。",
+        "rw [← P_union_add_inter], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.c2": {
+      "name": "挑战：重叠部分就是整个 A",
+      "teaches": "如果交的概率等于 A 的概率，那么并的概率就是 B 的概率",
+      "hints": [
+        "A ∩ B 的概率等于 A 的概率，意思是从概率上看 A 在 B 里面。那么并上 A 之后还是 B 的概率。把首领关的式子取出来当假设，从两边消去相同的东西。",
+        "把 P_union_add_inter 放到 have 上并填入 A、B。用 h 把 h2 里的 P (A ∩ B) 变成 P A，得到 h2: P (A ∪ B) + P A = P A + P B。用 add_comm (P A) (P B) 交换右边，两边的末尾都是 P A，把 add_right_cancel 用在 h2 上就能消去。",
+        "have h2 := P_union_add_inter A B, rw [h] at h2, rw [add_comm (P A) (P B)] at h2, apply add_right_cancel at h2, exact h2"
+      ]
+    },
+    "chance.c3": {
+      "name": "挑战：三块",
+      "teaches": "A ∪ B 是\"只有 A\"、\"只有 B\"、\"两者都有\"三块",
+      "hints": [
+        "两个事件的并分成不重叠的三块：只有 A 发生、只有 B 发生、两者都发生。就是韦恩图的三个区域。",
+        "用 P_union_rest 把右边变成 P A + P (B ∩ Aᶜ)，把 P_split 放到 have 上并填入 A、B 取出 h，再反向使用 h 把 P A 拆成 P (A ∩ B) + P (A ∩ Bᶜ)。现在两边有相同的三项，只是顺序不同。在左边用 add_comm 把 P (A ∩ B) 送到最前面，再反向使用 add_assoc 把括号移到前面。",
+        "rw [P_union_rest], have h := P_split A B, rw [← h], rw [add_comm (P (A ∩ Bᶜ) + P (B ∩ Aᶜ)) (P (A ∩ B))], rw [← add_assoc], rfl"
+      ]
+    },
+    "chance.c4": {
+      "name": "挑战：两个都必然发生",
+      "teaches": "概率为 1 的两个事件，同时发生的概率也是 1",
+      "hints": [
+        "如果 A 和 B 的概率都是 1，那么它们同时发生的概率也是 1。环里没有大小比较，所以不能用\"概率不超过 1\"。因此并的概率为 1 是作为假设给出的。",
+        "把 P_union_add_inter 放到 have 上并填入 A、B。用 ha、hb、hu 把 h 变成 1 + P (A ∩ B) = 1 + 1，把 add_left_cancel 用在 h 上，前面的 1 就被消去。",
+        "have h := P_union_add_inter A B, rw [ha] at h, rw [hb] at h, rw [hu] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "cond.1": {
+      "name": "带条件的概率",
+      "teaches": "新符号 Pc 与规则卡 mul_rule：条件概率乘以条件的概率，就是两者都发生的概率",
+      "hints": [
+        "Pc A B 是\"已知 B 发生时 A 发生的概率\"。书上写作 P(A | B)，叫做条件概率。比如只看下雨天时迟到的概率。环里没有除法，所以不能写成\"P (A ∩ B) 除以 P B\"，而是用乘法来写。mul_rule: Pc A B * P B = P (A ∩ B)。B 发生了，并且在其中 A 也发生了，那就是两者都发生了。",
+        "用 mul_rule 把左边变成 P (A ∩ B)，用 inter_comm 交换顺序。",
+        "rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.2": {
+      "name": "等于没有条件的条件",
+      "teaches": "以必然事件为条件，就是普通的概率",
+      "hints": [
+        "Ω 必然发生，所以\"Ω 发生时\"这个条件什么也没告诉你。因此 Pc A Ω 就是 P A。新规则 inter_univ 说 A ∩ Ω = A。",
+        "把 mul_rule 放到 have 上并填入 A、Ω，得到 h: Pc A Ω * P Ω = P (A ∩ Ω)。用 P_univ 和 mul_one 把左边化成 Pc A Ω，用 inter_univ 把右边化成 P A。",
+        "have h := mul_rule A Ω, rw [P_univ] at h, rw [mul_one] at h, rw [inter_univ] at h, exact h"
+      ]
+    },
+    "cond.3": {
+      "name": "练习：以自己为条件",
+      "teaches": "A 发生时 A 发生的概率",
+      "hints": [
+        "已知 A 发生了，那 A 当然发生了。没有除法，不能写成\"Pc A A = 1\"，所以写成乘以 P A 的形式。新规则 inter_self 是 A ∩ A = A。",
+        "用 mul_rule 得到 P (A ∩ A)，用 inter_self 化简。",
+        "rw [mul_rule], rw [inter_self], rfl"
+      ]
+    },
+    "cond.4": {
+      "name": "把条件翻过来",
+      "teaches": "贝叶斯定理：把\"B 时 A\"和\"A 时 B\"连起来的式子",
+      "hints": [
+        "\"有病时检查呈阳性的概率\"和\"检查呈阳性时有病的概率\"是不同的。把两者连起来的就是贝叶斯定理。两边都只是\"两者都发生的概率\"的不同写法。",
+        "用两次 mul_rule 得到 P (A ∩ B) = P (B ∩ A)，用 inter_comm 关闭。",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.5": {
+      "name": "练习：不能同时发生",
+      "teaches": "不能同时发生的事件的条件概率",
+      "hints": [
+        "如果 A 和 B 不能同时发生，那么 B 发生时 A 就没有发生的可能。",
+        "用 mul_rule 得到 P (A ∩ B)，用 h 和 P_empty 变成 0。",
+        "rw [mul_rule], rw [h], rw [P_empty], rfl"
+      ]
+    },
+    "cond.6": {
+      "name": "分情况相加",
+      "teaches": "全概率公式：分成 B 和非 B 两种情况相加",
+      "hints": [
+        "当 A 的概率难以直接知道时，就分情况。下雨天迟到的概率和不下雨天迟到的概率，分别乘以那种天气的概率再相加，就是总的迟到概率。事件与概率世界里做的拆分卡牌 P_split 又用上了。",
+        "用两次 mul_rule 得到 P (A ∩ B) + P (A ∩ Bᶜ)，P_split 把它收成 P A。",
+        "rw [mul_rule], rw [mul_rule], rw [P_split], rfl"
+      ]
+    },
+    "cond.7": {
+      "name": "练习：三个事件依次",
+      "teaches": "把条件概率依次相乘，就是全都发生的概率",
+      "hints": [
+        "C 发生，此时 B 发生，此时 A 发生，把这些概率依次相乘。这是一张一张抽牌时用的计算。",
+        "使用 mul_rule，括号里收成 P (B ∩ C)，变成 Pc A (B ∩ C) * P (B ∩ C)，就可以再用一次 mul_rule。",
+        "rw [mul_rule], rw [mul_rule], rfl"
+      ]
+    },
+    "cond.8": {
+      "name": "贝叶斯定理的完整形式",
+      "teaches": "把条件翻过来时，分母是分情况相加的结果",
+      "hints": [
+        "这是检查问题里实际使用的形式。已知的只有\"有病时阳性的概率\"和\"没病时阳性的概率\"，阳性的概率 P A 是未知的。那个位置上放的是分情况相加的结果。看起来很长，但做好的两张卡牌就够了。",
+        "P_total 把括号里收成 P A。剩下的 Pc B A * P A = Pc A B * P B，用 bayes 改写后两边相同。",
+        "rw [P_total], rw [bayes], rfl"
+      ]
+    },
+    "cond.9": {
+      "name": "互不相干的事件",
+      "teaches": "独立：两者都发生的概率等于两个概率的乘积。加了条件，概率也不变",
+      "hints": [
+        "掷两次硬币时，第一次的结果对第二次没有任何影响。这样的两个事件叫做独立，写成式子是 P (A ∩ B) = P A * P B。假设 h 说的就是这个。独立的话，即使知道 B 发生了，A 的概率也不变(这里写成两边都乘了 P B 的形式)。",
+        "用 mul_rule 把左边变成 P (A ∩ B)，就和假设 h 一样了。",
+        "rw [mul_rule], exact h"
+      ]
+    },
+    "cond.10": {
+      "name": "独立是相互的",
+      "teaches": "如果 A 与 B 独立，那么 B 也与 A 独立",
+      "hints": [
+        "独立不是单方面的性质。交换顺序来写，说的是同一件事。",
+        "用 inter_comm 把 B ∩ A 翻成 A ∩ B，用 mul_comm 把 P B * P A 翻成 P A * P B，就和 h 一样了。",
+        "rw [inter_comm], rw [mul_comm], exact h"
+      ]
+    },
+    "cond.11": {
+      "name": "练习：不重叠却独立",
+      "teaches": "\"不能同时发生\"和\"独立\"是两回事",
+      "hints": [
+        "不重叠和独立很容易混淆。不能同时发生的两个事件反而紧密相关：一个发生了，另一个就不能发生。要两者都成立，两个概率的乘积必须是 0。",
+        "反向使用 h2 把 P A * P B 变成 P (A ∩ B)，再用 h1 和 P_empty 变成 0。",
+        "rw [← h2], rw [h1], rw [P_empty], rfl"
+      ]
+    },
+    "cond.12": {
+      "name": "独立，则与对立事件也独立",
+      "teaches": "如果 A 与 B 独立，那么 A 与 B 不发生也独立",
+      "hints": [
+        "如果 B 是否发生与 A 无关，那么 B 是否不发生也与 A 无关。用事件与概率世界的卡牌 P_inter_compl 和 P_compl 把两边展开，就变成相同的式子。",
+        "用 P_inter_compl 把左边变成 P A - P (A ∩ B)，再用 h 变成 P A - P A * P B。右边用 P_compl 变成 P A * (1 - P B)，用 mul_sub 和 mul_one 展开后是相同的式子。",
+        "rw [P_inter_compl], rw [h], rw [P_compl], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "cond.13": {
+      "name": "练习：必然事件",
+      "teaches": "必然事件与任何事件都独立",
+      "hints": [
+        "Ω 总是发生，所以它对任何事件都不提供信息。因此它与任何事件都独立。",
+        "用 inter_univ 把左边化成 P A，用 P_univ 和 mul_one 把右边化成 P A。",
+        "rw [inter_univ], rw [P_univ], rw [mul_one], rfl"
+      ]
+    },
+    "cond.14": {
+      "name": "首领：两个都不发生",
+      "teaches": "如果 A 与 B 独立，那么两个对立事件也独立。把做好的卡牌在假设上用两次",
+      "hints": [
+        "如果 A 与 B 独立，那么\"A 不发生\"和\"B 不发生\"也独立。硬算会很长。不如看看刚做好的卡牌 indep_compl。这张卡牌把一对独立事件的后一个变成对立事件。要把前一个也变掉，该怎么办？",
+        "把 indep_compl 放到 have 上并填入 h，得到 h2: P (A ∩ Bᶜ) = P A * P Bᶜ。用 inter_comm 和 mul_comm 交换 h2 的顺序，得到 h2: P (Bᶜ ∩ A) = P Bᶜ * P A，也就是 Bᶜ 与 A 独立。对它再用一次 indep_compl，得到 h3: P (Bᶜ ∩ Aᶜ) = P Bᶜ * P Aᶜ。用 inter_comm 和 mul_comm 交换目标的顺序，就和 h3 一样了。",
+        "have h2 := indep_compl h, rw [inter_comm] at h2, rw [mul_comm] at h2, have h3 := indep_compl h2, rw [inter_comm], rw [mul_comm], exact h3"
+      ]
+    },
+    "cond.c1": {
+      "name": "挑战：加了条件仍是概率",
+      "teaches": "在同一条件下，A 的概率加上非 A 的概率等于 1(写成乘以条件概率的形式)",
+      "hints": [
+        "B 发生时，A 发生的概率加上 A 不发生的概率应该等于 1。加了条件，概率仍然是概率。没有除法，所以写成两边都乘以 P B 的形式。这次是用 A 来拆条件 B。",
+        "用两次 mul_rule 得到 P (A ∩ B) + P (Aᶜ ∩ B)。用 inter_comm A B 和 inter_comm Aᶜ B 把两项里的 B 都送到前面，得到 P (B ∩ A) + P (B ∩ Aᶜ)，P_split 把它收成 P B。",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm A B], rw [inter_comm Aᶜ B], rw [P_split], rfl"
+      ]
+    },
+    "cond.c2": {
+      "name": "挑战：与自己独立的事件",
+      "teaches": "与自己独立的事件，概率只能是 0 或 1",
+      "hints": [
+        "事件能与自己独立吗？那就需要 P A = P A * P A。平方后等于自己的数只有 0 和 1，所以这样的事件要么绝不发生，要么必然发生。环里没有合适的办法写\"0 或 1\"，所以写成 P A * (1 - P A) = 0。",
+        "对 h 使用 inter_self，得到 h: P A = P A * P A。用 mul_sub 和 mul_one 把目标展开成 P A - P A * P A，反向使用 h 把 P A * P A 变成 P A，sub_self 就能关闭。",
+        "rw [inter_self] at h, rw [mul_sub], rw [mul_one], rw [← h], rw [sub_self], rfl"
+      ]
+    },
+    "cond.c3": {
+      "name": "挑战：无论哪种情况概率都一样",
+      "teaches": "无论 B 是否发生，A 的条件概率都是同一个值，那么这个值就是 A 的概率",
+      "hints": [
+        "如果 B 发生时和不发生时 A 的概率都是同一个数 k，那么不知道 B 的情况时概率也是 k。用分情况相加的卡牌 P_total 把 P A 展开，k 会出现两次。把 k 提出来。",
+        "把 P_total 放到 have 上并填入 A、B 取出 h3，再反向使用 h3 把 P A 变成 Pc A B * P B + Pc A Bᶜ * P Bᶜ。用 h1、h2 把条件概率变成 k，得到 k * P B + k * P Bᶜ。反向使用 mul_add 收成 k * (P B + P Bᶜ)，再用 P_compl_add 和 mul_one 关闭。",
+        "have h3 := P_total A B, rw [← h3], rw [h1], rw [h2], rw [← mul_add], rw [P_compl_add], rw [mul_one], rfl"
+      ]
+    },
+    "expect.1": {
+      "name": "和的期望",
+      "teaches": "随机变量与期望 E。规则卡 E_add：和的期望等于期望的和",
+      "hints": [
+        "在这个世界里，环的字母读作随机变量。X、Y、Z 是像\"骰子的点数\"那样、取值由结果决定的数。加法和乘法的卡牌就是环里用过的那些。新出现的是 E。E X 是 X 的期望，也就是试很多次的平均值。第一条规则是 E_add：和的期望等于期望的和。即使两个随机变量互相牵连，它也成立。",
+        "X + Y + Z 是 (X + Y) + Z。用两次 E_add。",
+        "rw [E_add], rw [E_add], rfl"
+      ]
+    },
+    "expect.2": {
+      "name": "0 的期望",
+      "teaches": "恒为 0 的随机变量，期望是 0",
+      "hints": [
+        "恒为 0 的随机变量，平均值是 0。规则里没有，它由 E_add 推出。回想环的世界里用过的卡牌 eq_zero_of_add_self。",
+        "把 eq_zero_of_add_self 放到 apply 上，目标变成 E 0 + E 0 = E 0。反向使用 E_add 收成 E (0 + 0)，再用 add_zero 化简。",
+        "apply eq_zero_of_add_self, rw [← E_add], rw [add_zero], rfl"
+      ]
+    },
+    "expect.3": {
+      "name": "变号后的期望",
+      "teaches": "变号后的随机变量的期望，等于期望变号",
+      "hints": [
+        "要证明是相反数，只要证明相加得 0(eq_neg_of_add_eq_zero)。",
+        "把 eq_neg_of_add_eq_zero 放到 apply 上，目标变成 E X + E (-X) = 0。反向使用 E_add 收成 E (X + -X)，再用 add_neg 和 E_zero 关闭。",
+        "apply eq_neg_of_add_eq_zero, rw [← E_add], rw [add_neg], rw [E_zero], rfl"
+      ]
+    },
+    "expect.4": {
+      "name": "差的期望",
+      "teaches": "差的期望等于期望的差",
+      "hints": [
+        "把减法展开来处理，再收回去。",
+        "用 sub_def 得到 E (X + -Y)，用 E_add 分开。E_neg 把 E (-Y) 变成 -E Y 之后，反向使用 sub_def 收成减法。",
+        "rw [sub_def], rw [E_add], rw [E_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "expect.5": {
+      "name": "练习：减去 1",
+      "teaches": "规则卡 E_one：恒为 1 的随机变量，期望是 1",
+      "hints": [
+        "第二条规则是 E_one：恒为 1 的随机变量，平均值是 1。在微积分树里 D 1 = 0 可以推出来，但 E 1 = 1 推不出来，所以作为规则给出。",
+        "用 E_sub 得到 E X - E 1，再用 E_one 改写。",
+        "rw [E_sub], rw [E_one], rfl"
+      ]
+    },
+    "expect.6": {
+      "name": "期望的期望",
+      "teaches": "规则卡 E_E_mul：期望是一个确定的数，所以可以提到 E 外面。再取一次期望也不变",
+      "hints": [
+        "这是第三条也是最后一条规则。E X 不再随结果变化，是一个确定的数。确定的数乘上某个东西的平均值，等于那个数乘以平均值。E_E_mul: E (E X * Y) = E X * E Y。用这条规则证明\"期望的期望不变\"。可是 E (E X) 里没有乘法。得造一个乘法出来。",
+        "反向使用 mul_one，只把第一个 E X 变成 E X * 1(nth_rw 1)。这样左边是 E (E X * 1)，可以用 E_E_mul。变成 E X * E 1 之后，用 E_one 和 mul_one 关闭。",
+        "nth_rw 1 [← mul_one (E X)], rw [E_E_mul], rw [E_one], rw [mul_one], rfl"
+      ]
+    },
+    "expect.7": {
+      "name": "练习：减去平均值",
+      "teaches": "随机变量减去它的平均值，期望变成 0",
+      "hints": [
+        "从 X 里减去它的平均值，就得到平均值为 0 的随机变量。它衡量偏离平均值多少(偏差)，后面处理方差时会用到。",
+        "用 E_sub 得到 E X - E (E X)，用 E_E 把后面变成 E X，sub_self 就能关闭。",
+        "rw [E_sub], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.8": {
+      "name": "乘以确定的数",
+      "teaches": "期望等于自己的东西(常数)可以提到 E 外面",
+      "hints": [
+        "假设 E c = c 的意思是，c 是不随结果变化的确定的数(常数)：取平均后不变。常数可以提到 E 外面。E_E_mul 只能把\"E 某个东西\"的形状提出来，所以要把 c 改写成那种形状。",
+        "反向使用 hc，所有的 c 都变成 E c，得到 E (E c * X) = E c * E X。使用 E_E_mul，两边就相同了。",
+        "rw [← hc], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.9": {
+      "name": "练习：乘在后面的期望",
+      "teaches": "期望乘在后面，也可以提出来",
+      "hints": [
+        "E_E_mul 是期望乘在前面的形式。把乘在后面的形式也做成卡牌。",
+        "用 mul_comm X (E Y) 交换顺序得到 E (E Y * X)，再用 E_E_mul。变成 E Y * E X 之后，用 mul_comm (E Y) (E X) 再换回来。",
+        "rw [mul_comm X (E Y)], rw [E_E_mul], rw [mul_comm (E Y) (E X)], rfl"
+      ]
+    },
+    "expect.10": {
+      "name": "方差",
+      "teaches": "新符号 Var(方差)与卡牌 var_def：平方的平均减去平均的平方。常数的方差是 0",
+      "hints": [
+        "Var X 是 X 的方差。它衡量取值离平均值有多分散。定义是 var_def：Var X = E (X * X) - E X * E X，也就是平方的平均减去平均的平方。总是取同一个值的常数完全不分散，所以方差应该是 0。",
+        "用 var_def 展开得到 E (c * c) - E c * E c。反向使用 hc，只把第一个 c 变成 E c(nth_rw 1)，得到 E (E c * c)，E_E_mul 把它变成 E c * E c。减去的是同一个东西，所以 sub_self 能关闭。",
+        "rw [var_def], nth_rw 1 [← hc], rw [E_E_mul], rw [sub_self], rfl"
+      ]
+    },
+    "expect.11": {
+      "name": "看方差的另一种眼光",
+      "teaches": "方差是\"减去平均值的 X\"乘以 X 的期望",
+      "hints": [
+        "方差的定义里看不到减去平均值的量。可是把右边展开，就是定义。",
+        "用 var_def 展开左边。右边用 sub_mul 展开成 E (X * X - E X * X)，用 E_sub 分开，再用 E_E_mul 把 E (E X * X) 变成 E X * E X。",
+        "rw [var_def], rw [sub_mul], rw [E_sub], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.12": {
+      "name": "协方差",
+      "teaches": "新符号 Cov(协方差)与卡牌 cov_def。自己与自己的协方差就是方差",
+      "hints": [
+        "Cov X Y 是 X 和 Y 的协方差。它衡量两者一起变大变小的程度。定义是 cov_def：Cov X Y = E (X * Y) - E X * E Y。和方差的定义很像。把 Y 换成 X 就是方差。",
+        "用 cov_def 和 var_def 展开两边，是相同的式子。",
+        "rw [cov_def], rw [var_def], rfl"
+      ]
+    },
+    "expect.13": {
+      "name": "练习：交换顺序",
+      "teaches": "协方差交换顺序后不变",
+      "hints": [
+        "X 和 Y 一起变动的程度，与 Y 和 X 一起变动的程度相同。",
+        "用两次 cov_def 展开两边。用 mul_comm X Y 和 mul_comm (E X) (E Y) 交换左边的乘积，两边就相同了。",
+        "rw [cov_def], rw [cov_def], rw [mul_comm X Y], rw [mul_comm (E X) (E Y)], rfl"
+      ]
+    },
+    "expect.14": {
+      "name": "练习：如果独立",
+      "teaches": "如果乘积的期望等于期望的乘积，协方差就是 0",
+      "hints": [
+        "两个随机变量独立时，乘积的期望等于期望的乘积(假设 h)。这时协方差是 0。互不相干的两个量不会一起变动。",
+        "用 cov_def 展开，用 h 改写 E (X * Y)，就是自己减自己的形式。",
+        "rw [cov_def], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "expect.15": {
+      "name": "练习：与常数的协方差",
+      "teaches": "确定的数不会和任何随机变量一起变动",
+      "hints": [
+        "E Y 是确定的数。与不变动的东西的协方差是 0。",
+        "用 cov_def 展开得到 E (X * E Y) - E X * E (E Y)。E_mul_E 把前面变成 E X * E Y，E_E 把后面的 E (E Y) 变成 E Y。",
+        "rw [cov_def], rw [E_mul_E], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.16": {
+      "name": "首领：各自偏离平均值的量",
+      "teaches": "协方差的含义：各自偏离平均值的量相乘之后的期望",
+      "hints": [
+        "这个式子说明了协方差为什么是\"一起变动的程度\"。X 比平均值大时 Y 也比平均值大，乘积为正；方向相反，乘积为负。这个乘积的平均值就是协方差。把右边展开，与定义对上。从后面的括号开始展开，\"减去平均值后的期望是 0\"(E_center)会把一整块消掉。",
+        "用 mul_sub 展开后面的括号，再用 E_sub 分开，得到 E ((X - E X) * Y) - E ((X - E X) * E Y)。用 E_mul_E 把后面提成 E (X - E X) * E Y，E_center 把它变成 0，再用 zero_mul 和 sub_zero 消去。剩下的 E ((X - E X) * Y) 用 sub_mul、E_sub、E_E_mul 变成 E (X * Y) - E X * E Y。用 cov_def 展开左边，两边就相同了。",
+        "rw [mul_sub], rw [E_sub], rw [E_mul_E], rw [E_center], rw [zero_mul], rw [sub_zero], rw [sub_mul], rw [E_sub], rw [E_E_mul], rw [cov_def], rfl"
+      ]
+    },
+    "expect.c1": {
+      "name": "挑战：方差的含义",
+      "teaches": "方差是偏离平均值的量的平方的期望",
+      "hints": [
+        "这是方差本来的含义：把偏离平均值的量平方后取平均。可以从头展开，不过你有首领关得到的卡牌。方差就是自己与自己的协方差。",
+        "反向使用 cov_self 把 Var X 变成 Cov X X，再用 cov_center 展开，两边就相同了。",
+        "rw [← cov_self], rw [cov_center], rfl"
+      ]
+    },
+    "expect.c2": {
+      "name": "挑战：平均值为 0",
+      "teaches": "平均值为 0 的随机变量，方差就是平方的期望",
+      "hints": [
+        "平均值是 0 就没有要减的东西，所以方差就是平方的平均。",
+        "用 var_def 展开，用 h 把 E X 变成 0，得到 E (X * X) - 0 * 0。用 mul_zero 和 sub_zero 消去。",
+        "rw [var_def], rw [h], rw [mul_zero], rw [sub_zero], rfl"
+      ]
+    },
+    "expect.c3": {
+      "name": "挑战：取 0 或 1 的随机变量",
+      "teaches": "平方后不变的随机变量(0 或 1)，方差是 p(1 - p)",
+      "hints": [
+        "有一种随机变量，某个事件发生时取 1，否则取 0。这样的量平方后不变(假设 h)。这时期望 E X 是事件的概率 p，方差是 p(1 - p)。掷硬币的方差就是从这里来的。",
+        "用 var_def 展开，用 h 把 X * X 变成 X，得到 E X - E X * E X。用 mul_sub 和 mul_one 展开右边，是相同的式子。",
+        "rw [var_def], rw [h], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "expect.c4": {
+      "name": "挑战：常数倍的方差",
+      "teaches": "随机变量乘以常数，方差变成常数的平方倍",
+      "hints": [
+        "把取值翻倍，分散的程度(方差)变成四倍。一般地，乘以 c，方差就乘以 c * c。把两边按定义展开看起来很长，但环的世界里做的卡牌 mul_mul_self(a * b * (a * b) = a * a * (b * b))能一次理顺乘积的顺序。要把常数 c 提到 E 外面，得把 c 改写成 E c。",
+        "用两次 var_def 展开两边。用 mul_mul_self 把 c * X * (c * X) 变成 c * c * (X * X)，再用 mul_assoc 移成 c * (c * (X * X))。反向使用 hc 把所有的 c 变成 E c，就可以用三次 E_E_mul，左边变成 E c * (E c * E (X * X)) - E c * E X * (E c * E X)。用 mul_sub 展开右边，左边的前一项反向使用 mul_assoc，后一项用 mul_mul_self 对上。",
+        "rw [var_def], rw [var_def], rw [mul_mul_self], rw [mul_assoc], rw [← hc], rw [E_E_mul], rw [E_E_mul], rw [E_E_mul], rw [mul_sub], rw [← mul_assoc], rw [mul_mul_self], rfl"
+      ]
     }
   },
   "cards": {
@@ -6981,6 +7488,123 @@
     },
     "Rng.D_exp": {
       "about": "求导的规则：exp（指数函数 eˣ）的导数是它自己。"
+    },
+    "Rng.P_add": {
+      "about": "概率的规则：两个不能同时发生的事件，概率相加。用 apply 放到目标 P (A ∪ B) = P A + P B 上，会剩下\"是否不重叠\"；放到假设 A ∩ B = ∅ 上，这个假设就变成概率的式子。"
+    },
+    "Rng.inter_compl": {
+      "about": "事件的规则：A 和 A 的对立事件不能同时发生。也可以放到 have 上并填入事件，把它取出来当假设。"
+    },
+    "Rng.union_compl": {
+      "about": "事件的规则：A 和 A 的对立事件中必有一个发生。"
+    },
+    "Rng.P_univ": {
+      "about": "概率的规则：必然事件 Ω 的概率是 1。"
+    },
+    "Rng.P_compl_add": {
+      "about": "发生的概率加上不发生的概率等于 1。"
+    },
+    "Rng.P_compl": {
+      "about": "不发生的概率等于 1 减去发生的概率。"
+    },
+    "Rng.compl_univ": {
+      "about": "事件的规则：必然事件的对立事件是不可能事件。"
+    },
+    "Rng.P_empty": {
+      "about": "不可能事件的概率是 0。"
+    },
+    "Rng.sub_zero": {
+      "about": "减去 0 不变。"
+    },
+    "Rng.split": {
+      "about": "事件的规则：A 是\"A 且 B\"与\"A 且非 B\"合起来。"
+    },
+    "Rng.split_disj": {
+      "about": "事件的规则：\"A 且 B\"与\"A 且非 B\"不能同时发生。放到 have 上并填入两个事件，取出来当假设用。"
+    },
+    "Rng.P_split": {
+      "about": "A 的概率分成 B 发生的一边和 B 不发生的一边。反向使用会把 P A 拆成两块之和。"
+    },
+    "Rng.P_inter_compl": {
+      "about": "A 发生而 B 不发生的概率，等于 A 的概率减去两者都发生的概率。"
+    },
+    "Rng.union_rest": {
+      "about": "事件的规则：A 与\"B 中不属于 A 的部分\"合起来就是 A ∪ B。"
+    },
+    "Rng.rest_disj": {
+      "about": "事件的规则：A 与\"B 中不属于 A 的部分\"不能同时发生。放到 have 上并填入两个事件，取出来当假设用。"
+    },
+    "Rng.P_union_rest": {
+      "about": "把并事件的概率分成不重叠的两块：整个 A，以及 B 中不属于 A 的部分。"
+    },
+    "Rng.inter_comm": {
+      "about": "事件的规则：\"A 且 B\"与\"B 且 A\"是同一个事件。"
+    },
+    "Rng.P_union_add_inter": {
+      "about": "容斥原理：并的概率加上交的概率，等于两个概率之和，因为重叠的部分被数了两次。"
+    },
+    "Rng.mul_rule": {
+      "about": "条件概率的规则：B 发生时 A 的概率(Pc A B)乘以 B 的概率，就是两者都发生的概率。"
+    },
+    "Rng.inter_univ": {
+      "about": "事件的规则：与必然事件用\"且\"连起来不变。"
+    },
+    "Rng.Pc_univ": {
+      "about": "以必然事件为条件，就是普通的概率。"
+    },
+    "Rng.inter_self": {
+      "about": "事件的规则：\"A 且 A\"就是 A。"
+    },
+    "Rng.bayes": {
+      "about": "贝叶斯定理：把条件翻过来。B 发生时 A 的概率乘以 B 的概率，等于 A 发生时 B 的概率乘以 A 的概率。"
+    },
+    "Rng.P_total": {
+      "about": "全概率公式：分成 B 发生和 B 不发生两种情况相加，就是 A 的概率。反向使用会把 P A 按情况拆开。"
+    },
+    "Rng.indep_compl": {
+      "about": "如果 A 与 B 独立，那么 A 与 B 的对立事件也独立。用 apply 放到目标上，会剩下\"A 与 B 是否独立\"。也可以把独立的假设填进 have，把式子取出来。"
+    },
+    "Rng.E_add": {
+      "about": "期望的规则：和的期望等于期望的和。"
+    },
+    "Rng.E_zero": {
+      "about": "恒为 0 的随机变量，期望是 0。"
+    },
+    "Rng.E_neg": {
+      "about": "变号后的随机变量的期望，等于期望变号。"
+    },
+    "Rng.E_sub": {
+      "about": "差的期望等于期望的差。"
+    },
+    "Rng.E_one": {
+      "about": "期望的规则：恒为 1 的随机变量，期望是 1。"
+    },
+    "Rng.E_E_mul": {
+      "about": "期望的规则：期望是一个确定的数，所以可以提到 E 外面。"
+    },
+    "Rng.E_E": {
+      "about": "期望的期望还是原来的期望。"
+    },
+    "Rng.E_center": {
+      "about": "随机变量减去它的平均值，期望是 0。"
+    },
+    "Rng.E_mul_E": {
+      "about": "乘在右边的期望也可以提到 E 外面。"
+    },
+    "Rng.var_def": {
+      "about": "方差的定义：平方的期望减去期望的平方。反向使用会把这个形状收成 Var。"
+    },
+    "Rng.cov_def": {
+      "about": "协方差的定义：乘积的期望减去期望的乘积。反向使用会把这个形状收成 Cov。"
+    },
+    "Rng.cov_self": {
+      "about": "自己与自己的协方差就是方差。"
+    },
+    "Rng.cov_comm": {
+      "about": "协方差交换顺序后不变。"
+    },
+    "Rng.cov_center": {
+      "about": "协方差是各自偏离平均值的量相乘之后的期望。"
     }
   }
 }

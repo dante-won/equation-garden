@@ -17,6 +17,9 @@
     },
     "calculus": {
       "name": "Cálculo"
+    },
+    "prob": {
+      "name": "Probabilidad"
     }
   },
   "worlds": {
@@ -118,6 +121,15 @@
     },
     "wave": {
       "name": "Exponenciales y ondas"
+    },
+    "chance": {
+      "name": "Sucesos y probabilidad"
+    },
+    "cond": {
+      "name": "Probabilidad condicionada"
+    },
+    "expect": {
+      "name": "Esperanza"
     }
   },
   "stages": {
@@ -6096,6 +6108,501 @@
         "Obtén D exp * q + exp * D q = 0 con have h2 := D_of_inv h. Redúcelo a 1 + exp * D q = 0 con D_exp y h, aplícale eq_neg_of_add_eq_zero y h2 es exp * D q = -1. Usa one_mul al revés para escribir el D q del objetivo como 1 * D q, y usa h al revés para cambiar el 1 por exp * q. Forma q * (exp * D q) con mul_comm exp q y mul_assoc, entonces h2 lo cambia por q * -1, y mul_neg y mul_one lo convierten en -q.",
         "have h2 := D_of_inv h, rw [D_exp] at h2, rw [h] at h2, apply eq_neg_of_add_eq_zero at h2, rw [← one_mul (D q)], rw [← h], rw [mul_comm exp q], rw [mul_assoc], rw [h2], rw [mul_neg], rw [mul_one], rfl"
       ]
+    },
+    "chance.1": {
+      "name": "Dos sucesos que no se solapan",
+      "teaches": "Sucesos y la probabilidad P. Carta de regla P_add: si dos sucesos no se solapan, sus probabilidades se suman",
+      "hints": [
+        "Has llegado a un árbol nuevo. A y B son sucesos, como «sale par en el dado». A ∪ B es «A o B», A ∩ B es «A y B», y ∅ es el suceso que no puede ocurrir. P A es la probabilidad de que ocurra A, y es un número del anillo. Por eso las cartas de suma y producto son las mismas que usaste en el anillo. La primera regla es P_add: si dos sucesos no pueden ocurrir a la vez (A ∩ B = ∅), la probabilidad de «A o B» es la suma de las dos probabilidades.",
+        "El lado derecho del objetivo es P B + P A, en el orden contrario. Cámbialo a P A + P B con add_comm y pon P_add en apply; el objetivo que queda es A ∩ B = ∅, que es justo la hipótesis h.",
+        "rw [add_comm], apply P_add, exact h"
+      ]
+    },
+    "chance.2": {
+      "name": "Práctica: Tres sucesos",
+      "teaches": "Al usar P_add sobre una hipótesis, esa hipótesis se convierte en una igualdad de probabilidades",
+      "hints": [
+        "Aquí hay tres sucesos que no se solapan de dos en dos. P_add también se puede usar sobre una hipótesis. Si la usas sobre una hipótesis de «no se solapan», esa hipótesis pasa a decir «la probabilidad de la unión es la suma de las probabilidades».",
+        "Con apply, usa P_add sobre h2 y h2 pasa a ser P (A ∪ B ∪ C) = P (A ∪ B) + P C. Reescribe el objetivo con h2 y haz lo mismo con h1.",
+        "apply P_add at h2, rw [h2], apply P_add at h1, rw [h1], rfl"
+      ]
+    },
+    "chance.3": {
+      "name": "Ocurre o no ocurre",
+      "teaches": "El suceso contrario Aᶜ y el suceso seguro Ω. La probabilidad de A más la de no A es 1",
+      "hints": [
+        "Aᶜ es el suceso «A no ocurre» (el contrario). Ω es el suceso que ocurre seguro, y su probabilidad es 1 (P_univ). A y Aᶜ no ocurren a la vez (inter_compl), y uno de los dos ocurre seguro (union_compl). Con estas tres cosas demuestra que la probabilidad de que ocurra más la de que no ocurra es 1. No empieces por el objetivo: saca un hecho conocido como hipótesis y trabájalo.",
+        "Pon inter_compl en have y da A; obtienes h: A ∩ Aᶜ = ∅. Usa P_add sobre h y h pasa a ser P (A ∪ Aᶜ) = P A + P Aᶜ. Con union_compl y P_univ el lado izquierdo de h se vuelve 1, y queda h: 1 = P A + P Aᶜ. Usa h al revés para cerrar el objetivo.",
+        "have h := inter_compl A, apply P_add at h, rw [union_compl] at h, rw [P_univ] at h, rw [← h], rfl"
+      ]
+    },
+    "chance.4": {
+      "name": "La probabilidad del contrario",
+      "teaches": "La probabilidad de que no ocurra es 1 menos la de que ocurra",
+      "hints": [
+        "Una probabilidad difícil de contar directamente, como «que salga al menos un 6», se calcula contando lo contrario y restándolo de 1. Esta es esa fórmula. Basta con reescribir el 1 con la carta que acabas de hacer.",
+        "Usa P_compl_add al revés (da A) para cambiar 1 por P A + P Aᶜ. Cambia el orden con add_comm y queda P Aᶜ + P A - P A; la carta del anillo add_sub_cancel quita lo que se suma y se resta.",
+        "rw [← P_compl_add A], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.5": {
+      "name": "Práctica: El contrario de un suceso seguro",
+      "teaches": "Si un suceso tiene probabilidad 1, su contrario tiene probabilidad 0",
+      "hints": [
+        "Si la probabilidad de A es 1, la de no A es 0.",
+        "Con P_compl obtienes 1 - P A, y con h cambias P A por 1. sub_self convierte 1 - 1 en 0.",
+        "rw [P_compl], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "chance.6": {
+      "name": "El suceso imposible",
+      "teaches": "La probabilidad del suceso imposible es 0. No está entre las reglas: hay que deducirlo",
+      "hints": [
+        "Que la probabilidad de ∅ sea 0 parece evidente, pero no está en las cartas de regla. Hay que deducirlo. ∅ es el contrario de Ω (compl_univ). Así que al dar Ω a P_compl_add sale 1 + P ∅ = 1. Ahora querrías quitar el 1 de los dos lados, pero para eso el lado derecho también tiene que tener la forma «1 más algo».",
+        "Pon P_compl_add en have y da Ω. Usa P_univ y compl_univ sobre h y queda h: 1 + P ∅ = 1. Usa add_zero al revés para cambiar solo el segundo 1 por 1 + 0 (nth_rw 2); queda h: 1 + P ∅ = 1 + 0. Usa add_left_cancel sobre h y el 1 de delante desaparece: h: P ∅ = 0.",
+        "have h := P_compl_add Ω, rw [P_univ] at h, rw [compl_univ] at h, nth_rw 2 [← add_zero 1] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "chance.7": {
+      "name": "Restar 0",
+      "teaches": "Una carta más del anillo: restar 0 no cambia nada",
+      "hints": [
+        "Pronto habrá que restar algo de probabilidad 0. Esta carta no se hizo en los mundos del anillo, así que la haces aquí. a es un número, no un suceso.",
+        "Con sub_def obtienes a + -0; neg_zero cambia -0 por 0 y add_zero convierte a + 0 en a.",
+        "rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
+      ]
+    },
+    "chance.8": {
+      "name": "Partir un suceso en dos",
+      "teaches": "A se parte en «A y B» y «A y no B». La probabilidad se parte igual",
+      "hints": [
+        "El suceso A se divide en dos trozos según ocurra B o no: A ∩ B y A ∩ Bᶜ. Juntos dan A (split) y no se solapan (split_disj). Por eso la probabilidad de A es la suma de las probabilidades de los dos trozos. Es la idea que más se usa al calcular probabilidades.",
+        "Pon split_disj en have y da A y B; obtienes h, que dice que los dos trozos no se solapan. Usa P_add sobre h y luego split para que el lado izquierdo de h sea P A; queda h: P A = P (A ∩ B) + P (A ∩ Bᶜ). Reescribe P A en el objetivo con h y los dos lados son iguales.",
+        "have h := split_disj A B, apply P_add at h, rw [split] at h, rw [h], rfl"
+      ]
+    },
+    "chance.9": {
+      "name": "Práctica: La probabilidad de A y no B",
+      "teaches": "Reescribir la fórmula partida como una resta",
+      "hints": [
+        "La probabilidad de que ocurra A y no B es la de A menos la de que ocurran los dos. Es el mismo camino que para la probabilidad del contrario.",
+        "Pon P_split en have y da A y B para sacar h: P (A ∩ B) + P (A ∩ Bᶜ) = P A. Usa h al revés para cambiar P A por la suma de los dos trozos. Cambia el orden de los dos con add_comm y add_sub_cancel quita lo que se suma y se resta.",
+        "have h := P_split A B, rw [← h], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.10": {
+      "name": "Práctica: Si no se solapan",
+      "teaches": "Encadenar tres cartas que has hecho",
+      "hints": [
+        "Si A y B no pueden ocurrir a la vez, «A y no B» es simplemente A. Compruébalo con probabilidades.",
+        "Con P_inter_compl obtienes P A - P (A ∩ B); con h y P_empty lo de detrás pasa a 0. La carta sub_zero que acabas de hacer quita el 0 restado.",
+        "rw [P_inter_compl], rw [h], rw [P_empty], rw [sub_zero], rfl"
+      ]
+    },
+    "chance.11": {
+      "name": "Partir la unión",
+      "teaches": "A ∪ B se parte en A y «la parte de B que no está en A»",
+      "hints": [
+        "Cuando A y B pueden solaparse, P_add no se puede usar directamente. Así que A ∪ B se vuelve a partir en dos trozos que no se solapan: todo A y la parte de B que no está en A (B ∩ Aᶜ). Juntos dan A ∪ B (union_rest) y no se solapan (rest_disj).",
+        "Pon rest_disj en have y da A y B. Usa P_add sobre h y luego union_rest para que el lado izquierdo de h sea P (A ∪ B); h es igual al objetivo.",
+        "have h := rest_disj A B, apply P_add at h, rw [union_rest] at h, exact h"
+      ]
+    },
+    "chance.12": {
+      "name": "Práctica: Si no hay nada que añadir",
+      "teaches": "Si B no se sale de A, unirlo no cambia la probabilidad",
+      "hints": [
+        "Que no haya parte de B fuera de A quiere decir que B está dentro de A. Entonces unir B a A no cambia nada.",
+        "Con P_union_rest obtienes P A + P (B ∩ Aᶜ); con h y P_empty lo de detrás pasa a 0. Cierra con add_zero.",
+        "rw [P_union_rest], rw [h], rw [P_empty], rw [add_zero], rfl"
+      ]
+    },
+    "chance.13": {
+      "name": "El contrario del contrario",
+      "teaches": "La probabilidad del contrario del contrario es la original. Se demuestra solo con probabilidades, sin una regla que diga que los sucesos son iguales",
+      "hints": [
+        "«No ocurre que A no ocurra» debería ser el mismo suceso que A, pero no hay una carta de regla que lo diga. Aun así se puede demostrar que las probabilidades son iguales. Usando P_compl dos veces sale 1 - (1 - P A). Lo demás es cálculo en el anillo.",
+        "Usa P_compl dos veces y queda 1 - (1 - P A) = P A. Con sub_def 1 (1 - P A) abre la resta de fuera en 1 + -(1 - P A), y con neg_sub da la vuelta a -(1 - P A) para tener P A - 1. Con add_comm obtienes P A - 1 + 1 y sub_add_cancel cierra.",
+        "rw [P_compl], rw [P_compl], rw [sub_def 1 (1 - P A)], rw [neg_sub], rw [add_comm], rw [sub_add_cancel], rfl"
+      ]
+    },
+    "chance.14": {
+      "name": "Jefe: Unión e intersección",
+      "teaches": "Cuando dos sucesos se solapan: la probabilidad de la unión más la de la intersección es la suma de las dos probabilidades",
+      "hints": [
+        "Si sumas P A y P B sin más, cuentas dos veces la parte común A ∩ B. Por eso P (A ∪ B) + P (A ∩ B) = P A + P B. Se llama principio de inclusión y exclusión. Usa las dos formas de partir que has hecho: parte A ∪ B, a la izquierda, en A y el resto; y parte B, a la derecha, en lo que comparte con A y el resto. La regla nueva inter_comm dice que A ∩ B y B ∩ A son el mismo suceso.",
+        "Con P_union_rest el lado izquierdo pasa a P A + P (B ∩ Aᶜ) + P (A ∩ B). Pon P_split en have y da B y A para sacar h: P (B ∩ A) + P (B ∩ Aᶜ) = P B; usa h al revés para partir P B a la derecha. Con inter_comm B A cambia B ∩ A por A ∩ B y los dos lados tienen los mismos tres términos. Mueve el paréntesis de la izquierda hacia atrás con add_assoc y cambia los dos últimos con add_comm; son la misma expresión.",
+        "rw [P_union_rest], have h := P_split B A, rw [← h], rw [inter_comm B A], rw [add_assoc], rw [add_comm (P (B ∩ Aᶜ)) (P (A ∩ B))], rfl"
+      ]
+    },
+    "chance.c1": {
+      "name": "Desafío: La forma con resta",
+      "teaches": "La probabilidad de la unión: sumar y restar una vez el solapamiento",
+      "hints": [
+        "Reescribe la fórmula del jefe en la forma que aparece en los libros: suma las dos probabilidades y resta una vez la parte común.",
+        "Usa P_union_add_inter al revés para cambiar P A + P B por P (A ∪ B) + P (A ∩ B), y add_sub_cancel cierra.",
+        "rw [← P_union_add_inter], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.c2": {
+      "name": "Desafío: Si la parte común es todo A",
+      "teaches": "Si la probabilidad de la intersección es igual a la de A, la de la unión es la de B",
+      "hints": [
+        "Que la probabilidad de A ∩ B sea igual a la de A significa que, para las probabilidades, A está dentro de B. Entonces al unir A sigue quedando la probabilidad de B. Saca la fórmula del jefe como hipótesis y quita lo mismo de los dos lados.",
+        "Pon P_union_add_inter en have y da A y B. Con h cambia P (A ∩ B) por P A en h2 y queda h2: P (A ∪ B) + P A = P A + P B. Con add_comm (P A) (P B) cambia el lado derecho; los dos lados terminan en P A, y add_right_cancel sobre h2 lo quita.",
+        "have h2 := P_union_add_inter A B, rw [h] at h2, rw [add_comm (P A) (P B)] at h2, apply add_right_cancel at h2, exact h2"
+      ]
+    },
+    "chance.c3": {
+      "name": "Desafío: Tres trozos",
+      "teaches": "A ∪ B son tres trozos: «solo A», «solo B» y «los dos»",
+      "hints": [
+        "La unión de dos sucesos se divide en tres trozos que no se solapan: ocurre solo A, ocurre solo B, ocurren los dos. Son las tres regiones del diagrama de Venn.",
+        "Con P_union_rest el lado derecho pasa a P A + P (B ∩ Aᶜ). Pon P_split en have, da A y B para sacar h, y usa h al revés para partir P A en P (A ∩ B) + P (A ∩ Bᶜ). Ahora los dos lados tienen los mismos tres términos en distinto orden. En el lado izquierdo lleva P (A ∩ B) al principio con add_comm y mueve el paréntesis hacia delante con add_assoc al revés.",
+        "rw [P_union_rest], have h := P_split A B, rw [← h], rw [add_comm (P (A ∩ Bᶜ) + P (B ∩ Aᶜ)) (P (A ∩ B))], rw [← add_assoc], rfl"
+      ]
+    },
+    "chance.c4": {
+      "name": "Desafío: Si los dos ocurren seguro",
+      "teaches": "Dos sucesos de probabilidad 1 ocurren a la vez con probabilidad 1",
+      "hints": [
+        "Si A y B tienen probabilidad 1, la probabilidad de que ocurran a la vez también es 1. En un anillo no se pueden comparar tamaños, así que no puedes usar «una probabilidad no pasa de 1». Por eso se da como hipótesis que la probabilidad de la unión es 1.",
+        "Pon P_union_add_inter en have y da A y B. Con ha, hb y hu convierte h en 1 + P (A ∩ B) = 1 + 1; add_left_cancel sobre h quita el 1 de delante.",
+        "have h := P_union_add_inter A B, rw [ha] at h, rw [hb] at h, rw [hu] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "cond.1": {
+      "name": "Probabilidad con condición",
+      "teaches": "El símbolo nuevo Pc y la carta de regla mul_rule: la probabilidad condicionada por la probabilidad de la condición es la probabilidad de que ocurran los dos",
+      "hints": [
+        "Pc A B es «la probabilidad de que ocurra A sabiendo que ha ocurrido B». En los libros se escribe P(A | B) y se llama probabilidad condicionada. Por ejemplo, la probabilidad de llegar tarde mirando solo los días de lluvia. En un anillo no hay división, así que no se puede escribir «P (A ∩ B) dividido entre P B»; se escribe con un producto. mul_rule: Pc A B * P B = P (A ∩ B). Ocurre B y, dentro de eso, ocurre A: han ocurrido los dos.",
+        "Con mul_rule el lado izquierdo pasa a P (A ∩ B); cambia el orden con inter_comm.",
+        "rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.2": {
+      "name": "Una condición que no condiciona",
+      "teaches": "Condicionar al suceso seguro da la probabilidad de siempre",
+      "hints": [
+        "Ω ocurre seguro, así que la condición «cuando ha ocurrido Ω» no dice nada. Por eso Pc A Ω es simplemente P A. La regla nueva inter_univ dice que A ∩ Ω = A.",
+        "Pon mul_rule en have y da A y Ω; obtienes h: Pc A Ω * P Ω = P (A ∩ Ω). Con P_univ y mul_one el lado izquierdo es Pc A Ω, y con inter_univ el derecho es P A.",
+        "have h := mul_rule A Ω, rw [P_univ] at h, rw [mul_one] at h, rw [inter_univ] at h, exact h"
+      ]
+    },
+    "cond.3": {
+      "name": "Práctica: Condicionar a uno mismo",
+      "teaches": "La probabilidad de A cuando ha ocurrido A",
+      "hints": [
+        "Si sabes que A ha ocurrido, A ha ocurrido sin duda. Como no hay división, no se puede escribir «Pc A A = 1», y está escrito multiplicado por P A. La regla nueva inter_self es A ∩ A = A.",
+        "Con mul_rule obtienes P (A ∩ A); redúcelo con inter_self.",
+        "rw [mul_rule], rw [inter_self], rfl"
+      ]
+    },
+    "cond.4": {
+      "name": "Dar la vuelta a la condición",
+      "teaches": "Teorema de Bayes: la fórmula que une «A dado B» con «B dado A»",
+      "hints": [
+        "«La probabilidad de dar positivo estando enfermo» y «la probabilidad de estar enfermo habiendo dado positivo» son distintas. El teorema de Bayes las une. Los dos lados son la misma «probabilidad de que ocurran los dos» escrita de dos maneras.",
+        "Usa mul_rule dos veces y queda P (A ∩ B) = P (B ∩ A); cierra con inter_comm.",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.5": {
+      "name": "Práctica: Si no ocurren a la vez",
+      "teaches": "La probabilidad condicionada de sucesos que no ocurren a la vez",
+      "hints": [
+        "Si A y B no pueden ocurrir a la vez, cuando ha ocurrido B no hay forma de que ocurra A.",
+        "Con mul_rule obtienes P (A ∩ B); con h y P_empty pasa a 0.",
+        "rw [mul_rule], rw [h], rw [P_empty], rfl"
+      ]
+    },
+    "cond.6": {
+      "name": "Separar en casos y sumar",
+      "teaches": "Ley de la probabilidad total: separar el caso B y el caso no B y sumar",
+      "hints": [
+        "Cuando la probabilidad de A es difícil de saber directamente, se separa en casos. La probabilidad de llegar tarde con lluvia y la de llegar tarde sin lluvia, cada una por la probabilidad de ese tipo de día, suman la probabilidad total de llegar tarde. Vuelve a servir la carta de partir P_split del mundo de sucesos y probabilidad.",
+        "Usa mul_rule dos veces y queda P (A ∩ B) + P (A ∩ Bᶜ); P_split lo pliega en P A.",
+        "rw [mul_rule], rw [mul_rule], rw [P_split], rfl"
+      ]
+    },
+    "cond.7": {
+      "name": "Práctica: Tres sucesos por orden",
+      "teaches": "Multiplicar probabilidades condicionadas por orden da la probabilidad de que ocurra todo",
+      "hints": [
+        "Ocurre C, entonces ocurre B, entonces ocurre A: se multiplican esas probabilidades por orden. Es la cuenta que se hace al sacar cartas de una en una.",
+        "Usa mul_rule y lo de dentro del paréntesis se pliega en P (B ∩ C); queda Pc A (B ∩ C) * P (B ∩ C) y puedes usar mul_rule otra vez.",
+        "rw [mul_rule], rw [mul_rule], rfl"
+      ]
+    },
+    "cond.8": {
+      "name": "La forma completa del teorema de Bayes",
+      "teaches": "Al dar la vuelta a la condición, el denominador es la suma por casos",
+      "hints": [
+        "Esta es la forma que se usa de verdad en los problemas de pruebas médicas. Solo se conocen «la probabilidad de dar positivo estando enfermo» y «la de dar positivo sin estarlo»; la probabilidad de dar positivo, P A, no se conoce. En su lugar va la suma por casos. Parece larga, pero bastan dos cartas que ya has hecho.",
+        "P_total pliega lo de dentro del paréntesis en P A. Lo que queda, Pc B A * P A = Pc A B * P B, al reescribirlo con bayes es la misma expresión.",
+        "rw [P_total], rw [bayes], rfl"
+      ]
+    },
+    "cond.9": {
+      "name": "Sucesos que no tienen que ver",
+      "teaches": "Independencia: la probabilidad de que ocurran los dos es el producto de las dos probabilidades. Con la condición la probabilidad no cambia",
+      "hints": [
+        "Al lanzar una moneda dos veces, el primer resultado no influye en el segundo. Dos sucesos así se llaman independientes, y se escribe P (A ∩ B) = P A * P B. Eso dice la hipótesis h. Si son independientes, saber que ha ocurrido B deja igual la probabilidad de A (está escrito con los dos lados multiplicados por P B).",
+        "Con mul_rule el lado izquierdo pasa a P (A ∩ B), que es la misma igualdad que la hipótesis h.",
+        "rw [mul_rule], exact h"
+      ]
+    },
+    "cond.10": {
+      "name": "La independencia es mutua",
+      "teaches": "Si A es independiente de B, B es independiente de A",
+      "hints": [
+        "La independencia no es una propiedad de un solo lado. Escrita en el otro orden dice lo mismo.",
+        "Con inter_comm cambia B ∩ A por A ∩ B y con mul_comm cambia P B * P A por P A * P B; es igual que h.",
+        "rw [inter_comm], rw [mul_comm], exact h"
+      ]
+    },
+    "cond.11": {
+      "name": "Práctica: No se solapan y son independientes",
+      "teaches": "«No ocurrir a la vez» e «independientes» son cosas distintas",
+      "hints": [
+        "Es fácil confundir no solaparse con ser independientes. Dos sucesos que no pueden ocurrir a la vez están, al contrario, muy ligados: si ocurre uno, el otro no. Para que se cumplan las dos cosas, el producto de las dos probabilidades tiene que ser 0.",
+        "Usa h2 al revés para cambiar P A * P B por P (A ∩ B), y con h1 y P_empty pasa a 0.",
+        "rw [← h2], rw [h1], rw [P_empty], rfl"
+      ]
+    },
+    "cond.12": {
+      "name": "Independiente también del contrario",
+      "teaches": "Si A es independiente de B, también lo es de que B no ocurra",
+      "hints": [
+        "Si que ocurra B no tiene que ver con A, que no ocurra B tampoco. Al reescribir los dos lados con las cartas P_inter_compl y P_compl del mundo de sucesos y probabilidad, salen iguales.",
+        "Con P_inter_compl el lado izquierdo pasa a P A - P (A ∩ B), y con h a P A - P A * P B. El lado derecho, con P_compl, es P A * (1 - P B); ábrelo con mul_sub y mul_one y es la misma expresión.",
+        "rw [P_inter_compl], rw [h], rw [P_compl], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "cond.13": {
+      "name": "Práctica: El suceso seguro",
+      "teaches": "El suceso seguro es independiente de todos los sucesos",
+      "hints": [
+        "Ω ocurre siempre, así que no dice nada sobre ningún suceso. Por eso es independiente de todos.",
+        "Con inter_univ el lado izquierdo es P A; con P_univ y mul_one el derecho es P A.",
+        "rw [inter_univ], rw [P_univ], rw [mul_one], rfl"
+      ]
+    },
+    "cond.14": {
+      "name": "Jefe: No ocurre ninguno",
+      "teaches": "Si A y B son independientes, sus dos contrarios también. Usa dos veces sobre hipótesis una carta que has hecho",
+      "hints": [
+        "Si A y B son independientes, «A no ocurre» y «B no ocurre» también lo son. A fuerza de cálculo sale largo. Mejor mira la carta indep_compl que acabas de hacer: cambia por su contrario el segundo de un par independiente. ¿Cómo cambiar también el primero?",
+        "Pon indep_compl en have y da h; obtienes h2: P (A ∩ Bᶜ) = P A * P Bᶜ. Cambia el orden en h2 con inter_comm y mul_comm y queda h2: P (Bᶜ ∩ A) = P Bᶜ * P A, es decir, Bᶜ y A son independientes. Usa indep_compl otra vez sobre eso y obtienes h3: P (Bᶜ ∩ Aᶜ) = P Bᶜ * P Aᶜ. Cambia el orden del objetivo con inter_comm y mul_comm y es igual que h3.",
+        "have h2 := indep_compl h, rw [inter_comm] at h2, rw [mul_comm] at h2, have h3 := indep_compl h2, rw [inter_comm], rw [mul_comm], exact h3"
+      ]
+    },
+    "cond.c1": {
+      "name": "Desafío: Con condición sigue siendo probabilidad",
+      "teaches": "Bajo la misma condición, la probabilidad de A más la de no A es 1 (multiplicado por la probabilidad de la condición)",
+      "hints": [
+        "Cuando ha ocurrido B, la probabilidad de que ocurra A más la de que no ocurra debería ser 1. Con condición, una probabilidad sigue siendo una probabilidad. Como no hay división, está escrito con los dos lados multiplicados por P B. Esta vez es la condición B la que se parte según A.",
+        "Usa mul_rule dos veces y queda P (A ∩ B) + P (Aᶜ ∩ B). Con inter_comm A B e inter_comm Aᶜ B lleva B delante en los dos y queda P (B ∩ A) + P (B ∩ Aᶜ); P_split lo pliega en P B.",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm A B], rw [inter_comm Aᶜ B], rw [P_split], rfl"
+      ]
+    },
+    "cond.c2": {
+      "name": "Desafío: Un suceso independiente de sí mismo",
+      "teaches": "Un suceso independiente de sí mismo solo puede tener probabilidad 0 o 1",
+      "hints": [
+        "¿Puede un suceso ser independiente de sí mismo? Haría falta P A = P A * P A. Los únicos números iguales a su cuadrado son 0 y 1, así que un suceso así no ocurre nunca u ocurre seguro. En un anillo no hay una buena forma de escribir «0 o 1», y por eso está escrito P A * (1 - P A) = 0.",
+        "Usa inter_self sobre h y queda h: P A = P A * P A. Abre el objetivo con mul_sub y mul_one para tener P A - P A * P A; usa h al revés para cambiar P A * P A por P A y sub_self cierra.",
+        "rw [inter_self] at h, rw [mul_sub], rw [mul_one], rw [← h], rw [sub_self], rfl"
+      ]
+    },
+    "cond.c3": {
+      "name": "Desafío: La misma probabilidad en los dos casos",
+      "teaches": "Si la probabilidad condicionada de A vale lo mismo ocurra B o no, ese valor es la probabilidad de A",
+      "hints": [
+        "Si la probabilidad de A es el mismo número k tanto si ocurre B como si no, también es k cuando no sabes nada de B. Al reescribir P A con la carta de sumar por casos P_total, k aparece dos veces. Sácalo como factor común.",
+        "Pon P_total en have y da A y B para sacar h3; usa h3 al revés para cambiar P A por Pc A B * P B + Pc A Bᶜ * P Bᶜ. Con h1 y h2 cambia las probabilidades condicionadas por k y queda k * P B + k * P Bᶜ. Usa mul_add al revés para plegarlo en k * (P B + P Bᶜ) y cierra con P_compl_add y mul_one.",
+        "have h3 := P_total A B, rw [← h3], rw [h1], rw [h2], rw [← mul_add], rw [P_compl_add], rw [mul_one], rfl"
+      ]
+    },
+    "expect.1": {
+      "name": "La esperanza de una suma",
+      "teaches": "Variables aleatorias y la esperanza E. Carta de regla E_add: la esperanza de una suma es la suma de las esperanzas",
+      "hints": [
+        "En este mundo las letras del anillo se leen como variables aleatorias. X, Y, Z son números cuyo valor depende del resultado, como «lo que sale en el dado». Las cartas de suma y producto son las mismas que usaste en el anillo. Lo nuevo es E. E X es la esperanza de X, es decir, la media al repetir muchas veces. La primera regla es E_add: la esperanza de una suma es la suma de las esperanzas. Vale aunque las dos variables estén ligadas entre sí.",
+        "X + Y + Z es (X + Y) + Z. Usa E_add dos veces.",
+        "rw [E_add], rw [E_add], rfl"
+      ]
+    },
+    "expect.2": {
+      "name": "La esperanza de 0",
+      "teaches": "La esperanza de la variable que siempre vale 0 es 0",
+      "hints": [
+        "La media de una variable aleatoria que siempre vale 0 es 0. No está entre las reglas: sale de E_add. Recuerda la carta eq_zero_of_add_self de los mundos del anillo.",
+        "Pon eq_zero_of_add_self en apply y el objetivo pasa a ser E 0 + E 0 = E 0. Usa E_add al revés para plegarlo en E (0 + 0) y redúcelo con add_zero.",
+        "apply eq_zero_of_add_self, rw [← E_add], rw [add_zero], rfl"
+      ]
+    },
+    "expect.3": {
+      "name": "La esperanza con el signo cambiado",
+      "teaches": "La esperanza de una variable con el signo cambiado es la esperanza con el signo cambiado",
+      "hints": [
+        "Para ver que algo es el opuesto, basta ver que al sumarlos da 0 (eq_neg_of_add_eq_zero).",
+        "Pon eq_neg_of_add_eq_zero en apply y el objetivo pasa a ser E X + E (-X) = 0. Usa E_add al revés para plegarlo en E (X + -X) y cierra con add_neg y E_zero.",
+        "apply eq_neg_of_add_eq_zero, rw [← E_add], rw [add_neg], rw [E_zero], rfl"
+      ]
+    },
+    "expect.4": {
+      "name": "La esperanza de una resta",
+      "teaches": "La esperanza de una resta es la resta de las esperanzas",
+      "hints": [
+        "La resta se abre, se trabaja y se vuelve a cerrar.",
+        "Con sub_def obtienes E (X + -Y) y lo separas con E_add. Cuando E_neg cambie E (-Y) por -E Y, usa sub_def al revés para plegarlo en una resta.",
+        "rw [sub_def], rw [E_add], rw [E_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "expect.5": {
+      "name": "Práctica: Restar 1",
+      "teaches": "Carta de regla E_one: la esperanza de la variable que siempre vale 1 es 1",
+      "hints": [
+        "La segunda regla es E_one: la media de una variable aleatoria que siempre vale 1 es 1. En el árbol del cálculo D 1 = 0 se podía deducir, pero E 1 = 1 no se puede, y se recibe como regla.",
+        "Con E_sub obtienes E X - E 1; reescribe con E_one.",
+        "rw [E_sub], rw [E_one], rfl"
+      ]
+    },
+    "expect.6": {
+      "name": "La esperanza de una esperanza",
+      "teaches": "Carta de regla E_E_mul: una esperanza es un número fijo y sale fuera de E. Tomar la esperanza otra vez no cambia nada",
+      "hints": [
+        "Es la tercera y última regla. E X ya no depende del resultado: es un número fijo. La media de un número fijo por algo es ese número por la media. E_E_mul: E (E X * Y) = E X * E Y. Con esta regla se demuestra que la esperanza de una esperanza es la misma. Pero en E (E X) no hay ningún producto. Hay que fabricarlo.",
+        "Usa mul_one al revés para cambiar solo el primer E X por E X * 1 (nth_rw 1). Así el lado izquierdo es E (E X * 1) y puedes usar E_E_mul. Cuando quede E X * E 1, cierra con E_one y mul_one.",
+        "nth_rw 1 [← mul_one (E X)], rw [E_E_mul], rw [E_one], rw [mul_one], rfl"
+      ]
+    },
+    "expect.7": {
+      "name": "Práctica: Restar la media",
+      "teaches": "Al restar a una variable aleatoria su media, la esperanza pasa a ser 0",
+      "hints": [
+        "Si a X le restas su media, queda una variable aleatoria de media 0. Mide cuánto se aparta de la media (la desviación), y se usará después con la varianza.",
+        "Con E_sub obtienes E X - E (E X); con E_E lo de detrás pasa a E X y sub_self cierra.",
+        "rw [E_sub], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.8": {
+      "name": "Multiplicar por un número fijo",
+      "teaches": "Lo que es igual a su propia esperanza (una constante) sale fuera de E",
+      "hints": [
+        "La hipótesis E c = c significa que c es un número fijo que no depende del resultado (una constante): al hacer la media queda igual. Las constantes salen fuera de E. E_E_mul solo saca fuera cosas de la forma «E de algo», así que hay que reescribir c en esa forma.",
+        "Usa hc al revés y todas las c pasan a ser E c; queda E (E c * X) = E c * E X. Usa E_E_mul y los dos lados son iguales.",
+        "rw [← hc], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.9": {
+      "name": "Práctica: Una esperanza que multiplica por detrás",
+      "teaches": "Una esperanza que multiplica por detrás también sale fuera",
+      "hints": [
+        "E_E_mul es la forma con la esperanza delante. Haz también una carta para la forma con la esperanza detrás.",
+        "Con mul_comm X (E Y) cambia el orden para tener E (E Y * X) y usa E_E_mul. Cuando quede E Y * E X, vuelve a cambiar con mul_comm (E Y) (E X).",
+        "rw [mul_comm X (E Y)], rw [E_E_mul], rw [mul_comm (E Y) (E X)], rfl"
+      ]
+    },
+    "expect.10": {
+      "name": "La varianza",
+      "teaches": "El símbolo nuevo Var (varianza) y la carta var_def: la media del cuadrado menos el cuadrado de la media. La varianza de una constante es 0",
+      "hints": [
+        "Var X es la varianza de X. Mide cuánto se dispersan los valores alrededor de la media. La definición es var_def: Var X = E (X * X) - E X * E X, es decir, la media del cuadrado menos el cuadrado de la media. Una constante, que siempre vale lo mismo, no se dispersa nada, así que su varianza debería ser 0.",
+        "Abre con var_def y queda E (c * c) - E c * E c. Usa hc al revés para cambiar solo la primera c por E c (nth_rw 1); queda E (E c * c) y E_E_mul lo cambia por E c * E c. Se resta lo mismo, así que sub_self cierra.",
+        "rw [var_def], nth_rw 1 [← hc], rw [E_E_mul], rw [sub_self], rfl"
+      ]
+    },
+    "expect.11": {
+      "name": "Otra forma de ver la varianza",
+      "teaches": "La varianza es la esperanza de «X menos su media» por X",
+      "hints": [
+        "En la definición de la varianza no se ve el valor menos la media. Pero al abrir el lado derecho sale la definición.",
+        "Abre el lado izquierdo con var_def. El derecho se abre con sub_mul en E (X * X - E X * X); sepáralo con E_sub y cambia E (E X * X) por E X * E X con E_E_mul.",
+        "rw [var_def], rw [sub_mul], rw [E_sub], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.12": {
+      "name": "La covarianza",
+      "teaches": "El símbolo nuevo Cov (covarianza) y la carta cov_def. La covarianza con uno mismo es la varianza",
+      "hints": [
+        "Cov X Y es la covarianza de X e Y. Mide cuánto crecen y decrecen juntas. La definición es cov_def: Cov X Y = E (X * Y) - E X * E Y. Se parece a la definición de la varianza: poniendo X en el lugar de Y sale la varianza.",
+        "Abre los dos lados con cov_def y var_def y son la misma expresión.",
+        "rw [cov_def], rw [var_def], rfl"
+      ]
+    },
+    "expect.13": {
+      "name": "Práctica: Cambiar el orden",
+      "teaches": "La covarianza no cambia al cambiar el orden",
+      "hints": [
+        "Lo que X e Y se mueven juntas es lo mismo que lo que Y y X se mueven juntas.",
+        "Usa cov_def dos veces para abrir los dos lados. Con mul_comm X Y y mul_comm (E X) (E Y) cambia los productos del lado izquierdo y son la misma expresión.",
+        "rw [cov_def], rw [cov_def], rw [mul_comm X Y], rw [mul_comm (E X) (E Y)], rfl"
+      ]
+    },
+    "expect.14": {
+      "name": "Práctica: Si son independientes",
+      "teaches": "Si la esperanza del producto es el producto de las esperanzas, la covarianza es 0",
+      "hints": [
+        "Si dos variables aleatorias son independientes, la esperanza del producto es el producto de las esperanzas (hipótesis h). Entonces la covarianza es 0: dos cosas que no tienen que ver no se mueven juntas.",
+        "Abre con cov_def y reescribe E (X * Y) con h; queda algo menos sí mismo.",
+        "rw [cov_def], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "expect.15": {
+      "name": "Práctica: La covarianza con una constante",
+      "teaches": "Un número fijo no se mueve junto con ninguna variable aleatoria",
+      "hints": [
+        "E Y es un número fijo. La covarianza con algo que no se mueve es 0.",
+        "Abre con cov_def y queda E (X * E Y) - E X * E (E Y). E_mul_E cambia lo de delante por E X * E Y, y E_E cambia E (E Y) por E Y.",
+        "rw [cov_def], rw [E_mul_E], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.16": {
+      "name": "Jefe: Lo que cada una se aparta de su media",
+      "teaches": "El sentido de la covarianza: la esperanza del producto de lo que cada una se aparta de su media",
+      "hints": [
+        "Esta fórmula muestra por qué la covarianza mide «cuánto se mueven juntas». Si cuando X está por encima de su media Y también lo está, el producto es positivo; si van al revés, es negativo. La media de ese producto es la covarianza. Abre el lado derecho hasta la definición. Si empiezas por el paréntesis de detrás, «la esperanza de algo menos su media es 0» (E_center) borra un trozo entero.",
+        "Abre el paréntesis de detrás con mul_sub y separa con E_sub; queda E ((X - E X) * Y) - E ((X - E X) * E Y). Con E_mul_E saca lo de detrás como E (X - E X) * E Y; E_center lo vuelve 0 y zero_mul y sub_zero lo quitan. Lo que queda, E ((X - E X) * Y), pasa a E (X * Y) - E X * E Y con sub_mul, E_sub y E_E_mul. Abre el lado izquierdo con cov_def y es la misma expresión.",
+        "rw [mul_sub], rw [E_sub], rw [E_mul_E], rw [E_center], rw [zero_mul], rw [sub_zero], rw [sub_mul], rw [E_sub], rw [E_E_mul], rw [cov_def], rfl"
+      ]
+    },
+    "expect.c1": {
+      "name": "Desafío: El sentido de la varianza",
+      "teaches": "La varianza es la esperanza del cuadrado de lo que se aparta de la media",
+      "hints": [
+        "Este es el sentido original de la varianza: lo que se aparta de la media, al cuadrado, y luego la media. Puedes abrirlo desde el principio, pero tienes la carta del jefe. La varianza era la covarianza con uno mismo.",
+        "Usa cov_self al revés para cambiar Var X por Cov X X y abre con cov_center; es la misma expresión.",
+        "rw [← cov_self], rw [cov_center], rfl"
+      ]
+    },
+    "expect.c2": {
+      "name": "Desafío: Si la media es 0",
+      "teaches": "La varianza de una variable de media 0 es la esperanza del cuadrado",
+      "hints": [
+        "Si la media es 0 no hay nada que restar, y la varianza es la media del cuadrado sin más.",
+        "Abre con var_def y con h cambia E X por 0; queda E (X * X) - 0 * 0. Quítalo con mul_zero y sub_zero.",
+        "rw [var_def], rw [h], rw [mul_zero], rw [sub_zero], rfl"
+      ]
+    },
+    "expect.c3": {
+      "name": "Desafío: Una variable que vale 0 o 1",
+      "teaches": "La varianza de una variable que no cambia al elevarla al cuadrado (0 o 1) es p(1 - p)",
+      "hints": [
+        "Hay variables aleatorias que valen 1 si ocurre un suceso y 0 si no. Al elevarlas al cuadrado quedan igual (hipótesis h). Entonces la esperanza E X es la probabilidad p del suceso y la varianza es p(1 - p). De aquí sale la varianza de lanzar una moneda.",
+        "Abre con var_def y con h cambia X * X por X; queda E X - E X * E X. Abre el lado derecho con mul_sub y mul_one y es la misma expresión.",
+        "rw [var_def], rw [h], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "expect.c4": {
+      "name": "Desafío: La varianza de un múltiplo",
+      "teaches": "Al multiplicar una variable aleatoria por una constante, la varianza se multiplica por el cuadrado de la constante",
+      "hints": [
+        "Si duplicas los valores, la dispersión (la varianza) se cuadruplica. En general, al multiplicar por c la varianza se multiplica por c * c. Al abrir los dos lados con la definición parece largo, pero la carta mul_mul_self de los mundos del anillo (a * b * (a * b) = a * a * (b * b)) ordena los productos de una vez. Para sacar la constante c fuera de E hay que reescribir c como E c.",
+        "Usa var_def dos veces para abrir los dos lados. Con mul_mul_self cambia c * X * (c * X) por c * c * (X * X) y con mul_assoc pásalo a c * (c * (X * X)). Usa hc al revés para cambiar todas las c por E c; ya puedes usar E_E_mul tres veces y el lado izquierdo es E c * (E c * E (X * X)) - E c * E X * (E c * E X). Abre el lado derecho con mul_sub; en el izquierdo ajusta lo de delante con mul_assoc al revés y lo de detrás con mul_mul_self.",
+        "rw [var_def], rw [var_def], rw [mul_mul_self], rw [mul_assoc], rw [← hc], rw [E_E_mul], rw [E_E_mul], rw [E_E_mul], rw [mul_sub], rw [← mul_assoc], rw [mul_mul_self], rfl"
+      ]
     }
   },
   "cards": {
@@ -6981,6 +7488,123 @@
     },
     "Rng.D_exp": {
       "about": "Regla de las derivadas: exp (la función exponencial eˣ) es su propia derivada."
+    },
+    "Rng.P_add": {
+      "about": "Regla de la probabilidad: si dos sucesos no pueden ocurrir a la vez, sus probabilidades se suman. Con apply sobre el objetivo P (A ∪ B) = P A + P B queda «si no se solapan»; sobre la hipótesis A ∩ B = ∅, esa hipótesis se convierte en la igualdad de probabilidades."
+    },
+    "Rng.inter_compl": {
+      "about": "Regla de los sucesos: A y el contrario de A no ocurren a la vez. También puedes ponerla en have, dar el suceso y sacarla como hipótesis."
+    },
+    "Rng.union_compl": {
+      "about": "Regla de los sucesos: de A y el contrario de A, uno de los dos ocurre seguro."
+    },
+    "Rng.P_univ": {
+      "about": "Regla de la probabilidad: la probabilidad del suceso seguro Ω es 1."
+    },
+    "Rng.P_compl_add": {
+      "about": "La probabilidad de que ocurra más la de que no ocurra es 1."
+    },
+    "Rng.P_compl": {
+      "about": "La probabilidad de que no ocurra es 1 menos la de que ocurra."
+    },
+    "Rng.compl_univ": {
+      "about": "Regla de los sucesos: el contrario del suceso seguro es el suceso imposible."
+    },
+    "Rng.P_empty": {
+      "about": "La probabilidad del suceso imposible es 0."
+    },
+    "Rng.sub_zero": {
+      "about": "Restar 0 no cambia nada."
+    },
+    "Rng.split": {
+      "about": "Regla de los sucesos: A es la unión de «A y B» y «A y no B»."
+    },
+    "Rng.split_disj": {
+      "about": "Regla de los sucesos: «A y B» y «A y no B» no ocurren a la vez. Ponla en have, da los dos sucesos y úsala como hipótesis."
+    },
+    "Rng.P_split": {
+      "about": "La probabilidad de A se reparte entre el lado en que B ocurre y el lado en que no. Al revés, parte P A en la suma de los dos trozos."
+    },
+    "Rng.P_inter_compl": {
+      "about": "La probabilidad de que ocurra A y no B es la de A menos la de que ocurran los dos."
+    },
+    "Rng.union_rest": {
+      "about": "Regla de los sucesos: A junto con «la parte de B que no está en A» es A ∪ B."
+    },
+    "Rng.rest_disj": {
+      "about": "Regla de los sucesos: A y «la parte de B que no está en A» no ocurren a la vez. Ponla en have, da los dos sucesos y úsala como hipótesis."
+    },
+    "Rng.P_union_rest": {
+      "about": "Parte la probabilidad de la unión en dos trozos que no se solapan: todo A y la parte de B que no está en A."
+    },
+    "Rng.inter_comm": {
+      "about": "Regla de los sucesos: «A y B» y «B y A» son el mismo suceso."
+    },
+    "Rng.P_union_add_inter": {
+      "about": "Principio de inclusión y exclusión: la probabilidad de la unión más la de la intersección es la suma de las dos probabilidades, porque el solapamiento se cuenta dos veces."
+    },
+    "Rng.mul_rule": {
+      "about": "Regla de la probabilidad condicionada: la probabilidad de A cuando ha ocurrido B (Pc A B), multiplicada por la de B, es la probabilidad de que ocurran los dos."
+    },
+    "Rng.inter_univ": {
+      "about": "Regla de los sucesos: unir con «y» al suceso seguro no cambia nada."
+    },
+    "Rng.Pc_univ": {
+      "about": "Condicionar al suceso seguro da la probabilidad de siempre."
+    },
+    "Rng.inter_self": {
+      "about": "Regla de los sucesos: «A y A» es A."
+    },
+    "Rng.bayes": {
+      "about": "Teorema de Bayes: da la vuelta a la condición. La probabilidad de A dado B por la de B es igual a la probabilidad de B dado A por la de A."
+    },
+    "Rng.P_total": {
+      "about": "Ley de la probabilidad total: separa el caso B y el caso no B y suma; sale la probabilidad de A. Al revés, parte P A en casos."
+    },
+    "Rng.indep_compl": {
+      "about": "Si A y B son independientes, A y el contrario de B también lo son. Con apply sobre el objetivo queda «si A y B son independientes». También puedes dar la hipótesis de independencia en have y sacar la igualdad."
+    },
+    "Rng.E_add": {
+      "about": "Regla de la esperanza: la esperanza de una suma es la suma de las esperanzas."
+    },
+    "Rng.E_zero": {
+      "about": "La esperanza de la variable aleatoria que siempre vale 0 es 0."
+    },
+    "Rng.E_neg": {
+      "about": "La esperanza de una variable con el signo cambiado es la esperanza con el signo cambiado."
+    },
+    "Rng.E_sub": {
+      "about": "La esperanza de una resta es la resta de las esperanzas."
+    },
+    "Rng.E_one": {
+      "about": "Regla de la esperanza: la esperanza de la variable aleatoria que siempre vale 1 es 1."
+    },
+    "Rng.E_E_mul": {
+      "about": "Regla de la esperanza: una esperanza es un número fijo, así que sale fuera de E."
+    },
+    "Rng.E_E": {
+      "about": "La esperanza de una esperanza es la misma esperanza."
+    },
+    "Rng.E_center": {
+      "about": "La esperanza de una variable aleatoria menos su media es 0."
+    },
+    "Rng.E_mul_E": {
+      "about": "Una esperanza que multiplica por la derecha también sale fuera de E."
+    },
+    "Rng.var_def": {
+      "about": "Definición de la varianza: la esperanza del cuadrado menos el cuadrado de la esperanza. Al revés, pliega esa forma en Var."
+    },
+    "Rng.cov_def": {
+      "about": "Definición de la covarianza: la esperanza del producto menos el producto de las esperanzas. Al revés, pliega esa forma en Cov."
+    },
+    "Rng.cov_self": {
+      "about": "La covarianza de una variable consigo misma es su varianza."
+    },
+    "Rng.cov_comm": {
+      "about": "La covarianza no cambia al cambiar el orden."
+    },
+    "Rng.cov_center": {
+      "about": "La covarianza es la esperanza del producto de lo que cada una se aparta de su media."
     }
   }
 }

@@ -17,6 +17,9 @@
     },
     "calculus": {
       "name": "Analysis"
+    },
+    "prob": {
+      "name": "Wahrscheinlichkeit"
     }
   },
   "worlds": {
@@ -118,6 +121,15 @@
     },
     "wave": {
       "name": "Exponential- und Winkelfunktionen"
+    },
+    "chance": {
+      "name": "Ereignisse und Wahrscheinlichkeit"
+    },
+    "cond": {
+      "name": "Bedingte Wahrscheinlichkeit"
+    },
+    "expect": {
+      "name": "Erwartungswert"
     }
   },
   "stages": {
@@ -6096,6 +6108,501 @@
         "Hole mit have h2 := D_of_inv h die Gleichung D exp * q + exp * D q = 0. Verkleinere sie mit D_exp und h zu 1 + exp * D q = 0, wende eq_neg_of_add_eq_zero darauf an, und h2 ist exp * D q = -1. Benutze one_mul rückwärts, um das D q im Ziel als 1 * D q zu schreiben, und benutze h rückwärts, um die 1 in exp * q zu verwandeln. Mache mit mul_comm exp q und mul_assoc daraus q * (exp * D q), dann macht h2 daraus q * -1, und mul_neg und mul_one machen daraus -q.",
         "have h2 := D_of_inv h, rw [D_exp] at h2, rw [h] at h2, apply eq_neg_of_add_eq_zero at h2, rw [← one_mul (D q)], rw [← h], rw [mul_comm exp q], rw [mul_assoc], rw [h2], rw [mul_neg], rw [mul_one], rfl"
       ]
+    },
+    "chance.1": {
+      "name": "Zwei Ereignisse, die sich nicht überlappen",
+      "teaches": "Ereignisse und die Wahrscheinlichkeit P. Regelkarte P_add: Überlappen sich zwei Ereignisse nicht, addieren sich ihre Wahrscheinlichkeiten",
+      "hints": [
+        "Du bist bei einem neuen Baum. A und B sind Ereignisse, etwa „der Würfel zeigt eine gerade Zahl“. A ∪ B ist „A oder B“, A ∩ B ist „A und B“, und ∅ ist das Ereignis, das nicht eintreten kann. P A ist die Wahrscheinlichkeit, dass A eintritt, und ist eine Zahl des Rings. Darum sind die Karten für Plus und Mal dieselben wie im Ring. Die erste Regel ist P_add: Können zwei Ereignisse nicht zugleich eintreten (A ∩ B = ∅), ist die Wahrscheinlichkeit von „A oder B“ die Summe der beiden Wahrscheinlichkeiten.",
+        "Die rechte Seite des Ziels ist P B + P A, also andersherum. Mache mit add_comm daraus P A + P B und lege P_add auf apply; das restliche Ziel ist A ∩ B = ∅, genau die Annahme h.",
+        "rw [add_comm], apply P_add, exact h"
+      ]
+    },
+    "chance.2": {
+      "name": "Übung: Drei Ereignisse",
+      "teaches": "P_add auf einer Annahme macht aus dieser Annahme eine Gleichung der Wahrscheinlichkeiten",
+      "hints": [
+        "Hier sind drei Ereignisse, von denen sich keine zwei überlappen. P_add lässt sich auch auf eine Annahme anwenden. Auf einer Annahme „überlappen sich nicht“ macht sie daraus „die Wahrscheinlichkeit der Vereinigung ist die Summe der Wahrscheinlichkeiten“.",
+        "Wende mit apply P_add auf h2 an, und h2 wird P (A ∪ B ∪ C) = P (A ∪ B) + P C. Schreibe das Ziel mit h2 um und mache dasselbe mit h1.",
+        "apply P_add at h2, rw [h2], apply P_add at h1, rw [h1], rfl"
+      ]
+    },
+    "chance.3": {
+      "name": "Es tritt ein oder nicht",
+      "teaches": "Das Gegenereignis Aᶜ und das sichere Ereignis Ω. Die Wahrscheinlichkeit von A plus die von nicht A ist 1",
+      "hints": [
+        "Aᶜ ist das Ereignis „A tritt nicht ein“ (das Gegenereignis). Ω ist das Ereignis, das sicher eintritt; seine Wahrscheinlichkeit ist 1 (P_univ). A und Aᶜ treten nicht zugleich ein (inter_compl), und eines von beiden tritt sicher ein (union_compl). Zeige mit diesen dreien, dass die Wahrscheinlichkeit des Eintretens plus die des Nichteintretens 1 ist. Fang nicht beim Ziel an: Hole eine bekannte Tatsache als Annahme heraus und bearbeite sie.",
+        "Lege inter_compl auf have und setze A ein; du bekommst h: A ∩ Aᶜ = ∅. Wende P_add auf h an, und h wird P (A ∪ Aᶜ) = P A + P Aᶜ. Mit union_compl und P_univ wird die linke Seite von h zu 1, also h: 1 = P A + P Aᶜ. Benutze h rückwärts, um das Ziel zu schließen.",
+        "have h := inter_compl A, apply P_add at h, rw [union_compl] at h, rw [P_univ] at h, rw [← h], rfl"
+      ]
+    },
+    "chance.4": {
+      "name": "Die Wahrscheinlichkeit des Gegenereignisses",
+      "teaches": "Die Wahrscheinlichkeit, dass es nicht eintritt, ist 1 minus die, dass es eintritt",
+      "hints": [
+        "Eine Wahrscheinlichkeit, die sich schwer direkt zählen lässt, etwa „mindestens einmal eine 6“, berechnet man über das Gegenteil und zieht es von 1 ab. Das ist diese Formel. Es genügt, die 1 mit der eben gebauten Karte umzuschreiben.",
+        "Benutze P_compl_add rückwärts (setze A ein), um aus 1 den Ausdruck P A + P Aᶜ zu machen. Vertausche mit add_comm die Reihenfolge zu P Aᶜ + P A - P A; die Ringkarte add_sub_cancel entfernt, was addiert und abgezogen wird.",
+        "rw [← P_compl_add A], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.5": {
+      "name": "Übung: Das Gegenteil eines sicheren Ereignisses",
+      "teaches": "Hat ein Ereignis die Wahrscheinlichkeit 1, hat sein Gegenereignis die Wahrscheinlichkeit 0",
+      "hints": [
+        "Ist die Wahrscheinlichkeit von A gleich 1, ist die von nicht A gleich 0.",
+        "Mit P_compl bekommst du 1 - P A, und mit h wird P A zu 1. sub_self macht aus 1 - 1 die 0.",
+        "rw [P_compl], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "chance.6": {
+      "name": "Das unmögliche Ereignis",
+      "teaches": "Die Wahrscheinlichkeit des unmöglichen Ereignisses ist 0. Das steht nicht in den Regeln, man muss es herleiten",
+      "hints": [
+        "Dass ∅ die Wahrscheinlichkeit 0 hat, wirkt selbstverständlich, steht aber auf keiner Regelkarte. Man muss es herleiten. ∅ ist das Gegenereignis von Ω (compl_univ). Setzt du also Ω in P_compl_add ein, kommt 1 + P ∅ = 1 heraus. Jetzt möchtest du die 1 auf beiden Seiten streichen, aber dafür muss auch die rechte Seite die Form „1 plus etwas“ haben.",
+        "Lege P_compl_add auf have und setze Ω ein. Benutze P_univ und compl_univ auf h, und es steht h: 1 + P ∅ = 1 da. Benutze add_zero rückwärts, um nur die zweite 1 zu 1 + 0 zu machen (nth_rw 2); dann ist h: 1 + P ∅ = 1 + 0. Wende add_left_cancel auf h an, und die vordere 1 verschwindet: h: P ∅ = 0.",
+        "have h := P_compl_add Ω, rw [P_univ] at h, rw [compl_univ] at h, nth_rw 2 [← add_zero 1] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "chance.7": {
+      "name": "0 abziehen",
+      "teaches": "Noch eine Ringkarte: 0 abziehen ändert nichts",
+      "hints": [
+        "Gleich wird etwas mit Wahrscheinlichkeit 0 abgezogen. Diese Karte wurde in den Ringwelten nicht gebaut, also baust du sie hier. a ist eine Zahl, kein Ereignis.",
+        "Mit sub_def bekommst du a + -0; neg_zero macht aus -0 die 0 und add_zero aus a + 0 das a.",
+        "rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
+      ]
+    },
+    "chance.8": {
+      "name": "Ein Ereignis in zwei Teile zerlegen",
+      "teaches": "A zerfällt in „A und B“ und „A und nicht B“. Die Wahrscheinlichkeit zerfällt genauso",
+      "hints": [
+        "Das Ereignis A zerfällt in zwei Teile, je nachdem ob B eintritt: A ∩ B und A ∩ Bᶜ. Zusammen ergeben sie A (split), und sie überlappen sich nicht (split_disj). Darum ist die Wahrscheinlichkeit von A die Summe der Wahrscheinlichkeiten der zwei Teile. Das ist der Gedanke, den man beim Rechnen mit Wahrscheinlichkeiten am häufigsten braucht.",
+        "Lege split_disj auf have und setze A und B ein; du bekommst h, das sagt, dass sich die zwei Teile nicht überlappen. Wende P_add auf h an und mache mit split die linke Seite von h zu P A; dann ist h: P A = P (A ∩ B) + P (A ∩ Bᶜ). Schreibe P A im Ziel mit h um, und beide Seiten sind gleich.",
+        "have h := split_disj A B, apply P_add at h, rw [split] at h, rw [h], rfl"
+      ]
+    },
+    "chance.9": {
+      "name": "Übung: Die Wahrscheinlichkeit von A und nicht B",
+      "teaches": "Die zerlegte Formel als Differenz schreiben",
+      "hints": [
+        "Die Wahrscheinlichkeit, dass A eintritt und B nicht, ist die von A minus die, dass beide eintreten. Es ist derselbe Weg wie bei der Wahrscheinlichkeit des Gegenereignisses.",
+        "Lege P_split auf have und setze A und B ein, um h: P (A ∩ B) + P (A ∩ Bᶜ) = P A herauszuholen. Benutze h rückwärts, um P A in die Summe der zwei Teile zu verwandeln. Vertausche die beiden mit add_comm, und add_sub_cancel entfernt, was addiert und abgezogen wird.",
+        "have h := P_split A B, rw [← h], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.10": {
+      "name": "Übung: Wenn sie sich nicht überlappen",
+      "teaches": "Drei gebaute Karten hintereinander benutzen",
+      "hints": [
+        "Können A und B nicht zugleich eintreten, ist „A und nicht B“ einfach A. Prüfe das mit Wahrscheinlichkeiten nach.",
+        "Mit P_inter_compl bekommst du P A - P (A ∩ B); mit h und P_empty wird der hintere Teil zu 0. Die eben gebaute Karte sub_zero entfernt die abgezogene 0.",
+        "rw [P_inter_compl], rw [h], rw [P_empty], rw [sub_zero], rfl"
+      ]
+    },
+    "chance.11": {
+      "name": "Die Vereinigung zerlegen",
+      "teaches": "A ∪ B zerfällt in A und „den Teil von B, der nicht in A liegt“",
+      "hints": [
+        "Wenn A und B sich überlappen können, lässt sich P_add nicht direkt benutzen. Also zerlegt man A ∪ B neu in zwei Teile, die sich nicht überlappen: ganz A und den Teil von B, der nicht in A liegt (B ∩ Aᶜ). Zusammen ergeben sie A ∪ B (union_rest), und sie überlappen sich nicht (rest_disj).",
+        "Lege rest_disj auf have und setze A und B ein. Wende P_add auf h an und mache mit union_rest die linke Seite von h zu P (A ∪ B); dann ist h gleich dem Ziel.",
+        "have h := rest_disj A B, apply P_add at h, rw [union_rest] at h, exact h"
+      ]
+    },
+    "chance.12": {
+      "name": "Übung: Wenn nichts dazukommt",
+      "teaches": "Ragt B nicht über A hinaus, ändert die Vereinigung die Wahrscheinlichkeit nicht",
+      "hints": [
+        "Dass es keinen Teil von B außerhalb von A gibt, heißt: B liegt in A. Dann ändert es nichts, B zu A dazuzunehmen.",
+        "Mit P_union_rest bekommst du P A + P (B ∩ Aᶜ); mit h und P_empty wird der hintere Teil zu 0. Schließe mit add_zero.",
+        "rw [P_union_rest], rw [h], rw [P_empty], rw [add_zero], rfl"
+      ]
+    },
+    "chance.13": {
+      "name": "Das Gegenteil vom Gegenteil",
+      "teaches": "Die Wahrscheinlichkeit des Gegenereignisses vom Gegenereignis ist die ursprüngliche. Gezeigt wird das nur mit Wahrscheinlichkeiten, ohne eine Regel, dass die Ereignisse gleich sind",
+      "hints": [
+        "„Es ist nicht so, dass A nicht eintritt“ müsste dasselbe Ereignis wie A sein, aber dafür gibt es keine Regelkarte. Trotzdem lässt sich zeigen, dass die Wahrscheinlichkeiten gleich sind. Zweimal P_compl ergibt 1 - (1 - P A). Der Rest ist Rechnen im Ring.",
+        "Benutze P_compl zweimal, und es steht 1 - (1 - P A) = P A da. Öffne mit sub_def 1 (1 - P A) die äußere Differenz zu 1 + -(1 - P A) und drehe mit neg_sub den Ausdruck -(1 - P A) zu P A - 1 um. Mit add_comm entsteht P A - 1 + 1, und sub_add_cancel schließt.",
+        "rw [P_compl], rw [P_compl], rw [sub_def 1 (1 - P A)], rw [neg_sub], rw [add_comm], rw [sub_add_cancel], rfl"
+      ]
+    },
+    "chance.14": {
+      "name": "Boss: Vereinigung und Durchschnitt",
+      "teaches": "Wenn sich zwei Ereignisse überlappen: Die Wahrscheinlichkeit der Vereinigung plus die des Durchschnitts ist die Summe der beiden Wahrscheinlichkeiten",
+      "hints": [
+        "Addierst du P A und P B einfach, zählst du den gemeinsamen Teil A ∩ B doppelt. Darum gilt P (A ∪ B) + P (A ∩ B) = P A + P B. Das heißt Prinzip von Einschluss und Ausschluss. Benutze die zwei Zerlegungen, die du gebaut hast: Zerlege links A ∪ B in A und den Rest, und rechts B in den Teil gemeinsam mit A und den Rest. Die neue Regel inter_comm sagt, dass A ∩ B und B ∩ A dasselbe Ereignis sind.",
+        "Mit P_union_rest wird die linke Seite zu P A + P (B ∩ Aᶜ) + P (A ∩ B). Lege P_split auf have und setze B und A ein, um h: P (B ∩ A) + P (B ∩ Aᶜ) = P B herauszuholen; benutze h rückwärts, um rechts P B zu zerlegen. Mache mit inter_comm B A aus B ∩ A das A ∩ B, und beide Seiten haben dieselben drei Summanden. Schiebe links mit add_assoc die Klammer nach hinten und vertausche mit add_comm die hinteren zwei; dann ist es derselbe Ausdruck.",
+        "rw [P_union_rest], have h := P_split B A, rw [← h], rw [inter_comm B A], rw [add_assoc], rw [add_comm (P (B ∩ Aᶜ)) (P (A ∩ B))], rfl"
+      ]
+    },
+    "chance.c1": {
+      "name": "Herausforderung: Die Form mit Minus",
+      "teaches": "Die Wahrscheinlichkeit der Vereinigung: addieren und die Überlappung einmal abziehen",
+      "hints": [
+        "Schreibe die Formel aus dem Boss in die Form um, die im Schulbuch steht: die zwei Wahrscheinlichkeiten addieren und den gemeinsamen Teil einmal abziehen.",
+        "Benutze P_union_add_inter rückwärts, um aus P A + P B den Ausdruck P (A ∪ B) + P (A ∩ B) zu machen, und add_sub_cancel schließt.",
+        "rw [← P_union_add_inter], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.c2": {
+      "name": "Herausforderung: Wenn der gemeinsame Teil ganz A ist",
+      "teaches": "Ist die Wahrscheinlichkeit des Durchschnitts gleich der von A, ist die der Vereinigung gleich der von B",
+      "hints": [
+        "Dass A ∩ B dieselbe Wahrscheinlichkeit hat wie A, heißt: Aus Sicht der Wahrscheinlichkeit liegt A in B. Dann bleibt beim Dazunehmen von A die Wahrscheinlichkeit von B. Hole die Formel aus dem Boss als Annahme heraus und streiche auf beiden Seiten dasselbe.",
+        "Lege P_union_add_inter auf have und setze A und B ein. Mache mit h in h2 aus P (A ∩ B) das P A; dann ist h2: P (A ∪ B) + P A = P A + P B. Vertausche mit add_comm (P A) (P B) die rechte Seite; beide Seiten enden auf P A, und add_right_cancel auf h2 streicht es.",
+        "have h2 := P_union_add_inter A B, rw [h] at h2, rw [add_comm (P A) (P B)] at h2, apply add_right_cancel at h2, exact h2"
+      ]
+    },
+    "chance.c3": {
+      "name": "Herausforderung: Drei Teile",
+      "teaches": "A ∪ B besteht aus drei Teilen: „nur A“, „nur B“ und „beide“",
+      "hints": [
+        "Die Vereinigung zweier Ereignisse zerfällt in drei Teile, die sich nicht überlappen: Nur A tritt ein, nur B tritt ein, beide treten ein. Das sind die drei Felder im Venn-Diagramm.",
+        "Mit P_union_rest wird die rechte Seite zu P A + P (B ∩ Aᶜ). Lege P_split auf have, setze A und B ein, um h herauszuholen, und benutze h rückwärts, um P A in P (A ∩ B) + P (A ∩ Bᶜ) zu zerlegen. Jetzt stehen auf beiden Seiten dieselben drei Summanden in anderer Reihenfolge. Bringe links mit add_comm das P (A ∩ B) nach vorn und schiebe mit add_assoc rückwärts die Klammer nach vorn.",
+        "rw [P_union_rest], have h := P_split A B, rw [← h], rw [add_comm (P (A ∩ Bᶜ) + P (B ∩ Aᶜ)) (P (A ∩ B))], rw [← add_assoc], rfl"
+      ]
+    },
+    "chance.c4": {
+      "name": "Herausforderung: Wenn beide sicher eintreten",
+      "teaches": "Zwei Ereignisse mit Wahrscheinlichkeit 1 treten auch zugleich mit Wahrscheinlichkeit 1 ein",
+      "hints": [
+        "Haben A und B beide die Wahrscheinlichkeit 1, dann ist auch die Wahrscheinlichkeit, dass beide zugleich eintreten, 1. In einem Ring gibt es keinen Größenvergleich, also kannst du „eine Wahrscheinlichkeit ist höchstens 1“ nicht benutzen. Darum ist als Annahme gegeben, dass die Vereinigung die Wahrscheinlichkeit 1 hat.",
+        "Lege P_union_add_inter auf have und setze A und B ein. Mache mit ha, hb und hu aus h die Gleichung 1 + P (A ∩ B) = 1 + 1; add_left_cancel auf h streicht die vordere 1.",
+        "have h := P_union_add_inter A B, rw [ha] at h, rw [hb] at h, rw [hu] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "cond.1": {
+      "name": "Wahrscheinlichkeit mit Bedingung",
+      "teaches": "Das neue Zeichen Pc und die Regelkarte mul_rule: bedingte Wahrscheinlichkeit mal Wahrscheinlichkeit der Bedingung ist die Wahrscheinlichkeit, dass beide eintreten",
+      "hints": [
+        "Pc A B ist „die Wahrscheinlichkeit, dass A eintritt, wenn man weiß, dass B eingetreten ist“. In Büchern schreibt man P(A | B) und nennt es bedingte Wahrscheinlichkeit. Zum Beispiel die Wahrscheinlichkeit, zu spät zu kommen, wenn man nur Regentage betrachtet. In einem Ring gibt es keine Division, also kann man nicht „P (A ∩ B) geteilt durch P B“ schreiben; man schreibt es mit einem Produkt. mul_rule: Pc A B * P B = P (A ∩ B). B tritt ein und darin tritt A ein: Beide sind eingetreten.",
+        "Mit mul_rule wird die linke Seite zu P (A ∩ B); vertausche die Reihenfolge mit inter_comm.",
+        "rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.2": {
+      "name": "Eine Bedingung, die keine ist",
+      "teaches": "Mit dem sicheren Ereignis als Bedingung bleibt die gewöhnliche Wahrscheinlichkeit",
+      "hints": [
+        "Ω tritt sicher ein, also sagt die Bedingung „wenn Ω eingetreten ist“ nichts aus. Darum ist Pc A Ω einfach P A. Die neue Regel inter_univ sagt A ∩ Ω = A.",
+        "Lege mul_rule auf have und setze A und Ω ein; du bekommst h: Pc A Ω * P Ω = P (A ∩ Ω). Mit P_univ und mul_one wird die linke Seite zu Pc A Ω, mit inter_univ die rechte zu P A.",
+        "have h := mul_rule A Ω, rw [P_univ] at h, rw [mul_one] at h, rw [inter_univ] at h, exact h"
+      ]
+    },
+    "cond.3": {
+      "name": "Übung: Sich selbst als Bedingung",
+      "teaches": "Die Wahrscheinlichkeit von A, wenn A eingetreten ist",
+      "hints": [
+        "Weißt du, dass A eingetreten ist, dann ist A ohne Zweifel eingetreten. Ohne Division lässt sich „Pc A A = 1“ nicht schreiben, darum steht es mit P A multipliziert da. Die neue Regel inter_self ist A ∩ A = A.",
+        "Mit mul_rule bekommst du P (A ∩ A); verkleinere es mit inter_self.",
+        "rw [mul_rule], rw [inter_self], rfl"
+      ]
+    },
+    "cond.4": {
+      "name": "Die Bedingung umdrehen",
+      "teaches": "Satz von Bayes: die Formel, die „A unter B“ mit „B unter A“ verbindet",
+      "hints": [
+        "„Die Wahrscheinlichkeit eines positiven Tests bei Krankheit“ und „die Wahrscheinlichkeit einer Krankheit bei positivem Test“ sind verschieden. Der Satz von Bayes verbindet beide. Beide Seiten sind nur dieselbe „Wahrscheinlichkeit, dass beide eintreten“, verschieden geschrieben.",
+        "Benutze mul_rule zweimal, und es steht P (A ∩ B) = P (B ∩ A) da; schließe mit inter_comm.",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.5": {
+      "name": "Übung: Wenn sie nicht zugleich eintreten",
+      "teaches": "Die bedingte Wahrscheinlichkeit von Ereignissen, die nicht zugleich eintreten",
+      "hints": [
+        "Können A und B nicht zugleich eintreten, gibt es keinen Weg, dass A eintritt, wenn B eingetreten ist.",
+        "Mit mul_rule bekommst du P (A ∩ B); mit h und P_empty wird es zu 0.",
+        "rw [mul_rule], rw [h], rw [P_empty], rfl"
+      ]
+    },
+    "cond.6": {
+      "name": "In Fälle trennen und addieren",
+      "teaches": "Satz von der totalen Wahrscheinlichkeit: den Fall B und den Fall nicht B trennen und addieren",
+      "hints": [
+        "Ist die Wahrscheinlichkeit von A schwer direkt zu sehen, trennt man in Fälle. Die Wahrscheinlichkeit, bei Regen zu spät zu kommen, und die ohne Regen, jeweils mal die Wahrscheinlichkeit eines solchen Tages, ergeben zusammen die gesamte Wahrscheinlichkeit, zu spät zu kommen. Die Zerlegungskarte P_split aus der Welt der Ereignisse wird wieder gebraucht.",
+        "Benutze mul_rule zweimal, und es steht P (A ∩ B) + P (A ∩ Bᶜ) da; P_split klappt es zu P A zusammen.",
+        "rw [mul_rule], rw [mul_rule], rw [P_split], rfl"
+      ]
+    },
+    "cond.7": {
+      "name": "Übung: Drei Ereignisse der Reihe nach",
+      "teaches": "Bedingte Wahrscheinlichkeiten der Reihe nach multipliziert ergeben die Wahrscheinlichkeit, dass alles eintritt",
+      "hints": [
+        "C tritt ein, dann B, dann A: Diese Wahrscheinlichkeiten werden der Reihe nach multipliziert. So rechnet man, wenn man Karten einzeln zieht.",
+        "Benutze mul_rule, und der Inhalt der Klammer klappt zu P (B ∩ C) zusammen; es steht Pc A (B ∩ C) * P (B ∩ C) da, und du kannst mul_rule noch einmal benutzen.",
+        "rw [mul_rule], rw [mul_rule], rfl"
+      ]
+    },
+    "cond.8": {
+      "name": "Der Satz von Bayes in voller Form",
+      "teaches": "Beim Umdrehen der Bedingung steht im Nenner die Summe über die Fälle",
+      "hints": [
+        "Das ist die Form, die man bei Testaufgaben wirklich braucht. Bekannt sind nur „die Wahrscheinlichkeit eines positiven Tests bei Krankheit“ und „die bei Gesundheit“; die Wahrscheinlichkeit eines positiven Tests, P A, ist unbekannt. An ihrer Stelle steht die Summe über die Fälle. Es sieht lang aus, aber zwei gebaute Karten genügen.",
+        "P_total klappt den Inhalt der Klammer zu P A zusammen. Was bleibt, Pc B A * P A = Pc A B * P B, ist nach dem Umschreiben mit bayes derselbe Ausdruck.",
+        "rw [P_total], rw [bayes], rfl"
+      ]
+    },
+    "cond.9": {
+      "name": "Ereignisse, die nichts miteinander zu tun haben",
+      "teaches": "Unabhängigkeit: Die Wahrscheinlichkeit, dass beide eintreten, ist das Produkt der beiden Wahrscheinlichkeiten. Mit Bedingung ändert sich die Wahrscheinlichkeit nicht",
+      "hints": [
+        "Wirft man eine Münze zweimal, hat das erste Ergebnis keinen Einfluss auf das zweite. Zwei solche Ereignisse heißen unabhängig; als Formel: P (A ∩ B) = P A * P B. Das sagt die Annahme h. Sind sie unabhängig, bleibt die Wahrscheinlichkeit von A gleich, auch wenn man weiß, dass B eingetreten ist (hier stehen beide Seiten mit P B multipliziert).",
+        "Mit mul_rule wird die linke Seite zu P (A ∩ B); das ist dieselbe Gleichung wie die Annahme h.",
+        "rw [mul_rule], exact h"
+      ]
+    },
+    "cond.10": {
+      "name": "Unabhängigkeit gilt in beide Richtungen",
+      "teaches": "Ist A unabhängig von B, dann ist B unabhängig von A",
+      "hints": [
+        "Unabhängigkeit ist keine einseitige Eigenschaft. In anderer Reihenfolge geschrieben sagt sie dasselbe.",
+        "Drehe mit inter_comm das B ∩ A zu A ∩ B und mit mul_comm das P B * P A zu P A * P B um; dann ist es gleich h.",
+        "rw [inter_comm], rw [mul_comm], exact h"
+      ]
+    },
+    "cond.11": {
+      "name": "Übung: Nicht überlappend und doch unabhängig",
+      "teaches": "„Nicht zugleich eintreten“ und „unabhängig“ sind verschiedene Dinge",
+      "hints": [
+        "Nicht überlappen und unabhängig sein verwechselt man leicht. Zwei Ereignisse, die nicht zugleich eintreten können, hängen im Gegenteil eng zusammen: Tritt das eine ein, tritt das andere nicht ein. Damit beides gilt, muss das Produkt der beiden Wahrscheinlichkeiten 0 sein.",
+        "Benutze h2 rückwärts, um aus P A * P B das P (A ∩ B) zu machen, und mit h1 und P_empty wird es zu 0.",
+        "rw [← h2], rw [h1], rw [P_empty], rfl"
+      ]
+    },
+    "cond.12": {
+      "name": "Unabhängig auch vom Gegenereignis",
+      "teaches": "Ist A unabhängig von B, dann auch davon, dass B nicht eintritt",
+      "hints": [
+        "Hat das Eintreten von B nichts mit A zu tun, dann auch das Nichteintreten von B nicht. Schreibst du beide Seiten mit den Karten P_inter_compl und P_compl aus der Welt der Ereignisse um, kommt dasselbe heraus.",
+        "Mit P_inter_compl wird die linke Seite zu P A - P (A ∩ B) und mit h zu P A - P A * P B. Die rechte Seite wird mit P_compl zu P A * (1 - P B); öffne sie mit mul_sub und mul_one, und es ist derselbe Ausdruck.",
+        "rw [P_inter_compl], rw [h], rw [P_compl], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "cond.13": {
+      "name": "Übung: Das sichere Ereignis",
+      "teaches": "Das sichere Ereignis ist von jedem Ereignis unabhängig",
+      "hints": [
+        "Ω tritt immer ein und sagt deshalb über kein Ereignis etwas aus. Darum ist es von jedem Ereignis unabhängig.",
+        "Mit inter_univ wird die linke Seite zu P A; mit P_univ und mul_one die rechte zu P A.",
+        "rw [inter_univ], rw [P_univ], rw [mul_one], rfl"
+      ]
+    },
+    "cond.14": {
+      "name": "Boss: Keines von beiden tritt ein",
+      "teaches": "Sind A und B unabhängig, dann auch ihre beiden Gegenereignisse. Benutze eine gebaute Karte zweimal auf Annahmen",
+      "hints": [
+        "Sind A und B unabhängig, dann sind auch „A tritt nicht ein“ und „B tritt nicht ein“ unabhängig. Mit bloßem Rechnen wird das lang. Sieh dir lieber die eben gebaute Karte indep_compl an: Sie ersetzt das hintere Ereignis eines unabhängigen Paars durch sein Gegenereignis. Wie ersetzt man auch das vordere?",
+        "Lege indep_compl auf have und setze h ein; du bekommst h2: P (A ∩ Bᶜ) = P A * P Bᶜ. Vertausche in h2 mit inter_comm und mul_comm die Reihenfolge zu h2: P (Bᶜ ∩ A) = P Bᶜ * P A, das heißt: Bᶜ und A sind unabhängig. Benutze darauf noch einmal indep_compl und du bekommst h3: P (Bᶜ ∩ Aᶜ) = P Bᶜ * P Aᶜ. Vertausche die Reihenfolge im Ziel mit inter_comm und mul_comm, und es ist gleich h3.",
+        "have h2 := indep_compl h, rw [inter_comm] at h2, rw [mul_comm] at h2, have h3 := indep_compl h2, rw [inter_comm], rw [mul_comm], exact h3"
+      ]
+    },
+    "cond.c1": {
+      "name": "Herausforderung: Auch mit Bedingung eine Wahrscheinlichkeit",
+      "teaches": "Unter derselben Bedingung ist die Wahrscheinlichkeit von A plus die von nicht A gleich 1 (mit der Wahrscheinlichkeit der Bedingung multipliziert)",
+      "hints": [
+        "Wenn B eingetreten ist, müssten die Wahrscheinlichkeit, dass A eintritt, und die, dass A nicht eintritt, zusammen 1 ergeben. Auch mit Bedingung bleibt eine Wahrscheinlichkeit eine Wahrscheinlichkeit. Ohne Division stehen beide Seiten mit P B multipliziert da. Diesmal wird die Bedingung B nach A zerlegt.",
+        "Benutze mul_rule zweimal, und es steht P (A ∩ B) + P (Aᶜ ∩ B) da. Bringe mit inter_comm A B und inter_comm Aᶜ B in beiden das B nach vorn zu P (B ∩ A) + P (B ∩ Aᶜ); P_split klappt es zu P B zusammen.",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm A B], rw [inter_comm Aᶜ B], rw [P_split], rfl"
+      ]
+    },
+    "cond.c2": {
+      "name": "Herausforderung: Ein Ereignis, unabhängig von sich selbst",
+      "teaches": "Ein von sich selbst unabhängiges Ereignis hat nur die Wahrscheinlichkeit 0 oder 1",
+      "hints": [
+        "Kann ein Ereignis von sich selbst unabhängig sein? Dafür müsste P A = P A * P A gelten. Nur 0 und 1 sind gleich ihrem Quadrat, also tritt so ein Ereignis nie oder sicher ein. In einem Ring lässt sich „0 oder 1“ nicht gut schreiben, darum steht da P A * (1 - P A) = 0.",
+        "Benutze inter_self auf h, und es steht h: P A = P A * P A da. Öffne das Ziel mit mul_sub und mul_one zu P A - P A * P A; benutze h rückwärts, um aus P A * P A das P A zu machen, und sub_self schließt.",
+        "rw [inter_self] at h, rw [mul_sub], rw [mul_one], rw [← h], rw [sub_self], rfl"
+      ]
+    },
+    "cond.c3": {
+      "name": "Herausforderung: In beiden Fällen dieselbe Wahrscheinlichkeit",
+      "teaches": "Hat die bedingte Wahrscheinlichkeit von A denselben Wert, ob B eintritt oder nicht, dann ist dieser Wert die Wahrscheinlichkeit von A",
+      "hints": [
+        "Ist die Wahrscheinlichkeit von A dieselbe Zahl k, ob B eintritt oder nicht, dann ist sie auch k, wenn man über B nichts weiß. Schreibst du P A mit der Karte P_total um, kommt k zweimal vor. Klammere k aus.",
+        "Lege P_total auf have und setze A und B ein, um h3 herauszuholen; benutze h3 rückwärts, um aus P A den Ausdruck Pc A B * P B + Pc A Bᶜ * P Bᶜ zu machen. Mache mit h1 und h2 aus den bedingten Wahrscheinlichkeiten k; es steht k * P B + k * P Bᶜ da. Benutze mul_add rückwärts, um es zu k * (P B + P Bᶜ) zusammenzuklappen, und schließe mit P_compl_add und mul_one.",
+        "have h3 := P_total A B, rw [← h3], rw [h1], rw [h2], rw [← mul_add], rw [P_compl_add], rw [mul_one], rfl"
+      ]
+    },
+    "expect.1": {
+      "name": "Der Erwartungswert einer Summe",
+      "teaches": "Zufallsgrößen und der Erwartungswert E. Regelkarte E_add: Der Erwartungswert einer Summe ist die Summe der Erwartungswerte",
+      "hints": [
+        "In dieser Welt liest man die Buchstaben des Rings als Zufallsgrößen. X, Y, Z sind Zahlen, deren Wert vom Ausgang abhängt, etwa „die Augenzahl des Würfels“. Die Karten für Plus und Mal sind dieselben wie im Ring. Neu ist E. E X ist der Erwartungswert von X, also der Mittelwert bei vielen Wiederholungen. Die erste Regel ist E_add: Der Erwartungswert einer Summe ist die Summe der Erwartungswerte. Sie gilt auch, wenn die zwei Zufallsgrößen miteinander verflochten sind.",
+        "X + Y + Z ist (X + Y) + Z. Benutze E_add zweimal.",
+        "rw [E_add], rw [E_add], rfl"
+      ]
+    },
+    "expect.2": {
+      "name": "Der Erwartungswert von 0",
+      "teaches": "Der Erwartungswert der Zufallsgröße, die immer 0 ist, ist 0",
+      "hints": [
+        "Der Mittelwert einer Zufallsgröße, die immer 0 ist, ist 0. Das steht nicht in den Regeln, es folgt aus E_add. Erinnere dich an die Karte eq_zero_of_add_self aus den Ringwelten.",
+        "Lege eq_zero_of_add_self auf apply, und das Ziel wird E 0 + E 0 = E 0. Benutze E_add rückwärts, um es zu E (0 + 0) zusammenzuklappen, und verkleinere es mit add_zero.",
+        "apply eq_zero_of_add_self, rw [← E_add], rw [add_zero], rfl"
+      ]
+    },
+    "expect.3": {
+      "name": "Der Erwartungswert mit umgekehrtem Vorzeichen",
+      "teaches": "Der Erwartungswert einer Zufallsgröße mit umgekehrtem Vorzeichen ist der Erwartungswert mit umgekehrtem Vorzeichen",
+      "hints": [
+        "Um zu zeigen, dass etwas das Negative ist, genügt es zu zeigen, dass die Summe 0 ist (eq_neg_of_add_eq_zero).",
+        "Lege eq_neg_of_add_eq_zero auf apply, und das Ziel wird E X + E (-X) = 0. Benutze E_add rückwärts, um es zu E (X + -X) zusammenzuklappen, und schließe mit add_neg und E_zero.",
+        "apply eq_neg_of_add_eq_zero, rw [← E_add], rw [add_neg], rw [E_zero], rfl"
+      ]
+    },
+    "expect.4": {
+      "name": "Der Erwartungswert einer Differenz",
+      "teaches": "Der Erwartungswert einer Differenz ist die Differenz der Erwartungswerte",
+      "hints": [
+        "Die Differenz wird geöffnet, bearbeitet und wieder geschlossen.",
+        "Mit sub_def bekommst du E (X + -Y) und teilst es mit E_add. Wenn E_neg aus E (-Y) das -E Y gemacht hat, benutze sub_def rückwärts, um es zu einer Differenz zusammenzuklappen.",
+        "rw [sub_def], rw [E_add], rw [E_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "expect.5": {
+      "name": "Übung: 1 abgezogen",
+      "teaches": "Regelkarte E_one: Der Erwartungswert der Zufallsgröße, die immer 1 ist, ist 1",
+      "hints": [
+        "Die zweite Regel ist E_one: Der Mittelwert einer Zufallsgröße, die immer 1 ist, ist 1. Im Analysis-Baum ließ sich D 1 = 0 herleiten, aber E 1 = 1 lässt sich nicht herleiten, also bekommst du es als Regel.",
+        "Mit E_sub bekommst du E X - E 1; schreibe mit E_one um.",
+        "rw [E_sub], rw [E_one], rfl"
+      ]
+    },
+    "expect.6": {
+      "name": "Der Erwartungswert eines Erwartungswerts",
+      "teaches": "Regelkarte E_E_mul: Ein Erwartungswert ist eine feste Zahl und kommt aus E heraus. Noch einmal den Erwartungswert nehmen ändert nichts",
+      "hints": [
+        "Das ist die dritte und letzte Regel. E X hängt nicht mehr vom Ausgang ab, es ist eine feste Zahl. Der Mittelwert von fester Zahl mal etwas ist die Zahl mal der Mittelwert. E_E_mul: E (E X * Y) = E X * E Y. Mit dieser Regel zeigst du, dass der Erwartungswert eines Erwartungswerts derselbe bleibt. Aber in E (E X) steht kein Produkt. Du musst eines herstellen.",
+        "Benutze mul_one rückwärts, um nur das erste E X zu E X * 1 zu machen (nth_rw 1). Dann ist die linke Seite E (E X * 1), und du kannst E_E_mul benutzen. Steht E X * E 1 da, schließe mit E_one und mul_one.",
+        "nth_rw 1 [← mul_one (E X)], rw [E_E_mul], rw [E_one], rw [mul_one], rfl"
+      ]
+    },
+    "expect.7": {
+      "name": "Übung: Den Mittelwert abgezogen",
+      "teaches": "Zieht man von einer Zufallsgröße ihren Mittelwert ab, wird der Erwartungswert 0",
+      "hints": [
+        "Ziehst du von X seinen Mittelwert ab, entsteht eine Zufallsgröße mit Mittelwert 0. Sie misst, wie weit etwas vom Mittelwert abweicht (die Abweichung), und wird später bei der Varianz gebraucht.",
+        "Mit E_sub bekommst du E X - E (E X); mit E_E wird der hintere Teil zu E X, und sub_self schließt.",
+        "rw [E_sub], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.8": {
+      "name": "Mit einer festen Zahl multiplizieren",
+      "teaches": "Was gleich seinem eigenen Erwartungswert ist (eine Konstante), kommt aus E heraus",
+      "hints": [
+        "Die Annahme E c = c bedeutet, dass c eine feste Zahl ist, die nicht vom Ausgang abhängt (eine Konstante): Der Mittelwert lässt sie unverändert. Konstanten kommen aus E heraus. E_E_mul holt nur die Form „E von etwas“ heraus, also musst du c in diese Form umschreiben.",
+        "Benutze hc rückwärts, und jedes c wird zu E c; es steht E (E c * X) = E c * E X da. Benutze E_E_mul, und beide Seiten sind gleich.",
+        "rw [← hc], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.9": {
+      "name": "Übung: Ein Erwartungswert hinten im Produkt",
+      "teaches": "Auch ein Erwartungswert, der hinten multipliziert wird, kommt heraus",
+      "hints": [
+        "E_E_mul ist die Form mit dem Erwartungswert vorn. Baue auch für die Form mit dem Erwartungswert hinten eine Karte.",
+        "Vertausche mit mul_comm X (E Y) die Reihenfolge zu E (E Y * X) und benutze E_E_mul. Steht E Y * E X da, vertausche mit mul_comm (E Y) (E X) wieder zurück.",
+        "rw [mul_comm X (E Y)], rw [E_E_mul], rw [mul_comm (E Y) (E X)], rfl"
+      ]
+    },
+    "expect.10": {
+      "name": "Die Varianz",
+      "teaches": "Das neue Zeichen Var (Varianz) und die Karte var_def: der Mittelwert des Quadrats minus das Quadrat des Mittelwerts. Die Varianz einer Konstanten ist 0",
+      "hints": [
+        "Var X ist die Varianz von X. Sie misst, wie weit die Werte um den Mittelwert streuen. Die Definition ist var_def: Var X = E (X * X) - E X * E X, also der Mittelwert des Quadrats minus das Quadrat des Mittelwerts. Eine Konstante hat immer denselben Wert und streut gar nicht, also müsste ihre Varianz 0 sein.",
+        "Öffne mit var_def, und es steht E (c * c) - E c * E c da. Benutze hc rückwärts, um nur das erste c zu E c zu machen (nth_rw 1); es steht E (E c * c) da, und E_E_mul macht daraus E c * E c. Es wird dasselbe abgezogen, also schließt sub_self.",
+        "rw [var_def], nth_rw 1 [← hc], rw [E_E_mul], rw [sub_self], rfl"
+      ]
+    },
+    "expect.11": {
+      "name": "Ein anderer Blick auf die Varianz",
+      "teaches": "Die Varianz ist der Erwartungswert von „X minus Mittelwert“ mal X",
+      "hints": [
+        "In der Definition der Varianz sieht man den Wert minus Mittelwert nicht. Öffnet man aber die rechte Seite, kommt die Definition heraus.",
+        "Öffne die linke Seite mit var_def. Die rechte öffnet sich mit sub_mul zu E (X * X - E X * X); teile sie mit E_sub und mache mit E_E_mul aus E (E X * X) das E X * E X.",
+        "rw [var_def], rw [sub_mul], rw [E_sub], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.12": {
+      "name": "Die Kovarianz",
+      "teaches": "Das neue Zeichen Cov (Kovarianz) und die Karte cov_def. Die Kovarianz mit sich selbst ist die Varianz",
+      "hints": [
+        "Cov X Y ist die Kovarianz von X und Y. Sie misst, wie sehr die beiden gemeinsam größer und kleiner werden. Die Definition ist cov_def: Cov X Y = E (X * Y) - E X * E Y. Sie ähnelt der Definition der Varianz: Setzt man X an die Stelle von Y, kommt die Varianz heraus.",
+        "Öffne beide Seiten mit cov_def und var_def, und es ist derselbe Ausdruck.",
+        "rw [cov_def], rw [var_def], rfl"
+      ]
+    },
+    "expect.13": {
+      "name": "Übung: Die Reihenfolge vertauschen",
+      "teaches": "Die Kovarianz ändert sich nicht, wenn man die Reihenfolge vertauscht",
+      "hints": [
+        "Wie sehr sich X und Y gemeinsam bewegen, ist dasselbe wie für Y und X.",
+        "Benutze cov_def zweimal, um beide Seiten zu öffnen. Vertausche mit mul_comm X Y und mul_comm (E X) (E Y) die Produkte links, und es ist derselbe Ausdruck.",
+        "rw [cov_def], rw [cov_def], rw [mul_comm X Y], rw [mul_comm (E X) (E Y)], rfl"
+      ]
+    },
+    "expect.14": {
+      "name": "Übung: Wenn sie unabhängig sind",
+      "teaches": "Ist der Erwartungswert des Produkts das Produkt der Erwartungswerte, ist die Kovarianz 0",
+      "hints": [
+        "Sind zwei Zufallsgrößen unabhängig, ist der Erwartungswert des Produkts das Produkt der Erwartungswerte (Annahme h). Dann ist die Kovarianz 0: Zwei Dinge, die nichts miteinander zu tun haben, bewegen sich nicht gemeinsam.",
+        "Öffne mit cov_def und schreibe E (X * Y) mit h um; dann wird etwas von sich selbst abgezogen.",
+        "rw [cov_def], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "expect.15": {
+      "name": "Übung: Die Kovarianz mit einer Konstanten",
+      "teaches": "Eine feste Zahl bewegt sich mit keiner Zufallsgröße gemeinsam",
+      "hints": [
+        "E Y ist eine feste Zahl. Die Kovarianz mit etwas, das sich nicht bewegt, ist 0.",
+        "Öffne mit cov_def, und es steht E (X * E Y) - E X * E (E Y) da. E_mul_E macht aus dem vorderen Teil E X * E Y, und E_E macht aus E (E Y) das E Y.",
+        "rw [cov_def], rw [E_mul_E], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.16": {
+      "name": "Boss: Die Abweichungen vom Mittelwert",
+      "teaches": "Die Bedeutung der Kovarianz: der Erwartungswert des Produkts der Abweichungen vom jeweiligen Mittelwert",
+      "hints": [
+        "Diese Formel zeigt, warum die Kovarianz misst, „wie sehr sich zwei Größen gemeinsam bewegen“. Liegt Y über seinem Mittelwert, wenn X über seinem liegt, ist das Produkt positiv; laufen sie gegeneinander, ist es negativ. Der Mittelwert dieses Produkts ist die Kovarianz. Öffne die rechte Seite bis zur Definition. Fängst du bei der hinteren Klammer an, löscht „der Erwartungswert von etwas minus Mittelwert ist 0“ (E_center) einen ganzen Teil.",
+        "Öffne die hintere Klammer mit mul_sub und teile mit E_sub; es steht E ((X - E X) * Y) - E ((X - E X) * E Y) da. Hole mit E_mul_E den hinteren Teil als E (X - E X) * E Y heraus; E_center macht daraus 0, und zero_mul und sub_zero räumen es weg. Der Rest E ((X - E X) * Y) wird mit sub_mul, E_sub und E_E_mul zu E (X * Y) - E X * E Y. Öffne die linke Seite mit cov_def, und es ist derselbe Ausdruck.",
+        "rw [mul_sub], rw [E_sub], rw [E_mul_E], rw [E_center], rw [zero_mul], rw [sub_zero], rw [sub_mul], rw [E_sub], rw [E_E_mul], rw [cov_def], rfl"
+      ]
+    },
+    "expect.c1": {
+      "name": "Herausforderung: Die Bedeutung der Varianz",
+      "teaches": "Die Varianz ist der Erwartungswert des Quadrats der Abweichung vom Mittelwert",
+      "hints": [
+        "Das ist die eigentliche Bedeutung der Varianz: die Abweichung vom Mittelwert quadrieren und den Mittelwert nehmen. Du kannst von vorn öffnen, aber du hast die Karte aus dem Boss. Die Varianz war die Kovarianz mit sich selbst.",
+        "Benutze cov_self rückwärts, um aus Var X das Cov X X zu machen, und öffne mit cov_center; dann ist es derselbe Ausdruck.",
+        "rw [← cov_self], rw [cov_center], rfl"
+      ]
+    },
+    "expect.c2": {
+      "name": "Herausforderung: Wenn der Mittelwert 0 ist",
+      "teaches": "Die Varianz einer Zufallsgröße mit Mittelwert 0 ist der Erwartungswert des Quadrats",
+      "hints": [
+        "Ist der Mittelwert 0, gibt es nichts abzuziehen, und die Varianz ist einfach der Mittelwert des Quadrats.",
+        "Öffne mit var_def und mache mit h aus E X die 0; es steht E (X * X) - 0 * 0 da. Räume es mit mul_zero und sub_zero weg.",
+        "rw [var_def], rw [h], rw [mul_zero], rw [sub_zero], rfl"
+      ]
+    },
+    "expect.c3": {
+      "name": "Herausforderung: Eine Zufallsgröße mit den Werten 0 oder 1",
+      "teaches": "Die Varianz einer Zufallsgröße, die beim Quadrieren gleich bleibt (0 oder 1), ist p(1 - p)",
+      "hints": [
+        "Es gibt Zufallsgrößen, die 1 sind, wenn ein Ereignis eintritt, und sonst 0. Sie bleiben beim Quadrieren gleich (Annahme h). Dann ist der Erwartungswert E X die Wahrscheinlichkeit p des Ereignisses, und die Varianz ist p(1 - p). Daher kommt die Varianz des Münzwurfs.",
+        "Öffne mit var_def und mache mit h aus X * X das X; es steht E X - E X * E X da. Öffne die rechte Seite mit mul_sub und mul_one, und es ist derselbe Ausdruck.",
+        "rw [var_def], rw [h], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "expect.c4": {
+      "name": "Herausforderung: Die Varianz eines Vielfachen",
+      "teaches": "Multipliziert man eine Zufallsgröße mit einer Konstanten, wird die Varianz mit dem Quadrat der Konstanten multipliziert",
+      "hints": [
+        "Verdoppelst du die Werte, vervierfacht sich die Streuung (die Varianz). Allgemein: Mal c macht die Varianz c * c mal so groß. Beide Seiten nach Definition zu öffnen sieht lang aus, aber die Karte mul_mul_self aus den Ringwelten (a * b * (a * b) = a * a * (b * b)) ordnet die Produkte auf einmal. Um die Konstante c aus E herauszuholen, musst du c als E c schreiben.",
+        "Benutze var_def zweimal, um beide Seiten zu öffnen. Mache mit mul_mul_self aus c * X * (c * X) den Ausdruck c * c * (X * X) und schiebe ihn mit mul_assoc zu c * (c * (X * X)). Benutze hc rückwärts, um jedes c zu E c zu machen; dann kannst du E_E_mul dreimal benutzen, und die linke Seite ist E c * (E c * E (X * X)) - E c * E X * (E c * E X). Öffne die rechte Seite mit mul_sub; passe links den vorderen Teil mit mul_assoc rückwärts und den hinteren mit mul_mul_self an.",
+        "rw [var_def], rw [var_def], rw [mul_mul_self], rw [mul_assoc], rw [← hc], rw [E_E_mul], rw [E_E_mul], rw [E_E_mul], rw [mul_sub], rw [← mul_assoc], rw [mul_mul_self], rfl"
+      ]
     }
   },
   "cards": {
@@ -6981,6 +7488,123 @@
     },
     "Rng.D_exp": {
       "about": "Ableitungsregel: exp (die Exponentialfunktion eˣ) ist ihre eigene Ableitung."
+    },
+    "Rng.P_add": {
+      "about": "Wahrscheinlichkeitsregel: Können zwei Ereignisse nicht zugleich eintreten, addieren sich ihre Wahrscheinlichkeiten. Mit apply auf dem Ziel P (A ∪ B) = P A + P B bleibt „überlappen sie nicht?“; auf der Annahme A ∩ B = ∅ wird diese Annahme zur Gleichung der Wahrscheinlichkeiten."
+    },
+    "Rng.inter_compl": {
+      "about": "Ereignisregel: A und das Gegenereignis von A treten nicht zugleich ein. Du kannst sie auch auf have legen, das Ereignis einsetzen und sie als Annahme herausholen."
+    },
+    "Rng.union_compl": {
+      "about": "Ereignisregel: Von A und dem Gegenereignis von A tritt eines sicher ein."
+    },
+    "Rng.P_univ": {
+      "about": "Wahrscheinlichkeitsregel: Die Wahrscheinlichkeit des sicheren Ereignisses Ω ist 1."
+    },
+    "Rng.P_compl_add": {
+      "about": "Die Wahrscheinlichkeit, dass es eintritt, plus die, dass es nicht eintritt, ist 1."
+    },
+    "Rng.P_compl": {
+      "about": "Die Wahrscheinlichkeit, dass es nicht eintritt, ist 1 minus die, dass es eintritt."
+    },
+    "Rng.compl_univ": {
+      "about": "Ereignisregel: Das Gegenereignis des sicheren Ereignisses ist das unmögliche Ereignis."
+    },
+    "Rng.P_empty": {
+      "about": "Die Wahrscheinlichkeit des unmöglichen Ereignisses ist 0."
+    },
+    "Rng.sub_zero": {
+      "about": "0 abziehen ändert nichts."
+    },
+    "Rng.split": {
+      "about": "Ereignisregel: A ist „A und B“ zusammen mit „A und nicht B“."
+    },
+    "Rng.split_disj": {
+      "about": "Ereignisregel: „A und B“ und „A und nicht B“ treten nicht zugleich ein. Lege sie auf have, setze zwei Ereignisse ein und benutze sie als Annahme."
+    },
+    "Rng.P_split": {
+      "about": "Die Wahrscheinlichkeit von A teilt sich auf die Seite, auf der B eintritt, und die, auf der B nicht eintritt. Rückwärts zerlegt sie P A in die Summe der zwei Teile."
+    },
+    "Rng.P_inter_compl": {
+      "about": "Die Wahrscheinlichkeit, dass A eintritt und B nicht, ist die von A minus die, dass beide eintreten."
+    },
+    "Rng.union_rest": {
+      "about": "Ereignisregel: A zusammen mit „dem Teil von B, der nicht in A liegt“ ist A ∪ B."
+    },
+    "Rng.rest_disj": {
+      "about": "Ereignisregel: A und „der Teil von B, der nicht in A liegt“ treten nicht zugleich ein. Lege sie auf have, setze zwei Ereignisse ein und benutze sie als Annahme."
+    },
+    "Rng.P_union_rest": {
+      "about": "Zerlegt die Wahrscheinlichkeit der Vereinigung in zwei Teile, die sich nicht überlappen: ganz A und den Teil von B, der nicht in A liegt."
+    },
+    "Rng.inter_comm": {
+      "about": "Ereignisregel: „A und B“ und „B und A“ sind dasselbe Ereignis."
+    },
+    "Rng.P_union_add_inter": {
+      "about": "Einschluss und Ausschluss: Die Wahrscheinlichkeit der Vereinigung plus die des Durchschnitts ist die Summe der beiden Wahrscheinlichkeiten, denn die Überlappung wird doppelt gezählt."
+    },
+    "Rng.mul_rule": {
+      "about": "Regel der bedingten Wahrscheinlichkeit: Die Wahrscheinlichkeit von A, wenn B eingetreten ist (Pc A B), mal die Wahrscheinlichkeit von B ist die Wahrscheinlichkeit, dass beide eintreten."
+    },
+    "Rng.inter_univ": {
+      "about": "Ereignisregel: Mit dem sicheren Ereignis durch „und“ verbinden ändert nichts."
+    },
+    "Rng.Pc_univ": {
+      "about": "Mit dem sicheren Ereignis als Bedingung bleibt die gewöhnliche Wahrscheinlichkeit."
+    },
+    "Rng.inter_self": {
+      "about": "Ereignisregel: „A und A“ ist A."
+    },
+    "Rng.bayes": {
+      "about": "Satz von Bayes: Dreht die Bedingung um. Die Wahrscheinlichkeit von A unter B mal die von B ist gleich der Wahrscheinlichkeit von B unter A mal die von A."
+    },
+    "Rng.P_total": {
+      "about": "Satz von der totalen Wahrscheinlichkeit: Den Fall B und den Fall nicht B trennen und addieren ergibt die Wahrscheinlichkeit von A. Rückwärts zerlegt er P A in Fälle."
+    },
+    "Rng.indep_compl": {
+      "about": "Sind A und B unabhängig, dann auch A und das Gegenereignis von B. Mit apply auf dem Ziel bleibt „sind A und B unabhängig?“. Du kannst auch die Annahme der Unabhängigkeit in have einsetzen und die Gleichung herausholen."
+    },
+    "Rng.E_add": {
+      "about": "Erwartungswertregel: Der Erwartungswert einer Summe ist die Summe der Erwartungswerte."
+    },
+    "Rng.E_zero": {
+      "about": "Der Erwartungswert der Zufallsgröße, die immer 0 ist, ist 0."
+    },
+    "Rng.E_neg": {
+      "about": "Der Erwartungswert einer Zufallsgröße mit umgekehrtem Vorzeichen ist der Erwartungswert mit umgekehrtem Vorzeichen."
+    },
+    "Rng.E_sub": {
+      "about": "Der Erwartungswert einer Differenz ist die Differenz der Erwartungswerte."
+    },
+    "Rng.E_one": {
+      "about": "Erwartungswertregel: Der Erwartungswert der Zufallsgröße, die immer 1 ist, ist 1."
+    },
+    "Rng.E_E_mul": {
+      "about": "Erwartungswertregel: Ein Erwartungswert ist eine feste Zahl und kommt deshalb aus E heraus."
+    },
+    "Rng.E_E": {
+      "about": "Der Erwartungswert eines Erwartungswerts ist derselbe Erwartungswert."
+    },
+    "Rng.E_center": {
+      "about": "Der Erwartungswert einer Zufallsgröße minus ihren Mittelwert ist 0."
+    },
+    "Rng.E_mul_E": {
+      "about": "Auch ein Erwartungswert, der von rechts multipliziert wird, kommt aus E heraus."
+    },
+    "Rng.var_def": {
+      "about": "Definition der Varianz: der Erwartungswert des Quadrats minus das Quadrat des Erwartungswerts. Rückwärts klappt sie diese Form zu Var zusammen."
+    },
+    "Rng.cov_def": {
+      "about": "Definition der Kovarianz: der Erwartungswert des Produkts minus das Produkt der Erwartungswerte. Rückwärts klappt sie diese Form zu Cov zusammen."
+    },
+    "Rng.cov_self": {
+      "about": "Die Kovarianz mit sich selbst ist die Varianz."
+    },
+    "Rng.cov_comm": {
+      "about": "Die Kovarianz ändert sich nicht, wenn man die Reihenfolge vertauscht."
+    },
+    "Rng.cov_center": {
+      "about": "Die Kovarianz ist der Erwartungswert des Produkts der Abweichungen vom jeweiligen Mittelwert."
     }
   }
 }

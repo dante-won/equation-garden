@@ -17,6 +17,9 @@
     },
     "calculus": {
       "name": "微積分"
+    },
+    "prob": {
+      "name": "確率"
     }
   },
   "worlds": {
@@ -118,6 +121,15 @@
     },
     "wave": {
       "name": "指数関数と三角関数"
+    },
+    "chance": {
+      "name": "事象と確率"
+    },
+    "cond": {
+      "name": "条件付き確率"
+    },
+    "expect": {
+      "name": "期待値"
     }
   },
   "stages": {
@@ -6096,6 +6108,501 @@
         "have h2 := D_of_inv h で D exp * q + exp * D q = 0 を得ます。D_exp と h で 1 + exp * D q = 0 に縮め、eq_neg_of_add_eq_zero を当てると h2 が exp * D q = -1 です。ゴールの D q を one_mul を逆向きに使って 1 * D q と書き、h を逆向きに使って 1 を exp * q に変えます。mul_comm exp q と mul_assoc で q * (exp * D q) を作ると、h2 が q * -1 に変え、mul_neg と mul_one で -q になります。",
         "have h2 := D_of_inv h, rw [D_exp] at h2, rw [h] at h2, apply eq_neg_of_add_eq_zero at h2, rw [← one_mul (D q)], rw [← h], rw [mul_comm exp q], rw [mul_assoc], rw [h2], rw [mul_neg], rw [mul_one], rfl"
       ]
+    },
+    "chance.1": {
+      "name": "重ならない二つの事象",
+      "teaches": "事象と確率 P。ルールカード P_add：重ならない二つの事象は確率を足す",
+      "hints": [
+        "新しい木に来ました。A、B は事象です。「サイコロで偶数が出る」のようなものです。A ∪ B は「A または B」、A ∩ B は「A かつ B」で、∅ は起こりえない事象です。P A は A が起こる確率で、環の数です。だから足し算と掛け算のカードは環で使ったものをそのまま使います。最初のルールは P_add です。二つの事象が同時に起こらないなら(A ∩ B = ∅)、「A または B」の確率は二つの確率の和です。",
+        "ゴールの右辺は P B + P A で、順番が逆です。add_comm で P A + P B に変えて apply に P_add を置くと、残るゴールは A ∩ B = ∅ です。仮定 h がまさにそれです。",
+        "rw [add_comm], apply P_add, exact h"
+      ]
+    },
+    "chance.2": {
+      "name": "練習：三つの事象",
+      "teaches": "仮定に P_add を当てると、その仮定が確率の式に変わる",
+      "hints": [
+        "どの二つも重ならない三つの事象です。P_add は仮定にも当てられます。「重ならない」という仮定に当てると、その仮定が「合わせたものの確率は確率の和」という式に変わります。",
+        "apply で P_add を h2 に当てると h2 が P (A ∪ B ∪ C) = P (A ∪ B) + P C になります。h2 でゴールを書き換え、h1 にも同じことをします。",
+        "apply P_add at h2, rw [h2], apply P_add at h1, rw [h1], rfl"
+      ]
+    },
+    "chance.3": {
+      "name": "起こるか、起こらないか",
+      "teaches": "余事象 Aᶜ と全事象 Ω。A の確率と A でない確率を足すと 1",
+      "hints": [
+        "Aᶜ は「A が起こらない」という事象(余事象)です。Ω は必ず起こる事象で、その確率は 1 です(P_univ)。A と Aᶜ は同時に起こらず(inter_compl)、どちらかは必ず起こります(union_compl)。この三つから「起こる確率と起こらない確率を足すと 1」を示します。ゴールから始めず、わかっている事実を仮定として取り出して整えてみましょう。",
+        "have に inter_compl を置いて A を入れると h: A ∩ Aᶜ = ∅ ができます。P_add を h に当てると h が P (A ∪ Aᶜ) = P A + P Aᶜ になります。union_compl と P_univ で h の左辺を 1 にすると h: 1 = P A + P Aᶜ です。h を逆向きに使ってゴールを閉じます。",
+        "have h := inter_compl A, apply P_add at h, rw [union_compl] at h, rw [P_univ] at h, rw [← h], rfl"
+      ]
+    },
+    "chance.4": {
+      "name": "余事象の確率",
+      "teaches": "起こらない確率は、1 から起こる確率を引いたもの",
+      "hints": [
+        "「少なくとも一回 6 が出る確率」のように直接数えにくい確率は、反対側を数えて 1 から引きます。その式です。さっき作ったカードで 1 を書き直せばよいのです。",
+        "P_compl_add を逆向きに使って(A を入れます)1 を P A + P Aᶜ に変えます。add_comm で順番を入れ替えると P Aᶜ + P A - P A になり、環のカード add_sub_cancel が足して引いたものを消します。",
+        "rw [← P_compl_add A], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.5": {
+      "name": "練習：必ず起こる事象の反対",
+      "teaches": "確率が 1 の事象の余事象は確率が 0",
+      "hints": [
+        "A の確率が 1 なら、A でない確率は 0 です。",
+        "P_compl で 1 - P A を作り、h で P A を 1 に変えます。sub_self が 1 - 1 を 0 にします。",
+        "rw [P_compl], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "chance.6": {
+      "name": "起こりえない事象",
+      "teaches": "起こりえない事象の確率は 0。ルールにはなく、導く必要がある",
+      "hints": [
+        "∅ の確率が 0 であることは当たり前に見えますが、ルールカードにはありません。導く必要があります。∅ は Ω の余事象です(compl_univ)。だから P_compl_add に Ω を入れると 1 + P ∅ = 1 が出ます。ここで両辺の 1 を消したいのですが、そのためには右辺も「1 足す何か」の形でなければなりません。",
+        "have に P_compl_add を置いて Ω を入れます。P_univ と compl_univ を h に使うと h: 1 + P ∅ = 1 です。add_zero を逆向きに使って二つ目の 1 だけを 1 + 0 に変えると(nth_rw 2)h: 1 + P ∅ = 1 + 0 です。add_left_cancel を h に当てると前の 1 が消えて h: P ∅ = 0 になります。",
+        "have h := P_compl_add Ω, rw [P_univ] at h, rw [compl_univ] at h, nth_rw 2 [← add_zero 1] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "chance.7": {
+      "name": "0 を引くと",
+      "teaches": "環のカードをもう一枚作る：0 を引いてもそのまま",
+      "hints": [
+        "確率が 0 のものを引く場面がもうすぐ出てきます。環のワールドで作らなかったカードなので、ここで作っておきます。a は事象ではなく数です。",
+        "sub_def で a + -0 を作り、neg_zero で -0 を 0 に、add_zero で a + 0 を a にします。",
+        "rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
+      ]
+    },
+    "chance.8": {
+      "name": "事象を二つに分ける",
+      "teaches": "A は「A かつ B」と「A かつ B でない」に分かれる。確率もそのように分かれる",
+      "hints": [
+        "事象 A は、B が起きたかどうかで二つの部分に分かれます。A ∩ B と A ∩ Bᶜ です。二つを合わせると A で(split)、二つは重なりません(split_disj)。だから A の確率は二つの部分の確率の和です。確率の計算でいちばんよく使う考え方です。",
+        "have に split_disj を置いて A、B を入れると、二つの部分が重ならないという h ができます。P_add を h に当て、split で h の左辺を P A にすると h: P A = P (A ∩ B) + P (A ∩ Bᶜ) です。h でゴールの P A を書き換えると両辺が同じになります。",
+        "have h := split_disj A B, apply P_add at h, rw [split] at h, rw [h], rfl"
+      ]
+    },
+    "chance.9": {
+      "name": "練習：A かつ B でない確率",
+      "teaches": "分けた式を引き算に書き直す",
+      "hints": [
+        "「A が起きて B が起きない確率」は、A の確率から両方起こる確率を引いたものです。余事象の確率を求めたときと同じ道です。",
+        "have に P_split を置いて A、B を入れ、h: P (A ∩ B) + P (A ∩ Bᶜ) = P A を取り出します。h を逆向きに使って P A を二つの部分の和に変えます。add_comm で二つの順番を入れ替えると、add_sub_cancel が足して引いたものを消します。",
+        "have h := P_split A B, rw [← h], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.10": {
+      "name": "練習：重ならないなら",
+      "teaches": "作ったカード三枚をつなげて使う",
+      "hints": [
+        "A と B が同時に起こらないなら、「A かつ B でない」はただの A です。確率で確かめてみましょう。",
+        "P_inter_compl で P A - P (A ∩ B) を作り、h と P_empty で後ろを 0 に変えます。さっき作った sub_zero が引いた 0 を消します。",
+        "rw [P_inter_compl], rw [h], rw [P_empty], rw [sub_zero], rfl"
+      ]
+    },
+    "chance.11": {
+      "name": "合わせた事象を分ける",
+      "teaches": "A ∪ B は A と「B のうち A でない部分」に分かれる",
+      "hints": [
+        "A と B が重なるかもしれないときは、P_add をそのまま使えません。そこで A ∪ B を重ならない二つの部分に分け直します。A 全体と、B のうち A でない部分(B ∩ Aᶜ)です。二つを合わせると A ∪ B で(union_rest)、二つは重なりません(rest_disj)。",
+        "have に rest_disj を置いて A、B を入れます。P_add を h に当て、union_rest で h の左辺を P (A ∪ B) にすると、h はゴールと同じです。",
+        "have h := rest_disj A B, apply P_add at h, rw [union_rest] at h, exact h"
+      ]
+    },
+    "chance.12": {
+      "name": "練習：足すものがなければ",
+      "teaches": "B が A の外に出ないなら、合わせても確率はそのまま",
+      "hints": [
+        "B のうち A でない部分がないというのは、B が A の中に入っているということです。それなら A に B を合わせても変わりません。",
+        "P_union_rest で P A + P (B ∩ Aᶜ) を作り、h と P_empty で後ろを 0 に変えます。add_zero で閉じます。",
+        "rw [P_union_rest], rw [h], rw [P_empty], rw [add_zero], rfl"
+      ]
+    },
+    "chance.13": {
+      "name": "でないものの、でないもの",
+      "teaches": "余事象の余事象の確率は元の確率。事象が等しいというルールなしに、確率だけで示す",
+      "hints": [
+        "「A でないことはない」は A と同じ事象のはずですが、そういうルールカードはありません。それでも確率が等しいことは示せます。P_compl を二回使うと 1 - (1 - P A) になります。残りは環の計算です。",
+        "P_compl を二回使うと 1 - (1 - P A) = P A です。sub_def 1 (1 - P A) で外側の引き算を 1 + -(1 - P A) に開き、neg_sub で -(1 - P A) を P A - 1 に入れ替えます。add_comm で P A - 1 + 1 を作ると sub_add_cancel が閉じます。",
+        "rw [P_compl], rw [P_compl], rw [sub_def 1 (1 - P A)], rw [neg_sub], rw [add_comm], rw [sub_add_cancel], rfl"
+      ]
+    },
+    "chance.14": {
+      "name": "ボス：合わせたものと重なったもの",
+      "teaches": "二つの事象が重なるとき：合わせたものの確率と重なりの確率を足すと、二つの確率の和になる",
+      "hints": [
+        "P A と P B をそのまま足すと、重なった部分 A ∩ B を二回数えたことになります。だから P (A ∪ B) + P (A ∩ B) = P A + P B です。包除原理と呼ばれます。これまでに作った二つの分け方を使います。左辺の A ∪ B は A と残りに、右辺の B は A との重なりと残りに分けてみましょう。新しいルール inter_comm は A ∩ B と B ∩ A が同じ事象だと言っています。",
+        "P_union_rest で左辺を P A + P (B ∩ Aᶜ) + P (A ∩ B) にします。have に P_split を置いて B、A を入れて h: P (B ∩ A) + P (B ∩ Aᶜ) = P B を取り出し、h を逆向きに使って右辺の P B を分けます。inter_comm B A で B ∩ A を A ∩ B に変えると、両辺に同じ三つがあります。add_assoc で左辺の括弧を後ろに移し、add_comm で後ろの二つを入れ替えると同じ式です。",
+        "rw [P_union_rest], have h := P_split B A, rw [← h], rw [inter_comm B A], rw [add_assoc], rw [add_comm (P (B ∩ Aᶜ)) (P (A ∩ B))], rfl"
+      ]
+    },
+    "chance.c1": {
+      "name": "チャレンジ：引き算で書いた形",
+      "teaches": "合わせた事象の確率：足してから重なりを一回引く",
+      "hints": [
+        "ボスで得た式を、教科書に出てくる形に書き直します。二つの確率を足して、重なった部分を一回引きます。",
+        "P_union_add_inter を逆向きに使って P A + P B を P (A ∪ B) + P (A ∩ B) に変えると、add_sub_cancel が閉じます。",
+        "rw [← P_union_add_inter], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.c2": {
+      "name": "チャレンジ：重なりが A 全体なら",
+      "teaches": "重なった部分の確率が A の確率と等しければ、合わせたものの確率は B の確率",
+      "hints": [
+        "A ∩ B の確率が A の確率と等しいというのは、確率で見ると A が B の中に入っているということです。それなら A を合わせても B の確率のままです。ボスの式を仮定として取り出し、両辺から同じものを消してみましょう。",
+        "have に P_union_add_inter を置いて A、B を入れます。h で h2 の P (A ∩ B) を P A に変えると h2: P (A ∪ B) + P A = P A + P B です。add_comm (P A) (P B) で右辺を入れ替えると両辺の末尾が P A でそろい、add_right_cancel を h2 に当てると消えます。",
+        "have h2 := P_union_add_inter A B, rw [h] at h2, rw [add_comm (P A) (P B)] at h2, apply add_right_cancel at h2, exact h2"
+      ]
+    },
+    "chance.c3": {
+      "name": "チャレンジ：三つの部分",
+      "teaches": "A ∪ B は「A だけ」「B だけ」「両方」の三つの部分",
+      "hints": [
+        "二つの事象を合わせたものは、重ならない三つの部分に分かれます。A だけが起きたもの、B だけが起きたもの、両方起きたものです。ベン図の三つの区画です。",
+        "P_union_rest で右辺を P A + P (B ∩ Aᶜ) にし、have に P_split を置いて A、B を入れて h を取り出したあと、h を逆向きに使って P A を P (A ∩ B) + P (A ∩ Bᶜ) に分けます。これで両辺に同じ三つが順番だけ違って並んでいます。左辺で add_comm を使って P (A ∩ B) を先頭に送り、add_assoc を逆向きに使って括弧を前に移します。",
+        "rw [P_union_rest], have h := P_split A B, rw [← h], rw [add_comm (P (A ∩ Bᶜ) + P (B ∩ Aᶜ)) (P (A ∩ B))], rw [← add_assoc], rfl"
+      ]
+    },
+    "chance.c4": {
+      "name": "チャレンジ：どちらも必ず起こるなら",
+      "teaches": "確率が 1 の二つの事象は、同時に起こる確率も 1",
+      "hints": [
+        "A も B も確率が 1 なら、二つが同時に起こる確率も 1 です。環には大小の比較がないので「確率は 1 を超えない」が使えません。そこで、合わせたものの確率が 1 であることは仮定として与えられています。",
+        "have に P_union_add_inter を置いて A、B を入れます。ha、hb、hu で h を 1 + P (A ∩ B) = 1 + 1 にし、add_left_cancel を h に当てると前の 1 が消えます。",
+        "have h := P_union_add_inter A B, rw [ha] at h, rw [hb] at h, rw [hu] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "cond.1": {
+      "name": "条件のついた確率",
+      "teaches": "新しい記号 Pc とルールカード mul_rule：条件付き確率に条件の確率を掛けると、両方起こる確率になる",
+      "hints": [
+        "Pc A B は「B が起きたとわかっているときに A が起こる確率」です。本では P(A | B) と書き、条件付き確率と呼びます。雨の日だけを見たときの遅刻の確率のようなものです。環には割り算がないので「P (A ∩ B) を P B で割ったもの」とは書けず、掛け算で書きます。mul_rule: Pc A B * P B = P (A ∩ B)。B が起きて、その中で A が起きれば、両方起きたことになります。",
+        "mul_rule で左辺を P (A ∩ B) に変え、inter_comm で順番を入れ替えます。",
+        "rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.2": {
+      "name": "条件がないのと同じ条件",
+      "teaches": "必ず起こる事象を条件にすると、ふつうの確率になる",
+      "hints": [
+        "Ω は必ず起こるので、「Ω が起きたとき」という条件は何も教えてくれません。だから Pc A Ω はただの P A です。新しいルール inter_univ は A ∩ Ω = A だと言っています。",
+        "have に mul_rule を置いて A、Ω を入れると h: Pc A Ω * P Ω = P (A ∩ Ω) です。P_univ と mul_one で左辺を Pc A Ω に、inter_univ で右辺を P A にします。",
+        "have h := mul_rule A Ω, rw [P_univ] at h, rw [mul_one] at h, rw [inter_univ] at h, exact h"
+      ]
+    },
+    "cond.3": {
+      "name": "練習：自分自身が条件なら",
+      "teaches": "A が起きたときに A が起こる確率",
+      "hints": [
+        "A が起きたとわかっていれば、A は間違いなく起きています。割り算がないので「Pc A A = 1」とは書けず、P A を掛けた形で書いてあります。新しいルール inter_self は A ∩ A = A です。",
+        "mul_rule で P (A ∩ A) を作り、inter_self で縮めます。",
+        "rw [mul_rule], rw [inter_self], rfl"
+      ]
+    },
+    "cond.4": {
+      "name": "条件を入れ替える",
+      "teaches": "ベイズの定理：「B のとき A」と「A のとき B」をつなぐ式",
+      "hints": [
+        "「病気のとき検査が陽性になる確率」と「検査が陽性のとき病気である確率」は違います。二つをつなぐのがベイズの定理です。両辺とも「両方起こる確率」を別の書き方で書いただけです。",
+        "mul_rule を二回使うと P (A ∩ B) = P (B ∩ A) になり、inter_comm で閉じます。",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.5": {
+      "name": "練習：同時に起こらないなら",
+      "teaches": "同時に起こらない事象の条件付き確率",
+      "hints": [
+        "A と B が同時に起こらないなら、B が起きたときに A が起こる道はありません。",
+        "mul_rule で P (A ∩ B) を作り、h と P_empty で 0 に変えます。",
+        "rw [mul_rule], rw [h], rw [P_empty], rfl"
+      ]
+    },
+    "cond.6": {
+      "name": "場合に分けて足す",
+      "teaches": "全確率の法則：B の場合と B でない場合に分けて足す",
+      "hints": [
+        "A の確率が直接わかりにくいときは、場合に分けます。雨の日の遅刻の確率と雨でない日の遅刻の確率に、それぞれの日の確率を掛けて足すと、全体の遅刻の確率です。事象と確率のワールドで作った分割のカード P_split をまた使います。",
+        "mul_rule を二回使うと P (A ∩ B) + P (A ∩ Bᶜ) になり、P_split がこれを P A にまとめます。",
+        "rw [mul_rule], rw [mul_rule], rw [P_split], rfl"
+      ]
+    },
+    "cond.7": {
+      "name": "練習：三つの事象を順に",
+      "teaches": "条件付き確率を順に掛けると、すべて起こる確率になる",
+      "hints": [
+        "C が起き、そのとき B が起き、そのとき A が起こる確率を順に掛けます。カードを一枚ずつ引くときに使う計算です。",
+        "mul_rule を使うと括弧の中が P (B ∩ C) にまとまり、Pc A (B ∩ C) * P (B ∩ C) になるので、mul_rule をもう一度使えます。",
+        "rw [mul_rule], rw [mul_rule], rfl"
+      ]
+    },
+    "cond.8": {
+      "name": "ベイズの定理の完全な形",
+      "teaches": "条件を入れ替えるとき、分母は場合に分けて足したもの",
+      "hints": [
+        "検査の問題で実際に使う形です。わかっているのは「病気のとき陽性になる確率」と「病気でないとき陽性になる確率」だけで、陽性になる確率 P A はわかりません。その場所に、場合に分けて足したものが入ります。長く見えますが、作ったカード二枚で足ります。",
+        "P_total が括弧の中を P A にまとめます。残った Pc B A * P A = Pc A B * P B は、bayes で書き換えると同じ式です。",
+        "rw [P_total], rw [bayes], rfl"
+      ]
+    },
+    "cond.9": {
+      "name": "互いに関係のない事象",
+      "teaches": "独立：両方起こる確率が二つの確率の積であること。条件がついても確率は変わらない",
+      "hints": [
+        "コインを二回投げるとき、一回目の結果は二回目の結果に何の影響もありません。このような二つの事象を独立といい、式では P (A ∩ B) = P A * P B と書きます。仮定 h がそれです。独立なら、B が起きたとわかっても A の確率はそのままです(両辺に P B を掛けた形で書いてあります)。",
+        "mul_rule で左辺を P (A ∩ B) に変えると、仮定 h と同じ式です。",
+        "rw [mul_rule], exact h"
+      ]
+    },
+    "cond.10": {
+      "name": "独立はお互いさま",
+      "teaches": "A が B と独立なら、B も A と独立",
+      "hints": [
+        "独立は片方だけの性質ではありません。順番を入れ替えて書いても同じことです。",
+        "inter_comm で B ∩ A を A ∩ B に、mul_comm で P B * P A を P A * P B に入れ替えると h と同じです。",
+        "rw [inter_comm], rw [mul_comm], exact h"
+      ]
+    },
+    "cond.11": {
+      "name": "練習：重ならないのに独立なら",
+      "teaches": "「同時に起こらない」と「独立」は別のこと",
+      "hints": [
+        "重ならないことと独立であることは混同しやすいものです。同時に起こらない二つの事象は、むしろ強く結びついています。一方が起きればもう一方は起きないのですから。両方が成り立つには、二つの確率の積が 0 でなければなりません。",
+        "h2 を逆向きに使って P A * P B を P (A ∩ B) に変え、h1 と P_empty で 0 にします。",
+        "rw [← h2], rw [h1], rw [P_empty], rfl"
+      ]
+    },
+    "cond.12": {
+      "name": "独立なら余事象とも独立",
+      "teaches": "A が B と独立なら、B が起こらないこととも独立",
+      "hints": [
+        "B が起こるかどうかが A と関係ないなら、B が起こらないかどうかも A と関係ありません。事象と確率のワールドのカード P_inter_compl と P_compl で両辺を書き直すと同じ式になります。",
+        "P_inter_compl で左辺を P A - P (A ∩ B) にし、h で P A - P A * P B に変えます。右辺は P_compl で P A * (1 - P B) になり、mul_sub と mul_one で開くと同じ式です。",
+        "rw [P_inter_compl], rw [h], rw [P_compl], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "cond.13": {
+      "name": "練習：必ず起こる事象",
+      "teaches": "必ず起こる事象はすべての事象と独立",
+      "hints": [
+        "Ω はいつも起こるので、どの事象についても何も教えてくれません。だからすべての事象と独立です。",
+        "inter_univ で左辺を P A に、P_univ と mul_one で右辺を P A にします。",
+        "rw [inter_univ], rw [P_univ], rw [mul_one], rfl"
+      ]
+    },
+    "cond.14": {
+      "name": "ボス：どちらも起こらない",
+      "teaches": "A と B が独立なら、二つの余事象も独立。作ったカードを仮定に二回使う",
+      "hints": [
+        "A と B が独立なら、「A が起こらない」と「B が起こらない」も独立です。計算で押すと長くなります。代わりに、さっき作ったカード indep_compl を見てください。このカードは独立な組の後ろ側を余事象に変えてくれます。前側も変えるにはどうすればよいでしょう。",
+        "have に indep_compl を置いて h を入れると h2: P (A ∩ Bᶜ) = P A * P Bᶜ です。inter_comm と mul_comm で h2 の順番を入れ替えると h2: P (Bᶜ ∩ A) = P Bᶜ * P A、つまり Bᶜ と A が独立ということです。ここに indep_compl をもう一度使うと h3: P (Bᶜ ∩ Aᶜ) = P Bᶜ * P Aᶜ です。ゴールの順番を inter_comm と mul_comm で入れ替えると h3 と同じです。",
+        "have h2 := indep_compl h, rw [inter_comm] at h2, rw [mul_comm] at h2, have h3 := indep_compl h2, rw [inter_comm], rw [mul_comm], exact h3"
+      ]
+    },
+    "cond.c1": {
+      "name": "チャレンジ：条件がついても確率",
+      "teaches": "同じ条件のもとで、A の確率と A でない確率を足すと 1(条件の確率を掛けた形)",
+      "hints": [
+        "B が起きたとき、A が起こる確率と起こらない確率を足すと 1 のはずです。条件がついても確率は確率です。割り算がないので、両辺に P B を掛けた形で書いてあります。今度は条件 B のほうを A で分けます。",
+        "mul_rule を二回使うと P (A ∩ B) + P (Aᶜ ∩ B) です。inter_comm A B と inter_comm Aᶜ B で両方とも B を前に送ると P (B ∩ A) + P (B ∩ Aᶜ) になり、P_split が P B にまとめます。",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm A B], rw [inter_comm Aᶜ B], rw [P_split], rfl"
+      ]
+    },
+    "cond.c2": {
+      "name": "チャレンジ：自分自身と独立な事象",
+      "teaches": "自分自身と独立な事象の確率は 0 か 1 だけ",
+      "hints": [
+        "事象が自分自身と独立であることはあるでしょうか。それには P A = P A * P A でなければなりません。二乗して自分になる数は 0 と 1 だけなので、そのような事象は決して起こらないか、必ず起こります。環には「0 か 1」とうまく書く方法がないので、P A * (1 - P A) = 0 と書いてあります。",
+        "inter_self を h に使うと h: P A = P A * P A です。ゴールを mul_sub と mul_one で開くと P A - P A * P A になり、h を逆向きに使って P A * P A を P A に変えると sub_self が閉じます。",
+        "rw [inter_self] at h, rw [mul_sub], rw [mul_one], rw [← h], rw [sub_self], rfl"
+      ]
+    },
+    "cond.c3": {
+      "name": "チャレンジ：どちらでも同じ確率なら",
+      "teaches": "B が起きても起きなくても A の条件付き確率が同じ値なら、その値が A の確率",
+      "hints": [
+        "B が起きたときも起きなかったときも A の確率が同じ数 k なら、B について知らないときの確率も k です。場合に分けて足すカード P_total で P A を書き直すと、k が二回出てきます。k を外にくくり出しましょう。",
+        "have に P_total を置いて A、B を入れて h3 を取り出し、h3 を逆向きに使って P A を Pc A B * P B + Pc A Bᶜ * P Bᶜ に変えます。h1、h2 で条件付き確率を k に変えると k * P B + k * P Bᶜ です。mul_add を逆向きに使って k * (P B + P Bᶜ) にまとめ、P_compl_add と mul_one で閉じます。",
+        "have h3 := P_total A B, rw [← h3], rw [h1], rw [h2], rw [← mul_add], rw [P_compl_add], rw [mul_one], rfl"
+      ]
+    },
+    "expect.1": {
+      "name": "和の期待値",
+      "teaches": "確率変数と期待値 E。ルールカード E_add：和の期待値は期待値の和",
+      "hints": [
+        "このワールドでは環の文字を確率変数として読みます。X、Y、Z は「サイコロの目」のように、結果によって値が決まる数です。足し算と掛け算のカードは環で使ったものをそのまま使います。新しいのは E です。E X は X の期待値、つまり何度も試したときの平均です。最初のルールは E_add です。和の期待値は期待値の和です。二つの確率変数が互いに絡み合っていても成り立ちます。",
+        "X + Y + Z は (X + Y) + Z です。E_add を二回使います。",
+        "rw [E_add], rw [E_add], rfl"
+      ]
+    },
+    "expect.2": {
+      "name": "0 の期待値",
+      "teaches": "いつも 0 である確率変数の期待値は 0",
+      "hints": [
+        "いつも 0 である確率変数の平均は 0 です。ルールにはなく、E_add から出てきます。環のワールドで使ったカード eq_zero_of_add_self を思い出してください。",
+        "apply に eq_zero_of_add_self を置くと、ゴールが E 0 + E 0 = E 0 になります。E_add を逆向きに使って E (0 + 0) にまとめ、add_zero で縮めます。",
+        "apply eq_zero_of_add_self, rw [← E_add], rw [add_zero], rfl"
+      ]
+    },
+    "expect.3": {
+      "name": "符号を変えたものの期待値",
+      "teaches": "符号を変えた確率変数の期待値は、期待値の符号を変えたもの",
+      "hints": [
+        "反数であることを示すには、足して 0 になることを示せばよいのです(eq_neg_of_add_eq_zero)。",
+        "apply に eq_neg_of_add_eq_zero を置くと、ゴールが E X + E (-X) = 0 になります。E_add を逆向きに使って E (X + -X) にまとめ、add_neg と E_zero で閉じます。",
+        "apply eq_neg_of_add_eq_zero, rw [← E_add], rw [add_neg], rw [E_zero], rfl"
+      ]
+    },
+    "expect.4": {
+      "name": "差の期待値",
+      "teaches": "差の期待値は期待値の差",
+      "hints": [
+        "引き算は開いて扱い、また閉じます。",
+        "sub_def で E (X + -Y) を作り、E_add で分けます。E_neg が E (-Y) を -E Y に変えたら、sub_def を逆向きに使って引き算にまとめます。",
+        "rw [sub_def], rw [E_add], rw [E_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "expect.5": {
+      "name": "練習：1 を引いたもの",
+      "teaches": "ルールカード E_one：いつも 1 である確率変数の期待値は 1",
+      "hints": [
+        "二つ目のルールは E_one です。いつも 1 である確率変数の平均は 1 です。微積分の木では D 1 = 0 を導けましたが、E 1 = 1 は導けないのでルールとして受け取ります。",
+        "E_sub で E X - E 1 を作り、E_one で書き換えます。",
+        "rw [E_sub], rw [E_one], rfl"
+      ]
+    },
+    "expect.6": {
+      "name": "期待値の期待値",
+      "teaches": "ルールカード E_E_mul：期待値は決まった数なので E の外に出る。期待値をもう一度とってもそのまま",
+      "hints": [
+        "三つ目で最後のルールです。E X はもう結果によって変わらない、決まった数です。決まった数を掛けたものの平均は、平均にその数を掛けたものです。E_E_mul: E (E X * Y) = E X * E Y。このルールで「期待値の期待値はそのまま」を示します。ところが E (E X) には掛け算がありません。掛け算を作ってやる必要があります。",
+        "mul_one を逆向きに使って、最初の E X だけを E X * 1 に変えます(nth_rw 1)。すると左辺が E (E X * 1) になり、E_E_mul が使えます。E X * E 1 になったら E_one と mul_one で閉じます。",
+        "nth_rw 1 [← mul_one (E X)], rw [E_E_mul], rw [E_one], rw [mul_one], rfl"
+      ]
+    },
+    "expect.7": {
+      "name": "練習：平均を引いたもの",
+      "teaches": "確率変数からその平均を引くと、期待値が 0 になる",
+      "hints": [
+        "X からその平均を引くと、平均が 0 の確率変数になります。平均からどれだけ外れたかを測る値(偏差)で、あとで分散を扱うときに使います。",
+        "E_sub で E X - E (E X) を作り、E_E で後ろを E X に変えると sub_self が閉じます。",
+        "rw [E_sub], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.8": {
+      "name": "決まった数を掛けると",
+      "teaches": "期待値が自分自身であるもの(定数)は E の外に出る",
+      "hints": [
+        "E c = c という仮定は、c が結果によって変わらない決まった数(定数)だという意味です。平均をとってもそのままですから。定数は E の外に出ます。E_E_mul は「E 何か」の形しか外に出してくれないので、c をその形に書き直す必要があります。",
+        "hc を逆向きに使うと c がすべて E c に変わり、E (E c * X) = E c * E X になります。E_E_mul を使うと両辺が同じです。",
+        "rw [← hc], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.9": {
+      "name": "練習：後ろに掛かった期待値",
+      "teaches": "期待値が後ろに掛かっていても外に出る",
+      "hints": [
+        "E_E_mul は期待値が前に掛かった形です。後ろに掛かった形もカードにしておきます。",
+        "mul_comm X (E Y) で順番を入れ替えて E (E Y * X) を作り、E_E_mul を使います。E Y * E X になったら mul_comm (E Y) (E X) でまた入れ替えます。",
+        "rw [mul_comm X (E Y)], rw [E_E_mul], rw [mul_comm (E Y) (E X)], rfl"
+      ]
+    },
+    "expect.10": {
+      "name": "分散",
+      "teaches": "新しい記号 Var(分散)とカード var_def：二乗の平均から平均の二乗を引いたもの。定数の分散は 0",
+      "hints": [
+        "Var X は X の分散です。値が平均からどれだけ散らばっているかを測ります。定義は var_def です。Var X = E (X * X) - E X * E X、つまり二乗の平均から平均の二乗を引いたものです。いつも同じ値の定数は散らばっていないので、分散は 0 のはずです。",
+        "var_def で開くと E (c * c) - E c * E c です。hc を逆向きに使って最初の c だけを E c に変えると(nth_rw 1)E (E c * c) になり、E_E_mul が E c * E c に変えます。同じものを引いているので sub_self が閉じます。",
+        "rw [var_def], nth_rw 1 [← hc], rw [E_E_mul], rw [sub_self], rfl"
+      ]
+    },
+    "expect.11": {
+      "name": "分散を見る別の目",
+      "teaches": "分散は「平均を引いたもの」に X を掛けたものの期待値",
+      "hints": [
+        "分散の定義には、平均を引いた値が見えません。ところが右辺を開いてみると定義と同じです。",
+        "var_def で左辺を開きます。右辺は sub_mul で E (X * X - E X * X) に開き、E_sub で分けてから E_E_mul で E (E X * X) を E X * E X に変えます。",
+        "rw [var_def], rw [sub_mul], rw [E_sub], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.12": {
+      "name": "共分散",
+      "teaches": "新しい記号 Cov(共分散)とカード cov_def。自分自身との共分散が分散",
+      "hints": [
+        "Cov X Y は X と Y の共分散です。二つが一緒に大きくなったり小さくなったりする度合いを測ります。定義は cov_def です。Cov X Y = E (X * Y) - E X * E Y。分散の定義に似ています。Y の場所に X を入れると分散です。",
+        "cov_def と var_def で両辺を開くと同じ式です。",
+        "rw [cov_def], rw [var_def], rfl"
+      ]
+    },
+    "expect.13": {
+      "name": "練習：順番を入れ替えても",
+      "teaches": "共分散は順番を入れ替えても同じ",
+      "hints": [
+        "X と Y が一緒に動く度合いは、Y と X が一緒に動く度合いと同じです。",
+        "cov_def を二回使って両辺を開きます。mul_comm X Y と mul_comm (E X) (E Y) で左辺の積を入れ替えると同じ式です。",
+        "rw [cov_def], rw [cov_def], rw [mul_comm X Y], rw [mul_comm (E X) (E Y)], rfl"
+      ]
+    },
+    "expect.14": {
+      "name": "練習：独立なら",
+      "teaches": "積の期待値が期待値の積なら、共分散は 0",
+      "hints": [
+        "二つの確率変数が独立なら、積の期待値は期待値の積です(仮定 h)。すると共分散は 0 です。互いに関係のない二つは一緒に動きません。",
+        "cov_def で開き、h で E (X * Y) を書き換えると、同じものを引いた形です。",
+        "rw [cov_def], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "expect.15": {
+      "name": "練習：定数との共分散",
+      "teaches": "決まった数は、どの確率変数とも一緒に動かない",
+      "hints": [
+        "E Y は決まった数です。動かないものとの共分散は 0 です。",
+        "cov_def で開くと E (X * E Y) - E X * E (E Y) です。E_mul_E が前を E X * E Y に、E_E が後ろの E (E Y) を E Y に変えます。",
+        "rw [cov_def], rw [E_mul_E], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.16": {
+      "name": "ボス：平均から外れたもの同士",
+      "teaches": "共分散の意味：それぞれが平均から外れた分を掛けたものの期待値",
+      "hints": [
+        "共分散がなぜ「一緒に動く度合い」なのかを示す式です。X が平均より大きいとき Y も平均より大きければ積は正で、食い違えば負です。その積の平均が共分散です。右辺を開いて定義に合わせます。後ろの括弧から開くと、「平均を引いたものの期待値は 0」(E_center)が一つの部分をまるごと消してくれます。",
+        "mul_sub で後ろの括弧を開いて E_sub で分けると E ((X - E X) * Y) - E ((X - E X) * E Y) です。E_mul_E で後ろを E (X - E X) * E Y として取り出すと E_center が 0 にし、zero_mul と sub_zero で消します。残った E ((X - E X) * Y) は sub_mul、E_sub、E_E_mul で E (X * Y) - E X * E Y になります。左辺を cov_def で開くと同じ式です。",
+        "rw [mul_sub], rw [E_sub], rw [E_mul_E], rw [E_center], rw [zero_mul], rw [sub_zero], rw [sub_mul], rw [E_sub], rw [E_E_mul], rw [cov_def], rfl"
+      ]
+    },
+    "expect.c1": {
+      "name": "チャレンジ：分散の意味",
+      "teaches": "分散は、平均から外れた分の二乗の期待値",
+      "hints": [
+        "分散の本来の意味です。平均から外れた分を二乗して平均をとったものです。最初から開いてもよいのですが、ボスで得たカードがあります。分散は自分自身との共分散でした。",
+        "cov_self を逆向きに使って Var X を Cov X X に変え、cov_center で開くと同じ式です。",
+        "rw [← cov_self], rw [cov_center], rfl"
+      ]
+    },
+    "expect.c2": {
+      "name": "チャレンジ：平均が 0 なら",
+      "teaches": "平均が 0 の確率変数の分散は、二乗の期待値",
+      "hints": [
+        "平均が 0 なら引くものがないので、分散は二乗の平均そのままです。",
+        "var_def で開き、h で E X を 0 に変えると E (X * X) - 0 * 0 です。mul_zero と sub_zero で消します。",
+        "rw [var_def], rw [h], rw [mul_zero], rw [sub_zero], rfl"
+      ]
+    },
+    "expect.c3": {
+      "name": "チャレンジ：0 か 1 の確率変数",
+      "teaches": "二乗してもそのままの確率変数(0 か 1)の分散は p(1 - p)",
+      "hints": [
+        "ある事象が起きれば 1、起きなければ 0 になる確率変数があります。こういうものは二乗してもそのままです(仮定 h)。このとき期待値 E X は事象の確率 p で、分散は p(1 - p) です。コイン投げの分散はここから出てきます。",
+        "var_def で開き、h で X * X を X に変えると E X - E X * E X です。右辺を mul_sub と mul_one で開くと同じ式です。",
+        "rw [var_def], rw [h], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "expect.c4": {
+      "name": "チャレンジ：定数倍の分散",
+      "teaches": "確率変数に定数を掛けると、分散は定数の二乗倍になる",
+      "hints": [
+        "値を二倍にすると、散らばり(分散)は四倍になります。一般に c 倍すると分散は c * c 倍です。両辺を定義で開くと長く見えますが、環のワールドで作ったカード mul_mul_self(a * b * (a * b) = a * a * (b * b))が積の順番を一度に整えてくれます。定数 c を E の外に出すには、c を E c に書き直す必要があります。",
+        "var_def を二回使って両辺を開きます。mul_mul_self で c * X * (c * X) を c * c * (X * X) に変え、mul_assoc で c * (c * (X * X)) に移します。hc を逆向きに使って c をすべて E c に変えると E_E_mul を三回使え、左辺が E c * (E c * E (X * X)) - E c * E X * (E c * E X) になります。右辺を mul_sub で開き、左辺の前は mul_assoc を逆向きに、後ろは mul_mul_self で合わせます。",
+        "rw [var_def], rw [var_def], rw [mul_mul_self], rw [mul_assoc], rw [← hc], rw [E_E_mul], rw [E_E_mul], rw [E_E_mul], rw [mul_sub], rw [← mul_assoc], rw [mul_mul_self], rfl"
+      ]
     }
   },
   "cards": {
@@ -6981,6 +7488,123 @@
     },
     "Rng.D_exp": {
       "about": "微分のルール：exp（指数関数 eˣ）は微分しても自分自身です。"
+    },
+    "Rng.P_add": {
+      "about": "確率のルール：同時に起こらない二つの事象は確率を足します。apply でゴール P (A ∪ B) = P A + P B に当てると「重ならないか」が残り、仮定 A ∩ B = ∅ に当てるとその仮定が確率の式に変わります。"
+    },
+    "Rng.inter_compl": {
+      "about": "事象のルール：A と A の余事象は同時に起こりません。have に置いて事象を入れ、仮定として取り出すこともできます。"
+    },
+    "Rng.union_compl": {
+      "about": "事象のルール：A と A の余事象のどちらかは必ず起こります。"
+    },
+    "Rng.P_univ": {
+      "about": "確率のルール：必ず起こる事象 Ω の確率は 1 です。"
+    },
+    "Rng.P_compl_add": {
+      "about": "起こる確率と起こらない確率を足すと 1 です。"
+    },
+    "Rng.P_compl": {
+      "about": "起こらない確率は、1 から起こる確率を引いたものです。"
+    },
+    "Rng.compl_univ": {
+      "about": "事象のルール：必ず起こる事象の余事象は、決して起こらない事象です。"
+    },
+    "Rng.P_empty": {
+      "about": "決して起こらない事象の確率は 0 です。"
+    },
+    "Rng.sub_zero": {
+      "about": "0 を引いてもそのままです。"
+    },
+    "Rng.split": {
+      "about": "事象のルール：A は「A かつ B」と「A かつ B でない」を合わせたものです。"
+    },
+    "Rng.split_disj": {
+      "about": "事象のルール：「A かつ B」と「A かつ B でない」は同時に起こりません。have に置いて事象を二つ入れ、仮定として取り出して使います。"
+    },
+    "Rng.P_split": {
+      "about": "A の確率は、B が起きた側と起きなかった側に分かれます。逆向きに使うと P A を二つの部分の和に分けます。"
+    },
+    "Rng.P_inter_compl": {
+      "about": "A が起きて B が起きない確率は、A の確率から両方起こる確率を引いたものです。"
+    },
+    "Rng.union_rest": {
+      "about": "事象のルール：A に「B のうち A でない部分」を合わせると A ∪ B です。"
+    },
+    "Rng.rest_disj": {
+      "about": "事象のルール：A と「B のうち A でない部分」は同時に起こりません。have に置いて事象を二つ入れ、仮定として取り出して使います。"
+    },
+    "Rng.P_union_rest": {
+      "about": "合わせた事象の確率を、重ならない二つの部分に分けます：A 全体と、B のうち A でない部分。"
+    },
+    "Rng.inter_comm": {
+      "about": "事象のルール：「A かつ B」と「B かつ A」は同じ事象です。"
+    },
+    "Rng.P_union_add_inter": {
+      "about": "包除原理：合わせたものの確率と重なりの確率を足すと、二つの確率の和になります。重なりを二回数えるからです。"
+    },
+    "Rng.mul_rule": {
+      "about": "条件付き確率のルール：B が起きたときの A の確率(Pc A B)に B の確率を掛けると、両方起こる確率になります。"
+    },
+    "Rng.inter_univ": {
+      "about": "事象のルール：必ず起こる事象と「かつ」で結んでもそのままです。"
+    },
+    "Rng.Pc_univ": {
+      "about": "必ず起こる事象を条件にすると、ふつうの確率になります。"
+    },
+    "Rng.inter_self": {
+      "about": "事象のルール：「A かつ A」は A です。"
+    },
+    "Rng.bayes": {
+      "about": "ベイズの定理：条件を入れ替えます。B のときの A の確率に B の確率を掛けたものは、A のときの B の確率に A の確率を掛けたものと等しくなります。"
+    },
+    "Rng.P_total": {
+      "about": "全確率の法則：B の場合と B でない場合に分けて足すと A の確率です。逆向きに使うと P A を場合に分けます。"
+    },
+    "Rng.indep_compl": {
+      "about": "A と B が独立なら、A と B の余事象も独立です。ゴールに apply で当てると「A と B は独立か」が残ります。have に独立の仮定を入れて式を取り出すこともできます。"
+    },
+    "Rng.E_add": {
+      "about": "期待値のルール：和の期待値は期待値の和です。"
+    },
+    "Rng.E_zero": {
+      "about": "いつも 0 である確率変数の期待値は 0 です。"
+    },
+    "Rng.E_neg": {
+      "about": "符号を変えた確率変数の期待値は、期待値の符号を変えたものです。"
+    },
+    "Rng.E_sub": {
+      "about": "差の期待値は期待値の差です。"
+    },
+    "Rng.E_one": {
+      "about": "期待値のルール：いつも 1 である確率変数の期待値は 1 です。"
+    },
+    "Rng.E_E_mul": {
+      "about": "期待値のルール：期待値は決まった数なので E の外に出ます。"
+    },
+    "Rng.E_E": {
+      "about": "期待値の期待値はそのままです。"
+    },
+    "Rng.E_center": {
+      "about": "確率変数からその平均を引いたものの期待値は 0 です。"
+    },
+    "Rng.E_mul_E": {
+      "about": "右から掛けた期待値も E の外に出ます。"
+    },
+    "Rng.var_def": {
+      "about": "分散の定義：二乗の期待値から期待値の二乗を引いたものです。逆向きに使うとその形を Var にまとめます。"
+    },
+    "Rng.cov_def": {
+      "about": "共分散の定義：積の期待値から期待値の積を引いたものです。逆向きに使うとその形を Cov にまとめます。"
+    },
+    "Rng.cov_self": {
+      "about": "自分自身との共分散は分散です。"
+    },
+    "Rng.cov_comm": {
+      "about": "共分散は順番を入れ替えても同じです。"
+    },
+    "Rng.cov_center": {
+      "about": "共分散は、それぞれが平均から外れた分を掛けたものの期待値です。"
     }
   }
 }

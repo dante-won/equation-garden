@@ -17,6 +17,9 @@
     },
     "calculus": {
       "name": "Kalkulus"
+    },
+    "prob": {
+      "name": "Peluang"
     }
   },
   "worlds": {
@@ -118,6 +121,15 @@
     },
     "wave": {
       "name": "Eksponen dan Gelombang"
+    },
+    "chance": {
+      "name": "Kejadian dan Peluang"
+    },
+    "cond": {
+      "name": "Peluang Bersyarat"
+    },
+    "expect": {
+      "name": "Nilai Harapan"
     }
   },
   "stages": {
@@ -6096,6 +6108,501 @@
         "Dapatkan D exp * q + exp * D q = 0 dengan have h2 := D_of_inv h. Sederhanakan menjadi 1 + exp * D q = 0 dengan D_exp dan h, terapkan eq_neg_of_add_eq_zero padanya dan h2 menjadi exp * D q = -1. Pakai one_mul terbalik untuk menulis D q di tujuan sebagai 1 * D q, dan pakai h terbalik untuk mengubah 1 menjadi exp * q. Dapatkan q * (exp * D q) dengan mul_comm exp q dan mul_assoc, lalu h2 mengubahnya menjadi q * -1, dan mul_neg dan mul_one menjadikannya -q.",
         "have h2 := D_of_inv h, rw [D_exp] at h2, rw [h] at h2, apply eq_neg_of_add_eq_zero at h2, rw [← one_mul (D q)], rw [← h], rw [mul_comm exp q], rw [mul_assoc], rw [h2], rw [mul_neg], rw [mul_one], rfl"
       ]
+    },
+    "chance.1": {
+      "name": "Dua kejadian yang tidak beririsan",
+      "teaches": "Kejadian dan peluang P. Kartu aturan P_add: jika dua kejadian tidak beririsan, peluangnya dijumlahkan",
+      "hints": [
+        "Kamu tiba di pohon baru. A dan B adalah kejadian, misalnya \"dadu menunjukkan bilangan genap\". A ∪ B adalah \"A atau B\", A ∩ B adalah \"A dan B\", dan ∅ adalah kejadian yang tidak mungkin terjadi. P A adalah peluang A terjadi, dan itu bilangan di gelanggang. Jadi kartu penjumlahan dan perkalian sama dengan yang dipakai di gelanggang. Aturan pertama adalah P_add: jika dua kejadian tidak bisa terjadi bersamaan (A ∩ B = ∅), peluang \"A atau B\" adalah jumlah kedua peluang.",
+        "Ruas kanan tujuan adalah P B + P A, urutannya terbalik. Ubah menjadi P A + P B dengan add_comm lalu taruh P_add di apply; tujuan yang tersisa adalah A ∩ B = ∅, tepat hipotesis h.",
+        "rw [add_comm], apply P_add, exact h"
+      ]
+    },
+    "chance.2": {
+      "name": "Latihan: Tiga kejadian",
+      "teaches": "Memakai P_add pada hipotesis mengubah hipotesis itu menjadi persamaan peluang",
+      "hints": [
+        "Di sini ada tiga kejadian yang sepasang-sepasang tidak beririsan. P_add juga bisa dipakai pada hipotesis. Jika dipakai pada hipotesis \"tidak beririsan\", hipotesis itu berubah menjadi \"peluang gabungan adalah jumlah peluang\".",
+        "Dengan apply, pakai P_add pada h2 dan h2 menjadi P (A ∪ B ∪ C) = P (A ∪ B) + P C. Tulis ulang tujuan dengan h2 dan lakukan hal yang sama dengan h1.",
+        "apply P_add at h2, rw [h2], apply P_add at h1, rw [h1], rfl"
+      ]
+    },
+    "chance.3": {
+      "name": "Terjadi atau tidak terjadi",
+      "teaches": "Komplemen Aᶜ dan kejadian pasti Ω. Peluang A ditambah peluang bukan A sama dengan 1",
+      "hints": [
+        "Aᶜ adalah kejadian \"A tidak terjadi\" (komplemen). Ω adalah kejadian yang pasti terjadi, dan peluangnya 1 (P_univ). A dan Aᶜ tidak terjadi bersamaan (inter_compl), dan salah satunya pasti terjadi (union_compl). Dengan tiga hal ini, tunjukkan bahwa peluang terjadi ditambah peluang tidak terjadi sama dengan 1. Jangan mulai dari tujuan: ambil fakta yang sudah diketahui sebagai hipotesis lalu olah.",
+        "Taruh inter_compl di have dan isi A; kamu mendapat h: A ∩ Aᶜ = ∅. Pakai P_add pada h dan h menjadi P (A ∪ Aᶜ) = P A + P Aᶜ. Dengan union_compl dan P_univ ruas kiri h menjadi 1, yaitu h: 1 = P A + P Aᶜ. Pakai h terbalik untuk menutup tujuan.",
+        "have h := inter_compl A, apply P_add at h, rw [union_compl] at h, rw [P_univ] at h, rw [← h], rfl"
+      ]
+    },
+    "chance.4": {
+      "name": "Peluang komplemen",
+      "teaches": "Peluang tidak terjadi adalah 1 dikurangi peluang terjadi",
+      "hints": [
+        "Peluang yang sulit dihitung langsung, seperti \"muncul 6 paling sedikit sekali\", dihitung lewat kebalikannya lalu dikurangkan dari 1. Inilah rumusnya. Cukup tulis ulang 1 dengan kartu yang baru kamu buat.",
+        "Pakai P_compl_add terbalik (isi A) untuk mengubah 1 menjadi P A + P Aᶜ. Tukar urutannya dengan add_comm sehingga menjadi P Aᶜ + P A - P A; kartu gelanggang add_sub_cancel menghapus yang ditambah lalu dikurang.",
+        "rw [← P_compl_add A], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.5": {
+      "name": "Latihan: Kebalikan kejadian pasti",
+      "teaches": "Jika peluang suatu kejadian 1, peluang komplemennya 0",
+      "hints": [
+        "Jika peluang A adalah 1, peluang bukan A adalah 0.",
+        "Dengan P_compl kamu mendapat 1 - P A, dan dengan h ubah P A menjadi 1. sub_self mengubah 1 - 1 menjadi 0.",
+        "rw [P_compl], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "chance.6": {
+      "name": "Kejadian mustahil",
+      "teaches": "Peluang kejadian mustahil adalah 0. Ini tidak ada di aturan, harus diturunkan",
+      "hints": [
+        "Peluang ∅ adalah 0 tampak jelas, tetapi tidak ada di kartu aturan. Ini harus diturunkan. ∅ adalah komplemen Ω (compl_univ). Jadi jika Ω diisi ke P_compl_add, keluar 1 + P ∅ = 1. Sekarang kamu ingin menghapus 1 di kedua ruas, tetapi untuk itu ruas kanan juga harus berbentuk \"1 ditambah sesuatu\".",
+        "Taruh P_compl_add di have dan isi Ω. Pakai P_univ dan compl_univ pada h sehingga h: 1 + P ∅ = 1. Pakai add_zero terbalik untuk mengubah hanya 1 yang kedua menjadi 1 + 0 (nth_rw 2); jadinya h: 1 + P ∅ = 1 + 0. Pakai add_left_cancel pada h dan 1 di depan hilang: h: P ∅ = 0.",
+        "have h := P_compl_add Ω, rw [P_univ] at h, rw [compl_univ] at h, nth_rw 2 [← add_zero 1] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "chance.7": {
+      "name": "Mengurangi 0",
+      "teaches": "Satu kartu gelanggang lagi: mengurangi 0 tidak mengubah apa pun",
+      "hints": [
+        "Sebentar lagi kamu akan mengurangi sesuatu yang peluangnya 0. Kartu ini belum dibuat di dunia gelanggang, jadi buat di sini. a adalah bilangan, bukan kejadian.",
+        "Dengan sub_def kamu mendapat a + -0; neg_zero mengubah -0 menjadi 0 dan add_zero mengubah a + 0 menjadi a.",
+        "rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
+      ]
+    },
+    "chance.8": {
+      "name": "Memecah kejadian menjadi dua",
+      "teaches": "A terpecah menjadi \"A dan B\" dan \"A dan bukan B\". Peluangnya terpecah dengan cara yang sama",
+      "hints": [
+        "Kejadian A terbagi menjadi dua bagian menurut B terjadi atau tidak: A ∩ B dan A ∩ Bᶜ. Jika digabung hasilnya A (split), dan keduanya tidak beririsan (split_disj). Jadi peluang A adalah jumlah peluang kedua bagian. Inilah gagasan yang paling sering dipakai dalam menghitung peluang.",
+        "Taruh split_disj di have dan isi A dan B; kamu mendapat h yang mengatakan kedua bagian tidak beririsan. Pakai P_add pada h, lalu split agar ruas kiri h menjadi P A; jadinya h: P A = P (A ∩ B) + P (A ∩ Bᶜ). Tulis ulang P A di tujuan dengan h dan kedua ruas sama.",
+        "have h := split_disj A B, apply P_add at h, rw [split] at h, rw [h], rfl"
+      ]
+    },
+    "chance.9": {
+      "name": "Latihan: Peluang A dan bukan B",
+      "teaches": "Menulis ulang rumus pecahan sebagai pengurangan",
+      "hints": [
+        "Peluang A terjadi dan B tidak adalah peluang A dikurangi peluang keduanya terjadi. Jalannya sama dengan peluang komplemen.",
+        "Taruh P_split di have dan isi A dan B untuk mengambil h: P (A ∩ B) + P (A ∩ Bᶜ) = P A. Pakai h terbalik untuk mengubah P A menjadi jumlah dua bagian. Tukar urutan keduanya dengan add_comm, lalu add_sub_cancel menghapus yang ditambah lalu dikurang.",
+        "have h := P_split A B, rw [← h], rw [add_comm], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.10": {
+      "name": "Latihan: Jika tidak beririsan",
+      "teaches": "Memakai tiga kartu buatanmu berturut-turut",
+      "hints": [
+        "Jika A dan B tidak bisa terjadi bersamaan, \"A dan bukan B\" hanyalah A. Periksa dengan peluang.",
+        "Dengan P_inter_compl kamu mendapat P A - P (A ∩ B); dengan h dan P_empty bagian belakang menjadi 0. Kartu sub_zero yang baru kamu buat menghapus 0 yang dikurangkan.",
+        "rw [P_inter_compl], rw [h], rw [P_empty], rw [sub_zero], rfl"
+      ]
+    },
+    "chance.11": {
+      "name": "Memecah gabungan",
+      "teaches": "A ∪ B terpecah menjadi A dan \"bagian B yang bukan A\"",
+      "hints": [
+        "Ketika A dan B mungkin beririsan, P_add tidak bisa langsung dipakai. Jadi A ∪ B dipecah ulang menjadi dua bagian yang tidak beririsan: seluruh A dan bagian B yang bukan A (B ∩ Aᶜ). Jika digabung hasilnya A ∪ B (union_rest), dan keduanya tidak beririsan (rest_disj).",
+        "Taruh rest_disj di have dan isi A dan B. Pakai P_add pada h, lalu union_rest agar ruas kiri h menjadi P (A ∪ B); h sama dengan tujuan.",
+        "have h := rest_disj A B, apply P_add at h, rw [union_rest] at h, exact h"
+      ]
+    },
+    "chance.12": {
+      "name": "Latihan: Jika tidak ada yang ditambahkan",
+      "teaches": "Jika B tidak keluar dari A, menggabungkannya tidak mengubah peluang",
+      "hints": [
+        "Tidak ada bagian B di luar A berarti B berada di dalam A. Maka menggabungkan B ke A tidak mengubah apa pun.",
+        "Dengan P_union_rest kamu mendapat P A + P (B ∩ Aᶜ); dengan h dan P_empty bagian belakang menjadi 0. Tutup dengan add_zero.",
+        "rw [P_union_rest], rw [h], rw [P_empty], rw [add_zero], rfl"
+      ]
+    },
+    "chance.13": {
+      "name": "Komplemen dari komplemen",
+      "teaches": "Peluang komplemen dari komplemen adalah peluang semula. Ditunjukkan hanya dengan peluang, tanpa aturan bahwa kejadiannya sama",
+      "hints": [
+        "\"Tidak benar bahwa A tidak terjadi\" seharusnya kejadian yang sama dengan A, tetapi tidak ada kartu aturan seperti itu. Meski begitu, bisa ditunjukkan bahwa peluangnya sama. Pakai P_compl dua kali dan keluar 1 - (1 - P A). Sisanya hitungan di gelanggang.",
+        "Pakai P_compl dua kali sehingga 1 - (1 - P A) = P A. Dengan sub_def 1 (1 - P A), buka pengurangan luar menjadi 1 + -(1 - P A), lalu dengan neg_sub balik -(1 - P A) menjadi P A - 1. Dengan add_comm kamu mendapat P A - 1 + 1, dan sub_add_cancel menutupnya.",
+        "rw [P_compl], rw [P_compl], rw [sub_def 1 (1 - P A)], rw [neg_sub], rw [add_comm], rw [sub_add_cancel], rfl"
+      ]
+    },
+    "chance.14": {
+      "name": "Bos: Gabungan dan irisan",
+      "teaches": "Ketika dua kejadian beririsan: peluang gabungan ditambah peluang irisan sama dengan jumlah kedua peluang",
+      "hints": [
+        "Jika P A dan P B langsung dijumlahkan, bagian bersama A ∩ B terhitung dua kali. Karena itu P (A ∪ B) + P (A ∩ B) = P A + P B. Ini disebut prinsip inklusi-eksklusi. Pakai dua cara memecah yang sudah kamu buat: di kiri, pecah A ∪ B menjadi A dan sisanya; di kanan, pecah B menjadi bagian bersama A dan sisanya. Aturan baru inter_comm mengatakan A ∩ B dan B ∩ A adalah kejadian yang sama.",
+        "Dengan P_union_rest ruas kiri menjadi P A + P (B ∩ Aᶜ) + P (A ∩ B). Taruh P_split di have dan isi B dan A untuk mengambil h: P (B ∩ A) + P (B ∩ Aᶜ) = P B; pakai h terbalik untuk memecah P B di kanan. Dengan inter_comm B A ubah B ∩ A menjadi A ∩ B, dan kedua ruas punya tiga suku yang sama. Geser kurung di kiri ke belakang dengan add_assoc dan tukar dua suku terakhir dengan add_comm; jadinya bentuk yang sama.",
+        "rw [P_union_rest], have h := P_split B A, rw [← h], rw [inter_comm B A], rw [add_assoc], rw [add_comm (P (B ∩ Aᶜ)) (P (A ∩ B))], rfl"
+      ]
+    },
+    "chance.c1": {
+      "name": "Tantangan: Bentuk dengan pengurangan",
+      "teaches": "Peluang gabungan: jumlahkan lalu kurangi irisannya sekali",
+      "hints": [
+        "Tulis ulang rumus dari bos ke bentuk yang ada di buku pelajaran: jumlahkan kedua peluang lalu kurangi bagian bersama sekali.",
+        "Pakai P_union_add_inter terbalik untuk mengubah P A + P B menjadi P (A ∪ B) + P (A ∩ B), dan add_sub_cancel menutupnya.",
+        "rw [← P_union_add_inter], rw [add_sub_cancel], rfl"
+      ]
+    },
+    "chance.c2": {
+      "name": "Tantangan: Jika bagian bersama adalah seluruh A",
+      "teaches": "Jika peluang irisan sama dengan peluang A, peluang gabungan adalah peluang B",
+      "hints": [
+        "Peluang A ∩ B sama dengan peluang A berarti, dari sisi peluang, A berada di dalam B. Maka setelah A digabungkan, peluangnya tetap peluang B. Ambil rumus dari bos sebagai hipotesis dan hapus hal yang sama dari kedua ruas.",
+        "Taruh P_union_add_inter di have dan isi A dan B. Dengan h ubah P (A ∩ B) menjadi P A di h2 sehingga h2: P (A ∪ B) + P A = P A + P B. Dengan add_comm (P A) (P B) tukar ruas kanan; kedua ruas berakhir dengan P A, dan add_right_cancel pada h2 menghapusnya.",
+        "have h2 := P_union_add_inter A B, rw [h] at h2, rw [add_comm (P A) (P B)] at h2, apply add_right_cancel at h2, exact h2"
+      ]
+    },
+    "chance.c3": {
+      "name": "Tantangan: Tiga bagian",
+      "teaches": "A ∪ B adalah tiga bagian: \"hanya A\", \"hanya B\", dan \"keduanya\"",
+      "hints": [
+        "Gabungan dua kejadian terbagi menjadi tiga bagian yang tidak beririsan: hanya A terjadi, hanya B terjadi, keduanya terjadi. Itulah tiga daerah pada diagram Venn.",
+        "Dengan P_union_rest ruas kanan menjadi P A + P (B ∩ Aᶜ). Taruh P_split di have, isi A dan B untuk mengambil h, lalu pakai h terbalik untuk memecah P A menjadi P (A ∩ B) + P (A ∩ Bᶜ). Sekarang kedua ruas punya tiga suku yang sama dengan urutan berbeda. Di ruas kiri, bawa P (A ∩ B) ke depan dengan add_comm dan geser kurung ke depan dengan add_assoc terbalik.",
+        "rw [P_union_rest], have h := P_split A B, rw [← h], rw [add_comm (P (A ∩ Bᶜ) + P (B ∩ Aᶜ)) (P (A ∩ B))], rw [← add_assoc], rfl"
+      ]
+    },
+    "chance.c4": {
+      "name": "Tantangan: Jika keduanya pasti terjadi",
+      "teaches": "Dua kejadian berpeluang 1 terjadi bersamaan dengan peluang 1 juga",
+      "hints": [
+        "Jika peluang A dan B sama-sama 1, peluang keduanya terjadi bersamaan juga 1. Di gelanggang tidak ada perbandingan besar-kecil, jadi kamu tidak bisa memakai \"peluang tidak lebih dari 1\". Karena itu, peluang gabungan sama dengan 1 diberikan sebagai hipotesis.",
+        "Taruh P_union_add_inter di have dan isi A dan B. Dengan ha, hb, dan hu ubah h menjadi 1 + P (A ∩ B) = 1 + 1; add_left_cancel pada h menghapus 1 di depan.",
+        "have h := P_union_add_inter A B, rw [ha] at h, rw [hb] at h, rw [hu] at h, apply add_left_cancel at h, exact h"
+      ]
+    },
+    "cond.1": {
+      "name": "Peluang dengan syarat",
+      "teaches": "Lambang baru Pc dan kartu aturan mul_rule: peluang bersyarat dikali peluang syaratnya adalah peluang keduanya terjadi",
+      "hints": [
+        "Pc A B adalah \"peluang A terjadi jika diketahui B sudah terjadi\". Di buku ditulis P(A | B) dan disebut peluang bersyarat. Misalnya peluang terlambat jika hanya melihat hari hujan. Di gelanggang tidak ada pembagian, jadi tidak bisa ditulis \"P (A ∩ B) dibagi P B\"; ditulis dengan perkalian. mul_rule: Pc A B * P B = P (A ∩ B). B terjadi dan di dalamnya A terjadi: keduanya terjadi.",
+        "Dengan mul_rule ruas kiri menjadi P (A ∩ B); tukar urutannya dengan inter_comm.",
+        "rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.2": {
+      "name": "Syarat yang sama saja dengan tanpa syarat",
+      "teaches": "Dengan kejadian pasti sebagai syarat, hasilnya peluang biasa",
+      "hints": [
+        "Ω pasti terjadi, jadi syarat \"ketika Ω terjadi\" tidak memberi tahu apa-apa. Karena itu Pc A Ω hanyalah P A. Aturan baru inter_univ mengatakan A ∩ Ω = A.",
+        "Taruh mul_rule di have dan isi A dan Ω; kamu mendapat h: Pc A Ω * P Ω = P (A ∩ Ω). Dengan P_univ dan mul_one ruas kiri menjadi Pc A Ω, dan dengan inter_univ ruas kanan menjadi P A.",
+        "have h := mul_rule A Ω, rw [P_univ] at h, rw [mul_one] at h, rw [inter_univ] at h, exact h"
+      ]
+    },
+    "cond.3": {
+      "name": "Latihan: Dirinya sendiri sebagai syarat",
+      "teaches": "Peluang A ketika A terjadi",
+      "hints": [
+        "Jika diketahui A sudah terjadi, A jelas terjadi. Tanpa pembagian, \"Pc A A = 1\" tidak bisa ditulis, jadi ditulis dalam bentuk dikali P A. Aturan baru inter_self adalah A ∩ A = A.",
+        "Dengan mul_rule kamu mendapat P (A ∩ A); sederhanakan dengan inter_self.",
+        "rw [mul_rule], rw [inter_self], rfl"
+      ]
+    },
+    "cond.4": {
+      "name": "Membalik syarat",
+      "teaches": "Teorema Bayes: rumus yang menghubungkan \"A jika B\" dengan \"B jika A\"",
+      "hints": [
+        "\"Peluang tes positif jika sakit\" dan \"peluang sakit jika tes positif\" itu berbeda. Teorema Bayes menghubungkan keduanya. Kedua ruas hanyalah \"peluang keduanya terjadi\" yang ditulis dengan cara berbeda.",
+        "Pakai mul_rule dua kali sehingga P (A ∩ B) = P (B ∩ A); tutup dengan inter_comm.",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm], rfl"
+      ]
+    },
+    "cond.5": {
+      "name": "Latihan: Jika tidak terjadi bersamaan",
+      "teaches": "Peluang bersyarat kejadian yang tidak terjadi bersamaan",
+      "hints": [
+        "Jika A dan B tidak bisa terjadi bersamaan, ketika B terjadi tidak ada jalan bagi A untuk terjadi.",
+        "Dengan mul_rule kamu mendapat P (A ∩ B); dengan h dan P_empty jadinya 0.",
+        "rw [mul_rule], rw [h], rw [P_empty], rfl"
+      ]
+    },
+    "cond.6": {
+      "name": "Pisahkan kasus lalu jumlahkan",
+      "teaches": "Hukum peluang total: pisahkan kasus B dan kasus bukan B lalu jumlahkan",
+      "hints": [
+        "Ketika peluang A sulit diketahui langsung, pisahkan menjadi kasus. Peluang terlambat di hari hujan dan peluang terlambat di hari tidak hujan, masing-masing dikali peluang hari seperti itu, dijumlahkan menjadi peluang terlambat seluruhnya. Kartu pemecah P_split dari dunia kejadian dipakai lagi.",
+        "Pakai mul_rule dua kali sehingga P (A ∩ B) + P (A ∩ Bᶜ); P_split melipatnya menjadi P A.",
+        "rw [mul_rule], rw [mul_rule], rw [P_split], rfl"
+      ]
+    },
+    "cond.7": {
+      "name": "Latihan: Tiga kejadian berurutan",
+      "teaches": "Mengalikan peluang bersyarat berurutan memberi peluang semuanya terjadi",
+      "hints": [
+        "C terjadi, lalu B terjadi, lalu A terjadi: peluang-peluang itu dikalikan berurutan. Ini hitungan yang dipakai saat mengambil kartu satu per satu.",
+        "Pakai mul_rule dan isi kurung terlipat menjadi P (B ∩ C); jadinya Pc A (B ∩ C) * P (B ∩ C) dan kamu bisa memakai mul_rule sekali lagi.",
+        "rw [mul_rule], rw [mul_rule], rfl"
+      ]
+    },
+    "cond.8": {
+      "name": "Bentuk lengkap teorema Bayes",
+      "teaches": "Saat membalik syarat, penyebutnya adalah jumlah per kasus",
+      "hints": [
+        "Inilah bentuk yang benar-benar dipakai dalam soal tes. Yang diketahui hanya \"peluang tes positif jika sakit\" dan \"peluang tes positif jika tidak sakit\"; peluang tes positif, P A, tidak diketahui. Di tempatnya masuk jumlah per kasus. Kelihatannya panjang, tetapi dua kartu buatanmu sudah cukup.",
+        "P_total melipat isi kurung menjadi P A. Yang tersisa, Pc B A * P A = Pc A B * P B, setelah ditulis ulang dengan bayes menjadi bentuk yang sama.",
+        "rw [P_total], rw [bayes], rfl"
+      ]
+    },
+    "cond.9": {
+      "name": "Kejadian yang tidak saling berkaitan",
+      "teaches": "Saling bebas: peluang keduanya terjadi adalah hasil kali kedua peluang. Dengan syarat pun peluangnya tidak berubah",
+      "hints": [
+        "Saat koin dilempar dua kali, hasil pertama tidak berpengaruh pada hasil kedua. Dua kejadian seperti itu disebut saling bebas, dan ditulis P (A ∩ B) = P A * P B. Itulah yang dikatakan hipotesis h. Jika saling bebas, mengetahui B terjadi tidak mengubah peluang A (ditulis dengan kedua ruas dikali P B).",
+        "Dengan mul_rule ruas kiri menjadi P (A ∩ B), persamaan yang sama dengan hipotesis h.",
+        "rw [mul_rule], exact h"
+      ]
+    },
+    "cond.10": {
+      "name": "Saling bebas berlaku dua arah",
+      "teaches": "Jika A bebas dari B, B juga bebas dari A",
+      "hints": [
+        "Saling bebas bukan sifat satu pihak. Ditulis dengan urutan ditukar, artinya sama.",
+        "Dengan inter_comm balik B ∩ A menjadi A ∩ B, dan dengan mul_comm balik P B * P A menjadi P A * P B; jadinya sama dengan h.",
+        "rw [inter_comm], rw [mul_comm], exact h"
+      ]
+    },
+    "cond.11": {
+      "name": "Latihan: Tidak beririsan tetapi saling bebas",
+      "teaches": "\"Tidak terjadi bersamaan\" dan \"saling bebas\" adalah dua hal berbeda",
+      "hints": [
+        "Tidak beririsan dan saling bebas mudah tertukar. Dua kejadian yang tidak bisa terjadi bersamaan justru sangat berkaitan: jika satu terjadi, yang lain tidak. Agar keduanya berlaku, hasil kali kedua peluang harus 0.",
+        "Pakai h2 terbalik untuk mengubah P A * P B menjadi P (A ∩ B), lalu dengan h1 dan P_empty jadinya 0.",
+        "rw [← h2], rw [h1], rw [P_empty], rfl"
+      ]
+    },
+    "cond.12": {
+      "name": "Bebas juga dari komplemennya",
+      "teaches": "Jika A bebas dari B, A juga bebas dari B tidak terjadi",
+      "hints": [
+        "Jika terjadinya B tidak berkaitan dengan A, tidak terjadinya B juga tidak berkaitan dengan A. Tulis ulang kedua ruas dengan kartu P_inter_compl dan P_compl dari dunia kejadian, dan hasilnya sama.",
+        "Dengan P_inter_compl ruas kiri menjadi P A - P (A ∩ B), lalu dengan h menjadi P A - P A * P B. Ruas kanan menjadi P A * (1 - P B) dengan P_compl; buka dengan mul_sub dan mul_one dan bentuknya sama.",
+        "rw [P_inter_compl], rw [h], rw [P_compl], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "cond.13": {
+      "name": "Latihan: Kejadian pasti",
+      "teaches": "Kejadian pasti saling bebas dengan semua kejadian",
+      "hints": [
+        "Ω selalu terjadi, jadi tidak memberi tahu apa-apa tentang kejadian mana pun. Karena itu ia saling bebas dengan semua kejadian.",
+        "Dengan inter_univ ruas kiri menjadi P A; dengan P_univ dan mul_one ruas kanan menjadi P A.",
+        "rw [inter_univ], rw [P_univ], rw [mul_one], rfl"
+      ]
+    },
+    "cond.14": {
+      "name": "Bos: Keduanya tidak terjadi",
+      "teaches": "Jika A dan B saling bebas, kedua komplemennya juga. Pakai kartu buatanmu dua kali pada hipotesis",
+      "hints": [
+        "Jika A dan B saling bebas, \"A tidak terjadi\" dan \"B tidak terjadi\" juga saling bebas. Kalau dipaksa dengan hitungan, jadinya panjang. Lebih baik lihat kartu indep_compl yang baru kamu buat: kartu ini mengganti kejadian kedua dari pasangan saling bebas dengan komplemennya. Bagaimana cara mengganti yang pertama juga?",
+        "Taruh indep_compl di have dan isi h; kamu mendapat h2: P (A ∩ Bᶜ) = P A * P Bᶜ. Tukar urutan di h2 dengan inter_comm dan mul_comm sehingga h2: P (Bᶜ ∩ A) = P Bᶜ * P A, artinya Bᶜ dan A saling bebas. Pakai indep_compl sekali lagi pada itu dan kamu mendapat h3: P (Bᶜ ∩ Aᶜ) = P Bᶜ * P Aᶜ. Tukar urutan di tujuan dengan inter_comm dan mul_comm, dan jadinya sama dengan h3.",
+        "have h2 := indep_compl h, rw [inter_comm] at h2, rw [mul_comm] at h2, have h3 := indep_compl h2, rw [inter_comm], rw [mul_comm], exact h3"
+      ]
+    },
+    "cond.c1": {
+      "name": "Tantangan: Dengan syarat pun tetap peluang",
+      "teaches": "Dengan syarat yang sama, peluang A ditambah peluang bukan A sama dengan 1 (dalam bentuk dikali peluang syaratnya)",
+      "hints": [
+        "Ketika B terjadi, peluang A terjadi ditambah peluang A tidak terjadi seharusnya 1. Dengan syarat pun, peluang tetap peluang. Tanpa pembagian, ditulis dengan kedua ruas dikali P B. Kali ini syarat B yang dipecah menurut A.",
+        "Pakai mul_rule dua kali sehingga P (A ∩ B) + P (Aᶜ ∩ B). Dengan inter_comm A B dan inter_comm Aᶜ B bawa B ke depan di keduanya sehingga P (B ∩ A) + P (B ∩ Aᶜ); P_split melipatnya menjadi P B.",
+        "rw [mul_rule], rw [mul_rule], rw [inter_comm A B], rw [inter_comm Aᶜ B], rw [P_split], rfl"
+      ]
+    },
+    "cond.c2": {
+      "name": "Tantangan: Kejadian yang bebas dari dirinya sendiri",
+      "teaches": "Kejadian yang bebas dari dirinya sendiri hanya berpeluang 0 atau 1",
+      "hints": [
+        "Bisakah suatu kejadian bebas dari dirinya sendiri? Untuk itu perlu P A = P A * P A. Bilangan yang sama dengan kuadratnya hanya 0 dan 1, jadi kejadian seperti itu tidak pernah terjadi atau pasti terjadi. Di gelanggang tidak ada cara yang baik untuk menulis \"0 atau 1\", jadi ditulis P A * (1 - P A) = 0.",
+        "Pakai inter_self pada h sehingga h: P A = P A * P A. Buka tujuan dengan mul_sub dan mul_one menjadi P A - P A * P A; pakai h terbalik untuk mengubah P A * P A menjadi P A, dan sub_self menutupnya.",
+        "rw [inter_self] at h, rw [mul_sub], rw [mul_one], rw [← h], rw [sub_self], rfl"
+      ]
+    },
+    "cond.c3": {
+      "name": "Tantangan: Peluang yang sama di kedua kasus",
+      "teaches": "Jika peluang bersyarat A bernilai sama entah B terjadi atau tidak, nilai itulah peluang A",
+      "hints": [
+        "Jika peluang A adalah bilangan yang sama k baik ketika B terjadi maupun tidak, peluangnya juga k ketika tidak tahu apa-apa tentang B. Tulis ulang P A dengan kartu P_total dan k muncul dua kali. Keluarkan k sebagai faktor.",
+        "Taruh P_total di have dan isi A dan B untuk mengambil h3; pakai h3 terbalik untuk mengubah P A menjadi Pc A B * P B + Pc A Bᶜ * P Bᶜ. Dengan h1 dan h2 ubah peluang bersyarat menjadi k sehingga k * P B + k * P Bᶜ. Pakai mul_add terbalik untuk melipatnya menjadi k * (P B + P Bᶜ), lalu tutup dengan P_compl_add dan mul_one.",
+        "have h3 := P_total A B, rw [← h3], rw [h1], rw [h2], rw [← mul_add], rw [P_compl_add], rw [mul_one], rfl"
+      ]
+    },
+    "expect.1": {
+      "name": "Nilai harapan dari jumlah",
+      "teaches": "Peubah acak dan nilai harapan E. Kartu aturan E_add: nilai harapan dari jumlah adalah jumlah dari nilai harapan",
+      "hints": [
+        "Di dunia ini huruf-huruf gelanggang dibaca sebagai peubah acak. X, Y, Z adalah bilangan yang nilainya bergantung pada hasil, seperti \"mata dadu yang muncul\". Kartu penjumlahan dan perkalian sama dengan yang dipakai di gelanggang. Yang baru adalah E. E X adalah nilai harapan X, yaitu rata-rata jika dicoba berkali-kali. Aturan pertama adalah E_add: nilai harapan dari jumlah adalah jumlah dari nilai harapan. Ini berlaku meskipun kedua peubah acak saling berkaitan.",
+        "X + Y + Z adalah (X + Y) + Z. Pakai E_add dua kali.",
+        "rw [E_add], rw [E_add], rfl"
+      ]
+    },
+    "expect.2": {
+      "name": "Nilai harapan dari 0",
+      "teaches": "Nilai harapan peubah acak yang selalu 0 adalah 0",
+      "hints": [
+        "Rata-rata peubah acak yang selalu 0 adalah 0. Ini tidak ada di aturan, tetapi keluar dari E_add. Ingat kartu eq_zero_of_add_self dari dunia gelanggang.",
+        "Taruh eq_zero_of_add_self di apply dan tujuan menjadi E 0 + E 0 = E 0. Pakai E_add terbalik untuk melipatnya menjadi E (0 + 0), lalu sederhanakan dengan add_zero.",
+        "apply eq_zero_of_add_self, rw [← E_add], rw [add_zero], rfl"
+      ]
+    },
+    "expect.3": {
+      "name": "Nilai harapan dengan tanda dibalik",
+      "teaches": "Nilai harapan peubah acak yang tandanya dibalik adalah nilai harapan yang tandanya dibalik",
+      "hints": [
+        "Untuk menunjukkan sesuatu adalah lawan, cukup tunjukkan bahwa jumlahnya 0 (eq_neg_of_add_eq_zero).",
+        "Taruh eq_neg_of_add_eq_zero di apply dan tujuan menjadi E X + E (-X) = 0. Pakai E_add terbalik untuk melipatnya menjadi E (X + -X), lalu tutup dengan add_neg dan E_zero.",
+        "apply eq_neg_of_add_eq_zero, rw [← E_add], rw [add_neg], rw [E_zero], rfl"
+      ]
+    },
+    "expect.4": {
+      "name": "Nilai harapan dari selisih",
+      "teaches": "Nilai harapan dari selisih adalah selisih dari nilai harapan",
+      "hints": [
+        "Pengurangan dibuka, diolah, lalu ditutup lagi.",
+        "Dengan sub_def kamu mendapat E (X + -Y), lalu pisahkan dengan E_add. Setelah E_neg mengubah E (-Y) menjadi -E Y, pakai sub_def terbalik untuk melipatnya menjadi pengurangan.",
+        "rw [sub_def], rw [E_add], rw [E_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "expect.5": {
+      "name": "Latihan: Dikurangi 1",
+      "teaches": "Kartu aturan E_one: nilai harapan peubah acak yang selalu 1 adalah 1",
+      "hints": [
+        "Aturan kedua adalah E_one: rata-rata peubah acak yang selalu 1 adalah 1. Di pohon kalkulus D 1 = 0 bisa diturunkan, tetapi E 1 = 1 tidak bisa, jadi diterima sebagai aturan.",
+        "Dengan E_sub kamu mendapat E X - E 1; tulis ulang dengan E_one.",
+        "rw [E_sub], rw [E_one], rfl"
+      ]
+    },
+    "expect.6": {
+      "name": "Nilai harapan dari nilai harapan",
+      "teaches": "Kartu aturan E_E_mul: nilai harapan adalah bilangan tetap, jadi bisa keluar dari E. Mengambil nilai harapan sekali lagi tidak mengubah apa pun",
+      "hints": [
+        "Ini aturan ketiga dan terakhir. E X tidak lagi bergantung pada hasil: ia bilangan tetap. Rata-rata dari bilangan tetap dikali sesuatu adalah bilangan itu dikali rata-ratanya. E_E_mul: E (E X * Y) = E X * E Y. Dengan aturan ini ditunjukkan bahwa nilai harapan dari nilai harapan tetap sama. Tetapi di E (E X) tidak ada perkalian. Kamu harus membuatnya.",
+        "Pakai mul_one terbalik untuk mengubah hanya E X yang pertama menjadi E X * 1 (nth_rw 1). Maka ruas kiri menjadi E (E X * 1) dan kamu bisa memakai E_E_mul. Setelah menjadi E X * E 1, tutup dengan E_one dan mul_one.",
+        "nth_rw 1 [← mul_one (E X)], rw [E_E_mul], rw [E_one], rw [mul_one], rfl"
+      ]
+    },
+    "expect.7": {
+      "name": "Latihan: Dikurangi rata-rata",
+      "teaches": "Jika peubah acak dikurangi rata-ratanya, nilai harapannya menjadi 0",
+      "hints": [
+        "Jika X dikurangi rata-ratanya, hasilnya peubah acak dengan rata-rata 0. Ia mengukur seberapa jauh menyimpang dari rata-rata (simpangan), dan akan dipakai nanti untuk variansi.",
+        "Dengan E_sub kamu mendapat E X - E (E X); dengan E_E bagian belakang menjadi E X, dan sub_self menutupnya.",
+        "rw [E_sub], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.8": {
+      "name": "Dikali bilangan tetap",
+      "teaches": "Yang sama dengan nilai harapannya sendiri (konstanta) bisa keluar dari E",
+      "hints": [
+        "Hipotesis E c = c berarti c adalah bilangan tetap yang tidak bergantung pada hasil (konstanta): dirata-rata pun tetap sama. Konstanta bisa keluar dari E. E_E_mul hanya mengeluarkan bentuk \"E dari sesuatu\", jadi c harus ditulis ulang ke bentuk itu.",
+        "Pakai hc terbalik dan semua c menjadi E c; jadinya E (E c * X) = E c * E X. Pakai E_E_mul dan kedua ruas sama.",
+        "rw [← hc], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.9": {
+      "name": "Latihan: Nilai harapan yang dikalikan di belakang",
+      "teaches": "Nilai harapan yang dikalikan di belakang juga bisa keluar",
+      "hints": [
+        "E_E_mul adalah bentuk dengan nilai harapan di depan. Buat juga kartu untuk bentuk dengan nilai harapan di belakang.",
+        "Dengan mul_comm X (E Y) tukar urutannya menjadi E (E Y * X), lalu pakai E_E_mul. Setelah menjadi E Y * E X, tukar lagi dengan mul_comm (E Y) (E X).",
+        "rw [mul_comm X (E Y)], rw [E_E_mul], rw [mul_comm (E Y) (E X)], rfl"
+      ]
+    },
+    "expect.10": {
+      "name": "Variansi",
+      "teaches": "Lambang baru Var (variansi) dan kartu var_def: rata-rata kuadrat dikurangi kuadrat rata-rata. Variansi konstanta adalah 0",
+      "hints": [
+        "Var X adalah variansi X. Ia mengukur seberapa tersebar nilai-nilainya di sekitar rata-rata. Definisinya var_def: Var X = E (X * X) - E X * E X, yaitu rata-rata kuadrat dikurangi kuadrat rata-rata. Konstanta selalu bernilai sama dan tidak tersebar sama sekali, jadi variansinya seharusnya 0.",
+        "Buka dengan var_def sehingga E (c * c) - E c * E c. Pakai hc terbalik untuk mengubah hanya c yang pertama menjadi E c (nth_rw 1); jadinya E (E c * c), dan E_E_mul mengubahnya menjadi E c * E c. Yang dikurangkan sama, jadi sub_self menutupnya.",
+        "rw [var_def], nth_rw 1 [← hc], rw [E_E_mul], rw [sub_self], rfl"
+      ]
+    },
+    "expect.11": {
+      "name": "Cara lain melihat variansi",
+      "teaches": "Variansi adalah nilai harapan dari \"X dikurangi rata-rata\" dikali X",
+      "hints": [
+        "Dalam definisi variansi, nilai dikurangi rata-rata tidak terlihat. Tetapi jika ruas kanan dibuka, hasilnya definisi itu.",
+        "Buka ruas kiri dengan var_def. Ruas kanan dibuka dengan sub_mul menjadi E (X * X - E X * X); pisahkan dengan E_sub, lalu ubah E (E X * X) menjadi E X * E X dengan E_E_mul.",
+        "rw [var_def], rw [sub_mul], rw [E_sub], rw [E_E_mul], rfl"
+      ]
+    },
+    "expect.12": {
+      "name": "Kovariansi",
+      "teaches": "Lambang baru Cov (kovariansi) dan kartu cov_def. Kovariansi dengan dirinya sendiri adalah variansi",
+      "hints": [
+        "Cov X Y adalah kovariansi X dan Y. Ia mengukur seberapa keduanya membesar dan mengecil bersama. Definisinya cov_def: Cov X Y = E (X * Y) - E X * E Y. Mirip dengan definisi variansi: taruh X di tempat Y dan hasilnya variansi.",
+        "Buka kedua ruas dengan cov_def dan var_def, dan bentuknya sama.",
+        "rw [cov_def], rw [var_def], rfl"
+      ]
+    },
+    "expect.13": {
+      "name": "Latihan: Menukar urutan",
+      "teaches": "Kovariansi tidak berubah jika urutannya ditukar",
+      "hints": [
+        "Seberapa X dan Y bergerak bersama sama saja dengan seberapa Y dan X bergerak bersama.",
+        "Pakai cov_def dua kali untuk membuka kedua ruas. Dengan mul_comm X Y dan mul_comm (E X) (E Y) tukar hasil kali di ruas kiri, dan bentuknya sama.",
+        "rw [cov_def], rw [cov_def], rw [mul_comm X Y], rw [mul_comm (E X) (E Y)], rfl"
+      ]
+    },
+    "expect.14": {
+      "name": "Latihan: Jika saling bebas",
+      "teaches": "Jika nilai harapan dari hasil kali adalah hasil kali dari nilai harapan, kovariansinya 0",
+      "hints": [
+        "Jika dua peubah acak saling bebas, nilai harapan dari hasil kali adalah hasil kali dari nilai harapan (hipotesis h). Maka kovariansinya 0: dua hal yang tidak berkaitan tidak bergerak bersama.",
+        "Buka dengan cov_def dan tulis ulang E (X * Y) dengan h; jadinya sesuatu dikurangi dirinya sendiri.",
+        "rw [cov_def], rw [h], rw [sub_self], rfl"
+      ]
+    },
+    "expect.15": {
+      "name": "Latihan: Kovariansi dengan konstanta",
+      "teaches": "Bilangan tetap tidak bergerak bersama peubah acak mana pun",
+      "hints": [
+        "E Y adalah bilangan tetap. Kovariansi dengan sesuatu yang tidak bergerak adalah 0.",
+        "Buka dengan cov_def sehingga E (X * E Y) - E X * E (E Y). E_mul_E mengubah bagian depan menjadi E X * E Y, dan E_E mengubah E (E Y) menjadi E Y.",
+        "rw [cov_def], rw [E_mul_E], rw [E_E], rw [sub_self], rfl"
+      ]
+    },
+    "expect.16": {
+      "name": "Bos: Simpangan dari rata-rata",
+      "teaches": "Makna kovariansi: nilai harapan dari hasil kali simpangan masing-masing terhadap rata-ratanya",
+      "hints": [
+        "Rumus ini menunjukkan mengapa kovariansi mengukur \"seberapa dua besaran bergerak bersama\". Jika Y di atas rata-ratanya ketika X juga di atas rata-ratanya, hasil kalinya positif; jika berlawanan, negatif. Rata-rata hasil kali itulah kovariansi. Buka ruas kanan sampai ke definisi. Jika mulai dari kurung belakang, \"nilai harapan sesuatu dikurangi rata-ratanya adalah 0\" (E_center) menghapus satu bagian utuh.",
+        "Buka kurung belakang dengan mul_sub dan pisahkan dengan E_sub; jadinya E ((X - E X) * Y) - E ((X - E X) * E Y). Dengan E_mul_E keluarkan bagian belakang menjadi E (X - E X) * E Y; E_center mengubahnya menjadi 0, lalu zero_mul dan sub_zero menghapusnya. Yang tersisa, E ((X - E X) * Y), menjadi E (X * Y) - E X * E Y dengan sub_mul, E_sub, dan E_E_mul. Buka ruas kiri dengan cov_def dan bentuknya sama.",
+        "rw [mul_sub], rw [E_sub], rw [E_mul_E], rw [E_center], rw [zero_mul], rw [sub_zero], rw [sub_mul], rw [E_sub], rw [E_E_mul], rw [cov_def], rfl"
+      ]
+    },
+    "expect.c1": {
+      "name": "Tantangan: Makna variansi",
+      "teaches": "Variansi adalah nilai harapan dari kuadrat simpangan terhadap rata-rata",
+      "hints": [
+        "Inilah makna asli variansi: simpangan dari rata-rata dikuadratkan lalu dirata-rata. Kamu bisa membuka semuanya dari awal, tetapi kamu punya kartu dari bos. Variansi adalah kovariansi dengan dirinya sendiri.",
+        "Pakai cov_self terbalik untuk mengubah Var X menjadi Cov X X, lalu buka dengan cov_center; bentuknya sama.",
+        "rw [← cov_self], rw [cov_center], rfl"
+      ]
+    },
+    "expect.c2": {
+      "name": "Tantangan: Jika rata-ratanya 0",
+      "teaches": "Variansi peubah acak dengan rata-rata 0 adalah nilai harapan dari kuadratnya",
+      "hints": [
+        "Jika rata-ratanya 0, tidak ada yang dikurangkan, dan variansinya hanyalah rata-rata kuadrat.",
+        "Buka dengan var_def dan ubah E X menjadi 0 dengan h; jadinya E (X * X) - 0 * 0. Hapus dengan mul_zero dan sub_zero.",
+        "rw [var_def], rw [h], rw [mul_zero], rw [sub_zero], rfl"
+      ]
+    },
+    "expect.c3": {
+      "name": "Tantangan: Peubah acak bernilai 0 atau 1",
+      "teaches": "Variansi peubah acak yang tidak berubah jika dikuadratkan (0 atau 1) adalah p(1 - p)",
+      "hints": [
+        "Ada peubah acak yang bernilai 1 jika suatu kejadian terjadi dan 0 jika tidak. Peubah seperti ini tidak berubah jika dikuadratkan (hipotesis h). Maka nilai harapan E X adalah peluang kejadian p, dan variansinya p(1 - p). Dari sinilah variansi lemparan koin berasal.",
+        "Buka dengan var_def dan ubah X * X menjadi X dengan h; jadinya E X - E X * E X. Buka ruas kanan dengan mul_sub dan mul_one, dan bentuknya sama.",
+        "rw [var_def], rw [h], rw [mul_sub], rw [mul_one], rfl"
+      ]
+    },
+    "expect.c4": {
+      "name": "Tantangan: Variansi kelipatan",
+      "teaches": "Mengalikan peubah acak dengan konstanta mengalikan variansinya dengan kuadrat konstanta itu",
+      "hints": [
+        "Jika nilainya digandakan, sebarannya (variansi) menjadi empat kali. Secara umum, dikali c membuat variansi dikali c * c. Membuka kedua ruas dengan definisi kelihatannya panjang, tetapi kartu mul_mul_self dari dunia gelanggang (a * b * (a * b) = a * a * (b * b)) merapikan urutan perkalian sekaligus. Untuk mengeluarkan konstanta c dari E, c harus ditulis ulang sebagai E c.",
+        "Pakai var_def dua kali untuk membuka kedua ruas. Dengan mul_mul_self ubah c * X * (c * X) menjadi c * c * (X * X), lalu geser dengan mul_assoc menjadi c * (c * (X * X)). Pakai hc terbalik untuk mengubah semua c menjadi E c; sekarang E_E_mul bisa dipakai tiga kali dan ruas kiri menjadi E c * (E c * E (X * X)) - E c * E X * (E c * E X). Buka ruas kanan dengan mul_sub; di kiri, cocokkan bagian depan dengan mul_assoc terbalik dan bagian belakang dengan mul_mul_self.",
+        "rw [var_def], rw [var_def], rw [mul_mul_self], rw [mul_assoc], rw [← hc], rw [E_E_mul], rw [E_E_mul], rw [E_E_mul], rw [mul_sub], rw [← mul_assoc], rw [mul_mul_self], rfl"
+      ]
     }
   },
   "cards": {
@@ -6981,6 +7488,123 @@
     },
     "Rng.D_exp": {
       "about": "Aturan turunan: exp (fungsi eksponen eˣ) adalah turunannya sendiri."
+    },
+    "Rng.P_add": {
+      "about": "Aturan peluang: jika dua kejadian tidak bisa terjadi bersamaan, peluangnya dijumlahkan. Dengan apply pada tujuan P (A ∪ B) = P A + P B, yang tersisa adalah \"apakah keduanya tidak beririsan\"; pada hipotesis A ∩ B = ∅, hipotesis itu berubah menjadi persamaan peluang."
+    },
+    "Rng.inter_compl": {
+      "about": "Aturan kejadian: A dan komplemen A tidak terjadi bersamaan. Kamu juga bisa menaruhnya di have, mengisi kejadiannya, dan mengambilnya sebagai hipotesis."
+    },
+    "Rng.union_compl": {
+      "about": "Aturan kejadian: dari A dan komplemen A, salah satunya pasti terjadi."
+    },
+    "Rng.P_univ": {
+      "about": "Aturan peluang: peluang kejadian pasti Ω adalah 1."
+    },
+    "Rng.P_compl_add": {
+      "about": "Peluang terjadi ditambah peluang tidak terjadi sama dengan 1."
+    },
+    "Rng.P_compl": {
+      "about": "Peluang tidak terjadi adalah 1 dikurangi peluang terjadi."
+    },
+    "Rng.compl_univ": {
+      "about": "Aturan kejadian: komplemen kejadian pasti adalah kejadian mustahil."
+    },
+    "Rng.P_empty": {
+      "about": "Peluang kejadian mustahil adalah 0."
+    },
+    "Rng.sub_zero": {
+      "about": "Mengurangi 0 tidak mengubah apa pun."
+    },
+    "Rng.split": {
+      "about": "Aturan kejadian: A adalah gabungan \"A dan B\" dengan \"A dan bukan B\"."
+    },
+    "Rng.split_disj": {
+      "about": "Aturan kejadian: \"A dan B\" dan \"A dan bukan B\" tidak terjadi bersamaan. Taruh di have, isi dua kejadian, dan pakai sebagai hipotesis."
+    },
+    "Rng.P_split": {
+      "about": "Peluang A terbagi menjadi sisi ketika B terjadi dan sisi ketika B tidak terjadi. Jika dipakai terbalik, P A dipecah menjadi jumlah dua bagian."
+    },
+    "Rng.P_inter_compl": {
+      "about": "Peluang A terjadi dan B tidak adalah peluang A dikurangi peluang keduanya terjadi."
+    },
+    "Rng.union_rest": {
+      "about": "Aturan kejadian: A digabung dengan \"bagian B yang bukan A\" adalah A ∪ B."
+    },
+    "Rng.rest_disj": {
+      "about": "Aturan kejadian: A dan \"bagian B yang bukan A\" tidak terjadi bersamaan. Taruh di have, isi dua kejadian, dan pakai sebagai hipotesis."
+    },
+    "Rng.P_union_rest": {
+      "about": "Memecah peluang gabungan menjadi dua bagian yang tidak beririsan: seluruh A dan bagian B yang bukan A."
+    },
+    "Rng.inter_comm": {
+      "about": "Aturan kejadian: \"A dan B\" dan \"B dan A\" adalah kejadian yang sama."
+    },
+    "Rng.P_union_add_inter": {
+      "about": "Prinsip inklusi-eksklusi: peluang gabungan ditambah peluang irisan sama dengan jumlah kedua peluang, karena bagian yang beririsan dihitung dua kali."
+    },
+    "Rng.mul_rule": {
+      "about": "Aturan peluang bersyarat: peluang A ketika B terjadi (Pc A B) dikali peluang B adalah peluang keduanya terjadi."
+    },
+    "Rng.inter_univ": {
+      "about": "Aturan kejadian: menghubungkan dengan \"dan\" ke kejadian pasti tidak mengubah apa pun."
+    },
+    "Rng.Pc_univ": {
+      "about": "Dengan kejadian pasti sebagai syarat, hasilnya peluang biasa."
+    },
+    "Rng.inter_self": {
+      "about": "Aturan kejadian: \"A dan A\" adalah A."
+    },
+    "Rng.bayes": {
+      "about": "Teorema Bayes: membalik syarat. Peluang A dengan syarat B dikali peluang B sama dengan peluang B dengan syarat A dikali peluang A."
+    },
+    "Rng.P_total": {
+      "about": "Hukum peluang total: pisahkan kasus B dan kasus bukan B lalu jumlahkan, hasilnya peluang A. Jika dipakai terbalik, P A dipecah menjadi kasus."
+    },
+    "Rng.indep_compl": {
+      "about": "Jika A dan B saling bebas, A dan komplemen B juga saling bebas. Dengan apply pada tujuan, yang tersisa adalah \"apakah A dan B saling bebas\". Kamu juga bisa mengisi hipotesis saling bebas ke have dan mengambil persamaannya."
+    },
+    "Rng.E_add": {
+      "about": "Aturan nilai harapan: nilai harapan dari jumlah adalah jumlah dari nilai harapan."
+    },
+    "Rng.E_zero": {
+      "about": "Nilai harapan peubah acak yang selalu 0 adalah 0."
+    },
+    "Rng.E_neg": {
+      "about": "Nilai harapan peubah acak yang tandanya dibalik adalah nilai harapan yang tandanya dibalik."
+    },
+    "Rng.E_sub": {
+      "about": "Nilai harapan dari selisih adalah selisih dari nilai harapan."
+    },
+    "Rng.E_one": {
+      "about": "Aturan nilai harapan: nilai harapan peubah acak yang selalu 1 adalah 1."
+    },
+    "Rng.E_E_mul": {
+      "about": "Aturan nilai harapan: nilai harapan adalah bilangan tetap, jadi bisa keluar dari E."
+    },
+    "Rng.E_E": {
+      "about": "Nilai harapan dari nilai harapan adalah nilai harapan itu sendiri."
+    },
+    "Rng.E_center": {
+      "about": "Nilai harapan peubah acak dikurangi rata-ratanya adalah 0."
+    },
+    "Rng.E_mul_E": {
+      "about": "Nilai harapan yang dikalikan dari kanan juga bisa keluar dari E."
+    },
+    "Rng.var_def": {
+      "about": "Definisi variansi: nilai harapan dari kuadrat dikurangi kuadrat dari nilai harapan. Jika dipakai terbalik, bentuk itu dilipat menjadi Var."
+    },
+    "Rng.cov_def": {
+      "about": "Definisi kovariansi: nilai harapan dari hasil kali dikurangi hasil kali dari nilai harapan. Jika dipakai terbalik, bentuk itu dilipat menjadi Cov."
+    },
+    "Rng.cov_self": {
+      "about": "Kovariansi dengan dirinya sendiri adalah variansi."
+    },
+    "Rng.cov_comm": {
+      "about": "Kovariansi tidak berubah jika urutannya ditukar."
+    },
+    "Rng.cov_center": {
+      "about": "Kovariansi adalah nilai harapan dari hasil kali simpangan masing-masing terhadap rata-ratanya."
     }
   }
 }
