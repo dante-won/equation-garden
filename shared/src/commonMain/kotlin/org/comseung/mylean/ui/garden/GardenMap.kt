@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -209,21 +210,26 @@ fun GardenMap(
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 // 한 줄에 셋까지 세운다. 나무가 넷이면 둘씩 두 줄이고, 그보다 많으면 셋씩 끊는다.
                 // 카드의 높이는 그 줄의 가장 긴 카드에 맞춘다. 이름이 세 줄인 카드("Natural Numbers tree")가 있어도 나무들이 같은 높이에 선다.
-                for (row in trees.chunked(treesPerRow(trees.size))) {
+                // 마지막 줄이 덜 차면(일곱 그루의 셋째 줄은 한 그루) 빈 자리를 양옆에 두어 카드가 다른 줄과 같은 폭으로 선다.
+                val perRow = treesPerRow(trees.size)
+                for (row in trees.chunked(perRow)) {
+                    val empty = (perRow - row.size) / 2f
                     Row(
                         modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
                         horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
                     ) {
+                        if (empty > 0f) Spacer(Modifier.weight(empty))
                         for (tree in row) {
                             TreeCard(
                                 tree = tree,
                                 here = tree.id == current,
-                                narrow = row.size >= 3,
+                                narrow = perRow >= 3,
                                 sky = sky,
                                 onClick = { onPick(tree.id) },
                                 modifier = Modifier.weight(1f).widthIn(max = 220.dp).fillMaxHeight(),
                             )
                         }
+                        if (empty > 0f) Spacer(Modifier.weight(empty))
                     }
                 }
                 for (board in boards) BoardCard(board, fresh = board.id in fresh, onClick = { onPickBoard(board.id) })
