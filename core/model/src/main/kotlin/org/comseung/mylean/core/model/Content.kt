@@ -380,7 +380,9 @@ enum class CardOp(val id: String, val label: String) {
     /** 화살표와 ≠: `succ` 에 대한 사실들(`succ_inj`, `zero_ne_succ`). */
     LOGIC("logic", "succ"),
     LE("le", "le"),
-    DVD("dvd", "dvd");
+    DVD("dvd", "dvd"),
+    /** 극한(`Lim f a L`)이 든 카드. 실수 나무의 것이다. */
+    LIM("lim", "lim");
 
     companion object {
         fun of(id: String): CardOp? = entries.firstOrNull { it.id == id }
@@ -390,6 +392,7 @@ enum class CardOp(val id: String, val label: String) {
          * `worlds.json` 을 거치지 않는 카드(가짜 인벤토리)에 쓴다.
          */
         fun ofStatement(statement: String): CardOp = when {
+            "Lim " in statement -> LIM
             '∣' in statement -> DVD
             '≤' in statement -> LE
             '^' in statement -> POW
@@ -428,6 +431,10 @@ data class CardExample(
     @OptIn(ExperimentalSerializationApi::class)
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val hyp2: String = "",
+    /** 가정을 셋 받는 수(`have h4 := lim_add h h2 h3`)의 예에서 셋째 가정 `h3` 의 식. 그 밖에는 빈 문자열. */
+    @OptIn(ExperimentalSerializationApi::class)
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val hyp3: String = "",
 ) {
     val isEmpty: Boolean get() = before.isEmpty()
 }

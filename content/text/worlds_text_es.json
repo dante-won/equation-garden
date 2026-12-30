@@ -148,6 +148,12 @@
     },
     "abs": {
       "name": "Valor absoluto"
+    },
+    "limit": {
+      "name": "Límites"
+    },
+    "limlaw": {
+      "name": "Leyes de los límites"
     }
   },
   "stages": {
@@ -7512,6 +7518,258 @@
         "Saca le_abs_self a y neg_le_abs a, y cambia abs a en 0 en las dos con h, lo que da a ≤ 0 y -a ≤ 0. Mete la segunda con a en add_le_add_right y reduce con neg_add y zero_add para obtener 0 ≤ a. Mete las dos en le_antisymm para obtener a = 0.",
         "have h2 := le_abs_self a, have h3 := neg_le_abs a, rw [h] at h2, rw [h] at h3, have h4 := add_le_add_right h3 a, rw [neg_add] at h4, rw [zero_add] at h4, have h5 := le_antisymm h2 h4, exact h5"
       ]
+    },
+    "limit.1": {
+      "name": "El límite",
+      "teaches": "La palabra nueva Lim f a L y la carta de definición lim_def: f x se acerca a L cuando x se acerca a a. Abre la definición y prueba con un número positivo",
+      "hints": [
+        "Un mundo nuevo. f es una función que toma un número y devuelve un número. Lim f a L dice que f x se acerca a L cuando x se acerca a a; L se llama el límite de f en a. El significado exacto está en la carta de definición lim_def: sea cual sea el e positivo que recibas, existe un d positivo tal que f x está a menos de e de L siempre que x esté a menos de d de a. Abre la definición y pon 1 en el lugar de e.",
+        "Abre hf con lim_def. Pon zero_lt_one en have para obtener 0 < 1, luego pon hf en apply y úsalo sobre esa hipótesis: se convierte en el enunciado con e igual a 1. Entrégala tal cual.",
+        "rw [lim_def] at hf, have h := zero_lt_one, apply hf at h, exact h"
+      ]
+    },
+    "limit.2": {
+      "name": "El límite de una función constante",
+      "teaches": "Cómo demostrar un límite: tomar e, dar d, tomar x y medir la distancia. Una función que siempre vale c tiene límite c",
+      "hints": [
+        "Si f siempre devuelve c, su límite es c en todas partes. Un límite se demuestra siempre por el mismo camino. Abre la definición, toma e y 0 < e con intro, da d con use y separa con constructor. En esta función la distancia de f x a c es siempre 0, así que sirve cualquier d positivo.",
+        "Abre el objetivo con lim_def y usa intro dos veces. Da 1 con use, separa con constructor y cierra 0 < 1 con zero_lt_one. Usa intro tres veces para tomar x y las hipótesis, y reescribe f x como c con hf: queda abs (c - c) < e. sub_self y abs_zero lo convierten en 0 < e, que es h.",
+        "rw [lim_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, intro, rw [hf], rw [sub_self], rw [abs_zero], exact h"
+      ]
+    },
+    "limit.3": {
+      "name": "Práctica: la función que devuelve su entrada",
+      "teaches": "Si f x = x, el límite en a es a. Da el propio e como d",
+      "hints": [
+        "Esta función devuelve el número que toma. Cuando x se acerca a a, también f x. La distancia de f x a a es la distancia de x a a, así que da el propio e como d.",
+        "Abre con lim_def, usa intro dos veces y da e con use. Separa con constructor y cierra 0 < e con h. Usa intro tres veces y reescribe f x como x con hf: la última hipótesis que tomaste es el objetivo.",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, rw [hf], exact h3"
+      ]
+    },
+    "limit.4": {
+      "name": "La diferencia tras sumar el mismo número",
+      "teaches": "a + c - (b + c) = a - b. Sumar el mismo número a los dos no cambia su diferencia",
+      "hints": [
+        "Sumar el mismo número a dos números no cambia su diferencia. Necesitarás esta carta en la etapa siguiente. Abre las restas en sumas y opuestos para que c se encuentre con -c.",
+        "Abre la resta con sub_def y separa -(b + c) en -b + -c con neg_add_distrib. Cámbialo a -c + -b con add_comm y reagrupa hacia delante con add_assoc al revés: a + c + -c + -b. Quita c con add_neg_cancel_right y vuelve a a - b con sub_def al revés.",
+        "rw [sub_def], rw [neg_add_distrib], rw [add_comm (-b) (-c)], rw [← add_assoc], rw [add_neg_cancel_right], rw [← sub_def], rfl"
+      ]
+    },
+    "limit.5": {
+      "name": "Práctica: una función desplazada",
+      "teaches": "Si f x = x + c, el límite en a es a + c. La carta de la etapa anterior acorta la distancia",
+      "hints": [
+        "Esta función suma c al número que toma. Cuando x se acerca a a, f x se acerca a a + c. La diferencia entre f x y a + c se convierte en x - a con la carta de la etapa anterior.",
+        "Abre con lim_def, usa intro dos veces y da e con use. Separa con constructor y cierra la primera parte con h. Usa intro tres veces, reescribe con hf y luego con add_sub_add_right: la última hipótesis que tomaste es el objetivo.",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, rw [hf], rw [add_sub_add_right], exact h3"
+      ]
+    },
+    "limit.6": {
+      "name": "Acotada por la distancia",
+      "teaches": "Si la distancia de f x a L es como mucho la distancia de x a a, el límite es L. Pon x en la hipótesis hf",
+      "hints": [
+        "La distancia de f x a L nunca supera la distancia de x a a. Así que cuando x se acerca a a, f x tiene que acercarse a L. Otra vez d es e. hf es un enunciado sobre todo x; ponlo en have y dale x para obtener el enunciado sobre este x.",
+        "lim_def, dos intro, use e, constructor, exact h y tres intro son como antes. Pon hf en have y dale x: obtienes abs (f x - L) ≤ abs (x - a). Da eso y h3 a lt_of_le_of_lt y sale el objetivo.",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, have h4 := hf x, have h5 := lt_of_le_of_lt h4 h3, exact h5"
+      ]
+    },
+    "limit.7": {
+      "name": "Funciones que coinciden fuera de a",
+      "teaches": "Cómo usar un límite dado: aplicarlo a e, sacar d con obtain, separar con cases. Dos funciones que coinciden fuera de a tienen el mismo límite en a",
+      "hints": [
+        "Esta vez el límite es una hipótesis. g es igual a f en todas partes salvo en a. Por eso la definición tiene x ≠ a: un límite no mira el valor en a mismo. Un límite dado se usa así: aplica hf al 0 < e que tomaste y se convierte en el enunciado de que existe tal d; saca el número con obtain y separa el «y» con cases.",
+        "Abre las dos definiciones y usa intro dos veces. Pon hf en apply y úsalo sobre h, saca c y hc con obtain h, y separa con cases hc. Da c con use, luego constructor y exact hc. Tras tres intro, pon hg en have con h2 para obtener g x = f x y reescribe el objetivo. Pon h en have con h2 y h3 y sale el objetivo.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := hg h2, rw [h4], have h5 := h h2 h3, exact h5"
+      ]
+    },
+    "limit.8": {
+      "name": "Práctica: la diferencia de dos opuestos",
+      "teaches": "-a - -b = -(a - b)",
+      "hints": [
+        "La diferencia de dos opuestos es el opuesto de la diferencia. Necesitarás esta carta en la etapa siguiente. Abre las restas hasta que los dos lados se vean iguales.",
+        "Usa sub_def dos veces para abrir las restas de ambos lados. Separa -(a + -b) a la derecha con neg_add_distrib y los dos lados coinciden.",
+        "rw [sub_def], rw [sub_def], rw [neg_add_distrib], rfl"
+      ]
+    },
+    "limit.9": {
+      "name": "El límite del opuesto de una función",
+      "teaches": "Si el límite de f es L, el límite de -f es -L. Pasa el e que recibes directamente a f",
+      "hints": [
+        "Si g devuelve el opuesto de lo que devuelve f, el límite también es el opuesto, porque la distancia de -f x a -L es la distancia de f x a L. Pasa el e que tomaste a hf para obtener d, y da ese d.",
+        "Como hace dos etapas: abre las definiciones, dos intro, aplica hf a h, obtain h, cases hc, use c, constructor, exact hc, tres intro. Reescribe g x con hg, y luego neg_sub_neg y abs_neg convierten el objetivo en abs (f x - L) < e. Pon h en have con h2 y h3 y eso sale.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, rw [hg], rw [neg_sub_neg], rw [abs_neg], have h4 := h h2 h3, exact h4"
+      ]
+    },
+    "limit.10": {
+      "name": "Los números cercanos tienen tamaños parecidos",
+      "teaches": "Si abs (a - b) < e entonces abs a < abs b + e. Pon a - b y b en la desigualdad triangular",
+      "hints": [
+        "Si a está a menos de e de b, el valor absoluto de a es menor que el de b más e. a es (a - b) + b. Pon estos dos en la desigualdad triangular.",
+        "Pon abs_add en have con a - b y b, y acorta el lado izquierdo a abs a con sub_add_cancel. Pon add_lt_add_right en have con h y abs b: abs (a - b) + abs b < e + abs b. Une los dos con lt_of_le_of_lt, usa add_comm en el objetivo para ajustar su forma y entrégalo.",
+        "have h2 := abs_add (a - b) b, rw [sub_add_cancel] at h2, have h3 := add_lt_add_right h (abs b), have h4 := lt_of_le_of_lt h2 h3, rw [add_comm], exact h4"
+      ]
+    },
+    "limit.11": {
+      "name": "Una función con límite queda acotada cerca del punto",
+      "teaches": "Una función con límite es menor que abs L + 1 en tamaño cerca de a. Elige 1 como e",
+      "hints": [
+        "Si el límite de f es L, cerca de a los valores f x se quedan cerca de L y no pueden crecer sin límite. Esta vez eliges tú e. Elige 1 y termina con la carta de la etapa anterior.",
+        "Abre hf, obtén zero_lt_one y aplícale hf: un enunciado de que existe tal d. obtain h, cases hc, use c, constructor, exact hc, tres intro. Pon h en have con h2 y h3 para obtener abs (f x - L) < 1, y aplícale abs_lt_add_of_sub: ese es el objetivo.",
+        "rw [lim_def] at hf, have h := zero_lt_one, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := h h2 h3, apply abs_lt_add_of_sub at h4, exact h4"
+      ]
+    },
+    "limit.12": {
+      "name": "Jefe: un múltiplo positivo de una función",
+      "teaches": "Si el límite de f es L, el límite de k * f es k * L (k positivo). Pasa e * k⁻¹ a f",
+      "hints": [
+        "g devuelve k veces lo que devuelve f, con k positivo. La distancia de k * f x a k * L es k veces la distancia de f x a L. Así que pasar e a f no basta: pasa e dividido entre k, es decir, e * k⁻¹. Primero hay que demostrar que es positivo.",
+        "Abre las definiciones y usa intro dos veces. Da hk a inv_pos, luego h y eso a mul_pos: 0 < e * k⁻¹. Aplícale hf, luego obtain, cases, use c, constructor, exact hc, tres intro. Reescribe con hg, reagrupa como k * (f x - L) con mul_sub al revés y separa con abs_mul. Consigue abs k = k con le_of_lt y abs_of_nonneg y reescribe. Da las dos hipótesis a h3, y da eso junto con hk a mul_lt_mul_left: k * abs (f x - L) < k * (e * k⁻¹). mul_comm e, mul_assoc al revés, mul_inv_of_pos y one_mul acortan el lado derecho a e.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := inv_pos hk, have h3 := mul_pos h h2, apply hf at h3, obtain h3, cases hc, use c, constructor, exact hc, intro, intro, intro, rw [hg], rw [← mul_sub], rw [abs_mul], have h6 := le_of_lt hk, apply abs_of_nonneg at h6, rw [h6], have h7 := h3 h4 h5, have h8 := mul_lt_mul_left hk h7, rw [mul_comm e k⁻¹] at h8, rw [← mul_assoc] at h8, have h9 := mul_inv_of_pos hk, rw [h9] at h8, rw [one_mul] at h8, exact h8"
+      ]
+    },
+    "limit.c1": {
+      "name": "Desafío: un límite con cartas",
+      "teaches": "Encadena las cartas de límite. No hace falta abrir la definición",
+      "hints": [
+        "f devuelve el número que toma y g le pone un signo menos. El límite de g en a es -a. Esta vez no necesitas abrir la definición: bastan dos cartas de límite que ya ganaste.",
+        "Pon lim_id en have con hf y a: obtienes Lim f a a. Pon lim_neg en have con esa hipótesis y hg y sale el objetivo.",
+        "have h := lim_id hf a, have h2 := lim_neg h hg, exact h2"
+      ]
+    },
+    "limit.c2": {
+      "name": "Desafío: una función invertida y desplazada",
+      "teaches": "Si f x = c - x, el límite en a es c - a. Invierte las diferencias para ajustar la distancia",
+      "hints": [
+        "Esta función resta de c el número que toma. Cuando x se acerca a a, f x se acerca a c - a. Demuestra que el valor absoluto de c - x - (c - a) es el de x - a. Invierte las dos diferencias en opuestos y usa dos cartas de este mundo.",
+        "use e, los tres intro y la reescritura con hf son como en las etapas anteriores. Usa neg_sub al revés para cambiar c - x por -(x - c) y c - a por -(a - c). neg_sub_neg y abs_neg quitan el signo exterior y dejan abs (x - c - (a - c)). Abre las dos diferencias con sub_def y usa add_sub_add_right: abs (x - a).",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, rw [hf], rw [← neg_sub x c], rw [← neg_sub a c], rw [neg_sub_neg], rw [abs_neg], rw [sub_def x c], rw [sub_def a c], rw [add_sub_add_right], exact h3"
+      ]
+    },
+    "limlaw.1": {
+      "name": "La diferencia de dos sumas",
+      "teaches": "a + b - (c + d) = a - c + (b - d). Una diferencia de sumas se convierte en una suma de diferencias",
+      "hints": [
+        "Para el límite de una suma, la diferencia entre f x + g x y L + M tiene que separarse en la diferencia del lado de f y la del lado de g. Haz primero la carta que lo consigue. Abre todas las restas e intercambia los dos términos del medio.",
+        "Usa sub_def tres veces y separa -(c + d) con neg_add_distrib. Usa add_assoc dos veces para llevar los dos lados a la forma a + (…), y luego add_assoc al revés para agrupar b con -c en un lado y -c con b en el otro. add_comm cambia b + -c por -c + b y los dos lados coinciden.",
+        "rw [sub_def], rw [sub_def], rw [sub_def], rw [neg_add_distrib], rw [add_assoc], rw [add_assoc], rw [← add_assoc b (-c) (-d)], rw [← add_assoc (-c) b (-d)], rw [add_comm b (-c)], rfl"
+      ]
+    },
+    "limlaw.2": {
+      "name": "Sumar con la desigualdad triangular",
+      "teaches": "Si abs a < c y abs b < d entonces abs (a + b) < c + d",
+      "hints": [
+        "Si los valores absolutos de dos números son menores que c y d, el valor absoluto de su suma es menor que c + d. Une la desigualdad triangular con la suma de dos desigualdades.",
+        "Pon abs_add en have con a y b. Da h1 y h2 a add_lt_add: abs a + abs b < c + d. Une los dos con lt_of_le_of_lt y sale el objetivo.",
+        "have h3 := abs_add a b, have h4 := add_lt_add h1 h2, have h5 := lt_of_le_of_lt h3 h4, exact h5"
+      ]
+    },
+    "limlaw.3": {
+      "name": "Práctica: dos mitades",
+      "teaches": "Si los dos son menores que la mitad de e, la suma es menor que e",
+      "hints": [
+        "Este es el truco para sumar dos límites. Parte el e que recibes en mitades y pasa una a cada función: cada diferencia es menor que la mitad de e, y la suma es menor que e. Usa la carta de la etapa anterior y la carta que suma dos mitades.",
+        "Pon abs_add_lt en have con h1 y h2: abs (a + b) < e * half + e * half. Acorta el lado derecho a e con half_add_half y entrégalo.",
+        "have h3 := abs_add_lt h1 h2, rw [half_add_half] at h3, exact h3"
+      ]
+    },
+    "limlaw.4": {
+      "name": "El límite de una suma",
+      "teaches": "Si el límite de f es L y el de g es M, el límite de f + g es L + M. Pasa la mitad de e a cada una y ajusta los dos d con exists_lt_both",
+      "hints": [
+        "El primer gran teorema de este mundo. Si s devuelve f x + g x, su límite es L + M. Pasa la mitad del e que recibes a f y a g, y obtienes dos d. x tiene que estar dentro de los dos, así que usa la carta exists_lt_both del mundo «Números positivos» para obtener un número positivo que no supere a ninguno, y da ese. Es largo, pero ya has hecho cada uno de los pasos.",
+        "Abre las tres definiciones y usa intro dos veces. Aplica mul_half_pos a h: 0 < e * half. Pon hf en have con h, y aplica hg a h. Dos obtain y dos cases dan c, d y cuatro hipótesis. Da hc y hd a exists_lt_both, y luego obtain y cases dan p. use p, constructor, exact hp, tres intro. Aplica h3 a h5 y separa con cases: x está a menos de c y a menos de d. Reescribe con hs y separa con add_sub_add_comm. Da las hipótesis a h y h2 para obtener las dos diferencias, y dalas a abs_add_lt_of_halves: sale el objetivo.",
+        "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hg, intro, intro, apply mul_half_pos at h, have h2 := hf h, apply hg at h, obtain h2, obtain h, cases hc, cases hd, have h3 := exists_lt_both hc hd, obtain h3, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h3 at h5, cases h5, rw [hs], rw [add_sub_add_comm], have h7 := h h4 h5, have h8 := h2 h4 h6, have h9 := abs_add_lt_of_halves h7 h8, exact h9"
+      ]
+    },
+    "limlaw.5": {
+      "name": "Práctica: restar cero",
+      "teaches": "a - 0 = a",
+      "hints": [
+        "Para trabajar con una función cuyo límite es 0 hay que acortar f x - 0 a f x. Haz esa carta.",
+        "sub_def da a + -0. neg_zero cambia -0 por 0 y add_zero lo quita.",
+        "rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
+      ]
+    },
+    "limlaw.6": {
+      "name": "Multiplicar números no negativos",
+      "teaches": "Si 0 ≤ a < b y 0 ≤ c < d entonces a * c < b * d. Pon a * d en medio",
+      "hints": [
+        "El jefe del mundo «Números positivos» multiplicaba desigualdades entre números positivos. Un valor absoluto puede ser 0, así que hace falta una carta para números que valen 0 o más. Pon a * d en medio: a * c ≤ a * d y a * d < b * d.",
+        "Consigue c ≤ d con le_of_lt y dalo con ha a mul_le_mul_left: a * c ≤ a * d. Da hc y h2 a lt_of_le_of_lt para obtener 0 < d, y dalo con h1 a mul_lt_mul_right: a * d < b * d. Une los dos con lt_of_le_of_lt.",
+        "have h3 := le_of_lt h2, have h4 := mul_le_mul_left ha h3, have h5 := lt_of_le_of_lt hc h2, have h6 := mul_lt_mul_right h5 h1, have h7 := lt_of_le_of_lt h4 h6, exact h7"
+      ]
+    },
+    "limlaw.7": {
+      "name": "Una función que tiende a 0 por una acotada",
+      "teaches": "Si el límite de f es 0 y g es menor que M en tamaño, el límite de f * g es 0. Pasa e * M⁻¹ a f",
+      "hints": [
+        "f x se acerca a 0 y el tamaño de g x es siempre menor que M. Entonces el producto también se acerca a 0. El tamaño del producto es abs (f x) * abs (g x), y el segundo factor es menor que M, así que pasa a f el valor e dividido entre M.",
+        "Abre las definiciones y usa intro dos veces. Consigue 0 < e * M⁻¹ con inv_pos y mul_pos, aplícale hf, luego obtain, cases, use c, constructor, exact hc, tres intro. Da las dos hipótesis a h3 y acorta con sub_zero_right: abs (f x) < e * M⁻¹. Convierte el objetivo en abs (f x) * abs (g x) < e con sub_zero_right, hs y abs_mul. Da x a hg, obtén los dos abs_nonneg y da los cuatro a mul_lt_mul_of_nonneg. mul_assoc, mul_comm M⁻¹, mul_inv_of_pos y mul_one convierten el lado derecho en e.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := inv_pos hM, have h3 := mul_pos h h2, apply hf at h3, obtain h3, cases hc, use c, constructor, exact hc, intro, intro, intro, have h6 := h3 h4 h5, rw [sub_zero_right] at h6, rw [sub_zero_right], rw [hs], rw [abs_mul], have h7 := hg x, have h8 := abs_nonneg (f x), have h9 := abs_nonneg (g x), have h10 := mul_lt_mul_of_nonneg h8 h6 h9 h7, rw [mul_assoc] at h10, rw [mul_comm M⁻¹ M] at h10, have h11 := mul_inv_of_pos hM, rw [h11] at h10, rw [mul_one] at h10, exact h10"
+      ]
+    },
+    "limlaw.8": {
+      "name": "Práctica: menor o igual también se invierte",
+      "teaches": "Si a ≤ b entonces -b ≤ -a",
+      "hints": [
+        "Viste en el mundo «Comparación» que un signo menos invierte el menor que. También invierte el menor o igual. Abre el ≤ y separa en dos casos.",
+        "Abre h con le_def y separa con cases. Cuando a < b, aplica neg_lt_neg a h y luego le_of_lt: ese es el objetivo. Cuando a = b, reescribe el objetivo con h: -b ≤ -b, cerrado con le_refl.",
+        "rw [le_def] at h, cases h, apply neg_lt_neg at h, apply le_of_lt at h, exact h, rw [h], apply le_refl"
+      ]
+    },
+    "limlaw.9": {
+      "name": "Arbitrariamente cerca significa igual",
+      "teaches": "Si la distancia entre dos números es menor que todo número positivo, son iguales. Si la distancia es positiva, pon la propia distancia como e para obtener una contradicción",
+      "hints": [
+        "Si la distancia entre a y b es menor que todo número positivo, esa distancia es 0 y los números son iguales. La distancia abs (a - b) vale 0 o más. Si es mayor que 0, pon la propia distancia como e. Si es igual a 0, demuestra que a - b es como mucho 0 y como mínimo 0.",
+        "Pon eq_of_sub_eq_zero en apply para convertir el objetivo en a - b = 0. Obtén abs_nonneg (a - b), ábrelo con le_def y separa con cases. Cuando 0 < abs (a - b), aplícale h: abs (a - b) < abs (a - b), terminado con lt_irrefl y contradiction. Cuando 0 = abs (a - b), aplica le_antisymm para separar en dos. Para el primero, reescribe el 0 con h2 y es le_abs_self. Para el segundo, obtén neg_le_abs (a - b), reescribe al revés con h2 para tener -(a - b) ≤ 0, aplica neg_le_neg y ordena con neg_zero y neg_neg.",
+        "apply eq_of_sub_eq_zero, have h2 := abs_nonneg (a - b), rw [le_def] at h2, cases h2, apply h at h2, apply lt_irrefl at h2, contradiction, apply le_antisymm, rw [h2], apply le_abs_self, have h3 := neg_le_abs (a - b), rw [← h2] at h3, apply neg_le_neg at h3, rw [neg_zero] at h3, rw [neg_neg] at h3, exact h3"
+      ]
+    },
+    "limlaw.10": {
+      "name": "Cerca de los dos desde un punto",
+      "teaches": "Si c está a menos de la mitad de e de a y de b, entonces a y b están a menos de e entre sí",
+      "hints": [
+        "Si un número c está cerca de a y cerca de b, entonces a y b están cerca entre sí. a - b es (a - c) + (c - b). Invierte la diferencia de h1 para tener a - c y usa la carta de las dos mitades.",
+        "Usa neg_sub al revés en h1 y luego abs_neg: abs (a - c) < e * half. Da h1 y h2 a abs_add_lt_of_halves, acorta a - c + (c - b) a a - b con sub_add_sub y entrégalo.",
+        "rw [← neg_sub] at h1, rw [abs_neg] at h1, have h3 := abs_add_lt_of_halves h1 h2, rw [sub_add_sub] at h3, exact h3"
+      ]
+    },
+    "limlaw.11": {
+      "name": "Otro punto cercano",
+      "teaches": "A menos de d de a hay un número distinto de a. Da d * half + a",
+      "hints": [
+        "La definición de límite solo mira los x distintos de a. ¿De verdad hay un x así cerca de a? Sí: a más la mitad de d. Demuestra que es distinto de a y que está a menos de d de a.",
+        "Da d * half + a con use, obtén 0 < d * half dando h a mul_half_pos, y separa con constructor. Para la primera parte, da h2 y a a add_lt_add_right y acorta con zero_add: a < d * half + a, y ne_of_gt lo convierte en el enunciado de que son distintos. Para la segunda, add_sub_cancel da abs (d * half) < d, y le_of_lt con abs_of_nonneg quita el abs. Da h2 y d * half a add_lt_add_left y ordena con add_zero y half_add_half: d * half < d.",
+        "use (d * half) + a, have h2 := mul_half_pos h, constructor, have h3 := add_lt_add_right h2 a, rw [zero_add] at h3, apply ne_of_gt at h3, exact h3, rw [add_sub_cancel], have h3 := le_of_lt h2, apply abs_of_nonneg at h3, rw [h3], have h4 := add_lt_add_left h2 (d * half), rw [add_zero] at h4, rw [half_add_half] at h4, exact h4"
+      ]
+    },
+    "limlaw.12": {
+      "name": "Jefe: el límite es único",
+      "teaches": "Una función tiene un solo límite en un punto. Toma un punto cercano a los dos límites y haz que la distancia entre los límites sea menor que e",
+      "hints": [
+        "Si el límite de f en a es L y también es M, entonces L = M. Es hora de reunir las cartas. Demuestra que la distancia entre L y M es menor que todo e positivo. Pasa la mitad de e a los dos límites para obtener dos d, y toma un punto distinto de a que esté dentro de los dos. En ese punto el valor de f está a menos de la mitad de e de L y de M.",
+        "Pon eq_of_abs_sub_lt en apply, abre las dos definiciones y usa intro dos veces. Aplica mul_half_pos a h, da h a h1, y aplica h2 a h. Dos obtain, dos cases. Da hc y hd a exists_lt_both, y luego obtain y cases dan p. Da hp y a a exists_near, y luego obtain y cases dan q. Aplica h5 a h6 y separa con cases. Da las hipótesis a h3 y h4 para obtener las dos distancias, y dalas a abs_sub_lt: sale el objetivo.",
+        "apply eq_of_abs_sub_lt, rw [lim_def] at h1, rw [lim_def] at h2, intro, intro, apply mul_half_pos at h, have h3 := h1 h, apply h2 at h, obtain h3, obtain h, cases hc, cases hd, have h5 := exists_lt_both hc hd, obtain h5, cases hp, have h6 := exists_near hp a, obtain h6, cases hq, apply h5 at h6, cases h6, have h8 := h3 hq h6, have h9 := h4 hq h7, have h10 := abs_sub_lt h8 h9, exact h10"
+      ]
+    },
+    "limlaw.c1": {
+      "name": "Desafío: el límite de una diferencia con cartas",
+      "teaches": "Encadena dos cartas de límite para obtener el límite de f - g",
+      "hints": [
+        "u pone un signo menos a lo que devuelve g, y s suma f y u. Así que s es f menos g. No hace falta abrir la definición: encadena la carta del opuesto de una función y la carta de la suma.",
+        "Pon lim_neg en have con hg y hu: obtienes Lim u a (-M). Pon lim_add en have con hf, esa hipótesis y hs y sale el objetivo.",
+        "have h := lim_neg hg hu, have h2 := lim_add hf h hs, exact h2"
+      ]
+    },
+    "limlaw.c2": {
+      "name": "Desafío: el teorema del sándwich",
+      "teaches": "Si f ≤ g ≤ s y los límites de f y de s son ambos L, el límite de g también es L",
+      "hints": [
+        "Si g está atrapada entre f y s, y las dos van al mismo límite L, entonces g también va a L. Es una etapa muy larga. Pasa el e que recibes tal cual a f y a s, obtén dos d y ajústalos con exists_lt_both. Luego separa el objetivo con abs_lt_of en g x - L < e y -(g x - L) < e. s sujeta a g por arriba y f por abajo.",
+        "Abre las tres definiciones y usa intro dos veces. Da h a hf y aplica hs a h. Dos obtain, dos cases, exists_lt_both, obtain, cases, use p, constructor, exact hp, tres intro. Aplica h5 a h6, separa con cases, y da las hipótesis a h3 y h4 para obtener las dos distancias. Aplica abs_lt_of. Para la parte de arriba, da x a h2, suma -L con add_le_add_right y usa sub_def al revés dos veces: g x - L ≤ s x - L. Une con le_abs_self (s x - L), le_trans y lt_of_le_of_lt. Para la parte de abajo, da x a h1, consigue f x - L ≤ g x - L del mismo modo, aplica neg_le_neg, y une con neg_le_abs (f x - L) para cerrar.",
+        "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hs, intro, intro, have h3 := hf h, apply hs at h, obtain h3, obtain h, cases hc, cases hd, have h5 := exists_lt_both hc hd, obtain h5, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h5 at h6, cases h6, have h8 := h3 h h6, have h9 := h4 h h7, apply abs_lt_of, have h10 := h2 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, have h12 := le_abs_self (s x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h9, exact h14, have h10 := h1 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, apply neg_le_neg at h11, have h12 := neg_le_abs (f x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h8, exact h14"
+      ]
     }
   },
   "cards": {
@@ -8793,6 +9051,78 @@
     },
     "Rng.eq_zero_of_abs_eq_zero": {
       "about": "Un número cuyo valor absoluto es 0 es 0. Métele la hipótesis abs a = 0 y sale a = 0."
+    },
+    "Rng.lim_def": {
+      "about": "Definición: Lim f a L dice que f x se acerca a L cuando x se acerca a a. Para todo e positivo existe un d positivo tal que f x está a menos de e de L siempre que x no sea a y esté a menos de d de a. Ábrela con rw."
+    },
+    "Rng.lim_const": {
+      "about": "Una función que siempre devuelve c tiene límite c en todas partes. Aplicada al objetivo, deja por demostrar f x = c para todo x."
+    },
+    "Rng.lim_id": {
+      "about": "La función que devuelve su entrada tiene límite a en a. Aplicada al objetivo, deja por demostrar f x = x para todo x."
+    },
+    "Rng.add_sub_add_right": {
+      "about": "Sumar el mismo número a los dos no cambia la diferencia. Acorta a + c - (b + c) a a - b."
+    },
+    "Rng.lim_of_le": {
+      "about": "Si la distancia de f x a L es como mucho la distancia de x a a, el límite de f en a es L. Aplicada al objetivo, deja esa desigualdad por demostrar."
+    },
+    "Rng.lim_congr": {
+      "about": "Dos funciones que coinciden fuera de a tienen el mismo límite en a. Un límite no mira el valor en a mismo. Da a have el límite y la igualdad."
+    },
+    "Rng.neg_sub_neg": {
+      "about": "La diferencia de dos opuestos es el opuesto de la diferencia. Cambia -a - -b por -(a - b)."
+    },
+    "Rng.lim_neg": {
+      "about": "Si el límite de f es L, el límite de -f es -L. Da a have el límite y g x = -f x."
+    },
+    "Rng.abs_lt_add_of_sub": {
+      "about": "Si a está a menos de e de b, el valor absoluto de a es menor que abs b + e. Los números cercanos tienen tamaños parecidos."
+    },
+    "Rng.lim_bound": {
+      "about": "Una función con límite es menor que abs L + 1 en tamaño cerca del punto. Dale el límite y obtienes una hipótesis de que existe tal d."
+    },
+    "Rng.lim_smul": {
+      "about": "Si el límite de f es L, el límite de k por f, con k positivo, es k * L. Da a have 0 < k, el límite y g x = k * f x."
+    },
+    "Rng.add_sub_add_comm": {
+      "about": "Separa una diferencia de sumas en una suma de diferencias. Cambia a + b - (c + d) por a - c + (b - d)."
+    },
+    "Rng.abs_add_lt": {
+      "about": "Si abs a < c y abs b < d entonces abs (a + b) < c + d. La desigualdad triangular unida a la suma de dos desigualdades."
+    },
+    "Rng.abs_add_lt_of_halves": {
+      "about": "Si los dos son menores que la mitad de e, la suma es menor que e. El truco de repartir e en mitades al sumar dos límites."
+    },
+    "Rng.lim_add": {
+      "about": "Límite de una suma: si el límite de f es L y el de g es M, el límite de f + g es L + M. Da a have los dos límites y s x = f x + g x."
+    },
+    "Rng.sub_zero_right": {
+      "about": "Restar 0 no cambia nada. Acorta a - 0 a a."
+    },
+    "Rng.mul_lt_mul_of_nonneg": {
+      "about": "Multiplica dos desigualdades estrictas entre números que valen 0 o más. Si 0 ≤ a < b y 0 ≤ c < d entonces a * c < b * d."
+    },
+    "Rng.lim_zero_mul": {
+      "about": "Una función que tiende a 0 por una función menor que M en tamaño tiende a 0. Da a have el límite, s x = f x * g x, 0 < M y abs (g x) < M."
+    },
+    "Rng.neg_le_neg": {
+      "about": "Un signo menos también invierte el menor o igual. Si a ≤ b entonces -b ≤ -a."
+    },
+    "Rng.eq_of_abs_sub_lt": {
+      "about": "Si la distancia entre dos números es menor que todo número positivo, son iguales. Aplicada al objetivo a = b, deja por demostrar que la distancia es menor que todo e."
+    },
+    "Rng.abs_sub_lt": {
+      "about": "Si c está a menos de la mitad de e de a y de b, entonces a y b están a menos de e entre sí. Toma dos hipótesis, así que úsala con have."
+    },
+    "Rng.exists_near": {
+      "about": "A menos de d de a hay un número distinto de a. Da a have 0 < d y a para obtener una hipótesis de que existe tal x, y sácalo con obtain."
+    },
+    "Rng.lim_unique": {
+      "about": "El límite es único. Dale dos límites de una función en un punto y obtienes la igualdad entre ellos."
+    },
+    "Rng.lim_squeeze": {
+      "about": "Teorema del sándwich: si f ≤ g ≤ s y los límites de f y de s son ambos L, el límite de g también es L. Da a have los dos límites y las dos desigualdades."
     }
   }
 }

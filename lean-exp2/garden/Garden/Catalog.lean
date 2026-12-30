@@ -209,6 +209,8 @@ structure CardPage where
   hyp : String := ""
   /-- A second hypothesis, called `h2`, for the cards that take two (`have h3 := le_trans h h2`). -/
   hyp2 : String := ""
+  /-- A third hypothesis, called `h3`, for the cards that take three (`have h4 := lim_add h h2 h3`). -/
+  hyp3 : String := ""
   /-- How `hyp` is shown on the page, when it has to be written for the reader of the
   server in another way (the server reads no `∃`: `Exists fun q => …`). -/
   hypShown : String := ""
@@ -945,7 +947,34 @@ def cardPages : List (String × CardPage) := [
   ("Rng.abs_add", { about := "삼각부등식: 더한 것의 절댓값은 절댓값을 더한 것보다 크지 않습니다. have에 올리고 수 둘을 넣습니다.", before := "c = d", tactic := "have h := abs_add a b", after := "c = d", hypAfter := "abs (a + b) ≤ abs a + abs b" }),
   ("Rng.abs_abs", { about := "절댓값을 두 번 씌워도 그대로입니다.", before := "abs (abs a) = c", tactic := "rw [abs_abs]", after := "abs a = c" }),
   ("Rng.abs_sub_comm", { about := "두 수 사이의 거리는 어느 쪽에서 재도 같습니다.", before := "abs (a - b) = c", tactic := "rw [abs_sub_comm]", after := "abs (b - a) = c" }),
-  ("Rng.eq_zero_of_abs_eq_zero", { about := "절댓값이 0인 수는 0입니다. 가정 abs a = 0을 넣으면 a = 0이 나옵니다.", hyp := "abs a = 0", before := "a = 0", tactic := "apply eq_zero_of_abs_eq_zero at h", after := "a = 0", hypAfter := "a = 0" })]
+  ("Rng.eq_zero_of_abs_eq_zero", { about := "절댓값이 0인 수는 0입니다. 가정 abs a = 0을 넣으면 a = 0이 나옵니다.", hyp := "abs a = 0", before := "a = 0", tactic := "apply eq_zero_of_abs_eq_zero at h", after := "a = 0", hypAfter := "a = 0" }),
+  -- 극한 묶음
+  ("Rng.lim_def", { about := "정의: Lim f a L은 x가 a에 가까워질 때 f x가 L에 가까워진다는 말입니다. 어떤 양수 e를 받아도, a가 아닌 x가 a에서 d 안쪽이면 f x가 L에서 e 안쪽이 되는 양수 d가 있다는 뜻입니다. rw로 풀어 씁니다.", before := "Lim f a L", tactic := "rw [lim_def]", after := "∀ (e : R), 0 < e → ∃ d, 0 < d ∧ ∀ (x : R), x ≠ a → abs (x - a) < d → abs (f x - L) < e", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.lim_const", { about := "늘 c를 내놓는 함수의 극한은 어디에서든 c입니다. 목표에 대면 모든 x에서 f x = c임을 보이는 일이 남습니다.", before := "Lim f a c", tactic := "apply lim_const", after := "∀ (x : R), f x = c", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.lim_id", { about := "받은 수를 그대로 내놓는 함수의 a에서의 극한은 a입니다. 목표에 대면 모든 x에서 f x = x임을 보이는 일이 남습니다.", before := "Lim f a a", tactic := "apply lim_id", after := "∀ (x : R), f x = x", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.add_sub_add_right", { about := "뒤에 같은 수를 더한 둘의 차는 그대로입니다. a + c - (b + c)를 a - b로 줄입니다.", before := "a + c - (b + c) = d", tactic := "rw [add_sub_add_right]", after := "a - b = d", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.lim_of_le", { about := "f x와 L의 거리가 x와 a의 거리 이하이면 f의 a에서의 극한은 L입니다. 목표에 대면 그 부등식을 보이는 일이 남습니다.", before := "Lim f a L", tactic := "apply lim_of_le", after := "∀ (x : R), abs (f x - L) ≤ abs (x - a)", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.lim_congr", { about := "a가 아닌 곳에서 같은 두 함수는 a에서의 극한이 같습니다. 극한은 a 바로 그 자리의 값을 보지 않습니다. have에 극한과 등식을 넣습니다.", hyp := "Lim f a L", hyp2 := "(∀ x, x ≠ a → g x = f x)", before := "c = d", tactic := "have h3 := lim_congr h h2", after := "c = d", hypAfter := "Lim g a L", hypAfterName := "h3", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.neg_sub_neg", { about := "반대수 둘의 차는 차의 반대수입니다. -a - -b를 -(a - b)로 바꿉니다.", before := "-a - -b = c", tactic := "rw [neg_sub_neg]", after := "-(a - b) = c", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.lim_neg", { about := "f의 극한이 L이면 -f의 극한은 -L입니다. have에 극한과 g x = -f x를 넣습니다.", hyp := "Lim f a L", hyp2 := "(∀ x, g x = -f x)", before := "c = d", tactic := "have h3 := lim_neg h h2", after := "c = d", hypAfter := "Lim g a (-L)", hypAfterName := "h3", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.abs_lt_add_of_sub", { about := "a가 b에서 e 안쪽이면 a의 절댓값은 abs b + e보다 작습니다. 가까운 수끼리는 크기도 비슷합니다.", hyp := "abs (a - b) < e", before := "abs a < abs b + e", tactic := "apply abs_lt_add_of_sub at h", after := "abs a < abs b + e", hypAfter := "abs a < abs b + e", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.lim_bound", { about := "극한이 있는 함수는 그 점 근처에서 크기가 abs L + 1보다 작습니다. 극한을 넣으면 그런 d가 있다는 가정이 나옵니다.", hyp := "Lim f a L", before := "c = d", tactic := "apply lim_bound at h", after := "c = d", hypAfter := "∃ d, 0 < d ∧ ∀ (x : R), x ≠ a → abs (x - a) < d → abs (f x) < abs L + 1", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.lim_smul", { about := "f의 극한이 L이면 양수 k를 곱한 함수의 극한은 k * L입니다. have에 0 < k, 극한, g x = k * f x를 넣습니다.", hyp := "0 < k", hyp2 := "Lim f a L", hyp3 := "(∀ x, g x = k * f x)", before := "c = d", tactic := "have h4 := lim_smul h h2 h3", after := "c = d", hypAfter := "Lim g a (k * L)", hypAfterName := "h4", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.add_sub_add_comm", { about := "합끼리의 차를 차끼리의 합으로 나눕니다. a + b - (c + d)를 a - c + (b - d)로 바꿉니다.", before := "a + b - (c + d) = e", tactic := "rw [add_sub_add_comm]", after := "a - c + (b - d) = e", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.abs_add_lt", { about := "abs a < c이고 abs b < d이면 abs (a + b) < c + d입니다. 삼각부등식과 부등식끼리 더하기를 이은 카드입니다.", hyp := "abs a < c", hyp2 := "abs b < d", before := "abs (a + b) < c + d", tactic := "have h3 := abs_add_lt h h2", after := "abs (a + b) < c + d", hypAfter := "abs (a + b) < c + d", hypAfterName := "h3", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.abs_add_lt_of_halves", { about := "둘 다 e의 반보다 작으면 합은 e보다 작습니다. 극한 둘을 더할 때 e를 반씩 나눠 쓰는 요령입니다.", hyp := "abs a < e * half", hyp2 := "abs b < e * half", before := "abs (a + b) < e", tactic := "have h3 := abs_add_lt_of_halves h h2", after := "abs (a + b) < e", hypAfter := "abs (a + b) < e", hypAfterName := "h3", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.lim_add", { about := "합의 극한: f의 극한이 L이고 g의 극한이 M이면 f + g의 극한은 L + M입니다. have에 극한 둘과 s x = f x + g x를 넣습니다.", hyp := "Lim f a L", hyp2 := "Lim g a M", hyp3 := "(∀ x, s x = f x + g x)", before := "c = d", tactic := "have h4 := lim_add h h2 h3", after := "c = d", hypAfter := "Lim s a (L + M)", hypAfterName := "h4", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.sub_zero_right", { about := "0을 빼도 그대로입니다. a - 0을 a로 줄입니다.", before := "a - 0 = b", tactic := "rw [sub_zero_right]", after := "a = b", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.mul_lt_mul_of_nonneg", { about := "0 이상인 수 사이의 작다 둘을 변끼리 곱합니다. 0 ≤ a < b이고 0 ≤ c < d이면 a * c < b * d입니다.", before := "a * c < b * d", tactic := "apply mul_lt_mul_of_nonneg", after := "0 ≤ a / a < b / 0 ≤ c / c < d", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.lim_zero_mul", { about := "0으로 가는 함수에 크기가 M보다 작은 함수를 곱하면 0으로 갑니다. have에 극한, s x = f x * g x, 0 < M, abs (g x) < M을 넣습니다.", hyp := "Lim f a 0", hyp2 := "(∀ x, s x = f x * g x)", hyp3 := "0 < M", before := "c = d", tactic := "have h4 := lim_zero_mul h h2 h3", after := "c = d", hypAfter := "(∀ (x : R), abs (g x) < M) → Lim s a 0", hypAfterName := "h4", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.neg_le_neg", { about := "반대수를 붙이면 작거나 같다도 뒤집힙니다. a ≤ b이면 -b ≤ -a입니다.", hyp := "a ≤ b", before := "-b ≤ -a", tactic := "apply neg_le_neg at h", after := "-b ≤ -a", hypAfter := "-b ≤ -a", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.eq_of_abs_sub_lt", { about := "두 수의 거리가 모든 양수보다 작으면 두 수는 같습니다. 목표 a = b에 대면 그 거리가 모든 e보다 작음을 보이는 일이 남습니다.", before := "a = b", tactic := "apply eq_of_abs_sub_lt", after := "∀ (e : R), 0 < e → abs (a - b) < e", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.abs_sub_lt", { about := "c가 a에서도 b에서도 e의 반 안쪽이면 a와 b는 e 안쪽입니다. 가정 둘을 받는 카드라서 have로 씁니다.", hyp := "abs (c - a) < e * half", hyp2 := "abs (c - b) < e * half", before := "abs (a - b) < e", tactic := "have h3 := abs_sub_lt h h2", after := "abs (a - b) < e", hypAfter := "abs (a - b) < e", hypAfterName := "h3", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.exists_near", { about := "a에서 d 안쪽에 a가 아닌 수가 있습니다. have에 0 < d와 a를 넣으면 그런 x가 있다는 가정이 생기고, obtain으로 꺼냅니다.", hyp := "0 < d", before := "b = c", tactic := "have h2 := exists_near h a", after := "b = c", hypAfter := "∃ x, x ≠ a ∧ abs (x - a) < d", hypAfterName := "h2", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.lim_unique", { about := "극한은 하나뿐입니다. 한 함수의 한 점에서의 극한 둘을 넣으면 둘이 같다는 등식이 나옵니다.", hyp := "Lim f a L", hyp2 := "Lim f a M", before := "L = M", tactic := "have h3 := lim_unique h h2", after := "L = M", hypAfter := "L = M", hypAfterName := "h3", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] }),
+  ("Rng.lim_squeeze", { about := "샌드위치 정리: f ≤ g ≤ s이고 f와 s의 극한이 모두 L이면 g의 극한도 L입니다. have에 극한 둘과 부등식 둘을 넣습니다.", hyp := "Lim f a L", hyp2 := "Lim s a L", hyp3 := "(∀ x, f x ≤ g x)", before := "c = d", tactic := "have h4 := lim_squeeze h h2 h3", after := "c = d", hypAfter := "(∀ (x : R), g x ≤ s x) → Lim g a L", hypAfterName := "h4", binders := "(f g s : R → R) (a b c d e k L M : R)", vars := ["f", "g", "s", "a", "b", "c", "d", "e", "k", "L", "M"] })
+  -- 극한 묶음 끝
+]
 
 private def page? (id : String) : Option CardPage :=
   (cardPages.find? (·.1 == id)).map (·.2)
@@ -953,11 +982,14 @@ private def page? (id : String) : Option CardPage :=
 /-- A hypothesis of a page as the screen shows it: a numeral that had to be written with its
 type (`(2 : MyNat) ∣ 1`, where no letter says which numbers these are) loses the annotation. -/
 private def shownHyp (hyp : String) : String :=
-  ["0", "1", "2", "3", "4", "5"].foldl (fun s n => ((s.replace s!"({n} : MyNat)" n).replace s!"({n} : G)" n).replace s!"({n} : R)" n) hyp
+  let s := ["0", "1", "2", "3", "4", "5"].foldl (fun s n => ((s.replace s!"({n} : MyNat)" n).replace s!"({n} : G)" n).replace s!"({n} : R)" n) hyp
+  -- A "for all" hypothesis is written in parentheses so that it reads as one premise; the page shows it without.
+  if s.startsWith "(∀" && s.endsWith ")" then ((s.drop 1).dropEnd 1).toString else s
 
 /-- The page fields of a card in `worlds.json`. `before` is the goal as Lean prints it. -/
 private def pageFields (p : CardPage) (before : String) : List (String × Json) :=
-  let second : List (String × Json) := if p.hyp2.isEmpty then [] else [("hyp2", Json.str (shownHyp p.hyp2))]
+  let second : List (String × Json) := (if p.hyp2.isEmpty then [] else [("hyp2", Json.str (shownHyp p.hyp2))]) ++
+    (if p.hyp3.isEmpty then [] else [("hyp3", Json.str (shownHyp p.hyp3))])
   let shownExample : List (String × Json) :=
     [("hyp", Json.str (if p.hypShown.isEmpty then shownHyp p.hyp else p.hypShown))] ++ second ++
     [("before", Json.str before), ("tactic", Json.str p.tactic), ("after", Json.str p.after)]
@@ -971,14 +1003,15 @@ def checkPage (env : Environment) (cfg : Server.Config) (id : String) (p : CardP
     IO (Except String String) := do
   -- The hypothesis is written as a premise, so that its numerals are read together with
   -- the rest (a binder `(h : 0 = 1)` on its own would be about Lean's `Nat`).
-  let hyp := (if p.hyp.isEmpty then "" else s!"{p.hyp} → ") ++ (if p.hyp2.isEmpty then "" else s!"{p.hyp2} → ")
+  let hyp := (if p.hyp.isEmpty then "" else s!"{p.hyp} → ") ++ (if p.hyp2.isEmpty then "" else s!"{p.hyp2} → ") ++
+    (if p.hyp3.isEmpty then "" else s!"{p.hyp3} → ")
   -- The page of a card is read in the world the card comes from: its namespace is open
   -- and the letters are its numbers.
   let rules := ({} : Rules).withWorldOfCard (parseName id)
   let ns := rules.ns
   let text := if p.binders.isEmpty then s!"∀ ({" ".intercalate p.vars} : {rules.carrier}), {hyp}{p.before}"
     else s!"∀ {p.binders}, {hyp}{p.before}"
-  let st ← match ← openState cfg env (.shown text (p.vars.length + (if p.hyp.isEmpty then 0 else 1) + (if p.hyp2.isEmpty then 0 else 1))) rules with
+  let st ← match ← openState cfg env (.shown text (p.vars.length + (if p.hyp.isEmpty then 0 else 1) + (if p.hyp2.isEmpty then 0 else 1) + (if p.hyp3.isEmpty then 0 else 1))) rules with
     | .ok st => pure st
     | .error f => return .error s!"card page `{id}`: `{text}` does not open: {f.message}"
   let hypShown (gs : List MVarId) : MetaM String := do

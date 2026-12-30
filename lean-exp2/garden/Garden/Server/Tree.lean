@@ -94,6 +94,10 @@ partial def exprTree (e : Expr) (path : Array Nat := #[]) : MetaM Json := do
       -- `x ∈ A` is `Membership.mem A x`: the element is written first.
       let shown := if c == ``Membership.mem && explicit.size == 2 then #[explicit[1]!, explicit[0]!] else explicit
       opNode (opName c) shown
+    -- A function that is a letter of the board (`f : R → R` in the real tree): `f x` is read like `abs x`.
+    | .fvar id =>
+      let name ← id.getUserName
+      opNode (toString name) args
     | _ => return mk [("op", Json.str str), ("args", Json.arr #[])]
 
 /-- How the number asked for is written in `witness`: the blank the app draws, so

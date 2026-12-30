@@ -87,6 +87,11 @@ object Tips {
         Concept("positive", world = "posit", example = CardExample(hyp = "a < b", before = "0 < b - a", tactic = "apply sub_pos at h", after = "0 < b - a", hypAfter = "0 < b - a")),
         Concept("half", stages = setOf("posit.14")),
         Concept("absolute", world = "abs", example = CardExample(hyp = "0 ≤ a", before = "abs a = a", tactic = "apply abs_of_nonneg at h", after = "abs a = a", hypAfter = "abs a = a")),
+        // 극한: 정의 하나(lim_def)로만 안다. 보이는 길과 쓰는 길을 처음 가는 판에서 따로 알려 준다.
+        Concept("limit", world = "limit"),
+        Concept("limprove", stages = setOf("limit.2")),
+        Concept("limuse", stages = setOf("limit.7")),
+        Concept("limlaw", world = "limlaw"),
     )
 
     /**

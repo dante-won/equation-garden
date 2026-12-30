@@ -148,6 +148,12 @@
     },
     "abs": {
       "name": "Betrag"
+    },
+    "limit": {
+      "name": "Grenzwerte"
+    },
+    "limlaw": {
+      "name": "Grenzwertsätze"
     }
   },
   "stages": {
@@ -7512,6 +7518,258 @@
         "Hole le_abs_self a und neg_le_abs a heraus und mach abs a in beiden mit h zu 0, dann hast du a ≤ 0 und -a ≤ 0. Lege die zweite mit a in add_le_add_right und vereinfache mit neg_add und zero_add zu 0 ≤ a. Lege beide in le_antisymm, dann bekommst du a = 0.",
         "have h2 := le_abs_self a, have h3 := neg_le_abs a, rw [h] at h2, rw [h] at h3, have h4 := add_le_add_right h3 a, rw [neg_add] at h4, rw [zero_add] at h4, have h5 := le_antisymm h2 h4, exact h5"
       ]
+    },
+    "limit.1": {
+      "name": "Der Grenzwert",
+      "teaches": "Das neue Wort Lim f a L und die Definitionskarte lim_def: f x kommt L nahe, wenn x nahe an a kommt. Öffne die Definition und setze eine positive Zahl ein",
+      "hints": [
+        "Eine neue Welt. f ist eine Funktion, die eine Zahl nimmt und eine Zahl zurückgibt. Lim f a L sagt, dass f x nahe an L kommt, wenn x nahe an a kommt; L heißt der Grenzwert von f bei a. Die genaue Bedeutung steht auf der Definitionskarte lim_def: Zu jedem positiven e gibt es ein positives d, sodass f x weniger als e von L entfernt ist, sobald x weniger als d von a entfernt ist. Öffne die Definition und setze 1 an die Stelle von e.",
+        "Öffne hf mit lim_def. Lege zero_lt_one auf have, um 0 < 1 zu bekommen, lege dann hf auf apply und wende es auf diese Annahme an: Sie wird zur Aussage mit e gleich 1. Gib sie so ab.",
+        "rw [lim_def] at hf, have h := zero_lt_one, apply hf at h, exact h"
+      ]
+    },
+    "limit.2": {
+      "name": "Der Grenzwert einer konstanten Funktion",
+      "teaches": "Wie man einen Grenzwert zeigt: e annehmen, d angeben, x annehmen und den Abstand messen. Eine Funktion, die immer c ist, hat den Grenzwert c",
+      "hints": [
+        "Gibt f immer c zurück, ist ihr Grenzwert überall c. Ein Grenzwert wird immer auf demselben Weg gezeigt. Öffne die Definition, nimm mit intro e und 0 < e an, gib d mit use an und teile mit constructor. Bei dieser Funktion ist der Abstand von f x zu c immer 0, also passt jedes positive d.",
+        "Öffne das Ziel mit lim_def und benutze zweimal intro. Gib mit use 1 an, teile mit constructor und schließe 0 < 1 mit zero_lt_one. Nimm mit dreimal intro x und die Annahmen an und schreibe f x mit hf zu c um: Es bleibt abs (c - c) < e. sub_self und abs_zero machen daraus 0 < e, und das ist h.",
+        "rw [lim_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, intro, rw [hf], rw [sub_self], rw [abs_zero], exact h"
+      ]
+    },
+    "limit.3": {
+      "name": "Übung: die Funktion, die ihre Eingabe zurückgibt",
+      "teaches": "Ist f x = x, so ist der Grenzwert bei a gleich a. Gib e selbst als d an",
+      "hints": [
+        "Diese Funktion gibt die Zahl zurück, die sie bekommt. Kommt x nahe an a, dann auch f x. Der Abstand von f x zu a ist der Abstand von x zu a, also gib e selbst als d an.",
+        "Öffne mit lim_def, benutze zweimal intro und gib mit use e an. Teile mit constructor und schließe 0 < e mit h. Benutze dreimal intro und schreibe f x mit hf zu x um: Die zuletzt angenommene Annahme ist das Ziel.",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, rw [hf], exact h3"
+      ]
+    },
+    "limit.4": {
+      "name": "Die Differenz nach Addieren derselben Zahl",
+      "teaches": "a + c - (b + c) = a - b. Addiert man zu beiden dieselbe Zahl, bleibt die Differenz gleich",
+      "hints": [
+        "Addiert man zu zwei Zahlen dieselbe Zahl, ändert sich ihre Differenz nicht. Diese Karte brauchst du in der nächsten Stufe. Öffne die Subtraktionen zu Additionen und Gegenzahlen, damit c auf -c trifft.",
+        "Öffne die Subtraktion mit sub_def und teile -(b + c) mit neg_add_distrib in -b + -c. Mach daraus mit add_comm -c + -b und klammere mit add_assoc rückwärts nach vorn um: a + c + -c + -b. Entferne c mit add_neg_cancel_right und geh mit sub_def rückwärts zurück zu a - b.",
+        "rw [sub_def], rw [neg_add_distrib], rw [add_comm (-b) (-c)], rw [← add_assoc], rw [add_neg_cancel_right], rw [← sub_def], rfl"
+      ]
+    },
+    "limit.5": {
+      "name": "Übung: eine verschobene Funktion",
+      "teaches": "Ist f x = x + c, so ist der Grenzwert bei a gleich a + c. Die Karte der letzten Stufe verkürzt den Abstand",
+      "hints": [
+        "Diese Funktion addiert c zu der Zahl, die sie bekommt. Kommt x nahe an a, kommt f x nahe an a + c. Die Differenz von f x und a + c wird mit der Karte der letzten Stufe zu x - a.",
+        "Öffne mit lim_def, benutze zweimal intro und gib mit use e an. Teile mit constructor und schließe den ersten Teil mit h. Benutze dreimal intro, schreibe mit hf um und dann mit add_sub_add_right: Die zuletzt angenommene Annahme ist das Ziel.",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, rw [hf], rw [add_sub_add_right], exact h3"
+      ]
+    },
+    "limit.6": {
+      "name": "Durch den Abstand beschränkt",
+      "teaches": "Ist der Abstand von f x zu L höchstens der Abstand von x zu a, so ist der Grenzwert L. Setze x in die Annahme hf ein",
+      "hints": [
+        "Der Abstand von f x zu L ist nie größer als der Abstand von x zu a. Kommt x also nahe an a, muss f x nahe an L kommen. Wieder ist d gleich e. hf ist eine Aussage über jedes x; lege sie auf have und gib ihr x, um die Aussage über dieses x zu bekommen.",
+        "lim_def, zweimal intro, use e, constructor, exact h und dreimal intro sind wie zuvor. Lege hf auf have und gib ihm x: Du bekommst abs (f x - L) ≤ abs (x - a). Gib das und h3 an lt_of_le_of_lt, und das Ziel kommt heraus.",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, have h4 := hf x, have h5 := lt_of_le_of_lt h4 h3, exact h5"
+      ]
+    },
+    "limit.7": {
+      "name": "Funktionen, die außerhalb von a übereinstimmen",
+      "teaches": "Wie man einen gegebenen Grenzwert benutzt: auf e anwenden, d mit obtain herausholen, mit cases teilen. Zwei Funktionen, die außerhalb von a übereinstimmen, haben bei a denselben Grenzwert",
+      "hints": [
+        "Diesmal ist der Grenzwert eine Annahme. g stimmt überall außer bei a mit f überein. Deshalb steht x ≠ a in der Definition: Ein Grenzwert sieht den Wert an der Stelle a selbst nicht an. Einen gegebenen Grenzwert benutzt man so: Wende hf auf das angenommene 0 < e an, und es wird zur Aussage, dass es ein solches d gibt; hol die Zahl mit obtain heraus und teile das „und“ mit cases.",
+        "Öffne beide Definitionen und benutze zweimal intro. Lege hf auf apply und wende es auf h an, hol mit obtain h c und hc heraus und teile mit cases hc. Gib mit use c an, dann constructor und exact hc. Lege nach dreimal intro hg mit h2 auf have, um g x = f x zu bekommen, und schreibe das Ziel um. Lege h mit h2 und h3 auf have, und das Ziel kommt heraus.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := hg h2, rw [h4], have h5 := h h2 h3, exact h5"
+      ]
+    },
+    "limit.8": {
+      "name": "Übung: die Differenz zweier Gegenzahlen",
+      "teaches": "-a - -b = -(a - b)",
+      "hints": [
+        "Die Differenz zweier Gegenzahlen ist die Gegenzahl der Differenz. Diese Karte brauchst du in der nächsten Stufe. Öffne die Subtraktionen, bis beide Seiten gleich aussehen.",
+        "Benutze sub_def zweimal, um die Subtraktionen auf beiden Seiten zu öffnen. Teile -(a + -b) rechts mit neg_add_distrib, und beide Seiten stimmen überein.",
+        "rw [sub_def], rw [sub_def], rw [neg_add_distrib], rfl"
+      ]
+    },
+    "limit.9": {
+      "name": "Der Grenzwert der negativen Funktion",
+      "teaches": "Ist der Grenzwert von f gleich L, so ist der Grenzwert von -f gleich -L. Gib das gegebene e direkt an f weiter",
+      "hints": [
+        "Gibt g die Gegenzahl dessen zurück, was f zurückgibt, wird auch der Grenzwert zur Gegenzahl, denn der Abstand von -f x zu -L ist der Abstand von f x zu L. Gib das angenommene e an hf weiter, um d zu bekommen, und gib dieses d an.",
+        "Wie vor zwei Stufen: Definitionen öffnen, zweimal intro, hf auf h anwenden, obtain h, cases hc, use c, constructor, exact hc, dreimal intro. Schreibe g x mit hg um, dann machen neg_sub_neg und abs_neg das Ziel zu abs (f x - L) < e. Lege h mit h2 und h3 auf have, und das kommt heraus.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, rw [hg], rw [neg_sub_neg], rw [abs_neg], have h4 := h h2 h3, exact h4"
+      ]
+    },
+    "limit.10": {
+      "name": "Nahe Zahlen sind ähnlich groß",
+      "teaches": "Ist abs (a - b) < e, so ist abs a < abs b + e. Setze a - b und b in die Dreiecksungleichung ein",
+      "hints": [
+        "Ist a weniger als e von b entfernt, ist der Betrag von a kleiner als der Betrag von b plus e. a ist (a - b) + b. Setze diese beiden in die Dreiecksungleichung ein.",
+        "Lege abs_add mit a - b und b auf have und verkürze die linke Seite mit sub_add_cancel zu abs a. Lege add_lt_add_right mit h und abs b auf have: abs (a - b) + abs b < e + abs b. Verbinde beide mit lt_of_le_of_lt, benutze add_comm auf dem Ziel, damit die Form passt, und gib es ab.",
+        "have h2 := abs_add (a - b) b, rw [sub_add_cancel] at h2, have h3 := add_lt_add_right h (abs b), have h4 := lt_of_le_of_lt h2 h3, rw [add_comm], exact h4"
+      ]
+    },
+    "limit.11": {
+      "name": "Eine Funktion mit Grenzwert bleibt in der Nähe beschränkt",
+      "teaches": "Eine Funktion mit Grenzwert ist nahe a dem Betrag nach kleiner als abs L + 1. Wähle 1 für e",
+      "hints": [
+        "Ist der Grenzwert von f gleich L, bleiben die Werte f x nahe a in der Nähe von L und können nicht unbegrenzt wachsen. Diesmal wählst du e. Wähle 1 und schließe mit der Karte der letzten Stufe ab.",
+        "Öffne hf, hol zero_lt_one und wende hf darauf an: eine Aussage, dass es ein solches d gibt. obtain h, cases hc, use c, constructor, exact hc, dreimal intro. Lege h mit h2 und h3 auf have, um abs (f x - L) < 1 zu bekommen, und wende abs_lt_add_of_sub darauf an: Das ist das Ziel.",
+        "rw [lim_def] at hf, have h := zero_lt_one, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := h h2 h3, apply abs_lt_add_of_sub at h4, exact h4"
+      ]
+    },
+    "limit.12": {
+      "name": "Boss: ein positives Vielfaches einer Funktion",
+      "teaches": "Ist der Grenzwert von f gleich L, so ist der Grenzwert von k * f gleich k * L (k positiv). Gib e * k⁻¹ an f weiter",
+      "hints": [
+        "g gibt das k-Fache dessen zurück, was f zurückgibt, mit positivem k. Der Abstand von k * f x zu k * L ist das k-Fache des Abstands von f x zu L. e an f weiterzugeben reicht also nicht: Gib e geteilt durch k weiter, also e * k⁻¹. Zuerst musst du zeigen, dass das positiv ist.",
+        "Öffne die Definitionen und benutze zweimal intro. Gib hk an inv_pos, dann h und das an mul_pos: 0 < e * k⁻¹. Wende hf darauf an, dann obtain, cases, use c, constructor, exact hc, dreimal intro. Schreibe mit hg um, klammere mit mul_sub rückwärts zu k * (f x - L) und teile mit abs_mul. Mach mit le_of_lt und abs_of_nonneg abs k = k und schreibe um. Gib die zwei Annahmen an h3 und das zusammen mit hk an mul_lt_mul_left: k * abs (f x - L) < k * (e * k⁻¹). mul_comm e, mul_assoc rückwärts, mul_inv_of_pos und one_mul verkürzen die rechte Seite zu e.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := inv_pos hk, have h3 := mul_pos h h2, apply hf at h3, obtain h3, cases hc, use c, constructor, exact hc, intro, intro, intro, rw [hg], rw [← mul_sub], rw [abs_mul], have h6 := le_of_lt hk, apply abs_of_nonneg at h6, rw [h6], have h7 := h3 h4 h5, have h8 := mul_lt_mul_left hk h7, rw [mul_comm e k⁻¹] at h8, rw [← mul_assoc] at h8, have h9 := mul_inv_of_pos hk, rw [h9] at h8, rw [one_mul] at h8, exact h8"
+      ]
+    },
+    "limit.c1": {
+      "name": "Herausforderung: ein Grenzwert aus Karten",
+      "teaches": "Verkette die Grenzwertkarten. Die Definition muss nicht geöffnet werden",
+      "hints": [
+        "f gibt die Zahl zurück, die sie bekommt, und g setzt ein Minus davor. Der Grenzwert von g bei a ist -a. Diesmal musst du die Definition nicht öffnen: Zwei Grenzwertkarten, die du schon hast, genügen.",
+        "Lege lim_id mit hf und a auf have: Du bekommst Lim f a a. Lege lim_neg mit dieser Annahme und hg auf have, und das Ziel kommt heraus.",
+        "have h := lim_id hf a, have h2 := lim_neg h hg, exact h2"
+      ]
+    },
+    "limit.c2": {
+      "name": "Herausforderung: eine gespiegelte und verschobene Funktion",
+      "teaches": "Ist f x = c - x, so ist der Grenzwert bei a gleich c - a. Dreh die Differenzen um, damit der Abstand passt",
+      "hints": [
+        "Diese Funktion zieht die Zahl, die sie bekommt, von c ab. Kommt x nahe an a, kommt f x nahe an c - a. Zeige, dass der Betrag von c - x - (c - a) der von x - a ist. Dreh beide Differenzen zu Gegenzahlen um und benutze zwei Karten aus dieser Welt.",
+        "use e, dreimal intro und das Umschreiben mit hf sind wie in den früheren Stufen. Benutze neg_sub rückwärts, um c - x zu -(x - c) und c - a zu -(a - c) zu machen. neg_sub_neg und abs_neg entfernen das äußere Vorzeichen, und es bleibt abs (x - c - (a - c)). Öffne die zwei Differenzen mit sub_def und benutze add_sub_add_right: abs (x - a).",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, rw [hf], rw [← neg_sub x c], rw [← neg_sub a c], rw [neg_sub_neg], rw [abs_neg], rw [sub_def x c], rw [sub_def a c], rw [add_sub_add_right], exact h3"
+      ]
+    },
+    "limlaw.1": {
+      "name": "Die Differenz zweier Summen",
+      "teaches": "a + b - (c + d) = a - c + (b - d). Eine Differenz von Summen wird zu einer Summe von Differenzen",
+      "hints": [
+        "Für den Grenzwert einer Summe muss die Differenz von f x + g x und L + M in die Differenz auf der Seite von f und die auf der Seite von g geteilt werden. Mach zuerst die Karte dafür. Öffne alle Subtraktionen und vertausche die zwei mittleren Glieder.",
+        "Benutze sub_def dreimal und teile -(c + d) mit neg_add_distrib. Bring beide Seiten mit zweimal add_assoc in die Form a + (…), dann klammere mit add_assoc rückwärts auf der einen Seite b mit -c und auf der anderen -c mit b. add_comm macht aus b + -c dann -c + b, und beide Seiten stimmen überein.",
+        "rw [sub_def], rw [sub_def], rw [sub_def], rw [neg_add_distrib], rw [add_assoc], rw [add_assoc], rw [← add_assoc b (-c) (-d)], rw [← add_assoc (-c) b (-d)], rw [add_comm b (-c)], rfl"
+      ]
+    },
+    "limlaw.2": {
+      "name": "Addieren mit der Dreiecksungleichung",
+      "teaches": "Ist abs a < c und abs b < d, so ist abs (a + b) < c + d",
+      "hints": [
+        "Sind die Beträge zweier Zahlen kleiner als c und d, ist der Betrag ihrer Summe kleiner als c + d. Verbinde die Dreiecksungleichung mit dem Addieren zweier Ungleichungen.",
+        "Lege abs_add mit a und b auf have. Gib h1 und h2 an add_lt_add: abs a + abs b < c + d. Verbinde beide mit lt_of_le_of_lt, und das Ziel kommt heraus.",
+        "have h3 := abs_add a b, have h4 := add_lt_add h1 h2, have h5 := lt_of_le_of_lt h3 h4, exact h5"
+      ]
+    },
+    "limlaw.3": {
+      "name": "Übung: zwei Hälften",
+      "teaches": "Sind beide kleiner als die Hälfte von e, ist die Summe kleiner als e",
+      "hints": [
+        "Das ist der Trick beim Addieren zweier Grenzwerte. Teile das gegebene e in Hälften und gib jeder Funktion eine: Jede Differenz ist kleiner als die Hälfte von e, und die Summe ist kleiner als e. Benutze die Karte der letzten Stufe und die Karte, die zwei Hälften addiert.",
+        "Lege abs_add_lt mit h1 und h2 auf have: abs (a + b) < e * half + e * half. Verkürze die rechte Seite mit half_add_half zu e und gib es ab.",
+        "have h3 := abs_add_lt h1 h2, rw [half_add_half] at h3, exact h3"
+      ]
+    },
+    "limlaw.4": {
+      "name": "Der Grenzwert einer Summe",
+      "teaches": "Ist der Grenzwert von f gleich L und der von g gleich M, so ist der Grenzwert von f + g gleich L + M. Gib jeder die Hälfte von e und bring die zwei d mit exists_lt_both zusammen",
+      "hints": [
+        "Der erste große Satz dieser Welt. Gibt s den Wert f x + g x zurück, ist ihr Grenzwert L + M. Gib die Hälfte des gegebenen e an f und an g weiter, und du bekommst zwei d. x muss innerhalb von beiden liegen; hol dir also mit der Karte exists_lt_both aus der Welt „Positive Zahlen“ eine positive Zahl, die nicht größer als beide ist, und gib sie an. Es ist lang, aber jeden einzelnen Schritt hast du schon gemacht.",
+        "Öffne die drei Definitionen und benutze zweimal intro. Wende mul_half_pos auf h an: 0 < e * half. Lege hf mit h auf have und wende hg auf h an. Zweimal obtain und zweimal cases geben c, d und vier Annahmen. Gib hc und hd an exists_lt_both, dann geben obtain und cases p. use p, constructor, exact hp, dreimal intro. Wende h3 auf h5 an und teile mit cases: x liegt innerhalb von c und von d. Schreibe mit hs um und teile mit add_sub_add_comm. Gib die Annahmen an h und h2, um die zwei Differenzen zu bekommen, und gib diese an abs_add_lt_of_halves: Das Ziel kommt heraus.",
+        "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hg, intro, intro, apply mul_half_pos at h, have h2 := hf h, apply hg at h, obtain h2, obtain h, cases hc, cases hd, have h3 := exists_lt_both hc hd, obtain h3, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h3 at h5, cases h5, rw [hs], rw [add_sub_add_comm], have h7 := h h4 h5, have h8 := h2 h4 h6, have h9 := abs_add_lt_of_halves h7 h8, exact h9"
+      ]
+    },
+    "limlaw.5": {
+      "name": "Übung: null abziehen",
+      "teaches": "a - 0 = a",
+      "hints": [
+        "Um mit einer Funktion zu arbeiten, deren Grenzwert 0 ist, muss man f x - 0 zu f x verkürzen. Mach diese Karte.",
+        "sub_def ergibt a + -0. neg_zero macht aus -0 die 0, und add_zero entfernt sie.",
+        "rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
+      ]
+    },
+    "limlaw.6": {
+      "name": "Nichtnegative Zahlen multiplizieren",
+      "teaches": "Ist 0 ≤ a < b und 0 ≤ c < d, so ist a * c < b * d. Setze a * d in die Mitte",
+      "hints": [
+        "Der Boss der Welt „Positive Zahlen“ hat Ungleichungen zwischen positiven Zahlen multipliziert. Ein Betrag kann 0 sein, also brauchst du eine Karte für Zahlen, die mindestens 0 sind. Setze a * d in die Mitte: a * c ≤ a * d und a * d < b * d.",
+        "Mach mit le_of_lt c ≤ d und gib es mit ha an mul_le_mul_left: a * c ≤ a * d. Gib hc und h2 an lt_of_le_of_lt, um 0 < d zu bekommen, und gib es mit h1 an mul_lt_mul_right: a * d < b * d. Verbinde beide mit lt_of_le_of_lt.",
+        "have h3 := le_of_lt h2, have h4 := mul_le_mul_left ha h3, have h5 := lt_of_le_of_lt hc h2, have h6 := mul_lt_mul_right h5 h1, have h7 := lt_of_le_of_lt h4 h6, exact h7"
+      ]
+    },
+    "limlaw.7": {
+      "name": "Eine Funktion gegen 0 mal eine beschränkte",
+      "teaches": "Ist der Grenzwert von f gleich 0 und g dem Betrag nach kleiner als M, so ist der Grenzwert von f * g gleich 0. Gib e * M⁻¹ an f weiter",
+      "hints": [
+        "f x kommt nahe an 0, und der Betrag von g x ist immer kleiner als M. Dann kommt auch das Produkt nahe an 0. Der Betrag des Produkts ist abs (f x) * abs (g x), und der zweite Faktor ist kleiner als M; gib also e geteilt durch M an f weiter.",
+        "Öffne die Definitionen und benutze zweimal intro. Mach mit inv_pos und mul_pos 0 < e * M⁻¹, wende hf darauf an, dann obtain, cases, use c, constructor, exact hc, dreimal intro. Gib die zwei Annahmen an h3 und verkürze mit sub_zero_right: abs (f x) < e * M⁻¹. Mach das Ziel mit sub_zero_right, hs und abs_mul zu abs (f x) * abs (g x) < e. Gib x an hg, hol die zwei abs_nonneg und gib alle vier an mul_lt_mul_of_nonneg. mul_assoc, mul_comm M⁻¹, mul_inv_of_pos und mul_one machen die rechte Seite zu e.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := inv_pos hM, have h3 := mul_pos h h2, apply hf at h3, obtain h3, cases hc, use c, constructor, exact hc, intro, intro, intro, have h6 := h3 h4 h5, rw [sub_zero_right] at h6, rw [sub_zero_right], rw [hs], rw [abs_mul], have h7 := hg x, have h8 := abs_nonneg (f x), have h9 := abs_nonneg (g x), have h10 := mul_lt_mul_of_nonneg h8 h6 h9 h7, rw [mul_assoc] at h10, rw [mul_comm M⁻¹ M] at h10, have h11 := mul_inv_of_pos hM, rw [h11] at h10, rw [mul_one] at h10, exact h10"
+      ]
+    },
+    "limlaw.8": {
+      "name": "Übung: auch kleiner-gleich dreht sich um",
+      "teaches": "Ist a ≤ b, so ist -b ≤ -a",
+      "hints": [
+        "In der Welt „Vergleichen“ hast du gesehen, dass ein Minus das Kleiner umdreht. Es dreht auch das Kleiner-gleich um. Öffne das ≤ und teile in zwei Fälle.",
+        "Öffne h mit le_def und teile mit cases. Bei a < b wende neg_lt_neg auf h an und dann le_of_lt: Das ist das Ziel. Bei a = b schreibe das Ziel mit h um: -b ≤ -b, geschlossen mit le_refl.",
+        "rw [le_def] at h, cases h, apply neg_lt_neg at h, apply le_of_lt at h, exact h, rw [h], apply le_refl"
+      ]
+    },
+    "limlaw.9": {
+      "name": "Beliebig nah heißt gleich",
+      "teaches": "Ist der Abstand zweier Zahlen kleiner als jede positive Zahl, sind sie gleich. Ist der Abstand positiv, setze den Abstand selbst für e ein und erhalte einen Widerspruch",
+      "hints": [
+        "Ist der Abstand von a und b kleiner als jede positive Zahl, ist dieser Abstand 0 und die Zahlen sind gleich. Der Abstand abs (a - b) ist mindestens 0. Ist er größer als 0, setze den Abstand selbst für e ein. Ist er gleich 0, zeige, dass a - b höchstens 0 und mindestens 0 ist.",
+        "Lege eq_of_sub_eq_zero auf apply, um das Ziel zu a - b = 0 zu machen. Hol abs_nonneg (a - b), öffne es mit le_def und teile mit cases. Bei 0 < abs (a - b) wende h darauf an: abs (a - b) < abs (a - b), erledigt mit lt_irrefl und contradiction. Bei 0 = abs (a - b) wende le_antisymm an, um in zwei zu teilen. Für das erste schreibe die 0 mit h2 um, dann ist es le_abs_self. Für das zweite hol neg_le_abs (a - b), schreibe mit h2 rückwärts zu -(a - b) ≤ 0 um, wende neg_le_neg an und räume mit neg_zero und neg_neg auf.",
+        "apply eq_of_sub_eq_zero, have h2 := abs_nonneg (a - b), rw [le_def] at h2, cases h2, apply h at h2, apply lt_irrefl at h2, contradiction, apply le_antisymm, rw [h2], apply le_abs_self, have h3 := neg_le_abs (a - b), rw [← h2] at h3, apply neg_le_neg at h3, rw [neg_zero] at h3, rw [neg_neg] at h3, exact h3"
+      ]
+    },
+    "limlaw.10": {
+      "name": "Von einem Punkt aus beiden nahe",
+      "teaches": "Ist c weniger als die Hälfte von e von a und von b entfernt, sind a und b weniger als e voneinander entfernt",
+      "hints": [
+        "Ist eine Zahl c nahe an a und nahe an b, sind a und b einander nahe. a - b ist (a - c) + (c - b). Dreh die Differenz in h1 zu a - c um und benutze die Karte mit den zwei Hälften.",
+        "Benutze neg_sub rückwärts auf h1 und dann abs_neg: abs (a - c) < e * half. Gib h1 und h2 an abs_add_lt_of_halves, verkürze a - c + (c - b) mit sub_add_sub zu a - b und gib es ab.",
+        "rw [← neg_sub] at h1, rw [abs_neg] at h1, have h3 := abs_add_lt_of_halves h1 h2, rw [sub_add_sub] at h3, exact h3"
+      ]
+    },
+    "limlaw.11": {
+      "name": "Ein anderer Punkt in der Nähe",
+      "teaches": "Weniger als d von a entfernt gibt es eine Zahl, die nicht a ist. Gib d * half + a an",
+      "hints": [
+        "Die Definition des Grenzwerts sieht nur x an, die nicht a sind. Gibt es wirklich ein solches x nahe a? Ja: a plus die Hälfte von d. Zeige, dass es von a verschieden ist und weniger als d von a entfernt liegt.",
+        "Gib mit use d * half + a an, hol 0 < d * half, indem du h an mul_half_pos gibst, und teile mit constructor. Für den ersten Teil gib h2 und a an add_lt_add_right und verkürze mit zero_add: a < d * half + a, und ne_of_gt macht daraus die Aussage, dass sie verschieden sind. Für den zweiten ergibt add_sub_cancel abs (d * half) < d, und le_of_lt mit abs_of_nonneg entfernt das abs. Gib h2 und d * half an add_lt_add_left und räume mit add_zero und half_add_half auf: d * half < d.",
+        "use (d * half) + a, have h2 := mul_half_pos h, constructor, have h3 := add_lt_add_right h2 a, rw [zero_add] at h3, apply ne_of_gt at h3, exact h3, rw [add_sub_cancel], have h3 := le_of_lt h2, apply abs_of_nonneg at h3, rw [h3], have h4 := add_lt_add_left h2 (d * half), rw [add_zero] at h4, rw [half_add_half] at h4, exact h4"
+      ]
+    },
+    "limlaw.12": {
+      "name": "Boss: Der Grenzwert ist eindeutig",
+      "teaches": "Eine Funktion hat an einer Stelle nur einen Grenzwert. Nimm einen Punkt, der beiden Grenzwerten nahe ist, und mach den Abstand der Grenzwerte kleiner als e",
+      "hints": [
+        "Ist der Grenzwert von f bei a gleich L und auch gleich M, dann ist L = M. Zeit, die Karten zu sammeln. Zeige, dass der Abstand von L und M kleiner als jedes positive e ist. Gib die Hälfte von e an beide Grenzwerte, um zwei d zu bekommen, und nimm einen Punkt ungleich a, der innerhalb von beiden liegt. An diesem Punkt ist der Wert von f weniger als die Hälfte von e von L und von M entfernt.",
+        "Lege eq_of_abs_sub_lt auf apply, öffne die zwei Definitionen und benutze zweimal intro. Wende mul_half_pos auf h an, gib h an h1 und wende h2 auf h an. Zweimal obtain, zweimal cases. Gib hc und hd an exists_lt_both, dann geben obtain und cases p. Gib hp und a an exists_near, dann geben obtain und cases q. Wende h5 auf h6 an und teile mit cases. Gib die Annahmen an h3 und h4, um die zwei Abstände zu bekommen, und gib diese an abs_sub_lt: Das Ziel kommt heraus.",
+        "apply eq_of_abs_sub_lt, rw [lim_def] at h1, rw [lim_def] at h2, intro, intro, apply mul_half_pos at h, have h3 := h1 h, apply h2 at h, obtain h3, obtain h, cases hc, cases hd, have h5 := exists_lt_both hc hd, obtain h5, cases hp, have h6 := exists_near hp a, obtain h6, cases hq, apply h5 at h6, cases h6, have h8 := h3 hq h6, have h9 := h4 hq h7, have h10 := abs_sub_lt h8 h9, exact h10"
+      ]
+    },
+    "limlaw.c1": {
+      "name": "Herausforderung: der Grenzwert einer Differenz aus Karten",
+      "teaches": "Verkette zwei Grenzwertkarten, um den Grenzwert von f - g zu bekommen",
+      "hints": [
+        "u setzt ein Minus vor das, was g zurückgibt, und s addiert f und u. Also ist s gleich f minus g. Die Definition muss nicht geöffnet werden: Verkette die Karte für die negative Funktion und die Karte für die Summe.",
+        "Lege lim_neg mit hg und hu auf have: Du bekommst Lim u a (-M). Lege lim_add mit hf, dieser Annahme und hs auf have, und das Ziel kommt heraus.",
+        "have h := lim_neg hg hu, have h2 := lim_add hf h hs, exact h2"
+      ]
+    },
+    "limlaw.c2": {
+      "name": "Herausforderung: der Einschnürungssatz",
+      "teaches": "Ist f ≤ g ≤ s und sind die Grenzwerte von f und s beide L, so ist auch der Grenzwert von g gleich L",
+      "hints": [
+        "Liegt g zwischen f und s und gehen beide gegen denselben Grenzwert L, dann geht auch g gegen L. Das ist eine sehr lange Stufe. Gib das gegebene e unverändert an f und an s, hol zwei d und bring sie mit exists_lt_both zusammen. Teile dann das Ziel mit abs_lt_of in g x - L < e und -(g x - L) < e. s hält g von oben und f von unten.",
+        "Öffne die drei Definitionen und benutze zweimal intro. Gib h an hf und wende hs auf h an. Zweimal obtain, zweimal cases, exists_lt_both, obtain, cases, use p, constructor, exact hp, dreimal intro. Wende h5 auf h6 an, teile mit cases und gib die Annahmen an h3 und h4, um die zwei Abstände zu bekommen. Wende abs_lt_of an. Für den oberen Teil gib x an h2, addiere -L mit add_le_add_right und benutze sub_def zweimal rückwärts: g x - L ≤ s x - L. Verbinde mit le_abs_self (s x - L), le_trans und lt_of_le_of_lt. Für den unteren Teil gib x an h1, mach auf dieselbe Weise f x - L ≤ g x - L, wende neg_le_neg an und verbinde mit neg_le_abs (f x - L), um zu schließen.",
+        "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hs, intro, intro, have h3 := hf h, apply hs at h, obtain h3, obtain h, cases hc, cases hd, have h5 := exists_lt_both hc hd, obtain h5, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h5 at h6, cases h6, have h8 := h3 h h6, have h9 := h4 h h7, apply abs_lt_of, have h10 := h2 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, have h12 := le_abs_self (s x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h9, exact h14, have h10 := h1 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, apply neg_le_neg at h11, have h12 := neg_le_abs (f x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h8, exact h14"
+      ]
     }
   },
   "cards": {
@@ -8793,6 +9051,78 @@
     },
     "Rng.eq_zero_of_abs_eq_zero": {
       "about": "Eine Zahl, deren Betrag 0 ist, ist 0. Füttere sie mit der Annahme abs a = 0, und du bekommst a = 0."
+    },
+    "Rng.lim_def": {
+      "about": "Definition: Lim f a L sagt, dass f x nahe an L kommt, wenn x nahe an a kommt. Zu jedem positiven e gibt es ein positives d, sodass f x weniger als e von L entfernt ist, sobald x nicht a ist und weniger als d von a entfernt ist. Öffne sie mit rw."
+    },
+    "Rng.lim_const": {
+      "about": "Eine Funktion, die immer c zurückgibt, hat überall den Grenzwert c. Auf das Ziel angewendet bleibt zu zeigen, dass f x = c für jedes x gilt."
+    },
+    "Rng.lim_id": {
+      "about": "Die Funktion, die ihre Eingabe zurückgibt, hat bei a den Grenzwert a. Auf das Ziel angewendet bleibt zu zeigen, dass f x = x für jedes x gilt."
+    },
+    "Rng.add_sub_add_right": {
+      "about": "Addiert man zu beiden dieselbe Zahl, bleibt die Differenz gleich. Verkürzt a + c - (b + c) zu a - b."
+    },
+    "Rng.lim_of_le": {
+      "about": "Ist der Abstand von f x zu L höchstens der Abstand von x zu a, so ist der Grenzwert von f bei a gleich L. Auf das Ziel angewendet bleibt diese Ungleichung zu zeigen."
+    },
+    "Rng.lim_congr": {
+      "about": "Zwei Funktionen, die außerhalb von a übereinstimmen, haben bei a denselben Grenzwert. Ein Grenzwert sieht den Wert an der Stelle a selbst nicht an. Gib have den Grenzwert und die Gleichung."
+    },
+    "Rng.neg_sub_neg": {
+      "about": "Die Differenz zweier Gegenzahlen ist die Gegenzahl der Differenz. Macht aus -a - -b den Ausdruck -(a - b)."
+    },
+    "Rng.lim_neg": {
+      "about": "Ist der Grenzwert von f gleich L, so ist der Grenzwert von -f gleich -L. Gib have den Grenzwert und g x = -f x."
+    },
+    "Rng.abs_lt_add_of_sub": {
+      "about": "Ist a weniger als e von b entfernt, ist der Betrag von a kleiner als abs b + e. Nahe Zahlen sind ähnlich groß."
+    },
+    "Rng.lim_bound": {
+      "about": "Eine Funktion mit Grenzwert ist nahe der Stelle dem Betrag nach kleiner als abs L + 1. Gib ihr den Grenzwert, und du bekommst eine Annahme, dass es ein solches d gibt."
+    },
+    "Rng.lim_smul": {
+      "about": "Ist der Grenzwert von f gleich L, so ist der Grenzwert des positiven k-Fachen von f gleich k * L. Gib have 0 < k, den Grenzwert und g x = k * f x."
+    },
+    "Rng.add_sub_add_comm": {
+      "about": "Teilt eine Differenz von Summen in eine Summe von Differenzen. Macht aus a + b - (c + d) den Ausdruck a - c + (b - d)."
+    },
+    "Rng.abs_add_lt": {
+      "about": "Ist abs a < c und abs b < d, so ist abs (a + b) < c + d. Die Dreiecksungleichung, verbunden mit dem Addieren zweier Ungleichungen."
+    },
+    "Rng.abs_add_lt_of_halves": {
+      "about": "Sind beide kleiner als die Hälfte von e, ist die Summe kleiner als e. Der Trick, e beim Addieren zweier Grenzwerte in Hälften zu teilen."
+    },
+    "Rng.lim_add": {
+      "about": "Grenzwert einer Summe: Ist der Grenzwert von f gleich L und der von g gleich M, so ist der Grenzwert von f + g gleich L + M. Gib have die zwei Grenzwerte und s x = f x + g x."
+    },
+    "Rng.sub_zero_right": {
+      "about": "0 abzuziehen ändert nichts. Verkürzt a - 0 zu a."
+    },
+    "Rng.mul_lt_mul_of_nonneg": {
+      "about": "Multipliziert zwei Kleiner-Beziehungen zwischen Zahlen, die mindestens 0 sind. Ist 0 ≤ a < b und 0 ≤ c < d, so ist a * c < b * d."
+    },
+    "Rng.lim_zero_mul": {
+      "about": "Eine Funktion gegen 0 mal eine Funktion, die dem Betrag nach kleiner als M ist, geht gegen 0. Gib have den Grenzwert, s x = f x * g x, 0 < M und abs (g x) < M."
+    },
+    "Rng.neg_le_neg": {
+      "about": "Ein Minus dreht auch das Kleiner-gleich um. Ist a ≤ b, so ist -b ≤ -a."
+    },
+    "Rng.eq_of_abs_sub_lt": {
+      "about": "Ist der Abstand zweier Zahlen kleiner als jede positive Zahl, sind sie gleich. Auf das Ziel a = b angewendet bleibt zu zeigen, dass der Abstand kleiner als jedes e ist."
+    },
+    "Rng.abs_sub_lt": {
+      "about": "Ist c weniger als die Hälfte von e von a und von b entfernt, sind a und b weniger als e voneinander entfernt. Die Karte nimmt zwei Annahmen, benutze sie also mit have."
+    },
+    "Rng.exists_near": {
+      "about": "Weniger als d von a entfernt gibt es eine Zahl, die nicht a ist. Gib have 0 < d und a, um eine Annahme zu bekommen, dass es ein solches x gibt, und hol es mit obtain heraus."
+    },
+    "Rng.lim_unique": {
+      "about": "Der Grenzwert ist eindeutig. Gib der Karte zwei Grenzwerte einer Funktion an einer Stelle, und du bekommst die Gleichung, dass sie gleich sind."
+    },
+    "Rng.lim_squeeze": {
+      "about": "Einschnürungssatz: Ist f ≤ g ≤ s und sind die Grenzwerte von f und s beide L, so ist auch der Grenzwert von g gleich L. Gib have die zwei Grenzwerte und die zwei Ungleichungen."
     }
   }
 }

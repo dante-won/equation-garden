@@ -148,6 +148,12 @@
     },
     "abs": {
       "name": "Модуль"
+    },
+    "limit": {
+      "name": "Пределы"
+    },
+    "limlaw": {
+      "name": "Законы пределов"
     }
   },
   "stages": {
@@ -7512,6 +7518,258 @@
         "Достань le_abs_self a и neg_le_abs a и замени в обеих abs a на 0 с помощью h, получится a ≤ 0 и -a ≤ 0. Вложи вторую вместе с a в add_le_add_right и упрости через neg_add и zero_add, чтобы получить 0 ≤ a. Вложи обе в le_antisymm, чтобы получить a = 0.",
         "have h2 := le_abs_self a, have h3 := neg_le_abs a, rw [h] at h2, rw [h] at h3, have h4 := add_le_add_right h3 a, rw [neg_add] at h4, rw [zero_add] at h4, have h5 := le_antisymm h2 h4, exact h5"
       ]
+    },
+    "limit.1": {
+      "name": "Предел",
+      "teaches": "Новое слово Lim f a L и карта определения lim_def: f x приближается к L, когда x приближается к a. Раскрой определение и попробуй одно положительное число",
+      "hints": [
+        "Новый мир. f — это функция, которая берёт число и возвращает число. Lim f a L говорит, что f x приближается к L, когда x приближается к a; L называют пределом f в точке a. Точный смысл записан в карте определения lim_def: какое бы положительное e ни дали, найдётся положительное d такое, что f x ближе чем на e к L, пока x ближе чем на d к a. Раскрой определение и подставь 1 вместо e.",
+        "Раскрой hf картой lim_def. Положи zero_lt_one в have, чтобы получить 0 < 1, потом положи hf в apply и примени к этой гипотезе: она станет утверждением для e, равного 1. Сдай её как есть.",
+        "rw [lim_def] at hf, have h := zero_lt_one, apply hf at h, exact h"
+      ]
+    },
+    "limit.2": {
+      "name": "Предел постоянной функции",
+      "teaches": "Как доказать предел: получить e, дать d, получить x и измерить расстояние. У функции, которая всегда равна c, предел равен c",
+      "hints": [
+        "Если f всегда возвращает c, её предел везде равен c. Предел всегда доказывают одним путём. Раскрой определение, получи e и 0 < e через intro, дай d через use и раздели через constructor. У этой функции расстояние от f x до c всегда 0, поэтому подойдёт любое положительное d.",
+        "Раскрой цель картой lim_def и дважды примени intro. Дай 1 через use, раздели через constructor и закрой 0 < 1 картой zero_lt_one. Трижды примени intro, чтобы получить x и гипотезы, и перепиши f x как c с помощью hf: останется abs (c - c) < e. sub_self и abs_zero превращают это в 0 < e, а это h.",
+        "rw [lim_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, intro, rw [hf], rw [sub_self], rw [abs_zero], exact h"
+      ]
+    },
+    "limit.3": {
+      "name": "Практика: функция, возвращающая свой вход",
+      "teaches": "Если f x = x, предел в точке a равен a. Дай само e в качестве d",
+      "hints": [
+        "Эта функция возвращает то число, которое берёт. Когда x приближается к a, f x тоже. Расстояние от f x до a — это расстояние от x до a, поэтому дай само e в качестве d.",
+        "Раскрой картой lim_def, дважды примени intro и дай e через use. Раздели через constructor и закрой 0 < e гипотезой h. Трижды примени intro и перепиши f x как x с помощью hf: последняя полученная гипотеза и есть цель.",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, rw [hf], exact h3"
+      ]
+    },
+    "limit.4": {
+      "name": "Разность после прибавления одного и того же числа",
+      "teaches": "a + c - (b + c) = a - b. Прибавление одного числа к обоим не меняет разность",
+      "hints": [
+        "Если к двум числам прибавить одно и то же число, их разность не изменится. Эта карта понадобится на следующем этапе. Раскрой вычитания в суммы и противоположные числа, чтобы c встретилось с -c.",
+        "Раскрой вычитание картой sub_def и раздели -(b + c) на -b + -c картой neg_add_distrib. Поменяй на -c + -b картой add_comm и перегруппируй вперёд картой add_assoc в обратную сторону: a + c + -c + -b. Убери c картой add_neg_cancel_right и вернись к a - b картой sub_def в обратную сторону.",
+        "rw [sub_def], rw [neg_add_distrib], rw [add_comm (-b) (-c)], rw [← add_assoc], rw [add_neg_cancel_right], rw [← sub_def], rfl"
+      ]
+    },
+    "limit.5": {
+      "name": "Практика: сдвинутая функция",
+      "teaches": "Если f x = x + c, предел в точке a равен a + c. Карта с прошлого этапа сокращает расстояние",
+      "hints": [
+        "Эта функция прибавляет c к числу, которое берёт. Когда x приближается к a, f x приближается к a + c. Разность f x и a + c превращается в x - a картой с прошлого этапа.",
+        "Раскрой картой lim_def, дважды примени intro и дай e через use. Раздели через constructor и закрой первую часть гипотезой h. Трижды примени intro, перепиши с помощью hf, а потом add_sub_add_right: последняя полученная гипотеза и есть цель.",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, rw [hf], rw [add_sub_add_right], exact h3"
+      ]
+    },
+    "limit.6": {
+      "name": "Ограничена расстоянием",
+      "teaches": "Если расстояние от f x до L не больше расстояния от x до a, предел равен L. Подставь x в гипотезу hf",
+      "hints": [
+        "Расстояние от f x до L никогда не превышает расстояния от x до a. Значит, когда x приближается к a, f x должно приближаться к L. Снова d — это e. hf — утверждение о каждом x; положи его в have и дай ему x, чтобы получить утверждение об этом x.",
+        "lim_def, два intro, use e, constructor, exact h и три intro — как раньше. Положи hf в have и дай ему x: получится abs (f x - L) ≤ abs (x - a). Дай это и h3 карте lt_of_le_of_lt, и цель получена.",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, have h4 := hf x, have h5 := lt_of_le_of_lt h4 h3, exact h5"
+      ]
+    },
+    "limit.7": {
+      "name": "Функции, совпадающие вне a",
+      "teaches": "Как пользоваться данным пределом: применить к e, достать d через obtain, разделить через cases. Две функции, совпадающие вне a, имеют один и тот же предел в a",
+      "hints": [
+        "На этот раз предел дан как гипотеза. g равна f везде, кроме точки a. Вот почему в определении стоит x ≠ a: предел не смотрит на значение в самой точке a. Данным пределом пользуются так: примени hf к полученному 0 < e, и оно станет утверждением, что такое d существует; достань число через obtain и раздели «и» через cases.",
+        "Раскрой оба определения и дважды примени intro. Положи hf в apply и примени к h, достань c и hc через obtain h и раздели через cases hc. Дай c через use, потом constructor и exact hc. После трёх intro положи hg в have вместе с h2, чтобы получить g x = f x, и перепиши цель. Положи h в have вместе с h2 и h3, и цель получена.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := hg h2, rw [h4], have h5 := h h2 h3, exact h5"
+      ]
+    },
+    "limit.8": {
+      "name": "Практика: разность двух противоположных",
+      "teaches": "-a - -b = -(a - b)",
+      "hints": [
+        "Разность двух противоположных чисел — это противоположное к разности. Эта карта понадобится на следующем этапе. Раскрывай вычитания, пока обе стороны не станут одинаковыми.",
+        "Дважды примени sub_def, чтобы раскрыть вычитания с обеих сторон. Раздели -(a + -b) справа картой neg_add_distrib, и стороны совпадут.",
+        "rw [sub_def], rw [sub_def], rw [neg_add_distrib], rfl"
+      ]
+    },
+    "limit.9": {
+      "name": "Предел противоположной функции",
+      "teaches": "Если предел f равен L, предел -f равен -L. Передай полученное e прямо в f",
+      "hints": [
+        "Если g возвращает противоположное тому, что возвращает f, предел тоже противоположный, потому что расстояние от -f x до -L равно расстоянию от f x до L. Передай полученное e в hf, чтобы получить d, и дай это d.",
+        "Как два этапа назад: раскрой определения, два intro, примени hf к h, obtain h, cases hc, use c, constructor, exact hc, три intro. Перепиши g x с помощью hg, а потом neg_sub_neg и abs_neg превратят цель в abs (f x - L) < e. Положи h в have вместе с h2 и h3, и это получено.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, rw [hg], rw [neg_sub_neg], rw [abs_neg], have h4 := h h2 h3, exact h4"
+      ]
+    },
+    "limit.10": {
+      "name": "Близкие числа близки по величине",
+      "teaches": "Если abs (a - b) < e, то abs a < abs b + e. Подставь a - b и b в неравенство треугольника",
+      "hints": [
+        "Если a ближе чем на e к b, модуль a меньше модуля b плюс e. a — это (a - b) + b. Подставь эти два числа в неравенство треугольника.",
+        "Положи abs_add в have с a - b и b и сократи левую часть до abs a картой sub_add_cancel. Положи add_lt_add_right в have с h и abs b: abs (a - b) + abs b < e + abs b. Соедини оба картой lt_of_le_of_lt, примени add_comm к цели, чтобы совпала форма, и сдай.",
+        "have h2 := abs_add (a - b) b, rw [sub_add_cancel] at h2, have h3 := add_lt_add_right h (abs b), have h4 := lt_of_le_of_lt h2 h3, rw [add_comm], exact h4"
+      ]
+    },
+    "limit.11": {
+      "name": "Функция с пределом ограничена рядом с точкой",
+      "teaches": "Функция с пределом по величине меньше abs L + 1 рядом с a. Выбери 1 в качестве e",
+      "hints": [
+        "Если предел f равен L, рядом с a значения f x остаются близко к L и не могут расти без границ. На этот раз e выбираешь ты. Выбери 1 и закончи картой с прошлого этапа.",
+        "Раскрой hf, получи zero_lt_one и примени к нему hf: утверждение, что такое d существует. obtain h, cases hc, use c, constructor, exact hc, три intro. Положи h в have вместе с h2 и h3, чтобы получить abs (f x - L) < 1, и примени к этому abs_lt_add_of_sub: это и есть цель.",
+        "rw [lim_def] at hf, have h := zero_lt_one, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := h h2 h3, apply abs_lt_add_of_sub at h4, exact h4"
+      ]
+    },
+    "limit.12": {
+      "name": "Босс: положительное кратное функции",
+      "teaches": "Если предел f равен L, предел k * f равен k * L (k положительно). Передай в f число e * k⁻¹",
+      "hints": [
+        "g возвращает в k раз больше, чем f, где k положительно. Расстояние от k * f x до k * L в k раз больше расстояния от f x до L. Поэтому передать e в f недостаточно: передай e, делённое на k, то есть e * k⁻¹. Сначала надо доказать, что оно положительно.",
+        "Раскрой определения и дважды примени intro. Дай hk карте inv_pos, потом h и это карте mul_pos: 0 < e * k⁻¹. Примени к нему hf, потом obtain, cases, use c, constructor, exact hc, три intro. Перепиши с помощью hg, перегруппируй в k * (f x - L) картой mul_sub в обратную сторону и раздели картой abs_mul. Получи abs k = k через le_of_lt и abs_of_nonneg и перепиши. Дай обе гипотезы в h3, а это вместе с hk дай карте mul_lt_mul_left: k * abs (f x - L) < k * (e * k⁻¹). mul_comm e, mul_assoc в обратную сторону, mul_inv_of_pos и one_mul сокращают правую часть до e.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := inv_pos hk, have h3 := mul_pos h h2, apply hf at h3, obtain h3, cases hc, use c, constructor, exact hc, intro, intro, intro, rw [hg], rw [← mul_sub], rw [abs_mul], have h6 := le_of_lt hk, apply abs_of_nonneg at h6, rw [h6], have h7 := h3 h4 h5, have h8 := mul_lt_mul_left hk h7, rw [mul_comm e k⁻¹] at h8, rw [← mul_assoc] at h8, have h9 := mul_inv_of_pos hk, rw [h9] at h8, rw [one_mul] at h8, exact h8"
+      ]
+    },
+    "limit.c1": {
+      "name": "Испытание: предел картами",
+      "teaches": "Соедини карты пределов. Определение раскрывать не нужно",
+      "hints": [
+        "f возвращает число, которое берёт, а g ставит перед ним минус. Предел g в точке a равен -a. На этот раз определение раскрывать не нужно: хватит двух карт пределов, которые у тебя уже есть.",
+        "Положи lim_id в have с hf и a: получится Lim f a a. Положи lim_neg в have с этой гипотезой и hg, и цель получена.",
+        "have h := lim_id hf a, have h2 := lim_neg h hg, exact h2"
+      ]
+    },
+    "limit.c2": {
+      "name": "Испытание: перевёрнутая и сдвинутая функция",
+      "teaches": "Если f x = c - x, предел в точке a равен c - a. Переверни разности, чтобы совпало расстояние",
+      "hints": [
+        "Эта функция вычитает из c число, которое берёт. Когда x приближается к a, f x приближается к c - a. Докажи, что модуль c - x - (c - a) равен модулю x - a. Переверни обе разности в противоположные и используй две карты этого мира.",
+        "use e, три intro и переписывание с помощью hf — как на прошлых этапах. Примени neg_sub в обратную сторону, чтобы заменить c - x на -(x - c), а c - a на -(a - c). neg_sub_neg и abs_neg убирают внешний знак и оставляют abs (x - c - (a - c)). Раскрой обе разности картой sub_def и примени add_sub_add_right: abs (x - a).",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, rw [hf], rw [← neg_sub x c], rw [← neg_sub a c], rw [neg_sub_neg], rw [abs_neg], rw [sub_def x c], rw [sub_def a c], rw [add_sub_add_right], exact h3"
+      ]
+    },
+    "limlaw.1": {
+      "name": "Разность двух сумм",
+      "teaches": "a + b - (c + d) = a - c + (b - d). Разность сумм становится суммой разностей",
+      "hints": [
+        "Для предела суммы разность между f x + g x и L + M надо разделить на разность со стороны f и разность со стороны g. Сначала сделай карту, которая это умеет. Раскрой все вычитания и поменяй местами два средних слагаемых.",
+        "Трижды примени sub_def и раздели -(c + d) картой neg_add_distrib. Дважды примени add_assoc, чтобы привести обе стороны к виду a + (…), а потом add_assoc в обратную сторону, чтобы с одной стороны сгруппировать b с -c, а с другой -c с b. add_comm меняет b + -c на -c + b, и стороны совпадают.",
+        "rw [sub_def], rw [sub_def], rw [sub_def], rw [neg_add_distrib], rw [add_assoc], rw [add_assoc], rw [← add_assoc b (-c) (-d)], rw [← add_assoc (-c) b (-d)], rw [add_comm b (-c)], rfl"
+      ]
+    },
+    "limlaw.2": {
+      "name": "Сложение с неравенством треугольника",
+      "teaches": "Если abs a < c и abs b < d, то abs (a + b) < c + d",
+      "hints": [
+        "Если модули двух чисел меньше c и d, модуль их суммы меньше c + d. Соедини неравенство треугольника со сложением двух неравенств.",
+        "Положи abs_add в have с a и b. Дай h1 и h2 карте add_lt_add: abs a + abs b < c + d. Соедини оба картой lt_of_le_of_lt, и цель получена.",
+        "have h3 := abs_add a b, have h4 := add_lt_add h1 h2, have h5 := lt_of_le_of_lt h3 h4, exact h5"
+      ]
+    },
+    "limlaw.3": {
+      "name": "Практика: две половины",
+      "teaches": "Если оба меньше половины e, сумма меньше e",
+      "hints": [
+        "Это приём для сложения двух пределов. Раздели полученное e пополам и передай по половине каждой функции: каждая разность меньше половины e, а сумма меньше e. Используй карту с прошлого этапа и карту, складывающую две половины.",
+        "Положи abs_add_lt в have с h1 и h2: abs (a + b) < e * half + e * half. Сократи правую часть до e картой half_add_half и сдай.",
+        "have h3 := abs_add_lt h1 h2, rw [half_add_half] at h3, exact h3"
+      ]
+    },
+    "limlaw.4": {
+      "name": "Предел суммы",
+      "teaches": "Если предел f равен L, а предел g равен M, предел f + g равен L + M. Передай каждой половину e и согласуй два d картой exists_lt_both",
+      "hints": [
+        "Первая большая теорема этого мира. Если s возвращает f x + g x, её предел равен L + M. Передай половину полученного e в f и в g, и получатся два d. x должен быть внутри обоих, поэтому возьми карту exists_lt_both из мира «Положительные числа», чтобы получить положительное число, которое не больше ни одного из них, и дай его. Это длинно, но каждый шаг ты уже делал.",
+        "Раскрой три определения и дважды примени intro. Примени mul_half_pos к h: 0 < e * half. Положи hf в have с h и примени hg к h. Два obtain и два cases дают c, d и четыре гипотезы. Дай hc и hd карте exists_lt_both, потом obtain и cases дают p. use p, constructor, exact hp, три intro. Примени h3 к h5 и раздели через cases: x ближе чем на c и ближе чем на d. Перепиши с помощью hs и раздели картой add_sub_add_comm. Дай гипотезы в h и h2, чтобы получить две разности, и дай их карте abs_add_lt_of_halves: цель получена.",
+        "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hg, intro, intro, apply mul_half_pos at h, have h2 := hf h, apply hg at h, obtain h2, obtain h, cases hc, cases hd, have h3 := exists_lt_both hc hd, obtain h3, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h3 at h5, cases h5, rw [hs], rw [add_sub_add_comm], have h7 := h h4 h5, have h8 := h2 h4 h6, have h9 := abs_add_lt_of_halves h7 h8, exact h9"
+      ]
+    },
+    "limlaw.5": {
+      "name": "Практика: вычитание нуля",
+      "teaches": "a - 0 = a",
+      "hints": [
+        "Чтобы работать с функцией, предел которой равен 0, надо сокращать f x - 0 до f x. Сделай такую карту.",
+        "sub_def даёт a + -0. neg_zero меняет -0 на 0, а add_zero убирает его.",
+        "rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
+      ]
+    },
+    "limlaw.6": {
+      "name": "Умножение неотрицательных чисел",
+      "teaches": "Если 0 ≤ a < b и 0 ≤ c < d, то a * c < b * d. Поставь a * d посередине",
+      "hints": [
+        "Босс мира «Положительные числа» перемножал неравенства между положительными числами. Модуль может быть равен 0, поэтому нужна карта для чисел, которые равны 0 или больше. Поставь a * d посередине: a * c ≤ a * d и a * d < b * d.",
+        "Получи c ≤ d через le_of_lt и дай это вместе с ha карте mul_le_mul_left: a * c ≤ a * d. Дай hc и h2 карте lt_of_le_of_lt, чтобы получить 0 < d, и дай это вместе с h1 карте mul_lt_mul_right: a * d < b * d. Соедини оба картой lt_of_le_of_lt.",
+        "have h3 := le_of_lt h2, have h4 := mul_le_mul_left ha h3, have h5 := lt_of_le_of_lt hc h2, have h6 := mul_lt_mul_right h5 h1, have h7 := lt_of_le_of_lt h4 h6, exact h7"
+      ]
+    },
+    "limlaw.7": {
+      "name": "Функция, стремящаяся к 0, на ограниченную",
+      "teaches": "Если предел f равен 0, а g по величине меньше M, предел f * g равен 0. Передай в f число e * M⁻¹",
+      "hints": [
+        "f x приближается к 0, а величина g x всегда меньше M. Тогда и произведение приближается к 0. Величина произведения равна abs (f x) * abs (g x), и второй множитель меньше M, поэтому передай в f число e, делённое на M.",
+        "Раскрой определения и дважды примени intro. Получи 0 < e * M⁻¹ через inv_pos и mul_pos, примени к нему hf, потом obtain, cases, use c, constructor, exact hc, три intro. Дай обе гипотезы в h3 и сократи картой sub_zero_right: abs (f x) < e * M⁻¹. Преврати цель в abs (f x) * abs (g x) < e с помощью sub_zero_right, hs и abs_mul. Дай x в hg, получи два abs_nonneg и дай все четыре карте mul_lt_mul_of_nonneg. mul_assoc, mul_comm M⁻¹, mul_inv_of_pos и mul_one превращают правую часть в e.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := inv_pos hM, have h3 := mul_pos h h2, apply hf at h3, obtain h3, cases hc, use c, constructor, exact hc, intro, intro, intro, have h6 := h3 h4 h5, rw [sub_zero_right] at h6, rw [sub_zero_right], rw [hs], rw [abs_mul], have h7 := hg x, have h8 := abs_nonneg (f x), have h9 := abs_nonneg (g x), have h10 := mul_lt_mul_of_nonneg h8 h6 h9 h7, rw [mul_assoc] at h10, rw [mul_comm M⁻¹ M] at h10, have h11 := mul_inv_of_pos hM, rw [h11] at h10, rw [mul_one] at h10, exact h10"
+      ]
+    },
+    "limlaw.8": {
+      "name": "Практика: меньше или равно тоже переворачивается",
+      "teaches": "Если a ≤ b, то -b ≤ -a",
+      "hints": [
+        "В мире «Сравнение» ты видел, что минус переворачивает «меньше». Он переворачивает и «меньше или равно». Раскрой ≤ и разбери два случая.",
+        "Раскрой h картой le_def и раздели через cases. Когда a < b, примени neg_lt_neg к h, а потом le_of_lt: это и есть цель. Когда a = b, перепиши цель с помощью h: -b ≤ -b, закрывается картой le_refl.",
+        "rw [le_def] at h, cases h, apply neg_lt_neg at h, apply le_of_lt at h, exact h, rw [h], apply le_refl"
+      ]
+    },
+    "limlaw.9": {
+      "name": "Сколь угодно близко значит равно",
+      "teaches": "Если расстояние между двумя числами меньше любого положительного числа, они равны. Если расстояние положительно, подставь само расстояние вместо e и получи противоречие",
+      "hints": [
+        "Если расстояние между a и b меньше любого положительного числа, это расстояние равно 0 и числа равны. Расстояние abs (a - b) равно 0 или больше. Если оно больше 0, подставь само расстояние вместо e. Если оно равно 0, докажи, что a - b не больше 0 и не меньше 0.",
+        "Положи eq_of_sub_eq_zero в apply, чтобы превратить цель в a - b = 0. Получи abs_nonneg (a - b), раскрой картой le_def и раздели через cases. Когда 0 < abs (a - b), примени к нему h: abs (a - b) < abs (a - b), заканчивается картами lt_irrefl и contradiction. Когда 0 = abs (a - b), примени le_antisymm, чтобы разделить на две цели. Для первой перепиши 0 с помощью h2, и это le_abs_self. Для второй получи neg_le_abs (a - b), перепиши в обратную сторону с помощью h2, чтобы получить -(a - b) ≤ 0, примени neg_le_neg и приведи в порядок картами neg_zero и neg_neg.",
+        "apply eq_of_sub_eq_zero, have h2 := abs_nonneg (a - b), rw [le_def] at h2, cases h2, apply h at h2, apply lt_irrefl at h2, contradiction, apply le_antisymm, rw [h2], apply le_abs_self, have h3 := neg_le_abs (a - b), rw [← h2] at h3, apply neg_le_neg at h3, rw [neg_zero] at h3, rw [neg_neg] at h3, exact h3"
+      ]
+    },
+    "limlaw.10": {
+      "name": "Близко к обоим из одной точки",
+      "teaches": "Если c ближе чем на половину e к a и к b, то a и b ближе чем на e друг к другу",
+      "hints": [
+        "Если одно число c близко к a и близко к b, то a и b близки друг к другу. a - b — это (a - c) + (c - b). Переверни разность в h1, чтобы получить a - c, и используй карту двух половин.",
+        "Примени neg_sub в обратную сторону к h1, а потом abs_neg: abs (a - c) < e * half. Дай h1 и h2 карте abs_add_lt_of_halves, сократи a - c + (c - b) до a - b картой sub_add_sub и сдай.",
+        "rw [← neg_sub] at h1, rw [abs_neg] at h1, have h3 := abs_add_lt_of_halves h1 h2, rw [sub_add_sub] at h3, exact h3"
+      ]
+    },
+    "limlaw.11": {
+      "name": "Другая точка рядом",
+      "teaches": "Ближе чем на d к a есть число, отличное от a. Дай d * half + a",
+      "hints": [
+        "Определение предела смотрит только на x, отличные от a. А есть ли такой x рядом с a? Есть: a плюс половина d. Докажи, что оно отличается от a и находится ближе чем на d к a.",
+        "Дай d * half + a через use, получи 0 < d * half, дав h карте mul_half_pos, и раздели через constructor. Для первой части дай h2 и a карте add_lt_add_right и сократи картой zero_add: a < d * half + a, а ne_of_gt превращает это в утверждение, что они различны. Для второй add_sub_cancel даёт abs (d * half) < d, а le_of_lt с abs_of_nonneg убирает abs. Дай h2 и d * half карте add_lt_add_left и приведи в порядок картами add_zero и half_add_half: d * half < d.",
+        "use (d * half) + a, have h2 := mul_half_pos h, constructor, have h3 := add_lt_add_right h2 a, rw [zero_add] at h3, apply ne_of_gt at h3, exact h3, rw [add_sub_cancel], have h3 := le_of_lt h2, apply abs_of_nonneg at h3, rw [h3], have h4 := add_lt_add_left h2 (d * half), rw [add_zero] at h4, rw [half_add_half] at h4, exact h4"
+      ]
+    },
+    "limlaw.12": {
+      "name": "Босс: предел единственен",
+      "teaches": "У функции в точке только один предел. Возьми точку, близкую к обоим пределам, и сделай расстояние между пределами меньше e",
+      "hints": [
+        "Если предел f в точке a равен L и равен M, то L = M. Пора собрать карты вместе. Докажи, что расстояние между L и M меньше любого положительного e. Передай половину e обоим пределам, чтобы получить два d, и возьми точку, отличную от a, которая лежит внутри обоих. В этой точке значение f ближе чем на половину e и к L, и к M.",
+        "Положи eq_of_abs_sub_lt в apply, раскрой оба определения и дважды примени intro. Примени mul_half_pos к h, дай h в h1 и примени h2 к h. Два obtain, два cases. Дай hc и hd карте exists_lt_both, потом obtain и cases дают p. Дай hp и a карте exists_near, потом obtain и cases дают q. Примени h5 к h6 и раздели через cases. Дай гипотезы в h3 и h4, чтобы получить два расстояния, и дай их карте abs_sub_lt: цель получена.",
+        "apply eq_of_abs_sub_lt, rw [lim_def] at h1, rw [lim_def] at h2, intro, intro, apply mul_half_pos at h, have h3 := h1 h, apply h2 at h, obtain h3, obtain h, cases hc, cases hd, have h5 := exists_lt_both hc hd, obtain h5, cases hp, have h6 := exists_near hp a, obtain h6, cases hq, apply h5 at h6, cases h6, have h8 := h3 hq h6, have h9 := h4 hq h7, have h10 := abs_sub_lt h8 h9, exact h10"
+      ]
+    },
+    "limlaw.c1": {
+      "name": "Испытание: предел разности картами",
+      "teaches": "Соедини две карты пределов, чтобы получить предел f - g",
+      "hints": [
+        "u ставит минус перед тем, что возвращает g, а s складывает f и u. Значит, s — это f минус g. Определение раскрывать не нужно: соедини карту противоположной функции и карту суммы.",
+        "Положи lim_neg в have с hg и hu: получится Lim u a (-M). Положи lim_add в have с hf, этой гипотезой и hs, и цель получена.",
+        "have h := lim_neg hg hu, have h2 := lim_add hf h hs, exact h2"
+      ]
+    },
+    "limlaw.c2": {
+      "name": "Испытание: теорема о двух милиционерах",
+      "teaches": "Если f ≤ g ≤ s и пределы f и s оба равны L, предел g тоже равен L",
+      "hints": [
+        "Если g зажата между f и s и обе идут к одному пределу L, то g тоже идёт к L. Это очень длинный этап. Передай полученное e как есть в f и в s, получи два d и согласуй их картой exists_lt_both. Потом раздели цель картой abs_lt_of на g x - L < e и -(g x - L) < e. s держит g сверху, а f снизу.",
+        "Раскрой три определения и дважды примени intro. Дай h в hf и примени hs к h. Два obtain, два cases, exists_lt_both, obtain, cases, use p, constructor, exact hp, три intro. Примени h5 к h6, раздели через cases и дай гипотезы в h3 и h4, чтобы получить два расстояния. Примени abs_lt_of. Для верхней части дай x в h2, прибавь -L картой add_le_add_right и дважды примени sub_def в обратную сторону: g x - L ≤ s x - L. Соедини с le_abs_self (s x - L) картами le_trans и lt_of_le_of_lt. Для нижней части дай x в h1, так же получи f x - L ≤ g x - L, примени neg_le_neg и соедини с neg_le_abs (f x - L), чтобы закрыть.",
+        "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hs, intro, intro, have h3 := hf h, apply hs at h, obtain h3, obtain h, cases hc, cases hd, have h5 := exists_lt_both hc hd, obtain h5, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h5 at h6, cases h6, have h8 := h3 h h6, have h9 := h4 h h7, apply abs_lt_of, have h10 := h2 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, have h12 := le_abs_self (s x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h9, exact h14, have h10 := h1 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, apply neg_le_neg at h11, have h12 := neg_le_abs (f x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h8, exact h14"
+      ]
     }
   },
   "cards": {
@@ -8793,6 +9051,78 @@
     },
     "Rng.eq_zero_of_abs_eq_zero": {
       "about": "Число, модуль которого равен 0, равно 0. Пропусти через неё гипотезу abs a = 0, и выйдет a = 0."
+    },
+    "Rng.lim_def": {
+      "about": "Определение: Lim f a L говорит, что f x приближается к L, когда x приближается к a. Для каждого положительного e найдётся положительное d такое, что f x ближе чем на e к L, пока x не равно a и ближе чем на d к a. Раскрывай через rw."
+    },
+    "Rng.lim_const": {
+      "about": "У функции, которая всегда возвращает c, предел везде равен c. Если применить к цели, останется доказать f x = c для каждого x."
+    },
+    "Rng.lim_id": {
+      "about": "У функции, возвращающей свой вход, предел в точке a равен a. Если применить к цели, останется доказать f x = x для каждого x."
+    },
+    "Rng.add_sub_add_right": {
+      "about": "Прибавление одного числа к обоим не меняет разность. Сокращает a + c - (b + c) до a - b."
+    },
+    "Rng.lim_of_le": {
+      "about": "Если расстояние от f x до L не больше расстояния от x до a, предел f в точке a равен L. Если применить к цели, останется доказать это неравенство."
+    },
+    "Rng.lim_congr": {
+      "about": "Две функции, совпадающие вне a, имеют один и тот же предел в a. Предел не смотрит на значение в самой точке a. Дай have предел и равенство."
+    },
+    "Rng.neg_sub_neg": {
+      "about": "Разность двух противоположных чисел — это противоположное к разности. Меняет -a - -b на -(a - b)."
+    },
+    "Rng.lim_neg": {
+      "about": "Если предел f равен L, предел -f равен -L. Дай have предел и g x = -f x."
+    },
+    "Rng.abs_lt_add_of_sub": {
+      "about": "Если a ближе чем на e к b, модуль a меньше abs b + e. Близкие числа близки по величине."
+    },
+    "Rng.lim_bound": {
+      "about": "Функция с пределом по величине меньше abs L + 1 рядом с точкой. Дай ей предел и получишь гипотезу, что такое d существует."
+    },
+    "Rng.lim_smul": {
+      "about": "Если предел f равен L, предел f, умноженной на положительное k, равен k * L. Дай have 0 < k, предел и g x = k * f x."
+    },
+    "Rng.add_sub_add_comm": {
+      "about": "Делит разность сумм на сумму разностей. Меняет a + b - (c + d) на a - c + (b - d)."
+    },
+    "Rng.abs_add_lt": {
+      "about": "Если abs a < c и abs b < d, то abs (a + b) < c + d. Неравенство треугольника вместе со сложением двух неравенств."
+    },
+    "Rng.abs_add_lt_of_halves": {
+      "about": "Если оба меньше половины e, сумма меньше e. Приём деления e пополам при сложении двух пределов."
+    },
+    "Rng.lim_add": {
+      "about": "Предел суммы: если предел f равен L, а предел g равен M, предел f + g равен L + M. Дай have оба предела и s x = f x + g x."
+    },
+    "Rng.sub_zero_right": {
+      "about": "Вычитание 0 ничего не меняет. Сокращает a - 0 до a."
+    },
+    "Rng.mul_lt_mul_of_nonneg": {
+      "about": "Перемножает два строгих неравенства между числами, которые равны 0 или больше. Если 0 ≤ a < b и 0 ≤ c < d, то a * c < b * d."
+    },
+    "Rng.lim_zero_mul": {
+      "about": "Функция, стремящаяся к 0, умноженная на функцию, по величине меньшую M, стремится к 0. Дай have предел, s x = f x * g x, 0 < M и abs (g x) < M."
+    },
+    "Rng.neg_le_neg": {
+      "about": "Минус переворачивает и «меньше или равно». Если a ≤ b, то -b ≤ -a."
+    },
+    "Rng.eq_of_abs_sub_lt": {
+      "about": "Если расстояние между двумя числами меньше любого положительного числа, они равны. Если применить к цели a = b, останется доказать, что расстояние меньше любого e."
+    },
+    "Rng.abs_sub_lt": {
+      "about": "Если c ближе чем на половину e к a и к b, то a и b ближе чем на e друг к другу. Она берёт две гипотезы, поэтому используй её через have."
+    },
+    "Rng.exists_near": {
+      "about": "Ближе чем на d к a есть число, отличное от a. Дай have 0 < d и a, чтобы получить гипотезу, что такой x существует, и достань его через obtain."
+    },
+    "Rng.lim_unique": {
+      "about": "Предел единственен. Дай ей два предела одной функции в одной точке и получишь равенство между ними."
+    },
+    "Rng.lim_squeeze": {
+      "about": "Теорема о двух милиционерах: если f ≤ g ≤ s и пределы f и s оба равны L, предел g тоже равен L. Дай have оба предела и оба неравенства."
     }
   }
 }

@@ -148,6 +148,12 @@
     },
     "abs": {
       "name": "Nilai mutlak"
+    },
+    "limit": {
+      "name": "Limit"
+    },
+    "limlaw": {
+      "name": "Hukum Limit"
     }
   },
   "stages": {
@@ -7512,6 +7518,258 @@
         "Keluarkan le_abs_self a dan neg_le_abs a, dan ubah abs a menjadi 0 pada keduanya dengan h, sehingga didapat a ≤ 0 dan -a ≤ 0. Masukkan yang kedua bersama a ke add_le_add_right dan sederhanakan dengan neg_add dan zero_add untuk mendapat 0 ≤ a. Masukkan keduanya ke le_antisymm untuk mendapat a = 0.",
         "have h2 := le_abs_self a, have h3 := neg_le_abs a, rw [h] at h2, rw [h] at h3, have h4 := add_le_add_right h3 a, rw [neg_add] at h4, rw [zero_add] at h4, have h5 := le_antisymm h2 h4, exact h5"
       ]
+    },
+    "limit.1": {
+      "name": "Limit",
+      "teaches": "Kata baru Lim f a L dan kartu definisi lim_def: f x mendekati L ketika x mendekati a. Buka definisi dan coba satu bilangan positif",
+      "hints": [
+        "Dunia baru. f adalah fungsi yang menerima bilangan dan mengembalikan bilangan. Lim f a L berarti f x mendekati L ketika x mendekati a; L disebut limit f di a. Makna tepatnya ada di kartu definisi lim_def: e positif apa pun yang diterima, ada d positif sehingga f x berjarak kurang dari e dari L selama x berjarak kurang dari d dari a. Buka definisi dan masukkan 1 sebagai e.",
+        "Buka hf dengan lim_def. Taruh zero_lt_one di have untuk mendapat 0 < 1, lalu taruh hf di apply dan pakai pada hipotesis itu: ia menjadi pernyataan dengan e sama dengan 1. Serahkan apa adanya.",
+        "rw [lim_def] at hf, have h := zero_lt_one, apply hf at h, exact h"
+      ]
+    },
+    "limit.2": {
+      "name": "Limit fungsi konstan",
+      "teaches": "Cara membuktikan limit: terima e, beri d, terima x, dan ukur jaraknya. Fungsi yang selalu bernilai c punya limit c",
+      "hints": [
+        "Kalau f selalu mengembalikan c, limitnya c di mana pun. Limit selalu dibuktikan lewat jalan yang sama. Buka definisi, terima e dan 0 < e dengan intro, beri d dengan use, dan pisahkan dengan constructor. Pada fungsi ini jarak f x ke c selalu 0, jadi d positif apa pun bisa.",
+        "Buka tujuan dengan lim_def dan pakai intro dua kali. Beri 1 dengan use, pisahkan dengan constructor, dan tutup 0 < 1 dengan zero_lt_one. Pakai intro tiga kali untuk menerima x dan hipotesisnya, lalu tulis ulang f x menjadi c dengan hf: tersisa abs (c - c) < e. sub_self dan abs_zero mengubahnya menjadi 0 < e, yaitu h.",
+        "rw [lim_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, intro, rw [hf], rw [sub_self], rw [abs_zero], exact h"
+      ]
+    },
+    "limit.3": {
+      "name": "Latihan: fungsi yang mengembalikan masukannya",
+      "teaches": "Kalau f x = x, limit di a adalah a. Beri e sendiri sebagai d",
+      "hints": [
+        "Fungsi ini mengembalikan bilangan yang diterimanya. Ketika x mendekati a, f x juga. Jarak f x ke a adalah jarak x ke a, jadi beri e sendiri sebagai d.",
+        "Buka dengan lim_def, pakai intro dua kali, dan beri e dengan use. Pisahkan dengan constructor dan tutup 0 < e dengan h. Pakai intro tiga kali dan tulis ulang f x menjadi x dengan hf: hipotesis terakhir yang kamu terima adalah tujuannya.",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, rw [hf], exact h3"
+      ]
+    },
+    "limit.4": {
+      "name": "Selisih setelah menambah bilangan yang sama",
+      "teaches": "a + c - (b + c) = a - b. Menambah bilangan yang sama pada keduanya tidak mengubah selisih",
+      "hints": [
+        "Menambah bilangan yang sama pada dua bilangan tidak mengubah selisihnya. Kamu perlu kartu ini di tahap berikutnya. Buka pengurangan menjadi penjumlahan dan lawan supaya c bertemu -c.",
+        "Buka pengurangan dengan sub_def dan pisahkan -(b + c) menjadi -b + -c dengan neg_add_distrib. Tukar menjadi -c + -b dengan add_comm dan kelompokkan ke depan dengan add_assoc terbalik: a + c + -c + -b. Hapus c dengan add_neg_cancel_right dan kembali ke a - b dengan sub_def terbalik.",
+        "rw [sub_def], rw [neg_add_distrib], rw [add_comm (-b) (-c)], rw [← add_assoc], rw [add_neg_cancel_right], rw [← sub_def], rfl"
+      ]
+    },
+    "limit.5": {
+      "name": "Latihan: fungsi yang digeser",
+      "teaches": "Kalau f x = x + c, limit di a adalah a + c. Kartu dari tahap sebelumnya memendekkan jarak",
+      "hints": [
+        "Fungsi ini menambahkan c pada bilangan yang diterimanya. Ketika x mendekati a, f x mendekati a + c. Selisih f x dan a + c menjadi x - a dengan kartu dari tahap sebelumnya.",
+        "Buka dengan lim_def, pakai intro dua kali, dan beri e dengan use. Pisahkan dengan constructor dan tutup bagian pertama dengan h. Pakai intro tiga kali, tulis ulang dengan hf lalu dengan add_sub_add_right: hipotesis terakhir yang kamu terima adalah tujuannya.",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, rw [hf], rw [add_sub_add_right], exact h3"
+      ]
+    },
+    "limit.6": {
+      "name": "Dibatasi oleh jarak",
+      "teaches": "Kalau jarak f x ke L paling banyak jarak x ke a, limitnya L. Masukkan x ke hipotesis hf",
+      "hints": [
+        "Jarak f x ke L tidak pernah melebihi jarak x ke a. Jadi ketika x mendekati a, f x harus mendekati L. Lagi-lagi d adalah e. hf adalah pernyataan tentang setiap x; taruh di have dan beri x untuk mendapat pernyataan tentang x ini.",
+        "lim_def, dua intro, use e, constructor, exact h, dan tiga intro sama seperti sebelumnya. Taruh hf di have dan beri x: kamu mendapat abs (f x - L) ≤ abs (x - a). Beri itu dan h3 ke lt_of_le_of_lt dan tujuannya keluar.",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, have h4 := hf x, have h5 := lt_of_le_of_lt h4 h3, exact h5"
+      ]
+    },
+    "limit.7": {
+      "name": "Fungsi yang sama di luar a",
+      "teaches": "Cara memakai limit yang diberikan: terapkan pada e, keluarkan d dengan obtain, pisahkan dengan cases. Dua fungsi yang sama di luar a punya limit yang sama di a",
+      "hints": [
+        "Kali ini limitnya adalah hipotesis. g sama dengan f di mana pun kecuali di a. Itulah sebabnya definisi memuat x ≠ a: limit tidak melihat nilai di a sendiri. Limit yang diberikan dipakai begini: terapkan hf pada 0 < e yang kamu terima dan ia menjadi pernyataan bahwa ada d seperti itu; keluarkan bilangannya dengan obtain dan pisahkan «dan» dengan cases.",
+        "Buka kedua definisi dan pakai intro dua kali. Taruh hf di apply dan pakai pada h, keluarkan c dan hc dengan obtain h, dan pisahkan dengan cases hc. Beri c dengan use, lalu constructor dan exact hc. Setelah tiga intro, taruh hg di have dengan h2 untuk mendapat g x = f x dan tulis ulang tujuan. Taruh h di have dengan h2 dan h3 dan tujuannya keluar.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := hg h2, rw [h4], have h5 := h h2 h3, exact h5"
+      ]
+    },
+    "limit.8": {
+      "name": "Latihan: selisih dua lawan",
+      "teaches": "-a - -b = -(a - b)",
+      "hints": [
+        "Selisih dua lawan adalah lawan dari selisihnya. Kamu perlu kartu ini di tahap berikutnya. Buka pengurangan sampai kedua sisi terlihat sama.",
+        "Pakai sub_def dua kali untuk membuka pengurangan di kedua sisi. Pisahkan -(a + -b) di kanan dengan neg_add_distrib dan kedua sisi cocok.",
+        "rw [sub_def], rw [sub_def], rw [neg_add_distrib], rfl"
+      ]
+    },
+    "limit.9": {
+      "name": "Limit lawan suatu fungsi",
+      "teaches": "Kalau limit f adalah L, limit -f adalah -L. Teruskan e yang kamu terima langsung ke f",
+      "hints": [
+        "Kalau g mengembalikan lawan dari yang dikembalikan f, limitnya juga lawannya, karena jarak -f x ke -L adalah jarak f x ke L. Teruskan e yang kamu terima ke hf untuk mendapat d, dan beri d itu.",
+        "Seperti dua tahap lalu: buka definisi, dua intro, terapkan hf pada h, obtain h, cases hc, use c, constructor, exact hc, tiga intro. Tulis ulang g x dengan hg, lalu neg_sub_neg dan abs_neg mengubah tujuan menjadi abs (f x - L) < e. Taruh h di have dengan h2 dan h3 dan itu keluar.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, rw [hg], rw [neg_sub_neg], rw [abs_neg], have h4 := h h2 h3, exact h4"
+      ]
+    },
+    "limit.10": {
+      "name": "Bilangan yang berdekatan besarnya mirip",
+      "teaches": "Kalau abs (a - b) < e maka abs a < abs b + e. Masukkan a - b dan b ke ketaksamaan segitiga",
+      "hints": [
+        "Kalau a berjarak kurang dari e dari b, nilai mutlak a lebih kecil dari nilai mutlak b ditambah e. a adalah (a - b) + b. Masukkan keduanya ke ketaksamaan segitiga.",
+        "Taruh abs_add di have dengan a - b dan b, dan pendekkan sisi kiri menjadi abs a dengan sub_add_cancel. Taruh add_lt_add_right di have dengan h dan abs b: abs (a - b) + abs b < e + abs b. Sambungkan keduanya dengan lt_of_le_of_lt, pakai add_comm pada tujuan untuk mencocokkan bentuknya, dan serahkan.",
+        "have h2 := abs_add (a - b) b, rw [sub_add_cancel] at h2, have h3 := add_lt_add_right h (abs b), have h4 := lt_of_le_of_lt h2 h3, rw [add_comm], exact h4"
+      ]
+    },
+    "limit.11": {
+      "name": "Fungsi yang punya limit terbatas di dekat titik itu",
+      "teaches": "Fungsi yang punya limit besarnya kurang dari abs L + 1 di dekat a. Pilih 1 sebagai e",
+      "hints": [
+        "Kalau limit f adalah L, di dekat a nilai f x tetap dekat L dan tidak bisa membesar tanpa batas. Kali ini kamu yang memilih e. Pilih 1 dan selesaikan dengan kartu dari tahap sebelumnya.",
+        "Buka hf, dapatkan zero_lt_one, dan terapkan hf padanya: pernyataan bahwa ada d seperti itu. obtain h, cases hc, use c, constructor, exact hc, tiga intro. Taruh h di have dengan h2 dan h3 untuk mendapat abs (f x - L) < 1, dan terapkan abs_lt_add_of_sub padanya: itulah tujuannya.",
+        "rw [lim_def] at hf, have h := zero_lt_one, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := h h2 h3, apply abs_lt_add_of_sub at h4, exact h4"
+      ]
+    },
+    "limit.12": {
+      "name": "Bos: kelipatan positif suatu fungsi",
+      "teaches": "Kalau limit f adalah L, limit k * f adalah k * L (k positif). Teruskan e * k⁻¹ ke f",
+      "hints": [
+        "g mengembalikan k kali yang dikembalikan f, dengan k positif. Jarak k * f x ke k * L adalah k kali jarak f x ke L. Jadi meneruskan e ke f tidak cukup: teruskan e dibagi k, yaitu e * k⁻¹. Pertama kamu harus membuktikan bahwa itu positif.",
+        "Buka definisi dan pakai intro dua kali. Beri hk ke inv_pos, lalu h dan itu ke mul_pos: 0 < e * k⁻¹. Terapkan hf padanya, lalu obtain, cases, use c, constructor, exact hc, tiga intro. Tulis ulang dengan hg, kelompokkan menjadi k * (f x - L) dengan mul_sub terbalik, dan pisahkan dengan abs_mul. Dapatkan abs k = k dengan le_of_lt dan abs_of_nonneg lalu tulis ulang. Beri kedua hipotesis ke h3, dan beri itu bersama hk ke mul_lt_mul_left: k * abs (f x - L) < k * (e * k⁻¹). mul_comm e, mul_assoc terbalik, mul_inv_of_pos, dan one_mul memendekkan sisi kanan menjadi e.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := inv_pos hk, have h3 := mul_pos h h2, apply hf at h3, obtain h3, cases hc, use c, constructor, exact hc, intro, intro, intro, rw [hg], rw [← mul_sub], rw [abs_mul], have h6 := le_of_lt hk, apply abs_of_nonneg at h6, rw [h6], have h7 := h3 h4 h5, have h8 := mul_lt_mul_left hk h7, rw [mul_comm e k⁻¹] at h8, rw [← mul_assoc] at h8, have h9 := mul_inv_of_pos hk, rw [h9] at h8, rw [one_mul] at h8, exact h8"
+      ]
+    },
+    "limit.c1": {
+      "name": "Tantangan: limit dengan kartu",
+      "teaches": "Rangkai kartu-kartu limit. Definisi tidak perlu dibuka",
+      "hints": [
+        "f mengembalikan bilangan yang diterimanya dan g memberinya tanda minus. Limit g di a adalah -a. Kali ini kamu tidak perlu membuka definisi: dua kartu limit yang sudah kamu dapat sudah cukup.",
+        "Taruh lim_id di have dengan hf dan a: kamu mendapat Lim f a a. Taruh lim_neg di have dengan hipotesis itu dan hg dan tujuannya keluar.",
+        "have h := lim_id hf a, have h2 := lim_neg h hg, exact h2"
+      ]
+    },
+    "limit.c2": {
+      "name": "Tantangan: fungsi yang dibalik dan digeser",
+      "teaches": "Kalau f x = c - x, limit di a adalah c - a. Balik selisihnya untuk mencocokkan jarak",
+      "hints": [
+        "Fungsi ini mengurangkan bilangan yang diterimanya dari c. Ketika x mendekati a, f x mendekati c - a. Buktikan bahwa nilai mutlak c - x - (c - a) adalah nilai mutlak x - a. Balik kedua selisih menjadi lawan dan pakai dua kartu dari dunia ini.",
+        "use e, tiga intro, dan penulisan ulang dengan hf sama seperti tahap-tahap sebelumnya. Pakai neg_sub terbalik untuk mengubah c - x menjadi -(x - c) dan c - a menjadi -(a - c). neg_sub_neg dan abs_neg menghapus tanda di luar dan menyisakan abs (x - c - (a - c)). Buka kedua selisih dengan sub_def dan pakai add_sub_add_right: abs (x - a).",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, rw [hf], rw [← neg_sub x c], rw [← neg_sub a c], rw [neg_sub_neg], rw [abs_neg], rw [sub_def x c], rw [sub_def a c], rw [add_sub_add_right], exact h3"
+      ]
+    },
+    "limlaw.1": {
+      "name": "Selisih dua jumlah",
+      "teaches": "a + b - (c + d) = a - c + (b - d). Selisih jumlah menjadi jumlah selisih",
+      "hints": [
+        "Untuk limit jumlah, selisih antara f x + g x dan L + M harus dipisah menjadi selisih di sisi f dan selisih di sisi g. Buat dulu kartu yang melakukannya. Buka semua pengurangan dan tukar dua suku di tengah.",
+        "Pakai sub_def tiga kali dan pisahkan -(c + d) dengan neg_add_distrib. Pakai add_assoc dua kali untuk membawa kedua sisi ke bentuk a + (…), lalu add_assoc terbalik untuk mengelompokkan b dengan -c di satu sisi dan -c dengan b di sisi lain. add_comm menukar b + -c menjadi -c + b dan kedua sisi cocok.",
+        "rw [sub_def], rw [sub_def], rw [sub_def], rw [neg_add_distrib], rw [add_assoc], rw [add_assoc], rw [← add_assoc b (-c) (-d)], rw [← add_assoc (-c) b (-d)], rw [add_comm b (-c)], rfl"
+      ]
+    },
+    "limlaw.2": {
+      "name": "Menjumlah dengan ketaksamaan segitiga",
+      "teaches": "Kalau abs a < c dan abs b < d maka abs (a + b) < c + d",
+      "hints": [
+        "Kalau nilai mutlak dua bilangan lebih kecil dari c dan d, nilai mutlak jumlahnya lebih kecil dari c + d. Sambungkan ketaksamaan segitiga dengan penjumlahan dua pertidaksamaan.",
+        "Taruh abs_add di have dengan a dan b. Beri h1 dan h2 ke add_lt_add: abs a + abs b < c + d. Sambungkan keduanya dengan lt_of_le_of_lt dan tujuannya keluar.",
+        "have h3 := abs_add a b, have h4 := add_lt_add h1 h2, have h5 := lt_of_le_of_lt h3 h4, exact h5"
+      ]
+    },
+    "limlaw.3": {
+      "name": "Latihan: dua setengah",
+      "teaches": "Kalau keduanya lebih kecil dari setengah e, jumlahnya lebih kecil dari e",
+      "hints": [
+        "Inilah kunci menjumlah dua limit. Bagi e yang kamu terima menjadi dua dan teruskan satu bagian ke tiap fungsi: tiap selisih lebih kecil dari setengah e, dan jumlahnya lebih kecil dari e. Pakai kartu dari tahap sebelumnya dan kartu yang menjumlah dua setengah.",
+        "Taruh abs_add_lt di have dengan h1 dan h2: abs (a + b) < e * half + e * half. Pendekkan sisi kanan menjadi e dengan half_add_half dan serahkan.",
+        "have h3 := abs_add_lt h1 h2, rw [half_add_half] at h3, exact h3"
+      ]
+    },
+    "limlaw.4": {
+      "name": "Limit jumlah",
+      "teaches": "Kalau limit f adalah L dan limit g adalah M, limit f + g adalah L + M. Teruskan setengah e ke masing-masing dan cocokkan dua d dengan exists_lt_both",
+      "hints": [
+        "Teorema besar pertama di dunia ini. Kalau s mengembalikan f x + g x, limitnya L + M. Teruskan setengah dari e yang kamu terima ke f dan ke g, dan kamu mendapat dua d. x harus berada di dalam keduanya, jadi pakai kartu exists_lt_both dari dunia «Bilangan Positif» untuk mendapat bilangan positif yang tidak melebihi keduanya, dan beri bilangan itu. Panjang, tetapi setiap langkahnya sudah pernah kamu lakukan.",
+        "Buka ketiga definisi dan pakai intro dua kali. Terapkan mul_half_pos pada h: 0 < e * half. Taruh hf di have dengan h, dan terapkan hg pada h. Dua obtain dan dua cases memberi c, d, dan empat hipotesis. Beri hc dan hd ke exists_lt_both, lalu obtain dan cases memberi p. use p, constructor, exact hp, tiga intro. Terapkan h3 pada h5 dan pisahkan dengan cases: x berjarak kurang dari c dan kurang dari d. Tulis ulang dengan hs dan pisahkan dengan add_sub_add_comm. Beri hipotesisnya ke h dan h2 untuk mendapat dua selisih, dan beri keduanya ke abs_add_lt_of_halves: tujuannya keluar.",
+        "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hg, intro, intro, apply mul_half_pos at h, have h2 := hf h, apply hg at h, obtain h2, obtain h, cases hc, cases hd, have h3 := exists_lt_both hc hd, obtain h3, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h3 at h5, cases h5, rw [hs], rw [add_sub_add_comm], have h7 := h h4 h5, have h8 := h2 h4 h6, have h9 := abs_add_lt_of_halves h7 h8, exact h9"
+      ]
+    },
+    "limlaw.5": {
+      "name": "Latihan: mengurangi nol",
+      "teaches": "a - 0 = a",
+      "hints": [
+        "Untuk bekerja dengan fungsi yang limitnya 0, f x - 0 perlu dipendekkan menjadi f x. Buat kartu itu.",
+        "sub_def memberi a + -0. neg_zero mengubah -0 menjadi 0 dan add_zero menghapusnya.",
+        "rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
+      ]
+    },
+    "limlaw.6": {
+      "name": "Mengalikan bilangan tak negatif",
+      "teaches": "Kalau 0 ≤ a < b dan 0 ≤ c < d maka a * c < b * d. Taruh a * d di tengah",
+      "hints": [
+        "Bos dunia «Bilangan Positif» mengalikan pertidaksamaan antara bilangan positif. Nilai mutlak bisa 0, jadi perlu kartu untuk bilangan yang bernilai 0 atau lebih. Taruh a * d di tengah: a * c ≤ a * d dan a * d < b * d.",
+        "Dapatkan c ≤ d dengan le_of_lt dan beri bersama ha ke mul_le_mul_left: a * c ≤ a * d. Beri hc dan h2 ke lt_of_le_of_lt untuk mendapat 0 < d, dan beri bersama h1 ke mul_lt_mul_right: a * d < b * d. Sambungkan keduanya dengan lt_of_le_of_lt.",
+        "have h3 := le_of_lt h2, have h4 := mul_le_mul_left ha h3, have h5 := lt_of_le_of_lt hc h2, have h6 := mul_lt_mul_right h5 h1, have h7 := lt_of_le_of_lt h4 h6, exact h7"
+      ]
+    },
+    "limlaw.7": {
+      "name": "Fungsi yang menuju 0 kali fungsi terbatas",
+      "teaches": "Kalau limit f adalah 0 dan besar g kurang dari M, limit f * g adalah 0. Teruskan e * M⁻¹ ke f",
+      "hints": [
+        "f x mendekati 0 dan besar g x selalu kurang dari M. Maka hasil kalinya juga mendekati 0. Besar hasil kali adalah abs (f x) * abs (g x), dan faktor kedua kurang dari M, jadi teruskan ke f nilai e dibagi M.",
+        "Buka definisi dan pakai intro dua kali. Dapatkan 0 < e * M⁻¹ dengan inv_pos dan mul_pos, terapkan hf padanya, lalu obtain, cases, use c, constructor, exact hc, tiga intro. Beri kedua hipotesis ke h3 dan pendekkan dengan sub_zero_right: abs (f x) < e * M⁻¹. Ubah tujuan menjadi abs (f x) * abs (g x) < e dengan sub_zero_right, hs, dan abs_mul. Beri x ke hg, dapatkan dua abs_nonneg, dan beri keempatnya ke mul_lt_mul_of_nonneg. mul_assoc, mul_comm M⁻¹, mul_inv_of_pos, dan mul_one mengubah sisi kanan menjadi e.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := inv_pos hM, have h3 := mul_pos h h2, apply hf at h3, obtain h3, cases hc, use c, constructor, exact hc, intro, intro, intro, have h6 := h3 h4 h5, rw [sub_zero_right] at h6, rw [sub_zero_right], rw [hs], rw [abs_mul], have h7 := hg x, have h8 := abs_nonneg (f x), have h9 := abs_nonneg (g x), have h10 := mul_lt_mul_of_nonneg h8 h6 h9 h7, rw [mul_assoc] at h10, rw [mul_comm M⁻¹ M] at h10, have h11 := mul_inv_of_pos hM, rw [h11] at h10, rw [mul_one] at h10, exact h10"
+      ]
+    },
+    "limlaw.8": {
+      "name": "Latihan: kurang dari atau sama juga berbalik",
+      "teaches": "Kalau a ≤ b maka -b ≤ -a",
+      "hints": [
+        "Di dunia «Perbandingan» kamu melihat bahwa tanda minus membalik kurang dari. Ia juga membalik kurang dari atau sama. Buka ≤ dan pisahkan menjadi dua kasus.",
+        "Buka h dengan le_def dan pisahkan dengan cases. Ketika a < b, terapkan neg_lt_neg pada h lalu le_of_lt: itulah tujuannya. Ketika a = b, tulis ulang tujuan dengan h: -b ≤ -b, ditutup dengan le_refl.",
+        "rw [le_def] at h, cases h, apply neg_lt_neg at h, apply le_of_lt at h, exact h, rw [h], apply le_refl"
+      ]
+    },
+    "limlaw.9": {
+      "name": "Sedekat apa pun berarti sama",
+      "teaches": "Kalau jarak dua bilangan lebih kecil dari setiap bilangan positif, keduanya sama. Kalau jaraknya positif, masukkan jarak itu sendiri sebagai e untuk mendapat kontradiksi",
+      "hints": [
+        "Kalau jarak antara a dan b lebih kecil dari setiap bilangan positif, jarak itu 0 dan kedua bilangan sama. Jarak abs (a - b) bernilai 0 atau lebih. Kalau lebih besar dari 0, masukkan jarak itu sendiri sebagai e. Kalau sama dengan 0, buktikan bahwa a - b paling banyak 0 dan paling sedikit 0.",
+        "Taruh eq_of_sub_eq_zero di apply untuk mengubah tujuan menjadi a - b = 0. Dapatkan abs_nonneg (a - b), buka dengan le_def, dan pisahkan dengan cases. Ketika 0 < abs (a - b), terapkan h padanya: abs (a - b) < abs (a - b), selesai dengan lt_irrefl dan contradiction. Ketika 0 = abs (a - b), terapkan le_antisymm untuk memisah menjadi dua. Untuk yang pertama, tulis ulang 0 dengan h2 dan itu le_abs_self. Untuk yang kedua, dapatkan neg_le_abs (a - b), tulis ulang terbalik dengan h2 untuk mendapat -(a - b) ≤ 0, terapkan neg_le_neg, dan rapikan dengan neg_zero dan neg_neg.",
+        "apply eq_of_sub_eq_zero, have h2 := abs_nonneg (a - b), rw [le_def] at h2, cases h2, apply h at h2, apply lt_irrefl at h2, contradiction, apply le_antisymm, rw [h2], apply le_abs_self, have h3 := neg_le_abs (a - b), rw [← h2] at h3, apply neg_le_neg at h3, rw [neg_zero] at h3, rw [neg_neg] at h3, exact h3"
+      ]
+    },
+    "limlaw.10": {
+      "name": "Dekat ke keduanya dari satu titik",
+      "teaches": "Kalau c berjarak kurang dari setengah e dari a dan dari b, maka a dan b berjarak kurang dari e",
+      "hints": [
+        "Kalau satu bilangan c dekat dengan a dan dekat dengan b, maka a dan b saling dekat. a - b adalah (a - c) + (c - b). Balik selisih di h1 menjadi a - c dan pakai kartu dua setengah.",
+        "Pakai neg_sub terbalik pada h1 lalu abs_neg: abs (a - c) < e * half. Beri h1 dan h2 ke abs_add_lt_of_halves, pendekkan a - c + (c - b) menjadi a - b dengan sub_add_sub, dan serahkan.",
+        "rw [← neg_sub] at h1, rw [abs_neg] at h1, have h3 := abs_add_lt_of_halves h1 h2, rw [sub_add_sub] at h3, exact h3"
+      ]
+    },
+    "limlaw.11": {
+      "name": "Titik lain di dekatnya",
+      "teaches": "Dalam jarak d dari a ada bilangan yang bukan a. Beri d * half + a",
+      "hints": [
+        "Definisi limit hanya melihat x yang bukan a. Apakah benar ada x seperti itu di dekat a? Ada: a ditambah setengah d. Buktikan bahwa ia berbeda dari a dan berjarak kurang dari d dari a.",
+        "Beri d * half + a dengan use, dapatkan 0 < d * half dengan memberi h ke mul_half_pos, dan pisahkan dengan constructor. Untuk bagian pertama, beri h2 dan a ke add_lt_add_right dan pendekkan dengan zero_add: a < d * half + a, dan ne_of_gt mengubahnya menjadi pernyataan bahwa keduanya berbeda. Untuk bagian kedua, add_sub_cancel memberi abs (d * half) < d, dan le_of_lt dengan abs_of_nonneg menghapus abs. Beri h2 dan d * half ke add_lt_add_left dan rapikan dengan add_zero dan half_add_half: d * half < d.",
+        "use (d * half) + a, have h2 := mul_half_pos h, constructor, have h3 := add_lt_add_right h2 a, rw [zero_add] at h3, apply ne_of_gt at h3, exact h3, rw [add_sub_cancel], have h3 := le_of_lt h2, apply abs_of_nonneg at h3, rw [h3], have h4 := add_lt_add_left h2 (d * half), rw [add_zero] at h4, rw [half_add_half] at h4, exact h4"
+      ]
+    },
+    "limlaw.12": {
+      "name": "Bos: limit itu tunggal",
+      "teaches": "Suatu fungsi hanya punya satu limit di satu titik. Ambil titik yang dekat dengan kedua limit dan buat jarak antara kedua limit lebih kecil dari e",
+      "hints": [
+        "Kalau limit f di a adalah L dan juga M, maka L = M. Saatnya mengumpulkan kartu. Buktikan bahwa jarak antara L dan M lebih kecil dari setiap e positif. Teruskan setengah e ke kedua limit untuk mendapat dua d, dan ambil titik selain a yang berada di dalam keduanya. Di titik itu nilai f berjarak kurang dari setengah e dari L dan dari M.",
+        "Taruh eq_of_abs_sub_lt di apply, buka kedua definisi, dan pakai intro dua kali. Terapkan mul_half_pos pada h, beri h ke h1, dan terapkan h2 pada h. Dua obtain, dua cases. Beri hc dan hd ke exists_lt_both, lalu obtain dan cases memberi p. Beri hp dan a ke exists_near, lalu obtain dan cases memberi q. Terapkan h5 pada h6 dan pisahkan dengan cases. Beri hipotesisnya ke h3 dan h4 untuk mendapat dua jarak, dan beri keduanya ke abs_sub_lt: tujuannya keluar.",
+        "apply eq_of_abs_sub_lt, rw [lim_def] at h1, rw [lim_def] at h2, intro, intro, apply mul_half_pos at h, have h3 := h1 h, apply h2 at h, obtain h3, obtain h, cases hc, cases hd, have h5 := exists_lt_both hc hd, obtain h5, cases hp, have h6 := exists_near hp a, obtain h6, cases hq, apply h5 at h6, cases h6, have h8 := h3 hq h6, have h9 := h4 hq h7, have h10 := abs_sub_lt h8 h9, exact h10"
+      ]
+    },
+    "limlaw.c1": {
+      "name": "Tantangan: limit selisih dengan kartu",
+      "teaches": "Rangkai dua kartu limit untuk mendapat limit f - g",
+      "hints": [
+        "u memberi tanda minus pada yang dikembalikan g, dan s menjumlah f dan u. Jadi s adalah f dikurangi g. Definisi tidak perlu dibuka: rangkai kartu lawan suatu fungsi dan kartu jumlah.",
+        "Taruh lim_neg di have dengan hg dan hu: kamu mendapat Lim u a (-M). Taruh lim_add di have dengan hf, hipotesis itu, dan hs dan tujuannya keluar.",
+        "have h := lim_neg hg hu, have h2 := lim_add hf h hs, exact h2"
+      ]
+    },
+    "limlaw.c2": {
+      "name": "Tantangan: teorema apit",
+      "teaches": "Kalau f ≤ g ≤ s dan limit f dan s sama-sama L, limit g juga L",
+      "hints": [
+        "Kalau g terjepit di antara f dan s, dan keduanya menuju limit L yang sama, maka g juga menuju L. Ini tahap yang sangat panjang. Teruskan e yang kamu terima apa adanya ke f dan ke s, dapatkan dua d, dan cocokkan dengan exists_lt_both. Lalu pisahkan tujuan dengan abs_lt_of menjadi g x - L < e dan -(g x - L) < e. s menahan g dari atas dan f dari bawah.",
+        "Buka ketiga definisi dan pakai intro dua kali. Beri h ke hf dan terapkan hs pada h. Dua obtain, dua cases, exists_lt_both, obtain, cases, use p, constructor, exact hp, tiga intro. Terapkan h5 pada h6, pisahkan dengan cases, dan beri hipotesisnya ke h3 dan h4 untuk mendapat dua jarak. Terapkan abs_lt_of. Untuk bagian atas, beri x ke h2, tambahkan -L dengan add_le_add_right, dan pakai sub_def terbalik dua kali: g x - L ≤ s x - L. Sambungkan dengan le_abs_self (s x - L), le_trans, dan lt_of_le_of_lt. Untuk bagian bawah, beri x ke h1, dapatkan f x - L ≤ g x - L dengan cara yang sama, terapkan neg_le_neg, dan sambungkan dengan neg_le_abs (f x - L) untuk menutup.",
+        "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hs, intro, intro, have h3 := hf h, apply hs at h, obtain h3, obtain h, cases hc, cases hd, have h5 := exists_lt_both hc hd, obtain h5, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h5 at h6, cases h6, have h8 := h3 h h6, have h9 := h4 h h7, apply abs_lt_of, have h10 := h2 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, have h12 := le_abs_self (s x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h9, exact h14, have h10 := h1 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, apply neg_le_neg at h11, have h12 := neg_le_abs (f x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h8, exact h14"
+      ]
     }
   },
   "cards": {
@@ -8793,6 +9051,78 @@
     },
     "Rng.eq_zero_of_abs_eq_zero": {
       "about": "Bilangan yang nilai mutlaknya 0 adalah 0. Lewatkan hipotesis abs a = 0 dan keluar a = 0."
+    },
+    "Rng.lim_def": {
+      "about": "Definisi: Lim f a L berarti f x mendekati L ketika x mendekati a. Untuk setiap e positif ada d positif sehingga f x berjarak kurang dari e dari L selama x bukan a dan berjarak kurang dari d dari a. Buka dengan rw."
+    },
+    "Rng.lim_const": {
+      "about": "Fungsi yang selalu mengembalikan c punya limit c di mana pun. Diterapkan pada tujuan, tersisa f x = c untuk setiap x."
+    },
+    "Rng.lim_id": {
+      "about": "Fungsi yang mengembalikan masukannya punya limit a di a. Diterapkan pada tujuan, tersisa f x = x untuk setiap x."
+    },
+    "Rng.add_sub_add_right": {
+      "about": "Menambah bilangan yang sama pada keduanya tidak mengubah selisih. Memendekkan a + c - (b + c) menjadi a - b."
+    },
+    "Rng.lim_of_le": {
+      "about": "Kalau jarak f x ke L paling banyak jarak x ke a, limit f di a adalah L. Diterapkan pada tujuan, tersisa pertidaksamaan itu."
+    },
+    "Rng.lim_congr": {
+      "about": "Dua fungsi yang sama di luar a punya limit yang sama di a. Limit tidak melihat nilai di a sendiri. Beri limit dan kesamaannya ke have."
+    },
+    "Rng.neg_sub_neg": {
+      "about": "Selisih dua lawan adalah lawan dari selisihnya. Mengubah -a - -b menjadi -(a - b)."
+    },
+    "Rng.lim_neg": {
+      "about": "Kalau limit f adalah L, limit -f adalah -L. Beri limit dan g x = -f x ke have."
+    },
+    "Rng.abs_lt_add_of_sub": {
+      "about": "Kalau a berjarak kurang dari e dari b, nilai mutlak a lebih kecil dari abs b + e. Bilangan yang berdekatan besarnya mirip."
+    },
+    "Rng.lim_bound": {
+      "about": "Fungsi yang punya limit besarnya kurang dari abs L + 1 di dekat titik itu. Beri limitnya dan kamu mendapat hipotesis bahwa ada d seperti itu."
+    },
+    "Rng.lim_smul": {
+      "about": "Kalau limit f adalah L, limit k kali f, dengan k positif, adalah k * L. Beri 0 < k, limit, dan g x = k * f x ke have."
+    },
+    "Rng.add_sub_add_comm": {
+      "about": "Memisah selisih jumlah menjadi jumlah selisih. Mengubah a + b - (c + d) menjadi a - c + (b - d)."
+    },
+    "Rng.abs_add_lt": {
+      "about": "Kalau abs a < c dan abs b < d maka abs (a + b) < c + d. Ketaksamaan segitiga disambung dengan penjumlahan dua pertidaksamaan."
+    },
+    "Rng.abs_add_lt_of_halves": {
+      "about": "Kalau keduanya lebih kecil dari setengah e, jumlahnya lebih kecil dari e. Kunci membagi e menjadi dua saat menjumlah dua limit."
+    },
+    "Rng.lim_add": {
+      "about": "Limit jumlah: kalau limit f adalah L dan limit g adalah M, limit f + g adalah L + M. Beri kedua limit dan s x = f x + g x ke have."
+    },
+    "Rng.sub_zero_right": {
+      "about": "Mengurangi 0 tidak mengubah apa pun. Memendekkan a - 0 menjadi a."
+    },
+    "Rng.mul_lt_mul_of_nonneg": {
+      "about": "Mengalikan dua pertidaksamaan tegas antara bilangan yang bernilai 0 atau lebih. Kalau 0 ≤ a < b dan 0 ≤ c < d maka a * c < b * d."
+    },
+    "Rng.lim_zero_mul": {
+      "about": "Fungsi yang menuju 0 kali fungsi yang besarnya kurang dari M menuju 0. Beri limit, s x = f x * g x, 0 < M, dan abs (g x) < M ke have."
+    },
+    "Rng.neg_le_neg": {
+      "about": "Tanda minus juga membalik kurang dari atau sama. Kalau a ≤ b maka -b ≤ -a."
+    },
+    "Rng.eq_of_abs_sub_lt": {
+      "about": "Kalau jarak dua bilangan lebih kecil dari setiap bilangan positif, keduanya sama. Diterapkan pada tujuan a = b, tersisa bahwa jaraknya lebih kecil dari setiap e."
+    },
+    "Rng.abs_sub_lt": {
+      "about": "Kalau c berjarak kurang dari setengah e dari a dan dari b, maka a dan b berjarak kurang dari e. Ia menerima dua hipotesis, jadi pakai dengan have."
+    },
+    "Rng.exists_near": {
+      "about": "Dalam jarak d dari a ada bilangan yang bukan a. Beri 0 < d dan a ke have untuk mendapat hipotesis bahwa ada x seperti itu, dan keluarkan dengan obtain."
+    },
+    "Rng.lim_unique": {
+      "about": "Limit itu tunggal. Beri dua limit dari satu fungsi di satu titik dan kamu mendapat kesamaan keduanya."
+    },
+    "Rng.lim_squeeze": {
+      "about": "Teorema apit: kalau f ≤ g ≤ s dan limit f dan s sama-sama L, limit g juga L. Beri kedua limit dan kedua pertidaksamaan ke have."
     }
   }
 }

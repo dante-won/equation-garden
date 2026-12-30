@@ -148,6 +148,12 @@
     },
     "abs": {
       "name": "绝对值"
+    },
+    "limit": {
+      "name": "极限"
+    },
+    "limlaw": {
+      "name": "极限的法则"
     }
   },
   "stages": {
@@ -7512,6 +7518,258 @@
         "取出 le_abs_self a 和 neg_le_abs a，用 h 把两处的 abs a 变成 0，得到 a ≤ 0 和 -a ≤ 0。把第二个和 a 放进 add_le_add_right，用 neg_add 和 zero_add 化简，得到 0 ≤ a。把两者放进 le_antisymm，得到 a = 0。",
         "have h2 := le_abs_self a, have h3 := neg_le_abs a, rw [h] at h2, rw [h] at h3, have h4 := add_le_add_right h3 a, rw [neg_add] at h4, rw [zero_add] at h4, have h5 := le_antisymm h2 h4, exact h5"
       ]
+    },
+    "limit.1": {
+      "name": "极限",
+      "teaches": "新词Lim f a L和定义卡lim_def：x接近a时f x接近L。展开定义，代入一个正数试试",
+      "hints": [
+        "新的世界。f是接收一个数并给出一个数的函数。Lim f a L的意思是当x接近a时f x接近L，L叫做f在a处的极限。准确的意思写在定义卡lim_def上：无论给出怎样的正数e，都存在正数d，只要x与a的距离小于d，f x与L的距离就小于e。展开定义，在e的位置代入1。",
+        "对hf使用lim_def展开。把zero_lt_one放到have上得到0 < 1，再把hf放到apply上作用于这条假设，它就变成e为1的命题。直接交出即可。",
+        "rw [lim_def] at hf, have h := zero_lt_one, apply hf at h, exact h"
+      ]
+    },
+    "limit.2": {
+      "name": "常数函数的极限",
+      "teaches": "证明极限的路线：接收e，给出d，接收x并量距离。恒为c的函数极限是c",
+      "hints": [
+        "如果f总是给出c，那么它在任何地方的极限都是c。证明极限总是走同一条路：展开定义，用intro接收e和0 < e，用use给出d，用constructor分开。这个函数中f x与c的距离总是0，所以d取任何正数都行。",
+        "用lim_def展开目标，用两次intro。用use给出1，用constructor分开，0 < 1用zero_lt_one结束。用三次intro接收x和假设，用hf把f x改写成c，剩下abs (c - c) < e。sub_self和abs_zero把它变成0 < e，这就是h。",
+        "rw [lim_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, intro, rw [hf], rw [sub_self], rw [abs_zero], exact h"
+      ]
+    },
+    "limit.3": {
+      "name": "练习：原样返回的函数",
+      "teaches": "若f x = x，则在a处的极限是a。把e原样作为d给出",
+      "hints": [
+        "这个函数把接收的数原样返回。x接近a时f x也接近a。f x与a的距离就是x与a的距离，所以把e原样作为d给出。",
+        "用lim_def展开，用两次intro，再用use给出e。用constructor分开，0 < e用h结束。用三次intro，用hf把f x改写成x，最后接收的假设就是目标。",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, rw [hf], exact h3"
+      ]
+    },
+    "limit.4": {
+      "name": "加上同一个数后的差",
+      "teaches": "a + c - (b + c) = a - b。两个数加上同一个数，差不变",
+      "hints": [
+        "两个数都加上同一个数，它们的差不变。这是下一关要用的卡。把减法展开成加法和相反数，让c与-c相遇。",
+        "用sub_def展开减法，用neg_add_distrib把-(b + c)分成-b + -c。用add_comm换成-c + -b，再反向用add_assoc向前结合，得到a + c + -c + -b。用add_neg_cancel_right消去c，再反向用sub_def回到a - b。",
+        "rw [sub_def], rw [neg_add_distrib], rw [add_comm (-b) (-c)], rw [← add_assoc], rw [add_neg_cancel_right], rw [← sub_def], rfl"
+      ]
+    },
+    "limit.5": {
+      "name": "练习：平移的函数",
+      "teaches": "若f x = x + c，则在a处的极限是a + c。用上一关的卡缩短距离",
+      "hints": [
+        "这个函数给接收的数加上c。x接近a时，f x接近a + c。f x与a + c的差用上一关的卡变成x - a。",
+        "用lim_def展开，用两次intro，再用use给出e。用constructor分开，前一半用h结束。用三次intro，先用hf改写，再用add_sub_add_right，最后接收的假设就是目标。",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, rw [hf], rw [add_sub_add_right], exact h3"
+      ]
+    },
+    "limit.6": {
+      "name": "用距离压住",
+      "teaches": "若f x到L的距离不超过x到a的距离，则极限是L。把x代入假设hf",
+      "hints": [
+        "f x到L的距离从不超过x到a的距离。所以x接近a时，f x也只能接近L。这次d仍然是e。hf是关于所有x的命题，所以把它放到have上并给它x，得到关于当前x的命题。",
+        "lim_def、两次intro、use e、constructor、exact h、三次intro都和之前一样。把hf放到have上并给它x，得到abs (f x - L) ≤ abs (x - a)。把它和h3交给lt_of_le_of_lt，目标就出来了。",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, have h4 := hf x, have h5 := lt_of_le_of_lt h4 h3, exact h5"
+      ]
+    },
+    "limit.7": {
+      "name": "在别处相等的函数",
+      "teaches": "使用已知极限的路线：作用到e上，用obtain取出d，用cases分开。在a以外相等的两个函数在a处极限相同",
+      "hints": [
+        "这次极限是一条假设。g在a以外的地方与f相同。定义里有x ≠ a的原因就在这里：极限不看a这一点本身的值。已知的极限这样用：把hf作用到接收的0 < e上，它变成“存在这样的d”的命题；用obtain取出那个数，用cases把“且”分开。",
+        "展开两处定义，用两次intro。把hf放到apply上作用于h，用obtain h取出c和hc，用cases hc分开。用use给出c，然后constructor、exact hc。三次intro之后，把hg放到have上并给它h2，得到g x = f x，用它改写目标。把h放到have上并给它h2和h3，目标就出来了。",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := hg h2, rw [h4], have h5 := h h2 h3, exact h5"
+      ]
+    },
+    "limit.8": {
+      "name": "练习：两个相反数的差",
+      "teaches": "-a - -b = -(a - b)",
+      "hints": [
+        "两个相反数的差是差的相反数。这是下一关要用的卡。展开减法，让两边变成同样的形状。",
+        "用两次sub_def把两边的减法都展开。用neg_add_distrib把右边的-(a + -b)分开，两边就一致了。",
+        "rw [sub_def], rw [sub_def], rw [neg_add_distrib], rfl"
+      ]
+    },
+    "limit.9": {
+      "name": "相反函数的极限",
+      "teaches": "若f的极限是L，则-f的极限是-L。把得到的e原样交给f",
+      "hints": [
+        "如果g给出f的值的相反数，极限也变成相反数，因为-f x与-L的距离就是f x与L的距离。把接收的e原样交给hf得到d，再把这个d给出。",
+        "像前两关那样：展开定义，两次intro，把hf作用于h，obtain h，cases hc，use c，constructor，exact hc，三次intro。用hg改写g x，再用neg_sub_neg和abs_neg，目标变成abs (f x - L) < e。把h放到have上并给它h2和h3，就得到它。",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, rw [hg], rw [neg_sub_neg], rw [abs_neg], have h4 := h h2 h3, exact h4"
+      ]
+    },
+    "limit.10": {
+      "name": "接近的数大小也相近",
+      "teaches": "若abs (a - b) < e，则abs a < abs b + e。把a - b和b代入三角不等式",
+      "hints": [
+        "如果a与b的距离小于e，那么a的绝对值小于b的绝对值加e。a就是(a - b) + b。把这两个数代入三角不等式。",
+        "把abs_add放到have上并给它a - b和b，用sub_add_cancel把左边缩成abs a。把add_lt_add_right放到have上并给它h和abs b，得到abs (a - b) + abs b < e + abs b。用lt_of_le_of_lt把两者接起来，对目标用add_comm对齐形状，然后交出。",
+        "have h2 := abs_add (a - b) b, rw [sub_add_cancel] at h2, have h3 := add_lt_add_right h (abs b), have h4 := lt_of_le_of_lt h2 h3, rw [add_comm], exact h4"
+      ]
+    },
+    "limit.11": {
+      "name": "有极限就在附近有界",
+      "teaches": "有极限的函数在a附近大小不超过abs L + 1。取e为1",
+      "hints": [
+        "如果f的极限是L，那么在a附近f x停留在L的旁边，所以大小不会无限增大。这次轮到你选e。选1，再用上一关的卡收尾。",
+        "展开hf，取出zero_lt_one并把hf作用于它，得到存在d的命题。obtain h，cases hc，use c，constructor，exact hc，三次intro。把h放到have上并给它h2和h3，得到abs (f x - L) < 1，再对它用abs_lt_add_of_sub，就是目标。",
+        "rw [lim_def] at hf, have h := zero_lt_one, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := h h2 h3, apply abs_lt_add_of_sub at h4, exact h4"
+      ]
+    },
+    "limit.12": {
+      "name": "首领：乘以正数的函数",
+      "teaches": "若f的极限是L，则k * f的极限是k * L（k为正）。交给f的是e * k⁻¹",
+      "hints": [
+        "g给出f的值乘以正数k。k * f x与k * L的距离是f x与L的距离的k倍。所以把e原样交给f是不够的，要交出e除以k，即e * k⁻¹。首先要证明它是正数。",
+        "展开定义，两次intro。把hk交给inv_pos，再把h和它交给mul_pos，得到0 < e * k⁻¹。把hf作用于它，然后obtain、cases、use c、constructor、exact hc、三次intro。用hg改写，反向用mul_sub结合成k * (f x - L)，用abs_mul分开。用le_of_lt和abs_of_nonneg得到abs k = k并改写。把两条假设交给h3，再连同hk交给mul_lt_mul_left，得到k * abs (f x - L) < k * (e * k⁻¹)。用mul_comm e、反向的mul_assoc、mul_inv_of_pos和one_mul把右边缩成e。",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := inv_pos hk, have h3 := mul_pos h h2, apply hf at h3, obtain h3, cases hc, use c, constructor, exact hc, intro, intro, intro, rw [hg], rw [← mul_sub], rw [abs_mul], have h6 := le_of_lt hk, apply abs_of_nonneg at h6, rw [h6], have h7 := h3 h4 h5, have h8 := mul_lt_mul_left hk h7, rw [mul_comm e k⁻¹] at h8, rw [← mul_assoc] at h8, have h9 := mul_inv_of_pos hk, rw [h9] at h8, rw [one_mul] at h8, exact h8"
+      ]
+    },
+    "limit.c1": {
+      "name": "挑战：用卡求极限",
+      "teaches": "把极限卡接起来用。不必展开定义",
+      "hints": [
+        "f把接收的数原样返回，g给它加上负号。g在a处的极限是-a。这次不需要展开定义，用之前得到的两张极限卡就够了。",
+        "把lim_id放到have上并给它hf和a，得到Lim f a a。把lim_neg放到have上并给它这条假设和hg，目标就出来了。",
+        "have h := lim_id hf a, have h2 := lim_neg h hg, exact h2"
+      ]
+    },
+    "limit.c2": {
+      "name": "挑战：翻转并平移的函数",
+      "teaches": "若f x = c - x，则在a处的极限是c - a。把差的顺序翻转来对齐距离",
+      "hints": [
+        "这个函数用c减去接收的数。x接近a时，f x接近c - a。只需证明c - x - (c - a)的绝对值等于x - a的绝对值。把两个差的顺序翻转写成相反数，再用这个世界得到的两张卡。",
+        "use e、三次intro和用hf改写都和前面的关卡一样。反向用neg_sub，把c - x变成-(x - c)，把c - a变成-(a - c)。用neg_sub_neg和abs_neg去掉外面的符号，剩下abs (x - c - (a - c))。用sub_def展开两个差，再用add_sub_add_right，得到abs (x - a)。",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, rw [hf], rw [← neg_sub x c], rw [← neg_sub a c], rw [neg_sub_neg], rw [abs_neg], rw [sub_def x c], rw [sub_def a c], rw [add_sub_add_right], exact h3"
+      ]
+    },
+    "limlaw.1": {
+      "name": "两个和的差",
+      "teaches": "a + b - (c + d) = a - c + (b - d)。把和的差分成差的和",
+      "hints": [
+        "要求和的极限，必须把f x + g x与L + M的差分成f一侧的差和g一侧的差。先做出完成这件事的卡。展开所有减法，交换中间两项的位置。",
+        "用三次sub_def，用neg_add_distrib把-(c + d)分开。用两次add_assoc把两边变成a + (…)的形状，再反向用add_assoc，一边把b与-c结合，另一边把-c与b结合。用add_comm把b + -c换成-c + b，两边就一致了。",
+        "rw [sub_def], rw [sub_def], rw [sub_def], rw [neg_add_distrib], rw [add_assoc], rw [add_assoc], rw [← add_assoc b (-c) (-d)], rw [← add_assoc (-c) b (-d)], rw [add_comm b (-c)], rfl"
+      ]
+    },
+    "limlaw.2": {
+      "name": "用三角不等式相加",
+      "teaches": "若abs a < c且abs b < d，则abs (a + b) < c + d",
+      "hints": [
+        "如果两个数的绝对值分别小于c和d，那么和的绝对值小于c + d。把三角不等式和不等式相加接起来即可。",
+        "把abs_add放到have上并给它a和b。把h1和h2交给add_lt_add，得到abs a + abs b < c + d。用lt_of_le_of_lt把两者接起来，目标就出来了。",
+        "have h3 := abs_add a b, have h4 := add_lt_add h1 h2, have h5 := lt_of_le_of_lt h3 h4, exact h5"
+      ]
+    },
+    "limlaw.3": {
+      "name": "练习：凑两个一半",
+      "teaches": "若两个都小于e的一半，则和小于e",
+      "hints": [
+        "这是把两个极限相加时的诀窍。把得到的e分成两半，各交给一个函数：两个差各自小于e的一半，和就小于e。用上一关的卡和把两个一半相加的卡。",
+        "把abs_add_lt放到have上并给它h1和h2，得到abs (a + b) < e * half + e * half。用half_add_half把右边缩成e，然后交出。",
+        "have h3 := abs_add_lt h1 h2, rw [half_add_half] at h3, exact h3"
+      ]
+    },
+    "limlaw.4": {
+      "name": "和的极限",
+      "teaches": "若f的极限是L、g的极限是M，则f + g的极限是L + M。各交出e的一半，再用exists_lt_both把两个d合在一起",
+      "hints": [
+        "这个世界的第一个大定理。如果s给出f x + g x，它的极限是L + M。把得到的e的一半分别交给f和g，会得到两个d。x必须在两个d之内，所以用“正数与乘积”世界的卡exists_lt_both得到一个不超过两者的正数，并把它给出。很长，但每一步你都做过。",
+        "展开三个定义，两次intro。把mul_half_pos作用于h，得到0 < e * half。把hf放到have上并给它h，再把hg作用于h。两次obtain、两次cases得到c、d和四条假设。把hc和hd交给exists_lt_both，再用obtain和cases得到p。use p、constructor、exact hp、三次intro。把h3作用于h5并用cases分开：x在c之内也在d之内。用hs改写，用add_sub_add_comm分开。把假设交给h和h2得到两个差，再交给abs_add_lt_of_halves，目标就出来了。",
+        "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hg, intro, intro, apply mul_half_pos at h, have h2 := hf h, apply hg at h, obtain h2, obtain h, cases hc, cases hd, have h3 := exists_lt_both hc hd, obtain h3, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h3 at h5, cases h5, rw [hs], rw [add_sub_add_comm], have h7 := h h4 h5, have h8 := h2 h4 h6, have h9 := abs_add_lt_of_halves h7 h8, exact h9"
+      ]
+    },
+    "limlaw.5": {
+      "name": "练习：减去0",
+      "teaches": "a - 0 = a",
+      "hints": [
+        "要处理极限为0的函数，必须把f x - 0缩成f x。做出这张卡。",
+        "用sub_def展开得到a + -0。用neg_zero把-0变成0，用add_zero消去。",
+        "rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
+      ]
+    },
+    "limlaw.6": {
+      "name": "非负数相乘",
+      "teaches": "若0 ≤ a < b且0 ≤ c < d，则a * c < b * d。中间放a * d",
+      "hints": [
+        "“正数与乘积”世界的首领把正数之间的不等式相乘。绝对值可能是0，所以需要一张关于非负数的卡。中间放a * d：a * c ≤ a * d，且a * d < b * d。",
+        "用le_of_lt得到c ≤ d，连同ha交给mul_le_mul_left，得到a * c ≤ a * d。把hc和h2交给lt_of_le_of_lt得到0 < d，连同h1交给mul_lt_mul_right，得到a * d < b * d。用lt_of_le_of_lt把两者接起来。",
+        "have h3 := le_of_lt h2, have h4 := mul_le_mul_left ha h3, have h5 := lt_of_le_of_lt hc h2, have h6 := mul_lt_mul_right h5 h1, have h7 := lt_of_le_of_lt h4 h6, exact h7"
+      ]
+    },
+    "limlaw.7": {
+      "name": "趋于0的函数与有界函数的积",
+      "teaches": "若f的极限是0且g的大小小于M，则f * g的极限是0。交给f的是e * M⁻¹",
+      "hints": [
+        "f x接近0，而g x的大小总是小于M。那么积也接近0。积的大小是abs (f x) * abs (g x)，后一个因子小于M，所以交给f的是e除以M。",
+        "展开定义，两次intro。用inv_pos和mul_pos得到0 < e * M⁻¹，把hf作用于它，然后obtain、cases、use c、constructor、exact hc、三次intro。把两条假设交给h3，用sub_zero_right缩短，得到abs (f x) < e * M⁻¹。目标也用sub_zero_right、hs和abs_mul变成abs (f x) * abs (g x) < e。把x交给hg，取出两个abs_nonneg，把四条都交给mul_lt_mul_of_nonneg。右边用mul_assoc、mul_comm M⁻¹、mul_inv_of_pos和mul_one变成e。",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := inv_pos hM, have h3 := mul_pos h h2, apply hf at h3, obtain h3, cases hc, use c, constructor, exact hc, intro, intro, intro, have h6 := h3 h4 h5, rw [sub_zero_right] at h6, rw [sub_zero_right], rw [hs], rw [abs_mul], have h7 := hg x, have h8 := abs_nonneg (f x), have h9 := abs_nonneg (g x), have h10 := mul_lt_mul_of_nonneg h8 h6 h9 h7, rw [mul_assoc] at h10, rw [mul_comm M⁻¹ M] at h10, have h11 := mul_inv_of_pos hM, rw [h11] at h10, rw [mul_one] at h10, exact h10"
+      ]
+    },
+    "limlaw.8": {
+      "name": "练习：小于等于也会翻转",
+      "teaches": "若a ≤ b，则-b ≤ -a",
+      "hints": [
+        "在“大小”世界里看到过，加上负号会让“小于”翻转。“小于等于”也一样。展开≤，分成两种情况。",
+        "对h用le_def展开，用cases分开。a < b时，把neg_lt_neg作用于h，再作用le_of_lt，就是目标。a = b时，用h改写目标，得到-b ≤ -b，用le_refl结束。",
+        "rw [le_def] at h, cases h, apply neg_lt_neg at h, apply le_of_lt at h, exact h, rw [h], apply le_refl"
+      ]
+    },
+    "limlaw.9": {
+      "name": "无限接近就相等",
+      "teaches": "若两个数的距离小于每个正数，则它们相等。若距离为正，把距离本身代入e得到矛盾",
+      "hints": [
+        "如果a与b的距离小于任何正数，那么这个距离是0，两个数相等。距离abs (a - b)是非负的。如果它大于0，就把距离本身代入e。如果它等于0，就证明a - b既不大于0也不小于0。",
+        "把eq_of_sub_eq_zero放到apply上，把目标变成a - b = 0。取出abs_nonneg (a - b)，用le_def展开并用cases分开。0 < abs (a - b)时，把h作用于它，得到abs (a - b) < abs (a - b)，用lt_irrefl和contradiction结束。0 = abs (a - b)时，作用le_antisymm分成两个。前一个用h2改写0，就是le_abs_self。后一个取出neg_le_abs (a - b)，反向用h2得到-(a - b) ≤ 0，作用neg_le_neg，再用neg_zero和neg_neg整理。",
+        "apply eq_of_sub_eq_zero, have h2 := abs_nonneg (a - b), rw [le_def] at h2, cases h2, apply h at h2, apply lt_irrefl at h2, contradiction, apply le_antisymm, rw [h2], apply le_abs_self, have h3 := neg_le_abs (a - b), rw [← h2] at h3, apply neg_le_neg at h3, rw [neg_zero] at h3, rw [neg_neg] at h3, exact h3"
+      ]
+    },
+    "limlaw.10": {
+      "name": "从一点同时接近两者",
+      "teaches": "若c与a、与b的距离都小于e的一半，则a与b的距离小于e",
+      "hints": [
+        "如果某个数c既接近a又接近b，那么a和b也彼此接近。a - b就是(a - c) + (c - b)。把h1里的差翻转成a - c，再用凑两个一半的卡。",
+        "对h1反向用neg_sub，再用abs_neg，得到abs (a - c) < e * half。把h1和h2交给abs_add_lt_of_halves，用sub_add_sub把a - c + (c - b)缩成a - b，然后交出。",
+        "rw [← neg_sub] at h1, rw [abs_neg] at h1, have h3 := abs_add_lt_of_halves h1 h2, rw [sub_add_sub] at h3, exact h3"
+      ]
+    },
+    "limlaw.11": {
+      "name": "附近的另一个点",
+      "teaches": "在a的d范围内有不是a的数。给出d * half + a",
+      "hints": [
+        "极限的定义只看不是a的x。a的附近真的有这样的x吗？有：a加上d的一半。证明它与a不同，并且与a的距离小于d。",
+        "用use给出d * half + a，把h交给mul_half_pos得到0 < d * half，然后用constructor分开。前一半把h2和a交给add_lt_add_right，用zero_add缩短，得到a < d * half + a，再作用ne_of_gt就变成“不相等”的命题。后一半用add_sub_cancel得到abs (d * half) < d，用le_of_lt和abs_of_nonneg去掉abs。把h2和d * half交给add_lt_add_left，用add_zero和half_add_half整理，得到d * half < d。",
+        "use (d * half) + a, have h2 := mul_half_pos h, constructor, have h3 := add_lt_add_right h2 a, rw [zero_add] at h3, apply ne_of_gt at h3, exact h3, rw [add_sub_cancel], have h3 := le_of_lt h2, apply abs_of_nonneg at h3, rw [h3], have h4 := add_lt_add_left h2 (d * half), rw [add_zero] at h4, rw [half_add_half] at h4, exact h4"
+      ]
+    },
+    "limlaw.12": {
+      "name": "首领：极限是唯一的",
+      "teaches": "一个函数在一点的极限只有一个。取一个同时接近两个极限的点，使两个极限的距离小于e",
+      "hints": [
+        "如果f在a处的极限既是L又是M，那么L = M。该把卡汇集起来了。只需证明L与M的距离小于每个正数e。把e的一半交给两个极限得到两个d，再取一个在两者之内且不是a的点。在这一点，f的值与L、与M的距离都小于e的一半。",
+        "把eq_of_abs_sub_lt放到apply上，展开两个定义，两次intro。把mul_half_pos作用于h，把h交给h1，再把h2作用于h。两次obtain，两次cases。把hc和hd交给exists_lt_both，再用obtain和cases得到p。把hp和a交给exists_near，再用obtain和cases得到q。把h5作用于h6并用cases分开。把假设交给h3和h4得到两个距离，再交给abs_sub_lt，目标就出来了。",
+        "apply eq_of_abs_sub_lt, rw [lim_def] at h1, rw [lim_def] at h2, intro, intro, apply mul_half_pos at h, have h3 := h1 h, apply h2 at h, obtain h3, obtain h, cases hc, cases hd, have h5 := exists_lt_both hc hd, obtain h5, cases hp, have h6 := exists_near hp a, obtain h6, cases hq, apply h5 at h6, cases h6, have h8 := h3 hq h6, have h9 := h4 hq h7, have h10 := abs_sub_lt h8 h9, exact h10"
+      ]
+    },
+    "limlaw.c1": {
+      "name": "挑战：用卡求差的极限",
+      "teaches": "把两张极限卡接起来，求f - g的极限",
+      "hints": [
+        "u给g的值加上负号，s把f与u相加。也就是说s是f减g。不必展开定义：把相反函数的卡和求和的卡接起来。",
+        "把lim_neg放到have上并给它hg和hu，得到Lim u a (-M)。把lim_add放到have上并给它hf、这条假设和hs，目标就出来了。",
+        "have h := lim_neg hg hu, have h2 := lim_add hf h hs, exact h2"
+      ]
+    },
+    "limlaw.c2": {
+      "name": "挑战：夹逼定理",
+      "teaches": "若f ≤ g ≤ s且f与s的极限都是L，则g的极限也是L",
+      "hints": [
+        "如果g夹在f和s之间，而两边都趋于同一个极限L，那么g也趋于L。这是很长的一关。把得到的e原样交给f和s，得到两个d，用exists_lt_both合在一起。然后用abs_lt_of把目标分成g x - L < e和-(g x - L) < e。上面由s挡住，下面由f挡住。",
+        "展开三个定义，两次intro。把h交给hf，把hs作用于h。两次obtain、两次cases、exists_lt_both、obtain、cases、use p、constructor、exact hp、三次intro。把h5作用于h6并用cases分开，把假设交给h3和h4得到两个距离。作用abs_lt_of。上半部分：把x交给h2，用add_le_add_right加上-L，再反向用两次sub_def，得到g x - L ≤ s x - L。用le_abs_self (s x - L)、le_trans和lt_of_le_of_lt接起来。下半部分：把x交给h1，用同样的方法得到f x - L ≤ g x - L，作用neg_le_neg，再与neg_le_abs (f x - L)接起来结束。",
+        "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hs, intro, intro, have h3 := hf h, apply hs at h, obtain h3, obtain h, cases hc, cases hd, have h5 := exists_lt_both hc hd, obtain h5, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h5 at h6, cases h6, have h8 := h3 h h6, have h9 := h4 h h7, apply abs_lt_of, have h10 := h2 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, have h12 := le_abs_self (s x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h9, exact h14, have h10 := h1 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, apply neg_le_neg at h11, have h12 := neg_le_abs (f x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h8, exact h14"
+      ]
     }
   },
   "cards": {
@@ -8793,6 +9051,78 @@
     },
     "Rng.eq_zero_of_abs_eq_zero": {
       "about": "绝对值是 0 的数是 0。放入假设 abs a = 0，得到 a = 0。"
+    },
+    "Rng.lim_def": {
+      "about": "定义：Lim f a L的意思是当x接近a时f x接近L。无论给出怎样的正数e，都存在正数d，只要x不是a且与a的距离小于d，f x与L的距离就小于e。用rw展开。"
+    },
+    "Rng.lim_const": {
+      "about": "恒为c的函数在任何地方的极限都是c。作用于目标后，剩下证明对每个x有f x = c。"
+    },
+    "Rng.lim_id": {
+      "about": "原样返回的函数在a处的极限是a。作用于目标后，剩下证明对每个x有f x = x。"
+    },
+    "Rng.add_sub_add_right": {
+      "about": "两个数加上同一个数，差不变。把a + c - (b + c)缩成a - b。"
+    },
+    "Rng.lim_of_le": {
+      "about": "若f x到L的距离不超过x到a的距离，则f在a处的极限是L。作用于目标后，剩下证明那个不等式。"
+    },
+    "Rng.lim_congr": {
+      "about": "在a以外相等的两个函数在a处的极限相同。极限不看a这一点本身的值。给have极限和等式。"
+    },
+    "Rng.neg_sub_neg": {
+      "about": "两个相反数的差是差的相反数。把-a - -b变成-(a - b)。"
+    },
+    "Rng.lim_neg": {
+      "about": "若f的极限是L，则-f的极限是-L。给have极限和g x = -f x。"
+    },
+    "Rng.abs_lt_add_of_sub": {
+      "about": "若a与b的距离小于e，则a的绝对值小于abs b + e。接近的数大小也相近。"
+    },
+    "Rng.lim_bound": {
+      "about": "有极限的函数在该点附近大小小于abs L + 1。给它极限，就得到存在这样的d的假设。"
+    },
+    "Rng.lim_smul": {
+      "about": "若f的极限是L，则乘以正数k的函数的极限是k * L。给have 0 < k、极限和g x = k * f x。"
+    },
+    "Rng.add_sub_add_comm": {
+      "about": "把和的差分成差的和。把a + b - (c + d)变成a - c + (b - d)。"
+    },
+    "Rng.abs_add_lt": {
+      "about": "若abs a < c且abs b < d，则abs (a + b) < c + d。这是把三角不等式与不等式相加接起来的卡。"
+    },
+    "Rng.abs_add_lt_of_halves": {
+      "about": "若两个都小于e的一半，则和小于e。这是把两个极限相加时把e分成两半的诀窍。"
+    },
+    "Rng.lim_add": {
+      "about": "和的极限：若f的极限是L、g的极限是M，则f + g的极限是L + M。给have两个极限和s x = f x + g x。"
+    },
+    "Rng.sub_zero_right": {
+      "about": "减去0不变。把a - 0缩成a。"
+    },
+    "Rng.mul_lt_mul_of_nonneg": {
+      "about": "把非负数之间的两个“小于”两边相乘。若0 ≤ a < b且0 ≤ c < d，则a * c < b * d。"
+    },
+    "Rng.lim_zero_mul": {
+      "about": "趋于0的函数乘以大小小于M的函数，仍趋于0。给have极限、s x = f x * g x、0 < M和abs (g x) < M。"
+    },
+    "Rng.neg_le_neg": {
+      "about": "加上负号也会让“小于等于”翻转。若a ≤ b，则-b ≤ -a。"
+    },
+    "Rng.eq_of_abs_sub_lt": {
+      "about": "若两个数的距离小于每个正数，则它们相等。作用于目标a = b后，剩下证明这个距离小于每个e。"
+    },
+    "Rng.abs_sub_lt": {
+      "about": "若c与a、与b的距离都小于e的一半，则a与b的距离小于e。它接收两条假设，所以用have。"
+    },
+    "Rng.exists_near": {
+      "about": "在a的d范围内有不是a的数。给have 0 < d和a，就得到存在这样的x的假设，再用obtain取出。"
+    },
+    "Rng.lim_unique": {
+      "about": "极限是唯一的。给它一个函数在一点的两个极限，就得到两者相等的等式。"
+    },
+    "Rng.lim_squeeze": {
+      "about": "夹逼定理：若f ≤ g ≤ s且f与s的极限都是L，则g的极限也是L。给have两个极限和两个不等式。"
     }
   }
 }

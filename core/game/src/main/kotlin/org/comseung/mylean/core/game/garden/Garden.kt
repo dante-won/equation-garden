@@ -518,13 +518,16 @@ object TreeLayout {
     const val REAL: TreeId = "real"
 
     /**
-     * 실수 나무. 줄기를 따라 아래에서 위로 건다: 순서, 양수와 곱, 절댓값.
+     * 실수 나무. 줄기를 따라 아래에서 위로 건다: 순서, 양수와 곱, 절댓값, 그 위로 극한과 극한의 법칙.
      * 첫 월드는 대수 나무의 체 보스가 연다.
      */
     val REAL_PLANNED: List<Slot> get() = listOf(
         Slot("less", GameText["world.less"], 170f, 452f, emptyList()),
         Slot("posit", GameText["world.posit"], 170f, 352f, listOf("less")),
         Slot("abs", GameText["world.abs"], 170f, 238f, listOf("posit")),
+        // 둘째 묶음: 극한은 절댓값에서 오른쪽 위로 난 가지이고, 극한의 법칙은 거기서 줄기 꼭대기로 올라간다.
+        Slot("limit", GameText["world.limit"], 236f, 180f, listOf("abs")),
+        Slot("limlaw", GameText["world.limlaw"], 160f, 96f, listOf("limit")),
     )
 
     val PLANNED: List<Slot> get() = listOf(

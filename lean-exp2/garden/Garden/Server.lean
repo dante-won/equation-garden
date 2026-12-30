@@ -333,7 +333,7 @@ def cardSlotsOf (type : Expr) (keep : Nat := 0) : MetaM (List String × List Str
         nums := nums ++ [toString d.userName]
     return (hyps, nums)
 
-/-- Which operation a card is about: `add`, `sub`, `mul`, `pow`, `inv`, `logic`, `le` or `dvd`.
+/-- Which operation a card is about: `add`, `sub`, `mul`, `pow`, `inv`, `logic`, `le`, `dvd` or `lim`.
 The hand groups its cards by this, not by the world that gave them: `add_zero` comes
 from the seed world, `add_comm` from the addition world and `mul_left_comm` from the
 power world, and a player looking for one of them thinks of the operation.
@@ -350,7 +350,9 @@ no addition. -/
 def cardOp (statement : String) : String :=
   let has (sign : String) : Bool := (statement.splitOn sign).length > 1
   let map : Bool := statement.startsWith "f " || has " f " || has "(f "
-  if has "∣" then "dvd"
+  -- A card about a limit is a limit card whatever else is in it.
+  if has "Lim " then "lim"
+  else if has "∣" then "dvd"
   else if has "≤" then "le"
   else if has "^" then "pow"
   else if has "⁻¹" then "inv"
