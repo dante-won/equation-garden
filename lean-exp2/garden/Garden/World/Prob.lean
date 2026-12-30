@@ -6,12 +6,13 @@ import Garden.StageCmd
 import Garden.Tactic
 
 /-!
-# 확률 나무: 사건과 확률(본줄기 14, 도전 4), 조건부 확률(본줄기 14, 도전 3), 기댓값(본줄기 16, 도전 4)
+# 확률 나무: 사건(본줄기 13, 도전 3), 사건과 확률(본줄기 14, 도전 4), 조건부 확률(본줄기 14, 도전 3), 기댓값(본줄기 16, 도전 4)
 
 대수 나무의 "펴고 묶기" 보스가 연다. 확률은 환 `R` 의 수이고, 나무는 대수 나무와 손패를 함께 쓴다.
 
 * 새 종류 `Ev`(사건)가 더해진다. `A ∩ B`, `A ∪ B`, `Aᶜ`, `∅`, `Ω` 로 적는다. 사건이 무엇으로 이루어졌는지는
-  보지 않는다: 사건끼리의 규칙 카드 열 장과 확률의 규칙 카드 둘(`P_univ`, `P_add`)만 안다.
+  보지 않는다: 사건끼리의 규칙 카드 열 장(불 대수의 공리)과 확률의 규칙 카드 둘(`P_univ`, `P_add`)만 안다.
+  사건을 쪼개는 정리(`split`, `union_rest` 같은 것)는 "사건" 월드에서 그 열 장으로 증명해 얻는다.
   `P ∅ = 0`, 여사건의 확률, 포함과 배제는 판에서 증명한다.
 * 환에 순서가 없으므로 "확률은 0 이상 1 이하"는 다루지 않는다. 나눗셈도 없어서 조건부 확률은
   곱셈으로 적는다(`mul_rule : Pc A B * P B = P (A ∩ B)`). 독립은 가정으로 적는다(`P (A ∩ B) = P A * P B`).
@@ -51,15 +52,15 @@ noncomputable def E (X : R) : R := model.E X
 /-! ## Rule cards -/
 
 theorem inter_comm (A B : Ev) : A ∩ B = B ∩ A := model.inter_comm A B
-theorem inter_self (A : Ev) : A ∩ A = A := model.inter_self A
+theorem union_comm (A B : Ev) : A ∪ B = B ∪ A := model.union_comm A B
+theorem inter_assoc (A B C : Ev) : A ∩ B ∩ C = A ∩ (B ∩ C) := model.inter_assoc A B C
+theorem union_assoc (A B C : Ev) : A ∪ B ∪ C = A ∪ (B ∪ C) := model.union_assoc A B C
+theorem inter_union (A B C : Ev) : A ∩ (B ∪ C) = A ∩ B ∪ A ∩ C := model.inter_union A B C
+theorem union_distrib (A B C : Ev) : A ∪ B ∩ C = (A ∪ B) ∩ (A ∪ C) := model.union_distrib A B C
 theorem inter_univ (A : Ev) : A ∩ Ω = A := model.inter_univ A
-theorem union_compl (A : Ev) : A ∪ Aᶜ = Ω := model.union_compl A
+theorem union_empty (A : Ev) : A ∪ ∅ = A := model.union_empty A
 theorem inter_compl (A : Ev) : A ∩ Aᶜ = ∅ := model.inter_compl A
-theorem compl_univ : Ωᶜ = (∅ : Ev) := model.compl_univ
-theorem split (A B : Ev) : A ∩ B ∪ A ∩ Bᶜ = A := model.split A B
-theorem split_disj (A B : Ev) : A ∩ B ∩ (A ∩ Bᶜ) = ∅ := model.split_disj A B
-theorem union_rest (A B : Ev) : A ∪ B ∩ Aᶜ = A ∪ B := model.union_rest A B
-theorem rest_disj (A B : Ev) : A ∩ (B ∩ Aᶜ) = ∅ := model.rest_disj A B
+theorem union_compl (A : Ev) : A ∪ Aᶜ = Ω := model.union_compl A
 theorem P_univ : P Ω = 1 := model.P_univ
 theorem P_add (A B : Ev) (h : A ∩ B = ∅) : P (A ∪ B) = P A + P B := model.P_add A B h
 theorem mul_rule (A B : Ev) : Pc A B * P B = P (A ∩ B) := model.mul_rule A B
@@ -69,10 +70,236 @@ theorem E_E_mul (X Y : R) : E (E X * Y) = E X * E Y := model.E_E_mul X Y
 theorem var_def (X : R) : Var X = E (X * X) - E X * E X := rfl
 theorem cov_def (X Y : R) : Cov X Y = E (X * Y) - E X * E Y := rfl
 
+Stage "event.1" "반드시 일어나는 사건과 겹치면" theorem par: 3
+  teaches: "새 종류 사건(A, B, C)과 ∩(그리고). 반드시 일어나는 사건 Ω와 겹쳐도 그대로다"
+  cards: [inter_comm, inter_univ]
+  hints: "새 나무에 왔습니다. 이 나무의 주인공은 사건입니다. A, B, C로 적고, \"주사위가 짝수가 나온다\" 같은 것입니다. A ∩ B는 \"A이고 B\", 곧 둘 다 일어나는 사건입니다. Ω는 반드시 일어나는 사건입니다. 규칙 카드 두 장을 받았습니다. inter_comm은 A ∩ B = B ∩ A이고, inter_univ는 A ∩ Ω = A입니다. 확률은 다음 월드에서 나옵니다. 먼저 사건끼리의 계산을 익힙니다."
+         "inter_comm으로 Ω ∩ A를 A ∩ Ω로 뒤집고 inter_univ로 Ω를 지웁니다."
+         "rw [inter_comm], rw [inter_univ], rfl"
+  theorem univ_inter (A : Ev) : Ω ∩ A = A := by
+    rw [inter_comm]
+    rw [inter_univ]
+    rfl
+
+Stage "event.2" "연습: 일어날 수 없는 사건과 합치면" practice par: 3
+  teaches: "∪(또는)와 일어날 수 없는 사건 ∅. ∅과 합쳐도 그대로다"
+  cards: [union_comm, union_empty]
+  hints: "A ∪ B는 \"A이거나 B\", 곧 둘 중 하나라도 일어나는 사건입니다. ∅은 일어날 수 없는 사건입니다. 규칙은 앞 판과 짝을 이룹니다. union_comm은 A ∪ B = B ∪ A이고, union_empty는 A ∪ ∅ = A입니다."
+         "union_comm으로 ∅ ∪ A를 A ∪ ∅로 뒤집고 union_empty로 ∅을 지웁니다."
+         "rw [union_comm], rw [union_empty], rfl"
+  no_card
+  theorem empty_union (A : Ev) : ∅ ∪ A = A := by
+    rw [union_comm]
+    rw [union_empty]
+    rfl
+
+Stage "event.3" "사건을 둘로 쪼개기" theorem par: 4
+  teaches: "여사건 Aᶜ과 나눠 주는 규칙. A는 \"A이고 B\"와 \"A이고 B가 아님\"을 합친 것이다"
+  cards: [inter_union, union_compl]
+  hints: "Bᶜ은 \"B가 일어나지 않는다\"는 사건(여사건)입니다. B와 Bᶜ 가운데 하나는 반드시 일어납니다(union_compl: B ∪ Bᶜ = Ω). 또 ∩는 ∪에 나눠 줄 수 있습니다(inter_union: A ∩ (B ∪ C) = A ∩ B ∪ A ∩ C). 환에서 곱하기를 더하기에 나눠 주던 것과 같은 모양입니다. 사건 A를 B가 일어났느냐로 두 조각으로 쪼갠 뒤 다시 합치면 A가 됨을 보이세요."
+         "inter_union을 거꾸로 쓰면 왼쪽이 A ∩ (B ∪ Bᶜ)로 묶입니다. union_compl이 괄호 안을 Ω로 바꾸고 inter_univ가 Ω를 지웁니다."
+         "rw [← inter_union], rw [union_compl], rw [inter_univ], rfl"
+  theorem split (A B : Ev) : A ∩ B ∪ A ∩ Bᶜ = A := by
+    rw [← inter_union]
+    rw [union_compl]
+    rw [inter_univ]
+    rfl
+
+Stage "event.4" "자기 자신과 겹치면" theorem par: 4
+  teaches: "A ∩ A = A는 규칙이 아니라 정리다. 만든 카드에 같은 사건을 두 번 넣어 본다"
+  cards: [inter_compl]
+  hints: "\"A이고 A\"는 당연히 A이지만 규칙 카드에는 없습니다. 끌어내야 합니다. 새 규칙 inter_compl은 A ∩ Aᶜ = ∅입니다. A와 Aᶜ은 함께 일어날 수 없습니다. 실마리는 앞 판의 카드입니다. split은 어떤 B로도 A를 쪼갭니다. B 자리에 A 자신을 넣으면 어떻게 될까요."
+         "have에 split을 올리고 A, A를 넣으면 h: A ∩ A ∪ A ∩ Aᶜ = A입니다. inter_compl이 뒤 조각을 ∅로 바꾸고 union_empty가 ∅을 지우면 h가 바로 목표입니다."
+         "have h := split A A, rw [inter_compl] at h, rw [union_empty] at h, exact h"
+  theorem inter_self (A : Ev) : A ∩ A = A := by
+    have h := split A A
+    rw [inter_compl] at h
+    rw [union_empty] at h
+    exact h
+
+Stage "event.5" "일어날 수 없는 사건과 겹치면" theorem par: 4
+  teaches: "∅과 겹치면 ∅이다. 괄호를 옮기는 규칙 inter_assoc"
+  cards: [inter_assoc]
+  hints: "일어날 수 없는 사건과 함께 일어나는 것은 일어날 수 없습니다. 이것도 정리입니다. 새 규칙 inter_assoc은 A ∩ B ∩ C = A ∩ (B ∩ C), 곧 괄호를 옮겨도 된다는 것입니다. ∅을 A ∩ Aᶜ으로 적고 시작해 보세요."
+         "inter_compl을 거꾸로 쓰면(A를 넣습니다) 양쪽의 ∅이 모두 A ∩ Aᶜ으로 바뀌어 A ∩ (A ∩ Aᶜ) = A ∩ Aᶜ이 됩니다. inter_assoc을 거꾸로 써서 괄호를 앞으로 옮기면 A ∩ A ∩ Aᶜ이고, 앞 판의 inter_self가 A ∩ A를 A로 줄입니다."
+         "rw [← inter_compl A], rw [← inter_assoc], rw [inter_self], rfl"
+  theorem inter_empty (A : Ev) : A ∩ ∅ = ∅ := by
+    rw [← inter_compl A]
+    rw [← inter_assoc]
+    rw [inter_self]
+    rfl
+
+Stage "event.6" "반드시 일어나는 사건의 반대" theorem par: 3
+  teaches: "Ω의 여사건은 ∅이다"
+  hints: "반드시 일어나는 사건이 일어나지 않는 일은 없습니다. ∅을 Ω ∩ Ωᶜ으로 적으면 1번에서 만든 카드를 쓸 수 있습니다."
+         "inter_compl을 거꾸로 써서(Ω를 넣습니다) ∅을 Ω ∩ Ωᶜ으로 바꿉니다. 1번의 univ_inter가 Ω ∩ Ωᶜ을 Ωᶜ으로 줄입니다."
+         "rw [← inter_compl Ω], rw [univ_inter], rfl"
+  theorem compl_univ : Ωᶜ = (∅ : Ev) := by
+    rw [← inter_compl Ω]
+    rw [univ_inter]
+    rfl
+
+Stage "event.7" "나머지는 겹치지 않는다" theorem par: 6
+  teaches: "A와 \"B 가운데 A가 아닌 부분\"은 함께 일어날 수 없다. 순서와 괄호를 옮겨 A와 Aᶜ을 만나게 한다"
+  hints: "B ∩ Aᶜ은 \"B가 일어났지만 A는 아니다\"입니다. 이것이 A와 함께 일어날 수는 없습니다. 식에서는 A와 Aᶜ이 떨어져 있습니다. 순서를 바꾸고 괄호를 옮겨 둘을 나란히 놓으세요."
+         "inter_comm B Aᶜ으로 안쪽을 Aᶜ ∩ B로 뒤집고, inter_assoc을 거꾸로 써서 A ∩ Aᶜ ∩ B로 만듭니다. inter_compl이 A ∩ Aᶜ을 ∅로 바꾸면 ∅ ∩ B입니다. inter_comm으로 뒤집고 앞에서 만든 inter_empty로 닫습니다."
+         "rw [inter_comm B Aᶜ], rw [← inter_assoc], rw [inter_compl], rw [inter_comm], rw [inter_empty], rfl"
+  theorem rest_disj (A B : Ev) : A ∩ (B ∩ Aᶜ) = ∅ := by
+    rw [inter_comm B Aᶜ]
+    rw [← inter_assoc]
+    rw [inter_compl]
+    rw [inter_comm]
+    rw [inter_empty]
+    rfl
+
+Stage "event.8" "두 조각은 겹치지 않는다" theorem par: 8
+  teaches: "\"A이고 B\"와 \"A이고 B가 아님\"은 함께 일어날 수 없다"
+  hints: "3번에서 A를 두 조각으로 쪼갰습니다. 그 두 조각은 겹치지 않습니다. 한쪽은 B가 일어났고 다른 쪽은 일어나지 않았으니까요. 앞 판과 같은 요령으로 B와 Bᶜ을 나란히 놓으세요. 조금 깁니다."
+         "inter_comm A Bᶜ으로 뒤 조각을 Bᶜ ∩ A로 뒤집고, inter_assoc을 거꾸로 써서 A ∩ B ∩ Bᶜ ∩ A로 폅니다. inter_assoc A B Bᶜ으로 가운데를 묶으면 A ∩ (B ∩ Bᶜ) ∩ A이고, inter_compl과 inter_empty로 ∅ ∩ A가 됩니다. inter_comm으로 뒤집고 inter_empty로 닫습니다."
+         "rw [inter_comm A Bᶜ], rw [← inter_assoc], rw [inter_assoc A B Bᶜ], rw [inter_compl], rw [inter_empty], rw [inter_comm], rw [inter_empty], rfl"
+  theorem split_disj (A B : Ev) : A ∩ B ∩ (A ∩ Bᶜ) = ∅ := by
+    rw [inter_comm A Bᶜ]
+    rw [← inter_assoc]
+    rw [inter_assoc A B Bᶜ]
+    rw [inter_compl]
+    rw [inter_empty]
+    rw [inter_comm]
+    rw [inter_empty]
+    rfl
+
+Stage "event.9" "자기 자신과 합치면" theorem par: 7
+  teaches: "∪ 쪽의 나눠 주는 규칙 union_distrib. ∩에서 한 일을 ∪에서 그대로 한다"
+  cards: [union_distrib]
+  hints: "사건의 규칙은 ∩와 ∪를 맞바꾸고 ∅과 Ω를 맞바꿔도 그대로 성립합니다. 새 규칙 union_distrib가 inter_union의 짝입니다: A ∪ B ∩ C = (A ∪ B) ∩ (A ∪ C). 환에는 없던 규칙입니다. 4번에서 A ∩ A = A를 보였으니 이번에는 A ∪ A = A입니다. 새 규칙에 A, A, Aᶜ을 넣은 식을 가정으로 꺼내 양쪽을 다듬어 보세요."
+         "have에 union_distrib를 올리고 A, A, Aᶜ을 넣으면 h: A ∪ A ∩ Aᶜ = (A ∪ A) ∩ (A ∪ Aᶜ)입니다. 왼쪽은 inter_compl과 union_empty로 A가 되고, 오른쪽은 union_compl과 inter_univ로 A ∪ A가 됩니다. h: A = A ∪ A를 거꾸로 써서 목표를 닫습니다."
+         "have h := union_distrib A A Aᶜ, rw [inter_compl] at h, rw [union_empty] at h, rw [union_compl] at h, rw [inter_univ] at h, rw [← h], rfl"
+  theorem union_self (A : Ev) : A ∪ A = A := by
+    have h := union_distrib A A Aᶜ
+    rw [inter_compl] at h
+    rw [union_empty] at h
+    rw [union_compl] at h
+    rw [inter_univ] at h
+    rw [← h]
+    rfl
+
+Stage "event.10" "반드시 일어나는 사건과 합치면" theorem par: 4
+  teaches: "Ω와 합치면 Ω이다. 괄호를 옮기는 규칙 union_assoc"
+  cards: [union_assoc]
+  hints: "반드시 일어나는 사건과 합치면 반드시 일어납니다. 5번의 짝입니다. 새 규칙 union_assoc은 A ∪ B ∪ C = A ∪ (B ∪ C)입니다. Ω를 A ∪ Aᶜ으로 적고 시작하세요."
+         "union_compl을 거꾸로 쓰면(A를 넣습니다) 양쪽의 Ω가 A ∪ Aᶜ으로 바뀌어 A ∪ (A ∪ Aᶜ) = A ∪ Aᶜ이 됩니다. union_assoc을 거꾸로 써서 괄호를 앞으로 옮기고 union_self로 A ∪ A를 A로 줄입니다."
+         "rw [← union_compl A], rw [← union_assoc], rw [union_self], rfl"
+  theorem union_univ (A : Ev) : A ∪ Ω = Ω := by
+    rw [← union_compl A]
+    rw [← union_assoc]
+    rw [union_self]
+    rfl
+
+Stage "event.11" "합친 사건을 쪼개기" theorem par: 4
+  teaches: "A ∪ B는 A와 \"B 가운데 A가 아닌 부분\"을 합친 것이다"
+  hints: "A와 B가 겹칠 수 있을 때, A ∪ B를 겹치지 않는 두 조각으로 다시 쪼갤 수 있습니다. A 전체와, B 가운데 A가 아닌 부분(B ∩ Aᶜ)입니다. 두 조각이 겹치지 않는다는 것은 7번에서 보였습니다. 이번에는 둘을 합치면 A ∪ B임을 보입니다. 9번의 규칙 union_distrib가 열쇠입니다."
+         "union_distrib로 왼쪽을 (A ∪ B) ∩ (A ∪ Aᶜ)로 폅니다. union_compl이 뒤 괄호를 Ω로 바꾸고 inter_univ가 Ω를 지웁니다."
+         "rw [union_distrib], rw [union_compl], rw [inter_univ], rfl"
+  theorem union_rest (A B : Ev) : A ∪ B ∩ Aᶜ = A ∪ B := by
+    rw [union_distrib]
+    rw [union_compl]
+    rw [inter_univ]
+    rfl
+
+Stage "event.12" "뒤에서 나눠 주기" theorem par: 5
+  teaches: "나눠 주는 규칙을 ∩가 뒤에 있을 때에도 쓸 수 있게 한다"
+  hints: "inter_union은 ∩가 앞에 있을 때 나눠 줍니다. 뒤에 있을 때 쓸 카드를 만들어 둡니다. 환의 add_mul과 같은 자리입니다. 보스에서 씁니다."
+         "inter_comm (A ∪ B) C로 왼쪽을 C ∩ (A ∪ B)로 뒤집고 inter_union으로 나눠 줍니다. C ∩ A와 C ∩ B를 inter_comm으로 하나씩 뒤집으면 오른쪽과 같아집니다."
+         "rw [inter_comm (A ∪ B) C], rw [inter_union], rw [inter_comm C A], rw [inter_comm C B], rfl"
+  theorem union_inter (A B C : Ev) : (A ∪ B) ∩ C = A ∩ C ∪ B ∩ C := by
+    rw [inter_comm (A ∪ B) C]
+    rw [inter_union]
+    rw [inter_comm C A]
+    rw [inter_comm C B]
+    rfl
+
+Stage "event.13" "보스: 여사건은 하나뿐" boss par: 10
+  teaches: "A와 겹치지 않으면서 A와 합치면 전부인 사건은 Aᶜ뿐이다"
+  hints: "Aᶜ은 두 가지로 정해집니다. A와 함께 일어날 수 없고(A ∩ Aᶜ = ∅), 둘 중 하나는 반드시 일어납니다(A ∪ Aᶜ = Ω). 거꾸로, 이 둘을 만족하는 사건 B가 있으면 그것은 Aᶜ일 수밖에 없습니다. B를 Ω와 겹쳐 놓고 시작하세요. Ω를 A ∪ Aᶜ으로 적어 B를 두 조각으로 쪼갠 다음, 한 조각을 가정으로 지우고 다른 모양으로 다시 묶습니다."
+         "inter_univ를 거꾸로 써서(B를 넣습니다) B를 B ∩ Ω로 만들고, union_compl을 거꾸로 써서(A를 넣습니다) Ω를 A ∪ Aᶜ으로 바꿉니다. inter_union으로 나누면 B ∩ A ∪ B ∩ Aᶜ입니다. inter_comm B A로 뒤집고 h1로 A ∩ B를 ∅로 바꿉니다. 그 ∅을 inter_compl을 거꾸로 써서(A를 넣습니다) A ∩ Aᶜ으로 적으면 A ∩ Aᶜ ∪ B ∩ Aᶜ입니다. 앞 판의 union_inter를 거꾸로 써서 (A ∪ B) ∩ Aᶜ으로 묶고, h2와 univ_inter로 닫습니다."
+         "rw [← inter_univ B], rw [← union_compl A], rw [inter_union], rw [inter_comm B A], rw [h1], rw [← inter_compl A], rw [← union_inter], rw [h2], rw [univ_inter], rfl"
+  unlocks: ["chance"]
+  theorem compl_unique (A B : Ev) (h1 : A ∩ B = ∅) (h2 : A ∪ B = Ω) : B = Aᶜ := by
+    rw [← inter_univ B]
+    rw [← union_compl A]
+    rw [inter_union]
+    rw [inter_comm B A]
+    rw [h1]
+    rw [← inter_compl A]
+    rw [← union_inter]
+    rw [h2]
+    rw [univ_inter]
+    rfl
+
+Stage "event.c1" "도전: 아닌 것의 아닌 것" challenge par: 7 difficulty: 1
+  teaches: "여사건의 여사건은 원래 사건이다"
+  hints: "\"A가 아닌 것이 아니다\"는 A입니다. 보스에서 얻은 카드 compl_unique는 목표가 (무엇) = (어떤 사건)ᶜ 꼴일 때 댈 수 있습니다. 대고 나면 보일 것이 둘 남습니다. Aᶜ과 A가 겹치지 않는다는 것, 그리고 합치면 Ω라는 것입니다."
+         "apply에 compl_unique를 올리면 목표가 둘이 됩니다. 첫째 Aᶜ ∩ A = ∅은 inter_comm으로 뒤집으면 inter_compl이 닫습니다. 둘째 Aᶜ ∪ A = Ω는 union_comm으로 뒤집으면 union_compl이 닫습니다."
+         "apply compl_unique, rw [inter_comm], rw [inter_compl], rfl, rw [union_comm], rw [union_compl], rfl"
+  no_card
+  theorem compl_compl (A : Ev) : A = Aᶜᶜ := by
+    apply compl_unique
+    rw [inter_comm]
+    rw [inter_compl]
+    rfl
+    rw [union_comm]
+    rw [union_compl]
+    rfl
+
+Stage "event.c2" "도전: 삼키기" challenge par: 6 difficulty: 2
+  teaches: "A에 \"A이고 B\"를 합쳐도 A 그대로다(흡수법칙)"
+  hints: "\"A이고 B\"는 이미 A 안에 있으니 A에 합쳐도 달라지지 않습니다. 식으로 보이려면 앞의 A를 A ∩ Ω로 적어 두 항을 같은 모양으로 맞춥니다."
+         "inter_univ를 거꾸로 써서 첫 번째 A만 A ∩ Ω로 바꾸면(nth_rw 1) A ∩ Ω ∪ A ∩ B입니다. inter_union을 거꾸로 써서 A ∩ (Ω ∪ B)로 묶습니다. union_comm으로 B ∪ Ω로 뒤집으면 union_univ가 Ω로 바꾸고, inter_univ가 닫습니다."
+         "nth_rw 1 [← inter_univ A], rw [← inter_union], rw [union_comm], rw [union_univ], rw [inter_univ], rfl"
+  no_card
+  theorem union_inter_self (A B : Ev) : A ∪ A ∩ B = A := by
+    nth_rw 1 [← inter_univ A]
+    rw [← inter_union]
+    rw [union_comm]
+    rw [union_univ]
+    rw [inter_univ]
+    rfl
+
+Stage "event.c3" "도전: 드모르간의 법칙" challenge par: 24 difficulty: 3
+  teaches: "\"A이고 B\"가 아니라는 것은 \"A가 아니거나 B가 아니다\"와 같다"
+  hints: "논리 나무에서 만난 드모르간의 법칙을 사건으로 보입니다. 이 월드에서 가장 긴 판입니다. 보스의 카드 compl_unique를 대면 보일 것이 둘로 나뉩니다. 하나는 A ∩ B와 Aᶜ ∪ Bᶜ이 겹치지 않는다는 것이고, 다른 하나는 둘을 합치면 Ω라는 것입니다. 각각 나눠 주는 규칙으로 편 다음 A와 Aᶜ, B와 Bᶜ을 만나게 하면 됩니다. 길면 온실에서 두 조각을 따로 정리로 만들어 와도 좋습니다."
+         "apply에 compl_unique를 올립니다. 첫째 목표는 inter_union으로 A ∩ B ∩ Aᶜ ∪ A ∩ B ∩ Bᶜ으로 펴고, 뒤 조각은 inter_assoc A B Bᶜ, inter_compl, inter_empty, union_empty로 지웁니다. 남은 A ∩ B ∩ Aᶜ은 inter_comm A B로 뒤집고 inter_assoc, inter_compl, inter_empty로 닫습니다. 둘째 목표는 union_comm (A ∩ B) (Aᶜ ∪ Bᶜ)으로 뒤집고 union_distrib로 (Aᶜ ∪ Bᶜ ∪ A) ∩ (Aᶜ ∪ Bᶜ ∪ B)로 폅니다. 뒤 괄호는 union_assoc Aᶜ Bᶜ B, union_comm Bᶜ B, union_compl, union_univ로 Ω가 되어 inter_univ가 지웁니다. 앞 괄호는 union_comm Aᶜ Bᶜ, union_assoc, union_comm Aᶜ A, union_compl, union_univ로 Ω가 됩니다."
+         "apply compl_unique, rw [inter_union], rw [inter_assoc A B Bᶜ], rw [inter_compl], rw [inter_empty], rw [union_empty], rw [inter_comm A B], rw [inter_assoc], rw [inter_compl], rw [inter_empty], rfl, rw [union_comm (A ∩ B) (Aᶜ ∪ Bᶜ)], rw [union_distrib], rw [union_assoc Aᶜ Bᶜ B], rw [union_comm Bᶜ B], rw [union_compl], rw [union_univ], rw [inter_univ], rw [union_comm Aᶜ Bᶜ], rw [union_assoc], rw [union_comm Aᶜ A], rw [union_compl], rw [union_univ], rfl"
+  no_card
+  theorem de_morgan (A B : Ev) : Aᶜ ∪ Bᶜ = (A ∩ B)ᶜ := by
+    apply compl_unique
+    rw [inter_union]
+    rw [inter_assoc A B Bᶜ]
+    rw [inter_compl]
+    rw [inter_empty]
+    rw [union_empty]
+    rw [inter_comm A B]
+    rw [inter_assoc]
+    rw [inter_compl]
+    rw [inter_empty]
+    rfl
+    rw [union_comm (A ∩ B) (Aᶜ ∪ Bᶜ)]
+    rw [union_distrib]
+    rw [union_assoc Aᶜ Bᶜ B]
+    rw [union_comm Bᶜ B]
+    rw [union_compl]
+    rw [union_univ]
+    rw [inter_univ]
+    rw [union_comm Aᶜ Bᶜ]
+    rw [union_assoc]
+    rw [union_comm Aᶜ A]
+    rw [union_compl]
+    rw [union_univ]
+    rfl
+
 Stage "chance.1" "겹치지 않는 두 사건" theorem par: 3
-  teaches: "사건과 확률 P. 규칙 카드 P_add: 겹치지 않는 두 사건은 확률을 더한다"
+  teaches: "확률 P. 규칙 카드 P_add: 겹치지 않는 두 사건은 확률을 더한다"
   cards: [P_add]
-  hints: "새 나무에 왔습니다. A, B는 사건입니다. \"주사위가 짝수가 나온다\" 같은 것입니다. A ∪ B는 \"A이거나 B\", A ∩ B는 \"A이고 B\"이고, ∅은 일어날 수 없는 사건입니다. P A는 A가 일어날 확률이고, 환의 수입니다. 그래서 더하기와 곱하기의 카드는 환에서 쓰던 것 그대로입니다. 첫 규칙은 P_add입니다. 두 사건이 함께 일어날 수 없으면(A ∩ B = ∅) \"A이거나 B\"의 확률은 두 확률의 합입니다."
+  hints: "사건에 이제 확률을 붙입니다. P A는 A가 일어날 확률이고, 환의 수입니다. 그래서 더하기와 곱하기의 카드는 환에서 쓰던 것 그대로입니다. 첫 규칙은 P_add입니다. 두 사건이 함께 일어날 수 없으면(A ∩ B = ∅) \"A이거나 B\"의 확률은 두 확률의 합입니다."
          "목표의 오른쪽이 P B + P A로 순서가 뒤집혀 있습니다. add_comm으로 P A + P B로 바꾸고 apply에 P_add를 올리면, 남는 목표는 A ∩ B = ∅입니다. 가정 h가 바로 그것입니다."
          "rw [add_comm], apply P_add, exact h"
   no_card
@@ -95,9 +322,9 @@ Stage "chance.2" "연습: 세 사건" practice par: 5
     rfl
 
 Stage "chance.3" "일어나거나 일어나지 않거나" theorem par: 6
-  teaches: "여사건 Aᶜ과 전체 사건 Ω. A의 확률과 A가 아닐 확률을 더하면 1이다"
-  cards: [inter_compl, union_compl, P_univ]
-  hints: "Aᶜ은 \"A가 일어나지 않는다\"는 사건(여사건)입니다. Ω는 반드시 일어나는 사건이고 그 확률은 1입니다(P_univ). A와 Aᶜ은 함께 일어날 수 없고(inter_compl), 둘 중 하나는 반드시 일어납니다(union_compl). 이 셋으로 \"일어날 확률과 일어나지 않을 확률을 더하면 1\"임을 보입니다. 목표에서 시작하지 말고, 아는 사실을 가정으로 꺼내 놓고 다듬어 보세요."
+  teaches: "규칙 카드 P_univ: Ω의 확률은 1. A의 확률과 A가 아닐 확률을 더하면 1이다"
+  cards: [P_univ]
+  hints: "두 번째 규칙 카드는 P_univ입니다. 반드시 일어나는 사건 Ω의 확률은 1입니다. A와 Aᶜ은 함께 일어날 수 없고(inter_compl), 둘 중 하나는 반드시 일어납니다(union_compl). 이 셋으로 \"일어날 확률과 일어나지 않을 확률을 더하면 1\"임을 보입니다. 목표에서 시작하지 말고, 아는 사실을 가정으로 꺼내 놓고 다듬어 보세요."
          "have에 inter_compl을 올리고 A를 넣으면 h: A ∩ Aᶜ = ∅이 생깁니다. P_add를 h에 대면 h가 P (A ∪ Aᶜ) = P A + P Aᶜ이 됩니다. union_compl과 P_univ로 h의 왼쪽을 1로 만들면 h: 1 = P A + P Aᶜ입니다. h를 거꾸로 써서 목표를 닫습니다."
          "have h := inter_compl A, apply P_add at h, rw [union_compl] at h, rw [P_univ] at h, rw [← h], rfl"
   theorem P_compl_add (A : Ev) : P A + P Aᶜ = 1 := by
@@ -133,8 +360,7 @@ Stage "chance.5" "연습: 반드시 일어나는 사건의 반대" practice par:
 
 Stage "chance.6" "일어날 수 없는 사건" theorem par: 6
   teaches: "일어날 수 없는 사건의 확률은 0이다. 규칙에는 없고 끌어내야 한다"
-  cards: [compl_univ]
-  hints: "∅의 확률이 0이라는 것은 당연해 보이지만 규칙 카드에 없습니다. 끌어내야 합니다. ∅은 Ω의 여사건입니다(compl_univ). 그러니 P_compl_add에 Ω를 넣으면 1 + P ∅ = 1이 나옵니다. 여기서 양쪽의 1을 지우고 싶은데, 그러려면 오른쪽도 \"1 더하기 무엇\"의 모양이어야 합니다."
+  hints: "∅의 확률이 0이라는 것은 당연해 보이지만 규칙 카드에 없습니다. 끌어내야 합니다. ∅은 Ω의 여사건입니다(사건 월드의 compl_univ). 그러니 P_compl_add에 Ω를 넣으면 1 + P ∅ = 1이 나옵니다. 여기서 양쪽의 1을 지우고 싶은데, 그러려면 오른쪽도 \"1 더하기 무엇\"의 모양이어야 합니다."
          "have에 P_compl_add를 올리고 Ω를 넣습니다. P_univ와 compl_univ를 h에 쓰면 h: 1 + P ∅ = 1입니다. add_zero를 거꾸로 써서 두 번째 1만 1 + 0으로 바꾸면(nth_rw 2) h: 1 + P ∅ = 1 + 0입니다. add_left_cancel을 h에 대면 앞의 1이 지워져 h: P ∅ = 0이 됩니다."
          "have h := P_compl_add Ω, rw [P_univ] at h, rw [compl_univ] at h, nth_rw 2 [← add_zero 1] at h, apply add_left_cancel at h, exact h"
   theorem P_empty : P ∅ = 0 := by
@@ -158,7 +384,6 @@ Stage "chance.7" "0을 빼면" theorem par: 4
 
 Stage "chance.8" "사건을 둘로 쪼개기" theorem par: 5
   teaches: "A는 \"A이고 B\"와 \"A이고 B가 아님\"으로 쪼개진다. 확률도 그렇게 나뉜다"
-  cards: [split, split_disj]
   hints: "사건 A는 B가 일어났는지에 따라 두 조각으로 쪼개집니다. A ∩ B와 A ∩ Bᶜ입니다. 두 조각을 합치면 A이고(split), 두 조각은 겹치지 않습니다(split_disj). 그러니 A의 확률은 두 조각의 확률의 합입니다. 확률 계산에서 가장 자주 쓰는 생각입니다."
          "have에 split_disj를 올리고 A, B를 넣으면 두 조각이 겹치지 않는다는 h가 생깁니다. P_add를 h에 대고, split으로 h의 왼쪽을 P A로 줄이면 h: P A = P (A ∩ B) + P (A ∩ Bᶜ)입니다. h로 목표의 P A를 바꾸면 양쪽이 같습니다."
          "have h := split_disj A B, apply P_add at h, rw [split] at h, rw [h], rfl"
@@ -196,7 +421,6 @@ Stage "chance.10" "연습: 겹치지 않으면" practice par: 5
 
 Stage "chance.11" "합친 사건을 쪼개기" theorem par: 4
   teaches: "A ∪ B는 A와 \"B 가운데 A가 아닌 부분\"으로 쪼개진다"
-  cards: [union_rest, rest_disj]
   hints: "A와 B가 겹칠 수 있으면 P_add를 바로 쓸 수 없습니다. 그래서 A ∪ B를 겹치지 않는 두 조각으로 다시 쪼갭니다. A 전체와, B 가운데 A가 아닌 부분(B ∩ Aᶜ)입니다. 둘을 합치면 A ∪ B이고(union_rest), 둘은 겹치지 않습니다(rest_disj)."
          "have에 rest_disj를 올리고 A, B를 넣습니다. P_add를 h에 대고, union_rest로 h의 왼쪽을 P (A ∪ B)로 줄이면 h가 목표와 같습니다."
          "have h := rest_disj A B, apply P_add at h, rw [union_rest] at h, exact h"
@@ -220,8 +444,8 @@ Stage "chance.12" "연습: 더할 것이 없으면" practice par: 5
     rfl
 
 Stage "chance.13" "아닌 것의 아닌 것" theorem par: 7
-  teaches: "여사건의 여사건의 확률은 원래 확률이다. 사건이 같다는 규칙 없이 확률만으로 보인다"
-  hints: "\"A가 아닌 것이 아니다\"는 A와 같은 사건이겠지만, 그런 규칙 카드는 없습니다. 그래도 확률이 같다는 것은 보일 수 있습니다. P_compl을 두 번 쓰면 1 - (1 - P A)가 됩니다. 남은 것은 환의 계산입니다."
+  teaches: "여사건의 여사건의 확률은 원래 확률이다. 사건은 건드리지 않고 확률의 계산만으로 보인다"
+  hints: "\"A가 아닌 것이 아니다\"는 A와 같은 사건입니다(사건 월드의 도전 판). 그 카드는 손에 없지만, 확률이 같다는 것은 확률의 계산만으로 보일 수 있습니다. P_compl을 두 번 쓰면 1 - (1 - P A)가 됩니다. 남은 것은 환의 계산입니다."
          "P_compl을 두 번 쓰면 1 - (1 - P A) = P A입니다. sub_def 1 (1 - P A)로 바깥 빼기를 1 + -(1 - P A)로 풀고, neg_sub으로 -(1 - P A)를 P A - 1로 뒤집습니다. add_comm으로 P A - 1 + 1을 만들면 sub_add_cancel이 닫습니다."
          "rw [P_compl], rw [P_compl], rw [sub_def 1 (1 - P A)], rw [neg_sub], rw [add_comm], rw [sub_add_cancel], rfl"
   no_card
@@ -236,8 +460,7 @@ Stage "chance.13" "아닌 것의 아닌 것" theorem par: 7
 
 Stage "chance.14" "보스: 합친 것과 겹친 것" boss par: 7
   teaches: "두 사건이 겹칠 때: 합친 것의 확률과 겹친 것의 확률을 더하면 두 확률의 합이다"
-  cards: [inter_comm]
-  hints: "P A와 P B를 그냥 더하면 겹친 부분 A ∩ B를 두 번 센 것이 됩니다. 그래서 P (A ∪ B) + P (A ∩ B) = P A + P B입니다. 포함과 배제의 원리라고 부릅니다. 지금까지 만든 쪼개기 둘을 씁니다. 왼쪽의 A ∪ B는 A와 나머지로, 오른쪽의 B는 A와 겹친 부분과 나머지로 쪼개 보세요. 새 규칙 inter_comm은 A ∩ B와 B ∩ A가 같은 사건이라고 말합니다."
+  hints: "P A와 P B를 그냥 더하면 겹친 부분 A ∩ B를 두 번 센 것이 됩니다. 그래서 P (A ∪ B) + P (A ∩ B) = P A + P B입니다. 포함과 배제의 원리라고 부릅니다. 지금까지 만든 쪼개기 둘을 씁니다. 왼쪽의 A ∪ B는 A와 나머지로, 오른쪽의 B는 A와 겹친 부분과 나머지로 쪼개 보세요. B ∩ A와 A ∩ B는 inter_comm으로 맞춥니다."
          "P_union_rest로 왼쪽을 P A + P (B ∩ Aᶜ) + P (A ∩ B)로 만듭니다. have에 P_split을 올리고 B, A를 넣어 h: P (B ∩ A) + P (B ∩ Aᶜ) = P B를 꺼내고, h를 거꾸로 써서 오른쪽의 P B를 쪼갭니다. inter_comm B A로 B ∩ A를 A ∩ B로 바꾸면 양쪽에 같은 셋이 있습니다. add_assoc으로 왼쪽의 괄호를 뒤로 옮기고 add_comm으로 뒤의 둘을 뒤집으면 같은 식입니다."
          "rw [P_union_rest], have h := P_split B A, rw [← h], rw [inter_comm B A], rw [add_assoc], rw [add_comm (P (B ∩ Aᶜ)) (P (A ∩ B))], rfl"
   unlocks: ["cond", "expect"]
@@ -316,8 +539,7 @@ Stage "cond.1" "조건이 붙은 확률" theorem par: 3
 
 Stage "cond.2" "조건이 없는 것과 같은 조건" theorem par: 5
   teaches: "반드시 일어나는 사건을 조건으로 걸면 보통의 확률이다"
-  cards: [inter_univ]
-  hints: "Ω는 반드시 일어나므로, \"Ω가 일어났을 때\"라는 조건은 아무것도 알려 주지 않습니다. 그래서 Pc A Ω는 그냥 P A입니다. 새 규칙 inter_univ는 A ∩ Ω = A라고 말합니다."
+  hints: "Ω는 반드시 일어나므로, \"Ω가 일어났을 때\"라는 조건은 아무것도 알려 주지 않습니다. 그래서 Pc A Ω는 그냥 P A입니다. 사건 월드의 inter_univ가 A ∩ Ω를 A로 줄입니다."
          "have에 mul_rule을 올리고 A, Ω를 넣으면 h: Pc A Ω * P Ω = P (A ∩ Ω)입니다. P_univ와 mul_one으로 왼쪽을 Pc A Ω로, inter_univ로 오른쪽을 P A로 줄입니다."
          "have h := mul_rule A Ω, rw [P_univ] at h, rw [mul_one] at h, rw [inter_univ] at h, exact h"
   theorem Pc_univ (A : Ev) : Pc A Ω = P A := by
@@ -329,8 +551,7 @@ Stage "cond.2" "조건이 없는 것과 같은 조건" theorem par: 5
 
 Stage "cond.3" "연습: 자기 자신이 조건이면" practice par: 3
   teaches: "A가 일어났을 때 A가 일어날 확률"
-  cards: [inter_self]
-  hints: "A가 일어났다는 것을 알면 A는 틀림없이 일어난 것입니다. 나눗셈이 없어서 \"Pc A A = 1\"이라고는 적지 못하고, P A를 곱한 꼴로 적었습니다. 새 규칙 inter_self는 A ∩ A = A입니다."
+  hints: "A가 일어났다는 것을 알면 A는 틀림없이 일어난 것입니다. 나눗셈이 없어서 \"Pc A A = 1\"이라고는 적지 못하고, P A를 곱한 꼴로 적었습니다. 사건 월드에서 만든 inter_self가 A ∩ A를 A로 줄입니다."
          "mul_rule로 P (A ∩ A)를 만들고 inter_self로 줄입니다."
          "rw [mul_rule], rw [inter_self], rfl"
   no_card
@@ -771,10 +992,36 @@ end Rng
 
 namespace Garden
 
+def World.event : WorldData where
+  id := "event"
+  name := "사건"
+  requires := List.cons "expand.11" List.nil
+  tree := "prob"
+  ns := "Rng"
+  carrier := "Rng.R"
+  useNums := List.cons "∅" <| List.cons "Ω" List.nil
+  useOps := List.cons "∩" <| List.cons "∪" <| List.cons "ᶜ" List.nil
+  stages := List.cons Stage.«event.1» <|
+    List.cons Stage.«event.2» <|
+    List.cons Stage.«event.3» <|
+    List.cons Stage.«event.4» <|
+    List.cons Stage.«event.5» <|
+    List.cons Stage.«event.6» <|
+    List.cons Stage.«event.7» <|
+    List.cons Stage.«event.8» <|
+    List.cons Stage.«event.9» <|
+    List.cons Stage.«event.10» <|
+    List.cons Stage.«event.11» <|
+    List.cons Stage.«event.12» <|
+    List.cons Stage.«event.13» <|
+    List.cons Stage.«event.c1» <|
+    List.cons Stage.«event.c2» <|
+    List.cons Stage.«event.c3» List.nil
+
 def World.chance : WorldData where
   id := "chance"
-  name := "사건과 확률"
-  requires := List.cons "expand.11" List.nil
+  name := "확률의 덧셈"
+  requires := List.cons "event.13" List.nil
   tree := "prob"
   ns := "Rng"
   carrier := "Rng.R"

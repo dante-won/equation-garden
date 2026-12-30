@@ -1,6 +1,6 @@
 # export-content report
 
-contentVersion `11b2a9e5a7f8d823`, Lean 4.33.0
+contentVersion `e9907d88e6b76474`, Lean 4.33.0
 
 | stage | name | par | moves in the model proof | cards the proof uses |
 | --- | --- | --- | --- | --- |
@@ -589,7 +589,10 @@ contentVersion `11b2a9e5a7f8d823`, Lean 4.33.0
 | factor.6 | 연습: 계승은 그 수 이상 | 6 | 6 | zero_le, fact_succ, le_mul_of_one_le, fact_pos |
 | factor.7 | n 이하의 수는 n!을 나눈다 | 23 | 23 | succ_ne_zero, one_eq_succ_zero, le_zero, le_succ_split, fact_succ, dvd_mul_of_dvd_right, dvd_mul_right |
 | factor.8 | 연습: 2 이상이면 계승은 짝수 | 4 | 4 | dvd_fact, two_eq_succ_one, one_le_succ |
-| factor.9 | 소수이거나, 더 작은 약수가 있거나 | 5 | 5 | prime_or_composite |
+| factor.zero | 0은 2 이상이 아니다 | 4 | 4 | succ_ne_zero, two_eq_succ_one, le_zero |
+| factor.nodiv | 더 작은 약수가 없으면 소수 | 30 | 30 | le_or_lt, le_succ_split, one_eq_succ_zero, not_two_le_zero, eq_zero_of_zero_dvd, le_zero, le_of_dvd, eq_or_succ_le, two_eq_succ_one |
+| factor.pc | 소수이거나, 더 작은 약수가 있거나 | 7 | 7 | divisor_or_none, prime_of_no_divisor |
+| factor.9 | 연습: 소수가 아니면 | 5 | 5 | prime_or_composite |
 | factor.10 | 소수는 스스로가 소인수 | 6 | 6 | mul_one |
 | factor.11 | 연습: 짝수의 소인수 | 4 | 4 | prime_two, dvd_mul_right |
 | factor.12 | 약수의 소인수는 내 소인수 | 7 | 7 | dvd_trans |
@@ -601,8 +604,13 @@ contentVersion `11b2a9e5a7f8d823`, Lean 4.33.0
 | vec.2 | 연습: 괄호와 순서 | 4 | 4 | vadd_assoc, vadd_comm |
 | vec.3 | 자기를 빼면 | 3 | 3 | vsub_def, vadd_neg |
 | vec.4 | 두 배 | 3 | 3 | add_smul, one_smul |
+| vec.negl | 반대 벡터를 앞에 더해도 | 3 | 3 | vadd_comm, vadd_neg |
+| vec.undo | 더했다가 되돌리기 | 4 | 4 | vadd_assoc, vneg_vadd, zero_vadd |
+| vec.cancel | 앞에서 지우기 | 5 | 5 | vneg_vadd_cancel_left |
+| vec.self | 더해도 그대로면 | 3 | 3 | vadd_left_cancel, vadd_zero |
 | vec.5 | 0배는 영벡터 | 4 | 4 | eq_zero_of_vadd_self, add_smul, add_zero |
 | vec.6 | 영벡터를 늘여도 | 4 | 4 | eq_zero_of_vadd_self, smul_add, vadd_zero |
+| vec.opp | 더해서 영벡터면 반대 벡터 | 3 | 3 | vadd_left_cancel, vadd_neg |
 | vec.7 | 반대수를 곱하면 | 5 | 5 | eq_vneg_of_vadd_eq_zero, add_smul, add_neg, zero_smul |
 | vec.8 | -1배는 반대 벡터 | 3 | 3 | neg_smul, one_smul |
 | vec.9 | 반대 벡터를 늘이면 | 5 | 5 | eq_vneg_of_vadd_eq_zero, smul_add, vadd_neg, smul_zero |
@@ -611,6 +619,7 @@ contentVersion `11b2a9e5a7f8d823`, Lean 4.33.0
 | vec.12 | 연습: 곱을 풀어 늘이기 | 3 | 3 | mul_comm, mul_smul |
 | vec.13 | 뺀 것을 늘이면 | 5 | 5 | vsub_def, smul_add, smul_neg |
 | vec.14 | 뺀 수로 늘이면 | 5 | 5 | sub_def, add_smul, neg_smul, vsub_def |
+| vec.same | 빼서 영벡터면 같은 벡터 | 5 | 5 | vadd_left_cancel, vneg_vadd, vadd_comm, vsub_def |
 | vec.15 | 차가 0배면 같은 배 | 3 | 3 | eq_of_vsub_eq_zero, sub_smul |
 | vec.16 | 연습: 같은 배면 차는 0배 | 4 | 4 | sub_smul, vsub_self |
 | vec.17 | 보스: 합의 반대 벡터 | 5 | 5 | neg_one_smul, smul_add |
@@ -683,6 +692,22 @@ contentVersion `11b2a9e5a7f8d823`, Lean 4.33.0
 | wave.c2 | 도전: x eˣ의 적분 | 6 | 6 | D_sub, D_X_mul, D_exp, add_comm, add_sub_cancel |
 | wave.c3 | 도전: 서로가 되는 짝 | 8 | 8 | D_sub, D_sq, mul_comm, sub_self |
 | wave.c4 | 도전: 지수함수의 역수 | 12 | 12 | one_mul, mul_comm, mul_assoc, eq_neg_of_add_eq_zero, D_exp, D_of_inv, mul_neg, mul_one |
+| event.1 | 반드시 일어나는 사건과 겹치면 | 3 | 3 | inter_comm, inter_univ |
+| event.2 | 연습: 일어날 수 없는 사건과 합치면 | 3 | 3 | union_comm, union_empty |
+| event.3 | 사건을 둘로 쪼개기 | 4 | 4 | inter_union, union_compl, inter_univ |
+| event.4 | 자기 자신과 겹치면 | 4 | 4 | union_empty, inter_compl, split |
+| event.5 | 일어날 수 없는 사건과 겹치면 | 4 | 4 | inter_compl, inter_assoc, inter_self |
+| event.6 | 반드시 일어나는 사건의 반대 | 3 | 3 | inter_compl, univ_inter |
+| event.7 | 나머지는 겹치지 않는다 | 6 | 6 | inter_comm, inter_assoc, inter_compl, inter_empty |
+| event.8 | 두 조각은 겹치지 않는다 | 8 | 8 | inter_comm, inter_assoc, inter_compl, inter_empty |
+| event.9 | 자기 자신과 합치면 | 7 | 7 | inter_univ, union_compl, union_empty, inter_compl, union_distrib |
+| event.10 | 반드시 일어나는 사건과 합치면 | 4 | 4 | union_compl, union_assoc, union_self |
+| event.11 | 합친 사건을 쪼개기 | 4 | 4 | union_distrib, union_compl, inter_univ |
+| event.12 | 뒤에서 나눠 주기 | 5 | 5 | inter_comm, inter_union |
+| event.13 | 보스: 여사건은 하나뿐 | 10 | 10 | inter_univ, union_compl, inter_union, inter_comm, inter_compl, union_inter, univ_inter |
+| event.c1 | 도전: 아닌 것의 아닌 것 | 7 | 7 | compl_unique, inter_comm, inter_compl, union_comm, union_compl |
+| event.c2 | 도전: 삼키기 | 6 | 6 | inter_univ, inter_union, union_comm, union_univ |
+| event.c3 | 도전: 드모르간의 법칙 | 24 | 24 | compl_unique, inter_union, inter_assoc, inter_compl, inter_empty, union_empty, inter_comm, union_comm, union_distrib, union_assoc, union_compl, union_univ, inter_univ |
 | chance.1 | 겹치지 않는 두 사건 | 3 | 3 | add_comm, P_add |
 | chance.2 | 연습: 세 사건 | 5 | 5 | P_add |
 | chance.3 | 일어나거나 일어나지 않거나 | 6 | 6 | P_univ, union_compl, P_add, inter_compl |

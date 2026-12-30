@@ -56,23 +56,31 @@ object Tips {
         // 함수 월드: 새 글자 f, g 와 풀어 적은 "단사", "전사". 낱말은 화면의 식에 나오지 않아서 그 모양의 가정이 처음 나오는 판에서 알려 준다.
         Concept("function", world = "fn"),
         Concept("injective", stages = setOf("fn.3"), example = CardExample(hyp = "f a = f b", before = "a = b", tactic = "apply hf at h", after = "a = b", hypAfter = "a = b")),
+        Concept("undo", stages = setOf("fn.6")),
         Concept("surjective", stages = setOf("fn.9")),
+        Concept("setvalued", stages = setOf("fn.c4")),
         // 소수 나무: Prime p 는 문장 둘을 묶은 이름이라 화면의 글만으로는 뜻을 알 수 없다. 뜻과 가르는 법을 첫 월드에서 알려 준다.
         Concept("prime", world = "prime", example = CardExample(hyp = "Prime p", before = "2 ≤ p", tactic = "cases h", after = "2 ≤ p", hypAfter = "2 ≤ p")),
         Concept("factorial", world = "factor", example = CardExample(before = "fact (succ n) = a", tactic = "rw [fact_succ]", after = "succ n * fact n = a")),
+        Concept("excluded", stages = setOf("factor.pc")),
+        Concept("primefactor", stages = setOf("factor.10")),
         Concept("vector", world = "vec", example = CardExample(before = "(a + b) * v = u", tactic = "rw [add_smul]", after = "a * v + b * v = u")),
         Concept("linmap", world = "linmap", example = CardExample(before = "f (u + v) = w", tactic = "rw [f_add]", after = "f u + f v = w")),
         Concept("nullspace", stages = setOf("linmap.6")),
         Concept("eigen", stages = setOf("linmap.15")),
         Concept("derivative", world = "deriv", example = CardExample(before = "D (p * q) = r", tactic = "rw [D_mul]", after = "D p * q + p * D q = r")),
+        Concept("second", stages = setOf("deriv.17", "wave.2")),
         Concept("trig", world = "wave", example = CardExample(before = "D sin = p", tactic = "rw [D_sin]", after = "cos = p")),
         Concept("expfn", stages = setOf("wave.8")),
         Concept("diffeq", stages = setOf("wave.11")),
+        Concept("event", world = "event", example = CardExample(before = "A ∩ Ω = B", tactic = "rw [inter_univ]", after = "A = B")),
+        Concept("complement", stages = setOf("event.3", "chance.3")),
         Concept("probability", world = "chance", example = CardExample(before = "P Aᶜ = a", tactic = "rw [P_compl]", after = "1 - P A = a")),
         Concept("conditional", world = "cond", example = CardExample(before = "Pc A B * P B = a", tactic = "rw [mul_rule]", after = "P (A ∩ B) = a")),
         Concept("independent", stages = setOf("cond.9")),
         Concept("expectation", world = "expect", example = CardExample(before = "E (X + Y) = Z", tactic = "rw [E_add]", after = "E X + E Y = Z")),
         Concept("variance", stages = setOf("expect.10")),
+        Concept("covariance", stages = setOf("expect.12")),
     )
 
     /**

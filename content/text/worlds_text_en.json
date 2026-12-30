@@ -126,13 +126,16 @@
       "name": "Exponentials and Waves"
     },
     "chance": {
-      "name": "Events and Probability"
+      "name": "Adding Probabilities"
     },
     "cond": {
       "name": "Conditional Probability"
     },
     "expect": {
       "name": "Expected Value"
+    },
+    "event": {
+      "name": "Events"
     }
   },
   "stages": {
@@ -5402,10 +5405,10 @@
       ]
     },
     "factor.9": {
-      "name": "A prime, or a smaller divisor",
-      "teaches": "A given card, prime_or_composite: a number that is at least 2 is a prime, or has a divisor that is at least 2 and smaller than itself",
+      "name": "Practice: If it is not a prime",
+      "teaches": "Bring out prime_or_composite and split it: a number that is at least 2 and not a prime has a smaller divisor",
       "hints": [
-        "You have received a new card, prime_or_composite. A number n that is at least 2 is a prime, or it has a divisor d that is at least 2 and smaller than n (d < n is written succ d ≤ n). You could see this by looking at the divisors one by one, but the moves of this game cannot write \"look at them one by one\", so you receive it without proving it.",
+        "Try out the prime_or_composite you made in the last stage. A number n that is at least 2 is a prime, or it has a divisor d that is at least 2 and smaller than n. Here there is a hypothesis hn that n is not a prime, so one branch goes away.",
         "Take it out with have h2 := prime_or_composite h and split it with cases. In the prime branch, put it into hn to get False and close it with contradiction. The other branch is the goal as it is.",
         "have h2 := prime_or_composite h, cases h2, apply hn at h2, contradiction, exact h2"
       ]
@@ -5513,7 +5516,7 @@
       "name": "0 times is the zero vector",
       "teaches": "0 times a vector is the zero vector. Turn \"is it the zero vector?\" into \"does it stay the same when added to itself?\"",
       "hints": [
-        "Multiplying by the number 0 gives the zero vector. The 0 on the left of the equals sign is a number and the 0 on the right is the zero vector. This is a theorem, not a rule. The card you received, eq_zero_of_vadd_self, says \"if v + v = v then v = 0\". It is the idea you used in the ring world to show a * 0 = 0, and the proof is the same, so you receive it as it is.",
+        "Multiplying by the number 0 gives the zero vector. The 0 on the left of the equals sign is a number and the 0 on the right is the zero vector. This is a theorem, not a rule. Apply the eq_zero_of_vadd_self you made in the last stage to the goal and \"is 0 * v the zero vector?\" turns into \"does 0 * v stay the same when added to itself?\". It is the idea you used in the ring world to show a * 0 = 0.",
         "Put eq_zero_of_vadd_self on apply and the goal becomes 0 * v + 0 * v = 0 * v. Use add_smul backwards to fold it into (0 + 0) * v, and the ring card add_zero shrinks 0 + 0 to 0.",
         "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
       ]
@@ -5531,7 +5534,7 @@
       "name": "Multiplying by the opposite number",
       "teaches": "The opposite number gives the opposite vector. Turn \"is it the opposite vector?\" into \"is the sum the zero vector?\"",
       "hints": [
-        "-a times a vector is the opposite of a times the vector. The card you received, eq_vneg_of_vadd_eq_zero, says \"if u + v = 0 then v = -u\". To show something is the opposite vector, show that the sum is the zero vector.",
+        "-a times a vector is the opposite of a times the vector. The eq_vneg_of_vadd_eq_zero you made in the last stage says \"if u + v = 0 then v = -u\". To show something is the opposite vector, show that the sum is the zero vector.",
         "Put eq_vneg_of_vadd_eq_zero on apply and the goal becomes a * v + -a * v = 0. Use add_smul backwards to fold it into (a + -a) * v, make 0 * v with add_neg, and use the zero_smul you made earlier.",
         "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
       ]
@@ -5601,9 +5604,9 @@
     },
     "vec.15": {
       "name": "If the difference stretches to zero",
-      "teaches": "A given card, eq_of_vsub_eq_zero: if the difference is the zero vector, the two vectors are equal",
+      "teaches": "Apply the card of the last stage, eq_of_vsub_eq_zero, to a hypothesis",
       "hints": [
-        "The card you received, eq_of_vsub_eq_zero, says \"if u - v = 0 then u = v\". The proof is the same as in the ring, so you receive it as it is. Show that if (a - b) times v is the zero vector, then a times v and b times v are equal.",
+        "The eq_of_vsub_eq_zero you made in the last stage says \"if u - v = 0 then u = v\". Show that if (a - b) times v is the zero vector, then a times v and b times v are equal.",
         "Use sub_smul on the hypothesis h and it becomes a * v - b * v = 0. Apply eq_of_vsub_eq_zero to h and it turns into a * v = b * v.",
         "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
       ]
@@ -6249,9 +6252,9 @@
     },
     "chance.1": {
       "name": "Two events that do not overlap",
-      "teaches": "Events and the probability P. Rule card P_add: for two events that do not overlap, the probabilities add",
+      "teaches": "The probability P. Rule card P_add: for two events that do not overlap, the probabilities add",
       "hints": [
-        "You have come to a new tree. A and B are events: things like \"the die shows an even number\". A ∪ B is \"A or B\", A ∩ B is \"A and B\", and ∅ is the event that cannot happen. P A is the probability that A happens, and it is a number of the ring, so the cards for adding and multiplying are the ones from the ring. The first rule is P_add: if two events cannot happen together (A ∩ B = ∅), the probability of \"A or B\" is the sum of the two probabilities.",
+        "Now events get a probability. P A is the probability that A happens, and it is a number of the ring, so the cards for adding and multiplying are the ones from the ring. The first rule is P_add: if two events cannot happen together (A ∩ B = ∅), the probability of \"A or B\" is the sum of the two probabilities.",
         "The right side of the goal is P B + P A, in the other order. Turn it into P A + P B with add_comm and put P_add on apply. The goal that is left is A ∩ B = ∅, which is exactly the hypothesis h.",
         "rw [add_comm], apply P_add, exact h"
       ]
@@ -6267,9 +6270,9 @@
     },
     "chance.3": {
       "name": "It happens or it does not",
-      "teaches": "The complement Aᶜ and the sure event Ω. The probability of A plus the probability of not A is 1",
+      "teaches": "Rule card P_univ: the probability of Ω is 1. The probability of A plus the probability of not A is 1",
       "hints": [
-        "Aᶜ is the event \"A does not happen\" (the complement). Ω is the event that always happens, and its probability is 1 (P_univ). A and Aᶜ cannot happen together (inter_compl), and one of the two always happens (union_compl). From these three, show that the probability that something happens plus the probability that it does not is 1. Do not start from the goal. Bring a known fact in as a hypothesis and work on it.",
+        "The second rule card is P_univ: the event Ω that always happens has probability 1. A and Aᶜ cannot happen together (inter_compl), and one of the two always happens (union_compl). From these three, show that the probability that something happens plus the probability that it does not is 1. Do not start from the goal. Bring a known fact in as a hypothesis and work on it.",
         "Put inter_compl on have with A and you get h: A ∩ Aᶜ = ∅. Apply P_add at h and h becomes P (A ∪ Aᶜ) = P A + P Aᶜ. Turn the left side of h into 1 with union_compl and P_univ, so h: 1 = P A + P Aᶜ. Use h backwards to close the goal.",
         "have h := inter_compl A, apply P_add at h, rw [union_compl] at h, rw [P_univ] at h, rw [← h], rfl"
       ]
@@ -6296,7 +6299,7 @@
       "name": "The event that cannot happen",
       "teaches": "The impossible event has probability 0. It is not a rule: it has to be derived",
       "hints": [
-        "That ∅ has probability 0 looks obvious, but it is not on any rule card. It has to be derived. ∅ is the complement of Ω (compl_univ). So putting Ω into P_compl_add gives 1 + P ∅ = 1. You would like to remove the 1 from both sides, but for that the right side also has to look like \"1 plus something\".",
+        "That ∅ has probability 0 looks obvious, but it is not on any rule card. It has to be derived. ∅ is the complement of Ω (compl_univ from the Events world). So putting Ω into P_compl_add gives 1 + P ∅ = 1. You would like to remove the 1 from both sides, but for that the right side also has to look like \"1 plus something\".",
         "Put P_compl_add on have with Ω. Use P_univ and compl_univ at h and h is 1 + P ∅ = 1. Use add_zero backwards to turn only the second 1 into 1 + 0 (nth_rw 2), so h: 1 + P ∅ = 1 + 0. Apply add_left_cancel at h and the leading 1 goes away, leaving h: P ∅ = 0.",
         "have h := P_compl_add Ω, rw [P_univ] at h, rw [compl_univ] at h, nth_rw 2 [← add_zero 1] at h, apply add_left_cancel at h, exact h"
       ]
@@ -6357,9 +6360,9 @@
     },
     "chance.13": {
       "name": "Not not",
-      "teaches": "The complement of the complement has the original probability. Shown from probabilities alone, with no rule that the events are equal",
+      "teaches": "The complement of the complement has the original probability. Shown by computing with probabilities, without touching the events",
       "hints": [
-        "\"It is not the case that A does not happen\" should be the same event as A, but there is no such rule card. Still, you can show the probabilities are equal. Using P_compl twice gives 1 - (1 - P A). The rest is a ring computation.",
+        "\"It is not the case that A does not happen\" is the same event as A (a challenge stage of the Events world). That card is not in your hand, but that the probabilities are equal can be shown by computing with probabilities alone. Using P_compl twice gives 1 - (1 - P A). The rest is a ring computation.",
         "Use P_compl twice and the goal is 1 - (1 - P A) = P A. Open the outer subtraction into 1 + -(1 - P A) with sub_def 1 (1 - P A), and flip -(1 - P A) into P A - 1 with neg_sub. Get P A - 1 + 1 with add_comm and sub_add_cancel closes it.",
         "rw [P_compl], rw [P_compl], rw [sub_def 1 (1 - P A)], rw [neg_sub], rw [add_comm], rw [sub_add_cancel], rfl"
       ]
@@ -6368,7 +6371,7 @@
       "name": "Boss: The union and the overlap",
       "teaches": "When two events overlap: the probability of the union plus the probability of the overlap is the sum of the two probabilities",
       "hints": [
-        "Simply adding P A and P B counts the overlap A ∩ B twice. So P (A ∪ B) + P (A ∩ B) = P A + P B. It is called the principle of inclusion and exclusion. Use the two splits you have made. Split A ∪ B on the left into A and the rest, and split B on the right into its overlap with A and the rest. The new rule inter_comm says A ∩ B and B ∩ A are the same event.",
+        "Simply adding P A and P B counts the overlap A ∩ B twice. So P (A ∪ B) + P (A ∩ B) = P A + P B. It is called the principle of inclusion and exclusion. Use the two splits you have made. Split A ∪ B on the left into A and the rest, and split B on the right into its overlap with A and the rest. Match B ∩ A and A ∩ B with inter_comm.",
         "Turn the left side into P A + P (B ∩ Aᶜ) + P (A ∩ B) with P_union_rest. Put P_split on have with B and A to bring in h: P (B ∩ A) + P (B ∩ Aᶜ) = P B, and use h backwards to split P B on the right. Turn B ∩ A into A ∩ B with inter_comm B A and both sides hold the same three terms. Move the brackets on the left to the back with add_assoc and flip the last two with add_comm, and the sides are the same.",
         "rw [P_union_rest], have h := P_split B A, rw [← h], rw [inter_comm B A], rw [add_assoc], rw [add_comm (P (B ∩ Aᶜ)) (P (A ∩ B))], rfl"
       ]
@@ -6422,7 +6425,7 @@
       "name": "A condition that says nothing",
       "teaches": "Conditioning on the event that always happens gives the ordinary probability",
       "hints": [
-        "Ω always happens, so the condition \"given that Ω happened\" tells you nothing. So Pc A Ω is just P A. The new rule inter_univ says A ∩ Ω = A.",
+        "Ω always happens, so the condition \"given that Ω happened\" tells you nothing. So Pc A Ω is just P A. inter_univ from the Events world shrinks A ∩ Ω to A.",
         "Put mul_rule on have with A and Ω and you get h: Pc A Ω * P Ω = P (A ∩ Ω). Reduce the left side to Pc A Ω with P_univ and mul_one, and the right side to P A with inter_univ.",
         "have h := mul_rule A Ω, rw [P_univ] at h, rw [mul_one] at h, rw [inter_univ] at h, exact h"
       ]
@@ -6431,7 +6434,7 @@
       "name": "Practice: Conditioned on itself",
       "teaches": "The probability of A given A",
       "hints": [
-        "If you know A happened, then A certainly happened. With no division it cannot be written \"Pc A A = 1\", so it is written multiplied by P A. The new rule inter_self is A ∩ A = A.",
+        "If you know A happened, then A certainly happened. With no division it cannot be written \"Pc A A = 1\", so it is written multiplied by P A. The inter_self you made in the Events world shrinks A ∩ A to A.",
         "Get P (A ∩ A) with mul_rule and reduce it with inter_self.",
         "rw [mul_rule], rw [inter_self], rfl"
       ]
@@ -6740,6 +6743,231 @@
         "Double the values and the spread (the variance) becomes four times as large. In general, multiplying by c multiplies the variance by c * c. Opening both sides with the definition looks long, but the card mul_mul_self from the ring world (a * b * (a * b) = a * a * (b * b)) sorts out the order of the products in one go. To pull the constant c out of E, c has to be rewritten as E c.",
         "Use var_def twice to open both sides. Turn c * X * (c * X) into c * c * (X * X) with mul_mul_self and move it to c * (c * (X * X)) with mul_assoc. Use hc backwards to turn every c into E c, and E_E_mul can be used three times, making the left side E c * (E c * E (X * X)) - E c * E X * (E c * E X). Spread out the right side with mul_sub, then match the first part on the left with mul_assoc backwards and the second with mul_mul_self.",
         "rw [var_def], rw [var_def], rw [mul_mul_self], rw [mul_assoc], rw [← hc], rw [E_E_mul], rw [E_E_mul], rw [E_E_mul], rw [mul_sub], rw [← mul_assoc], rw [mul_mul_self], rfl"
+      ]
+    },
+    "event.1": {
+      "name": "Meeting the sure event",
+      "teaches": "A new kind of thing, events (A, B, C), and ∩ (and). Overlapping with the sure event Ω changes nothing",
+      "hints": [
+        "You have come to a new tree. Its main characters are events. They are written A, B, C and are things like \"the die shows an even number\". A ∩ B is \"A and B\", the event that both happen. Ω is the event that always happens. You have received two rule cards. inter_comm is A ∩ B = B ∩ A, and inter_univ is A ∩ Ω = A. Probability comes in the next world. First learn to compute with events.",
+        "Flip Ω ∩ A into A ∩ Ω with inter_comm and erase Ω with inter_univ.",
+        "rw [inter_comm], rw [inter_univ], rfl"
+      ]
+    },
+    "event.2": {
+      "name": "Practice: Joining the impossible event",
+      "teaches": "∪ (or) and the impossible event ∅. Joining with ∅ changes nothing",
+      "hints": [
+        "A ∪ B is \"A or B\", the event that at least one of the two happens. ∅ is the event that cannot happen. The rules pair up with those of the last stage. union_comm is A ∪ B = B ∪ A, and union_empty is A ∪ ∅ = A.",
+        "Flip ∅ ∪ A into A ∪ ∅ with union_comm and erase ∅ with union_empty.",
+        "rw [union_comm], rw [union_empty], rfl"
+      ]
+    },
+    "event.3": {
+      "name": "Splitting an event in two",
+      "teaches": "The complement Aᶜ and the distributing rule. A is \"A and B\" together with \"A and not B\"",
+      "hints": [
+        "Bᶜ is the event \"B does not happen\" (the complement). One of B and Bᶜ always happens (union_compl: B ∪ Bᶜ = Ω). Also, ∩ distributes over ∪ (inter_union: A ∩ (B ∪ C) = A ∩ B ∪ A ∩ C). It has the same shape as multiplication distributing over addition in a ring. Split the event A in two by whether B happened, and show that putting the pieces together gives A again.",
+        "Use inter_union backwards and the left side folds into A ∩ (B ∪ Bᶜ). union_compl turns the bracket into Ω and inter_univ erases Ω.",
+        "rw [← inter_union], rw [union_compl], rw [inter_univ], rfl"
+      ]
+    },
+    "event.4": {
+      "name": "Overlapping with itself",
+      "teaches": "A ∩ A = A is a theorem, not a rule. Put the same event twice into a card you made",
+      "hints": [
+        "\"A and A\" is of course A, but it is not on any rule card. It has to be derived. The new rule inter_compl is A ∩ Aᶜ = ∅: A and Aᶜ cannot happen together. The clue is the card from the last stage. split cuts A by any B. What happens if you put A itself in the place of B?",
+        "Put split on have with A and A and you get h: A ∩ A ∪ A ∩ Aᶜ = A. inter_compl turns the second piece into ∅ and union_empty erases ∅, and h is exactly the goal.",
+        "have h := split A A, rw [inter_compl] at h, rw [union_empty] at h, exact h"
+      ]
+    },
+    "event.5": {
+      "name": "Overlapping with the impossible event",
+      "teaches": "Overlapping with ∅ gives ∅. The rule inter_assoc that moves brackets",
+      "hints": [
+        "What happens together with the impossible event cannot happen. This too is a theorem. The new rule inter_assoc is A ∩ B ∩ C = A ∩ (B ∩ C): the brackets may be moved. Start by writing ∅ as A ∩ Aᶜ.",
+        "Use inter_compl backwards (with A) and both ∅ turn into A ∩ Aᶜ, giving A ∩ (A ∩ Aᶜ) = A ∩ Aᶜ. Use inter_assoc backwards to move the brackets to the front, which gives A ∩ A ∩ Aᶜ, and inter_self from the last stage shrinks A ∩ A to A.",
+        "rw [← inter_compl A], rw [← inter_assoc], rw [inter_self], rfl"
+      ]
+    },
+    "event.6": {
+      "name": "The opposite of the sure event",
+      "teaches": "The complement of Ω is ∅",
+      "hints": [
+        "The event that always happens never fails to happen. Write ∅ as Ω ∩ Ωᶜ and you can use the card you made in stage 1.",
+        "Use inter_compl backwards (with Ω) to turn ∅ into Ω ∩ Ωᶜ. univ_inter from stage 1 shrinks Ω ∩ Ωᶜ to Ωᶜ.",
+        "rw [← inter_compl Ω], rw [univ_inter], rfl"
+      ]
+    },
+    "event.7": {
+      "name": "The rest does not overlap",
+      "teaches": "A and \"the part of B outside A\" cannot happen together. Move the order and the brackets so that A meets Aᶜ",
+      "hints": [
+        "B ∩ Aᶜ is \"B happened but A did not\". It cannot happen together with A. In the expression A and Aᶜ are apart. Change the order and move the brackets to put them side by side.",
+        "Flip the inside into Aᶜ ∩ B with inter_comm B Aᶜ, and use inter_assoc backwards to get A ∩ Aᶜ ∩ B. inter_compl turns A ∩ Aᶜ into ∅, leaving ∅ ∩ B. Flip it with inter_comm and close with the inter_empty you made earlier.",
+        "rw [inter_comm B Aᶜ], rw [← inter_assoc], rw [inter_compl], rw [inter_comm], rw [inter_empty], rfl"
+      ]
+    },
+    "event.8": {
+      "name": "The two pieces do not overlap",
+      "teaches": "\"A and B\" and \"A and not B\" cannot happen together",
+      "hints": [
+        "In stage 3 you split A into two pieces. Those two pieces do not overlap: in one B happened and in the other it did not. Put B and Bᶜ side by side in the same way as in the last stage. It is a little long.",
+        "Flip the second piece into Bᶜ ∩ A with inter_comm A Bᶜ, and use inter_assoc backwards to spread it into A ∩ B ∩ Bᶜ ∩ A. Group the middle with inter_assoc A B Bᶜ to get A ∩ (B ∩ Bᶜ) ∩ A, and inter_compl and inter_empty make it ∅ ∩ A. Flip it with inter_comm and close with inter_empty.",
+        "rw [inter_comm A Bᶜ], rw [← inter_assoc], rw [inter_assoc A B Bᶜ], rw [inter_compl], rw [inter_empty], rw [inter_comm], rw [inter_empty], rfl"
+      ]
+    },
+    "event.9": {
+      "name": "Joining with itself",
+      "teaches": "The distributing rule on the ∪ side, union_distrib. Do with ∪ what you did with ∩",
+      "hints": [
+        "The rules of events stay true when you swap ∩ with ∪ and ∅ with Ω. The new rule union_distrib is the partner of inter_union: A ∪ B ∩ C = (A ∪ B) ∩ (A ∪ C). It is a rule the ring did not have. In stage 4 you showed A ∩ A = A, so this time it is A ∪ A = A. Bring in the new rule with A, A, Aᶜ as a hypothesis and tidy both sides.",
+        "Put union_distrib on have with A, A, Aᶜ and you get h: A ∪ A ∩ Aᶜ = (A ∪ A) ∩ (A ∪ Aᶜ). The left side becomes A with inter_compl and union_empty, and the right side becomes A ∪ A with union_compl and inter_univ. Use h: A = A ∪ A backwards to close the goal.",
+        "have h := union_distrib A A Aᶜ, rw [inter_compl] at h, rw [union_empty] at h, rw [union_compl] at h, rw [inter_univ] at h, rw [← h], rfl"
+      ]
+    },
+    "event.10": {
+      "name": "Joining the sure event",
+      "teaches": "Joining with Ω gives Ω. The rule union_assoc that moves brackets",
+      "hints": [
+        "Joined with the event that always happens, the result always happens. It is the partner of stage 5. The new rule union_assoc is A ∪ B ∪ C = A ∪ (B ∪ C). Start by writing Ω as A ∪ Aᶜ.",
+        "Use union_compl backwards (with A) and both Ω turn into A ∪ Aᶜ, giving A ∪ (A ∪ Aᶜ) = A ∪ Aᶜ. Use union_assoc backwards to move the brackets to the front and shrink A ∪ A to A with union_self.",
+        "rw [← union_compl A], rw [← union_assoc], rw [union_self], rfl"
+      ]
+    },
+    "event.11": {
+      "name": "Splitting a union",
+      "teaches": "A ∪ B is A together with \"the part of B outside A\"",
+      "hints": [
+        "When A and B may overlap, A ∪ B can still be split into two pieces that do not overlap: all of A, and the part of B outside A (B ∩ Aᶜ). That the two pieces do not overlap was shown in stage 7. This time show that together they make A ∪ B. The rule union_distrib from stage 9 is the key.",
+        "Spread the left side into (A ∪ B) ∩ (A ∪ Aᶜ) with union_distrib. union_compl turns the second bracket into Ω and inter_univ erases Ω.",
+        "rw [union_distrib], rw [union_compl], rw [inter_univ], rfl"
+      ]
+    },
+    "event.12": {
+      "name": "Distributing from behind",
+      "teaches": "Make the distributing rule usable when ∩ comes last",
+      "hints": [
+        "inter_union distributes when ∩ is in front. Make a card for when it is behind. It is the place add_mul has in a ring. You will use it in the boss.",
+        "Flip the left side into C ∩ (A ∪ B) with inter_comm (A ∪ B) C and distribute with inter_union. Flip C ∩ A and C ∩ B one at a time with inter_comm and it is the same as the right side.",
+        "rw [inter_comm (A ∪ B) C], rw [inter_union], rw [inter_comm C A], rw [inter_comm C B], rfl"
+      ]
+    },
+    "event.13": {
+      "name": "Boss: Only one complement",
+      "teaches": "The only event that does not overlap A and makes everything together with A is Aᶜ",
+      "hints": [
+        "Aᶜ is fixed by two things. It cannot happen together with A (A ∩ Aᶜ = ∅), and one of the two always happens (A ∪ Aᶜ = Ω). The other way round, an event B with these two properties has to be Aᶜ. Start by overlapping B with Ω. Write Ω as A ∪ Aᶜ to split B into two pieces, erase one piece with a hypothesis, and fold it back in another shape.",
+        "Use inter_univ backwards (with B) to make B into B ∩ Ω, and union_compl backwards (with A) to turn Ω into A ∪ Aᶜ. Distribute with inter_union to get B ∩ A ∪ B ∩ Aᶜ. Flip with inter_comm B A and turn A ∩ B into ∅ with h1. Write that ∅ as A ∩ Aᶜ with inter_compl backwards (with A), which gives A ∩ Aᶜ ∪ B ∩ Aᶜ. Use union_inter from the last stage backwards to fold it into (A ∪ B) ∩ Aᶜ, and close with h2 and univ_inter.",
+        "rw [← inter_univ B], rw [← union_compl A], rw [inter_union], rw [inter_comm B A], rw [h1], rw [← inter_compl A], rw [← union_inter], rw [h2], rw [univ_inter], rfl"
+      ]
+    },
+    "event.c1": {
+      "name": "Challenge: Not not",
+      "teaches": "The complement of the complement is the original event",
+      "hints": [
+        "\"It is not the case that A does not happen\" is A. The card compl_unique from the boss can be applied when the goal has the shape (something) = (some event)ᶜ. After that two things are left to show: that Aᶜ and A do not overlap, and that together they make Ω.",
+        "Put compl_unique on apply and there are two goals. The first, Aᶜ ∩ A = ∅: flip it with inter_comm and inter_compl closes it. The second, Aᶜ ∪ A = Ω: flip it with union_comm and union_compl closes it.",
+        "apply compl_unique, rw [inter_comm], rw [inter_compl], rfl, rw [union_comm], rw [union_compl], rfl"
+      ]
+    },
+    "event.c2": {
+      "name": "Challenge: Swallowing",
+      "teaches": "Joining \"A and B\" to A leaves A (the absorption law)",
+      "hints": [
+        "\"A and B\" is already inside A, so joining it to A changes nothing. To show it with expressions, write the first A as A ∩ Ω so that the two terms have the same shape.",
+        "Use inter_univ backwards on the first A only (nth_rw 1) to get A ∩ Ω ∪ A ∩ B. Use inter_union backwards to fold it into A ∩ (Ω ∪ B). Flip to B ∪ Ω with union_comm, union_univ turns it into Ω, and inter_univ closes it.",
+        "nth_rw 1 [← inter_univ A], rw [← inter_union], rw [union_comm], rw [union_univ], rw [inter_univ], rfl"
+      ]
+    },
+    "event.c3": {
+      "name": "Challenge: De Morgan's law",
+      "teaches": "\"Not (A and B)\" is the same as \"not A, or not B\"",
+      "hints": [
+        "De Morgan's law, which you met in the logic tree, shown for events. It is the longest stage of this world. Apply the boss card compl_unique and there are two things to show. One is that A ∩ B and Aᶜ ∪ Bᶜ do not overlap, the other that together they make Ω. For each, spread with a distributing rule and then make A meet Aᶜ and B meet Bᶜ. If it is long, you may make the two pieces as theorems in the greenhouse first.",
+        "Put compl_unique on apply. Spread the first goal into A ∩ B ∩ Aᶜ ∪ A ∩ B ∩ Bᶜ with inter_union, and erase the second piece with inter_assoc A B Bᶜ, inter_compl, inter_empty, union_empty. For the A ∩ B ∩ Aᶜ that is left, flip with inter_comm A B and close with inter_assoc, inter_compl, inter_empty. Flip the second goal with union_comm (A ∩ B) (Aᶜ ∪ Bᶜ) and spread it into (Aᶜ ∪ Bᶜ ∪ A) ∩ (Aᶜ ∪ Bᶜ ∪ B) with union_distrib. The second bracket becomes Ω with union_assoc Aᶜ Bᶜ B, union_comm Bᶜ B, union_compl, union_univ, and inter_univ erases it. The first bracket becomes Ω with union_comm Aᶜ Bᶜ, union_assoc, union_comm Aᶜ A, union_compl, union_univ.",
+        "apply compl_unique, rw [inter_union], rw [inter_assoc A B Bᶜ], rw [inter_compl], rw [inter_empty], rw [union_empty], rw [inter_comm A B], rw [inter_assoc], rw [inter_compl], rw [inter_empty], rfl, rw [union_comm (A ∩ B) (Aᶜ ∪ Bᶜ)], rw [union_distrib], rw [union_assoc Aᶜ Bᶜ B], rw [union_comm Bᶜ B], rw [union_compl], rw [union_univ], rw [inter_univ], rw [union_comm Aᶜ Bᶜ], rw [union_assoc], rw [union_comm Aᶜ A], rw [union_compl], rw [union_univ], rfl"
+      ]
+    },
+    "factor.zero": {
+      "name": "0 is not at least 2",
+      "teaches": "2 ≤ 0 is a contradiction. A small card that later stages use several times",
+      "hints": [
+        "0 is not at least 2. It is obvious, but as a card it lets you close \"the branch where n = 0\" in one move later.",
+        "le_zero turns h into 2 = 0. Write 2 as succ 1 and succ_ne_zero gives False.",
+        "apply le_zero at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, contradiction"
+      ]
+    },
+    "factor.nodiv": {
+      "name": "No smaller divisor means prime",
+      "teaches": "Another way to show a number is a prime: at least 2 and no divisor smaller than itself. Look at a divisor d by its size",
+      "hints": [
+        "The definition of a prime is \"the only divisors are 1 and itself\". This time you start from a hypothesis of another shape. hno says \"there is no d that divides n, is at least 2 and is smaller than n\" (d < n is written succ d ≤ n). Split with constructor, take a divisor d, and begin by splitting on whether d is at most 1 or at least 2.",
+        "Take d and h2 : d ∣ n with constructor, exact h, intro, intro. Split with have h3 := le_or_lt d 1. If d ≤ 1, write 1 as succ 0 and split d ≤ 0 from d = succ 0 with le_succ_split. d ≤ 0 becomes d = 0 with le_zero, then n = 0, so h is 2 ≤ 0 and not_two_le_zero from the last stage closes it. If 2 ≤ d, get d ≤ n with le_of_dvd and split d = n from succ d ≤ n with eq_or_succ_le. In the last branch put h2, h3, h4 into hno to get False.",
+        "constructor, exact h, intro, intro, have h3 := le_or_lt d 1, cases h3, rw [one_eq_succ_zero] at h3, apply le_succ_split at h3, cases h3, apply le_zero at h3, rw [h3] at h2, apply eq_zero_of_zero_dvd at h2, rw [h2] at h, apply not_two_le_zero at h, contradiction, rw [← one_eq_succ_zero] at h3, left, exact h3, rw [← two_eq_succ_one] at h3, have h4 := le_of_dvd h2, cases h4, apply eq_or_succ_le at h4, cases h4, right, exact h4, have h5 := hno h2 h3 h4, contradiction, rw [h4] at h, apply not_two_le_zero at h, contradiction"
+      ]
+    },
+    "factor.pc": {
+      "name": "A prime, or a smaller divisor",
+      "teaches": "Rule card divisor_or_none: a smaller divisor exists or it does not. The side where it does not is a prime by the last stage",
+      "hints": [
+        "You have received the rule card divisor_or_none. For any number n, a divisor that is at least 2 and smaller than n exists, or there is no such number at all. \"It exists or it does not\" is a rule of logic with nothing to prove (the law of excluded middle). With this card, split the numbers that are at least 2 into primes and non-primes.",
+        "Take it out with have h2 := divisor_or_none n and split it with cases. In the branch with a divisor, choose right and h2 is the goal as it is. In the branch without, choose left and put h and h2 into prime_of_no_divisor from the last stage.",
+        "have h2 := divisor_or_none n, cases h2, right, exact h2, left, have h3 := prime_of_no_divisor h h2, exact h3"
+      ]
+    },
+    "vec.negl": {
+      "name": "The opposite vector in front",
+      "teaches": "The opposite vector gives the zero vector when added in front too",
+      "hints": [
+        "Here you make a few tools. They are the vector versions of the ones you made in the ring world \"Adding and Subtracting\". The rule vadd_neg is v + -v = 0, with the opposite vector added behind. Make a card for the shape with it in front too.",
+        "Flip -v + v into v + -v with vadd_comm and vadd_neg turns it into 0.",
+        "rw [vadd_comm], rw [vadd_neg], rfl"
+      ]
+    },
+    "vec.undo": {
+      "name": "Adding and taking back",
+      "teaches": "Adding -u in front of something u was added to brings it back",
+      "hints": [
+        "Add u to v, then add -u in front, and you are back at v. This card is for erasing the same vector from both sides in the next stage.",
+        "Use vadd_assoc backwards to move the brackets to the front, which gives -u + u + v. The vneg_vadd you just made turns -u + u into 0, and zero_vadd from stage 1 shrinks 0 + v to v.",
+        "rw [← vadd_assoc], rw [vneg_vadd], rw [zero_vadd], rfl"
+      ]
+    },
+    "vec.cancel": {
+      "name": "Erasing in front",
+      "teaches": "The same vector in front of both sides can be erased. Tidy a hypothesis you brought in with have",
+      "hints": [
+        "If the same vector u is added in front of both sides, it can be erased. It is the same trick as when you made the eraser in the ring world \"Adding and Subtracting\". Bring the card you just made in as a hypothesis with have, and you can use h on the u + v inside it.",
+        "Put vneg_vadd_cancel_left on have with u and v and you get h2: -u + (u + v) = v. Turn the u + v inside h2 into u + w with h, and shrink the left side of h2 with the same card, so h2 is w = v. Use that hypothesis to turn the w of the goal into v.",
+        "have h2 := vneg_vadd_cancel_left u v, rw [h] at h2, rw [vneg_vadd_cancel_left] at h2, rw [h2], rfl"
+      ]
+    },
+    "vec.self": {
+      "name": "If adding changes nothing",
+      "teaches": "The only vector that stays the same when added to itself is the zero vector. The key to the next stage",
+      "hints": [
+        "You are looking for a vector that stays the same when added to itself. Write the v on the right of the hypothesis as v + 0 and both sides start with v, so you can use the eraser you just made.",
+        "Use vadd_zero backwards to turn only the third v of the hypothesis into v + 0. When the hypothesis is v + v = v + 0, apply vadd_left_cancel to get v = 0.",
+        "nth_rw 3 [← vadd_zero v] at h, apply vadd_left_cancel at h, exact h"
+      ]
+    },
+    "vec.opp": {
+      "name": "Sum zero means opposite",
+      "teaches": "The only vector that gives the zero vector when added to u is -u. A tool for goals of the shape (something) = -u",
+      "hints": [
+        "Make one more tool. If adding v to u gives the zero vector, v is the opposite vector of u. Write the 0 of the hypothesis as u + -u and both sides start with u.",
+        "Use vadd_neg backwards (with u) to turn the 0 of the hypothesis into u + -u, so h: u + v = u + -u. Apply vadd_left_cancel at h and it becomes v = -u.",
+        "rw [← vadd_neg u] at h, apply vadd_left_cancel at h, exact h"
+      ]
+    },
+    "vec.same": {
+      "name": "Difference zero means equal",
+      "teaches": "If the difference is the zero vector, the two vectors are equal",
+      "hints": [
+        "If u minus v is the zero vector, u and v are the same vector. Opening the subtraction gives u + -v = 0. Another vector that gives the zero vector when added to -v is v. Put the two side by side and erase -v.",
+        "Open the hypothesis with vsub_def and flip it with vadd_comm, so h: -v + u = 0. Use vneg_vadd backwards (with v) to turn 0 into -v + v, so h: -v + u = -v + v, and vadd_left_cancel erases the -v in front.",
+        "rw [vsub_def] at h, rw [vadd_comm] at h, rw [← vneg_vadd v] at h, apply vadd_left_cancel at h, exact h"
       ]
     }
   },
@@ -7493,7 +7721,7 @@
       "about": "A number d that is at least 1 and at most n divides the factorial of n, because the factorial is the product of everything from 1 to n. The card takes the hypotheses 1 ≤ d and d ≤ n, so use it with have."
     },
     "MyNat.prime_or_composite": {
-      "about": "A number that is at least 2 is a prime, or it has a divisor that is at least 2 and smaller than itself (d smaller than n is written succ d ≤ n). You could see this by looking at the divisors one by one, so it is accepted without proof. Put in the hypothesis 2 ≤ n and an \"or\" hypothesis comes out. Split it with cases."
+      "about": "A number that is at least 2 is a prime, or it has a divisor that is at least 2 and smaller than itself (d smaller than n is written succ d ≤ n). Put in the hypothesis 2 ≤ n and an \"or\" hypothesis comes out. Split it with cases."
     },
     "MyNat.prime_factor_self": {
       "about": "The prime factor of a prime p is p itself. Put in the hypothesis Prime p and \"p has a prime factor\" comes out."
@@ -7535,7 +7763,7 @@
       "about": "(1 + 1) times a vector is the vector added to itself."
     },
     "Rng.eq_zero_of_vadd_self": {
-      "about": "The only vector that stays the same when added to itself is the zero vector. When the goal is \"… = 0\", apply turns it into \"does it stay the same when added to itself?\". The proof is the same as for eq_zero_of_add_self of the ring, so the card is given without proof."
+      "about": "The only vector that stays the same when added to itself is the zero vector. When the goal is \"… = 0\", apply turns it into \"does it stay the same when added to itself?\"."
     },
     "Rng.zero_smul": {
       "about": "The number 0 times a vector is the zero vector. The 0 on the left is a number and the 0 on the right is the zero vector."
@@ -7547,7 +7775,7 @@
       "about": "The zero vector stays the zero vector however much it is stretched."
     },
     "Rng.eq_vneg_of_vadd_eq_zero": {
-      "about": "The vector that gives the zero vector when added to u is -u. When the goal is \"… = -u\", apply turns it into \"is the sum the zero vector?\". The proof is the same as for eq_neg_of_add_eq_zero of the ring, so the card is given without proof."
+      "about": "The vector that gives the zero vector when added to u is -u. When the goal is \"… = -u\", apply turns it into \"is the sum the zero vector?\"."
     },
     "Rng.neg_smul": {
       "about": "-a times a vector is the opposite of a times the vector."
@@ -7571,7 +7799,7 @@
       "about": "(a - b) times a vector is a times it minus b times it."
     },
     "Rng.eq_of_vsub_eq_zero": {
-      "about": "If the difference is the zero vector, the two vectors are equal. Put in the hypothesis u - v = 0 and u = v comes out. The proof is the same as for eq_of_sub_eq_zero of the ring, so the card is given without proof."
+      "about": "If the difference is the zero vector, the two vectors are equal. Put in the hypothesis u - v = 0 and u = v comes out."
     },
     "Rng.f_add": {
       "about": "Rule 1 of the linear map: f sends a sum to the sum."
@@ -7676,7 +7904,7 @@
       "about": "The probability that an event does not happen is 1 minus the probability that it does."
     },
     "Rng.compl_univ": {
-      "about": "Rule of events: the complement of the event that always happens is the event that never does."
+      "about": "The complement of the event that always happens is the event that never does."
     },
     "Rng.P_empty": {
       "about": "The event that never happens has probability 0."
@@ -7685,10 +7913,10 @@
       "about": "Subtracting 0 changes nothing."
     },
     "Rng.split": {
-      "about": "Rule of events: A is \"A and B\" together with \"A and not B\"."
+      "about": "A is \"A and B\" together with \"A and not B\"."
     },
     "Rng.split_disj": {
-      "about": "Rule of events: \"A and B\" and \"A and not B\" cannot happen together. Put it on have with two events to bring it in as a hypothesis."
+      "about": "\"A and B\" and \"A and not B\" cannot happen together. Put it on have with two events to bring it in as a hypothesis."
     },
     "Rng.P_split": {
       "about": "The probability of A splits into the part where B happens and the part where it does not. Used backwards it splits P A into the two pieces."
@@ -7697,10 +7925,10 @@
       "about": "The probability that A happens and B does not is the probability of A minus the probability that both happen."
     },
     "Rng.union_rest": {
-      "about": "Rule of events: A together with \"the part of B outside A\" is A ∪ B."
+      "about": "A together with \"the part of B outside A\" is A ∪ B."
     },
     "Rng.rest_disj": {
-      "about": "Rule of events: A and \"the part of B outside A\" cannot happen together. Put it on have with two events to bring it in as a hypothesis."
+      "about": "A and \"the part of B outside A\" cannot happen together. Put it on have with two events to bring it in as a hypothesis."
     },
     "Rng.P_union_rest": {
       "about": "Splits the probability of a union into two pieces that do not overlap: all of A, and the part of B outside A."
@@ -7721,7 +7949,7 @@
       "about": "Conditioning on the event that always happens gives the ordinary probability."
     },
     "Rng.inter_self": {
-      "about": "Rule of events: \"A and A\" is A."
+      "about": "\"A and A\" is A."
     },
     "Rng.bayes": {
       "about": "Bayes' theorem: it flips the condition. The probability of A given B times the probability of B equals the probability of B given A times the probability of A."
@@ -7773,6 +8001,60 @@
     },
     "Rng.cov_center": {
       "about": "Covariance is the expected value of the product of how far each one is from its own average."
+    },
+    "MyNat.not_two_le_zero": {
+      "about": "0 is not at least 2. Put in the hypothesis 2 ≤ 0 and False comes out."
+    },
+    "MyNat.prime_of_no_divisor": {
+      "about": "A number that is at least 2 and has no divisor that is at least 2 and smaller than itself is a prime. The card takes two hypotheses, so use it with have. If you put in only one, an arrow that waits for the other comes out."
+    },
+    "MyNat.divisor_or_none": {
+      "about": "Rule: a divisor of n that is at least 2 and smaller than n either exists or does not exist at all (d smaller than n is written succ d ≤ n). \"It exists or it does not\" is a rule of logic. Bring it out with have and split it with cases."
+    },
+    "Rng.vneg_vadd": {
+      "about": "The opposite vector added in front also gives the zero vector."
+    },
+    "Rng.vneg_vadd_cancel_left": {
+      "about": "Takes back a vector that was added, from the front. -u and u meet and vanish."
+    },
+    "Rng.vadd_left_cancel": {
+      "about": "Eraser: if both sides of an equation start with the same vector, you can erase it. Feed it the hypothesis u + v = u + w and you get v = w."
+    },
+    "Rng.univ_inter": {
+      "about": "Joining the event that always happens in front with \"and\" changes nothing."
+    },
+    "Rng.union_comm": {
+      "about": "Rule of events: \"A or B\" and \"B or A\" are the same event."
+    },
+    "Rng.union_empty": {
+      "about": "Rule of events: joining the event that cannot happen with \"or\" changes nothing."
+    },
+    "Rng.inter_union": {
+      "about": "Rule of events: ∩ distributes over ∪. It has the shape of mul_add of the ring."
+    },
+    "Rng.inter_assoc": {
+      "about": "Rule of events: with ∩ on three events, moving the brackets gives the same event."
+    },
+    "Rng.inter_empty": {
+      "about": "Joining the event that cannot happen with \"and\" gives the event that cannot happen."
+    },
+    "Rng.union_distrib": {
+      "about": "Rule of events: ∪ distributes over ∩. It is the partner of inter_union, and a rule the ring does not have. You can also put it on have with three events to bring it in as a hypothesis."
+    },
+    "Rng.union_self": {
+      "about": "\"A or A\" is A."
+    },
+    "Rng.union_assoc": {
+      "about": "Rule of events: with ∪ on three events, moving the brackets gives the same event."
+    },
+    "Rng.union_univ": {
+      "about": "Joining the event that always happens with \"or\" gives the event that always happens."
+    },
+    "Rng.union_inter": {
+      "about": "Distributes ∩ from behind. It is inter_union turned around."
+    },
+    "Rng.compl_unique": {
+      "about": "There is only one complement. An event that cannot happen together with A and that gives Ω when joined with A is Aᶜ. Put it on have with the two hypotheses and B = Aᶜ comes out."
     }
   }
 }

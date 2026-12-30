@@ -60,8 +60,14 @@ data class Equation(val lhs: Expr, val rhs: Expr, val patternVars: List<String>,
             val e = Expr.parse(statement) as? Expr.App ?: return null
             if (!e.isRewriting()) return null
             val (l, r) = e.args
-            return Equation(l, r, (l.variables() + r.variables()).distinct(), iff = e.op == "↔")
+            return Equation(l, r, (l.variables() + r.variables()).distinct().filter { it !in CONSTANTS }, iff = e.op == "↔")
         }
+
+        /**
+         * 글자처럼 읽히지만 채울 자리가 아닌 이름: 일어날 수 없는 사건 `∅` 와 반드시 일어나는 사건 `Ω`.
+         * 자리로 치면 거꾸로 쓴 `inter_compl`(`∅` → `A ∩ Aᶜ`)이 "빈칸 하나뿐인 카드"로 읽혀 넣을 사건을 고를 수 없다.
+         */
+        private val CONSTANTS = setOf("∅", "Ω")
 
         /**
          * 가정의 식. 변수는 그 이름 그대로만 맞는다.
@@ -261,8 +267,10 @@ fun Expr.isBinder(): Boolean =
 /** Lean 이 보여 주는 모양으로 쓴다: `a + b + c`, `a + (b + c)`, `succ (a + b)`, `succ a + b`. */
 fun Expr.print(): String = printWithSpans().first
 
+/** [kinds] 이면 묶는 말 안의 종류 이름을 화면의 말로 적는다([Kinds]). Lean 에 보내거나 견줄 글에는 쓰지 않는다. */
+
 /** 문자열과, 하위 식마다 그 문자열 안의 자리. 화면에서 바뀔 부분을 칠하는 데 쓴다. */
-fun Expr.printWithSpans(): Pair<String, List<ExprSpan>> {
+fun Expr.printWithSpans(kinds: Boolean = false): Pair<String, List<ExprSpan>> {
     val out = StringBuilder()
     val spans = ArrayList<ExprSpan>()
 
@@ -306,7 +314,7 @@ fun Expr.printWithSpans(): Pair<String, List<ExprSpan>> {
                     write(e.args[0], path + 0, NEG_PRECEDENCE, last)
                 }
                 e.isBinder() -> {
-                    out.append(e.op).append(' ')
+                    out.append(if (kinds) Kinds.shown(e.op) else e.op).append(' ')
                     write(e.args[0], path + 0, BINDER_PRECEDENCE, last)
                 }
                 own == APP_PRECEDENCE -> {
@@ -344,7 +352,7 @@ data class Bracketed(val text: String, val added: List<Int>)
  * 셈(`+`, `*`, `^`)의 양쪽에 놓인 셈만 감싼다. 등호나 화살표의 양쪽, `succ` 의 인자처럼 헷갈릴 일이 없는 곳은 그대로 둔다.
  * 원래 있던 괄호는 [Bracketed.added] 에 들어가지 않는다. 화면이 새 괄호만 옅게 그릴 수 있다.
  */
-fun Expr.printBracketed(): Bracketed {
+fun Expr.printBracketed(kinds: Boolean = false): Bracketed {
     val out = StringBuilder()
     val added = ArrayList<Int>()
     fun arithmetic(e: Expr) = e is Expr.App && e.args.size == 2 && e.op in ARITHMETIC
@@ -385,7 +393,7 @@ fun Expr.printBracketed(): Bracketed {
                     write(e.args[0], NEG_PRECEDENCE, inside = false)
                 }
                 e.isBinder() -> {
-                    out.append(e.op).append(' ')
+                    out.append(if (kinds) Kinds.shown(e.op) else e.op).append(' ')
                     write(e.args[0], BINDER_PRECEDENCE, inside = false)
                 }
                 own == APP_PRECEDENCE -> {

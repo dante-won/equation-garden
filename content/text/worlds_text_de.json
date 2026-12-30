@@ -126,13 +126,16 @@
       "name": "Exponential- und Winkelfunktionen"
     },
     "chance": {
-      "name": "Ereignisse und Wahrscheinlichkeit"
+      "name": "Wahrscheinlichkeiten addieren"
     },
     "cond": {
       "name": "Bedingte Wahrscheinlichkeit"
     },
     "expect": {
       "name": "Erwartungswert"
+    },
+    "event": {
+      "name": "Ereignisse"
     }
   },
   "stages": {
@@ -5402,10 +5405,10 @@
       ]
     },
     "factor.9": {
-      "name": "Primzahl, oder ein kleinerer Teiler",
-      "teaches": "Eine geschenkte Karte, prime_or_composite: Eine Zahl, die mindestens 2 ist, ist eine Primzahl oder hat einen Teiler, der mindestens 2 und kleiner als sie selbst ist",
+      "name": "Übung: Wenn es keine Primzahl ist",
+      "teaches": "prime_or_composite herausholen und teilen: Eine Zahl, die mindestens 2 und keine Primzahl ist, hat einen kleineren Teiler",
       "hints": [
-        "Du hast eine neue Karte bekommen: prime_or_composite. Eine Zahl n, die mindestens 2 ist, ist eine Primzahl oder hat einen Teiler d, der mindestens 2 und kleiner als n ist (d < n schreibt man succ d ≤ n). Das sieht man, wenn man die Teiler einzeln durchgeht. Die Züge dieses Spiels können „einzeln durchgehen“ aber nicht aufschreiben, also bekommst du die Karte ohne Beweis.",
+        "Probiere das prime_or_composite aus, das du in der letzten Stufe gebaut hast. Eine Zahl n, die mindestens 2 ist, ist eine Primzahl oder hat einen Teiler d, der mindestens 2 und kleiner als n ist. Hier gibt es eine Annahme hn, dass n keine Primzahl ist, also fällt ein Zweig weg.",
         "Hole sie mit have h2 := prime_or_composite h heraus und teile sie mit cases. Im Primzahl-Zweig gibst du sie in hn, bekommst False und schließt mit contradiction. Der andere Zweig ist das Ziel, so wie es dasteht.",
         "have h2 := prime_or_composite h, cases h2, apply hn at h2, contradiction, exact h2"
       ]
@@ -5513,7 +5516,7 @@
       "name": "Das 0-Fache ist der Nullvektor",
       "teaches": "Das 0-Fache eines Vektors ist der Nullvektor. Tausche \"ist es der Nullvektor?\" gegen \"bleibt es gleich, wenn man es zu sich selbst addiert?\"",
       "hints": [
-        "Mit der Zahl 0 zu multiplizieren ergibt den Nullvektor. Die 0 links vom Gleichheitszeichen ist eine Zahl, die 0 rechts ist der Nullvektor. Das ist ein Satz, keine Regel. Die Karte, die du bekommen hast, eq_zero_of_vadd_self, sagt \"wenn v + v = v, dann v = 0\". Das ist die Idee, mit der du in der Ringwelt a * 0 = 0 gezeigt hast, und der Beweis ist derselbe, deshalb bekommst du sie einfach.",
+        "Mit der Zahl 0 zu multiplizieren ergibt den Nullvektor. Die 0 links vom Gleichheitszeichen ist eine Zahl, die 0 rechts ist der Nullvektor. Das ist ein Satz, keine Regel. Wende das eq_zero_of_vadd_self, das du in der letzten Stufe gebaut hast, auf das Ziel an, dann wird aus \"ist 0 * v der Nullvektor?\" die Frage \"bleibt 0 * v gleich, wenn man es zu sich selbst addiert?\". Das ist die Idee, mit der du in der Ringwelt a * 0 = 0 gezeigt hast.",
         "Lege eq_zero_of_vadd_self auf apply, und das Ziel wird 0 * v + 0 * v = 0 * v. Benutze add_smul rückwärts, um es zu (0 + 0) * v zusammenzuklappen, und die Ringkarte add_zero macht aus 0 + 0 eine 0.",
         "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
       ]
@@ -5531,7 +5534,7 @@
       "name": "Mit der Gegenzahl multiplizieren",
       "teaches": "Die Gegenzahl ergibt den Gegenvektor. Tausche \"ist es der Gegenvektor?\" gegen \"ist die Summe der Nullvektor?\"",
       "hints": [
-        "Das (-a)-Fache eines Vektors ist der Gegenvektor des a-Fachen. Die Karte, die du bekommen hast, eq_vneg_of_vadd_eq_zero, sagt \"wenn u + v = 0, dann v = -u\". Um zu zeigen, dass etwas der Gegenvektor ist, zeige, dass die Summe der Nullvektor ist.",
+        "Das (-a)-Fache eines Vektors ist der Gegenvektor des a-Fachen. Das eq_vneg_of_vadd_eq_zero, das du in der letzten Stufe gebaut hast, sagt \"wenn u + v = 0, dann v = -u\". Um zu zeigen, dass etwas der Gegenvektor ist, zeige, dass die Summe der Nullvektor ist.",
         "Lege eq_vneg_of_vadd_eq_zero auf apply, und das Ziel wird a * v + -a * v = 0. Benutze add_smul rückwärts, um es zu (a + -a) * v zusammenzuklappen, mache mit add_neg daraus 0 * v und benutze das zero_smul, das du vorhin gebaut hast.",
         "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
       ]
@@ -5601,9 +5604,9 @@
     },
     "vec.15": {
       "name": "Wenn die Differenz auf null streckt",
-      "teaches": "Eine erhaltene Karte, eq_of_vsub_eq_zero: Ist die Differenz der Nullvektor, dann sind die beiden Vektoren gleich",
+      "teaches": "Die Karte der letzten Stufe, eq_of_vsub_eq_zero, auf eine Annahme anwenden",
       "hints": [
-        "Die Karte, die du bekommen hast, eq_of_vsub_eq_zero, sagt \"wenn u - v = 0, dann u = v\". Der Beweis ist derselbe wie im Ring, deshalb bekommst du sie einfach. Zeige: Ist das (a - b)-Fache von v der Nullvektor, dann sind das a-Fache und das b-Fache von v gleich.",
+        "Das eq_of_vsub_eq_zero, das du in der letzten Stufe gebaut hast, sagt \"wenn u - v = 0, dann u = v\". Zeige: Ist das (a - b)-Fache von v der Nullvektor, dann sind das a-Fache und das b-Fache von v gleich.",
         "Benutze sub_smul auf der Annahme h, und sie wird a * v - b * v = 0. Wende eq_of_vsub_eq_zero auf h an, und sie wird a * v = b * v.",
         "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
       ]
@@ -6249,9 +6252,9 @@
     },
     "chance.1": {
       "name": "Zwei Ereignisse, die sich nicht überlappen",
-      "teaches": "Ereignisse und die Wahrscheinlichkeit P. Regelkarte P_add: Überlappen sich zwei Ereignisse nicht, addieren sich ihre Wahrscheinlichkeiten",
+      "teaches": "Die Wahrscheinlichkeit P. Regelkarte P_add: Überlappen sich zwei Ereignisse nicht, addieren sich ihre Wahrscheinlichkeiten",
       "hints": [
-        "Du bist bei einem neuen Baum. A und B sind Ereignisse, etwa „der Würfel zeigt eine gerade Zahl“. A ∪ B ist „A oder B“, A ∩ B ist „A und B“, und ∅ ist das Ereignis, das nicht eintreten kann. P A ist die Wahrscheinlichkeit, dass A eintritt, und ist eine Zahl des Rings. Darum sind die Karten für Plus und Mal dieselben wie im Ring. Die erste Regel ist P_add: Können zwei Ereignisse nicht zugleich eintreten (A ∩ B = ∅), ist die Wahrscheinlichkeit von „A oder B“ die Summe der beiden Wahrscheinlichkeiten.",
+        "Jetzt bekommen Ereignisse eine Wahrscheinlichkeit. P A ist die Wahrscheinlichkeit, dass A eintritt, und ist eine Zahl des Rings. Darum sind die Karten für Plus und Mal dieselben wie im Ring. Die erste Regel ist P_add: Können zwei Ereignisse nicht zugleich eintreten (A ∩ B = ∅), ist die Wahrscheinlichkeit von „A oder B“ die Summe der beiden Wahrscheinlichkeiten.",
         "Die rechte Seite des Ziels ist P B + P A, also andersherum. Mache mit add_comm daraus P A + P B und lege P_add auf apply; das restliche Ziel ist A ∩ B = ∅, genau die Annahme h.",
         "rw [add_comm], apply P_add, exact h"
       ]
@@ -6267,9 +6270,9 @@
     },
     "chance.3": {
       "name": "Es tritt ein oder nicht",
-      "teaches": "Das Gegenereignis Aᶜ und das sichere Ereignis Ω. Die Wahrscheinlichkeit von A plus die von nicht A ist 1",
+      "teaches": "Regelkarte P_univ: Die Wahrscheinlichkeit von Ω ist 1. Die Wahrscheinlichkeit von A plus die von nicht A ist 1",
       "hints": [
-        "Aᶜ ist das Ereignis „A tritt nicht ein“ (das Gegenereignis). Ω ist das Ereignis, das sicher eintritt; seine Wahrscheinlichkeit ist 1 (P_univ). A und Aᶜ treten nicht zugleich ein (inter_compl), und eines von beiden tritt sicher ein (union_compl). Zeige mit diesen dreien, dass die Wahrscheinlichkeit des Eintretens plus die des Nichteintretens 1 ist. Fang nicht beim Ziel an: Hole eine bekannte Tatsache als Annahme heraus und bearbeite sie.",
+        "Die zweite Regelkarte ist P_univ: Das sichere Ereignis Ω hat die Wahrscheinlichkeit 1. A und Aᶜ treten nicht zugleich ein (inter_compl), und eines von beiden tritt sicher ein (union_compl). Zeige mit diesen dreien, dass die Wahrscheinlichkeit des Eintretens plus die des Nichteintretens 1 ist. Fang nicht beim Ziel an: Hole eine bekannte Tatsache als Annahme heraus und bearbeite sie.",
         "Lege inter_compl auf have und setze A ein; du bekommst h: A ∩ Aᶜ = ∅. Wende P_add auf h an, und h wird P (A ∪ Aᶜ) = P A + P Aᶜ. Mit union_compl und P_univ wird die linke Seite von h zu 1, also h: 1 = P A + P Aᶜ. Benutze h rückwärts, um das Ziel zu schließen.",
         "have h := inter_compl A, apply P_add at h, rw [union_compl] at h, rw [P_univ] at h, rw [← h], rfl"
       ]
@@ -6296,7 +6299,7 @@
       "name": "Das unmögliche Ereignis",
       "teaches": "Die Wahrscheinlichkeit des unmöglichen Ereignisses ist 0. Das steht nicht in den Regeln, man muss es herleiten",
       "hints": [
-        "Dass ∅ die Wahrscheinlichkeit 0 hat, wirkt selbstverständlich, steht aber auf keiner Regelkarte. Man muss es herleiten. ∅ ist das Gegenereignis von Ω (compl_univ). Setzt du also Ω in P_compl_add ein, kommt 1 + P ∅ = 1 heraus. Jetzt möchtest du die 1 auf beiden Seiten streichen, aber dafür muss auch die rechte Seite die Form „1 plus etwas“ haben.",
+        "Dass ∅ die Wahrscheinlichkeit 0 hat, wirkt selbstverständlich, steht aber auf keiner Regelkarte. Man muss es herleiten. ∅ ist das Gegenereignis von Ω (compl_univ aus der Welt der Ereignisse). Setzt du also Ω in P_compl_add ein, kommt 1 + P ∅ = 1 heraus. Jetzt möchtest du die 1 auf beiden Seiten streichen, aber dafür muss auch die rechte Seite die Form „1 plus etwas“ haben.",
         "Lege P_compl_add auf have und setze Ω ein. Benutze P_univ und compl_univ auf h, und es steht h: 1 + P ∅ = 1 da. Benutze add_zero rückwärts, um nur die zweite 1 zu 1 + 0 zu machen (nth_rw 2); dann ist h: 1 + P ∅ = 1 + 0. Wende add_left_cancel auf h an, und die vordere 1 verschwindet: h: P ∅ = 0.",
         "have h := P_compl_add Ω, rw [P_univ] at h, rw [compl_univ] at h, nth_rw 2 [← add_zero 1] at h, apply add_left_cancel at h, exact h"
       ]
@@ -6357,9 +6360,9 @@
     },
     "chance.13": {
       "name": "Das Gegenteil vom Gegenteil",
-      "teaches": "Die Wahrscheinlichkeit des Gegenereignisses vom Gegenereignis ist die ursprüngliche. Gezeigt wird das nur mit Wahrscheinlichkeiten, ohne eine Regel, dass die Ereignisse gleich sind",
+      "teaches": "Die Wahrscheinlichkeit des Gegenereignisses vom Gegenereignis ist die ursprüngliche. Gezeigt wird das durch Rechnen mit Wahrscheinlichkeiten, ohne die Ereignisse anzufassen",
       "hints": [
-        "„Es ist nicht so, dass A nicht eintritt“ müsste dasselbe Ereignis wie A sein, aber dafür gibt es keine Regelkarte. Trotzdem lässt sich zeigen, dass die Wahrscheinlichkeiten gleich sind. Zweimal P_compl ergibt 1 - (1 - P A). Der Rest ist Rechnen im Ring.",
+        "„Es ist nicht so, dass A nicht eintritt“ ist dasselbe Ereignis wie A (eine Herausforderung der Welt der Ereignisse). Diese Karte hast du nicht auf der Hand, aber dass die Wahrscheinlichkeiten gleich sind, lässt sich allein durch Rechnen mit Wahrscheinlichkeiten zeigen. Zweimal P_compl ergibt 1 - (1 - P A). Der Rest ist Rechnen im Ring.",
         "Benutze P_compl zweimal, und es steht 1 - (1 - P A) = P A da. Öffne mit sub_def 1 (1 - P A) die äußere Differenz zu 1 + -(1 - P A) und drehe mit neg_sub den Ausdruck -(1 - P A) zu P A - 1 um. Mit add_comm entsteht P A - 1 + 1, und sub_add_cancel schließt.",
         "rw [P_compl], rw [P_compl], rw [sub_def 1 (1 - P A)], rw [neg_sub], rw [add_comm], rw [sub_add_cancel], rfl"
       ]
@@ -6368,7 +6371,7 @@
       "name": "Boss: Vereinigung und Durchschnitt",
       "teaches": "Wenn sich zwei Ereignisse überlappen: Die Wahrscheinlichkeit der Vereinigung plus die des Durchschnitts ist die Summe der beiden Wahrscheinlichkeiten",
       "hints": [
-        "Addierst du P A und P B einfach, zählst du den gemeinsamen Teil A ∩ B doppelt. Darum gilt P (A ∪ B) + P (A ∩ B) = P A + P B. Das heißt Prinzip von Einschluss und Ausschluss. Benutze die zwei Zerlegungen, die du gebaut hast: Zerlege links A ∪ B in A und den Rest, und rechts B in den Teil gemeinsam mit A und den Rest. Die neue Regel inter_comm sagt, dass A ∩ B und B ∩ A dasselbe Ereignis sind.",
+        "Addierst du P A und P B einfach, zählst du den gemeinsamen Teil A ∩ B doppelt. Darum gilt P (A ∪ B) + P (A ∩ B) = P A + P B. Das heißt Prinzip von Einschluss und Ausschluss. Benutze die zwei Zerlegungen, die du gebaut hast: Zerlege links A ∪ B in A und den Rest, und rechts B in den Teil gemeinsam mit A und den Rest. B ∩ A und A ∩ B gleichst du mit inter_comm an.",
         "Mit P_union_rest wird die linke Seite zu P A + P (B ∩ Aᶜ) + P (A ∩ B). Lege P_split auf have und setze B und A ein, um h: P (B ∩ A) + P (B ∩ Aᶜ) = P B herauszuholen; benutze h rückwärts, um rechts P B zu zerlegen. Mache mit inter_comm B A aus B ∩ A das A ∩ B, und beide Seiten haben dieselben drei Summanden. Schiebe links mit add_assoc die Klammer nach hinten und vertausche mit add_comm die hinteren zwei; dann ist es derselbe Ausdruck.",
         "rw [P_union_rest], have h := P_split B A, rw [← h], rw [inter_comm B A], rw [add_assoc], rw [add_comm (P (B ∩ Aᶜ)) (P (A ∩ B))], rfl"
       ]
@@ -6422,7 +6425,7 @@
       "name": "Eine Bedingung, die keine ist",
       "teaches": "Mit dem sicheren Ereignis als Bedingung bleibt die gewöhnliche Wahrscheinlichkeit",
       "hints": [
-        "Ω tritt sicher ein, also sagt die Bedingung „wenn Ω eingetreten ist“ nichts aus. Darum ist Pc A Ω einfach P A. Die neue Regel inter_univ sagt A ∩ Ω = A.",
+        "Ω tritt sicher ein, also sagt die Bedingung „wenn Ω eingetreten ist“ nichts aus. Darum ist Pc A Ω einfach P A. inter_univ aus der Welt der Ereignisse kürzt A ∩ Ω zu A.",
         "Lege mul_rule auf have und setze A und Ω ein; du bekommst h: Pc A Ω * P Ω = P (A ∩ Ω). Mit P_univ und mul_one wird die linke Seite zu Pc A Ω, mit inter_univ die rechte zu P A.",
         "have h := mul_rule A Ω, rw [P_univ] at h, rw [mul_one] at h, rw [inter_univ] at h, exact h"
       ]
@@ -6431,7 +6434,7 @@
       "name": "Übung: Sich selbst als Bedingung",
       "teaches": "Die Wahrscheinlichkeit von A, wenn A eingetreten ist",
       "hints": [
-        "Weißt du, dass A eingetreten ist, dann ist A ohne Zweifel eingetreten. Ohne Division lässt sich „Pc A A = 1“ nicht schreiben, darum steht es mit P A multipliziert da. Die neue Regel inter_self ist A ∩ A = A.",
+        "Weißt du, dass A eingetreten ist, dann ist A ohne Zweifel eingetreten. Ohne Division lässt sich „Pc A A = 1“ nicht schreiben, darum steht es mit P A multipliziert da. Das inter_self, das du in der Welt der Ereignisse gebaut hast, kürzt A ∩ A zu A.",
         "Mit mul_rule bekommst du P (A ∩ A); verkleinere es mit inter_self.",
         "rw [mul_rule], rw [inter_self], rfl"
       ]
@@ -6740,6 +6743,231 @@
         "Verdoppelst du die Werte, vervierfacht sich die Streuung (die Varianz). Allgemein: Mal c macht die Varianz c * c mal so groß. Beide Seiten nach Definition zu öffnen sieht lang aus, aber die Karte mul_mul_self aus den Ringwelten (a * b * (a * b) = a * a * (b * b)) ordnet die Produkte auf einmal. Um die Konstante c aus E herauszuholen, musst du c als E c schreiben.",
         "Benutze var_def zweimal, um beide Seiten zu öffnen. Mache mit mul_mul_self aus c * X * (c * X) den Ausdruck c * c * (X * X) und schiebe ihn mit mul_assoc zu c * (c * (X * X)). Benutze hc rückwärts, um jedes c zu E c zu machen; dann kannst du E_E_mul dreimal benutzen, und die linke Seite ist E c * (E c * E (X * X)) - E c * E X * (E c * E X). Öffne die rechte Seite mit mul_sub; passe links den vorderen Teil mit mul_assoc rückwärts und den hinteren mit mul_mul_self an.",
         "rw [var_def], rw [var_def], rw [mul_mul_self], rw [mul_assoc], rw [← hc], rw [E_E_mul], rw [E_E_mul], rw [E_E_mul], rw [mul_sub], rw [← mul_assoc], rw [mul_mul_self], rfl"
+      ]
+    },
+    "event.1": {
+      "name": "Mit dem sicheren Ereignis überlappen",
+      "teaches": "Eine neue Art von Dingen, Ereignisse (A, B, C), und ∩ (und). Überlappen mit dem sicheren Ereignis Ω ändert nichts",
+      "hints": [
+        "Du bist bei einem neuen Baum. Seine Hauptfiguren sind Ereignisse. Man schreibt sie A, B, C, und sie sind so etwas wie „der Würfel zeigt eine gerade Zahl“. A ∩ B ist „A und B“, das Ereignis, dass beide eintreten. Ω ist das Ereignis, das sicher eintritt. Du hast zwei Regelkarten bekommen. inter_comm ist A ∩ B = B ∩ A, und inter_univ ist A ∩ Ω = A. Die Wahrscheinlichkeit kommt in der nächsten Welt. Lerne zuerst, mit Ereignissen zu rechnen.",
+        "Drehe Ω ∩ A mit inter_comm zu A ∩ Ω um und radiere Ω mit inter_univ weg.",
+        "rw [inter_comm], rw [inter_univ], rfl"
+      ]
+    },
+    "event.2": {
+      "name": "Übung: Mit dem unmöglichen Ereignis vereinigen",
+      "teaches": "∪ (oder) und das unmögliche Ereignis ∅. Vereinigen mit ∅ ändert nichts",
+      "hints": [
+        "A ∪ B ist „A oder B“, das Ereignis, dass mindestens eines der beiden eintritt. ∅ ist das Ereignis, das nicht eintreten kann. Die Regeln bilden Paare mit denen der letzten Stufe. union_comm ist A ∪ B = B ∪ A, und union_empty ist A ∪ ∅ = A.",
+        "Drehe ∅ ∪ A mit union_comm zu A ∪ ∅ um und radiere ∅ mit union_empty weg.",
+        "rw [union_comm], rw [union_empty], rfl"
+      ]
+    },
+    "event.3": {
+      "name": "Ein Ereignis in zwei Teile zerlegen",
+      "teaches": "Das Gegenereignis Aᶜ und die Regel zum Verteilen. A ist „A und B“ zusammen mit „A und nicht B“",
+      "hints": [
+        "Bᶜ ist das Ereignis „B tritt nicht ein“ (das Gegenereignis). Eines von B und Bᶜ tritt sicher ein (union_compl: B ∪ Bᶜ = Ω). Außerdem lässt sich ∩ über ∪ verteilen (inter_union: A ∩ (B ∪ C) = A ∩ B ∪ A ∩ C). Das hat dieselbe Form wie Mal über Plus im Ring. Zerlege das Ereignis A danach, ob B eingetreten ist, in zwei Stücke und zeige, dass sie zusammen wieder A ergeben.",
+        "Benutze inter_union rückwärts, dann wird die linke Seite zu A ∩ (B ∪ Bᶜ) zusammengefasst. union_compl macht aus der Klammer Ω, und inter_univ radiert Ω weg.",
+        "rw [← inter_union], rw [union_compl], rw [inter_univ], rfl"
+      ]
+    },
+    "event.4": {
+      "name": "Mit sich selbst überlappen",
+      "teaches": "A ∩ A = A ist keine Regel, sondern ein Satz. Setze in eine gebaute Karte zweimal dasselbe Ereignis ein",
+      "hints": [
+        "„A und A“ ist natürlich A, steht aber auf keiner Regelkarte. Man muss es herleiten. Die neue Regel inter_compl ist A ∩ Aᶜ = ∅: A und Aᶜ können nicht zugleich eintreten. Der Hinweis ist die Karte der letzten Stufe. split zerlegt A mit jedem beliebigen B. Was passiert, wenn du an die Stelle von B A selbst setzt?",
+        "Lege split auf have und setze A, A ein, das ergibt h: A ∩ A ∪ A ∩ Aᶜ = A. inter_compl macht aus dem zweiten Stück ∅, union_empty radiert ∅ weg, und h ist genau das Ziel.",
+        "have h := split A A, rw [inter_compl] at h, rw [union_empty] at h, exact h"
+      ]
+    },
+    "event.5": {
+      "name": "Mit dem unmöglichen Ereignis überlappen",
+      "teaches": "Überlappen mit ∅ ergibt ∅. Die Regel inter_assoc, die Klammern verschiebt",
+      "hints": [
+        "Was zugleich mit dem unmöglichen Ereignis eintritt, kann nicht eintreten. Auch das ist ein Satz. Die neue Regel inter_assoc ist A ∩ B ∩ C = A ∩ (B ∩ C): Die Klammern dürfen verschoben werden. Fang damit an, ∅ als A ∩ Aᶜ zu schreiben.",
+        "Benutze inter_compl rückwärts (setze A ein), dann werden beide ∅ zu A ∩ Aᶜ, und es steht A ∩ (A ∩ Aᶜ) = A ∩ Aᶜ da. Benutze inter_assoc rückwärts, um die Klammern nach vorn zu schieben, das ergibt A ∩ A ∩ Aᶜ, und inter_self aus der letzten Stufe kürzt A ∩ A zu A.",
+        "rw [← inter_compl A], rw [← inter_assoc], rw [inter_self], rfl"
+      ]
+    },
+    "event.6": {
+      "name": "Das Gegenteil des sicheren Ereignisses",
+      "teaches": "Das Gegenereignis von Ω ist ∅",
+      "hints": [
+        "Das Ereignis, das sicher eintritt, bleibt nie aus. Schreibe ∅ als Ω ∩ Ωᶜ, dann kannst du die Karte aus Stufe 1 benutzen.",
+        "Benutze inter_compl rückwärts (setze Ω ein), um aus ∅ den Ausdruck Ω ∩ Ωᶜ zu machen. univ_inter aus Stufe 1 kürzt Ω ∩ Ωᶜ zu Ωᶜ.",
+        "rw [← inter_compl Ω], rw [univ_inter], rfl"
+      ]
+    },
+    "event.7": {
+      "name": "Der Rest überlappt nicht",
+      "teaches": "A und „der Teil von B außerhalb von A“ können nicht zugleich eintreten. Verschiebe Reihenfolge und Klammern, damit A auf Aᶜ trifft",
+      "hints": [
+        "B ∩ Aᶜ ist „B ist eingetreten, A aber nicht“. Das kann nicht zugleich mit A eintreten. Im Ausdruck stehen A und Aᶜ getrennt. Ändere die Reihenfolge und verschiebe die Klammern, um sie nebeneinanderzustellen.",
+        "Drehe das Innere mit inter_comm B Aᶜ zu Aᶜ ∩ B um und benutze inter_assoc rückwärts, um A ∩ Aᶜ ∩ B zu bekommen. inter_compl macht aus A ∩ Aᶜ das ∅, es bleibt ∅ ∩ B. Drehe es mit inter_comm um und schließe mit dem inter_empty, das du vorher gebaut hast.",
+        "rw [inter_comm B Aᶜ], rw [← inter_assoc], rw [inter_compl], rw [inter_comm], rw [inter_empty], rfl"
+      ]
+    },
+    "event.8": {
+      "name": "Die zwei Stücke überlappen nicht",
+      "teaches": "„A und B“ und „A und nicht B“ können nicht zugleich eintreten",
+      "hints": [
+        "In Stufe 3 hast du A in zwei Stücke zerlegt. Diese zwei Stücke überlappen nicht: In einem ist B eingetreten, im anderen nicht. Stelle B und Bᶜ auf dieselbe Weise wie in der letzten Stufe nebeneinander. Es ist ein wenig lang.",
+        "Drehe das zweite Stück mit inter_comm A Bᶜ zu Bᶜ ∩ A um und benutze inter_assoc rückwärts, um es zu A ∩ B ∩ Bᶜ ∩ A auszubreiten. Fasse die Mitte mit inter_assoc A B Bᶜ zusammen, das ergibt A ∩ (B ∩ Bᶜ) ∩ A, und inter_compl und inter_empty machen daraus ∅ ∩ A. Drehe es mit inter_comm um und schließe mit inter_empty.",
+        "rw [inter_comm A Bᶜ], rw [← inter_assoc], rw [inter_assoc A B Bᶜ], rw [inter_compl], rw [inter_empty], rw [inter_comm], rw [inter_empty], rfl"
+      ]
+    },
+    "event.9": {
+      "name": "Mit sich selbst vereinigen",
+      "teaches": "Die Regel zum Verteilen auf der Seite von ∪, union_distrib. Mache mit ∪, was du mit ∩ gemacht hast",
+      "hints": [
+        "Die Ereignisregeln bleiben richtig, wenn du ∩ mit ∪ und ∅ mit Ω vertauschst. Die neue Regel union_distrib ist das Gegenstück zu inter_union: A ∪ B ∩ C = (A ∪ B) ∩ (A ∪ C). Diese Regel hatte der Ring nicht. In Stufe 4 hast du A ∩ A = A gezeigt, diesmal ist es A ∪ A = A. Hole die neue Regel mit A, A, Aᶜ als Annahme heraus und bringe beide Seiten in Ordnung.",
+        "Lege union_distrib auf have und setze A, A, Aᶜ ein, das ergibt h: A ∪ A ∩ Aᶜ = (A ∪ A) ∩ (A ∪ Aᶜ). Die linke Seite wird mit inter_compl und union_empty zu A, die rechte mit union_compl und inter_univ zu A ∪ A. Benutze h: A = A ∪ A rückwärts, um das Ziel zu schließen.",
+        "have h := union_distrib A A Aᶜ, rw [inter_compl] at h, rw [union_empty] at h, rw [union_compl] at h, rw [inter_univ] at h, rw [← h], rfl"
+      ]
+    },
+    "event.10": {
+      "name": "Mit dem sicheren Ereignis vereinigen",
+      "teaches": "Vereinigen mit Ω ergibt Ω. Die Regel union_assoc, die Klammern verschiebt",
+      "hints": [
+        "Mit dem Ereignis vereinigt, das sicher eintritt, tritt das Ergebnis sicher ein. Das ist das Gegenstück zu Stufe 5. Die neue Regel union_assoc ist A ∪ B ∪ C = A ∪ (B ∪ C). Fang damit an, Ω als A ∪ Aᶜ zu schreiben.",
+        "Benutze union_compl rückwärts (setze A ein), dann werden beide Ω zu A ∪ Aᶜ, und es steht A ∪ (A ∪ Aᶜ) = A ∪ Aᶜ da. Benutze union_assoc rückwärts, um die Klammern nach vorn zu schieben, und kürze A ∪ A mit union_self zu A.",
+        "rw [← union_compl A], rw [← union_assoc], rw [union_self], rfl"
+      ]
+    },
+    "event.11": {
+      "name": "Eine Vereinigung zerlegen",
+      "teaches": "A ∪ B ist A zusammen mit „dem Teil von B außerhalb von A“",
+      "hints": [
+        "Auch wenn A und B überlappen können, lässt sich A ∪ B wieder in zwei Stücke zerlegen, die nicht überlappen: ganz A und der Teil von B außerhalb von A (B ∩ Aᶜ). Dass die zwei Stücke nicht überlappen, wurde in Stufe 7 gezeigt. Zeige diesmal, dass sie zusammen A ∪ B ergeben. Die Regel union_distrib aus Stufe 9 ist der Schlüssel.",
+        "Breite die linke Seite mit union_distrib zu (A ∪ B) ∩ (A ∪ Aᶜ) aus. union_compl macht aus der zweiten Klammer Ω, und inter_univ radiert Ω weg.",
+        "rw [union_distrib], rw [union_compl], rw [inter_univ], rfl"
+      ]
+    },
+    "event.12": {
+      "name": "Von hinten verteilen",
+      "teaches": "Die Regel zum Verteilen auch dann benutzbar machen, wenn ∩ hinten steht",
+      "hints": [
+        "inter_union verteilt, wenn ∩ vorn steht. Baue eine Karte für den Fall, dass es hinten steht. Sie hat den Platz, den add_mul im Ring hat. Du brauchst sie im Boss.",
+        "Drehe die linke Seite mit inter_comm (A ∪ B) C zu C ∩ (A ∪ B) um und verteile mit inter_union. Drehe C ∩ A und C ∩ B einzeln mit inter_comm um, dann ist es dasselbe wie die rechte Seite.",
+        "rw [inter_comm (A ∪ B) C], rw [inter_union], rw [inter_comm C A], rw [inter_comm C B], rfl"
+      ]
+    },
+    "event.13": {
+      "name": "Boss: Nur ein Gegenereignis",
+      "teaches": "Das einzige Ereignis, das A nicht überlappt und mit A zusammen alles ergibt, ist Aᶜ",
+      "hints": [
+        "Aᶜ ist durch zwei Dinge festgelegt. Es kann nicht zugleich mit A eintreten (A ∩ Aᶜ = ∅), und eines von beiden tritt sicher ein (A ∪ Aᶜ = Ω). Umgekehrt muss ein Ereignis B mit diesen zwei Eigenschaften Aᶜ sein. Fang damit an, B mit Ω zu überlappen. Schreibe Ω als A ∪ Aᶜ, um B in zwei Stücke zu zerlegen, radiere ein Stück mit einer Annahme weg und fasse es in anderer Form wieder zusammen.",
+        "Benutze inter_univ rückwärts (setze B ein), um aus B den Ausdruck B ∩ Ω zu machen, und union_compl rückwärts (setze A ein), um aus Ω den Ausdruck A ∪ Aᶜ zu machen. Verteile mit inter_union, das ergibt B ∩ A ∪ B ∩ Aᶜ. Drehe mit inter_comm B A um und mache mit h1 aus A ∩ B das ∅. Schreibe dieses ∅ mit inter_compl rückwärts (setze A ein) als A ∩ Aᶜ, das ergibt A ∩ Aᶜ ∪ B ∩ Aᶜ. Benutze union_inter aus der letzten Stufe rückwärts, um es zu (A ∪ B) ∩ Aᶜ zusammenzufassen, und schließe mit h2 und univ_inter.",
+        "rw [← inter_univ B], rw [← union_compl A], rw [inter_union], rw [inter_comm B A], rw [h1], rw [← inter_compl A], rw [← union_inter], rw [h2], rw [univ_inter], rfl"
+      ]
+    },
+    "event.c1": {
+      "name": "Herausforderung: Das Gegenteil vom Gegenteil",
+      "teaches": "Das Gegenereignis des Gegenereignisses ist das ursprüngliche Ereignis",
+      "hints": [
+        "„Es ist nicht so, dass A nicht eintritt“ ist A. Die Karte compl_unique aus dem Boss lässt sich anwenden, wenn das Ziel die Form (etwas) = (ein Ereignis)ᶜ hat. Danach bleiben zwei Dinge zu zeigen: dass Aᶜ und A nicht überlappen und dass sie zusammen Ω ergeben.",
+        "Lege compl_unique auf apply, dann gibt es zwei Ziele. Das erste, Aᶜ ∩ A = ∅: Drehe es mit inter_comm um, und inter_compl schließt es. Das zweite, Aᶜ ∪ A = Ω: Drehe es mit union_comm um, und union_compl schließt es.",
+        "apply compl_unique, rw [inter_comm], rw [inter_compl], rfl, rw [union_comm], rw [union_compl], rfl"
+      ]
+    },
+    "event.c2": {
+      "name": "Herausforderung: Verschlucken",
+      "teaches": "„A und B“ mit A vereinigt lässt A übrig (Absorptionsgesetz)",
+      "hints": [
+        "„A und B“ liegt schon in A, also ändert es nichts, es mit A zu vereinigen. Um das mit Ausdrücken zu zeigen, schreibe das erste A als A ∩ Ω, damit beide Terme dieselbe Form haben.",
+        "Benutze inter_univ rückwärts nur am ersten A (nth_rw 1), das ergibt A ∩ Ω ∪ A ∩ B. Benutze inter_union rückwärts, um es zu A ∩ (Ω ∪ B) zusammenzufassen. Drehe mit union_comm zu B ∪ Ω um, union_univ macht daraus Ω, und inter_univ schließt.",
+        "nth_rw 1 [← inter_univ A], rw [← inter_union], rw [union_comm], rw [union_univ], rw [inter_univ], rfl"
+      ]
+    },
+    "event.c3": {
+      "name": "Herausforderung: Das Gesetz von De Morgan",
+      "teaches": "„Nicht (A und B)“ ist dasselbe wie „nicht A, oder nicht B“",
+      "hints": [
+        "Das Gesetz von De Morgan, das du im Logikbaum kennengelernt hast, für Ereignisse gezeigt. Es ist die längste Stufe dieser Welt. Wende die Bosskarte compl_unique an, dann gibt es zwei Dinge zu zeigen. Das eine ist, dass A ∩ B und Aᶜ ∪ Bᶜ nicht überlappen, das andere, dass sie zusammen Ω ergeben. Breite jeweils mit einer Regel zum Verteilen aus und lass dann A auf Aᶜ und B auf Bᶜ treffen. Wird es zu lang, kannst du die zwei Stücke vorher im Gewächshaus als Sätze bauen.",
+        "Lege compl_unique auf apply. Breite das erste Ziel mit inter_union zu A ∩ B ∩ Aᶜ ∪ A ∩ B ∩ Bᶜ aus und radiere das zweite Stück mit inter_assoc A B Bᶜ, inter_compl, inter_empty, union_empty weg. Das übrige A ∩ B ∩ Aᶜ drehst du mit inter_comm A B um und schließt es mit inter_assoc, inter_compl, inter_empty. Drehe das zweite Ziel mit union_comm (A ∩ B) (Aᶜ ∪ Bᶜ) um und breite es mit union_distrib zu (Aᶜ ∪ Bᶜ ∪ A) ∩ (Aᶜ ∪ Bᶜ ∪ B) aus. Die zweite Klammer wird mit union_assoc Aᶜ Bᶜ B, union_comm Bᶜ B, union_compl, union_univ zu Ω, und inter_univ radiert sie weg. Die erste Klammer wird mit union_comm Aᶜ Bᶜ, union_assoc, union_comm Aᶜ A, union_compl, union_univ zu Ω.",
+        "apply compl_unique, rw [inter_union], rw [inter_assoc A B Bᶜ], rw [inter_compl], rw [inter_empty], rw [union_empty], rw [inter_comm A B], rw [inter_assoc], rw [inter_compl], rw [inter_empty], rfl, rw [union_comm (A ∩ B) (Aᶜ ∪ Bᶜ)], rw [union_distrib], rw [union_assoc Aᶜ Bᶜ B], rw [union_comm Bᶜ B], rw [union_compl], rw [union_univ], rw [inter_univ], rw [union_comm Aᶜ Bᶜ], rw [union_assoc], rw [union_comm Aᶜ A], rw [union_compl], rw [union_univ], rfl"
+      ]
+    },
+    "factor.zero": {
+      "name": "0 ist nicht mindestens 2",
+      "teaches": "2 ≤ 0 ist ein Widerspruch. Eine kleine Karte, die spätere Stufen mehrmals benutzen",
+      "hints": [
+        "0 ist nicht mindestens 2. Das ist selbstverständlich, aber als Karte lässt es dich später „den Zweig mit n = 0“ in einem Zug schließen.",
+        "le_zero macht aus h die Gleichung 2 = 0. Schreibe 2 als succ 1, dann liefert succ_ne_zero False.",
+        "apply le_zero at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, contradiction"
+      ]
+    },
+    "factor.nodiv": {
+      "name": "Kein kleinerer Teiler heißt Primzahl",
+      "teaches": "Ein anderer Weg zu zeigen, dass eine Zahl eine Primzahl ist: mindestens 2 und kein Teiler, der kleiner als sie selbst ist. Sieh dir einen Teiler d nach seiner Größe an",
+      "hints": [
+        "Die Definition einer Primzahl ist „die einzigen Teiler sind 1 und sie selbst“. Diesmal gehst du von einer Annahme anderer Form aus. hno sagt „es gibt kein d, das n teilt, mindestens 2 und kleiner als n ist“ (d < n schreibt man succ d ≤ n). Teile mit constructor, nimm einen Teiler d und unterscheide zuerst, ob d höchstens 1 oder mindestens 2 ist.",
+        "Nimm d und h2 : d ∣ n mit constructor, exact h, intro, intro. Teile mit have h3 := le_or_lt d 1. Ist d ≤ 1, schreibe 1 als succ 0 und trenne d ≤ 0 von d = succ 0 mit le_succ_split. d ≤ 0 wird mit le_zero zu d = 0, dann ist n = 0, also ist h die Aussage 2 ≤ 0, und not_two_le_zero aus der letzten Stufe schließt. Ist 2 ≤ d, hole d ≤ n mit le_of_dvd und trenne d = n von succ d ≤ n mit eq_or_succ_le. Im letzten Zweig gibst du h2, h3, h4 in hno und bekommst False.",
+        "constructor, exact h, intro, intro, have h3 := le_or_lt d 1, cases h3, rw [one_eq_succ_zero] at h3, apply le_succ_split at h3, cases h3, apply le_zero at h3, rw [h3] at h2, apply eq_zero_of_zero_dvd at h2, rw [h2] at h, apply not_two_le_zero at h, contradiction, rw [← one_eq_succ_zero] at h3, left, exact h3, rw [← two_eq_succ_one] at h3, have h4 := le_of_dvd h2, cases h4, apply eq_or_succ_le at h4, cases h4, right, exact h4, have h5 := hno h2 h3 h4, contradiction, rw [h4] at h, apply not_two_le_zero at h, contradiction"
+      ]
+    },
+    "factor.pc": {
+      "name": "Primzahl, oder ein kleinerer Teiler",
+      "teaches": "Regelkarte divisor_or_none: Einen kleineren Teiler gibt es oder es gibt ihn nicht. Die Seite ohne Teiler ist nach der letzten Stufe eine Primzahl",
+      "hints": [
+        "Du hast die Regelkarte divisor_or_none bekommen. Für jede Zahl n gibt es einen Teiler, der mindestens 2 und kleiner als n ist, oder es gibt gar keine solche Zahl. „Es gibt ihn oder es gibt ihn nicht“ ist eine Regel der Logik, an der nichts zu beweisen ist (der Satz vom ausgeschlossenen Dritten). Teile mit dieser Karte die Zahlen, die mindestens 2 sind, in Primzahlen und Nicht-Primzahlen.",
+        "Hole sie mit have h2 := divisor_or_none n heraus und teile sie mit cases. Im Zweig mit Teiler wählst du right, und h2 ist das Ziel, so wie es dasteht. Im Zweig ohne wählst du left und gibst h und h2 in prime_of_no_divisor aus der letzten Stufe.",
+        "have h2 := divisor_or_none n, cases h2, right, exact h2, left, have h3 := prime_of_no_divisor h h2, exact h3"
+      ]
+    },
+    "vec.negl": {
+      "name": "Der Gegenvektor vorn",
+      "teaches": "Der Gegenvektor ergibt auch vorn addiert den Nullvektor",
+      "hints": [
+        "Hier baust du ein paar Werkzeuge. Es sind die Vektorfassungen derer, die du in der Ringwelt „Plus und Minus“ gebaut hast. Die Regel vadd_neg ist v + -v = 0, mit dem Gegenvektor hinten addiert. Baue auch eine Karte für die Form mit ihm vorn.",
+        "Drehe -v + v mit vadd_comm zu v + -v um, und vadd_neg macht daraus 0.",
+        "rw [vadd_comm], rw [vadd_neg], rfl"
+      ]
+    },
+    "vec.undo": {
+      "name": "Addieren und zurücknehmen",
+      "teaches": "-u vor etwas zu addieren, zu dem u addiert wurde, bringt es zurück",
+      "hints": [
+        "Addiere u zu v, dann -u davor, und du bist wieder bei v. Diese Karte dient dazu, in der nächsten Stufe denselben Vektor auf beiden Seiten wegzuradieren.",
+        "Benutze vadd_assoc rückwärts, um die Klammern nach vorn zu schieben, das ergibt -u + u + v. Das eben gebaute vneg_vadd macht aus -u + u die 0, und zero_vadd aus Stufe 1 kürzt 0 + v zu v.",
+        "rw [← vadd_assoc], rw [vneg_vadd], rw [zero_vadd], rfl"
+      ]
+    },
+    "vec.cancel": {
+      "name": "Vorn wegradieren",
+      "teaches": "Derselbe Vektor vorn auf beiden Seiten lässt sich wegradieren. Bringe eine mit have geholte Annahme in Ordnung",
+      "hints": [
+        "Steht derselbe Vektor u vorn auf beiden Seiten, lässt er sich wegradieren. Es ist derselbe Trick wie beim Bau des Radierers in der Ringwelt „Plus und Minus“. Hole die eben gebaute Karte mit have als Annahme heraus, dann kannst du h auf das u + v darin anwenden.",
+        "Lege vneg_vadd_cancel_left auf have und setze u und v ein, das ergibt h2: -u + (u + v) = v. Mache mit h aus dem u + v in h2 den Ausdruck u + w und kürze die linke Seite von h2 mit derselben Karte, dann ist h2 die Gleichung w = v. Mache mit dieser Annahme aus dem w des Ziels ein v.",
+        "have h2 := vneg_vadd_cancel_left u v, rw [h] at h2, rw [vneg_vadd_cancel_left] at h2, rw [h2], rfl"
+      ]
+    },
+    "vec.self": {
+      "name": "Wenn Addieren nichts ändert",
+      "teaches": "Der einzige Vektor, der gleich bleibt, wenn man ihn zu sich selbst addiert, ist der Nullvektor. Der Schlüssel zur nächsten Stufe",
+      "hints": [
+        "Gesucht ist ein Vektor, der gleich bleibt, wenn man ihn zu sich selbst addiert. Schreibe das v rechts in der Annahme als v + 0, dann beginnen beide Seiten mit v, und du kannst den eben gebauten Radierer benutzen.",
+        "Benutze vadd_zero rückwärts, um nur das dritte v der Annahme zu v + 0 zu machen. Ist die Annahme v + v = v + 0, wende vadd_left_cancel an und du bekommst v = 0.",
+        "nth_rw 3 [← vadd_zero v] at h, apply vadd_left_cancel at h, exact h"
+      ]
+    },
+    "vec.opp": {
+      "name": "Summe null heißt Gegenvektor",
+      "teaches": "Der einzige Vektor, der zu u addiert den Nullvektor ergibt, ist -u. Ein Werkzeug für Ziele der Form (etwas) = -u",
+      "hints": [
+        "Baue noch ein Werkzeug. Ergibt v zu u addiert den Nullvektor, dann ist v der Gegenvektor von u. Schreibe die 0 der Annahme als u + -u, dann beginnen beide Seiten mit u.",
+        "Benutze vadd_neg rückwärts (setze u ein), um aus der 0 der Annahme u + -u zu machen, also h: u + v = u + -u. Wende vadd_left_cancel auf h an, und es wird v = -u.",
+        "rw [← vadd_neg u] at h, apply vadd_left_cancel at h, exact h"
+      ]
+    },
+    "vec.same": {
+      "name": "Differenz null heißt gleich",
+      "teaches": "Ist die Differenz der Nullvektor, dann sind die beiden Vektoren gleich",
+      "hints": [
+        "Ist u minus v der Nullvektor, dann sind u und v derselbe Vektor. Löst du das Minus auf, steht u + -v = 0 da. Ein anderer Vektor, der zu -v addiert den Nullvektor ergibt, ist v. Stelle die beiden nebeneinander und radiere -v weg.",
+        "Löse die Annahme mit vsub_def auf und drehe sie mit vadd_comm um, also h: -v + u = 0. Benutze vneg_vadd rückwärts (setze v ein), um aus 0 den Ausdruck -v + v zu machen, also h: -v + u = -v + v, und vadd_left_cancel radiert das -v vorn weg.",
+        "rw [vsub_def] at h, rw [vadd_comm] at h, rw [← vneg_vadd v] at h, apply vadd_left_cancel at h, exact h"
       ]
     }
   },
@@ -7493,7 +7721,7 @@
       "about": "Eine Zahl d, die mindestens 1 und höchstens n ist, teilt die Fakultät von n, denn die Fakultät ist das Produkt von allem zwischen 1 und n. Die Karte nimmt die Annahmen 1 ≤ d und d ≤ n, also benutzt du sie mit have."
     },
     "MyNat.prime_or_composite": {
-      "about": "Eine Zahl, die mindestens 2 ist, ist eine Primzahl oder hat einen Teiler, der mindestens 2 und kleiner als sie selbst ist (d kleiner als n schreibt man succ d ≤ n). Das sieht man, wenn man die Teiler einzeln durchgeht, also nimmst du es ohne Beweis an. Gib die Annahme 2 ≤ n hinein, und es kommt eine „oder“-Annahme heraus. Teile sie mit cases."
+      "about": "Eine Zahl, die mindestens 2 ist, ist eine Primzahl oder hat einen Teiler, der mindestens 2 und kleiner als sie selbst ist (d kleiner als n schreibt man succ d ≤ n). Gib die Annahme 2 ≤ n hinein, und es kommt eine „oder“-Annahme heraus. Teile sie mit cases."
     },
     "MyNat.prime_factor_self": {
       "about": "Der Primfaktor einer Primzahl p ist p selbst. Gib die Annahme Prime p hinein, und es kommt „p hat einen Primfaktor“ heraus."
@@ -7535,7 +7763,7 @@
       "about": "Das (1 + 1)-Fache eines Vektors ist der Vektor, zu sich selbst addiert."
     },
     "Rng.eq_zero_of_vadd_self": {
-      "about": "Der einzige Vektor, der gleich bleibt, wenn man ihn zu sich selbst addiert, ist der Nullvektor. Ist das Ziel \"… = 0\", macht apply daraus \"bleibt er gleich, wenn man ihn zu sich selbst addiert?\". Der Beweis ist derselbe wie bei eq_zero_of_add_self im Ring, deshalb bekommst du die Karte ohne Beweis."
+      "about": "Der einzige Vektor, der gleich bleibt, wenn man ihn zu sich selbst addiert, ist der Nullvektor. Ist das Ziel \"… = 0\", macht apply daraus \"bleibt er gleich, wenn man ihn zu sich selbst addiert?\"."
     },
     "Rng.zero_smul": {
       "about": "Die Zahl 0 mal ein Vektor ist der Nullvektor. Die 0 links ist eine Zahl, die 0 rechts ist der Nullvektor."
@@ -7547,7 +7775,7 @@
       "about": "Der Nullvektor bleibt der Nullvektor, egal wie stark man ihn streckt."
     },
     "Rng.eq_vneg_of_vadd_eq_zero": {
-      "about": "Der Vektor, der zu u addiert den Nullvektor ergibt, ist -u. Ist das Ziel \"… = -u\", macht apply daraus \"ist die Summe der Nullvektor?\". Der Beweis ist derselbe wie bei eq_neg_of_add_eq_zero im Ring, deshalb bekommst du die Karte ohne Beweis."
+      "about": "Der Vektor, der zu u addiert den Nullvektor ergibt, ist -u. Ist das Ziel \"… = -u\", macht apply daraus \"ist die Summe der Nullvektor?\"."
     },
     "Rng.neg_smul": {
       "about": "Das (-a)-Fache eines Vektors ist der Gegenvektor des a-Fachen."
@@ -7571,7 +7799,7 @@
       "about": "Das (a - b)-Fache eines Vektors ist das a-Fache minus das b-Fache."
     },
     "Rng.eq_of_vsub_eq_zero": {
-      "about": "Ist die Differenz der Nullvektor, dann sind die beiden Vektoren gleich. Gib die Annahme u - v = 0 hinein und es kommt u = v heraus. Der Beweis ist derselbe wie bei eq_of_sub_eq_zero im Ring, deshalb bekommst du die Karte ohne Beweis."
+      "about": "Ist die Differenz der Nullvektor, dann sind die beiden Vektoren gleich. Gib die Annahme u - v = 0 hinein und es kommt u = v heraus."
     },
     "Rng.f_add": {
       "about": "Regel 1 der linearen Abbildung: f schickt eine Summe auf die Summe."
@@ -7676,7 +7904,7 @@
       "about": "Die Wahrscheinlichkeit, dass es nicht eintritt, ist 1 minus die, dass es eintritt."
     },
     "Rng.compl_univ": {
-      "about": "Ereignisregel: Das Gegenereignis des sicheren Ereignisses ist das unmögliche Ereignis."
+      "about": "Das Gegenereignis des sicheren Ereignisses ist das unmögliche Ereignis."
     },
     "Rng.P_empty": {
       "about": "Die Wahrscheinlichkeit des unmöglichen Ereignisses ist 0."
@@ -7685,10 +7913,10 @@
       "about": "0 abziehen ändert nichts."
     },
     "Rng.split": {
-      "about": "Ereignisregel: A ist „A und B“ zusammen mit „A und nicht B“."
+      "about": "A ist „A und B“ zusammen mit „A und nicht B“."
     },
     "Rng.split_disj": {
-      "about": "Ereignisregel: „A und B“ und „A und nicht B“ treten nicht zugleich ein. Lege sie auf have, setze zwei Ereignisse ein und benutze sie als Annahme."
+      "about": "„A und B“ und „A und nicht B“ treten nicht zugleich ein. Lege sie auf have, setze zwei Ereignisse ein und benutze sie als Annahme."
     },
     "Rng.P_split": {
       "about": "Die Wahrscheinlichkeit von A teilt sich auf die Seite, auf der B eintritt, und die, auf der B nicht eintritt. Rückwärts zerlegt sie P A in die Summe der zwei Teile."
@@ -7697,10 +7925,10 @@
       "about": "Die Wahrscheinlichkeit, dass A eintritt und B nicht, ist die von A minus die, dass beide eintreten."
     },
     "Rng.union_rest": {
-      "about": "Ereignisregel: A zusammen mit „dem Teil von B, der nicht in A liegt“ ist A ∪ B."
+      "about": "A zusammen mit „dem Teil von B, der nicht in A liegt“ ist A ∪ B."
     },
     "Rng.rest_disj": {
-      "about": "Ereignisregel: A und „der Teil von B, der nicht in A liegt“ treten nicht zugleich ein. Lege sie auf have, setze zwei Ereignisse ein und benutze sie als Annahme."
+      "about": "A und „der Teil von B, der nicht in A liegt“ treten nicht zugleich ein. Lege sie auf have, setze zwei Ereignisse ein und benutze sie als Annahme."
     },
     "Rng.P_union_rest": {
       "about": "Zerlegt die Wahrscheinlichkeit der Vereinigung in zwei Teile, die sich nicht überlappen: ganz A und den Teil von B, der nicht in A liegt."
@@ -7721,7 +7949,7 @@
       "about": "Mit dem sicheren Ereignis als Bedingung bleibt die gewöhnliche Wahrscheinlichkeit."
     },
     "Rng.inter_self": {
-      "about": "Ereignisregel: „A und A“ ist A."
+      "about": "„A und A“ ist A."
     },
     "Rng.bayes": {
       "about": "Satz von Bayes: Dreht die Bedingung um. Die Wahrscheinlichkeit von A unter B mal die von B ist gleich der Wahrscheinlichkeit von B unter A mal die von A."
@@ -7773,6 +8001,60 @@
     },
     "Rng.cov_center": {
       "about": "Die Kovarianz ist der Erwartungswert des Produkts der Abweichungen vom jeweiligen Mittelwert."
+    },
+    "MyNat.not_two_le_zero": {
+      "about": "0 ist nicht mindestens 2. Gib die Annahme 2 ≤ 0 hinein, und es kommt False heraus."
+    },
+    "MyNat.prime_of_no_divisor": {
+      "about": "Eine Zahl, die mindestens 2 ist und keinen Teiler hat, der mindestens 2 und kleiner als sie selbst ist, ist eine Primzahl. Die Karte nimmt zwei Annahmen, also benutzt du sie mit have. Gibst du nur eine hinein, kommt ein Pfeil heraus, der auf die andere wartet."
+    },
+    "MyNat.divisor_or_none": {
+      "about": "Regel: Einen Teiler von n, der mindestens 2 und kleiner als n ist, gibt es, oder es gibt gar keinen (d kleiner als n schreibt man succ d ≤ n). „Es gibt ihn oder es gibt ihn nicht“ ist eine Regel der Logik. Hole sie mit have heraus und teile sie mit cases."
+    },
+    "Rng.vneg_vadd": {
+      "about": "Auch vorn addiert ergibt der Gegenvektor den Nullvektor."
+    },
+    "Rng.vneg_vadd_cancel_left": {
+      "about": "Nimmt einen addierten Vektor von vorn wieder zurück. -u und u treffen sich und verschwinden."
+    },
+    "Rng.vadd_left_cancel": {
+      "about": "Radierer: Wenn beide Seiten einer Gleichung mit demselben Vektor beginnen, kannst du ihn wegradieren. Füttere ihn mit der Annahme u + v = u + w, und du bekommst v = w."
+    },
+    "Rng.univ_inter": {
+      "about": "Das sichere Ereignis vorn durch „und“ anzuhängen ändert nichts."
+    },
+    "Rng.union_comm": {
+      "about": "Ereignisregel: „A oder B“ und „B oder A“ sind dasselbe Ereignis."
+    },
+    "Rng.union_empty": {
+      "about": "Ereignisregel: Mit dem unmöglichen Ereignis durch „oder“ verbinden ändert nichts."
+    },
+    "Rng.inter_union": {
+      "about": "Ereignisregel: ∩ wird über ∪ verteilt. Sie hat die Form von mul_add im Ring."
+    },
+    "Rng.inter_assoc": {
+      "about": "Ereignisregel: Bei ∩ mit drei Ereignissen ergibt das Verschieben der Klammern dasselbe Ereignis."
+    },
+    "Rng.inter_empty": {
+      "about": "Mit dem unmöglichen Ereignis durch „und“ verbunden ergibt das unmögliche Ereignis."
+    },
+    "Rng.union_distrib": {
+      "about": "Ereignisregel: ∪ wird über ∩ verteilt. Sie ist das Gegenstück zu inter_union und eine Regel, die der Ring nicht hat. Du kannst sie auch auf have legen, drei Ereignisse einsetzen und sie als Annahme herausholen."
+    },
+    "Rng.union_self": {
+      "about": "„A oder A“ ist A."
+    },
+    "Rng.union_assoc": {
+      "about": "Ereignisregel: Bei ∪ mit drei Ereignissen ergibt das Verschieben der Klammern dasselbe Ereignis."
+    },
+    "Rng.union_univ": {
+      "about": "Mit dem sicheren Ereignis durch „oder“ verbunden ergibt das sichere Ereignis."
+    },
+    "Rng.union_inter": {
+      "about": "Verteilt ∩ von hinten. Es ist inter_union umgedreht."
+    },
+    "Rng.compl_unique": {
+      "about": "Es gibt nur ein Gegenereignis. Ein Ereignis, das nicht zugleich mit A eintreten kann und mit A zusammen Ω ergibt, ist Aᶜ. Lege sie auf have, gib die beiden Annahmen hinein, und es kommt B = Aᶜ heraus."
     }
   }
 }

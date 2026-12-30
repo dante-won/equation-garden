@@ -126,13 +126,16 @@
       "name": "指数函数与三角函数"
     },
     "chance": {
-      "name": "事件与概率"
+      "name": "概率的加法"
     },
     "cond": {
       "name": "条件概率"
     },
     "expect": {
       "name": "期望"
+    },
+    "event": {
+      "name": "事件"
     }
   },
   "stages": {
@@ -5402,10 +5405,10 @@
       ]
     },
     "factor.9": {
-      "name": "是素数，或者有更小的约数",
-      "teaches": "得到的卡 prime_or_composite：不小于 2 的数要么是素数，要么有一个不小于 2 且比自己小的约数",
+      "name": "练习：如果不是素数",
+      "teaches": "取出 prime_or_composite 并拆开：不是素数的不小于 2 的数有更小的约数",
       "hints": [
-        "你得到了新卡 prime_or_composite。不小于 2 的数 n 要么是素数，要么有一个不小于 2 且比 n 小的约数 d（d < n 写作 succ d ≤ n）。把约数一个一个看过去就能知道这件事，但这个游戏的招式写不出“一个一个看”，所以不证明就接受。",
+        "用一用上一关做的 prime_or_composite。不小于 2 的数 n 要么是素数，要么有一个不小于 2 且比 n 小的约数 d。这里有假设 hn 说 n 不是素数，所以一个分支会消失。",
         "用 have h2 := prime_or_composite h 取出，再用 cases 拆开。素数的分支放进 hn 得到 False，用 contradiction 关闭。另一个分支就是目标本身。",
         "have h2 := prime_or_composite h, cases h2, apply hn at h2, contradiction, exact h2"
       ]
@@ -5513,7 +5516,7 @@
       "name": "0 倍是零向量",
       "teaches": "0 倍得到零向量。把“是不是零向量”换成“加上自己是否不变”来解",
       "hints": [
-        "乘以数 0 得到零向量。等号左边的 0 是数，右边的 0 是零向量。这不是规则，而是定理。你得到的卡 eq_zero_of_vadd_self 说“如果 v + v = v，那么 v = 0”。它和在环的世界里证明 a * 0 = 0 时用的想法一样，证明也一样，所以直接给你。",
+        "乘以数 0 得到零向量。等号左边的 0 是数，右边的 0 是零向量。这不是规则，而是定理。把上一关做的 eq_zero_of_vadd_self 用在目标上，“0 * v 是不是零向量”就变成“0 * v 加上自己是否不变”。它和在环的世界里证明 a * 0 = 0 时用的想法一样。",
         "把 eq_zero_of_vadd_self 放到 apply 上，目标变成 0 * v + 0 * v = 0 * v。反向使用 add_smul 合成 (0 + 0) * v，环的卡 add_zero 把 0 + 0 缩成 0。",
         "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
       ]
@@ -5531,7 +5534,7 @@
       "name": "乘以相反数",
       "teaches": "乘以相反数得到相反向量。把“是不是相反向量”换成“相加是否为零向量”来解",
       "hints": [
-        "-a 倍的向量是 a 倍的向量的相反向量。你得到的卡 eq_vneg_of_vadd_eq_zero 说“如果 u + v = 0，那么 v = -u”。要证明是相反向量，只要证明相加得到零向量。",
+        "-a 倍的向量是 a 倍的向量的相反向量。上一关做的 eq_vneg_of_vadd_eq_zero 说“如果 u + v = 0，那么 v = -u”。要证明是相反向量，只要证明相加得到零向量。",
         "把 eq_vneg_of_vadd_eq_zero 放到 apply 上，目标变成 a * v + -a * v = 0。反向使用 add_smul 合成 (a + -a) * v，用 add_neg 得到 0 * v，再用前面做好的 zero_smul。",
         "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
       ]
@@ -5601,9 +5604,9 @@
     },
     "vec.15": {
       "name": "差的倍数是零向量，倍数就相同",
-      "teaches": "得到的卡 eq_of_vsub_eq_zero：相减得到零向量，两个向量就相等",
+      "teaches": "把上一关的卡 eq_of_vsub_eq_zero 用在假设上",
       "hints": [
-        "你得到的卡 eq_of_vsub_eq_zero 说“如果 u - v = 0，那么 u = v”。它和在环里的证明相同，所以直接给你。证明如果 v 的 (a - b) 倍是零向量，那么 a 倍和 b 倍相等。",
+        "上一关做的 eq_of_vsub_eq_zero 说“如果 u - v = 0，那么 u = v”。证明如果 v 的 (a - b) 倍是零向量，那么 a 倍和 b 倍相等。",
         "对假设 h 用 sub_smul，它变成 a * v - b * v = 0。把 eq_of_vsub_eq_zero 用在 h 上，它就变成 a * v = b * v。",
         "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
       ]
@@ -6249,9 +6252,9 @@
     },
     "chance.1": {
       "name": "两个不重叠的事件",
-      "teaches": "事件与概率 P。规则卡 P_add：两个不重叠的事件，概率相加",
+      "teaches": "概率 P。规则卡 P_add：两个不重叠的事件，概率相加",
       "hints": [
-        "你来到了一棵新树。A、B 是事件，比如\"骰子掷出偶数\"。A ∪ B 是\"A 或 B\"，A ∩ B 是\"A 且 B\"，∅ 是不可能发生的事件。P A 是 A 发生的概率，它是环里的数。所以加法和乘法的卡牌就是环里用过的那些。第一条规则是 P_add：如果两个事件不能同时发生(A ∩ B = ∅)，\"A 或 B\"的概率就是两个概率之和。",
+        "现在给事件加上概率。P A 是 A 发生的概率，它是环里的数。所以加法和乘法的卡牌就是环里用过的那些。第一条规则是 P_add：如果两个事件不能同时发生(A ∩ B = ∅)，\"A 或 B\"的概率就是两个概率之和。",
         "目标的右边是 P B + P A，顺序是反的。用 add_comm 变成 P A + P B，再把 P_add 放到 apply 上，剩下的目标是 A ∩ B = ∅，正好是假设 h。",
         "rw [add_comm], apply P_add, exact h"
       ]
@@ -6267,9 +6270,9 @@
     },
     "chance.3": {
       "name": "发生，或者不发生",
-      "teaches": "对立事件 Aᶜ 与必然事件 Ω。A 的概率加上非 A 的概率等于 1",
+      "teaches": "规则卡 P_univ：Ω 的概率是 1。A 的概率加上非 A 的概率等于 1",
       "hints": [
-        "Aᶜ 是\"A 不发生\"这个事件(对立事件)。Ω 是必然发生的事件，它的概率是 1(P_univ)。A 和 Aᶜ 不能同时发生(inter_compl)，两者中必有一个发生(union_compl)。用这三条证明\"发生的概率加上不发生的概率等于 1\"。不要从目标出发，把已知的事实取出来当假设，再加工它。",
+        "第二张规则卡是 P_univ：必然事件 Ω 的概率是 1。A 和 Aᶜ 不能同时发生(inter_compl)，两者中必有一个发生(union_compl)。用这三条证明\"发生的概率加上不发生的概率等于 1\"。不要从目标出发，把已知的事实取出来当假设，再加工它。",
         "把 inter_compl 放到 have 上并填入 A，得到 h: A ∩ Aᶜ = ∅。把 P_add 用在 h 上，h 变成 P (A ∪ Aᶜ) = P A + P Aᶜ。用 union_compl 和 P_univ 把 h 的左边变成 1，得到 h: 1 = P A + P Aᶜ。反向使用 h 关闭目标。",
         "have h := inter_compl A, apply P_add at h, rw [union_compl] at h, rw [P_univ] at h, rw [← h], rfl"
       ]
@@ -6296,7 +6299,7 @@
       "name": "不可能发生的事件",
       "teaches": "不可能事件的概率是 0。规则里没有，需要推出来",
       "hints": [
-        "∅ 的概率是 0 看起来理所当然，但规则卡上没有。需要推出来。∅ 是 Ω 的对立事件(compl_univ)。所以把 Ω 填进 P_compl_add 就得到 1 + P ∅ = 1。想把两边的 1 消掉，但那需要右边也是\"1 加某个东西\"的形状。",
+        "∅ 的概率是 0 看起来理所当然，但规则卡上没有。需要推出来。∅ 是 Ω 的对立事件(事件世界的 compl_univ)。所以把 Ω 填进 P_compl_add 就得到 1 + P ∅ = 1。想把两边的 1 消掉，但那需要右边也是\"1 加某个东西\"的形状。",
         "把 P_compl_add 放到 have 上并填入 Ω。对 h 使用 P_univ 和 compl_univ，得到 h: 1 + P ∅ = 1。反向使用 add_zero，只把第二个 1 变成 1 + 0(nth_rw 2)，得到 h: 1 + P ∅ = 1 + 0。把 add_left_cancel 用在 h 上，前面的 1 被消去，得到 h: P ∅ = 0。",
         "have h := P_compl_add Ω, rw [P_univ] at h, rw [compl_univ] at h, nth_rw 2 [← add_zero 1] at h, apply add_left_cancel at h, exact h"
       ]
@@ -6357,9 +6360,9 @@
     },
     "chance.13": {
       "name": "非的非",
-      "teaches": "对立事件的对立事件，概率是原来的概率。不用\"事件相等\"的规则，只用概率来证明",
+      "teaches": "对立事件的对立事件，概率是原来的概率。不碰事件，只用概率的计算来证明",
       "hints": [
-        "\"不是 A 不发生\"应该和 A 是同一个事件，但没有这样的规则卡。即便如此，仍然可以证明概率相等。用两次 P_compl 得到 1 - (1 - P A)。剩下的是环里的计算。",
+        "\"不是 A 不发生\"和 A 是同一个事件(事件世界的挑战关)。那张卡不在手里，但概率相等只用概率的计算就能证明。用两次 P_compl 得到 1 - (1 - P A)。剩下的是环里的计算。",
         "用两次 P_compl，目标是 1 - (1 - P A) = P A。用 sub_def 1 (1 - P A) 把外层的减法展开成 1 + -(1 - P A)，用 neg_sub 把 -(1 - P A) 翻成 P A - 1。用 add_comm 得到 P A - 1 + 1，sub_add_cancel 就能关闭。",
         "rw [P_compl], rw [P_compl], rw [sub_def 1 (1 - P A)], rw [neg_sub], rw [add_comm], rw [sub_add_cancel], rfl"
       ]
@@ -6368,7 +6371,7 @@
       "name": "首领：并与交",
       "teaches": "两个事件重叠时：并的概率加上交的概率，等于两个概率之和",
       "hints": [
-        "直接把 P A 和 P B 相加，重叠的部分 A ∩ B 就被数了两次。所以 P (A ∪ B) + P (A ∩ B) = P A + P B。这叫容斥原理。用前面做的两种拆法。把左边的 A ∪ B 拆成 A 和剩下的部分，把右边的 B 拆成与 A 重叠的部分和剩下的部分。新规则 inter_comm 说 A ∩ B 和 B ∩ A 是同一个事件。",
+        "直接把 P A 和 P B 相加，重叠的部分 A ∩ B 就被数了两次。所以 P (A ∪ B) + P (A ∩ B) = P A + P B。这叫容斥原理。用前面做的两种拆法。把左边的 A ∪ B 拆成 A 和剩下的部分，把右边的 B 拆成与 A 重叠的部分和剩下的部分。B ∩ A 和 A ∩ B 用 inter_comm 对齐。",
         "用 P_union_rest 把左边变成 P A + P (B ∩ Aᶜ) + P (A ∩ B)。把 P_split 放到 have 上并填入 B、A，取出 h: P (B ∩ A) + P (B ∩ Aᶜ) = P B，再反向使用 h 把右边的 P B 拆开。用 inter_comm B A 把 B ∩ A 变成 A ∩ B，两边就有相同的三项。用 add_assoc 把左边的括号移到后面，用 add_comm 交换后两项，两边就一样了。",
         "rw [P_union_rest], have h := P_split B A, rw [← h], rw [inter_comm B A], rw [add_assoc], rw [add_comm (P (B ∩ Aᶜ)) (P (A ∩ B))], rfl"
       ]
@@ -6422,7 +6425,7 @@
       "name": "等于没有条件的条件",
       "teaches": "以必然事件为条件，就是普通的概率",
       "hints": [
-        "Ω 必然发生，所以\"Ω 发生时\"这个条件什么也没告诉你。因此 Pc A Ω 就是 P A。新规则 inter_univ 说 A ∩ Ω = A。",
+        "Ω 必然发生，所以\"Ω 发生时\"这个条件什么也没告诉你。因此 Pc A Ω 就是 P A。事件世界的 inter_univ 把 A ∩ Ω 缩成 A。",
         "把 mul_rule 放到 have 上并填入 A、Ω，得到 h: Pc A Ω * P Ω = P (A ∩ Ω)。用 P_univ 和 mul_one 把左边化成 Pc A Ω，用 inter_univ 把右边化成 P A。",
         "have h := mul_rule A Ω, rw [P_univ] at h, rw [mul_one] at h, rw [inter_univ] at h, exact h"
       ]
@@ -6431,7 +6434,7 @@
       "name": "练习：以自己为条件",
       "teaches": "A 发生时 A 发生的概率",
       "hints": [
-        "已知 A 发生了，那 A 当然发生了。没有除法，不能写成\"Pc A A = 1\"，所以写成乘以 P A 的形式。新规则 inter_self 是 A ∩ A = A。",
+        "已知 A 发生了，那 A 当然发生了。没有除法，不能写成\"Pc A A = 1\"，所以写成乘以 P A 的形式。在事件世界做的 inter_self 把 A ∩ A 缩成 A。",
         "用 mul_rule 得到 P (A ∩ A)，用 inter_self 化简。",
         "rw [mul_rule], rw [inter_self], rfl"
       ]
@@ -6740,6 +6743,231 @@
         "把取值翻倍，分散的程度(方差)变成四倍。一般地，乘以 c，方差就乘以 c * c。把两边按定义展开看起来很长，但环的世界里做的卡牌 mul_mul_self(a * b * (a * b) = a * a * (b * b))能一次理顺乘积的顺序。要把常数 c 提到 E 外面，得把 c 改写成 E c。",
         "用两次 var_def 展开两边。用 mul_mul_self 把 c * X * (c * X) 变成 c * c * (X * X)，再用 mul_assoc 移成 c * (c * (X * X))。反向使用 hc 把所有的 c 变成 E c，就可以用三次 E_E_mul，左边变成 E c * (E c * E (X * X)) - E c * E X * (E c * E X)。用 mul_sub 展开右边，左边的前一项反向使用 mul_assoc，后一项用 mul_mul_self 对上。",
         "rw [var_def], rw [var_def], rw [mul_mul_self], rw [mul_assoc], rw [← hc], rw [E_E_mul], rw [E_E_mul], rw [E_E_mul], rw [mul_sub], rw [← mul_assoc], rw [mul_mul_self], rfl"
+      ]
+    },
+    "event.1": {
+      "name": "与必然事件重叠",
+      "teaches": "新的种类：事件(A, B, C)和 ∩(且)。与必然事件 Ω 重叠也不变",
+      "hints": [
+        "你来到了一棵新树。这棵树的主角是事件。它们写作 A、B、C，比如\"骰子掷出偶数\"。A ∩ B 是\"A 且 B\"，也就是两个都发生的事件。Ω 是必然发生的事件。你得到了两张规则卡。inter_comm 是 A ∩ B = B ∩ A，inter_univ 是 A ∩ Ω = A。概率在下一个世界出现。先熟悉事件之间的计算。",
+        "用 inter_comm 把 Ω ∩ A 翻成 A ∩ Ω，再用 inter_univ 擦掉 Ω。",
+        "rw [inter_comm], rw [inter_univ], rfl"
+      ]
+    },
+    "event.2": {
+      "name": "练习：与不可能事件合并",
+      "teaches": "∪(或)和不可能事件 ∅。与 ∅ 合并也不变",
+      "hints": [
+        "A ∪ B 是\"A 或 B\"，也就是两者中至少一个发生的事件。∅ 是不可能发生的事件。规则和上一关成对。union_comm 是 A ∪ B = B ∪ A，union_empty 是 A ∪ ∅ = A。",
+        "用 union_comm 把 ∅ ∪ A 翻成 A ∪ ∅，再用 union_empty 擦掉 ∅。",
+        "rw [union_comm], rw [union_empty], rfl"
+      ]
+    },
+    "event.3": {
+      "name": "把事件拆成两块",
+      "teaches": "对立事件 Aᶜ 和分配的规则。A 是\"A 且 B\"与\"A 且非 B\"合起来",
+      "hints": [
+        "Bᶜ 是\"B 不发生\"这个事件(对立事件)。B 和 Bᶜ 中必有一个发生(union_compl：B ∪ Bᶜ = Ω)。另外 ∩ 可以对 ∪ 分配(inter_union：A ∩ (B ∪ C) = A ∩ B ∪ A ∩ C)。形状和环里乘法对加法分配一样。按 B 是否发生把事件 A 拆成两块，证明再合起来就是 A。",
+        "反着用 inter_union，左边合成 A ∩ (B ∪ Bᶜ)。union_compl 把括号里变成 Ω，inter_univ 擦掉 Ω。",
+        "rw [← inter_union], rw [union_compl], rw [inter_univ], rfl"
+      ]
+    },
+    "event.4": {
+      "name": "与自己重叠",
+      "teaches": "A ∩ A = A 不是规则而是定理。往做好的卡里把同一个事件填两次",
+      "hints": [
+        "\"A 且 A\"当然是 A，但规则卡上没有。需要推出来。新规则 inter_compl 是 A ∩ Aᶜ = ∅：A 和 Aᶜ 不能同时发生。线索是上一关的卡。split 可以用任何 B 来拆 A。如果在 B 的位置填 A 自己，会怎样呢？",
+        "把 split 放到 have 上并填入 A、A，得到 h: A ∩ A ∪ A ∩ Aᶜ = A。inter_compl 把后一块变成 ∅，union_empty 擦掉 ∅，h 就正好是目标。",
+        "have h := split A A, rw [inter_compl] at h, rw [union_empty] at h, exact h"
+      ]
+    },
+    "event.5": {
+      "name": "与不可能事件重叠",
+      "teaches": "与 ∅ 重叠得到 ∅。挪动括号的规则 inter_assoc",
+      "hints": [
+        "与不可能事件同时发生的事不可能发生。这也是定理。新规则 inter_assoc 是 A ∩ B ∩ C = A ∩ (B ∩ C)，也就是括号可以挪动。先把 ∅ 写成 A ∩ Aᶜ 试试。",
+        "反着用 inter_compl(填入 A)，两边的 ∅ 都变成 A ∩ Aᶜ，得到 A ∩ (A ∩ Aᶜ) = A ∩ Aᶜ。反着用 inter_assoc 把括号挪到前面，就是 A ∩ A ∩ Aᶜ，上一关的 inter_self 把 A ∩ A 缩成 A。",
+        "rw [← inter_compl A], rw [← inter_assoc], rw [inter_self], rfl"
+      ]
+    },
+    "event.6": {
+      "name": "必然事件的反面",
+      "teaches": "Ω 的对立事件是 ∅",
+      "hints": [
+        "必然发生的事件不会不发生。把 ∅ 写成 Ω ∩ Ωᶜ，就能用第 1 关做的卡。",
+        "反着用 inter_compl(填入 Ω)把 ∅ 变成 Ω ∩ Ωᶜ。第 1 关的 univ_inter 把 Ω ∩ Ωᶜ 缩成 Ωᶜ。",
+        "rw [← inter_compl Ω], rw [univ_inter], rfl"
+      ]
+    },
+    "event.7": {
+      "name": "剩下的部分不重叠",
+      "teaches": "A 和\"B 中不属于 A 的部分\"不能同时发生。调换顺序、挪动括号，让 A 和 Aᶜ 相遇",
+      "hints": [
+        "B ∩ Aᶜ 是\"B 发生了但 A 没有\"。它不可能和 A 同时发生。式子里 A 和 Aᶜ 隔开了。调换顺序、挪动括号，把它们放在一起。",
+        "用 inter_comm B Aᶜ 把里面翻成 Aᶜ ∩ B，再反着用 inter_assoc 变成 A ∩ Aᶜ ∩ B。inter_compl 把 A ∩ Aᶜ 变成 ∅，得到 ∅ ∩ B。用 inter_comm 翻过来，再用前面做的 inter_empty 收尾。",
+        "rw [inter_comm B Aᶜ], rw [← inter_assoc], rw [inter_compl], rw [inter_comm], rw [inter_empty], rfl"
+      ]
+    },
+    "event.8": {
+      "name": "两块不重叠",
+      "teaches": "\"A 且 B\"与\"A 且非 B\"不能同时发生",
+      "hints": [
+        "第 3 关把 A 拆成了两块。这两块不重叠：一块里 B 发生了，另一块里没有。用和上一关一样的办法把 B 和 Bᶜ 放在一起。有点长。",
+        "用 inter_comm A Bᶜ 把后一块翻成 Bᶜ ∩ A，再反着用 inter_assoc 展开成 A ∩ B ∩ Bᶜ ∩ A。用 inter_assoc A B Bᶜ 把中间括起来，得到 A ∩ (B ∩ Bᶜ) ∩ A，inter_compl 和 inter_empty 把它变成 ∅ ∩ A。用 inter_comm 翻过来，再用 inter_empty 收尾。",
+        "rw [inter_comm A Bᶜ], rw [← inter_assoc], rw [inter_assoc A B Bᶜ], rw [inter_compl], rw [inter_empty], rw [inter_comm], rw [inter_empty], rfl"
+      ]
+    },
+    "event.9": {
+      "name": "与自己合并",
+      "teaches": "∪ 这边的分配规则 union_distrib。把在 ∩ 上做过的事原样在 ∪ 上做一遍",
+      "hints": [
+        "把 ∩ 和 ∪ 互换、∅ 和 Ω 互换，事件的规则照样成立。新规则 union_distrib 是 inter_union 的搭档：A ∪ B ∩ C = (A ∪ B) ∩ (A ∪ C)。这是环里没有的规则。第 4 关证明了 A ∩ A = A，这次是 A ∪ A = A。把新规则填入 A、A、Aᶜ 的式子取出来当假设，再整理两边。",
+        "把 union_distrib 放到 have 上并填入 A、A、Aᶜ，得到 h: A ∪ A ∩ Aᶜ = (A ∪ A) ∩ (A ∪ Aᶜ)。左边用 inter_compl 和 union_empty 变成 A，右边用 union_compl 和 inter_univ 变成 A ∪ A。反着用 h: A = A ∪ A 收尾。",
+        "have h := union_distrib A A Aᶜ, rw [inter_compl] at h, rw [union_empty] at h, rw [union_compl] at h, rw [inter_univ] at h, rw [← h], rfl"
+      ]
+    },
+    "event.10": {
+      "name": "与必然事件合并",
+      "teaches": "与 Ω 合并得到 Ω。挪动括号的规则 union_assoc",
+      "hints": [
+        "与必然发生的事件合并，就必然发生。它是第 5 关的搭档。新规则 union_assoc 是 A ∪ B ∪ C = A ∪ (B ∪ C)。先把 Ω 写成 A ∪ Aᶜ。",
+        "反着用 union_compl(填入 A)，两边的 Ω 都变成 A ∪ Aᶜ，得到 A ∪ (A ∪ Aᶜ) = A ∪ Aᶜ。反着用 union_assoc 把括号挪到前面，再用 union_self 把 A ∪ A 缩成 A。",
+        "rw [← union_compl A], rw [← union_assoc], rw [union_self], rfl"
+      ]
+    },
+    "event.11": {
+      "name": "把并拆开",
+      "teaches": "A ∪ B 是 A 与\"B 中不属于 A 的部分\"合起来",
+      "hints": [
+        "A 和 B 可能重叠时，A ∪ B 仍然可以重新拆成两块不重叠的部分：整个 A，以及 B 中不属于 A 的部分(B ∩ Aᶜ)。这两块不重叠已经在第 7 关证明了。这次证明它们合起来是 A ∪ B。第 9 关的规则 union_distrib 是关键。",
+        "用 union_distrib 把左边展开成 (A ∪ B) ∩ (A ∪ Aᶜ)。union_compl 把后一个括号变成 Ω，inter_univ 擦掉 Ω。",
+        "rw [union_distrib], rw [union_compl], rw [inter_univ], rfl"
+      ]
+    },
+    "event.12": {
+      "name": "从后面分配",
+      "teaches": "让分配的规则在 ∩ 位于后面时也能用",
+      "hints": [
+        "inter_union 在 ∩ 位于前面时分配。做一张在后面时用的卡。它相当于环里的 add_mul。首领关会用到。",
+        "用 inter_comm (A ∪ B) C 把左边翻成 C ∩ (A ∪ B)，再用 inter_union 分配。把 C ∩ A 和 C ∩ B 用 inter_comm 一个一个翻过来，就和右边一样了。",
+        "rw [inter_comm (A ∪ B) C], rw [inter_union], rw [inter_comm C A], rw [inter_comm C B], rfl"
+      ]
+    },
+    "event.13": {
+      "name": "首领：对立事件只有一个",
+      "teaches": "与 A 不重叠、并且与 A 合起来是全部的事件只有 Aᶜ",
+      "hints": [
+        "Aᶜ 由两件事确定。它不能与 A 同时发生(A ∩ Aᶜ = ∅)，并且两者中必有一个发生(A ∪ Aᶜ = Ω)。反过来，满足这两条的事件 B 只能是 Aᶜ。从让 B 与 Ω 重叠开始。把 Ω 写成 A ∪ Aᶜ，把 B 拆成两块，用假设擦掉其中一块，再合成另一种形状。",
+        "反着用 inter_univ(填入 B)把 B 变成 B ∩ Ω，再反着用 union_compl(填入 A)把 Ω 变成 A ∪ Aᶜ。用 inter_union 分配，得到 B ∩ A ∪ B ∩ Aᶜ。用 inter_comm B A 翻过来，再用 h1 把 A ∩ B 变成 ∅。反着用 inter_compl(填入 A)把这个 ∅ 写成 A ∩ Aᶜ，得到 A ∩ Aᶜ ∪ B ∩ Aᶜ。反着用上一关的 union_inter 合成 (A ∪ B) ∩ Aᶜ，再用 h2 和 univ_inter 收尾。",
+        "rw [← inter_univ B], rw [← union_compl A], rw [inter_union], rw [inter_comm B A], rw [h1], rw [← inter_compl A], rw [← union_inter], rw [h2], rw [univ_inter], rfl"
+      ]
+    },
+    "event.c1": {
+      "name": "挑战：非的非",
+      "teaches": "对立事件的对立事件是原来的事件",
+      "hints": [
+        "\"不是 A 不发生\"就是 A。首领关得到的卡 compl_unique 可以在目标是 (某个东西) = (某个事件)ᶜ 的形状时用。用了之后剩下两件事要证明：Aᶜ 和 A 不重叠，以及它们合起来是 Ω。",
+        "把 compl_unique 放到 apply 上，目标变成两个。第一个 Aᶜ ∩ A = ∅，用 inter_comm 翻过来，inter_compl 就能收尾。第二个 Aᶜ ∪ A = Ω，用 union_comm 翻过来，union_compl 就能收尾。",
+        "apply compl_unique, rw [inter_comm], rw [inter_compl], rfl, rw [union_comm], rw [union_compl], rfl"
+      ]
+    },
+    "event.c2": {
+      "name": "挑战：吞并",
+      "teaches": "把\"A 且 B\"并到 A 上，还是 A(吸收律)",
+      "hints": [
+        "\"A 且 B\"已经在 A 里面，所以并到 A 上不会改变什么。要用式子证明，就把前面的 A 写成 A ∩ Ω，让两项形状相同。",
+        "反着用 inter_univ，只把第一个 A 变成 A ∩ Ω(nth_rw 1)，得到 A ∩ Ω ∪ A ∩ B。反着用 inter_union 合成 A ∩ (Ω ∪ B)。用 union_comm 翻成 B ∪ Ω，union_univ 把它变成 Ω，inter_univ 收尾。",
+        "nth_rw 1 [← inter_univ A], rw [← inter_union], rw [union_comm], rw [union_univ], rw [inter_univ], rfl"
+      ]
+    },
+    "event.c3": {
+      "name": "挑战：德摩根定律",
+      "teaches": "不是\"A 且 B\"，等于\"非 A 或非 B\"",
+      "hints": [
+        "把逻辑树里见过的德摩根定律用事件来证明。这是这个世界里最长的一关。用上首领的卡 compl_unique，要证明的事分成两件。一件是 A ∩ B 和 Aᶜ ∪ Bᶜ 不重叠，另一件是两者合起来是 Ω。每一件都先用分配的规则展开，再让 A 遇到 Aᶜ、B 遇到 Bᶜ。如果太长，可以先在温室里把两块分别做成定理。",
+        "把 compl_unique 放到 apply 上。第一个目标用 inter_union 展开成 A ∩ B ∩ Aᶜ ∪ A ∩ B ∩ Bᶜ，后一块用 inter_assoc A B Bᶜ、inter_compl、inter_empty、union_empty 擦掉。剩下的 A ∩ B ∩ Aᶜ 用 inter_comm A B 翻过来，再用 inter_assoc、inter_compl、inter_empty 收尾。第二个目标用 union_comm (A ∩ B) (Aᶜ ∪ Bᶜ) 翻过来，再用 union_distrib 展开成 (Aᶜ ∪ Bᶜ ∪ A) ∩ (Aᶜ ∪ Bᶜ ∪ B)。后一个括号用 union_assoc Aᶜ Bᶜ B、union_comm Bᶜ B、union_compl、union_univ 变成 Ω，inter_univ 把它擦掉。前一个括号用 union_comm Aᶜ Bᶜ、union_assoc、union_comm Aᶜ A、union_compl、union_univ 变成 Ω。",
+        "apply compl_unique, rw [inter_union], rw [inter_assoc A B Bᶜ], rw [inter_compl], rw [inter_empty], rw [union_empty], rw [inter_comm A B], rw [inter_assoc], rw [inter_compl], rw [inter_empty], rfl, rw [union_comm (A ∩ B) (Aᶜ ∪ Bᶜ)], rw [union_distrib], rw [union_assoc Aᶜ Bᶜ B], rw [union_comm Bᶜ B], rw [union_compl], rw [union_univ], rw [inter_univ], rw [union_comm Aᶜ Bᶜ], rw [union_assoc], rw [union_comm Aᶜ A], rw [union_compl], rw [union_univ], rfl"
+      ]
+    },
+    "factor.zero": {
+      "name": "0 不是不小于 2 的数",
+      "teaches": "2 ≤ 0 是矛盾。后面的关卡会多次用到的小卡",
+      "hints": [
+        "0 不是不小于 2 的数。这是显然的事，但做成卡以后，后面就能一步关掉“n = 0 的分支”。",
+        "le_zero 把 h 变成 2 = 0。把 2 写成 succ 1，succ_ne_zero 就给出 False。",
+        "apply le_zero at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, contradiction"
+      ]
+    },
+    "factor.nodiv": {
+      "name": "没有更小的约数就是素数",
+      "teaches": "证明素数的另一条路：不小于 2 且没有比自己小的约数就是素数。按大小分情况看约数 d",
+      "hints": [
+        "素数的定义是“约数只有 1 和自己”。这次从另一种形状的假设出发。hno 说“没有既整除 n、又不小于 2、还比 n 小的 d”（d < n 写作 succ d ≤ n）。用 constructor 拆开，拿到约数 d 之后，先按 d 不超过 1 还是不小于 2 来分。",
+        "用 constructor、exact h、intro、intro 拿到 d 和 h2 : d ∣ n。用 have h3 := le_or_lt d 1 分情况。如果 d ≤ 1，把 1 写成 succ 0，用 le_succ_split 分成 d ≤ 0 和 d = succ 0。d ≤ 0 用 le_zero 变成 d = 0，于是 n = 0，h 成了 2 ≤ 0，用上一关的 not_two_le_zero 关掉。如果 2 ≤ d，用 le_of_dvd 得到 d ≤ n，再用 eq_or_succ_le 分成 d = n 和 succ d ≤ n。最后一个分支里把 h2、h3、h4 放进 hno 就得到 False。",
+        "constructor, exact h, intro, intro, have h3 := le_or_lt d 1, cases h3, rw [one_eq_succ_zero] at h3, apply le_succ_split at h3, cases h3, apply le_zero at h3, rw [h3] at h2, apply eq_zero_of_zero_dvd at h2, rw [h2] at h, apply not_two_le_zero at h, contradiction, rw [← one_eq_succ_zero] at h3, left, exact h3, rw [← two_eq_succ_one] at h3, have h4 := le_of_dvd h2, cases h4, apply eq_or_succ_le at h4, cases h4, right, exact h4, have h5 := hno h2 h3 h4, contradiction, rw [h4] at h, apply not_two_le_zero at h, contradiction"
+      ]
+    },
+    "factor.pc": {
+      "name": "是素数，或者有更小的约数",
+      "teaches": "规则卡 divisor_or_none：更小的约数要么有，要么没有。没有的那一边由上一关成为素数",
+      "hints": [
+        "你得到了规则卡 divisor_or_none。对任何数 n，不小于 2 且比 n 小的约数要么有，要么一个也没有。“要么有，要么没有”是无需证明的逻辑规则(排中律)。用这张卡把不小于 2 的数分成素数和非素数。",
+        "用 have h2 := divisor_or_none n 取出来，再用 cases 拆开。有约数的分支选 right，h2 就是目标本身。没有的分支选 left，把 h 和 h2 放进上一关的 prime_of_no_divisor。",
+        "have h2 := divisor_or_none n, cases h2, right, exact h2, left, have h3 := prime_of_no_divisor h h2, exact h3"
+      ]
+    },
+    "vec.negl": {
+      "name": "把相反向量加在前面",
+      "teaches": "相反向量加在前面也得到零向量",
+      "hints": [
+        "在这里做几件工具。它们是环的“加与减”世界里做过的东西的向量版。规则 vadd_neg 是 v + -v = 0，也就是把相反向量加在后面的形状。把加在前面的形状也做成卡。",
+        "用 vadd_comm 把 -v + v 翻成 v + -v，vadd_neg 就把它变成 0。",
+        "rw [vadd_comm], rw [vadd_neg], rfl"
+      ]
+    },
+    "vec.undo": {
+      "name": "加上去再撤回",
+      "teaches": "在加了 u 的东西前面加上 -u，就回到原样",
+      "hints": [
+        "给 v 加上 u，再在前面加上 -u，就回到 v。下一关要用这张卡擦掉两边相同的向量。",
+        "反着用 vadd_assoc 把括号挪到前面，得到 -u + u + v。刚做的 vneg_vadd 把 -u + u 变成 0，第 1 关的 zero_vadd 把 0 + v 缩成 v。",
+        "rw [← vadd_assoc], rw [vneg_vadd], rw [zero_vadd], rfl"
+      ]
+    },
+    "vec.cancel": {
+      "name": "从前面擦掉",
+      "teaches": "两边前面相同的向量可以擦掉。整理用 have 取出来的假设",
+      "hints": [
+        "两边前面都加着同一个向量 u，就可以擦掉。办法和在环的“加与减”世界里做橡皮时一样。把刚做的卡用 have 取出来当一行假设，就能对里面的 u + v 用 h。",
+        "把 vneg_vadd_cancel_left 放到 have 上并填入 u 和 v，得到 h2: -u + (u + v) = v。用 h 把 h2 里的 u + v 变成 u + w，再用同一张卡缩短 h2 的左边，h2 就成了 w = v。用这个假设把目标里的 w 变成 v。",
+        "have h2 := vneg_vadd_cancel_left u v, rw [h] at h2, rw [vneg_vadd_cancel_left] at h2, rw [h2], rfl"
+      ]
+    },
+    "vec.self": {
+      "name": "加了也不变的话",
+      "teaches": "加上自己仍然不变的向量只有零向量。下一关的钥匙",
+      "hints": [
+        "要找的是加上自己仍然不变的向量。把假设右边的 v 写成 v + 0，两边就都以 v 开头，可以用刚做的橡皮。",
+        "反着用 vadd_zero，只把假设里的第三个 v 变成 v + 0。假设成为 v + v = v + 0 之后，用 vadd_left_cancel 得到 v = 0。",
+        "nth_rw 3 [← vadd_zero v] at h, apply vadd_left_cancel at h, exact h"
+      ]
+    },
+    "vec.opp": {
+      "name": "相加为零向量就是相反向量",
+      "teaches": "加到 u 上得到零向量的向量只有 -u。用在形状是 (某个东西) = -u 的目标上的工具",
+      "hints": [
+        "再做一件工具。给 u 加上 v 得到零向量，v 就是 u 的相反向量。把假设里的 0 写成 u + -u，两边就都以 u 开头。",
+        "反着用 vadd_neg(填入 u)把假设里的 0 变成 u + -u，得到 h: u + v = u + -u。对 h 用 vadd_left_cancel，就成了 v = -u。",
+        "rw [← vadd_neg u] at h, apply vadd_left_cancel at h, exact h"
+      ]
+    },
+    "vec.same": {
+      "name": "相减为零向量就是同一个向量",
+      "teaches": "相减得到零向量，两个向量就相等",
+      "hints": [
+        "u 减去 v 得到零向量，u 和 v 就是同一个向量。把减法拆开是 u + -v = 0。加到 -v 上得到零向量的向量还有 v。把两者并排放好，擦掉 -v。",
+        "用 vsub_def 拆开假设，再用 vadd_comm 翻过来，得到 h: -v + u = 0。反着用 vneg_vadd(填入 v)把 0 变成 -v + v，得到 h: -v + u = -v + v，vadd_left_cancel 擦掉前面的 -v。",
+        "rw [vsub_def] at h, rw [vadd_comm] at h, rw [← vneg_vadd v] at h, apply vadd_left_cancel at h, exact h"
       ]
     }
   },
@@ -7493,7 +7721,7 @@
       "about": "不小于 1 且不大于 n 的数 d 整除 n 的阶乘，因为阶乘是从 1 到 n 全部相乘的数。这张卡接收假设 1 ≤ d 和 d ≤ n，所以用 have 来用。"
     },
     "MyNat.prime_or_composite": {
-      "about": "不小于 2 的数要么是素数，要么有一个不小于 2 且比自己小的约数（d 比 n 小写作 succ d ≤ n）。把约数一个一个看过去就能知道，所以不用证明直接接受。放入假设 2 ≤ n 就得到一个“或”假设，用 cases 拆开。"
+      "about": "不小于 2 的数要么是素数，要么有一个不小于 2 且比自己小的约数（d 比 n 小写作 succ d ≤ n）。放入假设 2 ≤ n 就得到一个“或”假设，用 cases 拆开。"
     },
     "MyNat.prime_factor_self": {
       "about": "素数 p 的素因数就是 p 自己。放入假设 Prime p，就得到“p 有素因数”。"
@@ -7535,7 +7763,7 @@
       "about": "(1 + 1) 倍的向量就是把这个向量加两次。"
     },
     "Rng.eq_zero_of_vadd_self": {
-      "about": "加上自己仍然不变的向量只有零向量。目标是“… = 0”时用 apply 放上去，就变成“加上自己是否不变”。它和环的 eq_zero_of_add_self 证明相同，所以不证明直接接受。"
+      "about": "加上自己仍然不变的向量只有零向量。目标是“… = 0”时用 apply 放上去，就变成“加上自己是否不变”。"
     },
     "Rng.zero_smul": {
       "about": "乘以数 0 得到零向量。左边的 0 是数，右边的 0 是零向量。"
@@ -7547,7 +7775,7 @@
       "about": "零向量伸缩多少倍都还是零向量。"
     },
     "Rng.eq_vneg_of_vadd_eq_zero": {
-      "about": "加到 u 上得到零向量的向量就是 -u。目标是“… = -u”时用 apply 放上去，就变成“相加是否为零向量”。它和环的 eq_neg_of_add_eq_zero 证明相同，所以不证明直接接受。"
+      "about": "加到 u 上得到零向量的向量就是 -u。目标是“… = -u”时用 apply 放上去，就变成“相加是否为零向量”。"
     },
     "Rng.neg_smul": {
       "about": "-a 倍的向量是 a 倍的向量的相反向量。"
@@ -7571,7 +7799,7 @@
       "about": "(a - b) 倍等于 a 倍减去 b 倍。"
     },
     "Rng.eq_of_vsub_eq_zero": {
-      "about": "相减得到零向量，两个向量就相等。放入假设 u - v = 0，就得到 u = v。它和环的 eq_of_sub_eq_zero 证明相同，所以不证明直接接受。"
+      "about": "相减得到零向量，两个向量就相等。放入假设 u - v = 0，就得到 u = v。"
     },
     "Rng.f_add": {
       "about": "线性映射的规则 1：f 把和送到和。"
@@ -7676,7 +7904,7 @@
       "about": "不发生的概率等于 1 减去发生的概率。"
     },
     "Rng.compl_univ": {
-      "about": "事件的规则：必然事件的对立事件是不可能事件。"
+      "about": "必然事件的对立事件是不可能事件。"
     },
     "Rng.P_empty": {
       "about": "不可能事件的概率是 0。"
@@ -7685,10 +7913,10 @@
       "about": "减去 0 不变。"
     },
     "Rng.split": {
-      "about": "事件的规则：A 是\"A 且 B\"与\"A 且非 B\"合起来。"
+      "about": "A 是\"A 且 B\"与\"A 且非 B\"合起来。"
     },
     "Rng.split_disj": {
-      "about": "事件的规则：\"A 且 B\"与\"A 且非 B\"不能同时发生。放到 have 上并填入两个事件，取出来当假设用。"
+      "about": "\"A 且 B\"与\"A 且非 B\"不能同时发生。放到 have 上并填入两个事件，取出来当假设用。"
     },
     "Rng.P_split": {
       "about": "A 的概率分成 B 发生的一边和 B 不发生的一边。反向使用会把 P A 拆成两块之和。"
@@ -7697,10 +7925,10 @@
       "about": "A 发生而 B 不发生的概率，等于 A 的概率减去两者都发生的概率。"
     },
     "Rng.union_rest": {
-      "about": "事件的规则：A 与\"B 中不属于 A 的部分\"合起来就是 A ∪ B。"
+      "about": "A 与\"B 中不属于 A 的部分\"合起来就是 A ∪ B。"
     },
     "Rng.rest_disj": {
-      "about": "事件的规则：A 与\"B 中不属于 A 的部分\"不能同时发生。放到 have 上并填入两个事件，取出来当假设用。"
+      "about": "A 与\"B 中不属于 A 的部分\"不能同时发生。放到 have 上并填入两个事件，取出来当假设用。"
     },
     "Rng.P_union_rest": {
       "about": "把并事件的概率分成不重叠的两块：整个 A，以及 B 中不属于 A 的部分。"
@@ -7721,7 +7949,7 @@
       "about": "以必然事件为条件，就是普通的概率。"
     },
     "Rng.inter_self": {
-      "about": "事件的规则：\"A 且 A\"就是 A。"
+      "about": "\"A 且 A\"就是 A。"
     },
     "Rng.bayes": {
       "about": "贝叶斯定理：把条件翻过来。B 发生时 A 的概率乘以 B 的概率，等于 A 发生时 B 的概率乘以 A 的概率。"
@@ -7773,6 +8001,60 @@
     },
     "Rng.cov_center": {
       "about": "协方差是各自偏离平均值的量相乘之后的期望。"
+    },
+    "MyNat.not_two_le_zero": {
+      "about": "0 不是不小于 2 的数。放入假设 2 ≤ 0 就得到 False。"
+    },
+    "MyNat.prime_of_no_divisor": {
+      "about": "不小于 2，并且没有任何不小于 2 且比自己小的约数的数是素数。这张卡要两个假设，所以用 have。只放入一个假设时，会得到一个等待另一个假设的箭头。"
+    },
+    "MyNat.divisor_or_none": {
+      "about": "规则：不小于 2 且比 n 小的约数，要么有，要么一个也没有（d 比 n 小写作 succ d ≤ n）。“要么有，要么没有”是逻辑的规则。用 have 取出来，再用 cases 拆开。"
+    },
+    "Rng.vneg_vadd": {
+      "about": "把相反向量加在前面，也得到零向量。"
+    },
+    "Rng.vneg_vadd_cancel_left": {
+      "about": "从前面把加上去的向量撤回。-u 和 u 相遇后消失。"
+    },
+    "Rng.vadd_left_cancel": {
+      "about": "橡皮：等式两边以相同的向量开头，就可以擦掉那个向量。放入假设 u + v = u + w，得到 v = w。"
+    },
+    "Rng.univ_inter": {
+      "about": "把必然事件用\"且\"连在前面也不变。"
+    },
+    "Rng.union_comm": {
+      "about": "事件的规则：\"A 或 B\"与\"B 或 A\"是同一个事件。"
+    },
+    "Rng.union_empty": {
+      "about": "事件的规则：与不可能事件用\"或\"连起来不变。"
+    },
+    "Rng.inter_union": {
+      "about": "事件的规则：∩ 对 ∪ 分配。形状和环的 mul_add 一样。"
+    },
+    "Rng.inter_assoc": {
+      "about": "事件的规则：对三个事件用 ∩ 时，挪动括号仍是同一个事件。"
+    },
+    "Rng.inter_empty": {
+      "about": "与不可能事件用\"且\"连起来，得到不可能事件。"
+    },
+    "Rng.union_distrib": {
+      "about": "事件的规则：∪ 对 ∩ 分配。它是 inter_union 的搭档，是环里没有的规则。也可以放到 have 上并填入三个事件，把它取出来当假设。"
+    },
+    "Rng.union_self": {
+      "about": "\"A 或 A\"就是 A。"
+    },
+    "Rng.union_assoc": {
+      "about": "事件的规则：对三个事件用 ∪ 时，挪动括号仍是同一个事件。"
+    },
+    "Rng.union_univ": {
+      "about": "与必然事件用\"或\"连起来，得到必然事件。"
+    },
+    "Rng.union_inter": {
+      "about": "从后面分配 ∩。它是把 inter_union 翻过来。"
+    },
+    "Rng.compl_unique": {
+      "about": "对立事件只有一个。不能与 A 同时发生、并且与 A 合起来是 Ω 的事件就是 Aᶜ。放到 have 上并放入两个假设，就得到 B = Aᶜ。"
     }
   }
 }

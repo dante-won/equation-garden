@@ -289,6 +289,9 @@ partial def valueProblem (rules : Rules) (lctx : LocalContext) (stx : Syntax) : 
         | some n => return if rules.useChipsOnly && !rules.useNums.contains (toString n) then some stx else none
         | none => return some stx
       if k == ``Lean.Parser.Term.paren && args.size == 3 then return ← go args[1]!
+      -- `Aᶜ` is written the same for sets and for events, so with both notations open the
+      -- parser hands back every reading. They are the same text: one of them is enough to check.
+      if k == choiceKind && args.size > 0 then return ← go args[0]!
       -- `∅`, the event that never happens, is a number chip of the probability tree.
       if args.size == 1 then
         if let .atom _ a := args[0]! then

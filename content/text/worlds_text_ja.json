@@ -126,13 +126,16 @@
       "name": "指数関数と三角関数"
     },
     "chance": {
-      "name": "事象と確率"
+      "name": "確率の足し算"
     },
     "cond": {
       "name": "条件付き確率"
     },
     "expect": {
       "name": "期待値"
+    },
+    "event": {
+      "name": "事象"
     }
   },
   "stages": {
@@ -5402,10 +5405,10 @@
       ]
     },
     "factor.9": {
-      "name": "素数か、もっと小さい約数があるか",
-      "teaches": "受け取るカード prime_or_composite: 2 以上の数は素数であるか、2 以上で自分より小さい約数を持つ",
+      "name": "練習: 素数でなければ",
+      "teaches": "prime_or_composite を取り出して分ける: 素数でない 2 以上の数には、もっと小さい約数がある",
       "hints": [
-        "新しいカード prime_or_composite を受け取りました。2 以上の数 n は素数であるか、2 以上で n より小さい約数 d を持ちます(d < n は succ d ≤ n と書きます)。約数を一つずつ調べればわかる事実ですが、このゲームの手では「一つずつ調べる」ことを書けないので、証明せずに受け取ります。",
+        "前のステージで作った prime_or_composite を使ってみます。2 以上の数 n は素数であるか、2 以上で n より小さい約数 d を持ちます。ここでは n が素数でないという仮定 hn があるので、片方の枝が消えます。",
         "have h2 := prime_or_composite h で取り出し、cases で分けます。素数の枝は hn に入れると False になり、contradiction で閉じます。もう一方の枝はゴールそのままです。",
         "have h2 := prime_or_composite h, cases h2, apply hn at h2, contradiction, exact h2"
       ]
@@ -5513,7 +5516,7 @@
       "name": "0 倍は零ベクトル",
       "teaches": "0 倍すると零ベクトル。「零ベクトルか」を「自分を足してもそのままか」に変えて解く",
       "hints": [
-        "数 0 を掛けると零ベクトルになります。等号の左の 0 は数で、右の 0 は零ベクトルです。これは規則ではなく定理です。受け取ったカード eq_zero_of_vadd_self は「v + v = v ならば v = 0」です。環のワールドで a * 0 = 0 を示したときと同じ考えで、証明も同じなのでそのまま受け取りました。",
+        "数 0 を掛けると零ベクトルになります。等号の左の 0 は数で、右の 0 は零ベクトルです。これは規則ではなく定理です。前のステージで作った eq_zero_of_vadd_self をゴールに当てると、「0 * v は零ベクトルか」が「0 * v に自分を足してもそのままか」に変わります。環のワールドで a * 0 = 0 を示したときと同じ考えです。",
         "apply に eq_zero_of_vadd_self を置くと、ゴールが 0 * v + 0 * v = 0 * v になります。add_smul を逆向きに使うと (0 + 0) * v にまとまり、環のカード add_zero が 0 + 0 を 0 に縮めます。",
         "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
       ]
@@ -5531,7 +5534,7 @@
       "name": "反対の数を掛けると",
       "teaches": "反対の数を掛けると反対のベクトル。「反対のベクトルか」を「足すと零ベクトルか」に変えて解く",
       "hints": [
-        "-a 倍したベクトルは、a 倍したベクトルの反対のベクトルです。受け取ったカード eq_vneg_of_vadd_eq_zero は「u + v = 0 ならば v = -u」です。反対のベクトルであることを示すには、足して零ベクトルになることを示せば足ります。",
+        "-a 倍したベクトルは、a 倍したベクトルの反対のベクトルです。前のステージで作った eq_vneg_of_vadd_eq_zero は「u + v = 0 ならば v = -u」です。反対のベクトルであることを示すには、足して零ベクトルになることを示せば足ります。",
         "apply に eq_vneg_of_vadd_eq_zero を置くと、ゴールが a * v + -a * v = 0 になります。add_smul を逆向きに使って (a + -a) * v にまとめ、add_neg で 0 * v を作ってから、前に作った zero_smul を使います。",
         "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
       ]
@@ -5601,9 +5604,9 @@
     },
     "vec.15": {
       "name": "差の倍が零ベクトルなら同じ倍",
-      "teaches": "受け取るカード eq_of_vsub_eq_zero: 引いたものが零ベクトルなら 2 つのベクトルは等しい",
+      "teaches": "前のステージのカード eq_of_vsub_eq_zero を仮定に当てる",
       "hints": [
-        "受け取ったカード eq_of_vsub_eq_zero は「u - v = 0 ならば u = v」です。環で証明したのと同じ証明なので、そのまま受け取りました。(a - b) 倍が零ベクトルなら、a 倍と b 倍が等しいことを示してください。",
+        "前のステージで作った eq_of_vsub_eq_zero は「u - v = 0 ならば u = v」です。(a - b) 倍が零ベクトルなら、a 倍と b 倍が等しいことを示してください。",
         "仮定 h に sub_smul を使うと a * v - b * v = 0 になります。eq_of_vsub_eq_zero を h に当てると a * v = b * v に変わります。",
         "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
       ]
@@ -6249,9 +6252,9 @@
     },
     "chance.1": {
       "name": "重ならない二つの事象",
-      "teaches": "事象と確率 P。ルールカード P_add：重ならない二つの事象は確率を足す",
+      "teaches": "確率 P。ルールカード P_add：重ならない二つの事象は確率を足す",
       "hints": [
-        "新しい木に来ました。A、B は事象です。「サイコロで偶数が出る」のようなものです。A ∪ B は「A または B」、A ∩ B は「A かつ B」で、∅ は起こりえない事象です。P A は A が起こる確率で、環の数です。だから足し算と掛け算のカードは環で使ったものをそのまま使います。最初のルールは P_add です。二つの事象が同時に起こらないなら(A ∩ B = ∅)、「A または B」の確率は二つの確率の和です。",
+        "事象にいよいよ確率を付けます。P A は A が起こる確率で、環の数です。だから足し算と掛け算のカードは環で使ったものをそのまま使います。最初のルールは P_add です。二つの事象が同時に起こらないなら(A ∩ B = ∅)、「A または B」の確率は二つの確率の和です。",
         "ゴールの右辺は P B + P A で、順番が逆です。add_comm で P A + P B に変えて apply に P_add を置くと、残るゴールは A ∩ B = ∅ です。仮定 h がまさにそれです。",
         "rw [add_comm], apply P_add, exact h"
       ]
@@ -6267,9 +6270,9 @@
     },
     "chance.3": {
       "name": "起こるか、起こらないか",
-      "teaches": "余事象 Aᶜ と全事象 Ω。A の確率と A でない確率を足すと 1",
+      "teaches": "ルールカード P_univ：Ω の確率は 1。A の確率と A でない確率を足すと 1",
       "hints": [
-        "Aᶜ は「A が起こらない」という事象(余事象)です。Ω は必ず起こる事象で、その確率は 1 です(P_univ)。A と Aᶜ は同時に起こらず(inter_compl)、どちらかは必ず起こります(union_compl)。この三つから「起こる確率と起こらない確率を足すと 1」を示します。ゴールから始めず、わかっている事実を仮定として取り出して整えてみましょう。",
+        "二枚目のルールカードは P_univ です。必ず起こる事象 Ω の確率は 1 です。A と Aᶜ は同時に起こらず(inter_compl)、どちらかは必ず起こります(union_compl)。この三つから「起こる確率と起こらない確率を足すと 1」を示します。ゴールから始めず、わかっている事実を仮定として取り出して整えてみましょう。",
         "have に inter_compl を置いて A を入れると h: A ∩ Aᶜ = ∅ ができます。P_add を h に当てると h が P (A ∪ Aᶜ) = P A + P Aᶜ になります。union_compl と P_univ で h の左辺を 1 にすると h: 1 = P A + P Aᶜ です。h を逆向きに使ってゴールを閉じます。",
         "have h := inter_compl A, apply P_add at h, rw [union_compl] at h, rw [P_univ] at h, rw [← h], rfl"
       ]
@@ -6296,7 +6299,7 @@
       "name": "起こりえない事象",
       "teaches": "起こりえない事象の確率は 0。ルールにはなく、導く必要がある",
       "hints": [
-        "∅ の確率が 0 であることは当たり前に見えますが、ルールカードにはありません。導く必要があります。∅ は Ω の余事象です(compl_univ)。だから P_compl_add に Ω を入れると 1 + P ∅ = 1 が出ます。ここで両辺の 1 を消したいのですが、そのためには右辺も「1 足す何か」の形でなければなりません。",
+        "∅ の確率が 0 であることは当たり前に見えますが、ルールカードにはありません。導く必要があります。∅ は Ω の余事象です(事象のワールドの compl_univ)。だから P_compl_add に Ω を入れると 1 + P ∅ = 1 が出ます。ここで両辺の 1 を消したいのですが、そのためには右辺も「1 足す何か」の形でなければなりません。",
         "have に P_compl_add を置いて Ω を入れます。P_univ と compl_univ を h に使うと h: 1 + P ∅ = 1 です。add_zero を逆向きに使って二つ目の 1 だけを 1 + 0 に変えると(nth_rw 2)h: 1 + P ∅ = 1 + 0 です。add_left_cancel を h に当てると前の 1 が消えて h: P ∅ = 0 になります。",
         "have h := P_compl_add Ω, rw [P_univ] at h, rw [compl_univ] at h, nth_rw 2 [← add_zero 1] at h, apply add_left_cancel at h, exact h"
       ]
@@ -6357,9 +6360,9 @@
     },
     "chance.13": {
       "name": "でないものの、でないもの",
-      "teaches": "余事象の余事象の確率は元の確率。事象が等しいというルールなしに、確率だけで示す",
+      "teaches": "余事象の余事象の確率は元の確率。事象には触れず、確率の計算だけで示す",
       "hints": [
-        "「A でないことはない」は A と同じ事象のはずですが、そういうルールカードはありません。それでも確率が等しいことは示せます。P_compl を二回使うと 1 - (1 - P A) になります。残りは環の計算です。",
+        "「A でないことはない」は A と同じ事象です(事象のワールドのチャレンジ)。そのカードは手元にありませんが、確率が等しいことは確率の計算だけで示せます。P_compl を二回使うと 1 - (1 - P A) になります。残りは環の計算です。",
         "P_compl を二回使うと 1 - (1 - P A) = P A です。sub_def 1 (1 - P A) で外側の引き算を 1 + -(1 - P A) に開き、neg_sub で -(1 - P A) を P A - 1 に入れ替えます。add_comm で P A - 1 + 1 を作ると sub_add_cancel が閉じます。",
         "rw [P_compl], rw [P_compl], rw [sub_def 1 (1 - P A)], rw [neg_sub], rw [add_comm], rw [sub_add_cancel], rfl"
       ]
@@ -6368,7 +6371,7 @@
       "name": "ボス: 合わせたものと重なったもの",
       "teaches": "二つの事象が重なるとき：合わせたものの確率と重なりの確率を足すと、二つの確率の和になる",
       "hints": [
-        "P A と P B をそのまま足すと、重なった部分 A ∩ B を二回数えたことになります。だから P (A ∪ B) + P (A ∩ B) = P A + P B です。包除原理と呼ばれます。これまでに作った二つの分け方を使います。左辺の A ∪ B は A と残りに、右辺の B は A との重なりと残りに分けてみましょう。新しいルール inter_comm は A ∩ B と B ∩ A が同じ事象だと言っています。",
+        "P A と P B をそのまま足すと、重なった部分 A ∩ B を二回数えたことになります。だから P (A ∪ B) + P (A ∩ B) = P A + P B です。包除原理と呼ばれます。これまでに作った二つの分け方を使います。左辺の A ∪ B は A と残りに、右辺の B は A との重なりと残りに分けてみましょう。B ∩ A と A ∩ B は inter_comm でそろえます。",
         "P_union_rest で左辺を P A + P (B ∩ Aᶜ) + P (A ∩ B) にします。have に P_split を置いて B、A を入れて h: P (B ∩ A) + P (B ∩ Aᶜ) = P B を取り出し、h を逆向きに使って右辺の P B を分けます。inter_comm B A で B ∩ A を A ∩ B に変えると、両辺に同じ三つがあります。add_assoc で左辺の括弧を後ろに移し、add_comm で後ろの二つを入れ替えると同じ式です。",
         "rw [P_union_rest], have h := P_split B A, rw [← h], rw [inter_comm B A], rw [add_assoc], rw [add_comm (P (B ∩ Aᶜ)) (P (A ∩ B))], rfl"
       ]
@@ -6422,7 +6425,7 @@
       "name": "条件がないのと同じ条件",
       "teaches": "必ず起こる事象を条件にすると、ふつうの確率になる",
       "hints": [
-        "Ω は必ず起こるので、「Ω が起きたとき」という条件は何も教えてくれません。だから Pc A Ω はただの P A です。新しいルール inter_univ は A ∩ Ω = A だと言っています。",
+        "Ω は必ず起こるので、「Ω が起きたとき」という条件は何も教えてくれません。だから Pc A Ω はただの P A です。事象のワールドの inter_univ が A ∩ Ω を A に縮めます。",
         "have に mul_rule を置いて A、Ω を入れると h: Pc A Ω * P Ω = P (A ∩ Ω) です。P_univ と mul_one で左辺を Pc A Ω に、inter_univ で右辺を P A にします。",
         "have h := mul_rule A Ω, rw [P_univ] at h, rw [mul_one] at h, rw [inter_univ] at h, exact h"
       ]
@@ -6431,7 +6434,7 @@
       "name": "練習: 自分自身が条件なら",
       "teaches": "A が起きたときに A が起こる確率",
       "hints": [
-        "A が起きたとわかっていれば、A は間違いなく起きています。割り算がないので「Pc A A = 1」とは書けず、P A を掛けた形で書いてあります。新しいルール inter_self は A ∩ A = A です。",
+        "A が起きたとわかっていれば、A は間違いなく起きています。割り算がないので「Pc A A = 1」とは書けず、P A を掛けた形で書いてあります。事象のワールドで作った inter_self が A ∩ A を A に縮めます。",
         "mul_rule で P (A ∩ A) を作り、inter_self で縮めます。",
         "rw [mul_rule], rw [inter_self], rfl"
       ]
@@ -6740,6 +6743,231 @@
         "値を二倍にすると、散らばり(分散)は四倍になります。一般に c 倍すると分散は c * c 倍です。両辺を定義で開くと長く見えますが、環のワールドで作ったカード mul_mul_self(a * b * (a * b) = a * a * (b * b))が積の順番を一度に整えてくれます。定数 c を E の外に出すには、c を E c に書き直す必要があります。",
         "var_def を二回使って両辺を開きます。mul_mul_self で c * X * (c * X) を c * c * (X * X) に変え、mul_assoc で c * (c * (X * X)) に移します。hc を逆向きに使って c をすべて E c に変えると E_E_mul を三回使え、左辺が E c * (E c * E (X * X)) - E c * E X * (E c * E X) になります。右辺を mul_sub で開き、左辺の前は mul_assoc を逆向きに、後ろは mul_mul_self で合わせます。",
         "rw [var_def], rw [var_def], rw [mul_mul_self], rw [mul_assoc], rw [← hc], rw [E_E_mul], rw [E_E_mul], rw [E_E_mul], rw [mul_sub], rw [← mul_assoc], rw [mul_mul_self], rfl"
+      ]
+    },
+    "event.1": {
+      "name": "必ず起こる事象と重ねると",
+      "teaches": "新しい種類である事象(A, B, C)と ∩(かつ)。必ず起こる事象 Ω と重ねてもそのまま",
+      "hints": [
+        "新しい木に来ました。この木の主人公は事象です。A、B、C と書き、「サイコロで偶数が出る」のようなものです。A ∩ B は「A かつ B」、つまり両方とも起こる事象です。Ω は必ず起こる事象です。ルールカードを二枚受け取りました。inter_comm は A ∩ B = B ∩ A、inter_univ は A ∩ Ω = A です。確率は次のワールドで出てきます。まず事象どうしの計算に慣れましょう。",
+        "inter_comm で Ω ∩ A を A ∩ Ω に入れ替え、inter_univ で Ω を消します。",
+        "rw [inter_comm], rw [inter_univ], rfl"
+      ]
+    },
+    "event.2": {
+      "name": "練習: 起こりえない事象と合わせると",
+      "teaches": "∪(または)と起こりえない事象 ∅。∅ と合わせてもそのまま",
+      "hints": [
+        "A ∪ B は「A または B」、つまり少なくとも一方が起こる事象です。∅ は起こりえない事象です。ルールは前のステージと対になっています。union_comm は A ∪ B = B ∪ A、union_empty は A ∪ ∅ = A です。",
+        "union_comm で ∅ ∪ A を A ∪ ∅ に入れ替え、union_empty で ∅ を消します。",
+        "rw [union_comm], rw [union_empty], rfl"
+      ]
+    },
+    "event.3": {
+      "name": "事象を二つに分ける",
+      "teaches": "余事象 Aᶜ と分配のルール。A は「A かつ B」と「A かつ B でない」を合わせたもの",
+      "hints": [
+        "Bᶜ は「B が起こらない」という事象(余事象)です。B と Bᶜ のどちらかは必ず起こります(union_compl: B ∪ Bᶜ = Ω)。また ∩ は ∪ に分配できます(inter_union: A ∩ (B ∪ C) = A ∩ B ∪ A ∩ C)。環で掛け算を足し算に分配したのと同じ形です。事象 A を B が起きたかどうかで二つに分け、合わせ直すと A になることを示してください。",
+        "inter_union を逆向きに使うと左辺が A ∩ (B ∪ Bᶜ) にまとまります。union_compl が括弧の中を Ω に変え、inter_univ が Ω を消します。",
+        "rw [← inter_union], rw [union_compl], rw [inter_univ], rfl"
+      ]
+    },
+    "event.4": {
+      "name": "自分自身と重ねると",
+      "teaches": "A ∩ A = A はルールではなく定理。作ったカードに同じ事象を二回入れてみる",
+      "hints": [
+        "「A かつ A」はもちろん A ですが、ルールカードにはありません。導く必要があります。新しいルール inter_compl は A ∩ Aᶜ = ∅ です。A と Aᶜ は同時に起こりません。手がかりは前のステージのカードです。split はどんな B でも A を分けます。B のところに A 自身を入れるとどうなるでしょうか。",
+        "have に split を置いて A、A を入れると h: A ∩ A ∪ A ∩ Aᶜ = A です。inter_compl が後ろのかけらを ∅ に変え、union_empty が ∅ を消すと、h がそのままゴールです。",
+        "have h := split A A, rw [inter_compl] at h, rw [union_empty] at h, exact h"
+      ]
+    },
+    "event.5": {
+      "name": "起こりえない事象と重ねると",
+      "teaches": "∅ と重ねると ∅。括弧を移すルール inter_assoc",
+      "hints": [
+        "起こりえない事象と同時に起こることは起こりえません。これも定理です。新しいルール inter_assoc は A ∩ B ∩ C = A ∩ (B ∩ C)、つまり括弧を移してよいというものです。∅ を A ∩ Aᶜ と書いて始めてみましょう。",
+        "inter_compl を逆向きに使うと(A を入れます)両辺の ∅ がどちらも A ∩ Aᶜ に変わり、A ∩ (A ∩ Aᶜ) = A ∩ Aᶜ になります。inter_assoc を逆向きに使って括弧を前に移すと A ∩ A ∩ Aᶜ で、前のステージの inter_self が A ∩ A を A に縮めます。",
+        "rw [← inter_compl A], rw [← inter_assoc], rw [inter_self], rfl"
+      ]
+    },
+    "event.6": {
+      "name": "必ず起こる事象の反対",
+      "teaches": "Ω の余事象は ∅",
+      "hints": [
+        "必ず起こる事象が起こらないことはありません。∅ を Ω ∩ Ωᶜ と書くと、ステージ 1 で作ったカードが使えます。",
+        "inter_compl を逆向きに使って(Ω を入れます)∅ を Ω ∩ Ωᶜ に変えます。ステージ 1 の univ_inter が Ω ∩ Ωᶜ を Ωᶜ に縮めます。",
+        "rw [← inter_compl Ω], rw [univ_inter], rfl"
+      ]
+    },
+    "event.7": {
+      "name": "残りは重ならない",
+      "teaches": "A と「B のうち A でない部分」は同時に起こらない。順番と括弧を移して A と Aᶜ を出会わせる",
+      "hints": [
+        "B ∩ Aᶜ は「B は起きたが A は起きていない」です。これが A と同時に起こることはありません。式の中では A と Aᶜ が離れています。順番を入れ替え、括弧を移して二つを隣り合わせにしてください。",
+        "inter_comm B Aᶜ で内側を Aᶜ ∩ B に入れ替え、inter_assoc を逆向きに使って A ∩ Aᶜ ∩ B にします。inter_compl が A ∩ Aᶜ を ∅ に変えると ∅ ∩ B です。inter_comm で入れ替え、前に作った inter_empty で閉じます。",
+        "rw [inter_comm B Aᶜ], rw [← inter_assoc], rw [inter_compl], rw [inter_comm], rw [inter_empty], rfl"
+      ]
+    },
+    "event.8": {
+      "name": "二つのかけらは重ならない",
+      "teaches": "「A かつ B」と「A かつ B でない」は同時に起こらない",
+      "hints": [
+        "ステージ 3 で A を二つのかけらに分けました。その二つは重なりません。一方では B が起き、もう一方では起きていないからです。前のステージと同じ要領で B と Bᶜ を隣り合わせにしてください。少し長いです。",
+        "inter_comm A Bᶜ で後ろのかけらを Bᶜ ∩ A に入れ替え、inter_assoc を逆向きに使って A ∩ B ∩ Bᶜ ∩ A に広げます。inter_assoc A B Bᶜ で真ん中をまとめると A ∩ (B ∩ Bᶜ) ∩ A で、inter_compl と inter_empty で ∅ ∩ A になります。inter_comm で入れ替え、inter_empty で閉じます。",
+        "rw [inter_comm A Bᶜ], rw [← inter_assoc], rw [inter_assoc A B Bᶜ], rw [inter_compl], rw [inter_empty], rw [inter_comm], rw [inter_empty], rfl"
+      ]
+    },
+    "event.9": {
+      "name": "自分自身と合わせると",
+      "teaches": "∪ 側の分配のルール union_distrib。∩ でしたことを ∪ でそのまま行う",
+      "hints": [
+        "事象のルールは、∩ と ∪ を入れ替え、∅ と Ω を入れ替えてもそのまま成り立ちます。新しいルール union_distrib は inter_union の相棒です: A ∪ B ∩ C = (A ∪ B) ∩ (A ∪ C)。環にはなかったルールです。ステージ 4 で A ∩ A = A を示したので、今度は A ∪ A = A です。新しいルールに A、A、Aᶜ を入れた式を仮定として取り出し、両辺を整えてみましょう。",
+        "have に union_distrib を置いて A、A、Aᶜ を入れると h: A ∪ A ∩ Aᶜ = (A ∪ A) ∩ (A ∪ Aᶜ) です。左辺は inter_compl と union_empty で A になり、右辺は union_compl と inter_univ で A ∪ A になります。h: A = A ∪ A を逆向きに使ってゴールを閉じます。",
+        "have h := union_distrib A A Aᶜ, rw [inter_compl] at h, rw [union_empty] at h, rw [union_compl] at h, rw [inter_univ] at h, rw [← h], rfl"
+      ]
+    },
+    "event.10": {
+      "name": "必ず起こる事象と合わせると",
+      "teaches": "Ω と合わせると Ω。括弧を移すルール union_assoc",
+      "hints": [
+        "必ず起こる事象と合わせれば、必ず起こります。ステージ 5 の相棒です。新しいルール union_assoc は A ∪ B ∪ C = A ∪ (B ∪ C) です。Ω を A ∪ Aᶜ と書いて始めてください。",
+        "union_compl を逆向きに使うと(A を入れます)両辺の Ω が A ∪ Aᶜ に変わり、A ∪ (A ∪ Aᶜ) = A ∪ Aᶜ になります。union_assoc を逆向きに使って括弧を前に移し、union_self で A ∪ A を A に縮めます。",
+        "rw [← union_compl A], rw [← union_assoc], rw [union_self], rfl"
+      ]
+    },
+    "event.11": {
+      "name": "合わせた事象を分ける",
+      "teaches": "A ∪ B は A と「B のうち A でない部分」を合わせたもの",
+      "hints": [
+        "A と B が重なるかもしれないときも、A ∪ B を重ならない二つのかけらに分け直せます。A 全体と、B のうち A でない部分(B ∩ Aᶜ)です。二つが重ならないことはステージ 7 で示しました。今度は二つを合わせると A ∪ B になることを示します。ステージ 9 のルール union_distrib が鍵です。",
+        "union_distrib で左辺を (A ∪ B) ∩ (A ∪ Aᶜ) に広げます。union_compl が後ろの括弧を Ω に変え、inter_univ が Ω を消します。",
+        "rw [union_distrib], rw [union_compl], rw [inter_univ], rfl"
+      ]
+    },
+    "event.12": {
+      "name": "後ろから分配する",
+      "teaches": "分配のルールを、∩ が後ろにあるときにも使えるようにする",
+      "hints": [
+        "inter_union は ∩ が前にあるときに分配します。後ろにあるときに使うカードを作っておきます。環の add_mul と同じ役目です。ボスで使います。",
+        "inter_comm (A ∪ B) C で左辺を C ∩ (A ∪ B) に入れ替え、inter_union で分配します。C ∩ A と C ∩ B を inter_comm で一つずつ入れ替えると右辺と同じになります。",
+        "rw [inter_comm (A ∪ B) C], rw [inter_union], rw [inter_comm C A], rw [inter_comm C B], rfl"
+      ]
+    },
+    "event.13": {
+      "name": "ボス: 余事象は一つだけ",
+      "teaches": "A と重ならず、A と合わせると全体になる事象は Aᶜ だけ",
+      "hints": [
+        "Aᶜ は二つのことで決まります。A と同時に起こらず(A ∩ Aᶜ = ∅)、どちらかは必ず起こります(A ∪ Aᶜ = Ω)。逆に、この二つを満たす事象 B があれば、それは Aᶜ でしかありえません。B を Ω と重ねるところから始めてください。Ω を A ∪ Aᶜ と書いて B を二つのかけらに分け、一つを仮定で消してから、別の形にまとめ直します。",
+        "inter_univ を逆向きに使って(B を入れます)B を B ∩ Ω にし、union_compl を逆向きに使って(A を入れます)Ω を A ∪ Aᶜ に変えます。inter_union で分配すると B ∩ A ∪ B ∩ Aᶜ です。inter_comm B A で入れ替え、h1 で A ∩ B を ∅ に変えます。その ∅ を inter_compl を逆向きに使って(A を入れます)A ∩ Aᶜ と書くと A ∩ Aᶜ ∪ B ∩ Aᶜ です。前のステージの union_inter を逆向きに使って (A ∪ B) ∩ Aᶜ にまとめ、h2 と univ_inter で閉じます。",
+        "rw [← inter_univ B], rw [← union_compl A], rw [inter_union], rw [inter_comm B A], rw [h1], rw [← inter_compl A], rw [← union_inter], rw [h2], rw [univ_inter], rfl"
+      ]
+    },
+    "event.c1": {
+      "name": "挑戦: でないものの、でないもの",
+      "teaches": "余事象の余事象は元の事象",
+      "hints": [
+        "「A でないことはない」は A です。ボスで得たカード compl_unique は、ゴールが (何か) = (ある事象)ᶜ の形のときに当てられます。当てると示すことが二つ残ります。Aᶜ と A が重ならないこと、そして合わせると Ω になることです。",
+        "apply に compl_unique を置くとゴールが二つになります。一つ目の Aᶜ ∩ A = ∅ は inter_comm で入れ替えれば inter_compl が閉じます。二つ目の Aᶜ ∪ A = Ω は union_comm で入れ替えれば union_compl が閉じます。",
+        "apply compl_unique, rw [inter_comm], rw [inter_compl], rfl, rw [union_comm], rw [union_compl], rfl"
+      ]
+    },
+    "event.c2": {
+      "name": "挑戦: 飲み込む",
+      "teaches": "A に「A かつ B」を合わせても A のまま(吸収法則)",
+      "hints": [
+        "「A かつ B」はもう A の中にあるので、A に合わせても変わりません。式で示すには、前の A を A ∩ Ω と書いて二つの項を同じ形にそろえます。",
+        "inter_univ を逆向きに使って一番目の A だけを A ∩ Ω に変えると(nth_rw 1)A ∩ Ω ∪ A ∩ B です。inter_union を逆向きに使って A ∩ (Ω ∪ B) にまとめます。union_comm で B ∪ Ω に入れ替えると union_univ が Ω に変え、inter_univ が閉じます。",
+        "nth_rw 1 [← inter_univ A], rw [← inter_union], rw [union_comm], rw [union_univ], rw [inter_univ], rfl"
+      ]
+    },
+    "event.c3": {
+      "name": "挑戦: ド・モルガンの法則",
+      "teaches": "「A かつ B」でないことは、「A でないか、B でない」と同じ",
+      "hints": [
+        "論理の木で出会ったド・モルガンの法則を事象で示します。このワールドでいちばん長いステージです。ボスのカード compl_unique を当てると、示すことが二つに分かれます。一つは A ∩ B と Aᶜ ∪ Bᶜ が重ならないこと、もう一つは二つを合わせると Ω になることです。それぞれ分配のルールで広げてから、A と Aᶜ、B と Bᶜ を出会わせます。長ければ、温室で二つのかけらを別々に定理として作ってきてもかまいません。",
+        "apply に compl_unique を置きます。一つ目のゴールは inter_union で A ∩ B ∩ Aᶜ ∪ A ∩ B ∩ Bᶜ に広げ、後ろのかけらは inter_assoc A B Bᶜ、inter_compl、inter_empty、union_empty で消します。残った A ∩ B ∩ Aᶜ は inter_comm A B で入れ替え、inter_assoc、inter_compl、inter_empty で閉じます。二つ目のゴールは union_comm (A ∩ B) (Aᶜ ∪ Bᶜ) で入れ替え、union_distrib で (Aᶜ ∪ Bᶜ ∪ A) ∩ (Aᶜ ∪ Bᶜ ∪ B) に広げます。後ろの括弧は union_assoc Aᶜ Bᶜ B、union_comm Bᶜ B、union_compl、union_univ で Ω になり、inter_univ が消します。前の括弧は union_comm Aᶜ Bᶜ、union_assoc、union_comm Aᶜ A、union_compl、union_univ で Ω になります。",
+        "apply compl_unique, rw [inter_union], rw [inter_assoc A B Bᶜ], rw [inter_compl], rw [inter_empty], rw [union_empty], rw [inter_comm A B], rw [inter_assoc], rw [inter_compl], rw [inter_empty], rfl, rw [union_comm (A ∩ B) (Aᶜ ∪ Bᶜ)], rw [union_distrib], rw [union_assoc Aᶜ Bᶜ B], rw [union_comm Bᶜ B], rw [union_compl], rw [union_univ], rw [inter_univ], rw [union_comm Aᶜ Bᶜ], rw [union_assoc], rw [union_comm Aᶜ A], rw [union_compl], rw [union_univ], rfl"
+      ]
+    },
+    "factor.zero": {
+      "name": "0 は 2 以上ではない",
+      "teaches": "2 ≤ 0 は矛盾。あとのステージが何度も使う小さなカード",
+      "hints": [
+        "0 は 2 以上ではありません。当たり前の事実ですが、カードにしておくと、あとで「n = 0 の枝」を一手で閉じられます。",
+        "le_zero が h を 2 = 0 に変えます。2 を succ 1 と書くと succ_ne_zero が False を出します。",
+        "apply le_zero at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, contradiction"
+      ]
+    },
+    "factor.nodiv": {
+      "name": "もっと小さい約数がなければ素数",
+      "teaches": "素数であることを示す別の道: 2 以上で自分より小さい約数がなければ素数。約数 d を大きさで分けて調べる",
+      "hints": [
+        "素数の定義は「約数が 1 と自分だけ」です。今回は別の形の仮定から出発します。hno は「n を割り切り、2 以上で、n より小さい d はない」です(d < n は succ d ≤ n と書きます)。constructor で分けて約数 d を受け取ったら、まず d が 1 以下か 2 以上かで分けてみましょう。",
+        "constructor、exact h、intro、intro で d と h2 : d ∣ n を受け取ります。have h3 := le_or_lt d 1 で分けます。d ≤ 1 なら 1 を succ 0 と書き、le_succ_split で d ≤ 0 と d = succ 0 に分けます。d ≤ 0 は le_zero で d = 0 になり、すると n = 0 なので h が 2 ≤ 0 になって、前のステージの not_two_le_zero で閉じます。2 ≤ d なら le_of_dvd で d ≤ n を得て、eq_or_succ_le で d = n と succ d ≤ n に分けます。最後の枝で hno に h2、h3、h4 を入れると False です。",
+        "constructor, exact h, intro, intro, have h3 := le_or_lt d 1, cases h3, rw [one_eq_succ_zero] at h3, apply le_succ_split at h3, cases h3, apply le_zero at h3, rw [h3] at h2, apply eq_zero_of_zero_dvd at h2, rw [h2] at h, apply not_two_le_zero at h, contradiction, rw [← one_eq_succ_zero] at h3, left, exact h3, rw [← two_eq_succ_one] at h3, have h4 := le_of_dvd h2, cases h4, apply eq_or_succ_le at h4, cases h4, right, exact h4, have h5 := hno h2 h3 h4, contradiction, rw [h4] at h, apply not_two_le_zero at h, contradiction"
+      ]
+    },
+    "factor.pc": {
+      "name": "素数か、もっと小さい約数があるか",
+      "teaches": "ルールカード divisor_or_none: もっと小さい約数は、あるかないかのどちらか。ない側が前のステージで素数になる",
+      "hints": [
+        "ルールカード divisor_or_none を受け取りました。どんな数 n でも、2 以上で n より小さい約数があるか、そういう数が一つもないかです。「あるか、ないか」は証明するもののない論理のルール(排中律)です。このカードで、2 以上の数を素数と素数でない数に分けます。",
+        "have h2 := divisor_or_none n で取り出し、cases で分けます。約数がある枝は right を選べば h2 がそのままゴールです。ない枝は left を選び、前のステージの prime_of_no_divisor に h と h2 を入れます。",
+        "have h2 := divisor_or_none n, cases h2, right, exact h2, left, have h3 := prime_of_no_divisor h h2, exact h3"
+      ]
+    },
+    "vec.negl": {
+      "name": "反対のベクトルを前に足しても",
+      "teaches": "反対のベクトルは前に足しても零ベクトルになる",
+      "hints": [
+        "ここで道具をいくつか作ります。環の「足し算と引き算」のワールドで作ったもののベクトル版です。ルール vadd_neg は v + -v = 0、つまり反対のベクトルを後ろに足した形です。前に足した形もカードにしておきます。",
+        "vadd_comm で -v + v を v + -v に入れ替えると、vadd_neg が 0 に変えます。",
+        "rw [vadd_comm], rw [vadd_neg], rfl"
+      ]
+    },
+    "vec.undo": {
+      "name": "足してから元に戻す",
+      "teaches": "u を足したものの前に -u を足すと元に戻る",
+      "hints": [
+        "v に u を足してから、その前に -u を足すと v に戻ります。次のステージで両辺の同じベクトルを消すのに使うカードです。",
+        "vadd_assoc を逆向きに使って括弧を前に移すと -u + u + v です。いま作った vneg_vadd が -u + u を 0 に変え、ステージ 1 の zero_vadd が 0 + v を v に縮めます。",
+        "rw [← vadd_assoc], rw [vneg_vadd], rw [zero_vadd], rfl"
+      ]
+    },
+    "vec.cancel": {
+      "name": "前から消す",
+      "teaches": "両辺の前にある同じベクトルは消せる。have で取り出した仮定を整える",
+      "hints": [
+        "両辺の前に同じベクトル u が足されていれば消せます。環の「足し算と引き算」のワールドで消しゴムを作ったときと同じ要領です。いま作ったカードを have で仮定として取り出すと、その中の u + v に h を使えます。",
+        "have に vneg_vadd_cancel_left を置いて u と v を入れると h2: -u + (u + v) = v ができます。h で h2 の中の u + v を u + w に変え、同じカードで h2 の左辺を縮めると h2 は w = v になります。その仮定でゴールの w を v に変えてください。",
+        "have h2 := vneg_vadd_cancel_left u v, rw [h] at h2, rw [vneg_vadd_cancel_left] at h2, rw [h2], rfl"
+      ]
+    },
+    "vec.self": {
+      "name": "足してもそのままなら",
+      "teaches": "自分を足してもそのままのベクトルは零ベクトルだけ。次のステージの鍵",
+      "hints": [
+        "自分自身を足してもそのままのベクトルを探します。仮定の右辺の v を v + 0 と書くと、両辺が v で始まるので、いま作った消しゴムが使えます。",
+        "vadd_zero を逆向きに使って、仮定の三番目の v だけを v + 0 に変えます。仮定が v + v = v + 0 になったら vadd_left_cancel を当てて v = 0 を得ます。",
+        "nth_rw 3 [← vadd_zero v] at h, apply vadd_left_cancel at h, exact h"
+      ]
+    },
+    "vec.opp": {
+      "name": "足して零ベクトルなら反対のベクトル",
+      "teaches": "u に足して零ベクトルになるベクトルは -u だけ。(何か) = -u の形のゴールに当てる道具",
+      "hints": [
+        "道具をもう一つ作ります。u に v を足して零ベクトルなら、v は u の反対のベクトルです。仮定の 0 を u + -u と書くと、両辺が u で始まります。",
+        "vadd_neg を逆向きに使って(u を入れます)仮定の 0 を u + -u に変えると h: u + v = u + -u です。vadd_left_cancel を h に当てると v = -u になります。",
+        "rw [← vadd_neg u] at h, apply vadd_left_cancel at h, exact h"
+      ]
+    },
+    "vec.same": {
+      "name": "引いて零ベクトルなら同じベクトル",
+      "teaches": "引いたものが零ベクトルなら 2 つのベクトルは等しい",
+      "hints": [
+        "u から v を引いたものが零ベクトルなら、u と v は同じベクトルです。引き算をほどくと u + -v = 0 です。-v に足して零ベクトルになるベクトルには v もあります。二つを並べて -v を消してみましょう。",
+        "仮定を vsub_def でほどき、vadd_comm で入れ替えると h: -v + u = 0 です。vneg_vadd を逆向きに使って(v を入れます)0 を -v + v に変えると h: -v + u = -v + v で、vadd_left_cancel が前の -v を消します。",
+        "rw [vsub_def] at h, rw [vadd_comm] at h, rw [← vneg_vadd v] at h, apply vadd_left_cancel at h, exact h"
       ]
     }
   },
@@ -7493,7 +7721,7 @@
       "about": "1 以上で n 以下の数 d は n の階乗を割り切ります。階乗は 1 から n までをすべて掛けた数だからです。仮定 1 ≤ d と d ≤ n を受け取るカードなので have で使います。"
     },
     "MyNat.prime_or_composite": {
-      "about": "2 以上の数は素数であるか、2 以上で自分より小さい約数を持ちます(d が n より小さいことは succ d ≤ n と書きます)。約数を一つずつ調べればわかる事実なので、証明せずに受け入れます。仮定 2 ≤ n を入れると「または」の仮定が出てきます。cases で分けます。"
+      "about": "2 以上の数は素数であるか、2 以上で自分より小さい約数を持ちます(d が n より小さいことは succ d ≤ n と書きます)。仮定 2 ≤ n を入れると「または」の仮定が出てきます。cases で分けます。"
     },
     "MyNat.prime_factor_self": {
       "about": "素数 p の素因数は p 自身です。仮定 Prime p を入れると「p には素因数がある」が出てきます。"
@@ -7535,7 +7763,7 @@
       "about": "(1 + 1) 倍したベクトルは、そのベクトルを 2 回足したものです。"
     },
     "Rng.eq_zero_of_vadd_self": {
-      "about": "自分自身を足してもそのままのベクトルは零ベクトルだけです。ゴールが「… = 0」のとき apply で当てると「自分を足してもそのままか」に変わります。環の eq_zero_of_add_self と同じ証明なので、証明せずに受け取ります。"
+      "about": "自分自身を足してもそのままのベクトルは零ベクトルだけです。ゴールが「… = 0」のとき apply で当てると「自分を足してもそのままか」に変わります。"
     },
     "Rng.zero_smul": {
       "about": "数 0 を掛けると零ベクトルです。左の 0 は数で、右の 0 は零ベクトルです。"
@@ -7547,7 +7775,7 @@
       "about": "零ベクトルは何倍しても零ベクトルです。"
     },
     "Rng.eq_vneg_of_vadd_eq_zero": {
-      "about": "u に足して零ベクトルになるベクトルは -u です。ゴールが「… = -u」のとき apply で当てると「足すと零ベクトルか」に変わります。環の eq_neg_of_add_eq_zero と同じ証明なので、証明せずに受け取ります。"
+      "about": "u に足して零ベクトルになるベクトルは -u です。ゴールが「… = -u」のとき apply で当てると「足すと零ベクトルか」に変わります。"
     },
     "Rng.neg_smul": {
       "about": "-a 倍したベクトルは、a 倍したベクトルの反対のベクトルです。"
@@ -7571,7 +7799,7 @@
       "about": "(a - b) 倍は、a 倍から b 倍を引いたものです。"
     },
     "Rng.eq_of_vsub_eq_zero": {
-      "about": "引いたものが零ベクトルなら 2 つのベクトルは等しいです。仮定 u - v = 0 を入れると u = v が出てきます。環の eq_of_sub_eq_zero と同じ証明なので、証明せずに受け取ります。"
+      "about": "引いたものが零ベクトルなら 2 つのベクトルは等しいです。仮定 u - v = 0 を入れると u = v が出てきます。"
     },
     "Rng.f_add": {
       "about": "線形写像の規則 1: f は足したものを足したものへ送ります。"
@@ -7676,7 +7904,7 @@
       "about": "起こらない確率は、1 から起こる確率を引いたものです。"
     },
     "Rng.compl_univ": {
-      "about": "事象のルール：必ず起こる事象の余事象は、決して起こらない事象です。"
+      "about": "必ず起こる事象の余事象は、決して起こらない事象です。"
     },
     "Rng.P_empty": {
       "about": "決して起こらない事象の確率は 0 です。"
@@ -7685,10 +7913,10 @@
       "about": "0 を引いてもそのままです。"
     },
     "Rng.split": {
-      "about": "事象のルール：A は「A かつ B」と「A かつ B でない」を合わせたものです。"
+      "about": "A は「A かつ B」と「A かつ B でない」を合わせたものです。"
     },
     "Rng.split_disj": {
-      "about": "事象のルール：「A かつ B」と「A かつ B でない」は同時に起こりません。have に置いて事象を二つ入れ、仮定として取り出して使います。"
+      "about": "「A かつ B」と「A かつ B でない」は同時に起こりません。have に置いて事象を二つ入れ、仮定として取り出して使います。"
     },
     "Rng.P_split": {
       "about": "A の確率は、B が起きた側と起きなかった側に分かれます。逆向きに使うと P A を二つの部分の和に分けます。"
@@ -7697,10 +7925,10 @@
       "about": "A が起きて B が起きない確率は、A の確率から両方起こる確率を引いたものです。"
     },
     "Rng.union_rest": {
-      "about": "事象のルール：A に「B のうち A でない部分」を合わせると A ∪ B です。"
+      "about": "A に「B のうち A でない部分」を合わせると A ∪ B です。"
     },
     "Rng.rest_disj": {
-      "about": "事象のルール：A と「B のうち A でない部分」は同時に起こりません。have に置いて事象を二つ入れ、仮定として取り出して使います。"
+      "about": "A と「B のうち A でない部分」は同時に起こりません。have に置いて事象を二つ入れ、仮定として取り出して使います。"
     },
     "Rng.P_union_rest": {
       "about": "合わせた事象の確率を、重ならない二つの部分に分けます：A 全体と、B のうち A でない部分。"
@@ -7721,7 +7949,7 @@
       "about": "必ず起こる事象を条件にすると、ふつうの確率になります。"
     },
     "Rng.inter_self": {
-      "about": "事象のルール：「A かつ A」は A です。"
+      "about": "「A かつ A」は A です。"
     },
     "Rng.bayes": {
       "about": "ベイズの定理：条件を入れ替えます。B のときの A の確率に B の確率を掛けたものは、A のときの B の確率に A の確率を掛けたものと等しくなります。"
@@ -7773,6 +8001,60 @@
     },
     "Rng.cov_center": {
       "about": "共分散は、それぞれが平均から外れた分を掛けたものの期待値です。"
+    },
+    "MyNat.not_two_le_zero": {
+      "about": "0 は 2 以上ではありません。仮定 2 ≤ 0 を入れると False が出てきます。"
+    },
+    "MyNat.prime_of_no_divisor": {
+      "about": "2 以上で、2 以上かつ自分より小さい約数を一つも持たない数は素数です。仮定を二つ受け取るカードなので have で使います。仮定を一つだけ入れると、残りの仮定を待つ矢印が出てきます。"
+    },
+    "MyNat.divisor_or_none": {
+      "about": "ルール: 2 以上で n より小さい約数は、あるか、一つもないかです(d が n より小さいことは succ d ≤ n と書きます)。「あるか、ないか」は論理のルールです。have で取り出して cases で分けます。"
+    },
+    "Rng.vneg_vadd": {
+      "about": "反対のベクトルを前に足しても零ベクトルです。"
+    },
+    "Rng.vneg_vadd_cancel_left": {
+      "about": "足したベクトルを前から取り消します。-u と u が出会って消えます。"
+    },
+    "Rng.vadd_left_cancel": {
+      "about": "消しゴム: 等式の両辺が同じベクトルで始まっていれば、そのベクトルを消せます。仮定 u + v = u + w を入れると v = w が出てきます。"
+    },
+    "Rng.univ_inter": {
+      "about": "必ず起こる事象を前から「かつ」で結んでもそのままです。"
+    },
+    "Rng.union_comm": {
+      "about": "事象のルール：「A または B」と「B または A」は同じ事象です。"
+    },
+    "Rng.union_empty": {
+      "about": "事象のルール：起こりえない事象と「または」で結んでもそのままです。"
+    },
+    "Rng.inter_union": {
+      "about": "事象のルール：∩ を ∪ に分配します。環の mul_add と同じ形です。"
+    },
+    "Rng.inter_assoc": {
+      "about": "事象のルール：三つの事象に ∩ を使うとき、括弧を移しても同じ事象です。"
+    },
+    "Rng.inter_empty": {
+      "about": "起こりえない事象と「かつ」で結ぶと、起こりえない事象になります。"
+    },
+    "Rng.union_distrib": {
+      "about": "事象のルール：∪ を ∩ に分配します。inter_union の相棒で、環にはないルールです。have に置いて事象を三つ入れ、仮定として取り出すこともできます。"
+    },
+    "Rng.union_self": {
+      "about": "「A または A」は A です。"
+    },
+    "Rng.union_assoc": {
+      "about": "事象のルール：三つの事象に ∪ を使うとき、括弧を移しても同じ事象です。"
+    },
+    "Rng.union_univ": {
+      "about": "必ず起こる事象と「または」で結ぶと、必ず起こる事象になります。"
+    },
+    "Rng.union_inter": {
+      "about": "∩ を後ろから分配します。inter_union を裏返したものです。"
+    },
+    "Rng.compl_unique": {
+      "about": "余事象は一つだけです。A と同時に起こらず、A と合わせると Ω になる事象は Aᶜ です。have に置いて仮定を二つ入れると B = Aᶜ が出てきます。"
     }
   }
 }

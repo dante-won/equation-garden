@@ -169,13 +169,13 @@ class GardenTreeTest {
         val boardStages = real.worlds.filter { it.board }.sumOf { it.stages.size }
         assertEquals(133, boardStages)
         val primeStages = real.stages.count { real.treeOf(it) == TreeLayout.PRIME }
-        assertEquals(37, primeStages)
+        assertEquals(40, primeStages)
         val linearStages = real.stages.count { real.treeOf(it) == TreeLayout.LINEAR }
-        assertEquals(44, linearStages)
+        assertEquals(50, linearStages)
         val calculusStages = real.stages.count { real.treeOf(it) == TreeLayout.CALCULUS }
         assertEquals(42, calculusStages)
         val probStages = real.stages.count { real.treeOf(it) == TreeLayout.PROB }
-        assertEquals(55, probStages)
+        assertEquals(71, probStages)
         assertEquals(real.stages.size - algebraStages - logicStages - primeStages - linearStages - calculusStages - probStages - boardStages, last.flowers)
         assertEquals(probStages, GardenTree.of(real, done, TreeLayout.PROB).flowers)
         assertEquals(calculusStages, GardenTree.of(real, done, TreeLayout.CALCULUS).flowers)

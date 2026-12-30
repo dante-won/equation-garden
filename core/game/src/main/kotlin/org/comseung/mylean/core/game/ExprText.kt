@@ -41,7 +41,7 @@ object ExprText {
      * 예쁜 표기에서는 올려 적은 지수가 그 자체로 묶음이라 감싸지 않는다. 글은 아직 [forDisplay] 를 거치지 않았다.
      */
     fun bracketed(expr: Expr?, pretty: Boolean): Written? =
-        expr?.write(pretty, explicit = true)?.takeIf { it.added.isNotEmpty() }
+        expr?.write(pretty, explicit = true, kinds = true)?.takeIf { it.added.isNotEmpty() }
 
     /**
      * Lean 의 나누어떨어짐 기호(U+2223)는 고정폭 글꼴에 없어 다른 글꼴의 짧은 막대로 그려지고, 소문자 l 처럼 보인다.

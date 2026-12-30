@@ -126,13 +126,16 @@
       "name": "Eksponen dan Gelombang"
     },
     "chance": {
-      "name": "Kejadian dan Peluang"
+      "name": "Menjumlahkan Peluang"
     },
     "cond": {
       "name": "Peluang Bersyarat"
     },
     "expect": {
       "name": "Nilai Harapan"
+    },
+    "event": {
+      "name": "Kejadian"
     }
   },
   "stages": {
@@ -5402,10 +5405,10 @@
       ]
     },
     "factor.9": {
-      "name": "Prima, atau punya pembagi yang lebih kecil",
-      "teaches": "Kartu yang diterima, prime_or_composite: bilangan yang paling sedikit 2 adalah bilangan prima, atau punya pembagi yang paling sedikit 2 dan lebih kecil darinya",
+      "name": "Latihan: Jika bukan prima",
+      "teaches": "Mengambil prime_or_composite lalu memisahkannya: bilangan yang paling sedikit 2 dan bukan prima punya pembagi yang lebih kecil",
       "hints": [
-        "Kamu menerima kartu baru, prime_or_composite. Bilangan n yang paling sedikit 2 adalah bilangan prima, atau punya pembagi d yang paling sedikit 2 dan lebih kecil dari n (d < n ditulis succ d ≤ n). Ini terlihat kalau pembaginya diperiksa satu per satu, tetapi langkah-langkah permainan ini tidak bisa menuliskan \"periksa satu per satu\", jadi kamu menerimanya tanpa membuktikannya.",
+        "Coba pakai prime_or_composite yang kamu buat di level sebelumnya. Bilangan n yang paling sedikit 2 adalah bilangan prima, atau punya pembagi d yang paling sedikit 2 dan lebih kecil dari n. Di sini ada hipotesis hn bahwa n bukan prima, jadi satu cabang hilang.",
         "Keluarkan dengan have h2 := prime_or_composite h dan pisahkan dengan cases. Di cabang bilangan prima, masukkan ke hn untuk mendapat False dan tutup dengan contradiction. Cabang lainnya adalah tujuan itu sendiri.",
         "have h2 := prime_or_composite h, cases h2, apply hn at h2, contradiction, exact h2"
       ]
@@ -5513,7 +5516,7 @@
       "name": "0 kali adalah vektor nol",
       "teaches": "0 kali suatu vektor adalah vektor nol. Tukar \"apakah ini vektor nol?\" dengan \"apakah ia tetap sama saat dijumlahkan dengan dirinya sendiri?\"",
       "hints": [
-        "Mengalikan dengan bilangan 0 menghasilkan vektor nol. 0 di kiri tanda sama dengan adalah bilangan dan 0 di kanan adalah vektor nol. Ini teorema, bukan aturan. Kartu yang kamu terima, eq_zero_of_vadd_self, berkata \"jika v + v = v maka v = 0\". Ini gagasan yang kamu pakai di dunia gelanggang untuk menunjukkan a * 0 = 0, dan buktinya sama, jadi kamu menerimanya begitu saja.",
+        "Mengalikan dengan bilangan 0 menghasilkan vektor nol. 0 di kiri tanda sama dengan adalah bilangan dan 0 di kanan adalah vektor nol. Ini teorema, bukan aturan. Pakai eq_zero_of_vadd_self yang kamu buat di level sebelumnya pada tujuan, dan \"apakah 0 * v vektor nol?\" berubah menjadi \"apakah 0 * v tetap sama saat dijumlahkan dengan dirinya sendiri?\". Ini gagasan yang kamu pakai di dunia gelanggang untuk menunjukkan a * 0 = 0.",
         "Taruh eq_zero_of_vadd_self pada apply dan tujuannya menjadi 0 * v + 0 * v = 0 * v. Pakai add_smul terbalik untuk menggabungkannya menjadi (0 + 0) * v, dan kartu gelanggang add_zero menyusutkan 0 + 0 menjadi 0.",
         "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
       ]
@@ -5531,7 +5534,7 @@
       "name": "Mengalikan dengan bilangan lawan",
       "teaches": "Bilangan lawan menghasilkan vektor lawan. Tukar \"apakah ini vektor lawan?\" dengan \"apakah jumlahnya vektor nol?\"",
       "hints": [
-        "-a kali suatu vektor adalah lawan dari a kali vektor itu. Kartu yang kamu terima, eq_vneg_of_vadd_eq_zero, berkata \"jika u + v = 0 maka v = -u\". Untuk menunjukkan sesuatu adalah vektor lawan, tunjukkan bahwa jumlahnya vektor nol.",
+        "-a kali suatu vektor adalah lawan dari a kali vektor itu. eq_vneg_of_vadd_eq_zero yang kamu buat di level sebelumnya berkata \"jika u + v = 0 maka v = -u\". Untuk menunjukkan sesuatu adalah vektor lawan, tunjukkan bahwa jumlahnya vektor nol.",
         "Taruh eq_vneg_of_vadd_eq_zero pada apply dan tujuannya menjadi a * v + -a * v = 0. Pakai add_smul terbalik untuk menggabungkannya menjadi (a + -a) * v, buat 0 * v dengan add_neg, lalu pakai zero_smul yang kamu buat tadi.",
         "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
       ]
@@ -5601,9 +5604,9 @@
     },
     "vec.15": {
       "name": "Jika selisihnya meregangkan sampai nol",
-      "teaches": "Kartu yang diterima, eq_of_vsub_eq_zero: jika selisihnya vektor nol, kedua vektor itu sama",
+      "teaches": "Memakai kartu level sebelumnya, eq_of_vsub_eq_zero, pada hipotesis",
       "hints": [
-        "Kartu yang kamu terima, eq_of_vsub_eq_zero, berkata \"jika u - v = 0 maka u = v\". Buktinya sama dengan di gelanggang, jadi kamu menerimanya begitu saja. Tunjukkan bahwa jika (a - b) kali v adalah vektor nol, maka a kali v dan b kali v sama.",
+        "eq_of_vsub_eq_zero yang kamu buat di level sebelumnya berkata \"jika u - v = 0 maka u = v\". Tunjukkan bahwa jika (a - b) kali v adalah vektor nol, maka a kali v dan b kali v sama.",
         "Pakai sub_smul pada asumsi h dan ia menjadi a * v - b * v = 0. Terapkan eq_of_vsub_eq_zero pada h dan ia menjadi a * v = b * v.",
         "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
       ]
@@ -6249,9 +6252,9 @@
     },
     "chance.1": {
       "name": "Dua kejadian yang tidak beririsan",
-      "teaches": "Kejadian dan peluang P. Kartu aturan P_add: jika dua kejadian tidak beririsan, peluangnya dijumlahkan",
+      "teaches": "Peluang P. Kartu aturan P_add: jika dua kejadian tidak beririsan, peluangnya dijumlahkan",
       "hints": [
-        "Kamu tiba di pohon baru. A dan B adalah kejadian, misalnya \"dadu menunjukkan bilangan genap\". A ∪ B adalah \"A atau B\", A ∩ B adalah \"A dan B\", dan ∅ adalah kejadian yang tidak mungkin terjadi. P A adalah peluang A terjadi, dan itu bilangan di gelanggang. Jadi kartu penjumlahan dan perkalian sama dengan yang dipakai di gelanggang. Aturan pertama adalah P_add: jika dua kejadian tidak bisa terjadi bersamaan (A ∩ B = ∅), peluang \"A atau B\" adalah jumlah kedua peluang.",
+        "Sekarang kejadian diberi peluang. P A adalah peluang A terjadi, dan itu bilangan di gelanggang. Jadi kartu penjumlahan dan perkalian sama dengan yang dipakai di gelanggang. Aturan pertama adalah P_add: jika dua kejadian tidak bisa terjadi bersamaan (A ∩ B = ∅), peluang \"A atau B\" adalah jumlah kedua peluang.",
         "Ruas kanan tujuan adalah P B + P A, urutannya terbalik. Ubah menjadi P A + P B dengan add_comm lalu taruh P_add di apply; tujuan yang tersisa adalah A ∩ B = ∅, tepat hipotesis h.",
         "rw [add_comm], apply P_add, exact h"
       ]
@@ -6267,9 +6270,9 @@
     },
     "chance.3": {
       "name": "Terjadi atau tidak terjadi",
-      "teaches": "Komplemen Aᶜ dan kejadian pasti Ω. Peluang A ditambah peluang bukan A sama dengan 1",
+      "teaches": "Kartu aturan P_univ: peluang Ω adalah 1. Peluang A ditambah peluang bukan A sama dengan 1",
       "hints": [
-        "Aᶜ adalah kejadian \"A tidak terjadi\" (komplemen). Ω adalah kejadian yang pasti terjadi, dan peluangnya 1 (P_univ). A dan Aᶜ tidak terjadi bersamaan (inter_compl), dan salah satunya pasti terjadi (union_compl). Dengan tiga hal ini, tunjukkan bahwa peluang terjadi ditambah peluang tidak terjadi sama dengan 1. Jangan mulai dari tujuan: ambil fakta yang sudah diketahui sebagai hipotesis lalu olah.",
+        "Kartu aturan kedua adalah P_univ: kejadian pasti Ω berpeluang 1. A dan Aᶜ tidak terjadi bersamaan (inter_compl), dan salah satunya pasti terjadi (union_compl). Dengan tiga hal ini, tunjukkan bahwa peluang terjadi ditambah peluang tidak terjadi sama dengan 1. Jangan mulai dari tujuan: ambil fakta yang sudah diketahui sebagai hipotesis lalu olah.",
         "Taruh inter_compl di have dan isi A; kamu mendapat h: A ∩ Aᶜ = ∅. Pakai P_add pada h dan h menjadi P (A ∪ Aᶜ) = P A + P Aᶜ. Dengan union_compl dan P_univ ruas kiri h menjadi 1, yaitu h: 1 = P A + P Aᶜ. Pakai h terbalik untuk menutup tujuan.",
         "have h := inter_compl A, apply P_add at h, rw [union_compl] at h, rw [P_univ] at h, rw [← h], rfl"
       ]
@@ -6296,7 +6299,7 @@
       "name": "Kejadian mustahil",
       "teaches": "Peluang kejadian mustahil adalah 0. Ini tidak ada di aturan, harus diturunkan",
       "hints": [
-        "Peluang ∅ adalah 0 tampak jelas, tetapi tidak ada di kartu aturan. Ini harus diturunkan. ∅ adalah komplemen Ω (compl_univ). Jadi jika Ω diisi ke P_compl_add, keluar 1 + P ∅ = 1. Sekarang kamu ingin menghapus 1 di kedua ruas, tetapi untuk itu ruas kanan juga harus berbentuk \"1 ditambah sesuatu\".",
+        "Peluang ∅ adalah 0 tampak jelas, tetapi tidak ada di kartu aturan. Ini harus diturunkan. ∅ adalah komplemen Ω (compl_univ dari dunia kejadian). Jadi jika Ω diisi ke P_compl_add, keluar 1 + P ∅ = 1. Sekarang kamu ingin menghapus 1 di kedua ruas, tetapi untuk itu ruas kanan juga harus berbentuk \"1 ditambah sesuatu\".",
         "Taruh P_compl_add di have dan isi Ω. Pakai P_univ dan compl_univ pada h sehingga h: 1 + P ∅ = 1. Pakai add_zero terbalik untuk mengubah hanya 1 yang kedua menjadi 1 + 0 (nth_rw 2); jadinya h: 1 + P ∅ = 1 + 0. Pakai add_left_cancel pada h dan 1 di depan hilang: h: P ∅ = 0.",
         "have h := P_compl_add Ω, rw [P_univ] at h, rw [compl_univ] at h, nth_rw 2 [← add_zero 1] at h, apply add_left_cancel at h, exact h"
       ]
@@ -6357,9 +6360,9 @@
     },
     "chance.13": {
       "name": "Komplemen dari komplemen",
-      "teaches": "Peluang komplemen dari komplemen adalah peluang semula. Ditunjukkan hanya dengan peluang, tanpa aturan bahwa kejadiannya sama",
+      "teaches": "Peluang komplemen dari komplemen adalah peluang semula. Ditunjukkan dengan hitungan peluang, tanpa menyentuh kejadiannya",
       "hints": [
-        "\"Tidak benar bahwa A tidak terjadi\" seharusnya kejadian yang sama dengan A, tetapi tidak ada kartu aturan seperti itu. Meski begitu, bisa ditunjukkan bahwa peluangnya sama. Pakai P_compl dua kali dan keluar 1 - (1 - P A). Sisanya hitungan di gelanggang.",
+        "\"Tidak benar bahwa A tidak terjadi\" adalah kejadian yang sama dengan A (level tantangan di dunia kejadian). Kartu itu tidak ada di tanganmu, tetapi bahwa peluangnya sama bisa ditunjukkan hanya dengan hitungan peluang. Pakai P_compl dua kali dan keluar 1 - (1 - P A). Sisanya hitungan di gelanggang.",
         "Pakai P_compl dua kali sehingga 1 - (1 - P A) = P A. Dengan sub_def 1 (1 - P A), buka pengurangan luar menjadi 1 + -(1 - P A), lalu dengan neg_sub balik -(1 - P A) menjadi P A - 1. Dengan add_comm kamu mendapat P A - 1 + 1, dan sub_add_cancel menutupnya.",
         "rw [P_compl], rw [P_compl], rw [sub_def 1 (1 - P A)], rw [neg_sub], rw [add_comm], rw [sub_add_cancel], rfl"
       ]
@@ -6368,7 +6371,7 @@
       "name": "Bos: Gabungan dan irisan",
       "teaches": "Ketika dua kejadian beririsan: peluang gabungan ditambah peluang irisan sama dengan jumlah kedua peluang",
       "hints": [
-        "Jika P A dan P B langsung dijumlahkan, bagian bersama A ∩ B terhitung dua kali. Karena itu P (A ∪ B) + P (A ∩ B) = P A + P B. Ini disebut prinsip inklusi-eksklusi. Pakai dua cara memecah yang sudah kamu buat: di kiri, pecah A ∪ B menjadi A dan sisanya; di kanan, pecah B menjadi bagian bersama A dan sisanya. Aturan baru inter_comm mengatakan A ∩ B dan B ∩ A adalah kejadian yang sama.",
+        "Jika P A dan P B langsung dijumlahkan, bagian bersama A ∩ B terhitung dua kali. Karena itu P (A ∪ B) + P (A ∩ B) = P A + P B. Ini disebut prinsip inklusi-eksklusi. Pakai dua cara memecah yang sudah kamu buat: di kiri, pecah A ∪ B menjadi A dan sisanya; di kanan, pecah B menjadi bagian bersama A dan sisanya. Samakan B ∩ A dan A ∩ B dengan inter_comm.",
         "Dengan P_union_rest ruas kiri menjadi P A + P (B ∩ Aᶜ) + P (A ∩ B). Taruh P_split di have dan isi B dan A untuk mengambil h: P (B ∩ A) + P (B ∩ Aᶜ) = P B; pakai h terbalik untuk memecah P B di kanan. Dengan inter_comm B A ubah B ∩ A menjadi A ∩ B, dan kedua ruas punya tiga suku yang sama. Geser kurung di kiri ke belakang dengan add_assoc dan tukar dua suku terakhir dengan add_comm; jadinya bentuk yang sama.",
         "rw [P_union_rest], have h := P_split B A, rw [← h], rw [inter_comm B A], rw [add_assoc], rw [add_comm (P (B ∩ Aᶜ)) (P (A ∩ B))], rfl"
       ]
@@ -6422,7 +6425,7 @@
       "name": "Syarat yang sama saja dengan tanpa syarat",
       "teaches": "Dengan kejadian pasti sebagai syarat, hasilnya peluang biasa",
       "hints": [
-        "Ω pasti terjadi, jadi syarat \"ketika Ω terjadi\" tidak memberi tahu apa-apa. Karena itu Pc A Ω hanyalah P A. Aturan baru inter_univ mengatakan A ∩ Ω = A.",
+        "Ω pasti terjadi, jadi syarat \"ketika Ω terjadi\" tidak memberi tahu apa-apa. Karena itu Pc A Ω hanyalah P A. inter_univ dari dunia kejadian menyusutkan A ∩ Ω menjadi A.",
         "Taruh mul_rule di have dan isi A dan Ω; kamu mendapat h: Pc A Ω * P Ω = P (A ∩ Ω). Dengan P_univ dan mul_one ruas kiri menjadi Pc A Ω, dan dengan inter_univ ruas kanan menjadi P A.",
         "have h := mul_rule A Ω, rw [P_univ] at h, rw [mul_one] at h, rw [inter_univ] at h, exact h"
       ]
@@ -6431,7 +6434,7 @@
       "name": "Latihan: Dirinya sendiri sebagai syarat",
       "teaches": "Peluang A ketika A terjadi",
       "hints": [
-        "Jika diketahui A sudah terjadi, A jelas terjadi. Tanpa pembagian, \"Pc A A = 1\" tidak bisa ditulis, jadi ditulis dalam bentuk dikali P A. Aturan baru inter_self adalah A ∩ A = A.",
+        "Jika diketahui A sudah terjadi, A jelas terjadi. Tanpa pembagian, \"Pc A A = 1\" tidak bisa ditulis, jadi ditulis dalam bentuk dikali P A. inter_self yang kamu buat di dunia kejadian menyusutkan A ∩ A menjadi A.",
         "Dengan mul_rule kamu mendapat P (A ∩ A); sederhanakan dengan inter_self.",
         "rw [mul_rule], rw [inter_self], rfl"
       ]
@@ -6740,6 +6743,231 @@
         "Jika nilainya digandakan, sebarannya (variansi) menjadi empat kali. Secara umum, dikali c membuat variansi dikali c * c. Membuka kedua ruas dengan definisi kelihatannya panjang, tetapi kartu mul_mul_self dari dunia gelanggang (a * b * (a * b) = a * a * (b * b)) merapikan urutan perkalian sekaligus. Untuk mengeluarkan konstanta c dari E, c harus ditulis ulang sebagai E c.",
         "Pakai var_def dua kali untuk membuka kedua ruas. Dengan mul_mul_self ubah c * X * (c * X) menjadi c * c * (X * X), lalu geser dengan mul_assoc menjadi c * (c * (X * X)). Pakai hc terbalik untuk mengubah semua c menjadi E c; sekarang E_E_mul bisa dipakai tiga kali dan ruas kiri menjadi E c * (E c * E (X * X)) - E c * E X * (E c * E X). Buka ruas kanan dengan mul_sub; di kiri, cocokkan bagian depan dengan mul_assoc terbalik dan bagian belakang dengan mul_mul_self.",
         "rw [var_def], rw [var_def], rw [mul_mul_self], rw [mul_assoc], rw [← hc], rw [E_E_mul], rw [E_E_mul], rw [E_E_mul], rw [mul_sub], rw [← mul_assoc], rw [mul_mul_self], rfl"
+      ]
+    },
+    "event.1": {
+      "name": "Beririsan dengan kejadian pasti",
+      "teaches": "Jenis baru, kejadian (A, B, C), dan ∩ (dan). Beririsan dengan kejadian pasti Ω tidak mengubah apa pun",
+      "hints": [
+        "Kamu tiba di pohon baru. Tokoh utamanya adalah kejadian. Kejadian ditulis A, B, C, misalnya \"dadu menunjukkan bilangan genap\". A ∩ B adalah \"A dan B\", yaitu kejadian bahwa keduanya terjadi. Ω adalah kejadian yang pasti terjadi. Kamu menerima dua kartu aturan. inter_comm adalah A ∩ B = B ∩ A, dan inter_univ adalah A ∩ Ω = A. Peluang muncul di dunia berikutnya. Biasakan dulu berhitung dengan kejadian.",
+        "Balik Ω ∩ A menjadi A ∩ Ω dengan inter_comm lalu hapus Ω dengan inter_univ.",
+        "rw [inter_comm], rw [inter_univ], rfl"
+      ]
+    },
+    "event.2": {
+      "name": "Latihan: Menggabung dengan kejadian mustahil",
+      "teaches": "∪ (atau) dan kejadian mustahil ∅. Menggabung dengan ∅ tidak mengubah apa pun",
+      "hints": [
+        "A ∪ B adalah \"A atau B\", yaitu kejadian bahwa paling sedikit satu dari keduanya terjadi. ∅ adalah kejadian yang tidak mungkin terjadi. Aturannya berpasangan dengan aturan di level sebelumnya. union_comm adalah A ∪ B = B ∪ A, dan union_empty adalah A ∪ ∅ = A.",
+        "Balik ∅ ∪ A menjadi A ∪ ∅ dengan union_comm lalu hapus ∅ dengan union_empty.",
+        "rw [union_comm], rw [union_empty], rfl"
+      ]
+    },
+    "event.3": {
+      "name": "Memecah kejadian menjadi dua",
+      "teaches": "Komplemen Aᶜ dan aturan membagikan. A adalah gabungan \"A dan B\" dengan \"A dan bukan B\"",
+      "hints": [
+        "Bᶜ adalah kejadian \"B tidak terjadi\" (komplemen). Salah satu dari B dan Bᶜ pasti terjadi (union_compl: B ∪ Bᶜ = Ω). Selain itu ∩ bisa dibagikan ke ∪ (inter_union: A ∩ (B ∪ C) = A ∩ B ∪ A ∩ C). Bentuknya sama dengan perkalian yang dibagikan ke penjumlahan di gelanggang. Pecah kejadian A menjadi dua potong menurut terjadi tidaknya B, lalu tunjukkan bahwa keduanya digabung kembali menjadi A.",
+        "Pakai inter_union terbalik dan ruas kiri terkumpul menjadi A ∩ (B ∪ Bᶜ). union_compl mengubah isi kurung menjadi Ω dan inter_univ menghapus Ω.",
+        "rw [← inter_union], rw [union_compl], rw [inter_univ], rfl"
+      ]
+    },
+    "event.4": {
+      "name": "Beririsan dengan dirinya sendiri",
+      "teaches": "A ∩ A = A bukan aturan, melainkan teorema. Isi kejadian yang sama dua kali ke kartu yang sudah kamu buat",
+      "hints": [
+        "\"A dan A\" tentu saja A, tetapi tidak ada di kartu aturan. Ini harus diturunkan. Aturan baru inter_compl adalah A ∩ Aᶜ = ∅: A dan Aᶜ tidak bisa terjadi bersamaan. Petunjuknya adalah kartu dari level sebelumnya. split memecah A dengan B apa pun. Bagaimana kalau di tempat B kamu mengisi A sendiri?",
+        "Taruh split di have dan isi A, A untuk mengambil h: A ∩ A ∪ A ∩ Aᶜ = A. inter_compl mengubah potongan kedua menjadi ∅ dan union_empty menghapus ∅, sehingga h persis tujuannya.",
+        "have h := split A A, rw [inter_compl] at h, rw [union_empty] at h, exact h"
+      ]
+    },
+    "event.5": {
+      "name": "Beririsan dengan kejadian mustahil",
+      "teaches": "Beririsan dengan ∅ menghasilkan ∅. Aturan inter_assoc yang memindahkan kurung",
+      "hints": [
+        "Yang terjadi bersamaan dengan kejadian mustahil tidak mungkin terjadi. Ini juga teorema. Aturan baru inter_assoc adalah A ∩ B ∩ C = A ∩ (B ∩ C), artinya kurung boleh dipindahkan. Mulailah dengan menulis ∅ sebagai A ∩ Aᶜ.",
+        "Pakai inter_compl terbalik (isi A) dan kedua ∅ menjadi A ∩ Aᶜ, sehingga diperoleh A ∩ (A ∩ Aᶜ) = A ∩ Aᶜ. Pakai inter_assoc terbalik untuk memindahkan kurung ke depan, menjadi A ∩ A ∩ Aᶜ, lalu inter_self dari level sebelumnya menyusutkan A ∩ A menjadi A.",
+        "rw [← inter_compl A], rw [← inter_assoc], rw [inter_self], rfl"
+      ]
+    },
+    "event.6": {
+      "name": "Lawan dari kejadian pasti",
+      "teaches": "Komplemen Ω adalah ∅",
+      "hints": [
+        "Kejadian yang pasti terjadi tidak pernah gagal terjadi. Tulis ∅ sebagai Ω ∩ Ωᶜ dan kamu bisa memakai kartu yang dibuat di level 1.",
+        "Pakai inter_compl terbalik (isi Ω) untuk mengubah ∅ menjadi Ω ∩ Ωᶜ. univ_inter dari level 1 menyusutkan Ω ∩ Ωᶜ menjadi Ωᶜ.",
+        "rw [← inter_compl Ω], rw [univ_inter], rfl"
+      ]
+    },
+    "event.7": {
+      "name": "Sisanya tidak beririsan",
+      "teaches": "A dan \"bagian B di luar A\" tidak bisa terjadi bersamaan. Pindahkan urutan dan kurung agar A bertemu Aᶜ",
+      "hints": [
+        "B ∩ Aᶜ adalah \"B terjadi tetapi A tidak\". Ini tidak bisa terjadi bersamaan dengan A. Di dalam ekspresi, A dan Aᶜ terpisah. Tukar urutan dan pindahkan kurung agar keduanya berdampingan.",
+        "Balik bagian dalam menjadi Aᶜ ∩ B dengan inter_comm B Aᶜ, lalu pakai inter_assoc terbalik untuk mendapat A ∩ Aᶜ ∩ B. inter_compl mengubah A ∩ Aᶜ menjadi ∅ sehingga tersisa ∅ ∩ B. Balik dengan inter_comm dan tutup dengan inter_empty yang sudah kamu buat.",
+        "rw [inter_comm B Aᶜ], rw [← inter_assoc], rw [inter_compl], rw [inter_comm], rw [inter_empty], rfl"
+      ]
+    },
+    "event.8": {
+      "name": "Kedua potongan tidak beririsan",
+      "teaches": "\"A dan B\" dan \"A dan bukan B\" tidak bisa terjadi bersamaan",
+      "hints": [
+        "Di level 3 kamu memecah A menjadi dua potong. Kedua potong itu tidak beririsan: di satu potong B terjadi, di potong lain tidak. Dampingkan B dan Bᶜ dengan cara yang sama seperti di level sebelumnya. Ini agak panjang.",
+        "Balik potongan kedua menjadi Bᶜ ∩ A dengan inter_comm A Bᶜ, lalu pakai inter_assoc terbalik untuk membentangkannya menjadi A ∩ B ∩ Bᶜ ∩ A. Kumpulkan bagian tengah dengan inter_assoc A B Bᶜ menjadi A ∩ (B ∩ Bᶜ) ∩ A, lalu inter_compl dan inter_empty menjadikannya ∅ ∩ A. Balik dengan inter_comm dan tutup dengan inter_empty.",
+        "rw [inter_comm A Bᶜ], rw [← inter_assoc], rw [inter_assoc A B Bᶜ], rw [inter_compl], rw [inter_empty], rw [inter_comm], rw [inter_empty], rfl"
+      ]
+    },
+    "event.9": {
+      "name": "Menggabung dengan dirinya sendiri",
+      "teaches": "Aturan membagikan di sisi ∪, union_distrib. Lakukan pada ∪ apa yang kamu lakukan pada ∩",
+      "hints": [
+        "Aturan kejadian tetap benar jika ∩ ditukar dengan ∪ dan ∅ ditukar dengan Ω. Aturan baru union_distrib adalah pasangan inter_union: A ∪ B ∩ C = (A ∪ B) ∩ (A ∪ C). Ini aturan yang tidak ada di gelanggang. Di level 4 kamu menunjukkan A ∩ A = A, jadi kali ini A ∪ A = A. Ambil aturan baru dengan A, A, Aᶜ sebagai hipotesis lalu rapikan kedua ruasnya.",
+        "Taruh union_distrib di have dan isi A, A, Aᶜ untuk mengambil h: A ∪ A ∩ Aᶜ = (A ∪ A) ∩ (A ∪ Aᶜ). Ruas kiri menjadi A dengan inter_compl dan union_empty, dan ruas kanan menjadi A ∪ A dengan union_compl dan inter_univ. Pakai h: A = A ∪ A terbalik untuk menutup tujuan.",
+        "have h := union_distrib A A Aᶜ, rw [inter_compl] at h, rw [union_empty] at h, rw [union_compl] at h, rw [inter_univ] at h, rw [← h], rfl"
+      ]
+    },
+    "event.10": {
+      "name": "Menggabung dengan kejadian pasti",
+      "teaches": "Menggabung dengan Ω menghasilkan Ω. Aturan union_assoc yang memindahkan kurung",
+      "hints": [
+        "Digabung dengan kejadian yang pasti terjadi, hasilnya pasti terjadi. Ini pasangan level 5. Aturan baru union_assoc adalah A ∪ B ∪ C = A ∪ (B ∪ C). Mulailah dengan menulis Ω sebagai A ∪ Aᶜ.",
+        "Pakai union_compl terbalik (isi A) dan kedua Ω menjadi A ∪ Aᶜ, sehingga diperoleh A ∪ (A ∪ Aᶜ) = A ∪ Aᶜ. Pakai union_assoc terbalik untuk memindahkan kurung ke depan lalu susutkan A ∪ A menjadi A dengan union_self.",
+        "rw [← union_compl A], rw [← union_assoc], rw [union_self], rfl"
+      ]
+    },
+    "event.11": {
+      "name": "Memecah gabungan",
+      "teaches": "A ∪ B adalah A bersama \"bagian B di luar A\"",
+      "hints": [
+        "Walaupun A dan B mungkin beririsan, A ∪ B bisa dipecah lagi menjadi dua potong yang tidak beririsan: seluruh A, dan bagian B di luar A (B ∩ Aᶜ). Bahwa kedua potong itu tidak beririsan sudah ditunjukkan di level 7. Kali ini tunjukkan bahwa keduanya digabung menjadi A ∪ B. Aturan union_distrib dari level 9 adalah kuncinya.",
+        "Bentangkan ruas kiri menjadi (A ∪ B) ∩ (A ∪ Aᶜ) dengan union_distrib. union_compl mengubah kurung kedua menjadi Ω dan inter_univ menghapus Ω.",
+        "rw [union_distrib], rw [union_compl], rw [inter_univ], rfl"
+      ]
+    },
+    "event.12": {
+      "name": "Membagikan dari belakang",
+      "teaches": "Membuat aturan membagikan bisa dipakai juga saat ∩ ada di belakang",
+      "hints": [
+        "inter_union membagikan saat ∩ ada di depan. Buat kartu untuk saat ∩ ada di belakang. Tempatnya sama dengan add_mul di gelanggang. Kartu ini dipakai di bos.",
+        "Balik ruas kiri menjadi C ∩ (A ∪ B) dengan inter_comm (A ∪ B) C lalu bagikan dengan inter_union. Balik C ∩ A dan C ∩ B satu per satu dengan inter_comm dan hasilnya sama dengan ruas kanan.",
+        "rw [inter_comm (A ∪ B) C], rw [inter_union], rw [inter_comm C A], rw [inter_comm C B], rfl"
+      ]
+    },
+    "event.13": {
+      "name": "Bos: Komplemen hanya satu",
+      "teaches": "Satu-satunya kejadian yang tidak beririsan dengan A dan yang bersama A menjadi semuanya adalah Aᶜ",
+      "hints": [
+        "Aᶜ ditentukan oleh dua hal. Ia tidak bisa terjadi bersamaan dengan A (A ∩ Aᶜ = ∅), dan salah satunya pasti terjadi (A ∪ Aᶜ = Ω). Sebaliknya, kejadian B yang memenuhi kedua hal itu pastilah Aᶜ. Mulailah dengan mengiriskan B dengan Ω. Tulis Ω sebagai A ∪ Aᶜ untuk memecah B menjadi dua potong, hapus satu potong dengan hipotesis, lalu kumpulkan lagi dalam bentuk lain.",
+        "Pakai inter_univ terbalik (isi B) untuk menjadikan B sebagai B ∩ Ω, dan union_compl terbalik (isi A) untuk mengubah Ω menjadi A ∪ Aᶜ. Bagikan dengan inter_union sehingga menjadi B ∩ A ∪ B ∩ Aᶜ. Balik dengan inter_comm B A lalu ubah A ∩ B menjadi ∅ dengan h1. Tulis ∅ itu sebagai A ∩ Aᶜ dengan inter_compl terbalik (isi A), sehingga menjadi A ∩ Aᶜ ∪ B ∩ Aᶜ. Pakai union_inter dari level sebelumnya secara terbalik untuk mengumpulkannya menjadi (A ∪ B) ∩ Aᶜ, lalu tutup dengan h2 dan univ_inter.",
+        "rw [← inter_univ B], rw [← union_compl A], rw [inter_union], rw [inter_comm B A], rw [h1], rw [← inter_compl A], rw [← union_inter], rw [h2], rw [univ_inter], rfl"
+      ]
+    },
+    "event.c1": {
+      "name": "Tantangan: Komplemen dari komplemen",
+      "teaches": "Komplemen dari komplemen adalah kejadian semula",
+      "hints": [
+        "\"Tidak benar bahwa A tidak terjadi\" adalah A. Kartu compl_unique dari bos bisa dipakai saat tujuan berbentuk (sesuatu) = (suatu kejadian)ᶜ. Setelah itu tersisa dua hal untuk ditunjukkan: Aᶜ dan A tidak beririsan, dan keduanya digabung menjadi Ω.",
+        "Taruh compl_unique di apply dan tujuannya menjadi dua. Yang pertama, Aᶜ ∩ A = ∅: balik dengan inter_comm lalu inter_compl menutupnya. Yang kedua, Aᶜ ∪ A = Ω: balik dengan union_comm lalu union_compl menutupnya.",
+        "apply compl_unique, rw [inter_comm], rw [inter_compl], rfl, rw [union_comm], rw [union_compl], rfl"
+      ]
+    },
+    "event.c2": {
+      "name": "Tantangan: Menelan",
+      "teaches": "Menggabungkan \"A dan B\" ke A tetap menghasilkan A (hukum penyerapan)",
+      "hints": [
+        "\"A dan B\" sudah ada di dalam A, jadi menggabungkannya ke A tidak mengubah apa pun. Untuk menunjukkannya dengan ekspresi, tulis A yang pertama sebagai A ∩ Ω agar kedua suku berbentuk sama.",
+        "Pakai inter_univ terbalik hanya pada A yang pertama (nth_rw 1) sehingga menjadi A ∩ Ω ∪ A ∩ B. Pakai inter_union terbalik untuk mengumpulkannya menjadi A ∩ (Ω ∪ B). Balik menjadi B ∪ Ω dengan union_comm, union_univ mengubahnya menjadi Ω, dan inter_univ menutup.",
+        "nth_rw 1 [← inter_univ A], rw [← inter_union], rw [union_comm], rw [union_univ], rw [inter_univ], rfl"
+      ]
+    },
+    "event.c3": {
+      "name": "Tantangan: Hukum De Morgan",
+      "teaches": "\"Bukan (A dan B)\" sama dengan \"bukan A, atau bukan B\"",
+      "hints": [
+        "Hukum De Morgan, yang kamu temui di pohon logika, ditunjukkan untuk kejadian. Ini level terpanjang di dunia ini. Pakai kartu bos compl_unique dan ada dua hal untuk ditunjukkan. Yang satu, A ∩ B dan Aᶜ ∪ Bᶜ tidak beririsan. Yang lain, keduanya digabung menjadi Ω. Untuk masing-masing, bentangkan dengan aturan membagikan lalu pertemukan A dengan Aᶜ dan B dengan Bᶜ. Kalau terasa panjang, kamu boleh membuat kedua potong itu dulu sebagai teorema di rumah kaca.",
+        "Taruh compl_unique di apply. Bentangkan tujuan pertama menjadi A ∩ B ∩ Aᶜ ∪ A ∩ B ∩ Bᶜ dengan inter_union, lalu hapus potongan kedua dengan inter_assoc A B Bᶜ, inter_compl, inter_empty, union_empty. A ∩ B ∩ Aᶜ yang tersisa dibalik dengan inter_comm A B lalu ditutup dengan inter_assoc, inter_compl, inter_empty. Balik tujuan kedua dengan union_comm (A ∩ B) (Aᶜ ∪ Bᶜ) lalu bentangkan menjadi (Aᶜ ∪ Bᶜ ∪ A) ∩ (Aᶜ ∪ Bᶜ ∪ B) dengan union_distrib. Kurung kedua menjadi Ω dengan union_assoc Aᶜ Bᶜ B, union_comm Bᶜ B, union_compl, union_univ, lalu inter_univ menghapusnya. Kurung pertama menjadi Ω dengan union_comm Aᶜ Bᶜ, union_assoc, union_comm Aᶜ A, union_compl, union_univ.",
+        "apply compl_unique, rw [inter_union], rw [inter_assoc A B Bᶜ], rw [inter_compl], rw [inter_empty], rw [union_empty], rw [inter_comm A B], rw [inter_assoc], rw [inter_compl], rw [inter_empty], rfl, rw [union_comm (A ∩ B) (Aᶜ ∪ Bᶜ)], rw [union_distrib], rw [union_assoc Aᶜ Bᶜ B], rw [union_comm Bᶜ B], rw [union_compl], rw [union_univ], rw [inter_univ], rw [union_comm Aᶜ Bᶜ], rw [union_assoc], rw [union_comm Aᶜ A], rw [union_compl], rw [union_univ], rfl"
+      ]
+    },
+    "factor.zero": {
+      "name": "0 tidak paling sedikit 2",
+      "teaches": "2 ≤ 0 adalah kontradiksi. Kartu kecil yang dipakai beberapa kali di level berikutnya",
+      "hints": [
+        "0 bukan bilangan yang paling sedikit 2. Ini jelas, tetapi sebagai kartu ia membuatmu bisa menutup \"cabang dengan n = 0\" dalam satu langkah nanti.",
+        "le_zero mengubah h menjadi 2 = 0. Tulis 2 sebagai succ 1 dan succ_ne_zero memberi False.",
+        "apply le_zero at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, contradiction"
+      ]
+    },
+    "factor.nodiv": {
+      "name": "Tanpa pembagi lebih kecil berarti prima",
+      "teaches": "Cara lain menunjukkan suatu bilangan prima: paling sedikit 2 dan tidak punya pembagi yang lebih kecil darinya. Periksa pembagi d menurut besarnya",
+      "hints": [
+        "Definisi bilangan prima adalah \"pembaginya hanya 1 dan dirinya sendiri\". Kali ini kamu berangkat dari hipotesis berbentuk lain. hno berkata \"tidak ada d yang membagi n, paling sedikit 2, dan lebih kecil dari n\" (d < n ditulis succ d ≤ n). Pisahkan dengan constructor, ambil pembagi d, lalu mulai dengan memisahkan apakah d paling banyak 1 atau paling sedikit 2.",
+        "Ambil d dan h2 : d ∣ n dengan constructor, exact h, intro, intro. Pisahkan dengan have h3 := le_or_lt d 1. Jika d ≤ 1, tulis 1 sebagai succ 0 lalu pisahkan d ≤ 0 dari d = succ 0 dengan le_succ_split. d ≤ 0 menjadi d = 0 dengan le_zero, maka n = 0, sehingga h adalah 2 ≤ 0 dan not_two_le_zero dari level sebelumnya menutupnya. Jika 2 ≤ d, dapatkan d ≤ n dengan le_of_dvd lalu pisahkan d = n dari succ d ≤ n dengan eq_or_succ_le. Di cabang terakhir masukkan h2, h3, h4 ke hno dan keluar False.",
+        "constructor, exact h, intro, intro, have h3 := le_or_lt d 1, cases h3, rw [one_eq_succ_zero] at h3, apply le_succ_split at h3, cases h3, apply le_zero at h3, rw [h3] at h2, apply eq_zero_of_zero_dvd at h2, rw [h2] at h, apply not_two_le_zero at h, contradiction, rw [← one_eq_succ_zero] at h3, left, exact h3, rw [← two_eq_succ_one] at h3, have h4 := le_of_dvd h2, cases h4, apply eq_or_succ_le at h4, cases h4, right, exact h4, have h5 := hno h2 h3 h4, contradiction, rw [h4] at h, apply not_two_le_zero at h, contradiction"
+      ]
+    },
+    "factor.pc": {
+      "name": "Prima, atau punya pembagi yang lebih kecil",
+      "teaches": "Kartu aturan divisor_or_none: pembagi yang lebih kecil itu ada atau tidak ada. Sisi yang tidak ada menjadi prima berkat level sebelumnya",
+      "hints": [
+        "Kamu menerima kartu aturan divisor_or_none. Untuk bilangan n apa pun, pembagi yang paling sedikit 2 dan lebih kecil dari n itu ada, atau tidak ada sama sekali. \"Ada atau tidak ada\" adalah aturan logika yang tidak perlu dibuktikan (hukum tiada jalan tengah). Dengan kartu ini, pisahkan bilangan yang paling sedikit 2 menjadi prima dan bukan prima.",
+        "Ambil dengan have h2 := divisor_or_none n lalu pisahkan dengan cases. Di cabang yang ada pembaginya, pilih right dan h2 sudah persis tujuannya. Di cabang yang tidak ada, pilih left lalu masukkan h dan h2 ke prime_of_no_divisor dari level sebelumnya.",
+        "have h2 := divisor_or_none n, cases h2, right, exact h2, left, have h3 := prime_of_no_divisor h h2, exact h3"
+      ]
+    },
+    "vec.negl": {
+      "name": "Vektor lawan di depan",
+      "teaches": "Vektor lawan juga menghasilkan vektor nol saat dijumlahkan di depan",
+      "hints": [
+        "Di sini kamu membuat beberapa alat. Ini versi vektor dari alat yang kamu buat di dunia gelanggang \"Plus dan Minus\". Aturan vadd_neg adalah v + -v = 0, dengan vektor lawan dijumlahkan di belakang. Buat juga kartu untuk bentuk dengan vektor lawan di depan.",
+        "Balik -v + v menjadi v + -v dengan vadd_comm lalu vadd_neg mengubahnya menjadi 0.",
+        "rw [vadd_comm], rw [vadd_neg], rfl"
+      ]
+    },
+    "vec.undo": {
+      "name": "Menjumlahkan lalu membatalkan",
+      "teaches": "Menjumlahkan -u di depan sesuatu yang sudah ditambah u mengembalikannya seperti semula",
+      "hints": [
+        "Tambahkan u ke v, lalu tambahkan -u di depannya, dan kamu kembali ke v. Kartu ini dipakai untuk menghapus vektor yang sama dari kedua ruas di level berikutnya.",
+        "Pakai vadd_assoc terbalik untuk memindahkan kurung ke depan, menjadi -u + u + v. vneg_vadd yang baru kamu buat mengubah -u + u menjadi 0, dan zero_vadd dari level 1 menyusutkan 0 + v menjadi v.",
+        "rw [← vadd_assoc], rw [vneg_vadd], rw [zero_vadd], rfl"
+      ]
+    },
+    "vec.cancel": {
+      "name": "Menghapus di depan",
+      "teaches": "Vektor yang sama di depan kedua ruas bisa dihapus. Rapikan hipotesis yang diambil dengan have",
+      "hints": [
+        "Jika vektor u yang sama dijumlahkan di depan kedua ruas, ia bisa dihapus. Caranya sama seperti saat kamu membuat penghapus di dunia gelanggang \"Plus dan Minus\". Ambil kartu yang baru kamu buat sebagai hipotesis dengan have, lalu kamu bisa memakai h pada u + v di dalamnya.",
+        "Taruh vneg_vadd_cancel_left di have dan isi u dan v untuk mengambil h2: -u + (u + v) = v. Ubah u + v di dalam h2 menjadi u + w dengan h, lalu susutkan ruas kiri h2 dengan kartu yang sama, sehingga h2 adalah w = v. Pakai hipotesis itu untuk mengubah w pada tujuan menjadi v.",
+        "have h2 := vneg_vadd_cancel_left u v, rw [h] at h2, rw [vneg_vadd_cancel_left] at h2, rw [h2], rfl"
+      ]
+    },
+    "vec.self": {
+      "name": "Jika menjumlahkan tidak mengubah apa pun",
+      "teaches": "Satu-satunya vektor yang tetap sama saat dijumlahkan dengan dirinya sendiri adalah vektor nol. Kunci level berikutnya",
+      "hints": [
+        "Kamu mencari vektor yang tetap sama saat dijumlahkan dengan dirinya sendiri. Tulis v di kanan hipotesis sebagai v + 0 dan kedua ruas diawali v, jadi kamu bisa memakai penghapus yang baru dibuat.",
+        "Pakai vadd_zero terbalik untuk mengubah hanya v yang ketiga pada hipotesis menjadi v + 0. Saat hipotesis menjadi v + v = v + 0, pakai vadd_left_cancel dan keluar v = 0.",
+        "nth_rw 3 [← vadd_zero v] at h, apply vadd_left_cancel at h, exact h"
+      ]
+    },
+    "vec.opp": {
+      "name": "Jumlahnya nol berarti lawan",
+      "teaches": "Satu-satunya vektor yang menghasilkan vektor nol saat dijumlahkan dengan u adalah -u. Alat untuk tujuan berbentuk (sesuatu) = -u",
+      "hints": [
+        "Buat satu alat lagi. Jika v dijumlahkan dengan u menghasilkan vektor nol, v adalah vektor lawan dari u. Tulis 0 pada hipotesis sebagai u + -u dan kedua ruas diawali u.",
+        "Pakai vadd_neg terbalik (isi u) untuk mengubah 0 pada hipotesis menjadi u + -u, sehingga h: u + v = u + -u. Pakai vadd_left_cancel pada h dan ia menjadi v = -u.",
+        "rw [← vadd_neg u] at h, apply vadd_left_cancel at h, exact h"
+      ]
+    },
+    "vec.same": {
+      "name": "Selisihnya nol berarti sama",
+      "teaches": "Jika selisihnya vektor nol, kedua vektor itu sama",
+      "hints": [
+        "Jika u dikurangi v adalah vektor nol, u dan v adalah vektor yang sama. Membuka pengurangan memberi u + -v = 0. Vektor lain yang menghasilkan vektor nol saat dijumlahkan dengan -v adalah v. Dampingkan keduanya lalu hapus -v.",
+        "Buka hipotesis dengan vsub_def lalu balik dengan vadd_comm, sehingga h: -v + u = 0. Pakai vneg_vadd terbalik (isi v) untuk mengubah 0 menjadi -v + v, sehingga h: -v + u = -v + v, lalu vadd_left_cancel menghapus -v di depan.",
+        "rw [vsub_def] at h, rw [vadd_comm] at h, rw [← vneg_vadd v] at h, apply vadd_left_cancel at h, exact h"
       ]
     }
   },
@@ -7493,7 +7721,7 @@
       "about": "Bilangan d yang paling sedikit 1 dan paling banyak n membagi faktorial dari n, karena faktorial adalah hasil kali semua bilangan dari 1 sampai n. Kartu ini menerima asumsi 1 ≤ d dan d ≤ n, jadi pakailah dengan have."
     },
     "MyNat.prime_or_composite": {
-      "about": "Bilangan yang paling sedikit 2 adalah bilangan prima, atau punya pembagi yang paling sedikit 2 dan lebih kecil darinya (d lebih kecil dari n ditulis succ d ≤ n). Ini terlihat kalau pembaginya diperiksa satu per satu, jadi kamu menerimanya tanpa bukti. Masukkan asumsi 2 ≤ n dan keluar asumsi \"atau\". Pisahkan dengan cases."
+      "about": "Bilangan yang paling sedikit 2 adalah bilangan prima, atau punya pembagi yang paling sedikit 2 dan lebih kecil darinya (d lebih kecil dari n ditulis succ d ≤ n). Masukkan hipotesis 2 ≤ n dan keluar hipotesis \"atau\". Pisahkan dengan cases."
     },
     "MyNat.prime_factor_self": {
       "about": "Faktor prima dari bilangan prima p adalah p sendiri. Masukkan asumsi Prime p dan keluar \"p punya faktor prima\"."
@@ -7535,7 +7763,7 @@
       "about": "(1 + 1) kali suatu vektor adalah vektor itu dijumlahkan dengan dirinya sendiri."
     },
     "Rng.eq_zero_of_vadd_self": {
-      "about": "Satu-satunya vektor yang tetap sama saat dijumlahkan dengan dirinya sendiri adalah vektor nol. Saat tujuannya \"… = 0\", apply menukarnya menjadi \"apakah ia tetap sama saat dijumlahkan dengan dirinya sendiri?\". Buktinya sama dengan eq_zero_of_add_self pada gelanggang, jadi kartu ini diterima tanpa bukti."
+      "about": "Satu-satunya vektor yang tetap sama saat dijumlahkan dengan dirinya sendiri adalah vektor nol. Saat tujuannya \"… = 0\", apply menukarnya menjadi \"apakah ia tetap sama saat dijumlahkan dengan dirinya sendiri?\"."
     },
     "Rng.zero_smul": {
       "about": "Bilangan 0 kali suatu vektor adalah vektor nol. 0 di kiri adalah bilangan dan 0 di kanan adalah vektor nol."
@@ -7547,7 +7775,7 @@
       "about": "Vektor nol tetap vektor nol, seberapa pun diregangkan."
     },
     "Rng.eq_vneg_of_vadd_eq_zero": {
-      "about": "Vektor yang menghasilkan vektor nol saat dijumlahkan dengan u adalah -u. Saat tujuannya \"… = -u\", apply menukarnya menjadi \"apakah jumlahnya vektor nol?\". Buktinya sama dengan eq_neg_of_add_eq_zero pada gelanggang, jadi kartu ini diterima tanpa bukti."
+      "about": "Vektor yang menghasilkan vektor nol saat dijumlahkan dengan u adalah -u. Saat tujuannya \"… = -u\", apply menukarnya menjadi \"apakah jumlahnya vektor nol?\"."
     },
     "Rng.neg_smul": {
       "about": "-a kali suatu vektor adalah lawan dari a kali vektor itu."
@@ -7571,7 +7799,7 @@
       "about": "(a - b) kali suatu vektor adalah a kali dikurangi b kali."
     },
     "Rng.eq_of_vsub_eq_zero": {
-      "about": "Jika selisihnya vektor nol, kedua vektor itu sama. Masukkan asumsi u - v = 0 dan keluar u = v. Buktinya sama dengan eq_of_sub_eq_zero pada gelanggang, jadi kartu ini diterima tanpa bukti."
+      "about": "Jika selisihnya vektor nol, kedua vektor itu sama. Masukkan hipotesis u - v = 0 dan keluar u = v."
     },
     "Rng.f_add": {
       "about": "Aturan 1 pemetaan linear: f mengirim jumlah ke jumlah."
@@ -7676,7 +7904,7 @@
       "about": "Peluang tidak terjadi adalah 1 dikurangi peluang terjadi."
     },
     "Rng.compl_univ": {
-      "about": "Aturan kejadian: komplemen kejadian pasti adalah kejadian mustahil."
+      "about": "Komplemen kejadian pasti adalah kejadian mustahil."
     },
     "Rng.P_empty": {
       "about": "Peluang kejadian mustahil adalah 0."
@@ -7685,10 +7913,10 @@
       "about": "Mengurangi 0 tidak mengubah apa pun."
     },
     "Rng.split": {
-      "about": "Aturan kejadian: A adalah gabungan \"A dan B\" dengan \"A dan bukan B\"."
+      "about": "A adalah gabungan \"A dan B\" dengan \"A dan bukan B\"."
     },
     "Rng.split_disj": {
-      "about": "Aturan kejadian: \"A dan B\" dan \"A dan bukan B\" tidak terjadi bersamaan. Taruh di have, isi dua kejadian, dan pakai sebagai hipotesis."
+      "about": "\"A dan B\" dan \"A dan bukan B\" tidak terjadi bersamaan. Taruh di have, isi dua kejadian, dan pakai sebagai hipotesis."
     },
     "Rng.P_split": {
       "about": "Peluang A terbagi menjadi sisi ketika B terjadi dan sisi ketika B tidak terjadi. Jika dipakai terbalik, P A dipecah menjadi jumlah dua bagian."
@@ -7697,10 +7925,10 @@
       "about": "Peluang A terjadi dan B tidak adalah peluang A dikurangi peluang keduanya terjadi."
     },
     "Rng.union_rest": {
-      "about": "Aturan kejadian: A digabung dengan \"bagian B yang bukan A\" adalah A ∪ B."
+      "about": "A digabung dengan \"bagian B yang bukan A\" adalah A ∪ B."
     },
     "Rng.rest_disj": {
-      "about": "Aturan kejadian: A dan \"bagian B yang bukan A\" tidak terjadi bersamaan. Taruh di have, isi dua kejadian, dan pakai sebagai hipotesis."
+      "about": "A dan \"bagian B yang bukan A\" tidak terjadi bersamaan. Taruh di have, isi dua kejadian, dan pakai sebagai hipotesis."
     },
     "Rng.P_union_rest": {
       "about": "Memecah peluang gabungan menjadi dua bagian yang tidak beririsan: seluruh A dan bagian B yang bukan A."
@@ -7721,7 +7949,7 @@
       "about": "Dengan kejadian pasti sebagai syarat, hasilnya peluang biasa."
     },
     "Rng.inter_self": {
-      "about": "Aturan kejadian: \"A dan A\" adalah A."
+      "about": "\"A dan A\" adalah A."
     },
     "Rng.bayes": {
       "about": "Teorema Bayes: membalik syarat. Peluang A dengan syarat B dikali peluang B sama dengan peluang B dengan syarat A dikali peluang A."
@@ -7773,6 +8001,60 @@
     },
     "Rng.cov_center": {
       "about": "Kovariansi adalah nilai harapan dari hasil kali simpangan masing-masing terhadap rata-ratanya."
+    },
+    "MyNat.not_two_le_zero": {
+      "about": "0 bukan bilangan yang paling sedikit 2. Masukkan hipotesis 2 ≤ 0 dan keluar False."
+    },
+    "MyNat.prime_of_no_divisor": {
+      "about": "Bilangan yang paling sedikit 2 dan tidak punya satu pun pembagi yang paling sedikit 2 dan lebih kecil darinya adalah bilangan prima. Kartu ini menerima dua hipotesis, jadi dipakai dengan have. Jika hanya satu yang dimasukkan, keluar panah yang menunggu hipotesis satunya."
+    },
+    "MyNat.divisor_or_none": {
+      "about": "Aturan: pembagi n yang paling sedikit 2 dan lebih kecil dari n itu ada, atau tidak ada sama sekali (d lebih kecil dari n ditulis succ d ≤ n). \"Ada atau tidak ada\" adalah aturan logika. Ambil dengan have lalu pisahkan dengan cases."
+    },
+    "Rng.vneg_vadd": {
+      "about": "Vektor lawan yang dijumlahkan di depan juga menghasilkan vektor nol."
+    },
+    "Rng.vneg_vadd_cancel_left": {
+      "about": "Membatalkan dari depan vektor yang tadi dijumlahkan. -u dan u bertemu lalu hilang."
+    },
+    "Rng.vadd_left_cancel": {
+      "about": "Penghapus: jika kedua ruas persamaan diawali vektor yang sama, kamu bisa menghapusnya. Masukkan hipotesis u + v = u + w dan kamu mendapat v = w."
+    },
+    "Rng.univ_inter": {
+      "about": "Menghubungkan kejadian pasti di depan dengan \"dan\" tidak mengubah apa pun."
+    },
+    "Rng.union_comm": {
+      "about": "Aturan kejadian: \"A atau B\" dan \"B atau A\" adalah kejadian yang sama."
+    },
+    "Rng.union_empty": {
+      "about": "Aturan kejadian: menghubungkan dengan \"atau\" ke kejadian mustahil tidak mengubah apa pun."
+    },
+    "Rng.inter_union": {
+      "about": "Aturan kejadian: ∩ dibagikan ke ∪. Bentuknya seperti mul_add pada gelanggang."
+    },
+    "Rng.inter_assoc": {
+      "about": "Aturan kejadian: dengan ∩ pada tiga kejadian, memindahkan kurung memberi kejadian yang sama."
+    },
+    "Rng.inter_empty": {
+      "about": "Menghubungkan dengan \"dan\" ke kejadian mustahil menghasilkan kejadian mustahil."
+    },
+    "Rng.union_distrib": {
+      "about": "Aturan kejadian: ∪ dibagikan ke ∩. Ini pasangan inter_union, dan aturan yang tidak dimiliki gelanggang. Kamu juga bisa menaruhnya di have, mengisi tiga kejadian, dan mengambilnya sebagai hipotesis."
+    },
+    "Rng.union_self": {
+      "about": "\"A atau A\" adalah A."
+    },
+    "Rng.union_assoc": {
+      "about": "Aturan kejadian: dengan ∪ pada tiga kejadian, memindahkan kurung memberi kejadian yang sama."
+    },
+    "Rng.union_univ": {
+      "about": "Menghubungkan dengan \"atau\" ke kejadian pasti menghasilkan kejadian pasti."
+    },
+    "Rng.union_inter": {
+      "about": "Membagikan ∩ dari belakang. Ini inter_union yang dibalik."
+    },
+    "Rng.compl_unique": {
+      "about": "Komplemen hanya ada satu. Kejadian yang tidak bisa terjadi bersamaan dengan A dan yang digabung dengan A menghasilkan Ω adalah Aᶜ. Taruh di have, masukkan kedua hipotesis, dan keluar B = Aᶜ."
     }
   }
 }

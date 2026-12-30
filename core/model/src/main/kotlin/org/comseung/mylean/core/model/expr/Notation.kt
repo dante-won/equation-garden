@@ -36,17 +36,18 @@ data class Written(
  * [dots] 의 곱은 붙이지 않고 가운뎃점으로 적는다. 붙여 적은 곱에는 곱 전체를 누를 글자가 없어서,
  * 곱과 그 안의 수가 함께 고를 자리일 때 화면이 그 곱을 여기에 넣는다.
  * [explicit] 이면 생략된 괄호도 다 적는다([printBracketed] 와 같은 규칙이고, 올려 적은 것은 그 자체가 묶음이라 감싸지 않는다).
+ * [kinds] 이면 묶는 말 안의 종류 이름을 화면의 말로 적는다(`∀ (v : V),` 는 `∀ (v : 벡터),`). 화면에 그릴 때만 켠다.
  */
-fun Expr.write(pretty: Boolean, dots: Set<ExprPath> = emptySet(), explicit: Boolean = false): Written {
+fun Expr.write(pretty: Boolean, dots: Set<ExprPath> = emptySet(), explicit: Boolean = false, kinds: Boolean = false): Written {
     if (!pretty) {
         if (explicit) {
-            val full = printBracketed()
+            val full = printBracketed(kinds)
             return Written(full.text, emptyList(), added = full.added)
         }
-        val (text, spans) = printWithSpans()
+        val (text, spans) = printWithSpans(kinds)
         return Written(text, spans)
     }
-    return PrettyWriter(dots, explicit).run(this)
+    return PrettyWriter(dots, explicit, kinds).run(this)
 }
 
 /** `∀ (a b : MyNat),`: 글자가 모두 자연수인 묶는 말. */
@@ -55,7 +56,7 @@ private val NAT_BINDER = Regex("""([∀∃]) \(([^:()]+) : MyNat\),""")
 /** 곱에서 이웃한 것과 맞닿는 끝의 모양. [INNER_NUMBER] 는 곱의 맨 앞이 아닌 숫자, [OTHER] 는 `succ a` 처럼 빈칸이 든 것. */
 private enum class Edge { LETTER, GROUP, NUMBER, INNER_NUMBER, RAISED, OTHER }
 
-private class PrettyWriter(private val dots: Set<ExprPath>, private val explicit: Boolean) {
+private class PrettyWriter(private val dots: Set<ExprPath>, private val explicit: Boolean, private val kinds: Boolean = false) {
     private val out = StringBuilder()
     private val levels = ArrayList<Int>()
     private val spans = ArrayList<ExprSpan>()
@@ -169,7 +170,7 @@ private class PrettyWriter(private val dots: Set<ExprPath>, private val explicit
                 }
                 e.isBinder() -> {
                     // 자연수를 묶는 말은 종류를 떼고 적는다: `∀ (a b : MyNat),` 는 `∀ a b,`. 다른 종류(`G`)는 그대로 둔다.
-                    emit((NAT_BINDER.matchEntire(e.op)?.let { "${it.groupValues[1]} ${it.groupValues[2]}," } ?: e.op) + " ")
+                    emit((NAT_BINDER.matchEntire(e.op)?.let { "${it.groupValues[1]} ${it.groupValues[2]}," } ?: if (kinds) Kinds.shown(e.op) else e.op) + " ")
                     write(e.args[0], path + 0, BINDER_PRECEDENCE, inside = false)
                 }
                 own == APP -> {

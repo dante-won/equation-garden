@@ -1,6 +1,6 @@
 # 선형대수 나무
 
-2026-12-30 에 만들었다. 정원의 다섯째 나무이고 월드가 둘이다: "벡터"(`vec`, 21판), "선형사상"(`linmap`, 23판).
+2026-12-30 에 만들었다. 정원의 다섯째 나무이고 월드가 둘이다: "벡터"(`vec`, 27판), "선형사상"(`linmap`, 23판).
 Mathlib 는 쓰지 않는다. 벡터 공간을 직접 정의했고, 엔진에는 새 택틱을 더하지 않았다.
 
 ## 1. 대수 나무와의 관계
@@ -38,20 +38,26 @@ structure Garden.VecData where   -- 환 R 위의 가군과 그 위의 선형사�
 
 앱에서는 `V` 를 수의 종류로 친다(`NUMBER_TYPES`). 목표 판의 "대상" 줄에는 "벡터"로 적힌다. `f`, `g` 는 함수 글자다(`ExprText`, `Drawer`).
 
-## 3. 받는 카드 셋
+## 3. 판에서 얻는 여섯 장
 
 ```lean
+theorem vneg_vadd (v : V) : -v + v = 0
+theorem vneg_vadd_cancel_left (u v : V) : -u + (u + v) = v
+theorem vadd_left_cancel (u v w : V) (h : u + v = u + w) : v = w
 theorem eq_zero_of_vadd_self (v : V) (h : v + v = v) : v = 0
 theorem eq_vneg_of_vadd_eq_zero (u v : V) (h : u + v = 0) : v = -u
 theorem eq_of_vsub_eq_zero (u v : V) (h : u - v = 0) : u = v
 ```
 
-셋 다 환의 월드에서 이미 증명해 본 것(`eq_zero_of_add_self` 들)과 증명이 글자 하나 다르지 않다. 같은 증명을 한 번 더 시키지 않고 카드로 건넨다.
+처음에는 아래 셋을 증명 없이 건넸다. 환의 월드에서 이미 증명해 본 것(`eq_zero_of_add_self` 들)과 증명이 같다는 까닭이었다.
+규칙 카드는 공리와 정의만 주고 정리는 판에서 얻게 한다는 기준(2026-12-30)에 맞춰 여섯 장 모두 판의 보상으로 바꿨다(`vec.negl`, `vec.undo`, `vec.cancel`, `vec.self`, `vec.opp`, `vec.same`). 저마다 쓰이는 판 바로 앞에 놓았다.
 "영벡터인가"를 "자기를 더해도 그대로인가"로, "반대 벡터인가"를 "더해서 영벡터인가"로 바꾸는 길이 이 나무의 주된 도구다.
 
 ## 4. 판 목록
 
-### 벡터 (`vec`, 17판과 도전 4판)
+### 벡터 (`vec`, 23판과 도전 4판)
+
+아래 표의 번호는 처음 만든 열일곱 판의 것이다. 위의 여섯 판은 번호 없이 이름으로 끼어 있다(판 id 는 바꾸지 않는다).
 
 | 판 | 내용 |
 | --- | --- |
@@ -82,7 +88,7 @@ theorem eq_of_vsub_eq_zero (u v : V) (h : u - v = 0) : u = v
 
 | 곳 | 한 것 |
 | --- | --- |
-| `Garden/World/Linear.lean` | 정의와 규칙, 판 44개 |
+| `Garden/World/Linear.lean` | 정의와 규칙, 판 50개 |
 | `Garden/Content.lean` | 월드 둘, 나무 `linear`(`hand := "algebra"`) |
 | `Garden/Server/Rules.lean` | 쓸 수 있는 상수에 벡터의 것을 더했다. 온실 문장이 속하는 이름공간을 고를 때 `V` 도 환으로 친다 |
 | `Garden/Catalog.lean` | 카드 설명 32장 |

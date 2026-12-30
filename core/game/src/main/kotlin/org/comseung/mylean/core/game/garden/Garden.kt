@@ -504,13 +504,14 @@ object TreeLayout {
     const val PROB: TreeId = "prob"
 
     /**
-     * 확률 나무. 사건과 확률이 맨 아래이고, 그 보스가 둘을 연다: 줄기 위의 조건부 확률과 옆 가지의 기댓값.
+     * 확률 나무. 사건이 맨 아래이고 그 위가 확률의 덧셈이다. 그 보스가 둘을 연다: 줄기 위의 조건부 확률과 옆 가지의 기댓값.
      * 첫 월드는 대수 나무의 "펴고 묶기" 보스가 연다.
      */
     val PROB_PLANNED: List<Slot> get() = listOf(
-        Slot("chance", GameText["world.chance"], 170f, 452f, emptyList()),
-        Slot("cond", GameText["world.cond"], 170f, 352f, listOf("chance")),
-        Slot("expect", GameText["world.expect"], 262f, 400f, listOf("chance")),
+        Slot("event", GameText["world.event"], 170f, 452f, emptyList()),
+        Slot("chance", GameText["world.chance"], 170f, 352f, listOf("event")),
+        Slot("cond", GameText["world.cond"], 170f, 238f, listOf("chance")),
+        Slot("expect", GameText["world.expect"], 262f, 300f, listOf("chance")),
     )
 
     val PLANNED: List<Slot> get() = listOf(

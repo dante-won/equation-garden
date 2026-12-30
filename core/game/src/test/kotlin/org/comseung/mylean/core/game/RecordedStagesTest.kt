@@ -148,7 +148,7 @@ class RecordedStagesTest {
                     }
                     // `(succ n)`, `(a - k)` 처럼 만든 수는 use 와 같이 칩을 차례로 누른다: succ, n 그리고 a, -, k.
                     val chips = state.value.chips!!
-                    for (token in arg.replace("(", " ").replace(")", " ").replace("⁻¹", " ⁻¹").split(' ').filter { it.isNotEmpty() }) {
+                    for (token in arg.replace("(", " ").replace(")", " ").replace("⁻¹", " ⁻¹").replace("ᶜ", " ᶜ").split(' ').filter { it.isNotEmpty() }) {
                         val op = chips.ops.firstOrNull { it.text == token }
                         if (op != null) {
                             useOp(op)

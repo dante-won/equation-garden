@@ -126,13 +126,16 @@
       "name": "Exponenciais e ondas"
     },
     "chance": {
-      "name": "Eventos e probabilidade"
+      "name": "Somar probabilidades"
     },
     "cond": {
       "name": "Probabilidade condicional"
     },
     "expect": {
       "name": "Valor esperado"
+    },
+    "event": {
+      "name": "Eventos"
     }
   },
   "stages": {
@@ -5402,10 +5405,10 @@
       ]
     },
     "factor.9": {
-      "name": "Primo, ou com um divisor menor",
-      "teaches": "Uma carta recebida, prime_or_composite: um número que é pelo menos 2 é primo, ou tem um divisor que é pelo menos 2 e menor que ele",
+      "name": "Prática: Se não é primo",
+      "teaches": "Tirar prime_or_composite e separar: um número que é pelo menos 2 e não é primo tem um divisor menor",
       "hints": [
-        "Você recebeu uma carta nova, prime_or_composite. Um número n que é pelo menos 2 é primo, ou tem um divisor d que é pelo menos 2 e menor que n (d < n se escreve succ d ≤ n). Dá para ver olhando os divisores um por um, mas as jogadas deste jogo não conseguem escrever \"olhar um por um\", então você a recebe sem provar.",
+        "Experimente o prime_or_composite que você fez na fase anterior. Um número n que é pelo menos 2 é primo, ou tem um divisor d que é pelo menos 2 e menor que n. Aqui há uma hipótese hn dizendo que n não é primo, então um ramo some.",
         "Tire-a com have h2 := prime_or_composite h e separe com cases. No ramo do primo, coloque-a em hn para obter False e feche com contradiction. O outro ramo é o objetivo como está.",
         "have h2 := prime_or_composite h, cases h2, apply hn at h2, contradiction, exact h2"
       ]
@@ -5513,7 +5516,7 @@
       "name": "0 vezes é o vetor nulo",
       "teaches": "0 vezes um vetor é o vetor nulo. Troque \"é o vetor nulo?\" por \"continua igual ao ser somado com ele mesmo?\"",
       "hints": [
-        "Multiplicar pelo número 0 dá o vetor nulo. O 0 à esquerda do sinal de igual é um número e o da direita é o vetor nulo. Isto é um teorema, não uma regra. A carta que você recebeu, eq_zero_of_vadd_self, diz \"se v + v = v então v = 0\". É a ideia que você usou no mundo do anel para mostrar a * 0 = 0, e a prova é a mesma, então você a recebe pronta.",
+        "Multiplicar pelo número 0 dá o vetor nulo. O 0 à esquerda do sinal de igual é um número e o da direita é o vetor nulo. Isto é um teorema, não uma regra. Aplique ao objetivo o eq_zero_of_vadd_self que você fez na fase anterior e \"0 * v é o vetor nulo?\" vira \"0 * v continua igual ao ser somado com ele mesmo?\". É a ideia que você usou no mundo do anel para mostrar a * 0 = 0.",
         "Coloque eq_zero_of_vadd_self em apply e o objetivo vira 0 * v + 0 * v = 0 * v. Use add_smul ao contrário para juntar em (0 + 0) * v, e a carta add_zero do anel reduz 0 + 0 a 0.",
         "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
       ]
@@ -5531,7 +5534,7 @@
       "name": "Multiplicar pelo número oposto",
       "teaches": "O número oposto dá o vetor oposto. Troque \"é o vetor oposto?\" por \"a soma é o vetor nulo?\"",
       "hints": [
-        "-a vezes um vetor é o oposto de a vezes o vetor. A carta que você recebeu, eq_vneg_of_vadd_eq_zero, diz \"se u + v = 0 então v = -u\". Para mostrar que algo é o vetor oposto, mostre que a soma é o vetor nulo.",
+        "-a vezes um vetor é o oposto de a vezes o vetor. O eq_vneg_of_vadd_eq_zero que você fez na fase anterior diz \"se u + v = 0 então v = -u\". Para mostrar que algo é o vetor oposto, mostre que a soma é o vetor nulo.",
         "Coloque eq_vneg_of_vadd_eq_zero em apply e o objetivo vira a * v + -a * v = 0. Use add_smul ao contrário para juntar em (a + -a) * v, forme 0 * v com add_neg e use o zero_smul que você fez antes.",
         "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
       ]
@@ -5601,9 +5604,9 @@
     },
     "vec.15": {
       "name": "Se a diferença estica até zero",
-      "teaches": "Uma carta recebida, eq_of_vsub_eq_zero: se a diferença é o vetor nulo, os dois vetores são iguais",
+      "teaches": "Aplicar a uma hipótese a carta da fase anterior, eq_of_vsub_eq_zero",
       "hints": [
-        "A carta que você recebeu, eq_of_vsub_eq_zero, diz \"se u - v = 0 então u = v\". A prova é a mesma do anel, então você a recebe pronta. Mostre que, se (a - b) vezes v é o vetor nulo, então a vezes v e b vezes v são iguais.",
+        "O eq_of_vsub_eq_zero que você fez na fase anterior diz \"se u - v = 0 então u = v\". Mostre que, se (a - b) vezes v é o vetor nulo, então a vezes v e b vezes v são iguais.",
         "Use sub_smul na hipótese h e ela vira a * v - b * v = 0. Aplique eq_of_vsub_eq_zero a h e ela vira a * v = b * v.",
         "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
       ]
@@ -6249,9 +6252,9 @@
     },
     "chance.1": {
       "name": "Dois eventos que não se sobrepõem",
-      "teaches": "Eventos e a probabilidade P. Carta de regra P_add: se dois eventos não se sobrepõem, as probabilidades se somam",
+      "teaches": "A probabilidade P. Carta de regra P_add: se dois eventos não se sobrepõem, as probabilidades se somam",
       "hints": [
-        "Você chegou a uma árvore nova. A e B são eventos, como «o dado dá um número par». A ∪ B é «A ou B», A ∩ B é «A e B», e ∅ é o evento que não pode ocorrer. P A é a probabilidade de A ocorrer, e é um número do anel. Por isso as cartas de soma e produto são as mesmas do anel. A primeira regra é P_add: se dois eventos não podem ocorrer ao mesmo tempo (A ∩ B = ∅), a probabilidade de «A ou B» é a soma das duas probabilidades.",
+        "Agora os eventos ganham uma probabilidade. P A é a probabilidade de A ocorrer, e é um número do anel. Por isso as cartas de soma e produto são as mesmas do anel. A primeira regra é P_add: se dois eventos não podem ocorrer ao mesmo tempo (A ∩ B = ∅), a probabilidade de «A ou B» é a soma das duas probabilidades.",
         "O lado direito do objetivo é P B + P A, na ordem contrária. Troque para P A + P B com add_comm e ponha P_add no apply; o objetivo que sobra é A ∩ B = ∅, exatamente a hipótese h.",
         "rw [add_comm], apply P_add, exact h"
       ]
@@ -6267,9 +6270,9 @@
     },
     "chance.3": {
       "name": "Ocorre ou não ocorre",
-      "teaches": "O evento contrário Aᶜ e o evento certo Ω. A probabilidade de A mais a de não A é 1",
+      "teaches": "Carta de regra P_univ: a probabilidade de Ω é 1. A probabilidade de A mais a de não A é 1",
       "hints": [
-        "Aᶜ é o evento «A não ocorre» (o contrário). Ω é o evento que ocorre com certeza, e sua probabilidade é 1 (P_univ). A e Aᶜ não ocorrem ao mesmo tempo (inter_compl), e um dos dois ocorre com certeza (union_compl). Com essas três coisas, mostre que a probabilidade de ocorrer mais a de não ocorrer é 1. Não comece pelo objetivo: tire um fato conhecido como hipótese e trabalhe nele.",
+        "A segunda carta de regra é P_univ: o evento certo Ω tem probabilidade 1. A e Aᶜ não ocorrem ao mesmo tempo (inter_compl), e um dos dois ocorre com certeza (union_compl). Com essas três coisas, mostre que a probabilidade de ocorrer mais a de não ocorrer é 1. Não comece pelo objetivo: tire um fato conhecido como hipótese e trabalhe nele.",
         "Ponha inter_compl no have e dê A; você obtém h: A ∩ Aᶜ = ∅. Use P_add em h e h vira P (A ∪ Aᶜ) = P A + P Aᶜ. Com union_compl e P_univ o lado esquerdo de h vira 1, ou seja, h: 1 = P A + P Aᶜ. Use h ao contrário para fechar o objetivo.",
         "have h := inter_compl A, apply P_add at h, rw [union_compl] at h, rw [P_univ] at h, rw [← h], rfl"
       ]
@@ -6296,7 +6299,7 @@
       "name": "O evento impossível",
       "teaches": "A probabilidade do evento impossível é 0. Não está nas regras: é preciso deduzir",
       "hints": [
-        "Que a probabilidade de ∅ seja 0 parece óbvio, mas não está em nenhuma carta de regra. É preciso deduzir. ∅ é o contrário de Ω (compl_univ). Então, dando Ω a P_compl_add, sai 1 + P ∅ = 1. Agora você gostaria de tirar o 1 dos dois lados, mas para isso o lado direito também precisa ter a forma «1 mais alguma coisa».",
+        "Que a probabilidade de ∅ seja 0 parece óbvio, mas não está em nenhuma carta de regra. É preciso deduzir. ∅ é o contrário de Ω (compl_univ, do mundo dos eventos). Então, dando Ω a P_compl_add, sai 1 + P ∅ = 1. Agora você gostaria de tirar o 1 dos dois lados, mas para isso o lado direito também precisa ter a forma «1 mais alguma coisa».",
         "Ponha P_compl_add no have e dê Ω. Use P_univ e compl_univ em h e fica h: 1 + P ∅ = 1. Use add_zero ao contrário para trocar só o segundo 1 por 1 + 0 (nth_rw 2); fica h: 1 + P ∅ = 1 + 0. Use add_left_cancel em h e o 1 da frente some: h: P ∅ = 0.",
         "have h := P_compl_add Ω, rw [P_univ] at h, rw [compl_univ] at h, nth_rw 2 [← add_zero 1] at h, apply add_left_cancel at h, exact h"
       ]
@@ -6357,9 +6360,9 @@
     },
     "chance.13": {
       "name": "O contrário do contrário",
-      "teaches": "A probabilidade do contrário do contrário é a original. Mostra-se só com probabilidades, sem uma regra dizendo que os eventos são iguais",
+      "teaches": "A probabilidade do contrário do contrário é a original. Mostra-se fazendo contas com probabilidades, sem mexer nos eventos",
       "hints": [
-        "«Não é verdade que A não ocorre» deveria ser o mesmo evento que A, mas não há carta de regra dizendo isso. Mesmo assim dá para mostrar que as probabilidades são iguais. Usando P_compl duas vezes sai 1 - (1 - P A). O resto é conta no anel.",
+        "«Não é verdade que A não ocorre» é o mesmo evento que A (uma fase de desafio do mundo dos eventos). Essa carta não está na sua mão, mas que as probabilidades são iguais dá para mostrar só fazendo contas com probabilidades. Usando P_compl duas vezes sai 1 - (1 - P A). O resto é conta no anel.",
         "Use P_compl duas vezes e fica 1 - (1 - P A) = P A. Com sub_def 1 (1 - P A), abra a subtração de fora em 1 + -(1 - P A), e com neg_sub vire -(1 - P A) em P A - 1. Com add_comm você obtém P A - 1 + 1, e sub_add_cancel fecha.",
         "rw [P_compl], rw [P_compl], rw [sub_def 1 (1 - P A)], rw [neg_sub], rw [add_comm], rw [sub_add_cancel], rfl"
       ]
@@ -6368,7 +6371,7 @@
       "name": "Chefe: União e interseção",
       "teaches": "Quando dois eventos se sobrepõem: a probabilidade da união mais a da interseção é a soma das duas probabilidades",
       "hints": [
-        "Se você soma P A e P B sem mais, conta duas vezes a parte comum A ∩ B. Por isso P (A ∪ B) + P (A ∩ B) = P A + P B. É o princípio da inclusão e exclusão. Use os dois jeitos de partir que você fez: à esquerda, parta A ∪ B em A e o resto; à direita, parta B na parte comum com A e o resto. A regra nova inter_comm diz que A ∩ B e B ∩ A são o mesmo evento.",
+        "Se você soma P A e P B sem mais, conta duas vezes a parte comum A ∩ B. Por isso P (A ∪ B) + P (A ∩ B) = P A + P B. É o princípio da inclusão e exclusão. Use os dois jeitos de partir que você fez: à esquerda, parta A ∪ B em A e o resto; à direita, parta B na parte comum com A e o resto. Acerte B ∩ A e A ∩ B com inter_comm.",
         "Com P_union_rest o lado esquerdo vira P A + P (B ∩ Aᶜ) + P (A ∩ B). Ponha P_split no have e dê B e A para tirar h: P (B ∩ A) + P (B ∩ Aᶜ) = P B; use h ao contrário para partir P B à direita. Com inter_comm B A troque B ∩ A por A ∩ B, e os dois lados têm os mesmos três termos. Mova o parêntese da esquerda para trás com add_assoc e troque os dois últimos com add_comm; é a mesma expressão.",
         "rw [P_union_rest], have h := P_split B A, rw [← h], rw [inter_comm B A], rw [add_assoc], rw [add_comm (P (B ∩ Aᶜ)) (P (A ∩ B))], rfl"
       ]
@@ -6422,7 +6425,7 @@
       "name": "Uma condição que não condiciona",
       "teaches": "Condicionar ao evento certo dá a probabilidade comum",
       "hints": [
-        "Ω ocorre com certeza, então a condição «quando Ω ocorreu» não diz nada. Por isso Pc A Ω é simplesmente P A. A regra nova inter_univ diz que A ∩ Ω = A.",
+        "Ω ocorre com certeza, então a condição «quando Ω ocorreu» não diz nada. Por isso Pc A Ω é simplesmente P A. inter_univ, do mundo dos eventos, reduz A ∩ Ω a A.",
         "Ponha mul_rule no have e dê A e Ω; você obtém h: Pc A Ω * P Ω = P (A ∩ Ω). Com P_univ e mul_one o lado esquerdo vira Pc A Ω, e com inter_univ o direito vira P A.",
         "have h := mul_rule A Ω, rw [P_univ] at h, rw [mul_one] at h, rw [inter_univ] at h, exact h"
       ]
@@ -6431,7 +6434,7 @@
       "name": "Prática: Condicionar a si mesmo",
       "teaches": "A probabilidade de A quando A ocorreu",
       "hints": [
-        "Se você sabe que A ocorreu, A ocorreu sem dúvida. Sem divisão não dá para escrever «Pc A A = 1», então está escrito multiplicado por P A. A regra nova inter_self é A ∩ A = A.",
+        "Se você sabe que A ocorreu, A ocorreu sem dúvida. Sem divisão não dá para escrever «Pc A A = 1», então está escrito multiplicado por P A. O inter_self que você fez no mundo dos eventos reduz A ∩ A a A.",
         "Com mul_rule você obtém P (A ∩ A); reduza com inter_self.",
         "rw [mul_rule], rw [inter_self], rfl"
       ]
@@ -6740,6 +6743,231 @@
         "Se você dobra os valores, o espalhamento (a variância) fica quatro vezes maior. Em geral, multiplicar por c multiplica a variância por c * c. Abrir os dois lados pela definição parece longo, mas a carta mul_mul_self dos mundos do anel (a * b * (a * b) = a * a * (b * b)) arruma os produtos de uma vez. Para tirar a constante c de dentro de E, é preciso reescrever c como E c.",
         "Use var_def duas vezes para abrir os dois lados. Com mul_mul_self troque c * X * (c * X) por c * c * (X * X) e com mul_assoc passe para c * (c * (X * X)). Use hc ao contrário para trocar todo c por E c; aí você pode usar E_E_mul três vezes e o lado esquerdo é E c * (E c * E (X * X)) - E c * E X * (E c * E X). Abra o lado direito com mul_sub; no esquerdo, ajuste a parte da frente com mul_assoc ao contrário e a de trás com mul_mul_self.",
         "rw [var_def], rw [var_def], rw [mul_mul_self], rw [mul_assoc], rw [← hc], rw [E_E_mul], rw [E_E_mul], rw [E_E_mul], rw [mul_sub], rw [← mul_assoc], rw [mul_mul_self], rfl"
+      ]
+    },
+    "event.1": {
+      "name": "Sobrepor ao evento certo",
+      "teaches": "Um tipo novo, os eventos (A, B, C), e ∩ (e). Sobrepor ao evento certo Ω não muda nada",
+      "hints": [
+        "Você chegou a uma árvore nova. Os protagonistas dela são os eventos. Escrevem-se A, B, C e são coisas como «o dado dá um número par». A ∩ B é «A e B», o evento em que os dois ocorrem. Ω é o evento que ocorre com certeza. Você recebeu duas cartas de regra. inter_comm é A ∩ B = B ∩ A, e inter_univ é A ∩ Ω = A. A probabilidade chega no próximo mundo. Primeiro aprenda a fazer contas com eventos.",
+        "Vire Ω ∩ A em A ∩ Ω com inter_comm e apague Ω com inter_univ.",
+        "rw [inter_comm], rw [inter_univ], rfl"
+      ]
+    },
+    "event.2": {
+      "name": "Prática: Unir ao evento impossível",
+      "teaches": "∪ (ou) e o evento impossível ∅. Unir a ∅ não muda nada",
+      "hints": [
+        "A ∪ B é «A ou B», o evento em que pelo menos um dos dois ocorre. ∅ é o evento que não pode ocorrer. As regras fazem par com as da fase anterior. union_comm é A ∪ B = B ∪ A, e union_empty é A ∪ ∅ = A.",
+        "Vire ∅ ∪ A em A ∪ ∅ com union_comm e apague ∅ com union_empty.",
+        "rw [union_comm], rw [union_empty], rfl"
+      ]
+    },
+    "event.3": {
+      "name": "Partir um evento em dois",
+      "teaches": "O evento contrário Aᶜ e a regra de distribuir. A é a união de «A e B» com «A e não B»",
+      "hints": [
+        "Bᶜ é o evento «B não ocorre» (o contrário). Um dos dois, B ou Bᶜ, ocorre com certeza (union_compl: B ∪ Bᶜ = Ω). Além disso, ∩ se distribui sobre ∪ (inter_union: A ∩ (B ∪ C) = A ∩ B ∪ A ∩ C). Tem a mesma forma que o produto distribuído sobre a soma no anel. Parta o evento A em dois pedaços conforme B ocorreu ou não, e mostre que juntando os pedaços volta a dar A.",
+        "Use inter_union ao contrário e o lado esquerdo se agrupa em A ∩ (B ∪ Bᶜ). union_compl troca o parêntese por Ω e inter_univ apaga Ω.",
+        "rw [← inter_union], rw [union_compl], rw [inter_univ], rfl"
+      ]
+    },
+    "event.4": {
+      "name": "Sobrepor a si mesmo",
+      "teaches": "A ∩ A = A não é regra, é teorema. Dê duas vezes o mesmo evento a uma carta que você fez",
+      "hints": [
+        "«A e A» é A, claro, mas não está em nenhuma carta de regra. É preciso deduzir. A regra nova inter_compl é A ∩ Aᶜ = ∅: A e Aᶜ não podem ocorrer ao mesmo tempo. A pista é a carta da fase anterior. split parte A com qualquer B. O que acontece se você puser o próprio A no lugar de B?",
+        "Ponha split no have e dê A e A para tirar h: A ∩ A ∪ A ∩ Aᶜ = A. inter_compl troca o segundo pedaço por ∅ e union_empty apaga ∅, e h é exatamente o objetivo.",
+        "have h := split A A, rw [inter_compl] at h, rw [union_empty] at h, exact h"
+      ]
+    },
+    "event.5": {
+      "name": "Sobrepor ao evento impossível",
+      "teaches": "Sobrepor a ∅ dá ∅. A regra inter_assoc, que move os parênteses",
+      "hints": [
+        "O que ocorre junto com o evento impossível não pode ocorrer. Isto também é um teorema. A regra nova inter_assoc é A ∩ B ∩ C = A ∩ (B ∩ C): os parênteses podem ser movidos. Comece escrevendo ∅ como A ∩ Aᶜ.",
+        "Use inter_compl ao contrário (dê A) e os dois ∅ viram A ∩ Aᶜ, o que dá A ∩ (A ∩ Aᶜ) = A ∩ Aᶜ. Use inter_assoc ao contrário para levar os parênteses para a frente, o que dá A ∩ A ∩ Aᶜ, e inter_self da fase anterior reduz A ∩ A a A.",
+        "rw [← inter_compl A], rw [← inter_assoc], rw [inter_self], rfl"
+      ]
+    },
+    "event.6": {
+      "name": "O contrário do evento certo",
+      "teaches": "O contrário de Ω é ∅",
+      "hints": [
+        "O evento que ocorre com certeza nunca deixa de ocorrer. Escreva ∅ como Ω ∩ Ωᶜ e você poderá usar a carta que fez na fase 1.",
+        "Use inter_compl ao contrário (dê Ω) para trocar ∅ por Ω ∩ Ωᶜ. univ_inter da fase 1 reduz Ω ∩ Ωᶜ a Ωᶜ.",
+        "rw [← inter_compl Ω], rw [univ_inter], rfl"
+      ]
+    },
+    "event.7": {
+      "name": "O resto não se sobrepõe",
+      "teaches": "A e «a parte de B fora de A» não podem ocorrer ao mesmo tempo. Mova a ordem e os parênteses para que A encontre Aᶜ",
+      "hints": [
+        "B ∩ Aᶜ é «B ocorreu, mas A não». Isso não pode ocorrer junto com A. Na expressão, A e Aᶜ estão separados. Troque a ordem e mova os parênteses para colocá-los lado a lado.",
+        "Vire a parte de dentro em Aᶜ ∩ B com inter_comm B Aᶜ, e use inter_assoc ao contrário para chegar a A ∩ Aᶜ ∩ B. inter_compl troca A ∩ Aᶜ por ∅ e fica ∅ ∩ B. Vire com inter_comm e feche com o inter_empty que você fez antes.",
+        "rw [inter_comm B Aᶜ], rw [← inter_assoc], rw [inter_compl], rw [inter_comm], rw [inter_empty], rfl"
+      ]
+    },
+    "event.8": {
+      "name": "Os dois pedaços não se sobrepõem",
+      "teaches": "«A e B» e «A e não B» não podem ocorrer ao mesmo tempo",
+      "hints": [
+        "Na fase 3 você partiu A em dois pedaços. Esses dois pedaços não se sobrepõem: em um B ocorreu e no outro não. Coloque B e Bᶜ lado a lado do mesmo jeito que na fase anterior. É um pouco longo.",
+        "Vire o segundo pedaço em Bᶜ ∩ A com inter_comm A Bᶜ, e use inter_assoc ao contrário para abrir em A ∩ B ∩ Bᶜ ∩ A. Agrupe o meio com inter_assoc A B Bᶜ e fica A ∩ (B ∩ Bᶜ) ∩ A; inter_compl e inter_empty deixam ∅ ∩ A. Vire com inter_comm e feche com inter_empty.",
+        "rw [inter_comm A Bᶜ], rw [← inter_assoc], rw [inter_assoc A B Bᶜ], rw [inter_compl], rw [inter_empty], rw [inter_comm], rw [inter_empty], rfl"
+      ]
+    },
+    "event.9": {
+      "name": "Unir a si mesmo",
+      "teaches": "A regra de distribuir do lado de ∪, union_distrib. Faça com ∪ o que você fez com ∩",
+      "hints": [
+        "As regras dos eventos continuam valendo se você trocar ∩ por ∪ e ∅ por Ω. A regra nova union_distrib é o par de inter_union: A ∪ B ∩ C = (A ∪ B) ∩ (A ∪ C). É uma regra que o anel não tinha. Na fase 4 você mostrou A ∩ A = A, então agora é A ∪ A = A. Tire como hipótese a regra nova com A, A, Aᶜ e arrume os dois lados.",
+        "Ponha union_distrib no have e dê A, A, Aᶜ para tirar h: A ∪ A ∩ Aᶜ = (A ∪ A) ∩ (A ∪ Aᶜ). O lado esquerdo vira A com inter_compl e union_empty, e o direito vira A ∪ A com union_compl e inter_univ. Use h: A = A ∪ A ao contrário para fechar o objetivo.",
+        "have h := union_distrib A A Aᶜ, rw [inter_compl] at h, rw [union_empty] at h, rw [union_compl] at h, rw [inter_univ] at h, rw [← h], rfl"
+      ]
+    },
+    "event.10": {
+      "name": "Unir ao evento certo",
+      "teaches": "Unir a Ω dá Ω. A regra union_assoc, que move os parênteses",
+      "hints": [
+        "Unido ao evento que ocorre com certeza, o resultado ocorre com certeza. É o par da fase 5. A regra nova union_assoc é A ∪ B ∪ C = A ∪ (B ∪ C). Comece escrevendo Ω como A ∪ Aᶜ.",
+        "Use union_compl ao contrário (dê A) e os dois Ω viram A ∪ Aᶜ, o que dá A ∪ (A ∪ Aᶜ) = A ∪ Aᶜ. Use union_assoc ao contrário para levar os parênteses para a frente e reduza A ∪ A a A com union_self.",
+        "rw [← union_compl A], rw [← union_assoc], rw [union_self], rfl"
+      ]
+    },
+    "event.11": {
+      "name": "Partir uma união",
+      "teaches": "A ∪ B é A junto com «a parte de B fora de A»",
+      "hints": [
+        "Mesmo quando A e B podem se sobrepor, A ∪ B pode ser partido de novo em dois pedaços que não se sobrepõem: A inteiro, e a parte de B fora de A (B ∩ Aᶜ). Que os dois pedaços não se sobrepõem foi mostrado na fase 7. Agora mostre que juntos eles dão A ∪ B. A regra union_distrib da fase 9 é a chave.",
+        "Abra o lado esquerdo em (A ∪ B) ∩ (A ∪ Aᶜ) com union_distrib. union_compl troca o segundo parêntese por Ω e inter_univ apaga Ω.",
+        "rw [union_distrib], rw [union_compl], rw [inter_univ], rfl"
+      ]
+    },
+    "event.12": {
+      "name": "Distribuir por trás",
+      "teaches": "Fazer a regra de distribuir servir também quando ∩ está atrás",
+      "hints": [
+        "inter_union distribui quando ∩ está na frente. Faça uma carta para quando está atrás. É o lugar que add_mul tem no anel. Você vai usá-la no chefe.",
+        "Vire o lado esquerdo em C ∩ (A ∪ B) com inter_comm (A ∪ B) C e distribua com inter_union. Vire C ∩ A e C ∩ B, um de cada vez, com inter_comm e fica igual ao lado direito.",
+        "rw [inter_comm (A ∪ B) C], rw [inter_union], rw [inter_comm C A], rw [inter_comm C B], rfl"
+      ]
+    },
+    "event.13": {
+      "name": "Chefe: O contrário é único",
+      "teaches": "O único evento que não se sobrepõe a A e que unido a A dá tudo é Aᶜ",
+      "hints": [
+        "Aᶜ fica determinado por duas coisas. Não pode ocorrer junto com A (A ∩ Aᶜ = ∅), e um dos dois ocorre com certeza (A ∪ Aᶜ = Ω). No sentido contrário, um evento B com essas duas propriedades tem de ser Aᶜ. Comece sobrepondo B a Ω. Escreva Ω como A ∪ Aᶜ para partir B em dois pedaços, apague um pedaço com uma hipótese e agrupe de novo em outra forma.",
+        "Use inter_univ ao contrário (dê B) para trocar B por B ∩ Ω, e union_compl ao contrário (dê A) para trocar Ω por A ∪ Aᶜ. Distribua com inter_union e fica B ∩ A ∪ B ∩ Aᶜ. Vire com inter_comm B A e troque A ∩ B por ∅ com h1. Escreva esse ∅ como A ∩ Aᶜ usando inter_compl ao contrário (dê A), o que dá A ∩ Aᶜ ∪ B ∩ Aᶜ. Use union_inter da fase anterior ao contrário para agrupar em (A ∪ B) ∩ Aᶜ, e feche com h2 e univ_inter.",
+        "rw [← inter_univ B], rw [← union_compl A], rw [inter_union], rw [inter_comm B A], rw [h1], rw [← inter_compl A], rw [← union_inter], rw [h2], rw [univ_inter], rfl"
+      ]
+    },
+    "event.c1": {
+      "name": "Desafio: O contrário do contrário",
+      "teaches": "O contrário do contrário é o evento original",
+      "hints": [
+        "«Não é verdade que A não ocorre» é A. A carta compl_unique do chefe pode ser aplicada quando o objetivo tem a forma (algo) = (um evento)ᶜ. Depois sobram duas coisas para mostrar: que Aᶜ e A não se sobrepõem, e que juntos dão Ω.",
+        "Ponha compl_unique no apply e há dois objetivos. O primeiro, Aᶜ ∩ A = ∅: vire com inter_comm e inter_compl fecha. O segundo, Aᶜ ∪ A = Ω: vire com union_comm e union_compl fecha.",
+        "apply compl_unique, rw [inter_comm], rw [inter_compl], rfl, rw [union_comm], rw [union_compl], rfl"
+      ]
+    },
+    "event.c2": {
+      "name": "Desafio: Absorver",
+      "teaches": "Unir «A e B» a A deixa A (lei da absorção)",
+      "hints": [
+        "«A e B» já está dentro de A, então uni-lo a A não muda nada. Para mostrar com expressões, escreva o primeiro A como A ∩ Ω para que os dois termos tenham a mesma forma.",
+        "Use inter_univ ao contrário só no primeiro A (nth_rw 1) e fica A ∩ Ω ∪ A ∩ B. Use inter_union ao contrário para agrupar em A ∩ (Ω ∪ B). Vire em B ∪ Ω com union_comm, union_univ troca por Ω, e inter_univ fecha.",
+        "nth_rw 1 [← inter_univ A], rw [← inter_union], rw [union_comm], rw [union_univ], rw [inter_univ], rfl"
+      ]
+    },
+    "event.c3": {
+      "name": "Desafio: A lei de De Morgan",
+      "teaches": "«Não (A e B)» é o mesmo que «não A, ou não B»",
+      "hints": [
+        "A lei de De Morgan, que você conheceu na árvore da lógica, mostrada com eventos. É a fase mais longa deste mundo. Aplique a carta do chefe compl_unique e há duas coisas para mostrar. Uma é que A ∩ B e Aᶜ ∪ Bᶜ não se sobrepõem, a outra que juntos dão Ω. Em cada uma, abra com uma regra de distribuir e depois faça A encontrar Aᶜ e B encontrar Bᶜ. Se ficar longo, você pode fazer antes os dois pedaços como teoremas na estufa.",
+        "Ponha compl_unique no apply. Abra o primeiro objetivo em A ∩ B ∩ Aᶜ ∪ A ∩ B ∩ Bᶜ com inter_union, e apague o segundo pedaço com inter_assoc A B Bᶜ, inter_compl, inter_empty, union_empty. No A ∩ B ∩ Aᶜ que sobra, vire com inter_comm A B e feche com inter_assoc, inter_compl, inter_empty. Vire o segundo objetivo com union_comm (A ∩ B) (Aᶜ ∪ Bᶜ) e abra em (Aᶜ ∪ Bᶜ ∪ A) ∩ (Aᶜ ∪ Bᶜ ∪ B) com union_distrib. O segundo parêntese vira Ω com union_assoc Aᶜ Bᶜ B, union_comm Bᶜ B, union_compl, union_univ, e inter_univ o apaga. O primeiro parêntese vira Ω com union_comm Aᶜ Bᶜ, union_assoc, union_comm Aᶜ A, union_compl, union_univ.",
+        "apply compl_unique, rw [inter_union], rw [inter_assoc A B Bᶜ], rw [inter_compl], rw [inter_empty], rw [union_empty], rw [inter_comm A B], rw [inter_assoc], rw [inter_compl], rw [inter_empty], rfl, rw [union_comm (A ∩ B) (Aᶜ ∪ Bᶜ)], rw [union_distrib], rw [union_assoc Aᶜ Bᶜ B], rw [union_comm Bᶜ B], rw [union_compl], rw [union_univ], rw [inter_univ], rw [union_comm Aᶜ Bᶜ], rw [union_assoc], rw [union_comm Aᶜ A], rw [union_compl], rw [union_univ], rfl"
+      ]
+    },
+    "factor.zero": {
+      "name": "0 não é pelo menos 2",
+      "teaches": "2 ≤ 0 é uma contradição. Uma carta pequena que as fases seguintes usam várias vezes",
+      "hints": [
+        "0 não é pelo menos 2. É óbvio, mas como carta deixa você fechar depois \"o ramo em que n = 0\" com uma jogada só.",
+        "le_zero troca h por 2 = 0. Escreva 2 como succ 1 e succ_ne_zero dá False.",
+        "apply le_zero at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, contradiction"
+      ]
+    },
+    "factor.nodiv": {
+      "name": "Sem divisor menor, é primo",
+      "teaches": "Outro caminho para mostrar que um número é primo: pelo menos 2 e sem divisor menor que ele. Olhe um divisor d pelo tamanho",
+      "hints": [
+        "A definição de primo é \"os únicos divisores são 1 e ele mesmo\". Desta vez você parte de uma hipótese de outra forma. hno diz \"não há nenhum d que divida n, seja pelo menos 2 e seja menor que n\" (d < n se escreve succ d ≤ n). Separe com constructor, receba um divisor d e comece separando se d é no máximo 1 ou pelo menos 2.",
+        "Receba d e h2 : d ∣ n com constructor, exact h, intro, intro. Separe com have h3 := le_or_lt d 1. Se d ≤ 1, escreva 1 como succ 0 e separe d ≤ 0 de d = succ 0 com le_succ_split. d ≤ 0 vira d = 0 com le_zero, então n = 0, logo h é 2 ≤ 0 e not_two_le_zero da fase anterior fecha. Se 2 ≤ d, obtenha d ≤ n com le_of_dvd e separe d = n de succ d ≤ n com eq_or_succ_le. No último ramo coloque h2, h3, h4 em hno e sai False.",
+        "constructor, exact h, intro, intro, have h3 := le_or_lt d 1, cases h3, rw [one_eq_succ_zero] at h3, apply le_succ_split at h3, cases h3, apply le_zero at h3, rw [h3] at h2, apply eq_zero_of_zero_dvd at h2, rw [h2] at h, apply not_two_le_zero at h, contradiction, rw [← one_eq_succ_zero] at h3, left, exact h3, rw [← two_eq_succ_one] at h3, have h4 := le_of_dvd h2, cases h4, apply eq_or_succ_le at h4, cases h4, right, exact h4, have h5 := hno h2 h3 h4, contradiction, rw [h4] at h, apply not_two_le_zero at h, contradiction"
+      ]
+    },
+    "factor.pc": {
+      "name": "Primo, ou com um divisor menor",
+      "teaches": "Carta de regra divisor_or_none: um divisor menor existe ou não existe. O lado em que não existe é primo pela fase anterior",
+      "hints": [
+        "Você recebeu a carta de regra divisor_or_none. Para qualquer número n, há um divisor que é pelo menos 2 e menor que n, ou não há nenhum. \"Há ou não há\" é uma regra da lógica sem nada para provar (o terceiro excluído). Com esta carta, separe os números que são pelo menos 2 em primos e não primos.",
+        "Tire-a com have h2 := divisor_or_none n e separe-a com cases. No ramo com divisor, escolha right e h2 é o objetivo como está. No ramo sem divisor, escolha left e coloque h e h2 em prime_of_no_divisor da fase anterior.",
+        "have h2 := divisor_or_none n, cases h2, right, exact h2, left, have h3 := prime_of_no_divisor h h2, exact h3"
+      ]
+    },
+    "vec.negl": {
+      "name": "O vetor oposto na frente",
+      "teaches": "O vetor oposto também dá o vetor nulo quando somado na frente",
+      "hints": [
+        "Aqui você faz algumas ferramentas. São as versões para vetores das que você fez no mundo \"Mais e menos\" do anel. A regra vadd_neg é v + -v = 0, com o vetor oposto somado atrás. Faça também uma carta para a forma com ele na frente.",
+        "Vire -v + v em v + -v com vadd_comm e vadd_neg troca por 0.",
+        "rw [vadd_comm], rw [vadd_neg], rfl"
+      ]
+    },
+    "vec.undo": {
+      "name": "Somar e desfazer",
+      "teaches": "Somar -u na frente de algo a que se somou u traz de volta o que havia",
+      "hints": [
+        "Some u a v, depois some -u na frente, e você volta a v. Esta carta serve para apagar o mesmo vetor dos dois lados na próxima fase.",
+        "Use vadd_assoc ao contrário para levar os parênteses para a frente, o que dá -u + u + v. O vneg_vadd que você acabou de fazer troca -u + u por 0, e zero_vadd da fase 1 reduz 0 + v a v.",
+        "rw [← vadd_assoc], rw [vneg_vadd], rw [zero_vadd], rfl"
+      ]
+    },
+    "vec.cancel": {
+      "name": "Apagar na frente",
+      "teaches": "O mesmo vetor na frente dos dois lados pode ser apagado. Arrume uma hipótese tirada com have",
+      "hints": [
+        "Se o mesmo vetor u está somado na frente dos dois lados, ele pode ser apagado. É o mesmo truque de quando você fez a borracha no mundo \"Mais e menos\" do anel. Tire a carta que você acabou de fazer como hipótese com have, e você poderá usar h no u + v que está dentro dela.",
+        "Ponha vneg_vadd_cancel_left no have e dê u e v para tirar h2: -u + (u + v) = v. Troque o u + v de dentro de h2 por u + w com h, e reduza o lado esquerdo de h2 com a mesma carta, de modo que h2 é w = v. Use essa hipótese para trocar o w do objetivo por v.",
+        "have h2 := vneg_vadd_cancel_left u v, rw [h] at h2, rw [vneg_vadd_cancel_left] at h2, rw [h2], rfl"
+      ]
+    },
+    "vec.self": {
+      "name": "Se somar não muda nada",
+      "teaches": "O único vetor que continua igual ao ser somado com ele mesmo é o vetor nulo. A chave da próxima fase",
+      "hints": [
+        "Você procura um vetor que continua igual ao ser somado com ele mesmo. Escreva o v da direita da hipótese como v + 0 e os dois lados começam com v, então dá para usar a borracha que você acabou de fazer.",
+        "Use vadd_zero ao contrário para trocar só o terceiro v da hipótese por v + 0. Quando a hipótese for v + v = v + 0, aplique vadd_left_cancel e sai v = 0.",
+        "nth_rw 3 [← vadd_zero v] at h, apply vadd_left_cancel at h, exact h"
+      ]
+    },
+    "vec.opp": {
+      "name": "Se a soma é nula, é o oposto",
+      "teaches": "O único vetor que dá o vetor nulo quando somado a u é -u. Uma ferramenta para objetivos da forma (algo) = -u",
+      "hints": [
+        "Faça mais uma ferramenta. Se somar v a u dá o vetor nulo, v é o vetor oposto de u. Escreva o 0 da hipótese como u + -u e os dois lados começam com u.",
+        "Use vadd_neg ao contrário (dê u) para trocar o 0 da hipótese por u + -u, de modo que h: u + v = u + -u. Aplique vadd_left_cancel em h e ela vira v = -u.",
+        "rw [← vadd_neg u] at h, apply vadd_left_cancel at h, exact h"
+      ]
+    },
+    "vec.same": {
+      "name": "Se a diferença é nula, são iguais",
+      "teaches": "Se a diferença é o vetor nulo, os dois vetores são iguais",
+      "hints": [
+        "Se u menos v é o vetor nulo, u e v são o mesmo vetor. Abrindo a subtração fica u + -v = 0. Outro vetor que dá o vetor nulo quando somado a -v é v. Ponha os dois lado a lado e apague -v.",
+        "Abra a hipótese com vsub_def e vire com vadd_comm, de modo que h: -v + u = 0. Use vneg_vadd ao contrário (dê v) para trocar 0 por -v + v, de modo que h: -v + u = -v + v, e vadd_left_cancel apaga o -v da frente.",
+        "rw [vsub_def] at h, rw [vadd_comm] at h, rw [← vneg_vadd v] at h, apply vadd_left_cancel at h, exact h"
       ]
     }
   },
@@ -7493,7 +7721,7 @@
       "about": "Um número d que é pelo menos 1 e no máximo n divide o fatorial de n, porque o fatorial é o produto de tudo de 1 até n. A carta recebe as hipóteses 1 ≤ d e d ≤ n, então use-a com have."
     },
     "MyNat.prime_or_composite": {
-      "about": "Um número que é pelo menos 2 é primo, ou tem um divisor que é pelo menos 2 e menor que ele (d menor que n se escreve succ d ≤ n). Dá para ver olhando os divisores um por um, então você aceita sem prova. Coloque a hipótese 2 ≤ n e sai uma hipótese com \"ou\". Separe-a com cases."
+      "about": "Um número que é pelo menos 2 é primo, ou tem um divisor que é pelo menos 2 e menor que ele (d menor que n se escreve succ d ≤ n). Coloque a hipótese 2 ≤ n e sai uma hipótese com \"ou\". Separe-a com cases."
     },
     "MyNat.prime_factor_self": {
       "about": "O fator primo de um primo p é o próprio p. Coloque a hipótese Prime p e sai \"p tem um fator primo\"."
@@ -7535,7 +7763,7 @@
       "about": "(1 + 1) vezes um vetor é o vetor somado com ele mesmo."
     },
     "Rng.eq_zero_of_vadd_self": {
-      "about": "O único vetor que continua igual ao ser somado com ele mesmo é o vetor nulo. Quando o objetivo é \"… = 0\", apply troca por \"ele continua igual ao ser somado com ele mesmo?\". A prova é a mesma de eq_zero_of_add_self do anel, por isso a carta é recebida sem prova."
+      "about": "O único vetor que continua igual ao ser somado com ele mesmo é o vetor nulo. Quando o objetivo é \"… = 0\", apply troca por \"ele continua igual ao ser somado com ele mesmo?\"."
     },
     "Rng.zero_smul": {
       "about": "O número 0 vezes um vetor é o vetor nulo. O 0 da esquerda é um número e o da direita é o vetor nulo."
@@ -7547,7 +7775,7 @@
       "about": "O vetor nulo continua sendo o vetor nulo por mais que seja esticado."
     },
     "Rng.eq_vneg_of_vadd_eq_zero": {
-      "about": "O vetor que dá o vetor nulo quando somado a u é -u. Quando o objetivo é \"… = -u\", apply troca por \"a soma é o vetor nulo?\". A prova é a mesma de eq_neg_of_add_eq_zero do anel, por isso a carta é recebida sem prova."
+      "about": "O vetor que dá o vetor nulo quando somado a u é -u. Quando o objetivo é \"… = -u\", apply troca por \"a soma é o vetor nulo?\"."
     },
     "Rng.neg_smul": {
       "about": "-a vezes um vetor é o oposto de a vezes o vetor."
@@ -7571,7 +7799,7 @@
       "about": "(a - b) vezes um vetor é a vezes menos b vezes."
     },
     "Rng.eq_of_vsub_eq_zero": {
-      "about": "Se a diferença é o vetor nulo, os dois vetores são iguais. Entregue a hipótese u - v = 0 e sai u = v. A prova é a mesma de eq_of_sub_eq_zero do anel, por isso a carta é recebida sem prova."
+      "about": "Se a diferença é o vetor nulo, os dois vetores são iguais. Entregue a hipótese u - v = 0 e sai u = v."
     },
     "Rng.f_add": {
       "about": "Regra 1 da transformação linear: f leva uma soma na soma."
@@ -7676,7 +7904,7 @@
       "about": "A probabilidade de não ocorrer é 1 menos a de ocorrer."
     },
     "Rng.compl_univ": {
-      "about": "Regra dos eventos: o contrário do evento certo é o evento impossível."
+      "about": "O contrário do evento certo é o evento impossível."
     },
     "Rng.P_empty": {
       "about": "A probabilidade do evento impossível é 0."
@@ -7685,10 +7913,10 @@
       "about": "Subtrair 0 não muda nada."
     },
     "Rng.split": {
-      "about": "Regra dos eventos: A é a união de «A e B» com «A e não B»."
+      "about": "A é a união de «A e B» com «A e não B»."
     },
     "Rng.split_disj": {
-      "about": "Regra dos eventos: «A e B» e «A e não B» não ocorrem ao mesmo tempo. Ponha no have, dê dois eventos e use como hipótese."
+      "about": "«A e B» e «A e não B» não ocorrem ao mesmo tempo. Ponha no have, dê dois eventos e use como hipótese."
     },
     "Rng.P_split": {
       "about": "A probabilidade de A se divide entre o lado em que B ocorre e o lado em que não ocorre. Ao contrário, parte P A na soma dos dois pedaços."
@@ -7697,10 +7925,10 @@
       "about": "A probabilidade de A ocorrer e B não é a de A menos a de os dois ocorrerem."
     },
     "Rng.union_rest": {
-      "about": "Regra dos eventos: A junto com «a parte de B que não está em A» é A ∪ B."
+      "about": "A junto com «a parte de B que não está em A» é A ∪ B."
     },
     "Rng.rest_disj": {
-      "about": "Regra dos eventos: A e «a parte de B que não está em A» não ocorrem ao mesmo tempo. Ponha no have, dê dois eventos e use como hipótese."
+      "about": "A e «a parte de B que não está em A» não ocorrem ao mesmo tempo. Ponha no have, dê dois eventos e use como hipótese."
     },
     "Rng.P_union_rest": {
       "about": "Parte a probabilidade da união em dois pedaços que não se sobrepõem: A inteiro e a parte de B que não está em A."
@@ -7721,7 +7949,7 @@
       "about": "Condicionar ao evento certo dá a probabilidade comum."
     },
     "Rng.inter_self": {
-      "about": "Regra dos eventos: «A e A» é A."
+      "about": "«A e A» é A."
     },
     "Rng.bayes": {
       "about": "Teorema de Bayes: vira a condição. A probabilidade de A dado B vezes a de B é igual à probabilidade de B dado A vezes a de A."
@@ -7773,6 +8001,60 @@
     },
     "Rng.cov_center": {
       "about": "A covariância é o valor esperado do produto do quanto cada uma se afasta da sua média."
+    },
+    "MyNat.not_two_le_zero": {
+      "about": "0 não é pelo menos 2. Coloque a hipótese 2 ≤ 0 e sai False."
+    },
+    "MyNat.prime_of_no_divisor": {
+      "about": "Um número que é pelo menos 2 e não tem nenhum divisor que seja pelo menos 2 e menor que ele é primo. A carta recebe duas hipóteses, então é usada com have. Se você colocar só uma, sai uma seta que espera a outra."
+    },
+    "MyNat.divisor_or_none": {
+      "about": "Regra: um divisor de n que seja pelo menos 2 e menor que n existe, ou não há nenhum (d menor que n se escreve succ d ≤ n). \"Há ou não há\" é uma regra da lógica. Tire-a com have e separe-a com cases."
+    },
+    "Rng.vneg_vadd": {
+      "about": "O vetor oposto somado na frente também dá o vetor nulo."
+    },
+    "Rng.vneg_vadd_cancel_left": {
+      "about": "Desfaz pela frente um vetor que tinha sido somado. -u e u se encontram e somem."
+    },
+    "Rng.vadd_left_cancel": {
+      "about": "Borracha: se os dois lados de uma equação começam com o mesmo vetor, você pode apagá-lo. Passe por ela a hipótese u + v = u + w e você obtém v = w."
+    },
+    "Rng.univ_inter": {
+      "about": "Ligar pela frente com «e» ao evento certo não muda nada."
+    },
+    "Rng.union_comm": {
+      "about": "Regra dos eventos: «A ou B» e «B ou A» são o mesmo evento."
+    },
+    "Rng.union_empty": {
+      "about": "Regra dos eventos: ligar com «ou» ao evento impossível não muda nada."
+    },
+    "Rng.inter_union": {
+      "about": "Regra dos eventos: ∩ se distribui sobre ∪. Tem a forma de mul_add do anel."
+    },
+    "Rng.inter_assoc": {
+      "about": "Regra dos eventos: com ∩ entre três eventos, mover os parênteses dá o mesmo evento."
+    },
+    "Rng.inter_empty": {
+      "about": "Ligar com «e» ao evento impossível dá o evento impossível."
+    },
+    "Rng.union_distrib": {
+      "about": "Regra dos eventos: ∪ se distribui sobre ∩. É o par de inter_union, e uma regra que o anel não tem. Você também pode pôr no have, dar três eventos e tirar como hipótese."
+    },
+    "Rng.union_self": {
+      "about": "«A ou A» é A."
+    },
+    "Rng.union_assoc": {
+      "about": "Regra dos eventos: com ∪ entre três eventos, mover os parênteses dá o mesmo evento."
+    },
+    "Rng.union_univ": {
+      "about": "Ligar com «ou» ao evento certo dá o evento certo."
+    },
+    "Rng.union_inter": {
+      "about": "Distribui ∩ por trás. É inter_union virada ao contrário."
+    },
+    "Rng.compl_unique": {
+      "about": "O contrário é único. Um evento que não pode ocorrer junto com A e que unido a A dá Ω é Aᶜ. Ponha no have, coloque as duas hipóteses e sai B = Aᶜ."
     }
   }
 }

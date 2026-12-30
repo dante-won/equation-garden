@@ -25,6 +25,29 @@ class NotationTest {
 
     private fun pretty(text: String, explicit: Boolean = false) = shown(expr(text).write(pretty = true, explicit = explicit))
 
+    /** 화면에 그릴 때는 묶는 말 안의 종류 이름을 화면의 말로 적는다. 자리는 적은 글에서 다시 찾는다 */
+    @Test
+    fun bindersShowTheKindInTheScreenLanguage() {
+        val before = org.comseung.mylean.core.model.text.GameText.locale
+        try {
+            org.comseung.mylean.core.model.text.GameText.locale = java.util.Locale.KOREAN
+            val text = "∀ (d : MyNat), d ∣ p → d = 1"
+            assertEquals(text, expr(text).write(pretty = false).text)
+            val w = expr(text).write(pretty = false, kinds = true)
+            assertEquals("∀ (d : 자연수), d ∣ p → d = 1", w.text)
+            assertEquals("d ∣ p → d = 1", w.text.substring(w.range(listOf(0))!!.first, w.range(listOf(0))!!.last + 1))
+            assertEquals("(∀ (v : 벡터), f v = 0) → f w = 0", expr("(∀ (v : V), f v = 0) → f w = 0").write(pretty = false, kinds = true).text)
+            assertEquals("∀ (v : 벡터), f(v) = 0", expr("∀ (v : V), f v = 0").write(pretty = true, kinds = true).text)
+            assertEquals("∀ d, d = d", expr("∀ (d : MyNat), d = d").write(pretty = true, kinds = true).text)
+            assertEquals("∃ x, x = a ∧ ∀ (A : 집합), A = A", Kinds.inText("∃ x, x = a ∧ ∀ (A : Set U), A = A"))
+            assertEquals("(2 : MyNat) ≤ 0", Kinds.inText("(2 : MyNat) ≤ 0"))
+            org.comseung.mylean.core.model.text.GameText.locale = java.util.Locale.ENGLISH
+            assertEquals("∀ (d : natural number), d = d", expr("∀ (d : MyNat), d = d").write(pretty = false, kinds = true).text)
+        } finally {
+            org.comseung.mylean.core.model.text.GameText.locale = before
+        }
+    }
+
     /** 여사건과 여집합의 `ᶜ` 는 예쁜 표기에서도 뒤에 붙는다 */
     @Test
     fun complementStaysBehind() {
