@@ -53,6 +53,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.comseung.mylean.res.*
@@ -264,8 +265,11 @@ internal fun CoachOverlay(
         // 위아래가 모두 좁으면(칠판이 창의 높이를 다 쓰는 나란한 배치) 밝힌 곳의 옆, 넓은 쪽에 세운다.
         val height = constraints.maxHeight.toFloat()
         val width = constraints.maxWidth.toFloat()
-        val bubble: @Composable () -> Unit = {
+        // 말풍선이 설 자리가 낮으면(눕힌 폰의 택틱 줄 위아래 160dp 쯤) 말풍선을 넓혀 줄 수를 줄인다.
+        // 좁은 채로 두면 두 문단짜리 글의 둘째 문단("…을 누르세요")이 말풍선 안에서 밀어야 보인다.
+        val bubble: @Composable (Boolean) -> Unit = { low ->
             CoachBubble(
+                maxWidth = if (low) BubbleLowWidth else BubbleWidth,
                 text = step.literal ?: step.text?.let { stringResource(it) }.orEmpty(),
                 count = stringResource(Res.string.coach_count, index + 1, steps.size),
                 onNext = if (step.done == null) advance else null,
@@ -274,31 +278,32 @@ internal fun CoachOverlay(
         }
         val toDp = { px: Float -> with(density) { px.coerceAtLeast(0f).toDp() } }
         if (clear == null) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { bubble() }
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { bubble(false) }
         } else {
             val above = clear.top
             val below = height - clear.bottom
             val before = clear.left
             val after = width - clear.right
             val lean = ((clear.center.x / width) * 2f - 1f).coerceIn(-1f, 1f)
+            val low = with(density) { BubbleLowHeight.toPx() }
             val tight = with(density) { maxOf(above, below) < BubbleMinHeight.toPx() && maxOf(before, after) >= BubbleMinWidth.toPx() }
             when {
                 tight && after >= before -> Box(
                     modifier = Modifier.fillMaxSize().padding(start = toDp(clear.right)),
                     contentAlignment = Alignment.CenterStart,
-                ) { bubble() }
+                ) { bubble(false) }
                 tight -> Box(
                     modifier = Modifier.fillMaxHeight().width(toDp(clear.left)),
                     contentAlignment = Alignment.CenterEnd,
-                ) { bubble() }
+                ) { bubble(false) }
                 above > below -> Box(
                     modifier = Modifier.fillMaxWidth().height(toDp(clear.top)),
                     contentAlignment = BiasAlignment(lean, 1f),
-                ) { bubble() }
+                ) { bubble(above < low) }
                 else -> Box(
                     modifier = Modifier.fillMaxSize().padding(top = toDp(clear.bottom)),
                     contentAlignment = BiasAlignment(lean, -1f),
-                ) { bubble() }
+                ) { bubble(below < low) }
             }
         }
     }
@@ -311,16 +316,23 @@ internal fun CoachOverlay(
  */
 private val BubbleMinHeight = 150.dp
 
+/** 말풍선의 가장 넓은 폭. */
+private val BubbleWidth = 360.dp
+
+/** 말풍선이 설 자리의 높이가 이보다 낮으면 폭을 [BubbleLowWidth] 까지 넓힌다. */
+private val BubbleLowHeight = 220.dp
+private val BubbleLowWidth = 560.dp
+
 /** 말풍선을 옆에 세우려면 옆에 적어도 이만큼의 폭이 있어야 한다. */
 private val BubbleMinWidth = 240.dp
 
 @Composable
-private fun CoachBubble(text: String, count: String, onNext: (() -> Unit)?, action: Pair<String, () -> Unit>? = null) {
+private fun CoachBubble(text: String, count: String, onNext: (() -> Unit)?, action: Pair<String, () -> Unit>? = null, maxWidth: Dp = BubbleWidth) {
     val buttons = onNext != null || action != null
     Column(
         modifier = Modifier
             .padding(horizontal = 16.dp, vertical = 10.dp)
-            .widthIn(max = 360.dp)
+            .widthIn(max = maxWidth)
             .clip(RoundedCornerShape(16.dp))
             .background(GardenPalette.Panel)
             // 말풍선을 눌러도 뒤의 화면이 눌리지 않는다.
