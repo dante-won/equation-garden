@@ -11,6 +11,9 @@
     },
     "prime": {
       "name": "Bilangan Prima"
+    },
+    "linear": {
+      "name": "Aljabar Linear"
     }
   },
   "worlds": {
@@ -100,6 +103,12 @@
     },
     "factor": {
       "name": "Faktor Prima dan Faktorial"
+    },
+    "vec": {
+      "name": "Vektor"
+    },
+    "linmap": {
+      "name": "Pemetaan Linear"
     }
   },
   "stages": {
@@ -5304,6 +5313,402 @@
         "Pertama buat 2 ≤ succ (fact n): kenakan succ_le_succ pada fact_pos n dan pakai two_eq_succ_one secara terbalik. Masukkan ke exists_prime_factor_lt bersama le_refl (succ (succ (fact n))) dan keluar faktor prima dari succ (fact n). Keluarkan c, hc : Prime c, dan h3 : c ∣ succ (fact n) dengan obtain dan cases, lalu use c, constructor, exact hc. Pisahkan succ n ≤ c yang tersisa dengan have h4 := le_or_lt c n. Kalau c ≤ n, buat 1 ≤ c, dapatkan c ∣ fact n dengan dvd_fact, dan coprime_succ memberi c = 1. hc menjadi Prime 1, sebuah kontradiksi. Cabang lainnya adalah tujuan itu sendiri.",
         "have h := fact_pos n, apply succ_le_succ at h, rw [← two_eq_succ_one] at h, have h2 := le_refl (succ (succ (fact n))), have h3 := exists_prime_factor_lt h2 h, obtain h3, cases hc, use c, constructor, exact hc, have h4 := le_or_lt c n, cases h4, have h5 := two_le_of_prime hc, have h6 := one_le_succ 1, rw [← two_eq_succ_one] at h6, have h7 := le_trans h6 h5, have h8 := dvd_fact h7 h4, have h9 := coprime_succ h8 h3, rw [h9] at hc, apply not_prime_one at hc, contradiction, exact h4"
       ]
+    },
+    "vec.1": {
+      "name": "Menambahkan 0 di depan",
+      "teaches": "Jenis benda baru, vektor (u, v, w), dan aturan menjumlahkannya. Menambahkan vektor nol 0 tidak mengubah apa pun",
+      "hints": [
+        "Kamu sampai di pohon baru. Tokoh utamanya adalah vektor. Vektor ditulis u, v, w, dan bisa kamu bayangkan sebagai panah yang punya arah dan panjang. Vektor bisa dijumlahkan, dan ada vektor 0 (vektor nol) yang tidak mengubah apa pun saat ditambahkan. Bilangan a, b, c dari gelanggang juga muncul, tetapi jenisnya berbeda. Kartu penjumlahan vektor diawali v pada namanya (vadd_comm, vadd_zero). Tunjukkan bahwa vektor nol yang ditambahkan di depan juga tidak mengubah apa pun.",
+        "Buktinya sama dengan level 1 di \"Plus dan Minus\". Balik 0 + v menjadi v + 0 dengan vadd_comm, lalu hilangkan 0 dengan vadd_zero.",
+        "rw [vadd_comm], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.2": {
+      "name": "Latihan: Tanda kurung dan urutan",
+      "teaches": "Dalam penjumlahan vektor tanda kurung juga bisa dipindah (vadd_assoc)",
+      "hints": [
+        "Saat menjumlahkan tiga vektor, tanda kurung boleh diletakkan di mana saja (vadd_assoc). Bersama aturan urutan, kamu bisa menjumlahkan dalam urutan apa pun.",
+        "Pakai vadd_assoc terbalik untuk mendapat u + v + w, balik hanya dua yang pertama dengan vadd_comm u v, lalu kembalikan tanda kurungnya dengan vadd_assoc.",
+        "rw [← vadd_assoc], rw [vadd_comm u v], rw [vadd_assoc], rfl"
+      ]
+    },
+    "vec.3": {
+      "name": "Dikurangi dirinya sendiri",
+      "teaches": "Vektor lawan -v dan pengurangan. u - v adalah tulisan pendek untuk u + -v",
+      "hints": [
+        "-v adalah vektor lawan dari v. Panjangnya sama dan arahnya berlawanan, jadi dijumlahkan dengan v hasilnya vektor nol (vadd_neg). Pengurangan u - v adalah tulisan pendek untuk u + -v (vsub_def).",
+        "Buka v - v menjadi v + -v dengan vsub_def, dan vadd_neg mengubahnya menjadi 0.",
+        "rw [vsub_def], rw [vadd_neg], rfl"
+      ]
+    },
+    "vec.4": {
+      "name": "Dua kali lipat",
+      "teaches": "Bilangan meregangkan vektor. a * v adalah v yang dibuat a kali lebih panjang",
+      "hints": [
+        "Vektor bisa dikalikan dengan bilangan dari gelanggang. a * v adalah vektor v yang diregangkan a kali. Penulisannya selalu bilangan * vektor, dengan urutan itu. Kamu menerima dua kartu aturan. add_smul berkata (a + b) * v = a * v + b * v dan one_smul berkata 1 * v = v. Tunjukkan bahwa (1 + 1) kali v adalah v dijumlahkan dengan dirinya sendiri.",
+        "Bagi (1 + 1) * v menjadi 1 * v + 1 * v dengan add_smul, lalu ubah 1 * v menjadi v dengan one_smul. rw mengubah semua bentuk yang sama sekaligus.",
+        "rw [add_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.5": {
+      "name": "0 kali adalah vektor nol",
+      "teaches": "0 kali suatu vektor adalah vektor nol. Tukar \"apakah ini vektor nol?\" dengan \"apakah ia tetap sama saat dijumlahkan dengan dirinya sendiri?\"",
+      "hints": [
+        "Mengalikan dengan bilangan 0 menghasilkan vektor nol. 0 di kiri tanda sama dengan adalah bilangan dan 0 di kanan adalah vektor nol. Ini teorema, bukan aturan. Kartu yang kamu terima, eq_zero_of_vadd_self, berkata \"jika v + v = v maka v = 0\". Ini gagasan yang kamu pakai di dunia gelanggang untuk menunjukkan a * 0 = 0, dan buktinya sama, jadi kamu menerimanya begitu saja.",
+        "Taruh eq_zero_of_vadd_self pada apply dan tujuannya menjadi 0 * v + 0 * v = 0 * v. Pakai add_smul terbalik untuk menggabungkannya menjadi (0 + 0) * v, dan kartu gelanggang add_zero menyusutkan 0 + 0 menjadi 0.",
+        "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
+      ]
+    },
+    "vec.6": {
+      "name": "Meregangkan vektor nol",
+      "teaches": "Vektor nol tetap vektor nol, seberapa pun diregangkan. Aturan smul_add membagi di sisi vektor",
+      "hints": [
+        "Seberapa pun kamu meregangkan vektor nol, ia tetap vektor nol. Kartu aturan baru smul_add berkata a * (u + v) = a * u + a * v. Pakai gagasan level sebelumnya, kali ini di sisi vektor.",
+        "Setelah apply eq_zero_of_vadd_self, pakai smul_add terbalik untuk menggabungkan tujuan menjadi a * (0 + 0), lalu susutkan bagian dalamnya menjadi 0 dengan vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← smul_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.7": {
+      "name": "Mengalikan dengan bilangan lawan",
+      "teaches": "Bilangan lawan menghasilkan vektor lawan. Tukar \"apakah ini vektor lawan?\" dengan \"apakah jumlahnya vektor nol?\"",
+      "hints": [
+        "-a kali suatu vektor adalah lawan dari a kali vektor itu. Kartu yang kamu terima, eq_vneg_of_vadd_eq_zero, berkata \"jika u + v = 0 maka v = -u\". Untuk menunjukkan sesuatu adalah vektor lawan, tunjukkan bahwa jumlahnya vektor nol.",
+        "Taruh eq_vneg_of_vadd_eq_zero pada apply dan tujuannya menjadi a * v + -a * v = 0. Pakai add_smul terbalik untuk menggabungkannya menjadi (a + -a) * v, buat 0 * v dengan add_neg, lalu pakai zero_smul yang kamu buat tadi.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
+      ]
+    },
+    "vec.8": {
+      "name": "-1 kali adalah vektor lawan",
+      "teaches": "Vektor yang diregangkan -1 kali adalah vektor lawan",
+      "hints": [
+        "Vektor lawan -v adalah v yang diregangkan -1 kali. Dengan kartu ini, pekerjaan tentang vektor lawan bisa dilakukan dengan aturan perkalian. Kamu akan memakainya pada bos dunia ini.",
+        "Ubah -1 * v menjadi -(1 * v) dengan neg_smul, lalu susutkan 1 * v menjadi v dengan one_smul.",
+        "rw [neg_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.9": {
+      "name": "Meregangkan vektor lawan",
+      "teaches": "Meregangkan vektor lawan menghasilkan vektor lawan",
+      "hints": [
+        "Ini pasangan level 7. Kali ini tanda minusnya ada pada vektor. Pakai gagasan yang sama dengan smul_add.",
+        "Setelah apply eq_vneg_of_vadd_eq_zero tujuannya adalah a * v + a * -v = 0. Pakai smul_add terbalik untuk menggabungkannya menjadi a * (v + -v), lalu tutup dengan vadd_neg dan smul_zero.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← smul_add], rw [vadd_neg], rw [smul_zero], rfl"
+      ]
+    },
+    "vec.10": {
+      "name": "Latihan: Memindahkan tanda",
+      "teaches": "Tanda pada bilangan sama saja dengan tanda pada vektor",
+      "hints": [
+        "a * -v dan -a * v keduanya adalah -(a * v).",
+        "Ubah ruas kiri menjadi -(a * v) dengan smul_neg dan ruas kanan dengan neg_smul.",
+        "rw [smul_neg], rw [neg_smul], rfl"
+      ]
+    },
+    "vec.11": {
+      "name": "Urutan meregangkan",
+      "teaches": "Meregangkan dua kali sama dengan meregangkan sekali dengan hasil kalinya (mul_smul)",
+      "hints": [
+        "Kartu aturan baru mul_smul berkata a * b * v = a * (b * v). Meregangkan b kali lalu a kali sama dengan meregangkan a * b kali. Hasil kali bilangan bisa dibalik (mul_comm), jadi urutan meregangkan juga bisa.",
+        "Pakai mul_smul terbalik untuk menggabungkannya menjadi a * b * v, balik menjadi b * a * v dengan kartu gelanggang mul_comm, lalu buka lagi dengan mul_smul.",
+        "rw [← mul_smul], rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.12": {
+      "name": "Latihan: Membuka hasil kali",
+      "teaches": "Balik hasil kalinya, lalu buka",
+      "hints": [
+        "a * b * v adalah vektor yang diregangkan (a * b) kali. Balik dulu hasil kali bilangannya.",
+        "Buat b * a * v dengan mul_comm, lalu buka menjadi b * (a * v) dengan mul_smul.",
+        "rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.13": {
+      "name": "Meregangkan selisih",
+      "teaches": "Buka pengurangannya, kerjakan, lalu tutup lagi",
+      "hints": [
+        "Meregangkan selisih vektor menghasilkan selisih vektor yang sudah diregangkan. Buka pengurangan menjadi penjumlahan dengan vektor lawan, lalu tutup lagi menjadi pengurangan setelah pekerjaannya selesai.",
+        "Buat a * (u + -v) dengan vsub_def dan bagi dengan smul_add. Setelah smul_neg mengubah a * -v menjadi -(a * v), pakai vsub_def terbalik untuk menutupnya menjadi pengurangan.",
+        "rw [vsub_def], rw [smul_add], rw [smul_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.14": {
+      "name": "Meregangkan dengan selisih",
+      "teaches": "Pengurangan bilangan caranya sama",
+      "hints": [
+        "Kali ini pengurangannya ada di sisi bilangan. Pengurangan bilangan dibuka dengan kartu gelanggang sub_def.",
+        "Buat (a + -b) * v dengan sub_def dan bagi dengan add_smul. Setelah neg_smul mengubah -b * v menjadi -(b * v), pakai vsub_def terbalik untuk menutupnya.",
+        "rw [sub_def], rw [add_smul], rw [neg_smul], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.15": {
+      "name": "Jika selisihnya meregangkan sampai nol",
+      "teaches": "Kartu yang diterima, eq_of_vsub_eq_zero: jika selisihnya vektor nol, kedua vektor itu sama",
+      "hints": [
+        "Kartu yang kamu terima, eq_of_vsub_eq_zero, berkata \"jika u - v = 0 maka u = v\". Buktinya sama dengan di gelanggang, jadi kamu menerimanya begitu saja. Tunjukkan bahwa jika (a - b) kali v adalah vektor nol, maka a kali v dan b kali v sama.",
+        "Pakai sub_smul pada asumsi h dan ia menjadi a * v - b * v = 0. Terapkan eq_of_vsub_eq_zero pada h dan ia menjadi a * v = b * v.",
+        "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "vec.16": {
+      "name": "Latihan: Arah sebaliknya",
+      "teaches": "Arah sebaliknya juga berlaku",
+      "hints": [
+        "Ini level sebelumnya yang dibalik. Kali ini kerjakan tujuannya.",
+        "Buka tujuan menjadi a * v - b * v = 0 dengan sub_smul, ubah a * v menjadi b * v dengan h, dan vsub_self menutupnya.",
+        "rw [sub_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.17": {
+      "name": "Bos: Lawan dari suatu jumlah",
+      "teaches": "Lihat vektor lawan sebagai -1 kali, dan satu aturan membagi menyelesaikannya",
+      "hints": [
+        "Lawan dari suatu jumlah adalah jumlah dari lawan-lawannya. Di gelanggang kamu membuktikannya lewat jalan panjang, hanya dengan aturan penjumlahan. Pada vektor ada jalan pintas. neg_one_smul dari level 8 berkata bahwa -v adalah -1 * v. Lihat vektor lawan sebagai -1 kali.",
+        "Pakai neg_one_smul terbalik dan -(u + v) di kiri menjadi -1 * (u + v). Bagi menjadi -1 * u + -1 * v dengan smul_add, lalu pakai neg_one_smul dua kali untuk mengembalikannya ke -u + -v.",
+        "rw [← neg_one_smul], rw [smul_add], rw [neg_one_smul], rw [neg_one_smul], rfl"
+      ]
+    },
+    "vec.c1": {
+      "name": "Tantangan: Jika dua kali lipatnya sama",
+      "teaches": "Kerjakan dengan selisih vektor yang sudah diregangkan",
+      "hints": [
+        "Ini dua vektor yang dua kali lipatnya sama. Dua kali lipat selisihnya adalah vektor nol.",
+        "Bagi menjadi (1 + 1) * u - (1 + 1) * v dengan smul_sub, lalu buat u + u - (v + v) dengan two_smul dua kali. Tulis ulang dengan h dan vsub_self menutupnya.",
+        "rw [smul_sub], rw [two_smul], rw [two_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.c2": {
+      "name": "Tantangan: Lawan dari lawan",
+      "teaches": "Lihat lawan dari lawan sebagai -1 * -1 = 1",
+      "hints": [
+        "Lawan dari vektor lawan adalah vektor semula. Meregangkan -1 kali sebanyak dua kali sama dengan meregangkan (-1 * -1) kali, yaitu 1 kali. Tetapi Lean tidak menghitung -1 * -1 sendiri. Cari jalan memutar dengan kartu yang kamu punya.",
+        "Pakai neg_one_smul v terbalik untuk mengubah -v di dalam menjadi -1 * v, hasilnya -(-1 * v). Pakai neg_smul terbalik untuk mendapat - -1 * v, dan kartu gelanggang neg_neg menyusutkan - -1 menjadi 1. Selesaikan dengan one_smul.",
+        "rw [← neg_one_smul v], rw [← neg_smul], rw [neg_neg], rw [one_smul], rfl"
+      ]
+    },
+    "vec.c3": {
+      "name": "Tantangan: Jika dua kali dan tiga kalinya nol",
+      "teaches": "Tiga kali adalah dua kali ditambah satu kali",
+      "hints": [
+        "Vektor yang dua kali dan tiga kalinya sama-sama vektor nol adalah vektor nol, sebab jika dua kalinya diambil dari tiga kalinya, yang tersisa adalah vektor itu sendiri.",
+        "Pakai add_smul pada h2 dan ia terbagi menjadi (1 + 1) * v + 1 * v = 0. Ubah bagian depan menjadi 0 dengan h, rapikan dengan zero_vadd dan one_smul, dan h2 menjadi v = 0.",
+        "rw [add_smul] at h2, rw [h] at h2, rw [zero_vadd] at h2, rw [one_smul] at h2, exact h2"
+      ]
+    },
+    "vec.c4": {
+      "name": "Tantangan: Regangan yang bisa dibatalkan",
+      "teaches": "Bilangan yang punya pasangan dengan hasil kali 1 bisa dibatalkan",
+      "hints": [
+        "Kamu tidak bisa membagi dengan bilangan di gelanggang. Jadi dari a * v = 0 kamu tidak boleh berkata v = 0. Tetapi boleh jika a punya pasangan b dengan a * b = 1. v adalah 1 * v, dan 1 adalah a * b.",
+        "Pakai one_smul v terbalik agar tujuannya menjadi 1 * v = 0, lalu pakai h terbalik untuk mengubah 1 menjadi a * b. Buat b * a * v dengan mul_comm dan buka menjadi b * (a * v) dengan mul_smul. Lalu h2 mengubah a * v menjadi 0 dan smul_zero menutupnya.",
+        "rw [← one_smul v], rw [← h], rw [mul_comm], rw [mul_smul], rw [h2], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.1": {
+      "name": "Mengirim jumlah",
+      "teaches": "Huruf baru f dan kartu aturan f_add: f mengirim jumlah ke jumlah",
+      "hints": [
+        "Tokoh utama dunia ini adalah pemetaan linear f. f adalah fungsi yang menerima vektor dan memberi vektor, dan ia menaati dua aturan. Yang pertama adalah f_add: mengirim suatu jumlah hasilnya sama dengan menjumlahkan yang sudah dikirim. Memutar, meregangkan, dan menjatuhkan bayangan adalah fungsi seperti ini.",
+        "u + v + w adalah (u + v) + w. Pakai f_add sekali dan kamu mendapat f (u + v) + f w. Pakai lagi dan f (u + v) juga terbagi.",
+        "rw [f_add], rw [f_add], rfl"
+      ]
+    },
+    "linmap.2": {
+      "name": "Vektor nol ke vektor nol",
+      "teaches": "f mengirim vektor nol ke vektor nol",
+      "hints": [
+        "Fungsi yang mengirim jumlah ke jumlah mengirim vektor nol ke vektor nol. Ingat kartu yang menukar \"apakah ini vektor nol?\" dengan \"apakah ia tetap sama saat dijumlahkan dengan dirinya sendiri?\".",
+        "Setelah apply eq_zero_of_vadd_self tujuannya adalah f 0 + f 0 = f 0. Pakai f_add terbalik untuk menggabungkannya menjadi f (0 + 0), lalu susutkan dengan vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← f_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.3": {
+      "name": "Vektor lawan ke vektor lawan",
+      "teaches": "f mengirim vektor lawan ke vektor lawan",
+      "hints": [
+        "Untuk menunjukkan sesuatu adalah vektor lawan, tunjukkan bahwa jumlahnya vektor nol.",
+        "Setelah apply eq_vneg_of_vadd_eq_zero tujuannya adalah f v + f (-v) = 0. Pakai f_add terbalik untuk menggabungkannya menjadi f (v + -v), lalu tutup dengan vadd_neg dan f_zero dari level sebelumnya.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← f_add], rw [vadd_neg], rw [f_zero], rfl"
+      ]
+    },
+    "linmap.4": {
+      "name": "Mengirim vektor yang diregangkan",
+      "teaches": "Aturan kedua, f_smul: mengirim vektor yang diregangkan sama dengan meregangkan vektor yang dikirim",
+      "hints": [
+        "Aturan kedua pemetaan linear adalah f_smul: f (a * v) = a * f v. Gabungkan kedua aturan dan f mengirim \"diregangkan lalu dijumlahkan\" ke \"diregangkan lalu dijumlahkan\". Itulah arti kata linear.",
+        "Bagi menjadi f (a * u) + f (b * v) dengan f_add, lalu keluarkan bilangannya dengan f_smul dua kali.",
+        "rw [f_add], rw [f_smul], rw [f_smul], rfl"
+      ]
+    },
+    "linmap.5": {
+      "name": "Mengirim selisih",
+      "teaches": "f mengirim selisih ke selisih",
+      "hints": [
+        "Buka pengurangannya, kerjakan, lalu tutup lagi. Langkahnya sama dengan level 13 di dunia vektor.",
+        "Buat f (u + -v) dengan vsub_def dan bagi dengan f_add. Setelah f_neg mengubah f (-v) menjadi -f v, pakai vsub_def terbalik untuk menutupnya.",
+        "rw [vsub_def], rw [f_add], rw [f_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "linmap.6": {
+      "name": "Vektor yang dikirim ke vektor nol",
+      "teaches": "Kernel: vektor-vektor yang dikirim f ke vektor nol. Jumlah dua vektor di kernel ada di kernel",
+      "hints": [
+        "Vektor-vektor yang dikirim f ke vektor nol disebut kernel dari f. Jika f menjatuhkan bayangan, kernelnya adalah vektor-vektor yang searah dengan cahaya. Tunjukkan bahwa jumlah dua vektor di kernel juga ada di kernel.",
+        "Bagi menjadi f u + f v dengan f_add, lalu ubah keduanya menjadi 0 dengan h1 dan h2. vadd_zero menyusutkan 0 + 0.",
+        "rw [f_add], rw [h1], rw [h2], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.7": {
+      "name": "Latihan: Diregangkan pun tetap ke nol",
+      "teaches": "Vektor di kernel tetap di kernel saat diregangkan",
+      "hints": [
+        "Seberapa pun kamu meregangkan vektor di kernel, f tetap mengirimnya ke vektor nol.",
+        "Buat a * f v dengan f_smul, ubah f v menjadi 0 dengan h, dan smul_zero dari dunia vektor menutupnya.",
+        "rw [f_smul], rw [h], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.8": {
+      "name": "Selisih dua vektor yang ke tempat sama",
+      "teaches": "Selisih dua vektor yang pergi ke tempat yang sama ada di kernel",
+      "hints": [
+        "Jika f mengirim u dan v ke tempat yang sama, f mengirim selisihnya u - v ke vektor nol. Kernel mengumpulkan \"perbedaan yang tidak terlihat oleh f\".",
+        "Bagi menjadi f u - f v dengan f_sub, ubah f u menjadi f v dengan h, dan vsub_self menutupnya.",
+        "rw [f_sub], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.9": {
+      "name": "Latihan: Jika selisihnya ke nol",
+      "teaches": "Sebaliknya: jika selisihnya ada di kernel, keduanya pergi ke tempat yang sama",
+      "hints": [
+        "Ini level sebelumnya yang dibalik. Kerjakan asumsinya.",
+        "Pakai f_sub pada h dan ia menjadi f u - f v = 0. Terapkan eq_of_vsub_eq_zero pada h dan ia menjadi f u = f v.",
+        "rw [f_sub] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.10": {
+      "name": "Jika hanya vektor nol yang ke nol",
+      "teaches": "Jika kernel hanya berisi vektor nol, f mengirim vektor berbeda ke tempat berbeda",
+      "hints": [
+        "Ini salah satu fakta yang paling sering dipakai dalam aljabar linear. Asumsi hk berkata \"satu-satunya yang dikirim f ke vektor nol adalah vektor nol\". Maka dua vektor yang pergi ke tempat yang sama adalah vektor yang sama. Kamu tidak perlu membandingkan nilai fungsi satu per satu. Cukup lihat kernelnya.",
+        "Terapkan kartu f_sub_eq_zero dari level 8 pada h dan h menjadi f (u - v) = 0. Terapkan hk pada h dan jadilah u - v = 0, terapkan eq_of_vsub_eq_zero dan jadilah u = v.",
+        "apply f_sub_eq_zero at h, apply hk at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.11": {
+      "name": "Latihan: Dari belakang",
+      "teaches": "Sebaliknya: jika f mengirim vektor berbeda ke tempat berbeda, kernel hanya berisi vektor nol",
+      "hints": [
+        "0 di kanan pada f w = 0 bisa dibaca sebagai f 0, sebab f mengirim vektor nol ke vektor nol.",
+        "Pakai f_zero terbalik untuk mengubah h menjadi f w = f 0, terapkan hi pada h, dan ia menjadi w = 0.",
+        "rw [← f_zero] at h, apply hi at h, exact h"
+      ]
+    },
+    "linmap.12": {
+      "name": "Pemetaan kedua, g",
+      "teaches": "Pemetaan linear kedua g. Bukti untuk f berlaku juga dengan huruf yang diganti",
+      "hints": [
+        "Satu pemetaan linear lagi datang. g menaati dua aturan yang sama (g_add, g_smul). Yang sudah dibuktikan tentang f bisa dibuktikan tentang g dengan cara yang sama.",
+        "Sama seperti level 2. Setelah apply eq_zero_of_vadd_self, pakai g_add terbalik dan susutkan dengan vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← g_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.13": {
+      "name": "Satu pemetaan setelah yang lain",
+      "teaches": "Komposisi: kirim dengan f, lalu dengan g. Ia juga mengirim jumlah ke jumlah",
+      "hints": [
+        "g (f v) adalah v yang dikirim f, lalu hasilnya dikirim lagi oleh g. Dua pemetaan linear berturut-turut membentuk pemetaan linear. Kerjakan dari dalam ke luar.",
+        "Bagi bagian dalam menjadi f u + f v dengan f_add sehingga jadi g (f u + f v), lalu g_add membagi bagian luar.",
+        "rw [f_add], rw [g_add], rfl"
+      ]
+    },
+    "linmap.14": {
+      "name": "Latihan: Tetap nol setelah yang kedua",
+      "teaches": "Kernel f ada di dalam kernel komposisi",
+      "hints": [
+        "Vektor yang dikirim f ke vektor nol tetap vektor nol setelah g.",
+        "Ubah f v menjadi 0 dengan h, lalu pakai g_zero.",
+        "rw [h], rw [g_zero], rfl"
+      ]
+    },
+    "linmap.15": {
+      "name": "Vektor yang hanya diregangkan",
+      "teaches": "Vektor eigen: vektor yang arahnya dibiarkan f dan hanya diregangkan a kali",
+      "hints": [
+        "Vektor v dengan f v = a * v disebut vektor eigen dari f, dan a nilai eigennya. Artinya f tidak menyentuh arah v dan hanya membuatnya a kali lebih panjang. Tunjukkan bahwa jumlah dua vektor yang diregangkan dengan faktor yang sama juga diregangkan dengan faktor itu.",
+        "Bagi dengan f_add, lalu buat a * u + a * v dengan h1 dan h2. Buka ruas kanan dengan smul_add dan kedua ruas sama.",
+        "rw [f_add], rw [h1], rw [h2], rw [smul_add], rfl"
+      ]
+    },
+    "linmap.16": {
+      "name": "Latihan: Dikirim dua kali",
+      "teaches": "Menerapkan f dua kali pada vektor eigen meregangkannya a * a kali",
+      "hints": [
+        "Terapkan f dua kali pada vektor yang diregangkan a kali, dan ia diregangkan a * a kali.",
+        "Ubah f v di dalam menjadi a * v dengan h sehingga jadi f (a * v). Buat a * f v dengan f_smul, lalu pakai h lagi untuk mendapat a * (a * v). Buka ruas kanan dengan mul_smul dan keduanya cocok.",
+        "rw [h], rw [f_smul], rw [h], rw [mul_smul], rfl"
+      ]
+    },
+    "linmap.17": {
+      "name": "Dua faktor untuk satu vektor",
+      "teaches": "Jika satu vektor diregangkan a kali dan juga b kali",
+      "hints": [
+        "Misalkan f meregangkan vektor yang sama a kali dan juga b kali. Maka a * v dan b * v adalah vektor yang sama, jadi selisihnya (a - b) * v adalah vektor nol.",
+        "Buka menjadi a * v - b * v = 0 dengan sub_smul. Pakai h1 terbalik untuk mengubah a * v menjadi f v dan h2 terbalik untuk mengubah b * v menjadi f v, dan vsub_self menutupnya.",
+        "rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.18": {
+      "name": "Pemetaan yang hasilnya sama jika dilakukan dua kali",
+      "teaches": "Proyeksi: pemetaan yang hasilnya sama dilakukan dua kali maupun sekali",
+      "hints": [
+        "Bayangan dari bayangan adalah bayangan yang sama. Pemetaan dengan f (f w) = f w disebut proyeksi. Asumsi hp mengatakan itu. Pada proyeksi, vektor dikurangi bayangannya sendiri, v - f v, ada di kernel.",
+        "Bagi menjadi f v - f (f v) dengan f_sub, ubah f (f v) menjadi f v dengan hp, dan vsub_self menutupnya.",
+        "rw [f_sub], rw [hp], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.19": {
+      "name": "Bos: Pemetaan yang lenyap jika dilakukan dua kali",
+      "teaches": "Jika f dilakukan dua kali menghasilkan vektor nol, \"tambah f\" bisa dibatalkan dengan \"kurang f\"",
+      "hints": [
+        "Asumsi hn berkata bahwa menerapkan f dua kali mengubah apa pun menjadi vektor nol. Misalkan f seperti itu memindahkan vektor v ke v + f v. Ambil f dari vektor yang sudah dipindah, dan kamu kembali ke v. Ini sama dengan (1 + x)(1 - x) = 1 - x * x pada bilangan.",
+        "Bagi f (v + f v) menjadi f v + f (f v) dengan f_add, lalu sisakan hanya f v dengan hn dan vadd_zero. Buka sisanya, v + f v - f v = v, dengan vsub_def, kumpulkan f v + -f v dengan vadd_assoc, lalu hilangkan dengan vadd_neg dan vadd_zero.",
+        "rw [f_add], rw [hn], rw [vadd_zero], rw [vsub_def], rw [vadd_assoc], rw [vadd_neg], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.c1": {
+      "name": "Tantangan: Kembali ke tempat jika dilakukan dua kali",
+      "teaches": "Pada pemetaan yang kembali ke awal jika dilakukan dua kali, v + f v tidak bergerak",
+      "hints": [
+        "Ada pemetaan yang kembali ke awal jika dilakukan dua kali, seperti pencerminan pada cermin (hi). f seperti itu membiarkan v + f v di tempatnya.",
+        "Bagi menjadi f v + f (f v) dengan f_add dan ubah f (f v) menjadi v dengan hi sehingga jadi f v + v. Balik dengan vadd_comm.",
+        "rw [f_add], rw [hi], rw [vadd_comm], rfl"
+      ]
+    },
+    "linmap.c2": {
+      "name": "Tantangan: Dua pemetaan yang bisa ditukar",
+      "teaches": "Jika f dan g bisa ditukar, g mengirim vektor eigen f ke vektor eigen",
+      "hints": [
+        "Asumsi hc berkata bahwa f dan g memberi hasil yang sama dalam urutan mana pun. Jika f meregangkan v a kali, maka f juga meregangkan g v a kali.",
+        "Ubah f (g v) menjadi g (f v) dengan hc, dan f v menjadi a * v dengan h. g_smul mengeluarkan a.",
+        "rw [hc], rw [h], rw [g_smul], rfl"
+      ]
+    },
+    "linmap.c3": {
+      "name": "Tantangan: Jika ada pemetaan yang membatalkan f",
+      "teaches": "Jika ada pemetaan yang membatalkan f, f mengirim vektor berbeda ke tempat berbeda",
+      "hints": [
+        "Asumsi hl berkata bahwa g mengembalikan apa yang dikirim f ke tempatnya. Maka dua vektor yang dikirim f ke tempat yang sama adalah vektor yang sama. Keluarkan hl untuk u.",
+        "Keluarkan g (f u) = u dengan have h2 := hl u. Ubah f u menjadi f v dengan h sehingga jadi g (f v) = u, susutkan ruas kiri menjadi v dengan hl, dan h2 menjadi v = u. Ubah v pada tujuan menjadi u dengan h2 dan selesai.",
+        "have h2 := hl u, rw [h] at h2, rw [hl] at h2, rw [h2], rfl"
+      ]
+    },
+    "linmap.c4": {
+      "name": "Tantangan: Dengan faktor berbeda, hanya vektor nol yang diregangkan oleh keduanya",
+      "teaches": "Nilai eigen berbeda, vektor eigen berbeda, saat selisihnya bisa \"dibagi\"",
+      "hints": [
+        "Jika f meregangkan suatu vektor a kali dan juga b kali, maka (a - b) * v = 0 (level 17). Untuk berkata v = 0 dari situ kamu harus membagi dengan a - b, padahal di gelanggang tidak bisa membagi. Karena itu asumsi hc memberi pasangan c yang dikalikan dengan a - b hasilnya 1. v adalah 1 * v, dan 1 adalah c * (a - b).",
+        "Pakai one_smul v terbalik agar tujuannya menjadi 1 * v = 0, lalu pakai hc terbalik untuk mengubahnya menjadi c * (a - b) * v. Buka menjadi c * ((a - b) * v) dengan mul_smul dan bagi bagian dalamnya menjadi a * v - b * v dengan sub_smul. Pakai h1 dan h2 terbalik untuk mengubah keduanya menjadi f v, dan vsub_self serta smul_zero menutupnya.",
+        "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
+      ]
     }
   },
   "cards": {
@@ -6036,6 +6441,102 @@
     },
     "MyNat.exists_prime_factor_lt": {
       "about": "Bilangan yang paling sedikit 2 punya faktor prima. Supaya induksi bisa menjangkau, pernyataannya diperluas menjadi tentang \"m yang lebih kecil dari n\" (succ m ≤ n). Kartu ini menerima asumsi succ m ≤ n dan 2 ≤ m, jadi pakailah dengan have. Untuk memakainya pada satu m saja, taruh succ m di tempat n dan beri le_refl (succ m)."
+    },
+    "Rng.vadd_comm": {
+      "about": "Aturan vektor: urutan menjumlahkan vektor tidak penting. Ini aturan yang sama dengan add_comm pada gelanggang. Karena milik vektor, namanya diawali v."
+    },
+    "Rng.vadd_zero": {
+      "about": "Aturan vektor: menambahkan vektor nol 0 tidak mengubah apa pun. 0 di sini adalah vektor, bukan bilangan."
+    },
+    "Rng.zero_vadd": {
+      "about": "Menambahkan vektor nol di depan juga tidak mengubah apa pun."
+    },
+    "Rng.vadd_assoc": {
+      "about": "Aturan vektor: saat menjumlahkan tiga vektor, tanda kurung boleh diletakkan di mana saja."
+    },
+    "Rng.vadd_neg": {
+      "about": "Aturan vektor: -v adalah vektor lawan dari v. Dijumlahkan dengan v hasilnya vektor nol."
+    },
+    "Rng.vsub_def": {
+      "about": "Pengurangan vektor u - v adalah tulisan pendek untuk u + -v. Buka pengurangan dengan kartu ini untuk mengerjakannya, dan pakai secara terbalik untuk menutupnya lagi."
+    },
+    "Rng.vsub_self": {
+      "about": "Vektor dikurangi dirinya sendiri adalah vektor nol."
+    },
+    "Rng.add_smul": {
+      "about": "Aturan meregangkan: (a + b) kali suatu vektor adalah a kali ditambah b kali. Membagi di sisi bilangan."
+    },
+    "Rng.one_smul": {
+      "about": "Aturan meregangkan: 1 kali suatu vektor adalah vektor itu sendiri."
+    },
+    "Rng.two_smul": {
+      "about": "(1 + 1) kali suatu vektor adalah vektor itu dijumlahkan dengan dirinya sendiri."
+    },
+    "Rng.eq_zero_of_vadd_self": {
+      "about": "Satu-satunya vektor yang tetap sama saat dijumlahkan dengan dirinya sendiri adalah vektor nol. Saat tujuannya \"… = 0\", apply menukarnya menjadi \"apakah ia tetap sama saat dijumlahkan dengan dirinya sendiri?\". Buktinya sama dengan eq_zero_of_add_self pada gelanggang, jadi kartu ini diterima tanpa bukti."
+    },
+    "Rng.zero_smul": {
+      "about": "Bilangan 0 kali suatu vektor adalah vektor nol. 0 di kiri adalah bilangan dan 0 di kanan adalah vektor nol."
+    },
+    "Rng.smul_add": {
+      "about": "Aturan meregangkan: meregangkan jumlah vektor sama dengan menjumlahkan vektor yang sudah diregangkan. Membagi di sisi vektor."
+    },
+    "Rng.smul_zero": {
+      "about": "Vektor nol tetap vektor nol, seberapa pun diregangkan."
+    },
+    "Rng.eq_vneg_of_vadd_eq_zero": {
+      "about": "Vektor yang menghasilkan vektor nol saat dijumlahkan dengan u adalah -u. Saat tujuannya \"… = -u\", apply menukarnya menjadi \"apakah jumlahnya vektor nol?\". Buktinya sama dengan eq_neg_of_add_eq_zero pada gelanggang, jadi kartu ini diterima tanpa bukti."
+    },
+    "Rng.neg_smul": {
+      "about": "-a kali suatu vektor adalah lawan dari a kali vektor itu."
+    },
+    "Rng.neg_one_smul": {
+      "about": "-1 kali suatu vektor adalah vektor lawannya. Dipakai terbalik, kartu ini mengubah vektor lawan menjadi perkalian dengan -1, sehingga aturan meregangkan bisa dipakai."
+    },
+    "Rng.smul_neg": {
+      "about": "a kali vektor lawan adalah lawan dari a kali vektor itu."
+    },
+    "Rng.mul_smul": {
+      "about": "Aturan meregangkan: (a * b) kali suatu vektor adalah b kali, lalu a kali hasilnya."
+    },
+    "Rng.smul_comm": {
+      "about": "Saat meregangkan dua kali, urutannya tidak penting."
+    },
+    "Rng.smul_sub": {
+      "about": "Meregangkan selisih vektor sama dengan mengurangkan vektor yang sudah diregangkan."
+    },
+    "Rng.sub_smul": {
+      "about": "(a - b) kali suatu vektor adalah a kali dikurangi b kali."
+    },
+    "Rng.eq_of_vsub_eq_zero": {
+      "about": "Jika selisihnya vektor nol, kedua vektor itu sama. Masukkan asumsi u - v = 0 dan keluar u = v. Buktinya sama dengan eq_of_sub_eq_zero pada gelanggang, jadi kartu ini diterima tanpa bukti."
+    },
+    "Rng.f_add": {
+      "about": "Aturan 1 pemetaan linear: f mengirim jumlah ke jumlah."
+    },
+    "Rng.f_smul": {
+      "about": "Aturan 2 pemetaan linear: mengirim vektor yang diregangkan sama dengan meregangkan vektor yang dikirim. Bilangannya keluar dari f."
+    },
+    "Rng.f_zero": {
+      "about": "f mengirim vektor nol ke vektor nol."
+    },
+    "Rng.f_neg": {
+      "about": "f mengirim vektor lawan ke vektor lawan."
+    },
+    "Rng.f_sub": {
+      "about": "f mengirim selisih ke selisih."
+    },
+    "Rng.f_sub_eq_zero": {
+      "about": "Jika f mengirim dua vektor ke tempat yang sama, f mengirim selisihnya ke vektor nol. Masukkan asumsi f u = f v dan keluar f (u - v) = 0."
+    },
+    "Rng.g_add": {
+      "about": "Aturan 1 pemetaan linear kedua g: g mengirim jumlah ke jumlah."
+    },
+    "Rng.g_smul": {
+      "about": "Aturan 2 pemetaan linear kedua g: mengirim vektor yang diregangkan sama dengan meregangkan vektor yang dikirim."
+    },
+    "Rng.g_zero": {
+      "about": "g mengirim vektor nol ke vektor nol."
     }
   }
 }

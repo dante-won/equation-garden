@@ -11,6 +11,9 @@
     },
     "prime": {
       "name": "Primos"
+    },
+    "linear": {
+      "name": "Álgebra lineal"
     }
   },
   "worlds": {
@@ -100,6 +103,12 @@
     },
     "factor": {
       "name": "Factores primos y factoriales"
+    },
+    "vec": {
+      "name": "Vectores"
+    },
+    "linmap": {
+      "name": "Aplicaciones lineales"
     }
   },
   "stages": {
@@ -5304,6 +5313,402 @@
         "Primero haz 2 ≤ succ (fact n): aplica succ_le_succ a fact_pos n y usa two_eq_succ_one al revés. Mételo en exists_prime_factor_lt junto con le_refl (succ (succ (fact n))) y sale un factor primo de succ (fact n). Saca c, hc : Prime c y h3 : c ∣ succ (fact n) con obtain y cases, y luego use c, constructor, exact hc. Separa el succ n ≤ c que queda con have h4 := le_or_lt c n. Si c ≤ n, haz 1 ≤ c, obtén c ∣ fact n con dvd_fact, y coprime_succ da c = 1. hc pasa a ser Prime 1, una contradicción. La otra rama es el objetivo tal cual.",
         "have h := fact_pos n, apply succ_le_succ at h, rw [← two_eq_succ_one] at h, have h2 := le_refl (succ (succ (fact n))), have h3 := exists_prime_factor_lt h2 h, obtain h3, cases hc, use c, constructor, exact hc, have h4 := le_or_lt c n, cases h4, have h5 := two_le_of_prime hc, have h6 := one_le_succ 1, rw [← two_eq_succ_one] at h6, have h7 := le_trans h6 h5, have h8 := dvd_fact h7 h4, have h9 := coprime_succ h8 h3, rw [h9] at hc, apply not_prime_one at hc, contradiction, exact h4"
       ]
+    },
+    "vec.1": {
+      "name": "Sumar 0 por delante",
+      "teaches": "Un nuevo tipo de cosa, los vectores (u, v, w), y las reglas para sumarlos. Sumar el vector cero 0 no cambia nada",
+      "hints": [
+        "Has llegado a un árbol nuevo. Sus protagonistas son los vectores. Los vectores se escriben u, v, w, y puedes pensar en ellos como flechas con dirección y longitud. Los vectores se pueden sumar, y hay un vector 0 (el vector cero) que no cambia nada al sumarlo. Los números a, b, c del anillo también aparecen, pero son de otro tipo. Las cartas de suma de vectores llevan una v delante del nombre (vadd_comm, vadd_zero). Muestra que sumar el vector cero por delante no cambia nada.",
+        "Es la misma demostración que el nivel 1 de \"Sumas y restas\". Voltea 0 + v a v + 0 con vadd_comm y quita el 0 con vadd_zero.",
+        "rw [vadd_comm], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.2": {
+      "name": "Práctica: Paréntesis y orden",
+      "teaches": "En la suma de vectores los paréntesis también se mueven (vadd_assoc)",
+      "hints": [
+        "Al sumar tres vectores, los paréntesis pueden ir en cualquier sitio (vadd_assoc). Junto con la regla del orden puedes sumarlos en el orden que quieras.",
+        "Usa vadd_assoc al revés para obtener u + v + w, voltea solo los dos primeros con vadd_comm u v y devuelve los paréntesis con vadd_assoc.",
+        "rw [← vadd_assoc], rw [vadd_comm u v], rw [vadd_assoc], rfl"
+      ]
+    },
+    "vec.3": {
+      "name": "Menos sí mismo",
+      "teaches": "El vector opuesto -v y la resta. u - v es una forma corta de escribir u + -v",
+      "hints": [
+        "-v es el vector opuesto de v. Tiene la misma longitud y la dirección contraria, así que sumado a v da el vector cero (vadd_neg). La resta u - v es una forma corta de escribir u + -v (vsub_def).",
+        "Despliega v - v en v + -v con vsub_def y vadd_neg lo convierte en 0.",
+        "rw [vsub_def], rw [vadd_neg], rfl"
+      ]
+    },
+    "vec.4": {
+      "name": "El doble",
+      "teaches": "Un número estira un vector. a * v es v hecho a veces más largo",
+      "hints": [
+        "Un vector se puede multiplicar por un número del anillo. a * v es el vector v estirado a veces. Siempre se escribe número * vector, en ese orden. Has recibido dos cartas de regla. add_smul dice (a + b) * v = a * v + b * v y one_smul dice 1 * v = v. Muestra que (1 + 1) veces v es v sumado consigo mismo.",
+        "Reparte (1 + 1) * v en 1 * v + 1 * v con add_smul y cambia 1 * v por v con one_smul. rw cambia de una vez todas las copias de la misma forma.",
+        "rw [add_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.5": {
+      "name": "0 veces es el vector cero",
+      "teaches": "0 veces un vector es el vector cero. Cambia \"¿es el vector cero?\" por \"¿se queda igual al sumarse consigo mismo?\"",
+      "hints": [
+        "Multiplicar por el número 0 da el vector cero. El 0 a la izquierda del igual es un número y el de la derecha es el vector cero. Esto es un teorema, no una regla. La carta que has recibido, eq_zero_of_vadd_self, dice \"si v + v = v entonces v = 0\". Es la idea que usaste en el mundo del anillo para mostrar a * 0 = 0, y la demostración es la misma, así que la recibes tal cual.",
+        "Pon eq_zero_of_vadd_self en apply y el objetivo pasa a ser 0 * v + 0 * v = 0 * v. Usa add_smul al revés para plegarlo en (0 + 0) * v, y la carta add_zero del anillo reduce 0 + 0 a 0.",
+        "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
+      ]
+    },
+    "vec.6": {
+      "name": "Estirar el vector cero",
+      "teaches": "El vector cero sigue siendo el vector cero por mucho que se estire. La regla smul_add reparte por el lado del vector",
+      "hints": [
+        "Por mucho que estires el vector cero, sigue siendo el vector cero. La nueva carta de regla smul_add dice a * (u + v) = a * u + a * v. Usa la idea del nivel anterior, esta vez por el lado del vector.",
+        "Después de apply eq_zero_of_vadd_self, usa smul_add al revés para plegar el objetivo en a * (0 + 0) y reduce el interior a 0 con vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← smul_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.7": {
+      "name": "Multiplicar por el número opuesto",
+      "teaches": "El número opuesto da el vector opuesto. Cambia \"¿es el vector opuesto?\" por \"¿la suma es el vector cero?\"",
+      "hints": [
+        "-a veces un vector es el opuesto de a veces el vector. La carta que has recibido, eq_vneg_of_vadd_eq_zero, dice \"si u + v = 0 entonces v = -u\". Para mostrar que algo es el vector opuesto, muestra que la suma es el vector cero.",
+        "Pon eq_vneg_of_vadd_eq_zero en apply y el objetivo pasa a ser a * v + -a * v = 0. Usa add_smul al revés para plegarlo en (a + -a) * v, forma 0 * v con add_neg y usa el zero_smul que hiciste antes.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
+      ]
+    },
+    "vec.8": {
+      "name": "-1 veces es el vector opuesto",
+      "teaches": "El vector estirado -1 veces es el vector opuesto",
+      "hints": [
+        "El vector opuesto -v es v estirado -1 veces. Con esta carta, el trabajo con vectores opuestos se puede hacer con las reglas de multiplicar. La usarás en el jefe de este mundo.",
+        "Cambia -1 * v por -(1 * v) con neg_smul y reduce 1 * v a v con one_smul.",
+        "rw [neg_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.9": {
+      "name": "Estirar el vector opuesto",
+      "teaches": "Estirar el vector opuesto da el vector opuesto",
+      "hints": [
+        "Es la pareja del nivel 7. Esta vez el signo menos está en el vector. Usa la misma idea con smul_add.",
+        "Después de apply eq_vneg_of_vadd_eq_zero el objetivo es a * v + a * -v = 0. Usa smul_add al revés para plegarlo en a * (v + -v) y ciérralo con vadd_neg y smul_zero.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← smul_add], rw [vadd_neg], rw [smul_zero], rfl"
+      ]
+    },
+    "vec.10": {
+      "name": "Práctica: Mover el signo",
+      "teaches": "El signo es el mismo en el número que en el vector",
+      "hints": [
+        "a * -v y -a * v son los dos -(a * v).",
+        "Cambia el lado izquierdo por -(a * v) con smul_neg y el derecho con neg_smul.",
+        "rw [smul_neg], rw [neg_smul], rfl"
+      ]
+    },
+    "vec.11": {
+      "name": "El orden de estirar",
+      "teaches": "Estirar dos veces es estirar una vez por el producto (mul_smul)",
+      "hints": [
+        "La nueva carta de regla mul_smul dice a * b * v = a * (b * v). Estirar b veces y luego a veces es estirar a * b veces. Un producto de números se puede voltear (mul_comm), así que el orden de estirar también.",
+        "Usa mul_smul al revés para plegarlo en a * b * v, voltéalo a b * a * v con la carta mul_comm del anillo y despliégalo otra vez con mul_smul.",
+        "rw [← mul_smul], rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.12": {
+      "name": "Práctica: Desplegar un producto",
+      "teaches": "Voltea el producto y luego despliégalo",
+      "hints": [
+        "a * b * v es el vector estirado (a * b) veces. Voltea primero el producto de números.",
+        "Forma b * a * v con mul_comm y despliégalo en b * (a * v) con mul_smul.",
+        "rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.13": {
+      "name": "Estirar una resta",
+      "teaches": "Despliega la resta, haz el trabajo y vuelve a plegarla",
+      "hints": [
+        "Estirar una resta de vectores da la resta de los vectores estirados. Despliega la resta en una suma y un vector opuesto, y pliégala otra vez en una resta cuando el trabajo esté hecho.",
+        "Forma a * (u + -v) con vsub_def y repártelo con smul_add. Cuando smul_neg haya cambiado a * -v por -(a * v), usa vsub_def al revés para plegarlo en una resta.",
+        "rw [vsub_def], rw [smul_add], rw [smul_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.14": {
+      "name": "Estirar por una resta",
+      "teaches": "La resta de números funciona igual",
+      "hints": [
+        "Esta vez la resta está por el lado del número. La resta de números se despliega con la carta sub_def del anillo.",
+        "Forma (a + -b) * v con sub_def y repártelo con add_smul. Cuando neg_smul haya cambiado -b * v por -(b * v), usa vsub_def al revés para plegarlo.",
+        "rw [sub_def], rw [add_smul], rw [neg_smul], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.15": {
+      "name": "Si la diferencia estira hasta cero",
+      "teaches": "Una carta recibida, eq_of_vsub_eq_zero: si la resta es el vector cero, los dos vectores son iguales",
+      "hints": [
+        "La carta que has recibido, eq_of_vsub_eq_zero, dice \"si u - v = 0 entonces u = v\". La demostración es la misma que en el anillo, así que la recibes tal cual. Muestra que si (a - b) veces v es el vector cero, entonces a veces v y b veces v son iguales.",
+        "Usa sub_smul en la hipótesis h y pasa a ser a * v - b * v = 0. Aplica eq_of_vsub_eq_zero a h y se convierte en a * v = b * v.",
+        "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "vec.16": {
+      "name": "Práctica: Al revés",
+      "teaches": "También funciona al revés",
+      "hints": [
+        "Es el nivel anterior dado la vuelta. Esta vez trabaja sobre el objetivo.",
+        "Despliega el objetivo en a * v - b * v = 0 con sub_smul, cambia a * v por b * v con h y vsub_self lo cierra.",
+        "rw [sub_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.17": {
+      "name": "Jefe: El opuesto de una suma",
+      "teaches": "Mira el vector opuesto como -1 veces, y una sola regla de repartir lo termina",
+      "hints": [
+        "El opuesto de una suma es la suma de los opuestos. En el anillo lo demostraste por el camino largo, solo con las reglas de sumar. Con vectores hay un atajo. neg_one_smul, del nivel 8, decía que -v es -1 * v. Mira el vector opuesto como -1 veces.",
+        "Usa neg_one_smul al revés y el -(u + v) de la izquierda pasa a ser -1 * (u + v). Repártelo en -1 * u + -1 * v con smul_add y usa neg_one_smul dos veces para devolverlo a -u + -v.",
+        "rw [← neg_one_smul], rw [smul_add], rw [neg_one_smul], rw [neg_one_smul], rfl"
+      ]
+    },
+    "vec.c1": {
+      "name": "Desafío: Si los dobles son iguales",
+      "teaches": "Trabaja con la diferencia de los vectores estirados",
+      "hints": [
+        "Aquí hay dos vectores cuyos dobles son iguales. El doble de su diferencia es el vector cero.",
+        "Reparte en (1 + 1) * u - (1 + 1) * v con smul_sub y forma u + u - (v + v) con two_smul dos veces. Reescribe con h y vsub_self lo cierra.",
+        "rw [smul_sub], rw [two_smul], rw [two_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.c2": {
+      "name": "Desafío: El opuesto del opuesto",
+      "teaches": "Mira el opuesto del opuesto como -1 * -1 = 1",
+      "hints": [
+        "El opuesto del vector opuesto es el vector del principio. Estirar -1 veces dos veces es estirar (-1 * -1) veces, es decir, 1 vez. Pero Lean no calcula -1 * -1 por sí solo. Busca un rodeo con las cartas que tienes.",
+        "Usa neg_one_smul v al revés para cambiar el -v de dentro por -1 * v, lo que da -(-1 * v). Usa neg_smul al revés para obtener - -1 * v, y la carta neg_neg del anillo reduce - -1 a 1. Termina con one_smul.",
+        "rw [← neg_one_smul v], rw [← neg_smul], rw [neg_neg], rw [one_smul], rfl"
+      ]
+    },
+    "vec.c3": {
+      "name": "Desafío: Si el doble y el triple son cero",
+      "teaches": "El triple es el doble más una vez",
+      "hints": [
+        "Un vector cuyo doble y cuyo triple son el vector cero es el vector cero, porque al quitar el doble del triple queda el propio vector.",
+        "Usa add_smul en h2 y se reparte en (1 + 1) * v + 1 * v = 0. Cambia la primera parte por 0 con h, ordena con zero_vadd y one_smul, y h2 es v = 0.",
+        "rw [add_smul] at h2, rw [h] at h2, rw [zero_vadd] at h2, rw [one_smul] at h2, exact h2"
+      ]
+    },
+    "vec.c4": {
+      "name": "Desafío: Un estirón que se puede deshacer",
+      "teaches": "Un número con una pareja que multiplica a 1 se puede deshacer",
+      "hints": [
+        "No se puede dividir por un número del anillo. Así que a * v = 0 no te deja decir v = 0. Pero sí si a tiene una pareja b con a * b = 1. v es 1 * v, y 1 es a * b.",
+        "Usa one_smul v al revés para que el objetivo sea 1 * v = 0, y usa h al revés para cambiar 1 por a * b. Forma b * a * v con mul_comm y despliégalo en b * (a * v) con mul_smul. Entonces h2 cambia a * v por 0 y smul_zero lo cierra.",
+        "rw [← one_smul v], rw [← h], rw [mul_comm], rw [mul_smul], rw [h2], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.1": {
+      "name": "Enviar una suma",
+      "teaches": "Una letra nueva f y la carta de regla f_add: f envía una suma a la suma",
+      "hints": [
+        "La protagonista de este mundo es la aplicación lineal f. f es una función que recibe un vector y da un vector, y cumple dos reglas. La primera es f_add: enviar una suma da lo mismo que sumar lo enviado. Girar, estirar y proyectar una sombra son funciones así.",
+        "u + v + w es (u + v) + w. Usa f_add una vez y obtienes f (u + v) + f w. Úsala otra vez y f (u + v) también se reparte.",
+        "rw [f_add], rw [f_add], rfl"
+      ]
+    },
+    "linmap.2": {
+      "name": "El vector cero va al vector cero",
+      "teaches": "f envía el vector cero al vector cero",
+      "hints": [
+        "Una función que envía sumas a sumas envía el vector cero al vector cero. Recuerda la carta que cambia \"¿es el vector cero?\" por \"¿se queda igual al sumarse consigo mismo?\".",
+        "Después de apply eq_zero_of_vadd_self el objetivo es f 0 + f 0 = f 0. Usa f_add al revés para plegarlo en f (0 + 0) y redúcelo con vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← f_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.3": {
+      "name": "El opuesto va al opuesto",
+      "teaches": "f envía un vector opuesto al vector opuesto",
+      "hints": [
+        "Para mostrar que algo es el vector opuesto, muestra que la suma es el vector cero.",
+        "Después de apply eq_vneg_of_vadd_eq_zero el objetivo es f v + f (-v) = 0. Usa f_add al revés para plegarlo en f (v + -v) y ciérralo con vadd_neg y el f_zero del nivel anterior.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← f_add], rw [vadd_neg], rw [f_zero], rfl"
+      ]
+    },
+    "linmap.4": {
+      "name": "Enviar un vector estirado",
+      "teaches": "La segunda regla, f_smul: enviar un vector estirado es lo mismo que estirar el enviado",
+      "hints": [
+        "La segunda regla de una aplicación lineal es f_smul: f (a * v) = a * f v. Junta las dos reglas y f envía \"estirado y sumado\" a \"estirado y sumado\". Eso es lo que significa la palabra lineal.",
+        "Reparte en f (a * u) + f (b * v) con f_add y saca los números fuera con f_smul dos veces.",
+        "rw [f_add], rw [f_smul], rw [f_smul], rfl"
+      ]
+    },
+    "linmap.5": {
+      "name": "Enviar una resta",
+      "teaches": "f envía una resta a la resta",
+      "hints": [
+        "Despliega la resta, haz el trabajo y vuelve a plegarla. Son los mismos pasos que el nivel 13 del mundo de los vectores.",
+        "Forma f (u + -v) con vsub_def y repártelo con f_add. Cuando f_neg haya cambiado f (-v) por -f v, usa vsub_def al revés para plegarlo.",
+        "rw [vsub_def], rw [f_add], rw [f_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "linmap.6": {
+      "name": "Vectores enviados al vector cero",
+      "teaches": "El núcleo: los vectores que f envía al vector cero. La suma de dos vectores del núcleo está en el núcleo",
+      "hints": [
+        "Los vectores que f envía al vector cero forman el núcleo de f. Si f proyecta una sombra, el núcleo son los vectores que siguen la dirección de la luz. Muestra que la suma de dos vectores del núcleo también está en el núcleo.",
+        "Reparte en f u + f v con f_add y cambia los dos por 0 con h1 y h2. vadd_zero reduce 0 + 0.",
+        "rw [f_add], rw [h1], rw [h2], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.7": {
+      "name": "Práctica: Estirado, sigue yendo a cero",
+      "teaches": "Un vector del núcleo sigue en el núcleo al estirarlo",
+      "hints": [
+        "Por mucho que estires un vector del núcleo, f lo sigue enviando al vector cero.",
+        "Forma a * f v con f_smul, cambia f v por 0 con h, y smul_zero, del mundo de los vectores, lo cierra.",
+        "rw [f_smul], rw [h], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.8": {
+      "name": "La diferencia de dos que van al mismo sitio",
+      "teaches": "La diferencia de dos vectores que van al mismo sitio está en el núcleo",
+      "hints": [
+        "Si f envía u y v al mismo sitio, envía su diferencia u - v al vector cero. El núcleo reúne \"las diferencias que f no distingue\".",
+        "Reparte en f u - f v con f_sub, cambia f u por f v con h y vsub_self lo cierra.",
+        "rw [f_sub], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.9": {
+      "name": "Práctica: Si la diferencia va a cero",
+      "teaches": "Al revés: si la diferencia está en el núcleo, van al mismo sitio",
+      "hints": [
+        "Es el nivel anterior dado la vuelta. Trabaja sobre la hipótesis.",
+        "Usa f_sub en h y pasa a ser f u - f v = 0. Aplica eq_of_vsub_eq_zero a h y se convierte en f u = f v.",
+        "rw [f_sub] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.10": {
+      "name": "Si solo el vector cero va a cero",
+      "teaches": "Si en el núcleo solo está el vector cero, f envía vectores distintos a sitios distintos",
+      "hints": [
+        "Es uno de los hechos más usados del álgebra lineal. La hipótesis hk dice \"lo único que f envía al vector cero es el vector cero\". Entonces dos vectores que fueron al mismo sitio son el mismo vector. No hace falta comparar los valores de la función uno por uno. Basta con mirar el núcleo.",
+        "Aplica la carta f_sub_eq_zero del nivel 8 a h y h pasa a ser f (u - v) = 0. Aplica hk a h y es u - v = 0, aplica eq_of_vsub_eq_zero y es u = v.",
+        "apply f_sub_eq_zero at h, apply hk at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.11": {
+      "name": "Práctica: Hacia atrás",
+      "teaches": "Al revés: si f envía vectores distintos a sitios distintos, en el núcleo solo está el vector cero",
+      "hints": [
+        "El 0 a la derecha de f w = 0 se puede ver como f 0, porque f envía el vector cero al vector cero.",
+        "Usa f_zero al revés para cambiar h por f w = f 0, aplica hi a h y pasa a ser w = 0.",
+        "rw [← f_zero] at h, apply hi at h, exact h"
+      ]
+    },
+    "linmap.12": {
+      "name": "Una segunda aplicación, g",
+      "teaches": "Una segunda aplicación lineal g. Una demostración hecha para f sirve cambiando la letra",
+      "hints": [
+        "Ha llegado otra aplicación lineal. g cumple las mismas dos reglas (g_add, g_smul). Lo que se demostró sobre f se demuestra sobre g de la misma manera.",
+        "Es igual que el nivel 2. Después de apply eq_zero_of_vadd_self, usa g_add al revés y reduce con vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← g_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.13": {
+      "name": "Una aplicación tras otra",
+      "teaches": "Composición: enviar con f y luego con g. También envía sumas a sumas",
+      "hints": [
+        "g (f v) es v enviado por f y el resultado enviado otra vez por g. Dos aplicaciones lineales una tras otra forman una aplicación lineal. Trabaja de dentro hacia fuera.",
+        "Reparte el interior en f u + f v con f_add para obtener g (f u + f v), y g_add reparte el exterior.",
+        "rw [f_add], rw [g_add], rfl"
+      ]
+    },
+    "linmap.14": {
+      "name": "Práctica: Sigue siendo cero tras la segunda",
+      "teaches": "El núcleo de f está dentro del núcleo de la composición",
+      "hints": [
+        "Un vector que f envió al vector cero sigue siendo el vector cero después de g.",
+        "Cambia f v por 0 con h y usa g_zero.",
+        "rw [h], rw [g_zero], rfl"
+      ]
+    },
+    "linmap.15": {
+      "name": "Vectores que solo se estiran",
+      "teaches": "Vectores propios: vectores a los que f deja la dirección y solo estira a veces",
+      "hints": [
+        "Un vector v con f v = a * v se llama vector propio de f, y a su valor propio. Significa que f no toca la dirección de v y solo lo hace a veces más largo. Muestra que la suma de dos vectores estirados por el mismo factor también se estira por ese factor.",
+        "Reparte con f_add y forma a * u + a * v con h1 y h2. Despliega el lado derecho con smul_add y los dos lados son iguales.",
+        "rw [f_add], rw [h1], rw [h2], rw [smul_add], rfl"
+      ]
+    },
+    "linmap.16": {
+      "name": "Práctica: Enviado dos veces",
+      "teaches": "Aplicar f dos veces a un vector propio lo estira a * a veces",
+      "hints": [
+        "Aplica f dos veces a un vector que se estira a veces y se estira a * a veces.",
+        "Cambia el f v de dentro por a * v con h para obtener f (a * v). Forma a * f v con f_smul y usa h otra vez para obtener a * (a * v). Despliega el lado derecho con mul_smul y coinciden.",
+        "rw [h], rw [f_smul], rw [h], rw [mul_smul], rfl"
+      ]
+    },
+    "linmap.17": {
+      "name": "Dos factores para un vector",
+      "teaches": "Si un vector se estira a veces y también b veces",
+      "hints": [
+        "Supón que f estira el mismo vector a veces y también b veces. Entonces a * v y b * v son el mismo vector, así que su diferencia (a - b) * v es el vector cero.",
+        "Despliega en a * v - b * v = 0 con sub_smul. Usa h1 al revés para cambiar a * v por f v y h2 al revés para cambiar b * v por f v, y vsub_self lo cierra.",
+        "rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.18": {
+      "name": "Una aplicación que da lo mismo hecha dos veces",
+      "teaches": "Proyección: una aplicación que da el mismo resultado hecha dos veces que una",
+      "hints": [
+        "La sombra de una sombra es la misma sombra. Una aplicación con f (f w) = f w se llama proyección. La hipótesis hp lo dice. En una proyección, un vector menos su propia sombra, v - f v, está en el núcleo.",
+        "Reparte en f v - f (f v) con f_sub, cambia f (f v) por f v con hp y vsub_self lo cierra.",
+        "rw [f_sub], rw [hp], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.19": {
+      "name": "Jefe: Una aplicación que desaparece hecha dos veces",
+      "teaches": "Cuando f hecha dos veces da el vector cero, \"más f\" se deshace con \"menos f\"",
+      "hints": [
+        "La hipótesis hn dice que aplicar f dos veces convierte cualquier cosa en el vector cero. Supón que una f así movió un vector v a v + f v. Quita la f del vector movido y vuelves a v. Es lo mismo que (1 + x)(1 - x) = 1 - x * x con números.",
+        "Reparte f (v + f v) en f v + f (f v) con f_add y deja solo f v con hn y vadd_zero. Despliega lo que queda, v + f v - f v = v, con vsub_def, agrupa f v + -f v con vadd_assoc y quítalo con vadd_neg y vadd_zero.",
+        "rw [f_add], rw [hn], rw [vadd_zero], rw [vsub_def], rw [vadd_assoc], rw [vadd_neg], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.c1": {
+      "name": "Desafío: De vuelta al sitio hecha dos veces",
+      "teaches": "En una aplicación que vuelve al principio hecha dos veces, v + f v no se mueve",
+      "hints": [
+        "Algunas aplicaciones vuelven al principio hechas dos veces, como reflejar en un espejo (hi). Una f así deja v + f v donde está.",
+        "Reparte en f v + f (f v) con f_add y cambia f (f v) por v con hi para obtener f v + v. Voltéalo con vadd_comm.",
+        "rw [f_add], rw [hi], rw [vadd_comm], rfl"
+      ]
+    },
+    "linmap.c2": {
+      "name": "Desafío: Dos aplicaciones que se pueden intercambiar",
+      "teaches": "Si f y g se pueden intercambiar, g envía un vector propio de f a un vector propio",
+      "hints": [
+        "La hipótesis hc dice que f y g dan lo mismo en cualquier orden. Si f estira v a veces, entonces f también estira g v a veces.",
+        "Cambia f (g v) por g (f v) con hc y f v por a * v con h. g_smul saca la a fuera.",
+        "rw [hc], rw [h], rw [g_smul], rfl"
+      ]
+    },
+    "linmap.c3": {
+      "name": "Desafío: Si una aplicación deshace f",
+      "teaches": "Si alguna aplicación deshace f, f envía vectores distintos a sitios distintos",
+      "hints": [
+        "La hipótesis hl dice que g devuelve a su sitio lo que f envió. Entonces dos vectores que f envió al mismo sitio son el mismo vector. Saca hl para u.",
+        "Saca g (f u) = u con have h2 := hl u. Cambia f u por f v con h para obtener g (f v) = u, reduce el lado izquierdo a v con hl, y h2 es v = u. Cambia la v del objetivo por u con h2 y has terminado.",
+        "have h2 := hl u, rw [h] at h2, rw [hl] at h2, rw [h2], rfl"
+      ]
+    },
+    "linmap.c4": {
+      "name": "Desafío: Con factores distintos, solo el vector cero se estira por los dos",
+      "teaches": "Valores propios distintos, vectores propios distintos, cuando se puede \"dividir\" por la diferencia",
+      "hints": [
+        "Si f estira un vector a veces y también b veces, entonces (a - b) * v = 0 (nivel 17). Para decir v = 0 a partir de ahí habría que dividir por a - b, y en un anillo no se puede dividir. Por eso la hipótesis hc da una pareja c que multiplicada por a - b da 1. v es 1 * v, y 1 es c * (a - b).",
+        "Usa one_smul v al revés para que el objetivo sea 1 * v = 0, y usa hc al revés para cambiarlo por c * (a - b) * v. Despliega en c * ((a - b) * v) con mul_smul y reparte el interior en a * v - b * v con sub_smul. Usa h1 y h2 al revés para cambiar los dos por f v, y vsub_self y smul_zero lo cierran.",
+        "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
+      ]
     }
   },
   "cards": {
@@ -6036,6 +6441,102 @@
     },
     "MyNat.exists_prime_factor_lt": {
       "about": "Un número que es al menos 2 tiene un factor primo. Para que la inducción alcance, está enunciado de forma amplia, sobre \"m menor que n\" (succ m ≤ n). La carta recibe las hipótesis succ m ≤ n y 2 ≤ m, así que se usa con have. Para usarla con un solo m, pon succ m en el lugar de n y dale le_refl (succ m)."
+    },
+    "Rng.vadd_comm": {
+      "about": "Regla de los vectores: el orden en que se suman los vectores no importa. Es la misma regla que add_comm del anillo. Es de los vectores, por eso su nombre lleva una v delante."
+    },
+    "Rng.vadd_zero": {
+      "about": "Regla de los vectores: sumar el vector cero 0 no cambia nada. Aquí 0 es un vector, no un número."
+    },
+    "Rng.zero_vadd": {
+      "about": "Sumar el vector cero por delante tampoco cambia nada."
+    },
+    "Rng.vadd_assoc": {
+      "about": "Regla de los vectores: al sumar tres vectores, los paréntesis pueden ir en cualquier sitio."
+    },
+    "Rng.vadd_neg": {
+      "about": "Regla de los vectores: -v es el vector opuesto de v. Sumado a v da el vector cero."
+    },
+    "Rng.vsub_def": {
+      "about": "La resta de vectores u - v es una forma corta de escribir u + -v. Despliega una resta con esta carta para trabajar con ella, y úsala al revés para volver a plegarla."
+    },
+    "Rng.vsub_self": {
+      "about": "Un vector menos él mismo es el vector cero."
+    },
+    "Rng.add_smul": {
+      "about": "Regla de estirar: (a + b) veces un vector es a veces más b veces. Reparte por el lado del número."
+    },
+    "Rng.one_smul": {
+      "about": "Regla de estirar: 1 vez un vector es el mismo vector."
+    },
+    "Rng.two_smul": {
+      "about": "(1 + 1) veces un vector es el vector sumado consigo mismo."
+    },
+    "Rng.eq_zero_of_vadd_self": {
+      "about": "El único vector que se queda igual al sumarse consigo mismo es el vector cero. Cuando el objetivo es \"… = 0\", apply lo cambia por \"¿se queda igual al sumarse consigo mismo?\". La demostración es la misma que la de eq_zero_of_add_self del anillo, así que se recibe sin demostrar."
+    },
+    "Rng.zero_smul": {
+      "about": "El número 0 por un vector es el vector cero. El 0 de la izquierda es un número y el de la derecha es el vector cero."
+    },
+    "Rng.smul_add": {
+      "about": "Regla de estirar: estirar una suma de vectores es sumar los vectores estirados. Reparte por el lado del vector."
+    },
+    "Rng.smul_zero": {
+      "about": "El vector cero sigue siendo el vector cero por mucho que se estire."
+    },
+    "Rng.eq_vneg_of_vadd_eq_zero": {
+      "about": "El vector que da el vector cero al sumarse a u es -u. Cuando el objetivo es \"… = -u\", apply lo cambia por \"¿la suma es el vector cero?\". La demostración es la misma que la de eq_neg_of_add_eq_zero del anillo, así que se recibe sin demostrar."
+    },
+    "Rng.neg_smul": {
+      "about": "-a veces un vector es el opuesto de a veces el vector."
+    },
+    "Rng.neg_one_smul": {
+      "about": "-1 veces un vector es su vector opuesto. Usada al revés, convierte un vector opuesto en un producto por -1, y así sirven las reglas de estirar."
+    },
+    "Rng.smul_neg": {
+      "about": "a veces el vector opuesto es el opuesto de a veces el vector."
+    },
+    "Rng.mul_smul": {
+      "about": "Regla de estirar: (a * b) veces un vector es b veces y luego a veces el resultado."
+    },
+    "Rng.smul_comm": {
+      "about": "Al estirar dos veces, el orden no importa."
+    },
+    "Rng.smul_sub": {
+      "about": "Estirar una resta de vectores es restar los vectores estirados."
+    },
+    "Rng.sub_smul": {
+      "about": "(a - b) veces un vector es a veces menos b veces."
+    },
+    "Rng.eq_of_vsub_eq_zero": {
+      "about": "Si la resta es el vector cero, los dos vectores son iguales. Mete la hipótesis u - v = 0 y sale u = v. La demostración es la misma que la de eq_of_sub_eq_zero del anillo, así que se recibe sin demostrar."
+    },
+    "Rng.f_add": {
+      "about": "Regla 1 de la aplicación lineal: f envía una suma a la suma."
+    },
+    "Rng.f_smul": {
+      "about": "Regla 2 de la aplicación lineal: enviar un vector estirado es lo mismo que estirar el enviado. El número sale fuera de f."
+    },
+    "Rng.f_zero": {
+      "about": "f envía el vector cero al vector cero."
+    },
+    "Rng.f_neg": {
+      "about": "f envía un vector opuesto al vector opuesto."
+    },
+    "Rng.f_sub": {
+      "about": "f envía una resta a la resta."
+    },
+    "Rng.f_sub_eq_zero": {
+      "about": "Si f envía dos vectores al mismo sitio, envía su diferencia al vector cero. Mete la hipótesis f u = f v y sale f (u - v) = 0."
+    },
+    "Rng.g_add": {
+      "about": "Regla 1 de la segunda aplicación lineal g: g envía una suma a la suma."
+    },
+    "Rng.g_smul": {
+      "about": "Regla 2 de la segunda aplicación lineal g: enviar un vector estirado es lo mismo que estirar el enviado."
+    },
+    "Rng.g_zero": {
+      "about": "g envía el vector cero al vector cero."
     }
   }
 }

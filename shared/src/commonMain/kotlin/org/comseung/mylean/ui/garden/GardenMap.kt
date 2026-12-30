@@ -91,10 +91,17 @@ internal val PRIME_FOLIAGE = Foliage(
     sunShade = 0xd09a3c, sunLight = 0xf0c868,
 )
 
+/** 선형대수 나무는 푸른 잎이다. */
+internal val LINEAR_FOLIAGE = Foliage(
+    shade = intArrayOf(0x1c3f66, 0x25527f, 0x30699c), light = intArrayOf(0x25527f, 0x30699c, 0x4688bd),
+    sunShade = 0x4f96c8, sunLight = 0x86c4ec,
+)
+
 internal fun foliageOf(tree: TreeId): Foliage = when (tree) {
     "algebra" -> ALGEBRA_FOLIAGE
     "logic" -> LOGIC_FOLIAGE
     "prime" -> PRIME_FOLIAGE
+    "linear" -> LINEAR_FOLIAGE
     else -> NAT_FOLIAGE
 }
 

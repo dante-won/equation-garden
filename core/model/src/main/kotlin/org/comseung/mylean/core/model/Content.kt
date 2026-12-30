@@ -24,9 +24,10 @@ typealias TreeId = String
 /**
  * 변수 선언의 형: 판에 나오는 수의 종류. 목표의 `a : MyNat`, `a : G` 는 식이 아니라 "a 는 수"라는 선언이다.
  * 자연수 나무는 `MyNat`, 대수 나무의 군 월드는 `G`(군의 원소)다. 논리 나무의 집합 월드는 `U`(전체 집합의 원소)다.
+ * 선형대수 나무의 벡터는 `V` 다.
  * 월드를 더해 새 수가 생기면 여기에 더한다.
  */
-val NUMBER_TYPES: Set<String> = setOf("MyNat", "G", "R", "U")
+val NUMBER_TYPES: Set<String> = setOf("MyNat", "G", "R", "U", "V")
 
 /** 집합 월드의 집합 선언 `A : Set U`. 수가 아니라 글자의 선언이다([isDeclaredType]). */
 const val SET_TYPE: String = "Set U"

@@ -11,6 +11,9 @@
     },
     "prime": {
       "name": "Nombres premiers"
+    },
+    "linear": {
+      "name": "Algèbre linéaire"
     }
   },
   "worlds": {
@@ -100,6 +103,12 @@
     },
     "factor": {
       "name": "Facteurs premiers et factorielles"
+    },
+    "vec": {
+      "name": "Vecteurs"
+    },
+    "linmap": {
+      "name": "Applications linéaires"
     }
   },
   "stages": {
@@ -5304,6 +5313,402 @@
         "Fabrique d'abord 2 ≤ succ (fact n) : applique succ_le_succ à fact_pos n et utilise two_eq_succ_one à l'envers. Mets-le dans exists_prime_factor_lt avec le_refl (succ (succ (fact n))) et un facteur premier de succ (fact n) sort. Sors c, hc : Prime c et h3 : c ∣ succ (fact n) avec obtain et cases, puis use c, constructor, exact hc. Sépare le succ n ≤ c qui reste avec have h4 := le_or_lt c n. Si c ≤ n, fabrique 1 ≤ c, obtiens c ∣ fact n avec dvd_fact, et coprime_succ donne c = 1. hc devient Prime 1, une contradiction. L'autre branche est le but tel quel.",
         "have h := fact_pos n, apply succ_le_succ at h, rw [← two_eq_succ_one] at h, have h2 := le_refl (succ (succ (fact n))), have h3 := exists_prime_factor_lt h2 h, obtain h3, cases hc, use c, constructor, exact hc, have h4 := le_or_lt c n, cases h4, have h5 := two_le_of_prime hc, have h6 := one_le_succ 1, rw [← two_eq_succ_one] at h6, have h7 := le_trans h6 h5, have h8 := dvd_fact h7 h4, have h9 := coprime_succ h8 h3, rw [h9] at hc, apply not_prime_one at hc, contradiction, exact h4"
       ]
+    },
+    "vec.1": {
+      "name": "Ajouter 0 devant",
+      "teaches": "Un nouveau genre d'objet, les vecteurs (u, v, w), et les règles pour les additionner. Ajouter le vecteur nul 0 ne change rien",
+      "hints": [
+        "Te voici devant un nouvel arbre. Ses personnages principaux sont les vecteurs. On les écrit u, v, w, et tu peux les voir comme des flèches avec une direction et une longueur. Les vecteurs s'additionnent, et il existe un vecteur 0 (le vecteur nul) qui ne change rien quand on l'ajoute. Les nombres a, b, c de l'anneau apparaissent aussi, mais ce sont des objets d'un autre genre. Les cartes d'addition des vecteurs ont un v devant leur nom (vadd_comm, vadd_zero). Montre qu'ajouter le vecteur nul devant ne change rien non plus.",
+        "C'est la même preuve que le niveau 1 de « Plus et moins ». Retourne 0 + v en v + 0 avec vadd_comm, puis enlève le 0 avec vadd_zero.",
+        "rw [vadd_comm], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.2": {
+      "name": "Exercice : Parenthèses et ordre",
+      "teaches": "Dans l'addition des vecteurs aussi, les parenthèses se déplacent (vadd_assoc)",
+      "hints": [
+        "Quand on additionne trois vecteurs, les parenthèses peuvent se mettre n'importe où (vadd_assoc). Avec la règle de l'ordre, tu peux additionner dans l'ordre que tu veux.",
+        "Utilise vadd_assoc à l'envers pour obtenir u + v + w, retourne seulement les deux premiers avec vadd_comm u v, puis remets les parenthèses avec vadd_assoc.",
+        "rw [← vadd_assoc], rw [vadd_comm u v], rw [vadd_assoc], rfl"
+      ]
+    },
+    "vec.3": {
+      "name": "Moins soi-même",
+      "teaches": "Le vecteur opposé -v et la soustraction. u - v est une écriture courte de u + -v",
+      "hints": [
+        "-v est le vecteur opposé de v. Il a la même longueur et la direction contraire, donc ajouté à v il donne le vecteur nul (vadd_neg). La soustraction u - v est une écriture courte de u + -v (vsub_def).",
+        "Déplie v - v en v + -v avec vsub_def, et vadd_neg en fait 0.",
+        "rw [vsub_def], rw [vadd_neg], rfl"
+      ]
+    },
+    "vec.4": {
+      "name": "Le double",
+      "teaches": "Un nombre étire un vecteur. a * v est v rendu a fois plus long",
+      "hints": [
+        "Un vecteur peut se multiplier par un nombre de l'anneau. a * v est le vecteur v étiré a fois. On écrit toujours nombre * vecteur, dans cet ordre. Tu as reçu deux cartes de règle. add_smul dit (a + b) * v = a * v + b * v et one_smul dit 1 * v = v. Montre que (1 + 1) fois v, c'est v ajouté à lui-même.",
+        "Partage (1 + 1) * v en 1 * v + 1 * v avec add_smul, puis change 1 * v en v avec one_smul. rw réécrit d'un coup toutes les copies de la même forme.",
+        "rw [add_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.5": {
+      "name": "0 fois, c'est le vecteur nul",
+      "teaches": "0 fois un vecteur est le vecteur nul. Échange « est-ce le vecteur nul ? » contre « reste-t-il le même quand on l'ajoute à lui-même ? »",
+      "hints": [
+        "Multiplier par le nombre 0 donne le vecteur nul. Le 0 à gauche du signe égal est un nombre, celui de droite est le vecteur nul. C'est un théorème, pas une règle. La carte que tu as reçue, eq_zero_of_vadd_self, dit « si v + v = v alors v = 0 ». C'est l'idée qui t'a servi dans le monde de l'anneau pour montrer a * 0 = 0, et la preuve est la même, donc tu la reçois telle quelle.",
+        "Pose eq_zero_of_vadd_self sur apply et le but devient 0 * v + 0 * v = 0 * v. Utilise add_smul à l'envers pour le replier en (0 + 0) * v, et la carte add_zero de l'anneau réduit 0 + 0 à 0.",
+        "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
+      ]
+    },
+    "vec.6": {
+      "name": "Étirer le vecteur nul",
+      "teaches": "Le vecteur nul reste le vecteur nul, quel que soit l'étirement. La règle smul_add partage du côté du vecteur",
+      "hints": [
+        "Tu as beau étirer le vecteur nul, il reste le vecteur nul. La nouvelle carte de règle smul_add dit a * (u + v) = a * u + a * v. Reprends l'idée du niveau précédent, cette fois du côté du vecteur.",
+        "Après apply eq_zero_of_vadd_self, utilise smul_add à l'envers pour replier le but en a * (0 + 0), puis réduis l'intérieur à 0 avec vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← smul_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.7": {
+      "name": "Multiplier par le nombre opposé",
+      "teaches": "Le nombre opposé donne le vecteur opposé. Échange « est-ce le vecteur opposé ? » contre « la somme est-elle le vecteur nul ? »",
+      "hints": [
+        "-a fois un vecteur est l'opposé de a fois le vecteur. La carte que tu as reçue, eq_vneg_of_vadd_eq_zero, dit « si u + v = 0 alors v = -u ». Pour montrer qu'une chose est le vecteur opposé, montre que la somme est le vecteur nul.",
+        "Pose eq_vneg_of_vadd_eq_zero sur apply et le but devient a * v + -a * v = 0. Utilise add_smul à l'envers pour le replier en (a + -a) * v, obtiens 0 * v avec add_neg, puis utilise le zero_smul que tu as fabriqué plus tôt.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
+      ]
+    },
+    "vec.8": {
+      "name": "-1 fois, c'est le vecteur opposé",
+      "teaches": "Le vecteur étiré -1 fois est le vecteur opposé",
+      "hints": [
+        "Le vecteur opposé -v est v étiré -1 fois. Avec cette carte, le travail sur les vecteurs opposés peut se faire avec les règles de la multiplication. Tu t'en serviras contre le boss de ce monde.",
+        "Change -1 * v en -(1 * v) avec neg_smul, puis réduis 1 * v à v avec one_smul.",
+        "rw [neg_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.9": {
+      "name": "Étirer le vecteur opposé",
+      "teaches": "Étirer le vecteur opposé donne le vecteur opposé",
+      "hints": [
+        "C'est le partenaire du niveau 7. Cette fois le signe moins est sur le vecteur. Reprends la même idée avec smul_add.",
+        "Après apply eq_vneg_of_vadd_eq_zero, le but est a * v + a * -v = 0. Utilise smul_add à l'envers pour le replier en a * (v + -v), puis ferme avec vadd_neg et smul_zero.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← smul_add], rw [vadd_neg], rw [smul_zero], rfl"
+      ]
+    },
+    "vec.10": {
+      "name": "Exercice : Déplacer le signe",
+      "teaches": "Le signe est le même sur le nombre ou sur le vecteur",
+      "hints": [
+        "a * -v et -a * v valent tous les deux -(a * v).",
+        "Change le côté gauche en -(a * v) avec smul_neg et le côté droit avec neg_smul.",
+        "rw [smul_neg], rw [neg_smul], rfl"
+      ]
+    },
+    "vec.11": {
+      "name": "L'ordre des étirements",
+      "teaches": "Étirer deux fois, c'est étirer une fois par le produit (mul_smul)",
+      "hints": [
+        "La nouvelle carte de règle mul_smul dit a * b * v = a * (b * v). Étirer b fois puis a fois, c'est étirer a * b fois. Un produit de nombres se retourne (mul_comm), donc l'ordre des étirements aussi.",
+        "Utilise mul_smul à l'envers pour replier en a * b * v, retourne-le en b * a * v avec la carte mul_comm de l'anneau, puis déplie de nouveau avec mul_smul.",
+        "rw [← mul_smul], rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.12": {
+      "name": "Exercice : Déplier un produit",
+      "teaches": "Retourne le produit, puis déplie-le",
+      "hints": [
+        "a * b * v est le vecteur étiré (a * b) fois. Retourne d'abord le produit de nombres.",
+        "Obtiens b * a * v avec mul_comm, puis déplie en b * (a * v) avec mul_smul.",
+        "rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.13": {
+      "name": "Étirer une différence",
+      "teaches": "Déplie la soustraction, fais le travail, puis replie-la",
+      "hints": [
+        "Étirer une différence de vecteurs donne la différence des vecteurs étirés. Déplie la soustraction en une addition et un vecteur opposé, puis replie-la en soustraction une fois le travail fait.",
+        "Obtiens a * (u + -v) avec vsub_def et partage avec smul_add. Quand smul_neg a changé a * -v en -(a * v), utilise vsub_def à l'envers pour replier en soustraction.",
+        "rw [vsub_def], rw [smul_add], rw [smul_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.14": {
+      "name": "Étirer par une différence",
+      "teaches": "La soustraction de nombres marche pareil",
+      "hints": [
+        "Cette fois la soustraction est du côté du nombre. La soustraction de nombres se déplie avec la carte sub_def de l'anneau.",
+        "Obtiens (a + -b) * v avec sub_def et partage avec add_smul. Quand neg_smul a changé -b * v en -(b * v), utilise vsub_def à l'envers pour replier.",
+        "rw [sub_def], rw [add_smul], rw [neg_smul], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.15": {
+      "name": "Si la différence étire jusqu'à zéro",
+      "teaches": "Une carte reçue, eq_of_vsub_eq_zero : si la différence est le vecteur nul, les deux vecteurs sont égaux",
+      "hints": [
+        "La carte que tu as reçue, eq_of_vsub_eq_zero, dit « si u - v = 0 alors u = v ». La preuve est la même que dans l'anneau, donc tu la reçois telle quelle. Montre que si (a - b) fois v est le vecteur nul, alors a fois v et b fois v sont égaux.",
+        "Utilise sub_smul sur l'hypothèse h et elle devient a * v - b * v = 0. Applique eq_of_vsub_eq_zero à h et elle devient a * v = b * v.",
+        "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "vec.16": {
+      "name": "Exercice : Dans l'autre sens",
+      "teaches": "Ça marche aussi dans l'autre sens",
+      "hints": [
+        "C'est le niveau précédent retourné. Cette fois, travaille sur le but.",
+        "Déplie le but en a * v - b * v = 0 avec sub_smul, change a * v en b * v avec h, et vsub_self le ferme.",
+        "rw [sub_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.17": {
+      "name": "Boss : L'opposé d'une somme",
+      "teaches": "Vois le vecteur opposé comme -1 fois, et une seule règle de partage suffit",
+      "hints": [
+        "L'opposé d'une somme est la somme des opposés. Dans l'anneau, tu l'as prouvé par le long chemin, avec les seules règles de l'addition. Avec les vecteurs il y a un raccourci. neg_one_smul, du niveau 8, disait que -v vaut -1 * v. Vois le vecteur opposé comme -1 fois.",
+        "Utilise neg_one_smul à l'envers et le -(u + v) de gauche devient -1 * (u + v). Partage-le en -1 * u + -1 * v avec smul_add, puis utilise neg_one_smul deux fois pour revenir à -u + -v.",
+        "rw [← neg_one_smul], rw [smul_add], rw [neg_one_smul], rw [neg_one_smul], rfl"
+      ]
+    },
+    "vec.c1": {
+      "name": "Défi : Si les doubles sont égaux",
+      "teaches": "Travaille avec la différence des vecteurs étirés",
+      "hints": [
+        "Voici deux vecteurs dont les doubles sont égaux. Le double de leur différence est le vecteur nul.",
+        "Partage en (1 + 1) * u - (1 + 1) * v avec smul_sub, puis obtiens u + u - (v + v) avec two_smul deux fois. Réécris avec h et vsub_self le ferme.",
+        "rw [smul_sub], rw [two_smul], rw [two_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.c2": {
+      "name": "Défi : L'opposé de l'opposé",
+      "teaches": "Vois l'opposé de l'opposé comme -1 * -1 = 1",
+      "hints": [
+        "L'opposé du vecteur opposé est le vecteur du départ. Étirer -1 fois deux fois, c'est étirer (-1 * -1) fois, donc 1 fois. Mais Lean ne calcule pas -1 * -1 tout seul. Trouve un détour avec les cartes que tu as.",
+        "Utilise neg_one_smul v à l'envers pour changer le -v de l'intérieur en -1 * v, ce qui donne -(-1 * v). Utilise neg_smul à l'envers pour obtenir - -1 * v, et la carte neg_neg de l'anneau réduit - -1 à 1. Termine avec one_smul.",
+        "rw [← neg_one_smul v], rw [← neg_smul], rw [neg_neg], rw [one_smul], rfl"
+      ]
+    },
+    "vec.c3": {
+      "name": "Défi : Si le double et le triple sont nuls",
+      "teaches": "Le triple, c'est le double plus une fois",
+      "hints": [
+        "Un vecteur dont le double et le triple sont le vecteur nul est le vecteur nul, car si l'on retire le double du triple, il reste le vecteur lui-même.",
+        "Utilise add_smul sur h2 et elle se partage en (1 + 1) * v + 1 * v = 0. Change la première partie en 0 avec h, range avec zero_vadd et one_smul, et h2 est v = 0.",
+        "rw [add_smul] at h2, rw [h] at h2, rw [zero_vadd] at h2, rw [one_smul] at h2, exact h2"
+      ]
+    },
+    "vec.c4": {
+      "name": "Défi : Un étirement qu'on peut défaire",
+      "teaches": "Un nombre qui a un partenaire donnant 1 par multiplication peut se défaire",
+      "hints": [
+        "On ne peut pas diviser par un nombre de l'anneau. Donc a * v = 0 ne te permet pas de dire v = 0. Mais c'est possible si a a un partenaire b avec a * b = 1. v vaut 1 * v, et 1 vaut a * b.",
+        "Utilise one_smul v à l'envers pour que le but soit 1 * v = 0, puis utilise h à l'envers pour changer le 1 en a * b. Obtiens b * a * v avec mul_comm et déplie en b * (a * v) avec mul_smul. Alors h2 change a * v en 0 et smul_zero le ferme.",
+        "rw [← one_smul v], rw [← h], rw [mul_comm], rw [mul_smul], rw [h2], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.1": {
+      "name": "Envoyer une somme",
+      "teaches": "Une nouvelle lettre f et la carte de règle f_add : f envoie une somme sur la somme",
+      "hints": [
+        "Le personnage principal de ce monde est l'application linéaire f. f est une fonction qui prend un vecteur et rend un vecteur, et elle respecte deux règles. La première est f_add : envoyer une somme donne la même chose qu'additionner ce qui a été envoyé. Tourner, étirer et projeter une ombre sont des fonctions de ce genre.",
+        "u + v + w vaut (u + v) + w. Utilise f_add une fois et tu obtiens f (u + v) + f w. Utilise-la encore et f (u + v) se partage aussi.",
+        "rw [f_add], rw [f_add], rfl"
+      ]
+    },
+    "linmap.2": {
+      "name": "Le vecteur nul va sur le vecteur nul",
+      "teaches": "f envoie le vecteur nul sur le vecteur nul",
+      "hints": [
+        "Une fonction qui envoie les sommes sur les sommes envoie le vecteur nul sur le vecteur nul. Souviens-toi de la carte qui échange « est-ce le vecteur nul ? » contre « reste-t-il le même quand on l'ajoute à lui-même ? ».",
+        "Après apply eq_zero_of_vadd_self, le but est f 0 + f 0 = f 0. Utilise f_add à l'envers pour le replier en f (0 + 0), puis réduis avec vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← f_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.3": {
+      "name": "L'opposé va sur l'opposé",
+      "teaches": "f envoie un vecteur opposé sur le vecteur opposé",
+      "hints": [
+        "Pour montrer qu'une chose est le vecteur opposé, montre que la somme est le vecteur nul.",
+        "Après apply eq_vneg_of_vadd_eq_zero, le but est f v + f (-v) = 0. Utilise f_add à l'envers pour le replier en f (v + -v), puis ferme avec vadd_neg et le f_zero du niveau précédent.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← f_add], rw [vadd_neg], rw [f_zero], rfl"
+      ]
+    },
+    "linmap.4": {
+      "name": "Envoyer un vecteur étiré",
+      "teaches": "La deuxième règle, f_smul : envoyer un vecteur étiré revient à étirer le vecteur envoyé",
+      "hints": [
+        "La deuxième règle d'une application linéaire est f_smul : f (a * v) = a * f v. Mets les deux règles ensemble et f envoie « étiré puis additionné » sur « étiré puis additionné ». C'est le sens du mot linéaire.",
+        "Partage en f (a * u) + f (b * v) avec f_add, puis fais sortir les nombres avec f_smul deux fois.",
+        "rw [f_add], rw [f_smul], rw [f_smul], rfl"
+      ]
+    },
+    "linmap.5": {
+      "name": "Envoyer une différence",
+      "teaches": "f envoie une différence sur la différence",
+      "hints": [
+        "Déplie la soustraction, fais le travail, puis replie-la. Ce sont les mêmes pas qu'au niveau 13 du monde des vecteurs.",
+        "Obtiens f (u + -v) avec vsub_def et partage avec f_add. Quand f_neg a changé f (-v) en -f v, utilise vsub_def à l'envers pour replier.",
+        "rw [vsub_def], rw [f_add], rw [f_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "linmap.6": {
+      "name": "Les vecteurs envoyés sur le vecteur nul",
+      "teaches": "Le noyau : les vecteurs que f envoie sur le vecteur nul. La somme de deux vecteurs du noyau est dans le noyau",
+      "hints": [
+        "Les vecteurs que f envoie sur le vecteur nul forment le noyau de f. Si f projette une ombre, le noyau est fait des vecteurs qui suivent la direction de la lumière. Montre que la somme de deux vecteurs du noyau est encore dans le noyau.",
+        "Partage en f u + f v avec f_add et change les deux en 0 avec h1 et h2. vadd_zero réduit 0 + 0.",
+        "rw [f_add], rw [h1], rw [h2], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.7": {
+      "name": "Exercice : Étiré, il va toujours sur zéro",
+      "teaches": "Un vecteur du noyau reste dans le noyau quand on l'étire",
+      "hints": [
+        "Tu as beau étirer un vecteur du noyau, f l'envoie toujours sur le vecteur nul.",
+        "Obtiens a * f v avec f_smul, change f v en 0 avec h, et smul_zero, du monde des vecteurs, le ferme.",
+        "rw [f_smul], rw [h], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.8": {
+      "name": "La différence de deux vecteurs qui vont au même endroit",
+      "teaches": "La différence de deux vecteurs qui vont au même endroit est dans le noyau",
+      "hints": [
+        "Si f envoie u et v au même endroit, elle envoie leur différence u - v sur le vecteur nul. Le noyau rassemble « les différences que f ne voit pas ».",
+        "Partage en f u - f v avec f_sub, change f u en f v avec h, et vsub_self le ferme.",
+        "rw [f_sub], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.9": {
+      "name": "Exercice : Si la différence va sur zéro",
+      "teaches": "Dans l'autre sens : si la différence est dans le noyau, ils vont au même endroit",
+      "hints": [
+        "C'est le niveau précédent retourné. Travaille sur l'hypothèse.",
+        "Utilise f_sub sur h et elle devient f u - f v = 0. Applique eq_of_vsub_eq_zero à h et elle devient f u = f v.",
+        "rw [f_sub] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.10": {
+      "name": "Si seul le vecteur nul va sur zéro",
+      "teaches": "Si le noyau ne contient que le vecteur nul, f envoie des vecteurs différents à des endroits différents",
+      "hints": [
+        "C'est l'un des faits les plus utilisés de l'algèbre linéaire. L'hypothèse hk dit « la seule chose que f envoie sur le vecteur nul est le vecteur nul ». Alors deux vecteurs qui sont allés au même endroit sont le même vecteur. Pas besoin de comparer les valeurs de la fonction une à une. Il suffit de regarder le noyau.",
+        "Applique la carte f_sub_eq_zero du niveau 8 à h et h devient f (u - v) = 0. Applique hk à h et c'est u - v = 0, applique eq_of_vsub_eq_zero et c'est u = v.",
+        "apply f_sub_eq_zero at h, apply hk at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.11": {
+      "name": "Exercice : À rebours",
+      "teaches": "Dans l'autre sens : si f envoie des vecteurs différents à des endroits différents, le noyau ne contient que le vecteur nul",
+      "hints": [
+        "Le 0 à droite de f w = 0 peut se lire f 0, car f envoie le vecteur nul sur le vecteur nul.",
+        "Utilise f_zero à l'envers pour changer h en f w = f 0, applique hi à h, et elle devient w = 0.",
+        "rw [← f_zero] at h, apply hi at h, exact h"
+      ]
+    },
+    "linmap.12": {
+      "name": "Une deuxième application, g",
+      "teaches": "Une deuxième application linéaire g. Une preuve faite pour f marche en changeant la lettre",
+      "hints": [
+        "Une autre application linéaire est arrivée. g respecte les deux mêmes règles (g_add, g_smul). Ce qui a été prouvé sur f se prouve sur g de la même façon.",
+        "C'est comme au niveau 2. Après apply eq_zero_of_vadd_self, utilise g_add à l'envers et réduis avec vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← g_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.13": {
+      "name": "Une application après l'autre",
+      "teaches": "Composition : envoyer par f, puis par g. Elle envoie aussi les sommes sur les sommes",
+      "hints": [
+        "g (f v) est v envoyé par f, puis le résultat envoyé encore par g. Deux applications linéaires l'une après l'autre forment une application linéaire. Travaille de l'intérieur vers l'extérieur.",
+        "Partage l'intérieur en f u + f v avec f_add pour obtenir g (f u + f v), et g_add partage l'extérieur.",
+        "rw [f_add], rw [g_add], rfl"
+      ]
+    },
+    "linmap.14": {
+      "name": "Exercice : Toujours nul après la deuxième",
+      "teaches": "Le noyau de f est dans le noyau de la composition",
+      "hints": [
+        "Un vecteur que f a envoyé sur le vecteur nul est toujours le vecteur nul après g.",
+        "Change f v en 0 avec h, puis utilise g_zero.",
+        "rw [h], rw [g_zero], rfl"
+      ]
+    },
+    "linmap.15": {
+      "name": "Les vecteurs qui sont seulement étirés",
+      "teaches": "Vecteurs propres : des vecteurs dont f garde la direction et qu'elle étire seulement a fois",
+      "hints": [
+        "Un vecteur v avec f v = a * v s'appelle un vecteur propre de f, et a sa valeur propre. Cela veut dire que f ne touche pas à la direction de v et le rend seulement a fois plus long. Montre que la somme de deux vecteurs étirés par le même facteur est étirée par ce facteur aussi.",
+        "Partage avec f_add et obtiens a * u + a * v avec h1 et h2. Déplie le côté droit avec smul_add et les deux côtés sont les mêmes.",
+        "rw [f_add], rw [h1], rw [h2], rw [smul_add], rfl"
+      ]
+    },
+    "linmap.16": {
+      "name": "Exercice : Envoyé deux fois",
+      "teaches": "Appliquer f deux fois à un vecteur propre l'étire a * a fois",
+      "hints": [
+        "Applique f deux fois à un vecteur étiré a fois, et il est étiré a * a fois.",
+        "Change le f v de l'intérieur en a * v avec h pour obtenir f (a * v). Obtiens a * f v avec f_smul, puis utilise h encore pour obtenir a * (a * v). Déplie le côté droit avec mul_smul et ils coïncident.",
+        "rw [h], rw [f_smul], rw [h], rw [mul_smul], rfl"
+      ]
+    },
+    "linmap.17": {
+      "name": "Deux facteurs pour un vecteur",
+      "teaches": "Si un vecteur est étiré a fois et aussi b fois",
+      "hints": [
+        "Suppose que f étire le même vecteur a fois et aussi b fois. Alors a * v et b * v sont le même vecteur, donc leur différence (a - b) * v est le vecteur nul.",
+        "Déplie en a * v - b * v = 0 avec sub_smul. Utilise h1 à l'envers pour changer a * v en f v et h2 à l'envers pour changer b * v en f v, et vsub_self le ferme.",
+        "rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.18": {
+      "name": "Une application qui donne la même chose faite deux fois",
+      "teaches": "Projection : une application qui donne le même résultat faite deux fois ou une fois",
+      "hints": [
+        "L'ombre d'une ombre est la même ombre. Une application avec f (f w) = f w s'appelle une projection. L'hypothèse hp le dit. Pour une projection, un vecteur moins sa propre ombre, v - f v, est dans le noyau.",
+        "Partage en f v - f (f v) avec f_sub, change f (f v) en f v avec hp, et vsub_self le ferme.",
+        "rw [f_sub], rw [hp], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.19": {
+      "name": "Boss : Une application qui disparaît faite deux fois",
+      "teaches": "Quand f faite deux fois donne le vecteur nul, « plus f » se défait par « moins f »",
+      "hints": [
+        "L'hypothèse hn dit qu'appliquer f deux fois transforme tout en vecteur nul. Suppose qu'une telle f a déplacé un vecteur v en v + f v. Retire le f du vecteur déplacé et tu reviens à v. C'est la même chose que (1 + x)(1 - x) = 1 - x * x avec des nombres.",
+        "Partage f (v + f v) en f v + f (f v) avec f_add, puis ne garde que f v avec hn et vadd_zero. Déplie ce qui reste, v + f v - f v = v, avec vsub_def, regroupe f v + -f v avec vadd_assoc, puis enlève-le avec vadd_neg et vadd_zero.",
+        "rw [f_add], rw [hn], rw [vadd_zero], rw [vsub_def], rw [vadd_assoc], rw [vadd_neg], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.c1": {
+      "name": "Défi : De retour à sa place faite deux fois",
+      "teaches": "Pour une application qui revient au départ faite deux fois, v + f v ne bouge pas",
+      "hints": [
+        "Certaines applications reviennent au départ quand on les fait deux fois, comme le reflet dans un miroir (hi). Une telle f laisse v + f v à sa place.",
+        "Partage en f v + f (f v) avec f_add et change f (f v) en v avec hi pour obtenir f v + v. Retourne-le avec vadd_comm.",
+        "rw [f_add], rw [hi], rw [vadd_comm], rfl"
+      ]
+    },
+    "linmap.c2": {
+      "name": "Défi : Deux applications qu'on peut échanger",
+      "teaches": "Si f et g peuvent s'échanger, g envoie un vecteur propre de f sur un vecteur propre",
+      "hints": [
+        "L'hypothèse hc dit que f et g donnent la même chose dans les deux ordres. Si f étire v a fois, alors f étire aussi g v a fois.",
+        "Change f (g v) en g (f v) avec hc, et f v en a * v avec h. g_smul fait sortir le a.",
+        "rw [hc], rw [h], rw [g_smul], rfl"
+      ]
+    },
+    "linmap.c3": {
+      "name": "Défi : Si une application défait f",
+      "teaches": "Si une application défait f, f envoie des vecteurs différents à des endroits différents",
+      "hints": [
+        "L'hypothèse hl dit que g remet à sa place ce que f a envoyé. Alors deux vecteurs que f a envoyés au même endroit sont le même vecteur. Sors hl pour u.",
+        "Sors g (f u) = u avec have h2 := hl u. Change f u en f v avec h pour obtenir g (f v) = u, réduis le côté gauche à v avec hl, et h2 est v = u. Change le v du but en u avec h2 et c'est fini.",
+        "have h2 := hl u, rw [h] at h2, rw [hl] at h2, rw [h2], rfl"
+      ]
+    },
+    "linmap.c4": {
+      "name": "Défi : Avec des facteurs différents, seul le vecteur nul est étiré par les deux",
+      "teaches": "Valeurs propres différentes, vecteurs propres différents, quand on peut « diviser » par la différence",
+      "hints": [
+        "Si f étire un vecteur a fois et aussi b fois, alors (a - b) * v = 0 (niveau 17). Pour en tirer v = 0 il faudrait diviser par a - b, et dans un anneau on ne peut pas diviser. L'hypothèse hc donne donc un partenaire c qui, multiplié par a - b, donne 1. v vaut 1 * v, et 1 vaut c * (a - b).",
+        "Utilise one_smul v à l'envers pour que le but soit 1 * v = 0, puis utilise hc à l'envers pour le changer en c * (a - b) * v. Déplie en c * ((a - b) * v) avec mul_smul et partage l'intérieur en a * v - b * v avec sub_smul. Utilise h1 et h2 à l'envers pour changer les deux en f v, et vsub_self et smul_zero le ferment.",
+        "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
+      ]
     }
   },
   "cards": {
@@ -6036,6 +6441,102 @@
     },
     "MyNat.exists_prime_factor_lt": {
       "about": "Un nombre qui vaut au moins 2 a un facteur premier. Pour que la récurrence puisse l'atteindre, l'énoncé est élargi : il parle de « m plus petit que n » (succ m ≤ n). La carte prend les hypothèses succ m ≤ n et 2 ≤ m, donc elle s'utilise avec have. Pour l'utiliser avec un seul m, mets succ m à la place de n et donne-lui le_refl (succ m)."
+    },
+    "Rng.vadd_comm": {
+      "about": "Règle des vecteurs : l'ordre dans lequel on additionne des vecteurs ne compte pas. C'est la même règle que add_comm de l'anneau. Elle appartient aux vecteurs, d'où le v devant son nom."
+    },
+    "Rng.vadd_zero": {
+      "about": "Règle des vecteurs : ajouter le vecteur nul 0 ne change rien. Ce 0 est un vecteur, pas un nombre."
+    },
+    "Rng.zero_vadd": {
+      "about": "Ajouter le vecteur nul devant ne change rien non plus."
+    },
+    "Rng.vadd_assoc": {
+      "about": "Règle des vecteurs : quand on additionne trois vecteurs, les parenthèses peuvent se mettre n'importe où."
+    },
+    "Rng.vadd_neg": {
+      "about": "Règle des vecteurs : -v est le vecteur opposé de v. Ajouté à v, il donne le vecteur nul."
+    },
+    "Rng.vsub_def": {
+      "about": "La soustraction de vecteurs u - v est une écriture courte de u + -v. Déplie une soustraction avec cette carte pour travailler dessus, et utilise-la à l'envers pour la replier."
+    },
+    "Rng.vsub_self": {
+      "about": "Un vecteur moins lui-même est le vecteur nul."
+    },
+    "Rng.add_smul": {
+      "about": "Règle d'étirement : (a + b) fois un vecteur, c'est a fois plus b fois. Elle partage du côté du nombre."
+    },
+    "Rng.one_smul": {
+      "about": "Règle d'étirement : 1 fois un vecteur, c'est le vecteur lui-même."
+    },
+    "Rng.two_smul": {
+      "about": "(1 + 1) fois un vecteur, c'est le vecteur ajouté à lui-même."
+    },
+    "Rng.eq_zero_of_vadd_self": {
+      "about": "Le seul vecteur qui reste le même quand on l'ajoute à lui-même est le vecteur nul. Quand le but est « … = 0 », apply le change en « reste-t-il le même quand on l'ajoute à lui-même ? ». La preuve est la même que celle de eq_zero_of_add_self de l'anneau, donc la carte est donnée sans preuve."
+    },
+    "Rng.zero_smul": {
+      "about": "Le nombre 0 fois un vecteur est le vecteur nul. Le 0 de gauche est un nombre, celui de droite est le vecteur nul."
+    },
+    "Rng.smul_add": {
+      "about": "Règle d'étirement : étirer une somme de vecteurs, c'est additionner les vecteurs étirés. Elle partage du côté du vecteur."
+    },
+    "Rng.smul_zero": {
+      "about": "Le vecteur nul reste le vecteur nul, quel que soit l'étirement."
+    },
+    "Rng.eq_vneg_of_vadd_eq_zero": {
+      "about": "Le vecteur qui donne le vecteur nul quand on l'ajoute à u est -u. Quand le but est « … = -u », apply le change en « la somme est-elle le vecteur nul ? ». La preuve est la même que celle de eq_neg_of_add_eq_zero de l'anneau, donc la carte est donnée sans preuve."
+    },
+    "Rng.neg_smul": {
+      "about": "-a fois un vecteur est l'opposé de a fois le vecteur."
+    },
+    "Rng.neg_one_smul": {
+      "about": "-1 fois un vecteur est son vecteur opposé. Utilisée à l'envers, elle transforme un vecteur opposé en produit par -1, et les règles d'étirement s'appliquent."
+    },
+    "Rng.smul_neg": {
+      "about": "a fois le vecteur opposé est l'opposé de a fois le vecteur."
+    },
+    "Rng.mul_smul": {
+      "about": "Règle d'étirement : (a * b) fois un vecteur, c'est b fois, puis a fois le résultat."
+    },
+    "Rng.smul_comm": {
+      "about": "Quand on étire deux fois, l'ordre ne compte pas."
+    },
+    "Rng.smul_sub": {
+      "about": "Étirer une différence de vecteurs, c'est soustraire les vecteurs étirés."
+    },
+    "Rng.sub_smul": {
+      "about": "(a - b) fois un vecteur, c'est a fois moins b fois."
+    },
+    "Rng.eq_of_vsub_eq_zero": {
+      "about": "Si la différence est le vecteur nul, les deux vecteurs sont égaux. Donne l'hypothèse u - v = 0 et il sort u = v. La preuve est la même que celle de eq_of_sub_eq_zero de l'anneau, donc la carte est donnée sans preuve."
+    },
+    "Rng.f_add": {
+      "about": "Règle 1 de l'application linéaire : f envoie une somme sur la somme."
+    },
+    "Rng.f_smul": {
+      "about": "Règle 2 de l'application linéaire : envoyer un vecteur étiré revient à étirer le vecteur envoyé. Le nombre sort de f."
+    },
+    "Rng.f_zero": {
+      "about": "f envoie le vecteur nul sur le vecteur nul."
+    },
+    "Rng.f_neg": {
+      "about": "f envoie un vecteur opposé sur le vecteur opposé."
+    },
+    "Rng.f_sub": {
+      "about": "f envoie une différence sur la différence."
+    },
+    "Rng.f_sub_eq_zero": {
+      "about": "Si f envoie deux vecteurs au même endroit, elle envoie leur différence sur le vecteur nul. Donne l'hypothèse f u = f v et il sort f (u - v) = 0."
+    },
+    "Rng.g_add": {
+      "about": "Règle 1 de la deuxième application linéaire g : g envoie une somme sur la somme."
+    },
+    "Rng.g_smul": {
+      "about": "Règle 2 de la deuxième application linéaire g : envoyer un vecteur étiré revient à étirer le vecteur envoyé."
+    },
+    "Rng.g_zero": {
+      "about": "g envoie le vecteur nul sur le vecteur nul."
     }
   }
 }

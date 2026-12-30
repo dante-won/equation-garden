@@ -11,6 +11,9 @@
     },
     "prime": {
       "name": "Primzahlen"
+    },
+    "linear": {
+      "name": "Lineare Algebra"
     }
   },
   "worlds": {
@@ -100,6 +103,12 @@
     },
     "factor": {
       "name": "Primfaktoren und Fakultäten"
+    },
+    "vec": {
+      "name": "Vektoren"
+    },
+    "linmap": {
+      "name": "Lineare Abbildungen"
     }
   },
   "stages": {
@@ -5304,6 +5313,402 @@
         "Mache zuerst 2 ≤ succ (fact n): Wende succ_le_succ auf fact_pos n an und benutze two_eq_succ_one rückwärts. Gib es zusammen mit le_refl (succ (succ (fact n))) in exists_prime_factor_lt, und es kommt ein Primfaktor von succ (fact n) heraus. Hole c, hc : Prime c und h3 : c ∣ succ (fact n) mit obtain und cases heraus, dann use c, constructor, exact hc. Teile das verbleibende succ n ≤ c mit have h4 := le_or_lt c n. Ist c ≤ n, mache 1 ≤ c, hole c ∣ fact n mit dvd_fact, und coprime_succ gibt c = 1. hc wird zu Prime 1, ein Widerspruch. Der andere Zweig ist das Ziel, so wie es dasteht.",
         "have h := fact_pos n, apply succ_le_succ at h, rw [← two_eq_succ_one] at h, have h2 := le_refl (succ (succ (fact n))), have h3 := exists_prime_factor_lt h2 h, obtain h3, cases hc, use c, constructor, exact hc, have h4 := le_or_lt c n, cases h4, have h5 := two_le_of_prime hc, have h6 := one_le_succ 1, rw [← two_eq_succ_one] at h6, have h7 := le_trans h6 h5, have h8 := dvd_fact h7 h4, have h9 := coprime_succ h8 h3, rw [h9] at hc, apply not_prime_one at hc, contradiction, exact h4"
       ]
+    },
+    "vec.1": {
+      "name": "0 vorn addieren",
+      "teaches": "Eine neue Art von Ding, Vektoren (u, v, w), und die Regeln für ihre Addition. Den Nullvektor 0 zu addieren ändert nichts",
+      "hints": [
+        "Du bist bei einem neuen Baum angekommen. Seine Hauptfiguren sind Vektoren. Vektoren schreibt man u, v, w, und du kannst sie dir als Pfeile mit Richtung und Länge vorstellen. Vektoren kann man addieren, und es gibt einen Vektor 0 (den Nullvektor), der beim Addieren nichts ändert. Die Zahlen a, b, c aus dem Ring kommen auch vor, sind aber eine andere Art von Ding. Die Additionskarten für Vektoren haben ein v vor dem Namen (vadd_comm, vadd_zero). Zeige, dass auch der vorn addierte Nullvektor nichts ändert.",
+        "Es ist derselbe Beweis wie in Level 1 von \"Plus und Minus\". Drehe 0 + v mit vadd_comm zu v + 0 und entferne die 0 mit vadd_zero.",
+        "rw [vadd_comm], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.2": {
+      "name": "Übung: Klammern und Reihenfolge",
+      "teaches": "Auch bei der Vektoraddition lassen sich Klammern verschieben (vadd_assoc)",
+      "hints": [
+        "Beim Addieren von drei Vektoren dürfen die Klammern überall stehen (vadd_assoc). Zusammen mit der Regel für die Reihenfolge kannst du in jeder Reihenfolge addieren.",
+        "Benutze vadd_assoc rückwärts für u + v + w, drehe mit vadd_comm u v nur die ersten beiden um und schiebe die Klammern mit vadd_assoc zurück.",
+        "rw [← vadd_assoc], rw [vadd_comm u v], rw [vadd_assoc], rfl"
+      ]
+    },
+    "vec.3": {
+      "name": "Minus sich selbst",
+      "teaches": "Der Gegenvektor -v und die Subtraktion. u - v ist eine Kurzschreibweise für u + -v",
+      "hints": [
+        "-v ist der Gegenvektor von v. Er ist gleich lang und zeigt in die Gegenrichtung, also ergibt er zu v addiert den Nullvektor (vadd_neg). Die Vektorsubtraktion u - v ist eine Kurzschreibweise für u + -v (vsub_def).",
+        "Klappe v - v mit vsub_def zu v + -v auf, und vadd_neg macht daraus 0.",
+        "rw [vsub_def], rw [vadd_neg], rfl"
+      ]
+    },
+    "vec.4": {
+      "name": "Das Doppelte",
+      "teaches": "Eine Zahl streckt einen Vektor. a * v ist v, a-mal so lang",
+      "hints": [
+        "Einen Vektor kann man mit einer Zahl aus dem Ring multiplizieren. a * v ist der Vektor v, um den Faktor a gestreckt. Man schreibt immer Zahl * Vektor, in dieser Reihenfolge. Du hast zwei Regelkarten bekommen. add_smul sagt (a + b) * v = a * v + b * v und one_smul sagt 1 * v = v. Zeige, dass das (1 + 1)-Fache von v gleich v plus v ist.",
+        "Teile (1 + 1) * v mit add_smul in 1 * v + 1 * v auf und mache mit one_smul aus 1 * v wieder v. rw schreibt alle Stellen derselben Form auf einmal um.",
+        "rw [add_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.5": {
+      "name": "Das 0-Fache ist der Nullvektor",
+      "teaches": "Das 0-Fache eines Vektors ist der Nullvektor. Tausche \"ist es der Nullvektor?\" gegen \"bleibt es gleich, wenn man es zu sich selbst addiert?\"",
+      "hints": [
+        "Mit der Zahl 0 zu multiplizieren ergibt den Nullvektor. Die 0 links vom Gleichheitszeichen ist eine Zahl, die 0 rechts ist der Nullvektor. Das ist ein Satz, keine Regel. Die Karte, die du bekommen hast, eq_zero_of_vadd_self, sagt \"wenn v + v = v, dann v = 0\". Das ist die Idee, mit der du in der Ringwelt a * 0 = 0 gezeigt hast, und der Beweis ist derselbe, deshalb bekommst du sie einfach.",
+        "Lege eq_zero_of_vadd_self auf apply, und das Ziel wird 0 * v + 0 * v = 0 * v. Benutze add_smul rückwärts, um es zu (0 + 0) * v zusammenzuklappen, und die Ringkarte add_zero macht aus 0 + 0 eine 0.",
+        "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
+      ]
+    },
+    "vec.6": {
+      "name": "Den Nullvektor strecken",
+      "teaches": "Der Nullvektor bleibt der Nullvektor, egal wie stark man ihn streckt. Die Regel smul_add teilt auf der Vektorseite auf",
+      "hints": [
+        "Egal wie du den Nullvektor streckst, er bleibt der Nullvektor. Die neue Regelkarte smul_add sagt a * (u + v) = a * u + a * v. Benutze die Idee aus dem letzten Level, diesmal auf der Vektorseite.",
+        "Benutze nach apply eq_zero_of_vadd_self die Karte smul_add rückwärts, um das Ziel zu a * (0 + 0) zusammenzuklappen, und verkleinere das Innere mit vadd_zero zu 0.",
+        "apply eq_zero_of_vadd_self, rw [← smul_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.7": {
+      "name": "Mit der Gegenzahl multiplizieren",
+      "teaches": "Die Gegenzahl ergibt den Gegenvektor. Tausche \"ist es der Gegenvektor?\" gegen \"ist die Summe der Nullvektor?\"",
+      "hints": [
+        "Das (-a)-Fache eines Vektors ist der Gegenvektor des a-Fachen. Die Karte, die du bekommen hast, eq_vneg_of_vadd_eq_zero, sagt \"wenn u + v = 0, dann v = -u\". Um zu zeigen, dass etwas der Gegenvektor ist, zeige, dass die Summe der Nullvektor ist.",
+        "Lege eq_vneg_of_vadd_eq_zero auf apply, und das Ziel wird a * v + -a * v = 0. Benutze add_smul rückwärts, um es zu (a + -a) * v zusammenzuklappen, mache mit add_neg daraus 0 * v und benutze das zero_smul, das du vorhin gebaut hast.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
+      ]
+    },
+    "vec.8": {
+      "name": "Das (-1)-Fache ist der Gegenvektor",
+      "teaches": "Der um -1 gestreckte Vektor ist der Gegenvektor",
+      "hints": [
+        "Der Gegenvektor -v ist v, um den Faktor -1 gestreckt. Mit dieser Karte lässt sich die Arbeit mit Gegenvektoren mit den Regeln der Multiplikation erledigen. Du brauchst sie beim Boss dieser Welt.",
+        "Mache mit neg_smul aus -1 * v das -(1 * v) und verkleinere 1 * v mit one_smul zu v.",
+        "rw [neg_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.9": {
+      "name": "Den Gegenvektor strecken",
+      "teaches": "Den Gegenvektor zu strecken ergibt den Gegenvektor",
+      "hints": [
+        "Das ist der Partner von Level 7. Diesmal steht das Minus am Vektor. Benutze dieselbe Idee mit smul_add.",
+        "Nach apply eq_vneg_of_vadd_eq_zero ist das Ziel a * v + a * -v = 0. Benutze smul_add rückwärts, um es zu a * (v + -v) zusammenzuklappen, und schließe mit vadd_neg und smul_zero.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← smul_add], rw [vadd_neg], rw [smul_zero], rfl"
+      ]
+    },
+    "vec.10": {
+      "name": "Übung: Das Vorzeichen verschieben",
+      "teaches": "Das Vorzeichen ist an der Zahl dasselbe wie am Vektor",
+      "hints": [
+        "a * -v und -a * v sind beide -(a * v).",
+        "Mache mit smul_neg aus der linken Seite und mit neg_smul aus der rechten Seite -(a * v).",
+        "rw [smul_neg], rw [neg_smul], rfl"
+      ]
+    },
+    "vec.11": {
+      "name": "Die Reihenfolge beim Strecken",
+      "teaches": "Zweimal strecken ist einmal mit dem Produkt strecken (mul_smul)",
+      "hints": [
+        "Die neue Regelkarte mul_smul sagt a * b * v = a * (b * v). Erst um b und dann um a zu strecken ist dasselbe wie um a * b zu strecken. Ein Produkt von Zahlen lässt sich umdrehen (mul_comm), also auch die Reihenfolge beim Strecken.",
+        "Benutze mul_smul rückwärts, um es zu a * b * v zusammenzuklappen, drehe es mit der Ringkarte mul_comm zu b * a * v und klappe es mit mul_smul wieder auf.",
+        "rw [← mul_smul], rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.12": {
+      "name": "Übung: Ein Produkt aufklappen",
+      "teaches": "Drehe das Produkt um, dann klappe es auf",
+      "hints": [
+        "a * b * v ist der Vektor, um (a * b) gestreckt. Drehe zuerst das Zahlenprodukt um.",
+        "Mache mit mul_comm daraus b * a * v und klappe es mit mul_smul zu b * (a * v) auf.",
+        "rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.13": {
+      "name": "Eine Differenz strecken",
+      "teaches": "Klappe die Subtraktion auf, erledige die Arbeit und klappe sie wieder zu",
+      "hints": [
+        "Eine Differenz von Vektoren zu strecken ergibt die Differenz der gestreckten Vektoren. Klappe die Subtraktion zu einer Addition mit Gegenvektor auf und klappe sie nach der Arbeit wieder zu einer Subtraktion zusammen.",
+        "Mache mit vsub_def daraus a * (u + -v) und teile es mit smul_add auf. Wenn smul_neg aus a * -v das -(a * v) gemacht hat, benutze vsub_def rückwärts, um es zu einer Subtraktion zusammenzuklappen.",
+        "rw [vsub_def], rw [smul_add], rw [smul_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.14": {
+      "name": "Mit einer Differenz strecken",
+      "teaches": "Die Subtraktion von Zahlen geht genauso",
+      "hints": [
+        "Diesmal steht die Subtraktion auf der Zahlenseite. Die Subtraktion von Zahlen klappt man mit der Ringkarte sub_def auf.",
+        "Mache mit sub_def daraus (a + -b) * v und teile es mit add_smul auf. Wenn neg_smul aus -b * v das -(b * v) gemacht hat, benutze vsub_def rückwärts, um es zusammenzuklappen.",
+        "rw [sub_def], rw [add_smul], rw [neg_smul], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.15": {
+      "name": "Wenn die Differenz auf null streckt",
+      "teaches": "Eine erhaltene Karte, eq_of_vsub_eq_zero: Ist die Differenz der Nullvektor, dann sind die beiden Vektoren gleich",
+      "hints": [
+        "Die Karte, die du bekommen hast, eq_of_vsub_eq_zero, sagt \"wenn u - v = 0, dann u = v\". Der Beweis ist derselbe wie im Ring, deshalb bekommst du sie einfach. Zeige: Ist das (a - b)-Fache von v der Nullvektor, dann sind das a-Fache und das b-Fache von v gleich.",
+        "Benutze sub_smul auf der Annahme h, und sie wird a * v - b * v = 0. Wende eq_of_vsub_eq_zero auf h an, und sie wird a * v = b * v.",
+        "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "vec.16": {
+      "name": "Übung: Andersherum",
+      "teaches": "Es gilt auch andersherum",
+      "hints": [
+        "Das ist das letzte Level, umgedreht. Arbeite diesmal am Ziel.",
+        "Klappe das Ziel mit sub_smul zu a * v - b * v = 0 auf, mache mit h aus a * v das b * v, und vsub_self schließt es.",
+        "rw [sub_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.17": {
+      "name": "Boss: Der Gegenvektor einer Summe",
+      "teaches": "Sieh den Gegenvektor als das (-1)-Fache, und eine einzige Verteilregel erledigt es",
+      "hints": [
+        "Der Gegenvektor einer Summe ist die Summe der Gegenvektoren. Im Ring hast du das auf dem langen Weg bewiesen, nur mit den Additionsregeln. Bei Vektoren gibt es eine Abkürzung. neg_one_smul aus Level 8 sagte, dass -v gleich -1 * v ist. Sieh den Gegenvektor als das (-1)-Fache.",
+        "Benutze neg_one_smul rückwärts, und das -(u + v) links wird -1 * (u + v). Teile es mit smul_add in -1 * u + -1 * v auf und benutze neg_one_smul zweimal, um es zu -u + -v zurückzuverwandeln.",
+        "rw [← neg_one_smul], rw [smul_add], rw [neg_one_smul], rw [neg_one_smul], rfl"
+      ]
+    },
+    "vec.c1": {
+      "name": "Herausforderung: Wenn das Doppelte gleich ist",
+      "teaches": "Arbeite mit der Differenz der gestreckten Vektoren",
+      "hints": [
+        "Hier sind zwei Vektoren, deren Doppeltes gleich ist. Das Doppelte ihrer Differenz ist der Nullvektor.",
+        "Teile mit smul_sub in (1 + 1) * u - (1 + 1) * v auf und mache mit zweimal two_smul daraus u + u - (v + v). Schreibe mit h um, und vsub_self schließt es.",
+        "rw [smul_sub], rw [two_smul], rw [two_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.c2": {
+      "name": "Herausforderung: Der Gegenvektor des Gegenvektors",
+      "teaches": "Sieh den Gegenvektor des Gegenvektors als -1 * -1 = 1",
+      "hints": [
+        "Der Gegenvektor des Gegenvektors ist der Vektor vom Anfang. Zweimal um -1 strecken ist um (-1 * -1) strecken, also um 1. Aber Lean rechnet -1 * -1 nicht von selbst aus. Finde mit deinen Karten einen Umweg.",
+        "Benutze neg_one_smul v rückwärts, um das innere -v in -1 * v zu verwandeln, das ergibt -(-1 * v). Benutze neg_smul rückwärts für - -1 * v, und die Ringkarte neg_neg macht aus - -1 eine 1. Schließe mit one_smul ab.",
+        "rw [← neg_one_smul v], rw [← neg_smul], rw [neg_neg], rw [one_smul], rfl"
+      ]
+    },
+    "vec.c3": {
+      "name": "Herausforderung: Wenn das Doppelte und das Dreifache null sind",
+      "teaches": "Das Dreifache ist das Doppelte plus einmal",
+      "hints": [
+        "Ein Vektor, dessen Doppeltes und Dreifaches beide der Nullvektor sind, ist der Nullvektor, denn nimmt man vom Dreifachen das Doppelte weg, bleibt der Vektor selbst.",
+        "Benutze add_smul auf h2, und es teilt sich in (1 + 1) * v + 1 * v = 0 auf. Mache mit h aus dem ersten Teil 0, räume mit zero_vadd und one_smul auf, und h2 ist v = 0.",
+        "rw [add_smul] at h2, rw [h] at h2, rw [zero_vadd] at h2, rw [one_smul] at h2, exact h2"
+      ]
+    },
+    "vec.c4": {
+      "name": "Herausforderung: Eine Streckung, die sich rückgängig machen lässt",
+      "teaches": "Eine Zahl mit einem Partner, der mit ihr 1 ergibt, lässt sich rückgängig machen",
+      "hints": [
+        "Durch eine Zahl im Ring kann man nicht teilen. Also darfst du aus a * v = 0 nicht v = 0 schließen. Aber doch, wenn a einen Partner b mit a * b = 1 hat. v ist 1 * v, und 1 ist a * b.",
+        "Benutze one_smul v rückwärts, um das Ziel zu 1 * v = 0 zu machen, und benutze h rückwärts, um die 1 in a * b zu verwandeln. Mache mit mul_comm daraus b * a * v und klappe es mit mul_smul zu b * (a * v) auf. Dann macht h2 aus a * v eine 0, und smul_zero schließt es.",
+        "rw [← one_smul v], rw [← h], rw [mul_comm], rw [mul_smul], rw [h2], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.1": {
+      "name": "Eine Summe schicken",
+      "teaches": "Ein neuer Buchstabe f und die Regelkarte f_add: f schickt eine Summe auf die Summe",
+      "hints": [
+        "Die Hauptfigur dieser Welt ist die lineare Abbildung f. f ist eine Funktion, die einen Vektor nimmt und einen Vektor liefert, und sie hält zwei Regeln ein. Die erste ist f_add: Eine Summe zu schicken ergibt dasselbe, wie das Geschickte zu addieren. Drehen, Strecken und Schattenwerfen sind solche Funktionen.",
+        "u + v + w ist (u + v) + w. Benutze f_add einmal und du bekommst f (u + v) + f w. Benutze es noch einmal, und auch f (u + v) teilt sich auf.",
+        "rw [f_add], rw [f_add], rfl"
+      ]
+    },
+    "linmap.2": {
+      "name": "Der Nullvektor geht auf den Nullvektor",
+      "teaches": "f schickt den Nullvektor auf den Nullvektor",
+      "hints": [
+        "Eine Funktion, die Summen auf Summen schickt, schickt den Nullvektor auf den Nullvektor. Erinnere dich an die Karte, die \"ist es der Nullvektor?\" gegen \"bleibt es gleich, wenn man es zu sich selbst addiert?\" tauscht.",
+        "Nach apply eq_zero_of_vadd_self ist das Ziel f 0 + f 0 = f 0. Benutze f_add rückwärts, um es zu f (0 + 0) zusammenzuklappen, und verkleinere es mit vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← f_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.3": {
+      "name": "Der Gegenvektor geht auf den Gegenvektor",
+      "teaches": "f schickt einen Gegenvektor auf den Gegenvektor",
+      "hints": [
+        "Um zu zeigen, dass etwas der Gegenvektor ist, zeige, dass die Summe der Nullvektor ist.",
+        "Nach apply eq_vneg_of_vadd_eq_zero ist das Ziel f v + f (-v) = 0. Benutze f_add rückwärts, um es zu f (v + -v) zusammenzuklappen, und schließe mit vadd_neg und dem f_zero aus dem letzten Level.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← f_add], rw [vadd_neg], rw [f_zero], rfl"
+      ]
+    },
+    "linmap.4": {
+      "name": "Einen gestreckten Vektor schicken",
+      "teaches": "Die zweite Regel, f_smul: Einen gestreckten Vektor zu schicken ist dasselbe, wie den geschickten zu strecken",
+      "hints": [
+        "Die zweite Regel einer linearen Abbildung ist f_smul: f (a * v) = a * f v. Nimm beide Regeln zusammen, und f schickt \"gestreckt und addiert\" auf \"gestreckt und addiert\". Das bedeutet das Wort linear.",
+        "Teile mit f_add in f (a * u) + f (b * v) auf und hole die Zahlen mit zweimal f_smul nach außen.",
+        "rw [f_add], rw [f_smul], rw [f_smul], rfl"
+      ]
+    },
+    "linmap.5": {
+      "name": "Eine Differenz schicken",
+      "teaches": "f schickt eine Differenz auf die Differenz",
+      "hints": [
+        "Klappe die Subtraktion auf, erledige die Arbeit und klappe sie wieder zu. Es sind dieselben Schritte wie in Level 13 der Vektorwelt.",
+        "Mache mit vsub_def daraus f (u + -v) und teile es mit f_add auf. Wenn f_neg aus f (-v) das -f v gemacht hat, benutze vsub_def rückwärts, um es zusammenzuklappen.",
+        "rw [vsub_def], rw [f_add], rw [f_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "linmap.6": {
+      "name": "Vektoren, die auf den Nullvektor gehen",
+      "teaches": "Der Kern: die Vektoren, die f auf den Nullvektor schickt. Die Summe zweier Vektoren im Kern liegt im Kern",
+      "hints": [
+        "Die Vektoren, die f auf den Nullvektor schickt, bilden den Kern von f. Wirft f einen Schatten, dann besteht der Kern aus den Vektoren in Richtung des Lichts. Zeige, dass die Summe zweier Vektoren im Kern wieder im Kern liegt.",
+        "Teile mit f_add in f u + f v auf und mache mit h1 und h2 aus beiden eine 0. vadd_zero verkleinert 0 + 0.",
+        "rw [f_add], rw [h1], rw [h2], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.7": {
+      "name": "Übung: Gestreckt geht es immer noch auf null",
+      "teaches": "Ein Vektor im Kern bleibt beim Strecken im Kern",
+      "hints": [
+        "Egal wie stark du einen Vektor im Kern streckst, f schickt ihn weiter auf den Nullvektor.",
+        "Mache mit f_smul daraus a * f v, mit h aus f v eine 0, und smul_zero aus der Vektorwelt schließt es.",
+        "rw [f_smul], rw [h], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.8": {
+      "name": "Die Differenz von zweien mit demselben Ziel",
+      "teaches": "Die Differenz zweier Vektoren, die an denselben Ort gehen, liegt im Kern",
+      "hints": [
+        "Schickt f die Vektoren u und v an denselben Ort, dann schickt es ihre Differenz u - v auf den Nullvektor. Der Kern sammelt \"die Unterschiede, die f nicht sieht\".",
+        "Teile mit f_sub in f u - f v auf, mache mit h aus f u das f v, und vsub_self schließt es.",
+        "rw [f_sub], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.9": {
+      "name": "Übung: Wenn die Differenz auf null geht",
+      "teaches": "Andersherum: Liegt die Differenz im Kern, dann gehen sie an denselben Ort",
+      "hints": [
+        "Das ist das letzte Level, umgedreht. Arbeite an der Annahme.",
+        "Benutze f_sub auf h, und es wird f u - f v = 0. Wende eq_of_vsub_eq_zero auf h an, und es wird f u = f v.",
+        "rw [f_sub] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.10": {
+      "name": "Wenn nur der Nullvektor auf null geht",
+      "teaches": "Liegt im Kern nur der Nullvektor, dann schickt f verschiedene Vektoren an verschiedene Orte",
+      "hints": [
+        "Das ist eine der meistbenutzten Tatsachen der linearen Algebra. Die Annahme hk sagt \"das Einzige, was f auf den Nullvektor schickt, ist der Nullvektor\". Dann sind zwei Vektoren, die an denselben Ort gegangen sind, derselbe Vektor. Du musst die Funktionswerte nicht einzeln vergleichen. Ein Blick auf den Kern genügt.",
+        "Wende die Karte f_sub_eq_zero aus Level 8 auf h an, und h wird f (u - v) = 0. Wende hk auf h an, und es ist u - v = 0, wende eq_of_vsub_eq_zero an, und es ist u = v.",
+        "apply f_sub_eq_zero at h, apply hk at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.11": {
+      "name": "Übung: Rückwärts",
+      "teaches": "Andersherum: Schickt f verschiedene Vektoren an verschiedene Orte, dann liegt im Kern nur der Nullvektor",
+      "hints": [
+        "Die 0 rechts in f w = 0 lässt sich als f 0 lesen, denn f schickt den Nullvektor auf den Nullvektor.",
+        "Benutze f_zero rückwärts, um h in f w = f 0 zu verwandeln, wende hi auf h an, und es wird w = 0.",
+        "rw [← f_zero] at h, apply hi at h, exact h"
+      ]
+    },
+    "linmap.12": {
+      "name": "Eine zweite Abbildung, g",
+      "teaches": "Eine zweite lineare Abbildung g. Ein Beweis für f gilt genauso mit dem anderen Buchstaben",
+      "hints": [
+        "Eine weitere lineare Abbildung ist dazugekommen. g hält dieselben zwei Regeln ein (g_add, g_smul). Was über f bewiesen wurde, lässt sich über g genauso beweisen.",
+        "Es geht wie in Level 2. Benutze nach apply eq_zero_of_vadd_self die Karte g_add rückwärts und verkleinere mit vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← g_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.13": {
+      "name": "Eine Abbildung nach der anderen",
+      "teaches": "Verkettung: erst mit f schicken, dann mit g. Auch sie schickt Summen auf Summen",
+      "hints": [
+        "g (f v) ist v, mit f geschickt und das Ergebnis noch einmal mit g geschickt. Zwei lineare Abbildungen hintereinander ergeben wieder eine lineare Abbildung. Arbeite von innen nach außen.",
+        "Teile das Innere mit f_add in f u + f v auf, das ergibt g (f u + f v), und g_add teilt das Äußere auf.",
+        "rw [f_add], rw [g_add], rfl"
+      ]
+    },
+    "linmap.14": {
+      "name": "Übung: Auch nach der zweiten noch null",
+      "teaches": "Der Kern von f liegt im Kern der Verkettung",
+      "hints": [
+        "Ein Vektor, den f auf den Nullvektor geschickt hat, ist auch nach g noch der Nullvektor.",
+        "Mache mit h aus f v eine 0 und benutze g_zero.",
+        "rw [h], rw [g_zero], rfl"
+      ]
+    },
+    "linmap.15": {
+      "name": "Vektoren, die nur gestreckt werden",
+      "teaches": "Eigenvektoren: Vektoren, deren Richtung f lässt und die es nur um a streckt",
+      "hints": [
+        "Ein Vektor v mit f v = a * v heißt Eigenvektor von f, und a heißt sein Eigenwert. Das bedeutet: f lässt die Richtung von v in Ruhe und macht ihn nur a-mal so lang. Zeige, dass die Summe zweier Vektoren, die um denselben Faktor gestreckt werden, auch um diesen Faktor gestreckt wird.",
+        "Teile mit f_add auf und mache mit h1 und h2 daraus a * u + a * v. Klappe die rechte Seite mit smul_add auf, und beide Seiten sind gleich.",
+        "rw [f_add], rw [h1], rw [h2], rw [smul_add], rfl"
+      ]
+    },
+    "linmap.16": {
+      "name": "Übung: Zweimal geschickt",
+      "teaches": "f zweimal auf einen Eigenvektor anzuwenden streckt ihn um a * a",
+      "hints": [
+        "Wende f zweimal auf einen Vektor an, der um a gestreckt wird, und er wird um a * a gestreckt.",
+        "Mache mit h aus dem inneren f v das a * v, das ergibt f (a * v). Mache mit f_smul daraus a * f v und benutze h noch einmal für a * (a * v). Klappe die rechte Seite mit mul_smul auf, und sie stimmen überein.",
+        "rw [h], rw [f_smul], rw [h], rw [mul_smul], rfl"
+      ]
+    },
+    "linmap.17": {
+      "name": "Zwei Faktoren für einen Vektor",
+      "teaches": "Wenn ein Vektor um a und auch um b gestreckt wird",
+      "hints": [
+        "Angenommen, f streckt denselben Vektor um a und auch um b. Dann sind a * v und b * v derselbe Vektor, also ist ihre Differenz (a - b) * v der Nullvektor.",
+        "Klappe mit sub_smul zu a * v - b * v = 0 auf. Benutze h1 rückwärts, um a * v in f v zu verwandeln, und h2 rückwärts, um b * v in f v zu verwandeln, und vsub_self schließt es.",
+        "rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.18": {
+      "name": "Eine Abbildung, die zweimal dasselbe ergibt",
+      "teaches": "Projektion: eine Abbildung, die zweimal angewendet dasselbe ergibt wie einmal",
+      "hints": [
+        "Der Schatten eines Schattens ist derselbe Schatten. Eine Abbildung mit f (f w) = f w heißt Projektion. Die Annahme hp sagt genau das. Bei einer Projektion liegt ein Vektor minus sein eigener Schatten, v - f v, im Kern.",
+        "Teile mit f_sub in f v - f (f v) auf, mache mit hp aus f (f v) das f v, und vsub_self schließt es.",
+        "rw [f_sub], rw [hp], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.19": {
+      "name": "Boss: Eine Abbildung, die zweimal angewendet verschwindet",
+      "teaches": "Ergibt f zweimal angewendet den Nullvektor, dann lässt sich \"plus f\" mit \"minus f\" rückgängig machen",
+      "hints": [
+        "Die Annahme hn sagt, dass zweimal f alles zum Nullvektor macht. Angenommen, ein solches f hat einen Vektor v nach v + f v verschoben. Nimm das f des verschobenen Vektors weg, und du bist wieder bei v. Das ist dasselbe wie (1 + x)(1 - x) = 1 - x * x bei Zahlen.",
+        "Teile f (v + f v) mit f_add in f v + f (f v) auf und lasse mit hn und vadd_zero nur f v übrig. Klappe den Rest, v + f v - f v = v, mit vsub_def auf, fasse f v + -f v mit vadd_assoc zusammen und entferne es mit vadd_neg und vadd_zero.",
+        "rw [f_add], rw [hn], rw [vadd_zero], rw [vsub_def], rw [vadd_assoc], rw [vadd_neg], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.c1": {
+      "name": "Herausforderung: Zweimal angewendet wieder am Platz",
+      "teaches": "Bei einer Abbildung, die zweimal angewendet zum Anfang zurückkehrt, bewegt sich v + f v nicht",
+      "hints": [
+        "Manche Abbildungen kehren zweimal angewendet zum Anfang zurück, wie das Spiegeln an einem Spiegel (hi). Ein solches f lässt v + f v an seinem Platz.",
+        "Teile mit f_add in f v + f (f v) auf und mache mit hi aus f (f v) das v, das ergibt f v + v. Drehe es mit vadd_comm um.",
+        "rw [f_add], rw [hi], rw [vadd_comm], rfl"
+      ]
+    },
+    "linmap.c2": {
+      "name": "Herausforderung: Zwei Abbildungen, die sich vertauschen lassen",
+      "teaches": "Lassen sich f und g vertauschen, dann schickt g einen Eigenvektor von f auf einen Eigenvektor",
+      "hints": [
+        "Die Annahme hc sagt, dass f und g in jeder Reihenfolge dasselbe ergeben. Streckt f den Vektor v um a, dann streckt f auch g v um a.",
+        "Mache mit hc aus f (g v) das g (f v) und mit h aus f v das a * v. g_smul holt das a nach außen.",
+        "rw [hc], rw [h], rw [g_smul], rfl"
+      ]
+    },
+    "linmap.c3": {
+      "name": "Herausforderung: Wenn eine Abbildung f rückgängig macht",
+      "teaches": "Macht irgendeine Abbildung f rückgängig, dann schickt f verschiedene Vektoren an verschiedene Orte",
+      "hints": [
+        "Die Annahme hl sagt, dass g zurückbringt, was f weggeschickt hat. Dann sind zwei Vektoren, die f an denselben Ort geschickt hat, derselbe Vektor. Hole hl für u heraus.",
+        "Hole mit have h2 := hl u die Gleichung g (f u) = u heraus. Mache mit h aus f u das f v, das ergibt g (f v) = u, verkleinere die linke Seite mit hl zu v, und h2 ist v = u. Mache mit h2 aus dem v im Ziel ein u, und du bist fertig.",
+        "have h2 := hl u, rw [h] at h2, rw [hl] at h2, rw [h2], rfl"
+      ]
+    },
+    "linmap.c4": {
+      "name": "Herausforderung: Bei verschiedenen Faktoren wird nur der Nullvektor um beide gestreckt",
+      "teaches": "Verschiedene Eigenwerte, verschiedene Eigenvektoren, wenn man durch die Differenz \"teilen\" kann",
+      "hints": [
+        "Streckt f einen Vektor um a und auch um b, dann ist (a - b) * v = 0 (Level 17). Um daraus v = 0 zu schließen, müsstest du durch a - b teilen, und in einem Ring kann man nicht teilen. Deshalb gibt die Annahme hc einen Partner c, der mit a - b multipliziert 1 ergibt. v ist 1 * v, und 1 ist c * (a - b).",
+        "Benutze one_smul v rückwärts, um das Ziel zu 1 * v = 0 zu machen, und benutze hc rückwärts, um daraus c * (a - b) * v zu machen. Klappe mit mul_smul zu c * ((a - b) * v) auf und teile das Innere mit sub_smul in a * v - b * v auf. Benutze h1 und h2 rückwärts, um beide in f v zu verwandeln, und vsub_self und smul_zero schließen es.",
+        "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
+      ]
     }
   },
   "cards": {
@@ -6036,6 +6441,102 @@
     },
     "MyNat.exists_prime_factor_lt": {
       "about": "Eine Zahl, die mindestens 2 ist, hat einen Primfaktor. Damit die Induktion hinreicht, ist die Aussage weit gefasst, über „m kleiner als n“ (succ m ≤ n). Die Karte nimmt die Annahmen succ m ≤ n und 2 ≤ m, also benutzt du sie mit have. Für ein einzelnes m setzt du succ m an die Stelle von n und gibst le_refl (succ m) hinein."
+    },
+    "Rng.vadd_comm": {
+      "about": "Vektorregel: Die Reihenfolge beim Addieren von Vektoren ist egal. Es ist dieselbe Regel wie add_comm im Ring. Sie gehört zu den Vektoren, deshalb steht ein v vor dem Namen."
+    },
+    "Rng.vadd_zero": {
+      "about": "Vektorregel: Den Nullvektor 0 zu addieren ändert nichts. Diese 0 ist ein Vektor, keine Zahl."
+    },
+    "Rng.zero_vadd": {
+      "about": "Den Nullvektor vorn zu addieren ändert auch nichts."
+    },
+    "Rng.vadd_assoc": {
+      "about": "Vektorregel: Beim Addieren von drei Vektoren dürfen die Klammern überall stehen."
+    },
+    "Rng.vadd_neg": {
+      "about": "Vektorregel: -v ist der Gegenvektor von v. Zu v addiert ergibt er den Nullvektor."
+    },
+    "Rng.vsub_def": {
+      "about": "Die Vektorsubtraktion u - v ist eine Kurzschreibweise für u + -v. Klappe eine Subtraktion mit dieser Karte auf, um mit ihr zu arbeiten, und benutze sie rückwärts, um sie wieder zuzuklappen."
+    },
+    "Rng.vsub_self": {
+      "about": "Ein Vektor minus sich selbst ist der Nullvektor."
+    },
+    "Rng.add_smul": {
+      "about": "Streckregel: Das (a + b)-Fache eines Vektors ist das a-Fache plus das b-Fache. Teilt auf der Zahlenseite auf."
+    },
+    "Rng.one_smul": {
+      "about": "Streckregel: Das 1-Fache eines Vektors ist der Vektor selbst."
+    },
+    "Rng.two_smul": {
+      "about": "Das (1 + 1)-Fache eines Vektors ist der Vektor, zu sich selbst addiert."
+    },
+    "Rng.eq_zero_of_vadd_self": {
+      "about": "Der einzige Vektor, der gleich bleibt, wenn man ihn zu sich selbst addiert, ist der Nullvektor. Ist das Ziel \"… = 0\", macht apply daraus \"bleibt er gleich, wenn man ihn zu sich selbst addiert?\". Der Beweis ist derselbe wie bei eq_zero_of_add_self im Ring, deshalb bekommst du die Karte ohne Beweis."
+    },
+    "Rng.zero_smul": {
+      "about": "Die Zahl 0 mal ein Vektor ist der Nullvektor. Die 0 links ist eine Zahl, die 0 rechts ist der Nullvektor."
+    },
+    "Rng.smul_add": {
+      "about": "Streckregel: Eine Summe von Vektoren zu strecken heißt, die gestreckten Vektoren zu addieren. Teilt auf der Vektorseite auf."
+    },
+    "Rng.smul_zero": {
+      "about": "Der Nullvektor bleibt der Nullvektor, egal wie stark man ihn streckt."
+    },
+    "Rng.eq_vneg_of_vadd_eq_zero": {
+      "about": "Der Vektor, der zu u addiert den Nullvektor ergibt, ist -u. Ist das Ziel \"… = -u\", macht apply daraus \"ist die Summe der Nullvektor?\". Der Beweis ist derselbe wie bei eq_neg_of_add_eq_zero im Ring, deshalb bekommst du die Karte ohne Beweis."
+    },
+    "Rng.neg_smul": {
+      "about": "Das (-a)-Fache eines Vektors ist der Gegenvektor des a-Fachen."
+    },
+    "Rng.neg_one_smul": {
+      "about": "Das (-1)-Fache eines Vektors ist sein Gegenvektor. Rückwärts benutzt macht die Karte aus einem Gegenvektor ein Produkt mit -1, und dann greifen die Streckregeln."
+    },
+    "Rng.smul_neg": {
+      "about": "Das a-Fache des Gegenvektors ist der Gegenvektor des a-Fachen."
+    },
+    "Rng.mul_smul": {
+      "about": "Streckregel: Das (a * b)-Fache eines Vektors ist erst das b-Fache und davon das a-Fache."
+    },
+    "Rng.smul_comm": {
+      "about": "Beim zweimaligen Strecken ist die Reihenfolge egal."
+    },
+    "Rng.smul_sub": {
+      "about": "Eine Differenz von Vektoren zu strecken heißt, die gestreckten Vektoren zu subtrahieren."
+    },
+    "Rng.sub_smul": {
+      "about": "Das (a - b)-Fache eines Vektors ist das a-Fache minus das b-Fache."
+    },
+    "Rng.eq_of_vsub_eq_zero": {
+      "about": "Ist die Differenz der Nullvektor, dann sind die beiden Vektoren gleich. Gib die Annahme u - v = 0 hinein und es kommt u = v heraus. Der Beweis ist derselbe wie bei eq_of_sub_eq_zero im Ring, deshalb bekommst du die Karte ohne Beweis."
+    },
+    "Rng.f_add": {
+      "about": "Regel 1 der linearen Abbildung: f schickt eine Summe auf die Summe."
+    },
+    "Rng.f_smul": {
+      "about": "Regel 2 der linearen Abbildung: Einen gestreckten Vektor zu schicken ist dasselbe, wie den geschickten zu strecken. Die Zahl kommt aus f heraus."
+    },
+    "Rng.f_zero": {
+      "about": "f schickt den Nullvektor auf den Nullvektor."
+    },
+    "Rng.f_neg": {
+      "about": "f schickt einen Gegenvektor auf den Gegenvektor."
+    },
+    "Rng.f_sub": {
+      "about": "f schickt eine Differenz auf die Differenz."
+    },
+    "Rng.f_sub_eq_zero": {
+      "about": "Schickt f zwei Vektoren an denselben Ort, dann schickt es ihre Differenz auf den Nullvektor. Gib die Annahme f u = f v hinein und es kommt f (u - v) = 0 heraus."
+    },
+    "Rng.g_add": {
+      "about": "Regel 1 der zweiten linearen Abbildung g: g schickt eine Summe auf die Summe."
+    },
+    "Rng.g_smul": {
+      "about": "Regel 2 der zweiten linearen Abbildung g: Einen gestreckten Vektor zu schicken ist dasselbe, wie den geschickten zu strecken."
+    },
+    "Rng.g_zero": {
+      "about": "g schickt den Nullvektor auf den Nullvektor."
     }
   }
 }

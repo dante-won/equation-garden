@@ -423,6 +423,7 @@ object TreeLayout {
         ALGEBRA -> ALGEBRA_PLANNED
         LOGIC -> LOGIC_PLANNED
         PRIME -> PRIME_PLANNED
+        LINEAR -> LINEAR_PLANNED
         else -> emptyList()
     }
 
@@ -474,6 +475,17 @@ object TreeLayout {
     val PRIME_PLANNED: List<Slot> get() = listOf(
         Slot("prime", GameText["world.prime"], 170f, 452f, emptyList()),
         Slot("factor", GameText["world.factor"], 170f, 352f, listOf("prime")),
+    )
+
+    const val LINEAR: TreeId = "linear"
+
+    /**
+     * 선형대수 나무. 줄기를 따라 아래에서 위로 건다: 벡터, 그 위에 선형사상.
+     * 첫 월드는 대수 나무의 "펴고 묶기" 보스가 연다.
+     */
+    val LINEAR_PLANNED: List<Slot> get() = listOf(
+        Slot("vec", GameText["world.vec"], 170f, 452f, emptyList()),
+        Slot("linmap", GameText["world.linmap"], 170f, 352f, listOf("vec")),
     )
 
     val PLANNED: List<Slot> get() = listOf(

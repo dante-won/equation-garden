@@ -275,6 +275,7 @@
     <string name="goal_ring_element">环的元素</string>
     <string name="goal_proposition">命题</string>
     <string name="goal_set_element">元素</string>
+    <string name="goal_vector">向量</string>
     <string name="goal_set">集合</string>
     <string name="goal_false">假 (False)</string>
     <string name="goal_tab">目标 %1$d</string>

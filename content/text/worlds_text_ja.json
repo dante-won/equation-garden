@@ -11,6 +11,9 @@
     },
     "prime": {
       "name": "素数"
+    },
+    "linear": {
+      "name": "線形代数"
     }
   },
   "worlds": {
@@ -100,6 +103,12 @@
     },
     "factor": {
       "name": "素因数と階乗"
+    },
+    "vec": {
+      "name": "ベクトル"
+    },
+    "linmap": {
+      "name": "線形写像"
     }
   },
   "stages": {
@@ -5304,6 +5313,402 @@
         "まず 2 ≤ succ (fact n) を作ります。fact_pos n に succ_le_succ を当て、two_eq_succ_one を逆向きに使います。le_refl (succ (succ (fact n))) と一緒に exists_prime_factor_lt に入れると succ (fact n) の素因数が出てきます。obtain と cases で c、hc : Prime c、h3 : c ∣ succ (fact n) を取り出し、use c、constructor、exact hc をします。残った succ n ≤ c は have h4 := le_or_lt c n で分けます。c ≤ n なら 1 ≤ c を作って dvd_fact で c ∣ fact n を得て、coprime_succ が c = 1 をくれます。hc が Prime 1 になって矛盾です。もう一方の枝はゴールそのままです。",
         "have h := fact_pos n, apply succ_le_succ at h, rw [← two_eq_succ_one] at h, have h2 := le_refl (succ (succ (fact n))), have h3 := exists_prime_factor_lt h2 h, obtain h3, cases hc, use c, constructor, exact hc, have h4 := le_or_lt c n, cases h4, have h5 := two_le_of_prime hc, have h6 := one_le_succ 1, rw [← two_eq_succ_one] at h6, have h7 := le_trans h6 h5, have h8 := dvd_fact h7 h4, have h9 := coprime_succ h8 h3, rw [h9] at hc, apply not_prime_one at hc, contradiction, exact h4"
       ]
+    },
+    "vec.1": {
+      "name": "0 を前に足しても",
+      "teaches": "新しいもの、ベクトル (u, v, w) と足し算の規則。零ベクトル 0 を足してもそのまま",
+      "hints": [
+        "新しい木に来ました。この木の主役はベクトルです。ベクトルは u、v、w と書き、矢印のように向きと長さのあるものだと考えてください。ベクトルどうしは足すことができ、足してもそのままにするベクトル 0 (零ベクトル) があります。環の数 a、b、c も一緒に出てきますが、ベクトルとは別の種類です。ベクトルの足し算のカードは名前の前に v が付きます (vadd_comm、vadd_zero)。零ベクトルを前に足してもそのままであることを示してください。",
+        "環の「足し算と引き算」の 1 番と同じ証明です。vadd_comm で 0 + v を v + 0 にひっくり返し、vadd_zero で 0 を消します。",
+        "rw [vadd_comm], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.2": {
+      "name": "練習: かっこと順番",
+      "teaches": "ベクトルの足し算でもかっこを移せる (vadd_assoc)",
+      "hints": [
+        "ベクトルを 3 つ足すとき、かっこはどこに付けてもかまいません (vadd_assoc)。順番の規則と合わせれば、足す順を自由に変えられます。",
+        "vadd_assoc を逆向きに使って u + v + w にし、vadd_comm u v で前の 2 つだけをひっくり返してから、vadd_assoc でかっこを後ろに戻します。",
+        "rw [← vadd_assoc], rw [vadd_comm u v], rw [vadd_assoc], rfl"
+      ]
+    },
+    "vec.3": {
+      "name": "自分を引くと",
+      "teaches": "反対のベクトル -v と引き算。u - v は u + -v を短く書いたもの",
+      "hints": [
+        "-v は v の反対のベクトルです。長さは同じで向きが反対なので、v に足すと零ベクトルになります (vadd_neg)。ベクトルの引き算 u - v は u + -v を短く書いたものです (vsub_def)。",
+        "vsub_def で v - v を v + -v にほどくと、vadd_neg が 0 に変えます。",
+        "rw [vsub_def], rw [vadd_neg], rfl"
+      ]
+    },
+    "vec.4": {
+      "name": "2 倍",
+      "teaches": "ベクトルに数を掛けて伸ばす。a * v は v を a 倍したベクトル",
+      "hints": [
+        "ベクトルには環の数を掛けることができます。a * v は v を a 倍に伸ばしたベクトルです。必ず 数 * ベクトル の順に書きます。規則カードを 2 枚受け取りました。add_smul は (a + b) * v = a * v + b * v、one_smul は 1 * v = v です。v を (1 + 1) 倍すると v を 2 回足したものと同じであることを示してください。",
+        "add_smul で (1 + 1) * v を 1 * v + 1 * v に分け、one_smul で 1 * v を v に変えます。rw は同じ形をまとめて書き換えます。",
+        "rw [add_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.5": {
+      "name": "0 倍は零ベクトル",
+      "teaches": "0 倍すると零ベクトル。「零ベクトルか」を「自分を足してもそのままか」に変えて解く",
+      "hints": [
+        "数 0 を掛けると零ベクトルになります。等号の左の 0 は数で、右の 0 は零ベクトルです。これは規則ではなく定理です。受け取ったカード eq_zero_of_vadd_self は「v + v = v ならば v = 0」です。環のワールドで a * 0 = 0 を示したときと同じ考えで、証明も同じなのでそのまま受け取りました。",
+        "apply に eq_zero_of_vadd_self を置くと、ゴールが 0 * v + 0 * v = 0 * v になります。add_smul を逆向きに使うと (0 + 0) * v にまとまり、環のカード add_zero が 0 + 0 を 0 に縮めます。",
+        "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
+      ]
+    },
+    "vec.6": {
+      "name": "零ベクトルを伸ばしても",
+      "teaches": "零ベクトルは何倍しても零ベクトル。ベクトルの側で分ける規則 smul_add",
+      "hints": [
+        "零ベクトルはいくら伸ばしても零ベクトルです。新しい規則カード smul_add は a * (u + v) = a * u + a * v です。前のステージと同じ考えを、今度はベクトルの側で使ってください。",
+        "apply eq_zero_of_vadd_self のあと、smul_add を逆向きに使って a * (0 + 0) にまとめ、vadd_zero で内側を 0 に縮めます。",
+        "apply eq_zero_of_vadd_self, rw [← smul_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.7": {
+      "name": "反対の数を掛けると",
+      "teaches": "反対の数を掛けると反対のベクトル。「反対のベクトルか」を「足すと零ベクトルか」に変えて解く",
+      "hints": [
+        "-a 倍したベクトルは、a 倍したベクトルの反対のベクトルです。受け取ったカード eq_vneg_of_vadd_eq_zero は「u + v = 0 ならば v = -u」です。反対のベクトルであることを示すには、足して零ベクトルになることを示せば足ります。",
+        "apply に eq_vneg_of_vadd_eq_zero を置くと、ゴールが a * v + -a * v = 0 になります。add_smul を逆向きに使って (a + -a) * v にまとめ、add_neg で 0 * v を作ってから、前に作った zero_smul を使います。",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
+      ]
+    },
+    "vec.8": {
+      "name": "-1 倍は反対のベクトル",
+      "teaches": "-1 倍したベクトルが反対のベクトル",
+      "hints": [
+        "反対のベクトル -v は v を -1 倍したものと同じです。このカードがあれば、反対のベクトルについての仕事を掛け算の規則で解けます。このワールドのボスで使います。",
+        "neg_smul で -1 * v を -(1 * v) に変え、one_smul で 1 * v を v に縮めます。",
+        "rw [neg_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.9": {
+      "name": "反対のベクトルを伸ばすと",
+      "teaches": "反対のベクトルを伸ばしても反対のベクトル",
+      "hints": [
+        "7 番の相棒です。今度はマイナスの符号がベクトルの側にあります。同じ考えを smul_add で使ってください。",
+        "apply eq_vneg_of_vadd_eq_zero のあとのゴールは a * v + a * -v = 0 です。smul_add を逆向きに使って a * (v + -v) にまとめ、vadd_neg と smul_zero で閉じます。",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← smul_add], rw [vadd_neg], rw [smul_zero], rfl"
+      ]
+    },
+    "vec.10": {
+      "name": "練習: 符号を移す",
+      "teaches": "符号は数の側にあってもベクトルの側にあっても同じ",
+      "hints": [
+        "a * -v と -a * v はどちらも -(a * v) です。",
+        "smul_neg で左を、neg_smul で右を -(a * v) に変えます。",
+        "rw [smul_neg], rw [neg_smul], rfl"
+      ]
+    },
+    "vec.11": {
+      "name": "伸ばす順番",
+      "teaches": "2 回伸ばすのは、積で 1 回伸ばすのと同じ (mul_smul)",
+      "hints": [
+        "新しい規則カード mul_smul は a * b * v = a * (b * v) です。b 倍してから a 倍すると a * b 倍です。数の積は順番を入れ替えられるので (mul_comm)、伸ばす順番も入れ替えられます。",
+        "mul_smul を逆向きに使って a * b * v にまとめ、環の mul_comm で b * a * v にひっくり返してから、mul_smul でまたほどきます。",
+        "rw [← mul_smul], rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.12": {
+      "name": "練習: 積をほどいて伸ばす",
+      "teaches": "積をひっくり返してからほどく",
+      "hints": [
+        "a * b * v は (a * b) 倍したベクトルです。まず数の積をひっくり返してください。",
+        "mul_comm で b * a * v を作り、mul_smul で b * (a * v) にほどきます。",
+        "rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.13": {
+      "name": "引いたものを伸ばすと",
+      "teaches": "引き算はほどいて扱い、またまとめる",
+      "hints": [
+        "引いたベクトルを伸ばすと、伸ばしたものどうしを引いたものと同じです。引き算を足し算と反対のベクトルにほどき、仕事が終わったらまた引き算にまとめます。",
+        "vsub_def で a * (u + -v) を作り、smul_add で分けます。smul_neg が a * -v を -(a * v) に変えたら、vsub_def を逆向きに使って引き算にまとめます。",
+        "rw [vsub_def], rw [smul_add], rw [smul_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.14": {
+      "name": "引いた数で伸ばすと",
+      "teaches": "数の引き算も同じやり方で",
+      "hints": [
+        "今度は引き算が数の側にあります。数の引き算は環のカード sub_def でほどきます。",
+        "sub_def で (a + -b) * v を作り、add_smul で分けます。neg_smul が -b * v を -(b * v) に変えたら、vsub_def を逆向きに使ってまとめます。",
+        "rw [sub_def], rw [add_smul], rw [neg_smul], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.15": {
+      "name": "差の倍が零ベクトルなら同じ倍",
+      "teaches": "受け取るカード eq_of_vsub_eq_zero: 引いたものが零ベクトルなら 2 つのベクトルは等しい",
+      "hints": [
+        "受け取ったカード eq_of_vsub_eq_zero は「u - v = 0 ならば u = v」です。環で証明したのと同じ証明なので、そのまま受け取りました。(a - b) 倍が零ベクトルなら、a 倍と b 倍が等しいことを示してください。",
+        "仮定 h に sub_smul を使うと a * v - b * v = 0 になります。eq_of_vsub_eq_zero を h に当てると a * v = b * v に変わります。",
+        "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "vec.16": {
+      "name": "練習: 同じ倍なら差の倍は零ベクトル",
+      "teaches": "逆向きもできる",
+      "hints": [
+        "前のステージをひっくり返したものです。今度はゴールをほどいていってください。",
+        "sub_smul でゴールを a * v - b * v = 0 にほどき、h で a * v を b * v に変えると vsub_self が閉じます。",
+        "rw [sub_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.17": {
+      "name": "ボス: 和の反対のベクトル",
+      "teaches": "反対のベクトルを -1 倍と見れば、分ける規則ひとつで終わる",
+      "hints": [
+        "和の反対のベクトルは、反対のベクトルの和です。環では足し算の規則だけで長く証明しました。ベクトルには近道があります。8 番の neg_one_smul は、-v は -1 * v だと言っていました。反対のベクトルを -1 倍と見てください。",
+        "neg_one_smul を逆向きに使うと、左の -(u + v) が -1 * (u + v) に変わります。smul_add で -1 * u + -1 * v に分け、neg_one_smul を 2 回使って -u + -v に戻します。",
+        "rw [← neg_one_smul], rw [smul_add], rw [neg_one_smul], rw [neg_one_smul], rfl"
+      ]
+    },
+    "vec.c1": {
+      "name": "挑戦: 2 倍が等しければ",
+      "teaches": "伸ばしたものどうしの差で解く",
+      "hints": [
+        "2 倍が等しい 2 つのベクトルがあります。その差を 2 倍すると零ベクトルです。",
+        "smul_sub で (1 + 1) * u - (1 + 1) * v に分け、two_smul 2 回で u + u - (v + v) を作ります。h で書き換えると vsub_self が閉じます。",
+        "rw [smul_sub], rw [two_smul], rw [two_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.c2": {
+      "name": "挑戦: 反対の反対",
+      "teaches": "反対の反対を -1 * -1 = 1 と見る",
+      "hints": [
+        "反対のベクトルの反対のベクトルは、はじめのベクトルです。-1 倍を 2 回すると (-1 * -1) 倍、つまり 1 倍です。ただし Lean は -1 * -1 をひとりでに計算してはくれません。持っているカードで回り道を探してください。",
+        "neg_one_smul v を逆向きに使って内側の -v を -1 * v に変えると -(-1 * v) です。neg_smul を逆向きに使うと - -1 * v になり、環の neg_neg が - -1 を 1 に縮めます。one_smul で終わりです。",
+        "rw [← neg_one_smul v], rw [← neg_smul], rw [neg_neg], rw [one_smul], rfl"
+      ]
+    },
+    "vec.c3": {
+      "name": "挑戦: 2 倍も 3 倍も零ベクトルなら",
+      "teaches": "3 倍は 2 倍に 1 倍を足したもの",
+      "hints": [
+        "2 倍も 3 倍も零ベクトルであるベクトルは零ベクトルです。3 倍から 2 倍を取り除くと 1 倍が残るからです。",
+        "h2 に add_smul を使うと (1 + 1) * v + 1 * v = 0 に分かれます。h で前の部分を 0 に変え、zero_vadd と one_smul で整えると h2 が v = 0 になります。",
+        "rw [add_smul] at h2, rw [h] at h2, rw [zero_vadd] at h2, rw [one_smul] at h2, exact h2"
+      ]
+    },
+    "vec.c4": {
+      "name": "挑戦: 元に戻せる倍",
+      "teaches": "掛けて 1 になる相手のいる数なら元に戻せる",
+      "hints": [
+        "環の数では割ることができません。だから a * v = 0 だからといって v = 0 とは言えません。けれども a に掛けて 1 になる相手 b があれば言えます。v は 1 * v で、1 は a * b です。",
+        "one_smul v を逆向きに使ってゴールを 1 * v = 0 にし、h を逆向きに使って 1 を a * b に変えます。mul_comm で b * a * v を作り、mul_smul で b * (a * v) にほどくと、h2 が a * v を 0 に変え、smul_zero が閉じます。",
+        "rw [← one_smul v], rw [← h], rw [mul_comm], rw [mul_smul], rw [h2], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.1": {
+      "name": "足したものを送ると",
+      "teaches": "新しい文字 f と規則カード f_add: f は和を和へ送る",
+      "hints": [
+        "このワールドの主役は線形写像 f です。f はベクトルを入れるとベクトルが出てくる関数で、2 つの規則を守ります。1 つめが f_add です。足したものを送った結果は、送ったものを足した結果と同じです。回転、拡大、影を作ることはどれもこういう関数です。",
+        "u + v + w は (u + v) + w です。f_add を 1 回使うと f (u + v) + f w になり、もう 1 回使うと f (u + v) も分かれます。",
+        "rw [f_add], rw [f_add], rfl"
+      ]
+    },
+    "linmap.2": {
+      "name": "零ベクトルは零ベクトルへ",
+      "teaches": "f は零ベクトルを零ベクトルへ送る",
+      "hints": [
+        "和を和へ送る関数は、零ベクトルを零ベクトルへ送ります。「零ベクトルか」を「自分を足してもそのままか」に変えるカードを思い出してください。",
+        "apply eq_zero_of_vadd_self のあとのゴールは f 0 + f 0 = f 0 です。f_add を逆向きに使って f (0 + 0) にまとめ、vadd_zero で縮めます。",
+        "apply eq_zero_of_vadd_self, rw [← f_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.3": {
+      "name": "反対のベクトルは反対のベクトルへ",
+      "teaches": "f は反対のベクトルを反対のベクトルへ送る",
+      "hints": [
+        "反対のベクトルであることを示すには、足して零ベクトルになることを示せば足ります。",
+        "apply eq_vneg_of_vadd_eq_zero のあとのゴールは f v + f (-v) = 0 です。f_add を逆向きに使って f (v + -v) にまとめ、vadd_neg と前のステージの f_zero で閉じます。",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← f_add], rw [vadd_neg], rw [f_zero], rfl"
+      ]
+    },
+    "linmap.4": {
+      "name": "伸ばしたものを送ると",
+      "teaches": "2 つめの規則 f_smul: 伸ばしたものを送ると、送ったものを伸ばしたものと同じ",
+      "hints": [
+        "線形写像の 2 つめの規則が f_smul です。f (a * v) = a * f v。2 つの規則を合わせると、f は「伸ばして足したもの」をそのまま「伸ばして足したもの」へ送ります。これが線形という言葉の意味です。",
+        "f_add で f (a * u) + f (b * v) に分け、f_smul を 2 回使って数を外に出します。",
+        "rw [f_add], rw [f_smul], rw [f_smul], rfl"
+      ]
+    },
+    "linmap.5": {
+      "name": "引いたものを送ると",
+      "teaches": "f は差を差へ送る",
+      "hints": [
+        "引き算はほどいて扱い、またまとめます。ベクトルのワールドの 13 番と同じ歩みです。",
+        "vsub_def で f (u + -v) を作り、f_add で分けます。f_neg が f (-v) を -f v に変えたら、vsub_def を逆向きに使ってまとめます。",
+        "rw [vsub_def], rw [f_add], rw [f_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "linmap.6": {
+      "name": "零ベクトルへ行くベクトル",
+      "teaches": "核: f が零ベクトルへ送るベクトルたち。核の 2 つのベクトルを足しても核にある",
+      "hints": [
+        "f が零ベクトルへ送るベクトルたちを f の核といいます。影を作る写像なら、光の向きに立ったベクトルが核です。核にある 2 つのベクトルを足したものも核にあることを示してください。",
+        "f_add で f u + f v に分け、h1 と h2 でどちらも 0 に変えます。0 + 0 は vadd_zero が縮めます。",
+        "rw [f_add], rw [h1], rw [h2], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.7": {
+      "name": "練習: 伸ばしても零ベクトルへ",
+      "teaches": "核のベクトルは伸ばしても核にある",
+      "hints": [
+        "核にあるベクトルを何倍に伸ばしても、f はそれを零ベクトルへ送ります。",
+        "f_smul で a * f v を作り、h で f v を 0 に変えると、ベクトルのワールドの smul_zero が閉じます。",
+        "rw [f_smul], rw [h], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.8": {
+      "name": "同じ場所へ行く 2 つの差",
+      "teaches": "同じ場所へ行く 2 つのベクトルの差は核にある",
+      "hints": [
+        "f が u と v を同じ場所へ送るなら、その差 u - v は零ベクトルへ行きます。核は「f が見分けられない違い」を集めた場所です。",
+        "f_sub で f u - f v に分け、h で f u を f v に変えると vsub_self が閉じます。",
+        "rw [f_sub], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.9": {
+      "name": "練習: 差が零ベクトルへ行けば",
+      "teaches": "逆向き: 差が核にあれば同じ場所へ行く",
+      "hints": [
+        "前のステージをひっくり返したものです。仮定を直していってください。",
+        "h に f_sub を使うと f u - f v = 0 になり、eq_of_vsub_eq_zero を h に当てると f u = f v に変わります。",
+        "rw [f_sub] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.10": {
+      "name": "零ベクトルへ行くのが零ベクトルだけなら",
+      "teaches": "核に零ベクトルしかなければ、f は異なるベクトルを異なる場所へ送る",
+      "hints": [
+        "線形代数でもっともよく使う事実のひとつです。仮定 hk は「f が零ベクトルへ送るのは零ベクトルだけ」と言っています。すると同じ場所へ行った 2 つのベクトルは同じベクトルです。関数の値をひとつずつ比べなくても、核だけを見ればよいということです。",
+        "8 番のカード f_sub_eq_zero を h に当てると、h が f (u - v) = 0 になります。hk を h に当てると u - v = 0 で、eq_of_vsub_eq_zero を当てると u = v です。",
+        "apply f_sub_eq_zero at h, apply hk at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.11": {
+      "name": "練習: 逆向きに",
+      "teaches": "逆向き: 異なるベクトルを異なる場所へ送るなら、核には零ベクトルしかない",
+      "hints": [
+        "f w = 0 の右の 0 は f 0 と見ることができます。f は零ベクトルを零ベクトルへ送るからです。",
+        "f_zero を逆向きに使って h を f w = f 0 に変え、hi を h に当てると w = 0 になります。",
+        "rw [← f_zero] at h, apply hi at h, exact h"
+      ]
+    },
+    "linmap.12": {
+      "name": "2 つめの写像 g",
+      "teaches": "2 つめの線形写像 g。f でした証明が、文字を変えるだけでそのまま通る",
+      "hints": [
+        "線形写像がもうひとつ来ました。g も同じ 2 つの規則を守ります (g_add、g_smul)。f について証明したことは、g についても同じやり方で証明できます。",
+        "2 番と同じです。apply eq_zero_of_vadd_self のあとに g_add を逆向きに使い、vadd_zero で縮めます。",
+        "apply eq_zero_of_vadd_self, rw [← g_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.13": {
+      "name": "続けて送る",
+      "teaches": "合成: f で送ってから g で送る。これも和を和へ送る",
+      "hints": [
+        "g (f v) は v を f で送り、その結果をさらに g で送ったものです。線形写像を 2 つ続けても線形写像です。内側からほどいていってください。",
+        "f_add で内側を f u + f v に分けると g (f u + f v) になり、g_add が外側を分けます。",
+        "rw [f_add], rw [g_add], rfl"
+      ]
+    },
+    "linmap.14": {
+      "name": "練習: 続けて送っても零ベクトルへ",
+      "teaches": "f の核は、続けて送る写像の核にも入っている",
+      "hints": [
+        "f が零ベクトルへ送ったベクトルは、さらに g で送っても零ベクトルです。",
+        "h で f v を 0 に変え、g_zero を使います。",
+        "rw [h], rw [g_zero], rfl"
+      ]
+    },
+    "linmap.15": {
+      "name": "伸びるだけのベクトル",
+      "teaches": "固有ベクトル: f が向きはそのままにして a 倍に伸ばすだけのベクトル",
+      "hints": [
+        "f v = a * v となるベクトル v を f の固有ベクトル、a を固有値といいます。f が v の向きには触れず、長さだけを a 倍にするという意味です。同じ倍で伸びる 2 つのベクトルを足したものも同じ倍で伸びることを示してください。",
+        "f_add で分け、h1 と h2 で a * u + a * v を作ります。右は smul_add でほどくと同じ式になります。",
+        "rw [f_add], rw [h1], rw [h2], rw [smul_add], rfl"
+      ]
+    },
+    "linmap.16": {
+      "name": "練習: 2 回送ると",
+      "teaches": "固有ベクトルに f を 2 回使うと a * a 倍",
+      "hints": [
+        "a 倍に伸びるベクトルに f を 2 回使うと a * a 倍になります。",
+        "h で内側の f v を a * v に変えると f (a * v) です。f_smul で a * f v を作り、h をもう 1 回使うと a * (a * v) です。右を mul_smul でほどくと同じになります。",
+        "rw [h], rw [f_smul], rw [h], rw [mul_smul], rfl"
+      ]
+    },
+    "linmap.17": {
+      "name": "伸びる倍が 2 つあれば",
+      "teaches": "ひとつのベクトルが a 倍にも b 倍にも伸びるなら",
+      "hints": [
+        "同じベクトルが f で a 倍にも b 倍にもなるとします。すると a * v と b * v は同じベクトルなので、その差 (a - b) * v は零ベクトルです。",
+        "sub_smul で a * v - b * v = 0 にほどきます。h1 を逆向きに使って a * v を f v に、h2 を逆向きに使って b * v を f v に変えると vsub_self が閉じます。",
+        "rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.18": {
+      "name": "2 回しても同じ写像",
+      "teaches": "射影: 2 回しても 1 回したのと同じ写像",
+      "hints": [
+        "影の影は影のままです。このように f (f w) = f w となる写像を射影といいます。仮定 hp がそのことを言っています。射影では、ベクトルから自分の影を引いたもの v - f v が核にあります。",
+        "f_sub で f v - f (f v) に分け、hp で f (f v) を f v に変えると vsub_self が閉じます。",
+        "rw [f_sub], rw [hp], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.19": {
+      "name": "ボス: 2 回すると消える写像",
+      "teaches": "f を 2 回すると零ベクトルになるとき、「足す f」は「引く f」で元に戻る",
+      "hints": [
+        "仮定 hn は、f を 2 回使うと何でも零ベクトルになると言っています。そんな f でベクトル v を v + f v に移したとします。移したベクトルからその f を引くと、はじめの v に戻ります。数で (1 + x)(1 - x) = 1 - x * x となるのと同じことです。",
+        "f_add で f (v + f v) を f v + f (f v) に分け、hn と vadd_zero で f v だけを残します。残った v + f v - f v = v は vsub_def でほどき、vadd_assoc で f v + -f v をまとめて vadd_neg と vadd_zero で消します。",
+        "rw [f_add], rw [hn], rw [vadd_zero], rw [vsub_def], rw [vadd_assoc], rw [vadd_neg], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.c1": {
+      "name": "挑戦: 2 回すると元の場所",
+      "teaches": "2 回すると元に戻る写像では、v + f v は動かない",
+      "hints": [
+        "鏡に映すことのように、2 回すると元に戻る写像があります (hi)。そんな f は v + f v をその場に置いたままにします。",
+        "f_add で f v + f (f v) に分け、hi で f (f v) を v に変えると f v + v です。vadd_comm でひっくり返します。",
+        "rw [f_add], rw [hi], rw [vadd_comm], rfl"
+      ]
+    },
+    "linmap.c2": {
+      "name": "挑戦: 入れ替えられる 2 つの写像",
+      "teaches": "f と g が入れ替えられるなら、g は f の固有ベクトルを固有ベクトルへ送る",
+      "hints": [
+        "仮定 hc は、f と g をどちらの順で続けても同じだと言っています。v が f で a 倍に伸びるベクトルなら、g v も f で a 倍に伸びます。",
+        "hc で f (g v) を g (f v) に変え、h で f v を a * v に変えます。g_smul が a を外に出します。",
+        "rw [hc], rw [h], rw [g_smul], rfl"
+      ]
+    },
+    "linmap.c3": {
+      "name": "挑戦: 元に戻す写像があれば",
+      "teaches": "元に戻す写像があれば、f は異なるベクトルを異なる場所へ送る",
+      "hints": [
+        "仮定 hl は、f で送ったものを g が元の場所に戻すと言っています。すると f が同じ場所へ送った 2 つのベクトルは同じベクトルです。hl を u について取り出してみてください。",
+        "have h2 := hl u で g (f u) = u を取り出します。h で f u を f v に変えると g (f v) = u で、hl で左を v に縮めると h2 が v = u です。h2 でゴールの v を u に変えれば終わりです。",
+        "have h2 := hl u, rw [h] at h2, rw [hl] at h2, rw [h2], rfl"
+      ]
+    },
+    "linmap.c4": {
+      "name": "挑戦: 倍が違えば、どちらでも伸びるベクトルは零ベクトルだけ",
+      "teaches": "固有値が違えば固有ベクトルも違う。差で「割れる」とき",
+      "hints": [
+        "ひとつのベクトルが f で a 倍にも b 倍にもなるなら (a - b) * v = 0 です (17 番)。ここから v = 0 と言うには a - b で割らなければなりませんが、環では割れません。そこで仮定 hc が、a - b に掛けて 1 になる相手 c をくれます。v は 1 * v で、1 は c * (a - b) です。",
+        "one_smul v を逆向きに使ってゴールを 1 * v = 0 にし、hc を逆向きに使って c * (a - b) * v に変えます。mul_smul で c * ((a - b) * v) にほどき、sub_smul で内側を a * v - b * v に分けます。h1 と h2 を逆向きに使ってどちらも f v に変えると、vsub_self と smul_zero が閉じます。",
+        "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
+      ]
     }
   },
   "cards": {
@@ -6036,6 +6441,102 @@
     },
     "MyNat.exists_prime_factor_lt": {
       "about": "2 以上の数には素因数があります。帰納法が届くように「n より小さい m」(succ m ≤ n) についての文に広げて書いてあります。仮定 succ m ≤ n と 2 ≤ m を受け取るカードなので have で使います。m ひとつについて使うには、n の場所に succ m を置いて le_refl (succ m) を入れてください。"
+    },
+    "Rng.vadd_comm": {
+      "about": "ベクトルの規則: ベクトルを足す順番は入れ替えてもかまいません。環の add_comm と同じ規則で、ベクトルのものなので名前の前に v が付きます。"
+    },
+    "Rng.vadd_zero": {
+      "about": "ベクトルの規則: 零ベクトル 0 を足してもそのままです。ここの 0 は数ではなくベクトルです。"
+    },
+    "Rng.zero_vadd": {
+      "about": "零ベクトルを前に足してもそのままです。"
+    },
+    "Rng.vadd_assoc": {
+      "about": "ベクトルの規則: ベクトルを 3 つ足すとき、かっこはどこに付けてもかまいません。"
+    },
+    "Rng.vadd_neg": {
+      "about": "ベクトルの規則: -v は v の反対のベクトルです。v に足すと零ベクトルになります。"
+    },
+    "Rng.vsub_def": {
+      "about": "ベクトルの引き算 u - v は u + -v を短く書いたものです。引き算の入った式はこのカードでほどいて扱い、逆向きに使うとまたまとめられます。"
+    },
+    "Rng.vsub_self": {
+      "about": "ベクトルから自分自身を引くと零ベクトルです。"
+    },
+    "Rng.add_smul": {
+      "about": "伸ばす規則: (a + b) 倍は a 倍と b 倍を足したものです。数の側で分けます。"
+    },
+    "Rng.one_smul": {
+      "about": "伸ばす規則: 1 倍したベクトルはそのままです。"
+    },
+    "Rng.two_smul": {
+      "about": "(1 + 1) 倍したベクトルは、そのベクトルを 2 回足したものです。"
+    },
+    "Rng.eq_zero_of_vadd_self": {
+      "about": "自分自身を足してもそのままのベクトルは零ベクトルだけです。ゴールが「… = 0」のとき apply で当てると「自分を足してもそのままか」に変わります。環の eq_zero_of_add_self と同じ証明なので、証明せずに受け取ります。"
+    },
+    "Rng.zero_smul": {
+      "about": "数 0 を掛けると零ベクトルです。左の 0 は数で、右の 0 は零ベクトルです。"
+    },
+    "Rng.smul_add": {
+      "about": "伸ばす規則: 足したベクトルを伸ばすと、伸ばしたものどうしを足したものと同じです。ベクトルの側で分けます。"
+    },
+    "Rng.smul_zero": {
+      "about": "零ベクトルは何倍しても零ベクトルです。"
+    },
+    "Rng.eq_vneg_of_vadd_eq_zero": {
+      "about": "u に足して零ベクトルになるベクトルは -u です。ゴールが「… = -u」のとき apply で当てると「足すと零ベクトルか」に変わります。環の eq_neg_of_add_eq_zero と同じ証明なので、証明せずに受け取ります。"
+    },
+    "Rng.neg_smul": {
+      "about": "-a 倍したベクトルは、a 倍したベクトルの反対のベクトルです。"
+    },
+    "Rng.neg_one_smul": {
+      "about": "-1 倍したベクトルは反対のベクトルです。逆向きに使うと、反対のベクトルを -1 倍に書き換えて掛け算の規則を使えるようになります。"
+    },
+    "Rng.smul_neg": {
+      "about": "反対のベクトルを a 倍すると、a 倍したベクトルの反対のベクトルです。"
+    },
+    "Rng.mul_smul": {
+      "about": "伸ばす規則: (a * b) 倍は、b 倍してから a 倍したものです。"
+    },
+    "Rng.smul_comm": {
+      "about": "2 回伸ばすとき、順番は入れ替えてもかまいません。"
+    },
+    "Rng.smul_sub": {
+      "about": "引いたベクトルを伸ばすと、伸ばしたものどうしを引いたものと同じです。"
+    },
+    "Rng.sub_smul": {
+      "about": "(a - b) 倍は、a 倍から b 倍を引いたものです。"
+    },
+    "Rng.eq_of_vsub_eq_zero": {
+      "about": "引いたものが零ベクトルなら 2 つのベクトルは等しいです。仮定 u - v = 0 を入れると u = v が出てきます。環の eq_of_sub_eq_zero と同じ証明なので、証明せずに受け取ります。"
+    },
+    "Rng.f_add": {
+      "about": "線形写像の規則 1: f は足したものを足したものへ送ります。"
+    },
+    "Rng.f_smul": {
+      "about": "線形写像の規則 2: 伸ばしたものを送ると、送ったものを伸ばしたものと同じです。数が f の外に出ます。"
+    },
+    "Rng.f_zero": {
+      "about": "f は零ベクトルを零ベクトルへ送ります。"
+    },
+    "Rng.f_neg": {
+      "about": "f は反対のベクトルを反対のベクトルへ送ります。"
+    },
+    "Rng.f_sub": {
+      "about": "f は引いたものを引いたものへ送ります。"
+    },
+    "Rng.f_sub_eq_zero": {
+      "about": "f が 2 つのベクトルを同じ場所へ送るなら、その差は零ベクトルへ行きます。仮定 f u = f v を入れると f (u - v) = 0 が出てきます。"
+    },
+    "Rng.g_add": {
+      "about": "2 つめの線形写像 g の規則 1: g は足したものを足したものへ送ります。"
+    },
+    "Rng.g_smul": {
+      "about": "2 つめの線形写像 g の規則 2: 伸ばしたものを送ると、送ったものを伸ばしたものと同じです。"
+    },
+    "Rng.g_zero": {
+      "about": "g は零ベクトルを零ベクトルへ送ります。"
     }
   }
 }

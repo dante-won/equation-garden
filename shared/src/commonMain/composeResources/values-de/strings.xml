@@ -303,6 +303,7 @@
     <string name="goal_ring_element">Ringelement</string>
     <string name="goal_proposition">Aussage</string>
     <string name="goal_set_element">Element</string>
+    <string name="goal_vector">Vektor</string>
     <string name="goal_set">Menge</string>
     <string name="goal_false">False</string>
     <string name="goal_tab">Ziel %1$d</string>

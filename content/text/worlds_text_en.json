@@ -11,6 +11,9 @@
     },
     "prime": {
       "name": "Primes"
+    },
+    "linear": {
+      "name": "Linear Algebra"
     }
   },
   "worlds": {
@@ -100,6 +103,12 @@
     },
     "factor": {
       "name": "Prime Factors and Factorials"
+    },
+    "vec": {
+      "name": "Vectors"
+    },
+    "linmap": {
+      "name": "Linear Maps"
     }
   },
   "stages": {
@@ -5304,6 +5313,402 @@
         "First make 2 ≤ succ (fact n): apply succ_le_succ to fact_pos n and use two_eq_succ_one backwards. Put it into exists_prime_factor_lt together with le_refl (succ (succ (fact n))) and a prime factor of succ (fact n) comes out. Take out c, hc : Prime c and h3 : c ∣ succ (fact n) with obtain and cases, then use c, constructor, exact hc. Split the remaining succ n ≤ c with have h4 := le_or_lt c n. If c ≤ n, make 1 ≤ c, get c ∣ fact n with dvd_fact, and coprime_succ gives c = 1. hc becomes Prime 1, a contradiction. The other branch is the goal as it is.",
         "have h := fact_pos n, apply succ_le_succ at h, rw [← two_eq_succ_one] at h, have h2 := le_refl (succ (succ (fact n))), have h3 := exists_prime_factor_lt h2 h, obtain h3, cases hc, use c, constructor, exact hc, have h4 := le_or_lt c n, cases h4, have h5 := two_le_of_prime hc, have h6 := one_le_succ 1, rw [← two_eq_succ_one] at h6, have h7 := le_trans h6 h5, have h8 := dvd_fact h7 h4, have h9 := coprime_succ h8 h3, rw [h9] at hc, apply not_prime_one at hc, contradiction, exact h4"
       ]
+    },
+    "vec.1": {
+      "name": "Adding 0 in front",
+      "teaches": "A new kind of thing, vectors (u, v, w), and the rules of adding them. Adding the zero vector 0 changes nothing",
+      "hints": [
+        "You have come to a new tree. Its heroes are vectors. Vectors are written u, v, w, and you can think of them as arrows with a direction and a length. Vectors can be added, and there is a vector 0 (the zero vector) that changes nothing when added. The numbers a, b, c of the ring appear too, but they are a different kind from vectors. The addition cards for vectors have a v in front of their names (vadd_comm, vadd_zero). Show that adding the zero vector in front changes nothing.",
+        "It is the same proof as stage 1 of \"Plus and Minus\". Flip 0 + v into v + 0 with vadd_comm and remove the 0 with vadd_zero.",
+        "rw [vadd_comm], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.2": {
+      "name": "Practice: Brackets and order",
+      "teaches": "Brackets move in vector addition too (vadd_assoc)",
+      "hints": [
+        "When three vectors are added, the brackets can go anywhere (vadd_assoc). Together with the order rule you can add them in any order you like.",
+        "Use vadd_assoc backwards to get u + v + w, flip only the first two with vadd_comm u v, then move the brackets back with vadd_assoc.",
+        "rw [← vadd_assoc], rw [vadd_comm u v], rw [vadd_assoc], rfl"
+      ]
+    },
+    "vec.3": {
+      "name": "Minus itself",
+      "teaches": "The opposite vector -v and subtraction. u - v is short for u + -v",
+      "hints": [
+        "-v is the opposite vector of v. It has the same length and the opposite direction, so added to v it gives the zero vector (vadd_neg). The subtraction u - v is short for u + -v (vsub_def).",
+        "Unfold v - v into v + -v with vsub_def and vadd_neg turns it into 0.",
+        "rw [vsub_def], rw [vadd_neg], rfl"
+      ]
+    },
+    "vec.4": {
+      "name": "Twice",
+      "teaches": "A number stretches a vector. a * v is v made a times as long",
+      "hints": [
+        "A vector can be multiplied by a number of the ring. a * v is the vector v stretched a times. It is always written number * vector, in that order. You have received two rule cards. add_smul says (a + b) * v = a * v + b * v, and one_smul says 1 * v = v. Show that (1 + 1) times v is v added to itself.",
+        "Split (1 + 1) * v into 1 * v + 1 * v with add_smul, and turn 1 * v into v with one_smul. rw changes every copy of the same shape at once.",
+        "rw [add_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.5": {
+      "name": "0 times is the zero vector",
+      "teaches": "0 times a vector is the zero vector. Turn \"is it the zero vector?\" into \"does it stay the same when added to itself?\"",
+      "hints": [
+        "Multiplying by the number 0 gives the zero vector. The 0 on the left of the equals sign is a number and the 0 on the right is the zero vector. This is a theorem, not a rule. The card you received, eq_zero_of_vadd_self, says \"if v + v = v then v = 0\". It is the idea you used in the ring world to show a * 0 = 0, and the proof is the same, so you receive it as it is.",
+        "Put eq_zero_of_vadd_self on apply and the goal becomes 0 * v + 0 * v = 0 * v. Use add_smul backwards to fold it into (0 + 0) * v, and the ring card add_zero shrinks 0 + 0 to 0.",
+        "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
+      ]
+    },
+    "vec.6": {
+      "name": "Stretching the zero vector",
+      "teaches": "The zero vector stays the zero vector however much it is stretched. The rule smul_add splits on the vector side",
+      "hints": [
+        "However much you stretch the zero vector, it stays the zero vector. The new rule card smul_add says a * (u + v) = a * u + a * v. Use the idea of the last stage, this time on the vector side.",
+        "After apply eq_zero_of_vadd_self, use smul_add backwards to fold the goal into a * (0 + 0), and shrink the inside to 0 with vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← smul_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.7": {
+      "name": "Multiplying by the opposite number",
+      "teaches": "The opposite number gives the opposite vector. Turn \"is it the opposite vector?\" into \"is the sum the zero vector?\"",
+      "hints": [
+        "-a times a vector is the opposite of a times the vector. The card you received, eq_vneg_of_vadd_eq_zero, says \"if u + v = 0 then v = -u\". To show something is the opposite vector, show that the sum is the zero vector.",
+        "Put eq_vneg_of_vadd_eq_zero on apply and the goal becomes a * v + -a * v = 0. Use add_smul backwards to fold it into (a + -a) * v, make 0 * v with add_neg, and use the zero_smul you made earlier.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
+      ]
+    },
+    "vec.8": {
+      "name": "-1 times is the opposite vector",
+      "teaches": "The vector stretched -1 times is the opposite vector",
+      "hints": [
+        "The opposite vector -v is v stretched -1 times. With this card, work on opposite vectors can be done by the rules of multiplying. You will use it in the boss of this world.",
+        "Turn -1 * v into -(1 * v) with neg_smul and shrink 1 * v to v with one_smul.",
+        "rw [neg_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.9": {
+      "name": "Stretching the opposite vector",
+      "teaches": "Stretching the opposite vector gives the opposite vector",
+      "hints": [
+        "This is the partner of stage 7. This time the minus sign is on the vector. Use the same idea with smul_add.",
+        "After apply eq_vneg_of_vadd_eq_zero the goal is a * v + a * -v = 0. Use smul_add backwards to fold it into a * (v + -v) and close it with vadd_neg and smul_zero.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← smul_add], rw [vadd_neg], rw [smul_zero], rfl"
+      ]
+    },
+    "vec.10": {
+      "name": "Practice: Moving the sign",
+      "teaches": "The sign is the same on the number as on the vector",
+      "hints": [
+        "a * -v and -a * v are both -(a * v).",
+        "Turn the left side into -(a * v) with smul_neg and the right side with neg_smul.",
+        "rw [smul_neg], rw [neg_smul], rfl"
+      ]
+    },
+    "vec.11": {
+      "name": "The order of stretching",
+      "teaches": "Stretching twice is stretching once by the product (mul_smul)",
+      "hints": [
+        "The new rule card mul_smul says a * b * v = a * (b * v). Stretching b times and then a times is stretching a * b times. A product of numbers can be flipped (mul_comm), so the order of stretching can be flipped too.",
+        "Use mul_smul backwards to fold it into a * b * v, flip it to b * a * v with the ring card mul_comm, and unfold it again with mul_smul.",
+        "rw [← mul_smul], rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.12": {
+      "name": "Practice: Unfolding a product",
+      "teaches": "Flip the product, then unfold it",
+      "hints": [
+        "a * b * v is the vector stretched (a * b) times. Flip the product of numbers first.",
+        "Make b * a * v with mul_comm and unfold it into b * (a * v) with mul_smul.",
+        "rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.13": {
+      "name": "Stretching a difference",
+      "teaches": "Unfold a subtraction, do the work, and fold it again",
+      "hints": [
+        "Stretching a difference of vectors gives the difference of the stretched vectors. Unfold the subtraction into addition and an opposite vector, and fold it back into a subtraction when the work is done.",
+        "Make a * (u + -v) with vsub_def and split it with smul_add. Once smul_neg has turned a * -v into -(a * v), use vsub_def backwards to fold it into a subtraction.",
+        "rw [vsub_def], rw [smul_add], rw [smul_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.14": {
+      "name": "Stretching by a difference",
+      "teaches": "Subtraction of numbers works the same way",
+      "hints": [
+        "This time the subtraction is on the number side. Subtraction of numbers is unfolded with the ring card sub_def.",
+        "Make (a + -b) * v with sub_def and split it with add_smul. Once neg_smul has turned -b * v into -(b * v), use vsub_def backwards to fold it.",
+        "rw [sub_def], rw [add_smul], rw [neg_smul], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.15": {
+      "name": "If the difference stretches to zero",
+      "teaches": "A given card, eq_of_vsub_eq_zero: if the difference is the zero vector, the two vectors are equal",
+      "hints": [
+        "The card you received, eq_of_vsub_eq_zero, says \"if u - v = 0 then u = v\". The proof is the same as in the ring, so you receive it as it is. Show that if (a - b) times v is the zero vector, then a times v and b times v are equal.",
+        "Use sub_smul on the hypothesis h and it becomes a * v - b * v = 0. Apply eq_of_vsub_eq_zero to h and it turns into a * v = b * v.",
+        "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "vec.16": {
+      "name": "Practice: The other way round",
+      "teaches": "It works backwards too",
+      "hints": [
+        "This is the last stage turned round. This time work on the goal.",
+        "Unfold the goal into a * v - b * v = 0 with sub_smul, turn a * v into b * v with h, and vsub_self closes it.",
+        "rw [sub_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.17": {
+      "name": "Boss: The opposite of a sum",
+      "teaches": "See the opposite vector as -1 times, and one splitting rule finishes it",
+      "hints": [
+        "The opposite of a sum is the sum of the opposites. In the ring you proved this the long way, with the rules of adding alone. With vectors there is a shortcut. neg_one_smul from stage 8 said that -v is -1 * v. See the opposite vector as -1 times.",
+        "Use neg_one_smul backwards and the -(u + v) on the left becomes -1 * (u + v). Split it into -1 * u + -1 * v with smul_add, and use neg_one_smul twice to turn it back into -u + -v.",
+        "rw [← neg_one_smul], rw [smul_add], rw [neg_one_smul], rw [neg_one_smul], rfl"
+      ]
+    },
+    "vec.c1": {
+      "name": "Challenge: If the doubles are equal",
+      "teaches": "Work with the difference of the stretched vectors",
+      "hints": [
+        "Here are two vectors whose doubles are equal. Twice their difference is the zero vector.",
+        "Split into (1 + 1) * u - (1 + 1) * v with smul_sub, and make u + u - (v + v) with two_smul twice. Rewrite with h and vsub_self closes it.",
+        "rw [smul_sub], rw [two_smul], rw [two_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.c2": {
+      "name": "Challenge: The opposite of the opposite",
+      "teaches": "See the opposite of the opposite as -1 * -1 = 1",
+      "hints": [
+        "The opposite of the opposite vector is the vector you started with. Stretching -1 times twice is stretching (-1 * -1) times, which is 1 times. But Lean does not work out -1 * -1 by itself. Find a way round with the cards you have.",
+        "Use neg_one_smul v backwards to turn the inner -v into -1 * v, giving -(-1 * v). Use neg_smul backwards to get - -1 * v, and the ring card neg_neg shrinks - -1 to 1. Finish with one_smul.",
+        "rw [← neg_one_smul v], rw [← neg_smul], rw [neg_neg], rw [one_smul], rfl"
+      ]
+    },
+    "vec.c3": {
+      "name": "Challenge: If twice and three times are both zero",
+      "teaches": "Three times is twice plus once",
+      "hints": [
+        "A vector whose double and triple are both the zero vector is the zero vector, because taking the double away from the triple leaves the vector itself.",
+        "Use add_smul on h2 and it splits into (1 + 1) * v + 1 * v = 0. Turn the first part into 0 with h, tidy up with zero_vadd and one_smul, and h2 is v = 0.",
+        "rw [add_smul] at h2, rw [h] at h2, rw [zero_vadd] at h2, rw [one_smul] at h2, exact h2"
+      ]
+    },
+    "vec.c4": {
+      "name": "Challenge: A stretch that can be undone",
+      "teaches": "A number with a partner that multiplies to 1 can be undone",
+      "hints": [
+        "You cannot divide by a number of the ring. So a * v = 0 does not let you say v = 0. But it does if a has a partner b with a * b = 1. v is 1 * v, and 1 is a * b.",
+        "Use one_smul v backwards to make the goal 1 * v = 0, and use h backwards to turn 1 into a * b. Make b * a * v with mul_comm and unfold it into b * (a * v) with mul_smul. Then h2 turns a * v into 0 and smul_zero closes it.",
+        "rw [← one_smul v], rw [← h], rw [mul_comm], rw [mul_smul], rw [h2], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.1": {
+      "name": "Sending a sum",
+      "teaches": "A new letter f and the rule card f_add: f sends a sum to the sum",
+      "hints": [
+        "The hero of this world is the linear map f. f is a function that takes a vector and gives a vector, and it keeps two rules. The first is f_add: sending a sum gives the same result as adding what was sent. Rotating, stretching and casting a shadow are all functions like this.",
+        "u + v + w is (u + v) + w. Use f_add once and you get f (u + v) + f w. Use it once more and f (u + v) splits too.",
+        "rw [f_add], rw [f_add], rfl"
+      ]
+    },
+    "linmap.2": {
+      "name": "The zero vector goes to the zero vector",
+      "teaches": "f sends the zero vector to the zero vector",
+      "hints": [
+        "A function that sends sums to sums sends the zero vector to the zero vector. Remember the card that turns \"is it the zero vector?\" into \"does it stay the same when added to itself?\".",
+        "After apply eq_zero_of_vadd_self the goal is f 0 + f 0 = f 0. Use f_add backwards to fold it into f (0 + 0) and shrink it with vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← f_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.3": {
+      "name": "Opposite goes to opposite",
+      "teaches": "f sends an opposite vector to the opposite vector",
+      "hints": [
+        "To show something is the opposite vector, show that the sum is the zero vector.",
+        "After apply eq_vneg_of_vadd_eq_zero the goal is f v + f (-v) = 0. Use f_add backwards to fold it into f (v + -v), and close it with vadd_neg and f_zero from the last stage.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← f_add], rw [vadd_neg], rw [f_zero], rfl"
+      ]
+    },
+    "linmap.4": {
+      "name": "Sending a stretched vector",
+      "teaches": "The second rule, f_smul: sending a stretched vector is the same as stretching the sent one",
+      "hints": [
+        "The second rule of a linear map is f_smul: f (a * v) = a * f v. Put the two rules together and f sends \"stretched and added\" to \"stretched and added\". That is what the word linear means.",
+        "Split into f (a * u) + f (b * v) with f_add and take the numbers outside with f_smul twice.",
+        "rw [f_add], rw [f_smul], rw [f_smul], rfl"
+      ]
+    },
+    "linmap.5": {
+      "name": "Sending a difference",
+      "teaches": "f sends a difference to the difference",
+      "hints": [
+        "Unfold the subtraction, do the work, and fold it again. These are the same steps as stage 13 of the Vectors world.",
+        "Make f (u + -v) with vsub_def and split it with f_add. Once f_neg has turned f (-v) into -f v, use vsub_def backwards to fold it.",
+        "rw [vsub_def], rw [f_add], rw [f_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "linmap.6": {
+      "name": "Vectors sent to the zero vector",
+      "teaches": "The kernel: the vectors f sends to the zero vector. The sum of two vectors of the kernel is in the kernel",
+      "hints": [
+        "The vectors that f sends to the zero vector are called the kernel of f. If f casts a shadow, the kernel is the vectors standing along the light. Show that the sum of two vectors of the kernel is in the kernel too.",
+        "Split into f u + f v with f_add and turn both into 0 with h1 and h2. vadd_zero shrinks 0 + 0.",
+        "rw [f_add], rw [h1], rw [h2], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.7": {
+      "name": "Practice: Stretched, it still goes to zero",
+      "teaches": "A vector of the kernel stays in the kernel when stretched",
+      "hints": [
+        "However much you stretch a vector of the kernel, f still sends it to the zero vector.",
+        "Make a * f v with f_smul, turn f v into 0 with h, and smul_zero from the Vectors world closes it.",
+        "rw [f_smul], rw [h], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.8": {
+      "name": "The difference of two that go to the same place",
+      "teaches": "The difference of two vectors that go to the same place is in the kernel",
+      "hints": [
+        "If f sends u and v to the same place, it sends their difference u - v to the zero vector. The kernel collects \"the differences f cannot tell apart\".",
+        "Split into f u - f v with f_sub, turn f u into f v with h, and vsub_self closes it.",
+        "rw [f_sub], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.9": {
+      "name": "Practice: If the difference goes to zero",
+      "teaches": "The other way round: if the difference is in the kernel, they go to the same place",
+      "hints": [
+        "This is the last stage turned round. Work on the hypothesis.",
+        "Use f_sub on h and it becomes f u - f v = 0. Apply eq_of_vsub_eq_zero to h and it turns into f u = f v.",
+        "rw [f_sub] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.10": {
+      "name": "If only the zero vector goes to zero",
+      "teaches": "If the kernel holds only the zero vector, f sends different vectors to different places",
+      "hints": [
+        "This is one of the most used facts of linear algebra. The hypothesis hk says \"the only thing f sends to the zero vector is the zero vector\". Then two vectors that went to the same place are the same vector. You do not have to compare the values of the function one by one. Looking at the kernel is enough.",
+        "Apply the card f_sub_eq_zero from stage 8 to h and h becomes f (u - v) = 0. Apply hk to h and it is u - v = 0, and apply eq_of_vsub_eq_zero and it is u = v.",
+        "apply f_sub_eq_zero at h, apply hk at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.11": {
+      "name": "Practice: Backwards",
+      "teaches": "The other way round: if f sends different vectors to different places, the kernel holds only the zero vector",
+      "hints": [
+        "The 0 on the right of f w = 0 can be seen as f 0, because f sends the zero vector to the zero vector.",
+        "Use f_zero backwards to turn h into f w = f 0, apply hi to h, and it becomes w = 0.",
+        "rw [← f_zero] at h, apply hi at h, exact h"
+      ]
+    },
+    "linmap.12": {
+      "name": "A second map, g",
+      "teaches": "A second linear map g. A proof made for f works with the letter changed",
+      "hints": [
+        "One more linear map has arrived. g keeps the same two rules (g_add, g_smul). What was proved about f is proved about g in the same way.",
+        "It is the same as stage 2. After apply eq_zero_of_vadd_self, use g_add backwards and shrink with vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← g_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.13": {
+      "name": "One map after the other",
+      "teaches": "Composition: send with f, then with g. This sends sums to sums too",
+      "hints": [
+        "g (f v) is v sent by f and the result sent again by g. Two linear maps one after the other make a linear map. Work from the inside out.",
+        "Split the inside into f u + f v with f_add to get g (f u + f v), and g_add splits the outside.",
+        "rw [f_add], rw [g_add], rfl"
+      ]
+    },
+    "linmap.14": {
+      "name": "Practice: Still zero after the second map",
+      "teaches": "The kernel of f lies in the kernel of the composed map",
+      "hints": [
+        "A vector that f sent to the zero vector is still the zero vector after g.",
+        "Turn f v into 0 with h and use g_zero.",
+        "rw [h], rw [g_zero], rfl"
+      ]
+    },
+    "linmap.15": {
+      "name": "Vectors that are only stretched",
+      "teaches": "Eigenvectors: vectors whose direction f keeps, stretching them a times",
+      "hints": [
+        "A vector v with f v = a * v is called an eigenvector of f, and a its eigenvalue. It means f does not touch the direction of v and only makes it a times as long. Show that the sum of two vectors stretched by the same factor is stretched by that factor too.",
+        "Split with f_add and make a * u + a * v with h1 and h2. Unfold the right side with smul_add and the two sides are the same.",
+        "rw [f_add], rw [h1], rw [h2], rw [smul_add], rfl"
+      ]
+    },
+    "linmap.16": {
+      "name": "Practice: Sent twice",
+      "teaches": "Applying f twice to an eigenvector stretches it a * a times",
+      "hints": [
+        "Apply f twice to a vector that is stretched a times and it is stretched a * a times.",
+        "Turn the inner f v into a * v with h to get f (a * v). Make a * f v with f_smul and use h once more to get a * (a * v). Unfold the right side with mul_smul and they agree.",
+        "rw [h], rw [f_smul], rw [h], rw [mul_smul], rfl"
+      ]
+    },
+    "linmap.17": {
+      "name": "Two factors for one vector",
+      "teaches": "If one vector is stretched both a times and b times",
+      "hints": [
+        "Say the same vector is stretched by f both a times and b times. Then a * v and b * v are the same vector, so their difference (a - b) * v is the zero vector.",
+        "Unfold into a * v - b * v = 0 with sub_smul. Use h1 backwards to turn a * v into f v and h2 backwards to turn b * v into f v, and vsub_self closes it.",
+        "rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.18": {
+      "name": "A map that does the same when done twice",
+      "teaches": "Projection: a map that gives the same result done twice as done once",
+      "hints": [
+        "The shadow of a shadow is the same shadow. A map with f (f w) = f w is called a projection. The hypothesis hp says so. For a projection, a vector minus its own shadow, v - f v, is in the kernel.",
+        "Split into f v - f (f v) with f_sub, turn f (f v) into f v with hp, and vsub_self closes it.",
+        "rw [f_sub], rw [hp], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.19": {
+      "name": "Boss: A map that vanishes when done twice",
+      "teaches": "When f done twice gives the zero vector, \"plus f\" is undone by \"minus f\"",
+      "hints": [
+        "The hypothesis hn says that applying f twice turns anything into the zero vector. Say such an f moved a vector v to v + f v. Take away the f of the moved vector and you are back at v. It is the same thing as (1 + x)(1 - x) = 1 - x * x for numbers.",
+        "Split f (v + f v) into f v + f (f v) with f_add, and leave only f v with hn and vadd_zero. Unfold what remains, v + f v - f v = v, with vsub_def, group f v + -f v with vadd_assoc, and remove it with vadd_neg and vadd_zero.",
+        "rw [f_add], rw [hn], rw [vadd_zero], rw [vsub_def], rw [vadd_assoc], rw [vadd_neg], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.c1": {
+      "name": "Challenge: Back in place when done twice",
+      "teaches": "For a map that returns to the start when done twice, v + f v does not move",
+      "hints": [
+        "Some maps return to the start when done twice, like a reflection in a mirror (hi). Such an f leaves v + f v where it is.",
+        "Split into f v + f (f v) with f_add and turn f (f v) into v with hi to get f v + v. Flip it with vadd_comm.",
+        "rw [f_add], rw [hi], rw [vadd_comm], rfl"
+      ]
+    },
+    "linmap.c2": {
+      "name": "Challenge: Two maps that can be swapped",
+      "teaches": "If f and g can be swapped, g sends an eigenvector of f to an eigenvector",
+      "hints": [
+        "The hypothesis hc says f and g give the same result in either order. If v is stretched a times by f, then g v is stretched a times by f too.",
+        "Turn f (g v) into g (f v) with hc and f v into a * v with h. g_smul takes the a outside.",
+        "rw [hc], rw [h], rw [g_smul], rfl"
+      ]
+    },
+    "linmap.c3": {
+      "name": "Challenge: If a map undoes f",
+      "teaches": "If some map undoes f, f sends different vectors to different places",
+      "hints": [
+        "The hypothesis hl says that g puts back what f sent. Then two vectors that f sent to the same place are the same vector. Take hl out for u.",
+        "Take out g (f u) = u with have h2 := hl u. Turn f u into f v with h to get g (f v) = u, shrink the left side to v with hl, and h2 is v = u. Turn the v of the goal into u with h2 and you are done.",
+        "have h2 := hl u, rw [h] at h2, rw [hl] at h2, rw [h2], rfl"
+      ]
+    },
+    "linmap.c4": {
+      "name": "Challenge: With different factors, only the zero vector is stretched by both",
+      "teaches": "Different eigenvalues, different eigenvectors, when you can \"divide\" by the difference",
+      "hints": [
+        "If one vector is stretched by f both a times and b times, then (a - b) * v = 0 (stage 17). To say v = 0 from this you would divide by a - b, and in a ring you cannot divide. So the hypothesis hc gives a partner c that multiplies with a - b to 1. v is 1 * v, and 1 is c * (a - b).",
+        "Use one_smul v backwards to make the goal 1 * v = 0, and use hc backwards to turn it into c * (a - b) * v. Unfold into c * ((a - b) * v) with mul_smul and split the inside into a * v - b * v with sub_smul. Use h1 and h2 backwards to turn both into f v, and vsub_self and smul_zero close it.",
+        "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
+      ]
     }
   },
   "cards": {
@@ -6036,6 +6441,102 @@
     },
     "MyNat.exists_prime_factor_lt": {
       "about": "A number that is at least 2 has a prime factor. So that induction can reach, it is stated widely, about \"m smaller than n\" (succ m ≤ n). The card takes the hypotheses succ m ≤ n and 2 ≤ m, so use it with have. To use it for a single m, put succ m in the place of n and give it le_refl (succ m)."
+    },
+    "Rng.vadd_comm": {
+      "about": "A rule of vectors: the order in which vectors are added does not matter. It is the same rule as add_comm of the ring. It belongs to vectors, so its name has a v in front."
+    },
+    "Rng.vadd_zero": {
+      "about": "A rule of vectors: adding the zero vector 0 changes nothing. Here 0 is a vector, not a number."
+    },
+    "Rng.zero_vadd": {
+      "about": "Adding the zero vector in front changes nothing either."
+    },
+    "Rng.vadd_assoc": {
+      "about": "A rule of vectors: when three vectors are added, the brackets can go anywhere."
+    },
+    "Rng.vadd_neg": {
+      "about": "A rule of vectors: -v is the opposite vector of v. Added to v it gives the zero vector."
+    },
+    "Rng.vsub_def": {
+      "about": "Subtracting vectors: u - v is short for u + -v. Unfold a subtraction with this card to work on it, and use it backwards to fold it again."
+    },
+    "Rng.vsub_self": {
+      "about": "A vector minus itself is the zero vector."
+    },
+    "Rng.add_smul": {
+      "about": "A rule of stretching: (a + b) times a vector is a times it plus b times it. It splits on the number side."
+    },
+    "Rng.one_smul": {
+      "about": "A rule of stretching: 1 times a vector is the vector itself."
+    },
+    "Rng.two_smul": {
+      "about": "(1 + 1) times a vector is the vector added to itself."
+    },
+    "Rng.eq_zero_of_vadd_self": {
+      "about": "The only vector that stays the same when added to itself is the zero vector. When the goal is \"… = 0\", apply turns it into \"does it stay the same when added to itself?\". The proof is the same as for eq_zero_of_add_self of the ring, so the card is given without proof."
+    },
+    "Rng.zero_smul": {
+      "about": "The number 0 times a vector is the zero vector. The 0 on the left is a number and the 0 on the right is the zero vector."
+    },
+    "Rng.smul_add": {
+      "about": "A rule of stretching: stretching a sum of vectors is the sum of the stretched vectors. It splits on the vector side."
+    },
+    "Rng.smul_zero": {
+      "about": "The zero vector stays the zero vector however much it is stretched."
+    },
+    "Rng.eq_vneg_of_vadd_eq_zero": {
+      "about": "The vector that gives the zero vector when added to u is -u. When the goal is \"… = -u\", apply turns it into \"is the sum the zero vector?\". The proof is the same as for eq_neg_of_add_eq_zero of the ring, so the card is given without proof."
+    },
+    "Rng.neg_smul": {
+      "about": "-a times a vector is the opposite of a times the vector."
+    },
+    "Rng.neg_one_smul": {
+      "about": "-1 times a vector is its opposite vector. Used backwards, it turns an opposite vector into a product with -1, so the rules of stretching can work on it."
+    },
+    "Rng.smul_neg": {
+      "about": "a times the opposite vector is the opposite of a times the vector."
+    },
+    "Rng.mul_smul": {
+      "about": "A rule of stretching: (a * b) times a vector is b times it and then a times the result."
+    },
+    "Rng.smul_comm": {
+      "about": "When a vector is stretched twice, the order does not matter."
+    },
+    "Rng.smul_sub": {
+      "about": "Stretching a difference of vectors is the difference of the stretched vectors."
+    },
+    "Rng.sub_smul": {
+      "about": "(a - b) times a vector is a times it minus b times it."
+    },
+    "Rng.eq_of_vsub_eq_zero": {
+      "about": "If the difference is the zero vector, the two vectors are equal. Put in the hypothesis u - v = 0 and u = v comes out. The proof is the same as for eq_of_sub_eq_zero of the ring, so the card is given without proof."
+    },
+    "Rng.f_add": {
+      "about": "Rule 1 of the linear map: f sends a sum to the sum."
+    },
+    "Rng.f_smul": {
+      "about": "Rule 2 of the linear map: sending a stretched vector is the same as stretching the sent one. The number comes out of f."
+    },
+    "Rng.f_zero": {
+      "about": "f sends the zero vector to the zero vector."
+    },
+    "Rng.f_neg": {
+      "about": "f sends an opposite vector to the opposite vector."
+    },
+    "Rng.f_sub": {
+      "about": "f sends a difference to the difference."
+    },
+    "Rng.f_sub_eq_zero": {
+      "about": "If f sends two vectors to the same place, it sends their difference to the zero vector. Put in the hypothesis f u = f v and f (u - v) = 0 comes out."
+    },
+    "Rng.g_add": {
+      "about": "Rule 1 of the second linear map g: g sends a sum to the sum."
+    },
+    "Rng.g_smul": {
+      "about": "Rule 2 of the second linear map g: sending a stretched vector is the same as stretching the sent one."
+    },
+    "Rng.g_zero": {
+      "about": "g sends the zero vector to the zero vector."
     }
   }
 }

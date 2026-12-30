@@ -63,6 +63,10 @@ def baseConstants : List Name := [
   ``Rng.instOfNatZero, ``Rng.instOfNatOne, ``Rng.sub, ``Neg.neg,
   ``Garden.RingData, ``Garden.RingData.carrier, ``Garden.RingData.add, ``Garden.RingData.neg,
   ``Garden.RingData.zero, ``Garden.RingData.mul, ``Garden.RingData.one,
+  -- the vectors of the linear algebra tree and its two linear maps
+  ``Rng.V, ``Rng.vecModel, ``Rng.instAddV, ``Rng.instNegV, ``Rng.instSubV, ``Rng.instOfNatZeroV, ``Rng.instHMulV,
+  ``Rng.vsub, ``Rng.f, ``Rng.g, ``Garden.VecData, ``Garden.VecData.carrier, ``Garden.VecData.add,
+  ``Garden.VecData.neg, ``Garden.VecData.zero, ``Garden.VecData.smul, ``Garden.VecData.f, ``Garden.VecData.g,
   -- the sets of the logic tree: what `∈`, `∩`, `∪`, `\`, `⊆` and `ᶜ` are made of
   ``Sets.Set, ``Sets.U, ``Sets.Set.Mem, ``Sets.instMembershipSet, ``Sets.Set.inter, ``Sets.instInterSet,
   ``Sets.Set.union, ``Sets.instUnionSet, ``Sets.Set.diff, ``Sets.instSDiffSet, ``Sets.Set.Subset,
@@ -223,7 +227,7 @@ also has a proposition in it is still about the group. -/
 def statementNamespace (type : Expr) : Name := Id.run do
   let used := type.getUsedConstants
   if used.contains ``Grp.G then return `Grp
-  if used.contains ``Rng.R then return `Rng
+  if used.contains ``Rng.R || used.contains ``Rng.V then return `Rng
   if used.contains ``Sets.U || used.contains ``Sets.Set then return `Sets
   let rec props : Expr → Bool
     | .forallE _ d b _ => d.isProp || props b

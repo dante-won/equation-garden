@@ -11,6 +11,9 @@
     },
     "prime": {
       "name": "Primos"
+    },
+    "linear": {
+      "name": "Álgebra linear"
     }
   },
   "worlds": {
@@ -100,6 +103,12 @@
     },
     "factor": {
       "name": "Fatores primos e fatoriais"
+    },
+    "vec": {
+      "name": "Vetores"
+    },
+    "linmap": {
+      "name": "Transformações lineares"
     }
   },
   "stages": {
@@ -5304,6 +5313,402 @@
         "Primeiro faça 2 ≤ succ (fact n): aplique succ_le_succ a fact_pos n e use two_eq_succ_one ao contrário. Coloque isso em exists_prime_factor_lt junto com le_refl (succ (succ (fact n))) e sai um fator primo de succ (fact n). Tire c, hc : Prime c e h3 : c ∣ succ (fact n) com obtain e cases, e depois use c, constructor, exact hc. Separe o succ n ≤ c que sobra com have h4 := le_or_lt c n. Se c ≤ n, faça 1 ≤ c, obtenha c ∣ fact n com dvd_fact, e coprime_succ dá c = 1. hc vira Prime 1, uma contradição. O outro ramo é o objetivo como está.",
         "have h := fact_pos n, apply succ_le_succ at h, rw [← two_eq_succ_one] at h, have h2 := le_refl (succ (succ (fact n))), have h3 := exists_prime_factor_lt h2 h, obtain h3, cases hc, use c, constructor, exact hc, have h4 := le_or_lt c n, cases h4, have h5 := two_le_of_prime hc, have h6 := one_le_succ 1, rw [← two_eq_succ_one] at h6, have h7 := le_trans h6 h5, have h8 := dvd_fact h7 h4, have h9 := coprime_succ h8 h3, rw [h9] at hc, apply not_prime_one at hc, contradiction, exact h4"
       ]
+    },
+    "vec.1": {
+      "name": "Somar 0 pela frente",
+      "teaches": "Um novo tipo de coisa, os vetores (u, v, w), e as regras para somá-los. Somar o vetor nulo 0 não muda nada",
+      "hints": [
+        "Você chegou a uma árvore nova. Os protagonistas dela são os vetores. Os vetores se escrevem u, v, w, e você pode pensar neles como setas com direção e comprimento. Vetores podem ser somados, e existe um vetor 0 (o vetor nulo) que não muda nada ao ser somado. Os números a, b, c do anel também aparecem, mas são de outro tipo. As cartas de soma de vetores têm um v na frente do nome (vadd_comm, vadd_zero). Mostre que somar o vetor nulo pela frente também não muda nada.",
+        "É a mesma prova da fase 1 de \"Mais e menos\". Vire 0 + v para v + 0 com vadd_comm e tire o 0 com vadd_zero.",
+        "rw [vadd_comm], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.2": {
+      "name": "Prática: Parênteses e ordem",
+      "teaches": "Na soma de vetores os parênteses também se movem (vadd_assoc)",
+      "hints": [
+        "Ao somar três vetores, os parênteses podem ficar em qualquer lugar (vadd_assoc). Junto com a regra da ordem, você pode somar na ordem que quiser.",
+        "Use vadd_assoc ao contrário para obter u + v + w, vire só os dois primeiros com vadd_comm u v e devolva os parênteses com vadd_assoc.",
+        "rw [← vadd_assoc], rw [vadd_comm u v], rw [vadd_assoc], rfl"
+      ]
+    },
+    "vec.3": {
+      "name": "Menos ele mesmo",
+      "teaches": "O vetor oposto -v e a subtração. u - v é uma forma curta de escrever u + -v",
+      "hints": [
+        "-v é o vetor oposto de v. Tem o mesmo comprimento e a direção contrária, então somado a v dá o vetor nulo (vadd_neg). A subtração u - v é uma forma curta de escrever u + -v (vsub_def).",
+        "Abra v - v em v + -v com vsub_def, e vadd_neg transforma em 0.",
+        "rw [vsub_def], rw [vadd_neg], rfl"
+      ]
+    },
+    "vec.4": {
+      "name": "O dobro",
+      "teaches": "Um número estica um vetor. a * v é v deixado a vezes mais comprido",
+      "hints": [
+        "Um vetor pode ser multiplicado por um número do anel. a * v é o vetor v esticado a vezes. Sempre se escreve número * vetor, nessa ordem. Você recebeu duas cartas de regra. add_smul diz (a + b) * v = a * v + b * v e one_smul diz 1 * v = v. Mostre que (1 + 1) vezes v é v somado com ele mesmo.",
+        "Distribua (1 + 1) * v em 1 * v + 1 * v com add_smul e troque 1 * v por v com one_smul. rw troca de uma vez todas as cópias da mesma forma.",
+        "rw [add_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.5": {
+      "name": "0 vezes é o vetor nulo",
+      "teaches": "0 vezes um vetor é o vetor nulo. Troque \"é o vetor nulo?\" por \"continua igual ao ser somado com ele mesmo?\"",
+      "hints": [
+        "Multiplicar pelo número 0 dá o vetor nulo. O 0 à esquerda do sinal de igual é um número e o da direita é o vetor nulo. Isto é um teorema, não uma regra. A carta que você recebeu, eq_zero_of_vadd_self, diz \"se v + v = v então v = 0\". É a ideia que você usou no mundo do anel para mostrar a * 0 = 0, e a prova é a mesma, então você a recebe pronta.",
+        "Coloque eq_zero_of_vadd_self em apply e o objetivo vira 0 * v + 0 * v = 0 * v. Use add_smul ao contrário para juntar em (0 + 0) * v, e a carta add_zero do anel reduz 0 + 0 a 0.",
+        "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
+      ]
+    },
+    "vec.6": {
+      "name": "Esticar o vetor nulo",
+      "teaches": "O vetor nulo continua sendo o vetor nulo por mais que seja esticado. A regra smul_add distribui pelo lado do vetor",
+      "hints": [
+        "Por mais que você estique o vetor nulo, ele continua sendo o vetor nulo. A nova carta de regra smul_add diz a * (u + v) = a * u + a * v. Use a ideia da fase anterior, desta vez pelo lado do vetor.",
+        "Depois de apply eq_zero_of_vadd_self, use smul_add ao contrário para juntar o objetivo em a * (0 + 0) e reduza o interior a 0 com vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← smul_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.7": {
+      "name": "Multiplicar pelo número oposto",
+      "teaches": "O número oposto dá o vetor oposto. Troque \"é o vetor oposto?\" por \"a soma é o vetor nulo?\"",
+      "hints": [
+        "-a vezes um vetor é o oposto de a vezes o vetor. A carta que você recebeu, eq_vneg_of_vadd_eq_zero, diz \"se u + v = 0 então v = -u\". Para mostrar que algo é o vetor oposto, mostre que a soma é o vetor nulo.",
+        "Coloque eq_vneg_of_vadd_eq_zero em apply e o objetivo vira a * v + -a * v = 0. Use add_smul ao contrário para juntar em (a + -a) * v, forme 0 * v com add_neg e use o zero_smul que você fez antes.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
+      ]
+    },
+    "vec.8": {
+      "name": "-1 vezes é o vetor oposto",
+      "teaches": "O vetor esticado -1 vezes é o vetor oposto",
+      "hints": [
+        "O vetor oposto -v é v esticado -1 vezes. Com esta carta, o trabalho com vetores opostos pode ser feito com as regras da multiplicação. Você vai usá-la no chefe deste mundo.",
+        "Troque -1 * v por -(1 * v) com neg_smul e reduza 1 * v a v com one_smul.",
+        "rw [neg_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.9": {
+      "name": "Esticar o vetor oposto",
+      "teaches": "Esticar o vetor oposto dá o vetor oposto",
+      "hints": [
+        "É o par da fase 7. Desta vez o sinal de menos está no vetor. Use a mesma ideia com smul_add.",
+        "Depois de apply eq_vneg_of_vadd_eq_zero o objetivo é a * v + a * -v = 0. Use smul_add ao contrário para juntar em a * (v + -v) e feche com vadd_neg e smul_zero.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← smul_add], rw [vadd_neg], rw [smul_zero], rfl"
+      ]
+    },
+    "vec.10": {
+      "name": "Prática: Mover o sinal",
+      "teaches": "O sinal é o mesmo no número ou no vetor",
+      "hints": [
+        "a * -v e -a * v são os dois -(a * v).",
+        "Troque o lado esquerdo por -(a * v) com smul_neg e o direito com neg_smul.",
+        "rw [smul_neg], rw [neg_smul], rfl"
+      ]
+    },
+    "vec.11": {
+      "name": "A ordem de esticar",
+      "teaches": "Esticar duas vezes é esticar uma vez pelo produto (mul_smul)",
+      "hints": [
+        "A nova carta de regra mul_smul diz a * b * v = a * (b * v). Esticar b vezes e depois a vezes é esticar a * b vezes. Um produto de números pode ser virado (mul_comm), então a ordem de esticar também.",
+        "Use mul_smul ao contrário para juntar em a * b * v, vire para b * a * v com a carta mul_comm do anel e abra de novo com mul_smul.",
+        "rw [← mul_smul], rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.12": {
+      "name": "Prática: Abrir um produto",
+      "teaches": "Vire o produto e depois abra",
+      "hints": [
+        "a * b * v é o vetor esticado (a * b) vezes. Vire primeiro o produto de números.",
+        "Forme b * a * v com mul_comm e abra em b * (a * v) com mul_smul.",
+        "rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.13": {
+      "name": "Esticar uma diferença",
+      "teaches": "Abra a subtração, faça o trabalho e feche de novo",
+      "hints": [
+        "Esticar uma diferença de vetores dá a diferença dos vetores esticados. Abra a subtração em uma soma com um vetor oposto e feche de novo em subtração quando o trabalho estiver feito.",
+        "Forme a * (u + -v) com vsub_def e distribua com smul_add. Quando smul_neg tiver trocado a * -v por -(a * v), use vsub_def ao contrário para fechar em subtração.",
+        "rw [vsub_def], rw [smul_add], rw [smul_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.14": {
+      "name": "Esticar por uma diferença",
+      "teaches": "A subtração de números funciona igual",
+      "hints": [
+        "Desta vez a subtração está do lado do número. A subtração de números se abre com a carta sub_def do anel.",
+        "Forme (a + -b) * v com sub_def e distribua com add_smul. Quando neg_smul tiver trocado -b * v por -(b * v), use vsub_def ao contrário para fechar.",
+        "rw [sub_def], rw [add_smul], rw [neg_smul], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.15": {
+      "name": "Se a diferença estica até zero",
+      "teaches": "Uma carta recebida, eq_of_vsub_eq_zero: se a diferença é o vetor nulo, os dois vetores são iguais",
+      "hints": [
+        "A carta que você recebeu, eq_of_vsub_eq_zero, diz \"se u - v = 0 então u = v\". A prova é a mesma do anel, então você a recebe pronta. Mostre que, se (a - b) vezes v é o vetor nulo, então a vezes v e b vezes v são iguais.",
+        "Use sub_smul na hipótese h e ela vira a * v - b * v = 0. Aplique eq_of_vsub_eq_zero a h e ela vira a * v = b * v.",
+        "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "vec.16": {
+      "name": "Prática: Ao contrário",
+      "teaches": "Também vale ao contrário",
+      "hints": [
+        "É a fase anterior invertida. Desta vez trabalhe no objetivo.",
+        "Abra o objetivo em a * v - b * v = 0 com sub_smul, troque a * v por b * v com h, e vsub_self fecha.",
+        "rw [sub_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.17": {
+      "name": "Chefe: O oposto de uma soma",
+      "teaches": "Veja o vetor oposto como -1 vezes, e uma única regra de distribuir resolve",
+      "hints": [
+        "O oposto de uma soma é a soma dos opostos. No anel você provou isso pelo caminho longo, só com as regras da soma. Com vetores há um atalho. neg_one_smul, da fase 8, dizia que -v é -1 * v. Veja o vetor oposto como -1 vezes.",
+        "Use neg_one_smul ao contrário e o -(u + v) da esquerda vira -1 * (u + v). Distribua em -1 * u + -1 * v com smul_add e use neg_one_smul duas vezes para voltar a -u + -v.",
+        "rw [← neg_one_smul], rw [smul_add], rw [neg_one_smul], rw [neg_one_smul], rfl"
+      ]
+    },
+    "vec.c1": {
+      "name": "Desafio: Se os dobros são iguais",
+      "teaches": "Trabalhe com a diferença dos vetores esticados",
+      "hints": [
+        "Aqui estão dois vetores cujos dobros são iguais. O dobro da diferença deles é o vetor nulo.",
+        "Distribua em (1 + 1) * u - (1 + 1) * v com smul_sub e forme u + u - (v + v) com two_smul duas vezes. Reescreva com h, e vsub_self fecha.",
+        "rw [smul_sub], rw [two_smul], rw [two_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.c2": {
+      "name": "Desafio: O oposto do oposto",
+      "teaches": "Veja o oposto do oposto como -1 * -1 = 1",
+      "hints": [
+        "O oposto do vetor oposto é o vetor do começo. Esticar -1 vezes duas vezes é esticar (-1 * -1) vezes, ou seja, 1 vez. Mas o Lean não calcula -1 * -1 sozinho. Ache um desvio com as cartas que você tem.",
+        "Use neg_one_smul v ao contrário para trocar o -v de dentro por -1 * v, o que dá -(-1 * v). Use neg_smul ao contrário para obter - -1 * v, e a carta neg_neg do anel reduz - -1 a 1. Termine com one_smul.",
+        "rw [← neg_one_smul v], rw [← neg_smul], rw [neg_neg], rw [one_smul], rfl"
+      ]
+    },
+    "vec.c3": {
+      "name": "Desafio: Se o dobro e o triplo são nulos",
+      "teaches": "O triplo é o dobro mais uma vez",
+      "hints": [
+        "Um vetor cujo dobro e cujo triplo são o vetor nulo é o vetor nulo, porque tirando o dobro do triplo sobra o próprio vetor.",
+        "Use add_smul em h2 e ela se distribui em (1 + 1) * v + 1 * v = 0. Troque a primeira parte por 0 com h, arrume com zero_vadd e one_smul, e h2 é v = 0.",
+        "rw [add_smul] at h2, rw [h] at h2, rw [zero_vadd] at h2, rw [one_smul] at h2, exact h2"
+      ]
+    },
+    "vec.c4": {
+      "name": "Desafio: Um esticão que dá para desfazer",
+      "teaches": "Um número com um parceiro que multiplicado por ele dá 1 pode ser desfeito",
+      "hints": [
+        "Não dá para dividir por um número do anel. Então a * v = 0 não deixa você dizer v = 0. Mas deixa se a tiver um parceiro b com a * b = 1. v é 1 * v, e 1 é a * b.",
+        "Use one_smul v ao contrário para o objetivo virar 1 * v = 0, e use h ao contrário para trocar o 1 por a * b. Forme b * a * v com mul_comm e abra em b * (a * v) com mul_smul. Então h2 troca a * v por 0 e smul_zero fecha.",
+        "rw [← one_smul v], rw [← h], rw [mul_comm], rw [mul_smul], rw [h2], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.1": {
+      "name": "Levar uma soma",
+      "teaches": "Uma letra nova f e a carta de regra f_add: f leva uma soma na soma",
+      "hints": [
+        "A protagonista deste mundo é a transformação linear f. f é uma função que recebe um vetor e devolve um vetor, e obedece a duas regras. A primeira é f_add: levar uma soma dá o mesmo que somar o que foi levado. Girar, esticar e projetar uma sombra são funções assim.",
+        "u + v + w é (u + v) + w. Use f_add uma vez e você obtém f (u + v) + f w. Use de novo e f (u + v) também se distribui.",
+        "rw [f_add], rw [f_add], rfl"
+      ]
+    },
+    "linmap.2": {
+      "name": "O vetor nulo vai no vetor nulo",
+      "teaches": "f leva o vetor nulo no vetor nulo",
+      "hints": [
+        "Uma função que leva somas em somas leva o vetor nulo no vetor nulo. Lembre-se da carta que troca \"é o vetor nulo?\" por \"continua igual ao ser somado com ele mesmo?\".",
+        "Depois de apply eq_zero_of_vadd_self o objetivo é f 0 + f 0 = f 0. Use f_add ao contrário para juntar em f (0 + 0) e reduza com vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← f_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.3": {
+      "name": "O oposto vai no oposto",
+      "teaches": "f leva um vetor oposto no vetor oposto",
+      "hints": [
+        "Para mostrar que algo é o vetor oposto, mostre que a soma é o vetor nulo.",
+        "Depois de apply eq_vneg_of_vadd_eq_zero o objetivo é f v + f (-v) = 0. Use f_add ao contrário para juntar em f (v + -v) e feche com vadd_neg e o f_zero da fase anterior.",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← f_add], rw [vadd_neg], rw [f_zero], rfl"
+      ]
+    },
+    "linmap.4": {
+      "name": "Levar um vetor esticado",
+      "teaches": "A segunda regra, f_smul: levar um vetor esticado é o mesmo que esticar o vetor levado",
+      "hints": [
+        "A segunda regra de uma transformação linear é f_smul: f (a * v) = a * f v. Junte as duas regras e f leva \"esticado e somado\" em \"esticado e somado\". É isso que a palavra linear quer dizer.",
+        "Distribua em f (a * u) + f (b * v) com f_add e tire os números para fora com f_smul duas vezes.",
+        "rw [f_add], rw [f_smul], rw [f_smul], rfl"
+      ]
+    },
+    "linmap.5": {
+      "name": "Levar uma diferença",
+      "teaches": "f leva uma diferença na diferença",
+      "hints": [
+        "Abra a subtração, faça o trabalho e feche de novo. São os mesmos passos da fase 13 do mundo dos vetores.",
+        "Forme f (u + -v) com vsub_def e distribua com f_add. Quando f_neg tiver trocado f (-v) por -f v, use vsub_def ao contrário para fechar.",
+        "rw [vsub_def], rw [f_add], rw [f_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "linmap.6": {
+      "name": "Vetores levados no vetor nulo",
+      "teaches": "O núcleo: os vetores que f leva no vetor nulo. A soma de dois vetores do núcleo está no núcleo",
+      "hints": [
+        "Os vetores que f leva no vetor nulo formam o núcleo de f. Se f projeta uma sombra, o núcleo são os vetores na direção da luz. Mostre que a soma de dois vetores do núcleo também está no núcleo.",
+        "Distribua em f u + f v com f_add e troque os dois por 0 com h1 e h2. vadd_zero reduz 0 + 0.",
+        "rw [f_add], rw [h1], rw [h2], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.7": {
+      "name": "Prática: Esticado, ainda vai em zero",
+      "teaches": "Um vetor do núcleo continua no núcleo ao ser esticado",
+      "hints": [
+        "Por mais que você estique um vetor do núcleo, f continua levando-o no vetor nulo.",
+        "Forme a * f v com f_smul, troque f v por 0 com h, e smul_zero, do mundo dos vetores, fecha.",
+        "rw [f_smul], rw [h], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.8": {
+      "name": "A diferença de dois que vão ao mesmo lugar",
+      "teaches": "A diferença de dois vetores que vão ao mesmo lugar está no núcleo",
+      "hints": [
+        "Se f leva u e v ao mesmo lugar, leva a diferença u - v no vetor nulo. O núcleo reúne \"as diferenças que f não enxerga\".",
+        "Distribua em f u - f v com f_sub, troque f u por f v com h, e vsub_self fecha.",
+        "rw [f_sub], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.9": {
+      "name": "Prática: Se a diferença vai em zero",
+      "teaches": "Ao contrário: se a diferença está no núcleo, eles vão ao mesmo lugar",
+      "hints": [
+        "É a fase anterior invertida. Trabalhe na hipótese.",
+        "Use f_sub em h e ela vira f u - f v = 0. Aplique eq_of_vsub_eq_zero a h e ela vira f u = f v.",
+        "rw [f_sub] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.10": {
+      "name": "Se só o vetor nulo vai em zero",
+      "teaches": "Se no núcleo só há o vetor nulo, f leva vetores diferentes a lugares diferentes",
+      "hints": [
+        "É um dos fatos mais usados da álgebra linear. A hipótese hk diz \"a única coisa que f leva no vetor nulo é o vetor nulo\". Então dois vetores que foram ao mesmo lugar são o mesmo vetor. Não é preciso comparar os valores da função um a um. Basta olhar o núcleo.",
+        "Aplique a carta f_sub_eq_zero da fase 8 a h e h vira f (u - v) = 0. Aplique hk a h e fica u - v = 0, aplique eq_of_vsub_eq_zero e fica u = v.",
+        "apply f_sub_eq_zero at h, apply hk at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.11": {
+      "name": "Prática: De trás para frente",
+      "teaches": "Ao contrário: se f leva vetores diferentes a lugares diferentes, no núcleo só há o vetor nulo",
+      "hints": [
+        "O 0 à direita de f w = 0 pode ser lido como f 0, porque f leva o vetor nulo no vetor nulo.",
+        "Use f_zero ao contrário para trocar h por f w = f 0, aplique hi a h, e ela vira w = 0.",
+        "rw [← f_zero] at h, apply hi at h, exact h"
+      ]
+    },
+    "linmap.12": {
+      "name": "Uma segunda transformação, g",
+      "teaches": "Uma segunda transformação linear g. Uma prova feita para f vale trocando a letra",
+      "hints": [
+        "Chegou outra transformação linear. g obedece às mesmas duas regras (g_add, g_smul). O que foi provado sobre f se prova sobre g do mesmo jeito.",
+        "É igual à fase 2. Depois de apply eq_zero_of_vadd_self, use g_add ao contrário e reduza com vadd_zero.",
+        "apply eq_zero_of_vadd_self, rw [← g_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.13": {
+      "name": "Uma transformação depois da outra",
+      "teaches": "Composição: levar com f e depois com g. Ela também leva somas em somas",
+      "hints": [
+        "g (f v) é v levado por f e o resultado levado de novo por g. Duas transformações lineares uma depois da outra formam uma transformação linear. Trabalhe de dentro para fora.",
+        "Distribua o interior em f u + f v com f_add para obter g (f u + f v), e g_add distribui o exterior.",
+        "rw [f_add], rw [g_add], rfl"
+      ]
+    },
+    "linmap.14": {
+      "name": "Prática: Ainda nulo depois da segunda",
+      "teaches": "O núcleo de f está dentro do núcleo da composição",
+      "hints": [
+        "Um vetor que f levou no vetor nulo continua sendo o vetor nulo depois de g.",
+        "Troque f v por 0 com h e use g_zero.",
+        "rw [h], rw [g_zero], rfl"
+      ]
+    },
+    "linmap.15": {
+      "name": "Vetores que só são esticados",
+      "teaches": "Autovetores: vetores cuja direção f mantém e que ela só estica a vezes",
+      "hints": [
+        "Um vetor v com f v = a * v se chama autovetor de f, e a é o seu autovalor. Quer dizer que f não mexe na direção de v e só o deixa a vezes mais comprido. Mostre que a soma de dois vetores esticados pelo mesmo fator também é esticada por esse fator.",
+        "Distribua com f_add e forme a * u + a * v com h1 e h2. Abra o lado direito com smul_add e os dois lados ficam iguais.",
+        "rw [f_add], rw [h1], rw [h2], rw [smul_add], rfl"
+      ]
+    },
+    "linmap.16": {
+      "name": "Prática: Levado duas vezes",
+      "teaches": "Aplicar f duas vezes a um autovetor estica a * a vezes",
+      "hints": [
+        "Aplique f duas vezes a um vetor que é esticado a vezes, e ele é esticado a * a vezes.",
+        "Troque o f v de dentro por a * v com h para obter f (a * v). Forme a * f v com f_smul e use h de novo para obter a * (a * v). Abra o lado direito com mul_smul e eles coincidem.",
+        "rw [h], rw [f_smul], rw [h], rw [mul_smul], rfl"
+      ]
+    },
+    "linmap.17": {
+      "name": "Dois fatores para um vetor",
+      "teaches": "Se um vetor é esticado a vezes e também b vezes",
+      "hints": [
+        "Suponha que f estica o mesmo vetor a vezes e também b vezes. Então a * v e b * v são o mesmo vetor, e a diferença (a - b) * v é o vetor nulo.",
+        "Abra em a * v - b * v = 0 com sub_smul. Use h1 ao contrário para trocar a * v por f v e h2 ao contrário para trocar b * v por f v, e vsub_self fecha.",
+        "rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.18": {
+      "name": "Uma transformação que dá o mesmo feita duas vezes",
+      "teaches": "Projeção: uma transformação que dá o mesmo resultado feita duas vezes ou uma",
+      "hints": [
+        "A sombra de uma sombra é a mesma sombra. Uma transformação com f (f w) = f w se chama projeção. A hipótese hp diz isso. Numa projeção, um vetor menos a própria sombra, v - f v, está no núcleo.",
+        "Distribua em f v - f (f v) com f_sub, troque f (f v) por f v com hp, e vsub_self fecha.",
+        "rw [f_sub], rw [hp], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.19": {
+      "name": "Chefe: Uma transformação que some feita duas vezes",
+      "teaches": "Quando f feita duas vezes dá o vetor nulo, \"mais f\" se desfaz com \"menos f\"",
+      "hints": [
+        "A hipótese hn diz que aplicar f duas vezes transforma qualquer coisa no vetor nulo. Suponha que uma f assim moveu um vetor v para v + f v. Tire o f do vetor movido e você volta a v. É o mesmo que (1 + x)(1 - x) = 1 - x * x com números.",
+        "Distribua f (v + f v) em f v + f (f v) com f_add e deixe só f v com hn e vadd_zero. Abra o que sobra, v + f v - f v = v, com vsub_def, agrupe f v + -f v com vadd_assoc e tire com vadd_neg e vadd_zero.",
+        "rw [f_add], rw [hn], rw [vadd_zero], rw [vsub_def], rw [vadd_assoc], rw [vadd_neg], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.c1": {
+      "name": "Desafio: De volta ao lugar feita duas vezes",
+      "teaches": "Numa transformação que volta ao começo feita duas vezes, v + f v não se move",
+      "hints": [
+        "Algumas transformações voltam ao começo quando feitas duas vezes, como o reflexo num espelho (hi). Uma f assim deixa v + f v onde está.",
+        "Distribua em f v + f (f v) com f_add e troque f (f v) por v com hi para obter f v + v. Vire com vadd_comm.",
+        "rw [f_add], rw [hi], rw [vadd_comm], rfl"
+      ]
+    },
+    "linmap.c2": {
+      "name": "Desafio: Duas transformações que podem trocar de lugar",
+      "teaches": "Se f e g podem trocar de lugar, g leva um autovetor de f em um autovetor",
+      "hints": [
+        "A hipótese hc diz que f e g dão o mesmo em qualquer ordem. Se f estica v a vezes, então f também estica g v a vezes.",
+        "Troque f (g v) por g (f v) com hc e f v por a * v com h. g_smul tira o a para fora.",
+        "rw [hc], rw [h], rw [g_smul], rfl"
+      ]
+    },
+    "linmap.c3": {
+      "name": "Desafio: Se uma transformação desfaz f",
+      "teaches": "Se alguma transformação desfaz f, f leva vetores diferentes a lugares diferentes",
+      "hints": [
+        "A hipótese hl diz que g devolve ao lugar o que f levou. Então dois vetores que f levou ao mesmo lugar são o mesmo vetor. Tire hl para u.",
+        "Tire g (f u) = u com have h2 := hl u. Troque f u por f v com h para obter g (f v) = u, reduza o lado esquerdo a v com hl, e h2 é v = u. Troque o v do objetivo por u com h2 e pronto.",
+        "have h2 := hl u, rw [h] at h2, rw [hl] at h2, rw [h2], rfl"
+      ]
+    },
+    "linmap.c4": {
+      "name": "Desafio: Com fatores diferentes, só o vetor nulo é esticado pelos dois",
+      "teaches": "Autovalores diferentes, autovetores diferentes, quando dá para \"dividir\" pela diferença",
+      "hints": [
+        "Se f estica um vetor a vezes e também b vezes, então (a - b) * v = 0 (fase 17). Para dizer v = 0 a partir daí seria preciso dividir por a - b, e num anel não dá para dividir. Por isso a hipótese hc dá um parceiro c que multiplicado por a - b dá 1. v é 1 * v, e 1 é c * (a - b).",
+        "Use one_smul v ao contrário para o objetivo virar 1 * v = 0, e use hc ao contrário para trocá-lo por c * (a - b) * v. Abra em c * ((a - b) * v) com mul_smul e distribua o interior em a * v - b * v com sub_smul. Use h1 e h2 ao contrário para trocar os dois por f v, e vsub_self e smul_zero fecham.",
+        "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
+      ]
     }
   },
   "cards": {
@@ -6036,6 +6441,102 @@
     },
     "MyNat.exists_prime_factor_lt": {
       "about": "Um número que é pelo menos 2 tem um fator primo. Para a indução alcançar, o enunciado está alargado: fala de \"m menor que n\" (succ m ≤ n). A carta recebe as hipóteses succ m ≤ n e 2 ≤ m, então use-a com have. Para usá-la com um único m, ponha succ m no lugar de n e dê a ela le_refl (succ m)."
+    },
+    "Rng.vadd_comm": {
+      "about": "Regra dos vetores: a ordem em que se somam vetores não importa. É a mesma regra que add_comm do anel. É dos vetores, por isso o nome tem um v na frente."
+    },
+    "Rng.vadd_zero": {
+      "about": "Regra dos vetores: somar o vetor nulo 0 não muda nada. Este 0 é um vetor, não um número."
+    },
+    "Rng.zero_vadd": {
+      "about": "Somar o vetor nulo pela frente também não muda nada."
+    },
+    "Rng.vadd_assoc": {
+      "about": "Regra dos vetores: ao somar três vetores, os parênteses podem ficar em qualquer lugar."
+    },
+    "Rng.vadd_neg": {
+      "about": "Regra dos vetores: -v é o vetor oposto de v. Somado a v, dá o vetor nulo."
+    },
+    "Rng.vsub_def": {
+      "about": "A subtração de vetores u - v é uma forma curta de escrever u + -v. Abra uma subtração com esta carta para trabalhar com ela, e use-a ao contrário para fechá-la de novo."
+    },
+    "Rng.vsub_self": {
+      "about": "Um vetor menos ele mesmo é o vetor nulo."
+    },
+    "Rng.add_smul": {
+      "about": "Regra de esticar: (a + b) vezes um vetor é a vezes mais b vezes. Distribui pelo lado do número."
+    },
+    "Rng.one_smul": {
+      "about": "Regra de esticar: 1 vez um vetor é o próprio vetor."
+    },
+    "Rng.two_smul": {
+      "about": "(1 + 1) vezes um vetor é o vetor somado com ele mesmo."
+    },
+    "Rng.eq_zero_of_vadd_self": {
+      "about": "O único vetor que continua igual ao ser somado com ele mesmo é o vetor nulo. Quando o objetivo é \"… = 0\", apply troca por \"ele continua igual ao ser somado com ele mesmo?\". A prova é a mesma de eq_zero_of_add_self do anel, por isso a carta é recebida sem prova."
+    },
+    "Rng.zero_smul": {
+      "about": "O número 0 vezes um vetor é o vetor nulo. O 0 da esquerda é um número e o da direita é o vetor nulo."
+    },
+    "Rng.smul_add": {
+      "about": "Regra de esticar: esticar uma soma de vetores é somar os vetores esticados. Distribui pelo lado do vetor."
+    },
+    "Rng.smul_zero": {
+      "about": "O vetor nulo continua sendo o vetor nulo por mais que seja esticado."
+    },
+    "Rng.eq_vneg_of_vadd_eq_zero": {
+      "about": "O vetor que dá o vetor nulo quando somado a u é -u. Quando o objetivo é \"… = -u\", apply troca por \"a soma é o vetor nulo?\". A prova é a mesma de eq_neg_of_add_eq_zero do anel, por isso a carta é recebida sem prova."
+    },
+    "Rng.neg_smul": {
+      "about": "-a vezes um vetor é o oposto de a vezes o vetor."
+    },
+    "Rng.neg_one_smul": {
+      "about": "-1 vezes um vetor é o seu vetor oposto. Usada ao contrário, transforma um vetor oposto em um produto por -1, e aí valem as regras de esticar."
+    },
+    "Rng.smul_neg": {
+      "about": "a vezes o vetor oposto é o oposto de a vezes o vetor."
+    },
+    "Rng.mul_smul": {
+      "about": "Regra de esticar: (a * b) vezes um vetor é b vezes e depois a vezes o resultado."
+    },
+    "Rng.smul_comm": {
+      "about": "Ao esticar duas vezes, a ordem não importa."
+    },
+    "Rng.smul_sub": {
+      "about": "Esticar uma diferença de vetores é subtrair os vetores esticados."
+    },
+    "Rng.sub_smul": {
+      "about": "(a - b) vezes um vetor é a vezes menos b vezes."
+    },
+    "Rng.eq_of_vsub_eq_zero": {
+      "about": "Se a diferença é o vetor nulo, os dois vetores são iguais. Entregue a hipótese u - v = 0 e sai u = v. A prova é a mesma de eq_of_sub_eq_zero do anel, por isso a carta é recebida sem prova."
+    },
+    "Rng.f_add": {
+      "about": "Regra 1 da transformação linear: f leva uma soma na soma."
+    },
+    "Rng.f_smul": {
+      "about": "Regra 2 da transformação linear: levar um vetor esticado é o mesmo que esticar o vetor levado. O número sai de dentro de f."
+    },
+    "Rng.f_zero": {
+      "about": "f leva o vetor nulo no vetor nulo."
+    },
+    "Rng.f_neg": {
+      "about": "f leva um vetor oposto no vetor oposto."
+    },
+    "Rng.f_sub": {
+      "about": "f leva uma diferença na diferença."
+    },
+    "Rng.f_sub_eq_zero": {
+      "about": "Se f leva dois vetores ao mesmo lugar, leva a diferença deles no vetor nulo. Entregue a hipótese f u = f v e sai f (u - v) = 0."
+    },
+    "Rng.g_add": {
+      "about": "Regra 1 da segunda transformação linear g: g leva uma soma na soma."
+    },
+    "Rng.g_smul": {
+      "about": "Regra 2 da segunda transformação linear g: levar um vetor esticado é o mesmo que esticar o vetor levado."
+    },
+    "Rng.g_zero": {
+      "about": "g leva o vetor nulo no vetor nulo."
     }
   }
 }

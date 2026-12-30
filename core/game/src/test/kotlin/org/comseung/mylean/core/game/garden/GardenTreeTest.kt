@@ -170,7 +170,10 @@ class GardenTreeTest {
         assertEquals(133, boardStages)
         val primeStages = real.stages.count { real.treeOf(it) == TreeLayout.PRIME }
         assertEquals(37, primeStages)
-        assertEquals(real.stages.size - algebraStages - logicStages - primeStages - boardStages, last.flowers)
+        val linearStages = real.stages.count { real.treeOf(it) == TreeLayout.LINEAR }
+        assertEquals(44, linearStages)
+        assertEquals(real.stages.size - algebraStages - logicStages - primeStages - linearStages - boardStages, last.flowers)
+        assertEquals(linearStages, GardenTree.of(real, done, TreeLayout.LINEAR).flowers)
         assertEquals(primeStages, GardenTree.of(real, done, TreeLayout.PRIME).flowers)
         assertEquals(null, last.lanterns.firstOrNull { it.id == "np1" })
         val board = last.boards.single()
@@ -308,9 +311,9 @@ class GardenTreeTest {
         val nat = GardenTree.of(real, before)
         assertTrue(nat.lanterns.none { it.id == "group" })
         assertEquals(Tree.NAT, nat.tree)
-        assertEquals(listOf("nat", "algebra", "logic", "prime"), nat.trees.map { it.id })
-        assertEquals(listOf("자연수", "대수", "논리", "소수"), nat.trees.map { it.name })
-        assertEquals(listOf(true, false, false, false), nat.trees.map { it.open })
+        assertEquals(listOf("nat", "algebra", "logic", "prime", "linear"), nat.trees.map { it.id })
+        assertEquals(listOf("자연수", "대수", "논리", "소수", "선형대수"), nat.trees.map { it.name })
+        assertEquals(listOf(true, false, false, false, false), nat.trees.map { it.open })
         assertEquals("소거 월드를 끝내면 열립니다.", nat.trees[1].lockedReason)
         assertEquals(List(7) { LanternState.LOCKED }, nat.trees[1].lanterns)
 

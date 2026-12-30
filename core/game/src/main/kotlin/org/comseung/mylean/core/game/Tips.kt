@@ -59,6 +59,10 @@ object Tips {
         // 소수 나무: Prime p 는 문장 둘을 묶은 이름이라 화면의 글만으로는 뜻을 알 수 없다. 뜻과 가르는 법을 첫 월드에서 알려 준다.
         Concept("prime", world = "prime", example = CardExample(hyp = "Prime p", before = "2 ≤ p", tactic = "cases h", after = "2 ≤ p", hypAfter = "2 ≤ p")),
         Concept("factorial", world = "factor", example = CardExample(before = "fact (succ n) = a", tactic = "rw [fact_succ]", after = "succ n * fact n = a")),
+        Concept("vector", world = "vec", example = CardExample(before = "(a + b) * v = u", tactic = "rw [add_smul]", after = "a * v + b * v = u")),
+        Concept("linmap", world = "linmap", example = CardExample(before = "f (u + v) = w", tactic = "rw [f_add]", after = "f u + f v = w")),
+        Concept("nullspace", stages = setOf("linmap.6")),
+        Concept("eigen", stages = setOf("linmap.15")),
     )
 
     /**

@@ -309,6 +309,7 @@
     <string name="goal_ring_element">элемент кольца</string>
     <string name="goal_proposition">высказывание</string>
     <string name="goal_set_element">элемент</string>
+    <string name="goal_vector">вектор</string>
     <string name="goal_set">множество</string>
     <string name="goal_false">False</string>
     <string name="goal_tab">Цель %1$d</string>

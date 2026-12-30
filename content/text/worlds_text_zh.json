@@ -11,6 +11,9 @@
     },
     "prime": {
       "name": "素数"
+    },
+    "linear": {
+      "name": "线性代数"
     }
   },
   "worlds": {
@@ -100,6 +103,12 @@
     },
     "factor": {
       "name": "素因数与阶乘"
+    },
+    "vec": {
+      "name": "向量"
+    },
+    "linmap": {
+      "name": "线性映射"
     }
   },
   "stages": {
@@ -5304,6 +5313,402 @@
         "先做出 2 ≤ succ (fact n)：对 fact_pos n 用 succ_le_succ，再反向使用 two_eq_succ_one。把它和 le_refl (succ (succ (fact n))) 一起放进 exists_prime_factor_lt，就得到 succ (fact n) 的素因数。用 obtain 和 cases 取出 c、hc : Prime c、h3 : c ∣ succ (fact n)，然后 use c、constructor、exact hc。剩下的 succ n ≤ c 用 have h4 := le_or_lt c n 拆开。c ≤ n 时做出 1 ≤ c，用 dvd_fact 得到 c ∣ fact n，coprime_succ 给出 c = 1。hc 变成 Prime 1，矛盾。另一个分支就是目标本身。",
         "have h := fact_pos n, apply succ_le_succ at h, rw [← two_eq_succ_one] at h, have h2 := le_refl (succ (succ (fact n))), have h3 := exists_prime_factor_lt h2 h, obtain h3, cases hc, use c, constructor, exact hc, have h4 := le_or_lt c n, cases h4, have h5 := two_le_of_prime hc, have h6 := one_le_succ 1, rw [← two_eq_succ_one] at h6, have h7 := le_trans h6 h5, have h8 := dvd_fact h7 h4, have h9 := coprime_succ h8 h3, rw [h9] at hc, apply not_prime_one at hc, contradiction, exact h4"
       ]
+    },
+    "vec.1": {
+      "name": "把 0 加在前面",
+      "teaches": "新的对象向量 (u, v, w) 和加法规则。加上零向量 0 不变",
+      "hints": [
+        "你来到了一棵新树。这棵树的主角是向量。向量写作 u、v、w，可以想成有方向和长度的箭头。向量之间可以相加，并且有一个加上去不变的向量 0（零向量）。环的数 a、b、c 也会一起出现，但它们和向量不是同一种东西。向量的加法卡名字前面带 v（vadd_comm、vadd_zero）。证明把零向量加在前面也不变。",
+        "和环的“加与减”第 1 关是同一个证明。用 vadd_comm 把 0 + v 翻成 v + 0，再用 vadd_zero 去掉 0。",
+        "rw [vadd_comm], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.2": {
+      "name": "练习：括号与顺序",
+      "teaches": "向量的加法也能移动括号 (vadd_assoc)",
+      "hints": [
+        "三个向量相加时，括号加在哪里都可以 (vadd_assoc)。和顺序规则一起用，就能随意改变相加的次序。",
+        "反向使用 vadd_assoc 得到 u + v + w，用 vadd_comm u v 只翻转前两个，再用 vadd_assoc 把括号移回后面。",
+        "rw [← vadd_assoc], rw [vadd_comm u v], rw [vadd_assoc], rfl"
+      ]
+    },
+    "vec.3": {
+      "name": "减去自己",
+      "teaches": "相反向量 -v 和减法。u - v 是 u + -v 的简写",
+      "hints": [
+        "-v 是 v 的相反向量。它长度相同、方向相反，所以加到 v 上得到零向量 (vadd_neg)。向量的减法 u - v 是 u + -v 的简写 (vsub_def)。",
+        "用 vsub_def 把 v - v 展开成 v + -v，vadd_neg 就把它变成 0。",
+        "rw [vsub_def], rw [vadd_neg], rfl"
+      ]
+    },
+    "vec.4": {
+      "name": "两倍",
+      "teaches": "用数乘向量来伸缩。a * v 是把 v 变成 a 倍的向量",
+      "hints": [
+        "向量可以乘上环里的数。a * v 是把 v 伸缩 a 倍的向量。总是按 数 * 向量 的顺序写。你得到了两张规则卡。add_smul 是 (a + b) * v = a * v + b * v，one_smul 是 1 * v = v。证明 v 的 (1 + 1) 倍等于把 v 加两次。",
+        "用 add_smul 把 (1 + 1) * v 分成 1 * v + 1 * v，再用 one_smul 把 1 * v 变成 v。rw 会把相同的形状一起改写。",
+        "rw [add_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.5": {
+      "name": "0 倍是零向量",
+      "teaches": "0 倍得到零向量。把“是不是零向量”换成“加上自己是否不变”来解",
+      "hints": [
+        "乘以数 0 得到零向量。等号左边的 0 是数，右边的 0 是零向量。这不是规则，而是定理。你得到的卡 eq_zero_of_vadd_self 说“如果 v + v = v，那么 v = 0”。它和在环的世界里证明 a * 0 = 0 时用的想法一样，证明也一样，所以直接给你。",
+        "把 eq_zero_of_vadd_self 放到 apply 上，目标变成 0 * v + 0 * v = 0 * v。反向使用 add_smul 合成 (0 + 0) * v，环的卡 add_zero 把 0 + 0 缩成 0。",
+        "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
+      ]
+    },
+    "vec.6": {
+      "name": "伸缩零向量",
+      "teaches": "零向量伸缩多少倍都是零向量。在向量一边分开的规则 smul_add",
+      "hints": [
+        "零向量无论怎么伸缩都还是零向量。新的规则卡 smul_add 是 a * (u + v) = a * u + a * v。把上一关的想法这次用在向量这一边。",
+        "apply eq_zero_of_vadd_self 之后，反向使用 smul_add 合成 a * (0 + 0)，再用 vadd_zero 把里面缩成 0。",
+        "apply eq_zero_of_vadd_self, rw [← smul_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "vec.7": {
+      "name": "乘以相反数",
+      "teaches": "乘以相反数得到相反向量。把“是不是相反向量”换成“相加是否为零向量”来解",
+      "hints": [
+        "-a 倍的向量是 a 倍的向量的相反向量。你得到的卡 eq_vneg_of_vadd_eq_zero 说“如果 u + v = 0，那么 v = -u”。要证明是相反向量，只要证明相加得到零向量。",
+        "把 eq_vneg_of_vadd_eq_zero 放到 apply 上，目标变成 a * v + -a * v = 0。反向使用 add_smul 合成 (a + -a) * v，用 add_neg 得到 0 * v，再用前面做好的 zero_smul。",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
+      ]
+    },
+    "vec.8": {
+      "name": "-1 倍是相反向量",
+      "teaches": "-1 倍的向量就是相反向量",
+      "hints": [
+        "相反向量 -v 就是 v 的 -1 倍。有了这张卡，关于相反向量的事就能用乘法的规则来做。这个世界的 Boss 会用到它。",
+        "用 neg_smul 把 -1 * v 变成 -(1 * v)，再用 one_smul 把 1 * v 缩成 v。",
+        "rw [neg_smul], rw [one_smul], rfl"
+      ]
+    },
+    "vec.9": {
+      "name": "伸缩相反向量",
+      "teaches": "相反向量伸缩后还是相反向量",
+      "hints": [
+        "这是第 7 关的搭档。这次负号在向量这一边。用 smul_add 做同样的事。",
+        "apply eq_vneg_of_vadd_eq_zero 之后的目标是 a * v + a * -v = 0。反向使用 smul_add 合成 a * (v + -v)，用 vadd_neg 和 smul_zero 关闭。",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← smul_add], rw [vadd_neg], rw [smul_zero], rfl"
+      ]
+    },
+    "vec.10": {
+      "name": "练习：移动符号",
+      "teaches": "符号在数上还是在向量上都一样",
+      "hints": [
+        "a * -v 和 -a * v 都是 -(a * v)。",
+        "用 smul_neg 把左边、用 neg_smul 把右边变成 -(a * v)。",
+        "rw [smul_neg], rw [neg_smul], rfl"
+      ]
+    },
+    "vec.11": {
+      "name": "伸缩的顺序",
+      "teaches": "伸缩两次等于用乘积伸缩一次 (mul_smul)",
+      "hints": [
+        "新的规则卡 mul_smul 是 a * b * v = a * (b * v)。先 b 倍再 a 倍，就是 a * b 倍。数的乘积可以交换顺序 (mul_comm)，所以伸缩的顺序也可以交换。",
+        "反向使用 mul_smul 合成 a * b * v，用环的 mul_comm 翻成 b * a * v，再用 mul_smul 展开。",
+        "rw [← mul_smul], rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.12": {
+      "name": "练习：展开乘积来伸缩",
+      "teaches": "先翻转乘积，再展开",
+      "hints": [
+        "a * b * v 是 (a * b) 倍的向量。先把数的乘积翻过来。",
+        "用 mul_comm 得到 b * a * v，再用 mul_smul 展开成 b * (a * v)。",
+        "rw [mul_comm], rw [mul_smul], rfl"
+      ]
+    },
+    "vec.13": {
+      "name": "伸缩相减的向量",
+      "teaches": "减法先展开再做，做完再合起来",
+      "hints": [
+        "把相减的向量伸缩，等于把伸缩后的向量相减。把减法展开成加法和相反向量，做完事再合成减法。",
+        "用 vsub_def 得到 a * (u + -v)，用 smul_add 分开。smul_neg 把 a * -v 变成 -(a * v) 之后，反向使用 vsub_def 合成减法。",
+        "rw [vsub_def], rw [smul_add], rw [smul_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.14": {
+      "name": "用相减的数伸缩",
+      "teaches": "数的减法也用同样的办法",
+      "hints": [
+        "这次减法在数这一边。数的减法用环的卡 sub_def 展开。",
+        "用 sub_def 得到 (a + -b) * v，用 add_smul 分开。neg_smul 把 -b * v 变成 -(b * v) 之后，反向使用 vsub_def 合起来。",
+        "rw [sub_def], rw [add_smul], rw [neg_smul], rw [← vsub_def], rfl"
+      ]
+    },
+    "vec.15": {
+      "name": "差的倍数是零向量，倍数就相同",
+      "teaches": "得到的卡 eq_of_vsub_eq_zero：相减得到零向量，两个向量就相等",
+      "hints": [
+        "你得到的卡 eq_of_vsub_eq_zero 说“如果 u - v = 0，那么 u = v”。它和在环里的证明相同，所以直接给你。证明如果 v 的 (a - b) 倍是零向量，那么 a 倍和 b 倍相等。",
+        "对假设 h 用 sub_smul，它变成 a * v - b * v = 0。把 eq_of_vsub_eq_zero 用在 h 上，它就变成 a * v = b * v。",
+        "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "vec.16": {
+      "name": "练习：倍数相同，差的倍数就是零向量",
+      "teaches": "反过来也成立",
+      "hints": [
+        "这是上一关反过来。这次去展开目标。",
+        "用 sub_smul 把目标展开成 a * v - b * v = 0，用 h 把 a * v 变成 b * v，vsub_self 就能关闭。",
+        "rw [sub_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.17": {
+      "name": "Boss：和的相反向量",
+      "teaches": "把相反向量看成 -1 倍，一条分配规则就结束了",
+      "hints": [
+        "和的相反向量是相反向量的和。在环里，只用加法的规则证明它要走很长的路。向量这里有捷径。第 8 关的 neg_one_smul 说 -v 就是 -1 * v。把相反向量看成 -1 倍。",
+        "反向使用 neg_one_smul，左边的 -(u + v) 变成 -1 * (u + v)。用 smul_add 分成 -1 * u + -1 * v，再用两次 neg_one_smul 变回 -u + -v。",
+        "rw [← neg_one_smul], rw [smul_add], rw [neg_one_smul], rw [neg_one_smul], rfl"
+      ]
+    },
+    "vec.c1": {
+      "name": "挑战：两倍相等时",
+      "teaches": "用伸缩后的向量之差来解",
+      "hints": [
+        "有两个向量，它们的两倍相等。它们的差的两倍是零向量。",
+        "用 smul_sub 分成 (1 + 1) * u - (1 + 1) * v，用两次 two_smul 得到 u + u - (v + v)。用 h 改写，vsub_self 就能关闭。",
+        "rw [smul_sub], rw [two_smul], rw [two_smul], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "vec.c2": {
+      "name": "挑战：相反的相反",
+      "teaches": "把相反的相反看成 -1 * -1 = 1",
+      "hints": [
+        "相反向量的相反向量是原来的向量。-1 倍做两次就是 (-1 * -1) 倍，也就是 1 倍。不过 Lean 不会自己算出 -1 * -1。用手里的卡找一条绕过去的路。",
+        "反向使用 neg_one_smul v，把里面的 -v 变成 -1 * v，得到 -(-1 * v)。反向使用 neg_smul 得到 - -1 * v，环的 neg_neg 把 - -1 缩成 1。用 one_smul 结束。",
+        "rw [← neg_one_smul v], rw [← neg_smul], rw [neg_neg], rw [one_smul], rfl"
+      ]
+    },
+    "vec.c3": {
+      "name": "挑战：两倍和三倍都是零向量时",
+      "teaches": "三倍是两倍加一倍",
+      "hints": [
+        "两倍和三倍都是零向量的向量就是零向量，因为从三倍里去掉两倍，剩下的是一倍。",
+        "对 h2 用 add_smul，它分成 (1 + 1) * v + 1 * v = 0。用 h 把前一部分变成 0，用 zero_vadd 和 one_smul 整理，h2 就是 v = 0。",
+        "rw [add_smul] at h2, rw [h] at h2, rw [zero_vadd] at h2, rw [one_smul] at h2, exact h2"
+      ]
+    },
+    "vec.c4": {
+      "name": "挑战：可以还原的倍数",
+      "teaches": "有一个相乘得 1 的伙伴的数，就可以还原",
+      "hints": [
+        "环里的数不能做除法。所以由 a * v = 0 不能说 v = 0。但是如果 a 有一个相乘得 1 的伙伴 b，就可以。v 是 1 * v，而 1 是 a * b。",
+        "反向使用 one_smul v，把目标变成 1 * v = 0，再反向使用 h 把 1 变成 a * b。用 mul_comm 得到 b * a * v，用 mul_smul 展开成 b * (a * v)，然后 h2 把 a * v 变成 0，smul_zero 关闭。",
+        "rw [← one_smul v], rw [← h], rw [mul_comm], rw [mul_smul], rw [h2], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.1": {
+      "name": "送出一个和",
+      "teaches": "新的字母 f 和规则卡 f_add：f 把和送到和",
+      "hints": [
+        "这个世界的主角是线性映射 f。f 是放入向量就得到向量的函数，并且遵守两条规则。第一条是 f_add：送出相加的结果，等于把送出的结果相加。旋转、伸缩、投影都是这样的函数。",
+        "u + v + w 是 (u + v) + w。用一次 f_add 得到 f (u + v) + f w，再用一次，f (u + v) 也分开了。",
+        "rw [f_add], rw [f_add], rfl"
+      ]
+    },
+    "linmap.2": {
+      "name": "零向量到零向量",
+      "teaches": "f 把零向量送到零向量",
+      "hints": [
+        "把和送到和的函数，会把零向量送到零向量。想起那张把“是不是零向量”换成“加上自己是否不变”的卡。",
+        "apply eq_zero_of_vadd_self 之后的目标是 f 0 + f 0 = f 0。反向使用 f_add 合成 f (0 + 0)，用 vadd_zero 缩小。",
+        "apply eq_zero_of_vadd_self, rw [← f_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.3": {
+      "name": "相反向量到相反向量",
+      "teaches": "f 把相反向量送到相反向量",
+      "hints": [
+        "要证明是相反向量，只要证明相加得到零向量。",
+        "apply eq_vneg_of_vadd_eq_zero 之后的目标是 f v + f (-v) = 0。反向使用 f_add 合成 f (v + -v)，用 vadd_neg 和上一关的 f_zero 关闭。",
+        "apply eq_vneg_of_vadd_eq_zero, rw [← f_add], rw [vadd_neg], rw [f_zero], rfl"
+      ]
+    },
+    "linmap.4": {
+      "name": "送出伸缩后的向量",
+      "teaches": "第二条规则 f_smul：送伸缩后的向量，等于把送过去的向量伸缩",
+      "hints": [
+        "线性映射的第二条规则是 f_smul：f (a * v) = a * f v。两条规则合起来，f 把“伸缩再相加”原样送到“伸缩再相加”。这就是线性这个词的意思。",
+        "用 f_add 分成 f (a * u) + f (b * v)，再用两次 f_smul 把数拿到外面。",
+        "rw [f_add], rw [f_smul], rw [f_smul], rfl"
+      ]
+    },
+    "linmap.5": {
+      "name": "送出一个差",
+      "teaches": "f 把差送到差",
+      "hints": [
+        "减法先展开再做，做完再合起来。和向量世界的第 13 关是同样的步子。",
+        "用 vsub_def 得到 f (u + -v)，用 f_add 分开。f_neg 把 f (-v) 变成 -f v 之后，反向使用 vsub_def 合起来。",
+        "rw [vsub_def], rw [f_add], rw [f_neg], rw [← vsub_def], rfl"
+      ]
+    },
+    "linmap.6": {
+      "name": "被送到零向量的向量",
+      "teaches": "核：被 f 送到零向量的向量。核里的两个向量相加还在核里",
+      "hints": [
+        "被 f 送到零向量的向量叫作 f 的核。如果 f 是投影出影子的映射，沿着光线方向的向量就是核。证明核里的两个向量相加之后仍然在核里。",
+        "用 f_add 分成 f u + f v，用 h1 和 h2 把两个都变成 0。0 + 0 由 vadd_zero 缩小。",
+        "rw [f_add], rw [h1], rw [h2], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.7": {
+      "name": "练习：伸缩后仍到零向量",
+      "teaches": "核里的向量伸缩后还在核里",
+      "hints": [
+        "核里的向量不管伸缩多少倍，f 都把它送到零向量。",
+        "用 f_smul 得到 a * f v，用 h 把 f v 变成 0，向量世界的 smul_zero 就能关闭。",
+        "rw [f_smul], rw [h], rw [smul_zero], rfl"
+      ]
+    },
+    "linmap.8": {
+      "name": "去同一个地方的两个向量之差",
+      "teaches": "去同一个地方的两个向量之差在核里",
+      "hints": [
+        "如果 f 把 u 和 v 送到同一个地方，它们的差 u - v 就被送到零向量。核收集的是“f 分辨不出的差别”。",
+        "用 f_sub 分成 f u - f v，用 h 把 f u 变成 f v，vsub_self 就能关闭。",
+        "rw [f_sub], rw [h], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.9": {
+      "name": "练习：差被送到零向量时",
+      "teaches": "反过来：差在核里，就去同一个地方",
+      "hints": [
+        "这是上一关反过来。去改写假设。",
+        "对 h 用 f_sub，它变成 f u - f v = 0。把 eq_of_vsub_eq_zero 用在 h 上，它就变成 f u = f v。",
+        "rw [f_sub] at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.10": {
+      "name": "只有零向量被送到零向量时",
+      "teaches": "如果核里只有零向量，f 就把不同的向量送到不同的地方",
+      "hints": [
+        "这是线性代数里最常用的事实之一。假设 hk 说“被 f 送到零向量的只有零向量”。那么去了同一个地方的两个向量就是同一个向量。不用一个一个比较函数的值，只看核就够了。",
+        "把第 8 关的卡 f_sub_eq_zero 用在 h 上，h 变成 f (u - v) = 0。把 hk 用在 h 上得到 u - v = 0，再用 eq_of_vsub_eq_zero 得到 u = v。",
+        "apply f_sub_eq_zero at h, apply hk at h, apply eq_of_vsub_eq_zero at h, exact h"
+      ]
+    },
+    "linmap.11": {
+      "name": "练习：反过来",
+      "teaches": "反过来：如果 f 把不同的向量送到不同的地方，核里就只有零向量",
+      "hints": [
+        "f w = 0 右边的 0 可以看成 f 0，因为 f 把零向量送到零向量。",
+        "反向使用 f_zero 把 h 变成 f w = f 0，把 hi 用在 h 上，它就变成 w = 0。",
+        "rw [← f_zero] at h, apply hi at h, exact h"
+      ]
+    },
+    "linmap.12": {
+      "name": "第二个映射 g",
+      "teaches": "第二个线性映射 g。对 f 做过的证明，换个字母照样成立",
+      "hints": [
+        "又来了一个线性映射。g 也遵守同样的两条规则 (g_add、g_smul)。对 f 证明过的事，对 g 也能用同样的办法证明。",
+        "和第 2 关一样。apply eq_zero_of_vadd_self 之后反向使用 g_add，再用 vadd_zero 缩小。",
+        "apply eq_zero_of_vadd_self, rw [← g_add], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.13": {
+      "name": "接着送",
+      "teaches": "复合：先用 f 送，再用 g 送。它也把和送到和",
+      "hints": [
+        "g (f v) 是把 v 用 f 送出去，再把结果用 g 送出去。两个线性映射接起来还是线性映射。从里面开始展开。",
+        "用 f_add 把里面分成 f u + f v，得到 g (f u + f v)，g_add 再把外面分开。",
+        "rw [f_add], rw [g_add], rfl"
+      ]
+    },
+    "linmap.14": {
+      "name": "练习：接着送也到零向量",
+      "teaches": "f 的核也在复合映射的核里",
+      "hints": [
+        "被 f 送到零向量的向量，再用 g 送还是零向量。",
+        "用 h 把 f v 变成 0，再用 g_zero。",
+        "rw [h], rw [g_zero], rfl"
+      ]
+    },
+    "linmap.15": {
+      "name": "只被伸缩的向量",
+      "teaches": "特征向量：f 不改变方向、只伸缩 a 倍的向量",
+      "hints": [
+        "满足 f v = a * v 的向量 v 叫作 f 的特征向量，a 叫作特征值。意思是 f 不动 v 的方向，只把长度变成 a 倍。证明两个被伸缩相同倍数的向量相加后，也被伸缩同样的倍数。",
+        "用 f_add 分开，用 h1 和 h2 得到 a * u + a * v。右边用 smul_add 展开就是同一个式子。",
+        "rw [f_add], rw [h1], rw [h2], rw [smul_add], rfl"
+      ]
+    },
+    "linmap.16": {
+      "name": "练习：送两次",
+      "teaches": "对特征向量用两次 f 就是 a * a 倍",
+      "hints": [
+        "对被伸缩 a 倍的向量用两次 f，就是 a * a 倍。",
+        "用 h 把里面的 f v 变成 a * v，得到 f (a * v)。用 f_smul 得到 a * f v，再用一次 h 得到 a * (a * v)。把右边用 mul_smul 展开，两边就一样了。",
+        "rw [h], rw [f_smul], rw [h], rw [mul_smul], rfl"
+      ]
+    },
+    "linmap.17": {
+      "name": "一个向量有两个倍数时",
+      "teaches": "如果一个向量既被伸缩 a 倍又被伸缩 b 倍",
+      "hints": [
+        "假设同一个向量被 f 既变成 a 倍又变成 b 倍。那么 a * v 和 b * v 是同一个向量，所以它们的差 (a - b) * v 是零向量。",
+        "用 sub_smul 展开成 a * v - b * v = 0。反向使用 h1 把 a * v 变成 f v，反向使用 h2 把 b * v 变成 f v，vsub_self 就能关闭。",
+        "rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.18": {
+      "name": "做两次也一样的映射",
+      "teaches": "投影：做两次和做一次结果相同的映射",
+      "hints": [
+        "影子的影子还是那个影子。像这样满足 f (f w) = f w 的映射叫作投影。假设 hp 说的就是这件事。对投影来说，向量减去自己的影子 v - f v 在核里。",
+        "用 f_sub 分成 f v - f (f v)，用 hp 把 f (f v) 变成 f v，vsub_self 就能关闭。",
+        "rw [f_sub], rw [hp], rw [vsub_self], rfl"
+      ]
+    },
+    "linmap.19": {
+      "name": "Boss：做两次就消失的映射",
+      "teaches": "f 做两次得到零向量时，“加 f”可以用“减 f”还原",
+      "hints": [
+        "假设 hn 说 f 用两次会把任何向量变成零向量。假设这样的 f 把向量 v 移到了 v + f v。从移动后的向量里减去它的 f，就回到原来的 v。这和数里的 (1 + x)(1 - x) = 1 - x * x 是一回事。",
+        "用 f_add 把 f (v + f v) 分成 f v + f (f v)，用 hn 和 vadd_zero 只留下 f v。剩下的 v + f v - f v = v 用 vsub_def 展开，用 vadd_assoc 把 f v + -f v 合在一起，再用 vadd_neg 和 vadd_zero 去掉。",
+        "rw [f_add], rw [hn], rw [vadd_zero], rw [vsub_def], rw [vadd_assoc], rw [vadd_neg], rw [vadd_zero], rfl"
+      ]
+    },
+    "linmap.c1": {
+      "name": "挑战：做两次回到原处",
+      "teaches": "对做两次回到原处的映射，v + f v 不动",
+      "hints": [
+        "像照镜子一样，有些映射做两次就回到原处 (hi)。这样的 f 让 v + f v 留在原地。",
+        "用 f_add 分成 f v + f (f v)，用 hi 把 f (f v) 变成 v，得到 f v + v。用 vadd_comm 翻过来。",
+        "rw [f_add], rw [hi], rw [vadd_comm], rfl"
+      ]
+    },
+    "linmap.c2": {
+      "name": "挑战：可以交换的两个映射",
+      "teaches": "如果 f 和 g 可以交换，g 就把 f 的特征向量送到特征向量",
+      "hints": [
+        "假设 hc 说 f 和 g 无论按哪个顺序接起来结果都一样。如果 v 被 f 伸缩 a 倍，那么 g v 也被 f 伸缩 a 倍。",
+        "用 hc 把 f (g v) 变成 g (f v)，用 h 把 f v 变成 a * v。g_smul 把 a 拿到外面。",
+        "rw [hc], rw [h], rw [g_smul], rfl"
+      ]
+    },
+    "linmap.c3": {
+      "name": "挑战：有还原的映射时",
+      "teaches": "如果有映射能还原 f，f 就把不同的向量送到不同的地方",
+      "hints": [
+        "假设 hl 说 g 把 f 送出去的东西放回原处。那么被 f 送到同一个地方的两个向量就是同一个向量。对 u 取出 hl 看看。",
+        "用 have h2 := hl u 取出 g (f u) = u。用 h 把 f u 变成 f v，得到 g (f v) = u，再用 hl 把左边缩成 v，h2 就是 v = u。用 h2 把目标里的 v 变成 u 就完成了。",
+        "have h2 := hl u, rw [h] at h2, rw [hl] at h2, rw [h2], rfl"
+      ]
+    },
+    "linmap.c4": {
+      "name": "挑战：倍数不同，同时被伸缩的向量只有零向量",
+      "teaches": "特征值不同，特征向量也不同。在能用差“相除”的时候",
+      "hints": [
+        "如果一个向量被 f 既变成 a 倍又变成 b 倍，那么 (a - b) * v = 0（第 17 关）。要由此说 v = 0，就得除以 a - b，而环里不能做除法。所以假设 hc 给了一个和 a - b 相乘得 1 的伙伴 c。v 是 1 * v，而 1 是 c * (a - b)。",
+        "反向使用 one_smul v 把目标变成 1 * v = 0，再反向使用 hc 把它变成 c * (a - b) * v。用 mul_smul 展开成 c * ((a - b) * v)，用 sub_smul 把里面分成 a * v - b * v。反向使用 h1 和 h2 把两个都变成 f v，vsub_self 和 smul_zero 就能关闭。",
+        "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
+      ]
     }
   },
   "cards": {
@@ -6036,6 +6441,102 @@
     },
     "MyNat.exists_prime_factor_lt": {
       "about": "不小于 2 的数有素因数。为了让归纳法够得着，它被放宽写成关于“比 n 小的 m”(succ m ≤ n) 的话。这张卡接收假设 succ m ≤ n 和 2 ≤ m，所以用 have 来用。只对一个 m 使用时，在 n 的位置放 succ m，并放入 le_refl (succ m)。"
+    },
+    "Rng.vadd_comm": {
+      "about": "向量的规则：向量相加的顺序可以交换。它和环的 add_comm 是同一条规则，因为是向量的，所以名字前面带 v。"
+    },
+    "Rng.vadd_zero": {
+      "about": "向量的规则：加上零向量 0 不变。这里的 0 不是数，而是向量。"
+    },
+    "Rng.zero_vadd": {
+      "about": "把零向量加在前面也不变。"
+    },
+    "Rng.vadd_assoc": {
+      "about": "向量的规则：三个向量相加时，括号加在哪里都可以。"
+    },
+    "Rng.vadd_neg": {
+      "about": "向量的规则：-v 是 v 的相反向量，加到 v 上得到零向量。"
+    },
+    "Rng.vsub_def": {
+      "about": "向量的减法 u - v 是 u + -v 的简写。带减法的式子用这张卡展开来处理，反向使用就能重新合起来。"
+    },
+    "Rng.vsub_self": {
+      "about": "向量减去自己是零向量。"
+    },
+    "Rng.add_smul": {
+      "about": "伸缩的规则：(a + b) 倍等于 a 倍加上 b 倍。在数这一边分开。"
+    },
+    "Rng.one_smul": {
+      "about": "伸缩的规则：1 倍的向量就是它本身。"
+    },
+    "Rng.two_smul": {
+      "about": "(1 + 1) 倍的向量就是把这个向量加两次。"
+    },
+    "Rng.eq_zero_of_vadd_self": {
+      "about": "加上自己仍然不变的向量只有零向量。目标是“… = 0”时用 apply 放上去，就变成“加上自己是否不变”。它和环的 eq_zero_of_add_self 证明相同，所以不证明直接接受。"
+    },
+    "Rng.zero_smul": {
+      "about": "乘以数 0 得到零向量。左边的 0 是数，右边的 0 是零向量。"
+    },
+    "Rng.smul_add": {
+      "about": "伸缩的规则：把相加的向量伸缩，等于把伸缩后的向量相加。在向量这一边分开。"
+    },
+    "Rng.smul_zero": {
+      "about": "零向量伸缩多少倍都还是零向量。"
+    },
+    "Rng.eq_vneg_of_vadd_eq_zero": {
+      "about": "加到 u 上得到零向量的向量就是 -u。目标是“… = -u”时用 apply 放上去，就变成“相加是否为零向量”。它和环的 eq_neg_of_add_eq_zero 证明相同，所以不证明直接接受。"
+    },
+    "Rng.neg_smul": {
+      "about": "-a 倍的向量是 a 倍的向量的相反向量。"
+    },
+    "Rng.neg_one_smul": {
+      "about": "-1 倍的向量就是相反向量。反向使用，可以把相反向量改写成 -1 倍，从而用上乘法的规则。"
+    },
+    "Rng.smul_neg": {
+      "about": "相反向量的 a 倍是 a 倍的向量的相反向量。"
+    },
+    "Rng.mul_smul": {
+      "about": "伸缩的规则：(a * b) 倍就是先 b 倍再 a 倍。"
+    },
+    "Rng.smul_comm": {
+      "about": "伸缩两次时，顺序可以交换。"
+    },
+    "Rng.smul_sub": {
+      "about": "把相减的向量伸缩，等于把伸缩后的向量相减。"
+    },
+    "Rng.sub_smul": {
+      "about": "(a - b) 倍等于 a 倍减去 b 倍。"
+    },
+    "Rng.eq_of_vsub_eq_zero": {
+      "about": "相减得到零向量，两个向量就相等。放入假设 u - v = 0，就得到 u = v。它和环的 eq_of_sub_eq_zero 证明相同，所以不证明直接接受。"
+    },
+    "Rng.f_add": {
+      "about": "线性映射的规则 1：f 把和送到和。"
+    },
+    "Rng.f_smul": {
+      "about": "线性映射的规则 2：送伸缩后的向量，等于把送过去的向量伸缩。数被拿到 f 的外面。"
+    },
+    "Rng.f_zero": {
+      "about": "f 把零向量送到零向量。"
+    },
+    "Rng.f_neg": {
+      "about": "f 把相反向量送到相反向量。"
+    },
+    "Rng.f_sub": {
+      "about": "f 把差送到差。"
+    },
+    "Rng.f_sub_eq_zero": {
+      "about": "如果 f 把两个向量送到同一个地方，它们的差就被送到零向量。放入假设 f u = f v，就得到 f (u - v) = 0。"
+    },
+    "Rng.g_add": {
+      "about": "第二个线性映射 g 的规则 1：g 把和送到和。"
+    },
+    "Rng.g_smul": {
+      "about": "第二个线性映射 g 的规则 2：送伸缩后的向量，等于把送过去的向量伸缩。"
+    },
+    "Rng.g_zero": {
+      "about": "g 把零向量送到零向量。"
     }
   }
 }

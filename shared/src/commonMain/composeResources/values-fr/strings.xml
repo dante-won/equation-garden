@@ -306,6 +306,7 @@
     <string name="goal_ring_element">élément d'anneau</string>
     <string name="goal_proposition">proposition</string>
     <string name="goal_set_element">élément</string>
+    <string name="goal_vector">vecteur</string>
     <string name="goal_set">ensemble</string>
     <string name="goal_false">False</string>
     <string name="goal_tab">But %1$d</string>

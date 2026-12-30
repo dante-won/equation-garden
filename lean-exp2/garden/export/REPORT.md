@@ -1,6 +1,6 @@
 # export-content report
 
-contentVersion `744f9cbc3f3b3147`, Lean 4.33.0
+contentVersion `3e376f0977a0972b`, Lean 4.33.0
 
 | stage | name | par | moves in the model proof | cards the proof uses |
 | --- | --- | --- | --- | --- |
@@ -582,6 +582,50 @@ contentVersion `744f9cbc3f3b3147`, Lean 4.33.0
 | factor.c1 | 도전: 넓힌 문장에서 원래 문장으로 | 3 | 3 | exists_prime_factor_lt, le_refl |
 | factor.c2 | 도전: n 이하의 소수는 n! + 1을 나누지 못한다 | 9 | 9 | not_prime_one, coprime_succ, dvd_fact, le_trans, two_eq_succ_one, one_le_succ, two_le_of_prime |
 | factor.c3 | 도전: 소수는 끝없이 많다 | 22 | 22 | exists_prime_factor_lt, le_refl, two_eq_succ_one, succ_le_succ, fact_pos, le_or_lt, not_prime_one, coprime_succ, dvd_fact, le_trans, one_le_succ, two_le_of_prime |
+| vec.1 | 0을 앞에 더해도 | 3 | 3 | vadd_comm, vadd_zero |
+| vec.2 | 연습: 괄호와 순서 | 4 | 4 | vadd_assoc, vadd_comm |
+| vec.3 | 자기를 빼면 | 3 | 3 | vsub_def, vadd_neg |
+| vec.4 | 두 배 | 3 | 3 | add_smul, one_smul |
+| vec.5 | 0배는 영벡터 | 4 | 4 | eq_zero_of_vadd_self, add_smul, add_zero |
+| vec.6 | 영벡터를 늘여도 | 4 | 4 | eq_zero_of_vadd_self, smul_add, vadd_zero |
+| vec.7 | 반대수를 곱하면 | 5 | 5 | eq_vneg_of_vadd_eq_zero, add_smul, add_neg, zero_smul |
+| vec.8 | -1배는 반대 벡터 | 3 | 3 | neg_smul, one_smul |
+| vec.9 | 반대 벡터를 늘이면 | 5 | 5 | eq_vneg_of_vadd_eq_zero, smul_add, vadd_neg, smul_zero |
+| vec.10 | 연습: 부호 옮기기 | 3 | 3 | smul_neg, neg_smul |
+| vec.11 | 늘이는 순서 | 4 | 4 | mul_smul, mul_comm |
+| vec.12 | 연습: 곱을 풀어 늘이기 | 3 | 3 | mul_comm, mul_smul |
+| vec.13 | 뺀 것을 늘이면 | 5 | 5 | vsub_def, smul_add, smul_neg |
+| vec.14 | 뺀 수로 늘이면 | 5 | 5 | sub_def, add_smul, neg_smul, vsub_def |
+| vec.15 | 차가 0배면 같은 배 | 3 | 3 | eq_of_vsub_eq_zero, sub_smul |
+| vec.16 | 연습: 같은 배면 차는 0배 | 4 | 4 | sub_smul, vsub_self |
+| vec.17 | 보스: 합의 반대 벡터 | 5 | 5 | neg_one_smul, smul_add |
+| vec.c1 | 도전: 두 배가 같으면 | 6 | 6 | smul_sub, two_smul, vsub_self |
+| vec.c2 | 도전: 반대의 반대 | 5 | 5 | neg_one_smul, neg_smul, neg_neg, one_smul |
+| vec.c3 | 도전: 두 배도 세 배도 영벡터면 | 5 | 5 | one_smul, zero_vadd, add_smul |
+| vec.c4 | 도전: 되돌릴 수 있는 배 | 7 | 7 | one_smul, mul_comm, mul_smul, smul_zero |
+| linmap.1 | 더한 것을 보내면 | 3 | 3 | f_add |
+| linmap.2 | 영벡터는 영벡터로 | 4 | 4 | eq_zero_of_vadd_self, f_add, vadd_zero |
+| linmap.3 | 반대 벡터는 반대 벡터로 | 5 | 5 | eq_vneg_of_vadd_eq_zero, f_add, vadd_neg, f_zero |
+| linmap.4 | 늘인 것을 보내면 | 4 | 4 | f_add, f_smul |
+| linmap.5 | 뺀 것을 보내면 | 5 | 5 | vsub_def, f_add, f_neg |
+| linmap.6 | 영벡터로 가는 벡터 | 5 | 5 | f_add, vadd_zero |
+| linmap.7 | 연습: 늘여도 영벡터로 | 4 | 4 | f_smul, smul_zero |
+| linmap.8 | 같은 곳으로 가는 둘의 차 | 4 | 4 | f_sub, vsub_self |
+| linmap.9 | 연습: 차가 영벡터로 가면 | 3 | 3 | eq_of_vsub_eq_zero, f_sub |
+| linmap.10 | 영벡터로 가는 것이 영벡터뿐이면 | 4 | 4 | eq_of_vsub_eq_zero, f_sub_eq_zero |
+| linmap.11 | 연습: 거꾸로 | 3 | 3 | f_zero |
+| linmap.12 | 둘째 사상 g | 4 | 4 | eq_zero_of_vadd_self, g_add, vadd_zero |
+| linmap.13 | 이어 보내기 | 3 | 3 | f_add, g_add |
+| linmap.14 | 연습: 이어 보내도 영벡터로 | 3 | 3 | g_zero |
+| linmap.15 | 늘어나기만 하는 벡터 | 5 | 5 | f_add, smul_add |
+| linmap.16 | 연습: 두 번 보내면 | 5 | 5 | f_smul, mul_smul |
+| linmap.17 | 늘어나는 배가 둘이면 | 5 | 5 | sub_smul, vsub_self |
+| linmap.18 | 두 번 해도 같은 사상 | 4 | 4 | f_sub, vsub_self |
+| linmap.19 | 보스: 두 번 하면 사라지는 사상 | 8 | 8 | f_add, vadd_zero, vsub_def, vadd_assoc, vadd_neg |
+| linmap.c1 | 도전: 두 번 하면 제자리 | 4 | 4 | f_add, vadd_comm |
+| linmap.c2 | 도전: 바꿔도 되는 두 사상 | 4 | 4 | g_smul |
+| linmap.c3 | 도전: 되돌리는 사상이 있으면 | 5 | 5 |  |
+| linmap.c4 | 도전: 배가 다르면 함께 늘어나는 벡터는 영벡터뿐 | 9 | 9 | one_smul, mul_smul, sub_smul, vsub_self, smul_zero |
 
 Game `rfl` guards (each must fail):
 

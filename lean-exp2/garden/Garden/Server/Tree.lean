@@ -152,7 +152,9 @@ def chipsJson (rules : Rules) : MetaM (Option Json) := do
     if ld.isImplementationDetail then continue
     -- The letters of the logic tree are propositions: their type is `Prop`, which is a sort, not a constant.
     let t ← instantiateMVars ld.type
-    if t.isConstOf rules.carrier || (rules.carrier == `Prop && t.isProp) then
+    -- The linear algebra tree has two kinds of letters, the numbers of the ring and the vectors over them.
+    if t.isConstOf rules.carrier || (rules.carrier == `Prop && t.isProp)
+        || (rules.carrier == `Rng.R && t.isConstOf `Rng.V) then
       vars := vars.push (toString ld.userName)
   let ops := rules.useOps.toArray.map fun op =>
     Json.mkObj [("text", Json.str op), ("kind", Json.str (useOpKind op))]
