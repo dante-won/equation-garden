@@ -35,6 +35,7 @@ public import Garden.World.Linear
 public import Garden.World.Calculus
 public import Garden.World.Linear
 public import Garden.World.Prob
+public import Garden.World.Real
 
 /-!
 # Garden.Content
@@ -71,7 +72,8 @@ def worlds : List WorldData :=
     List.cons World.or <| List.cons World.not <| List.cons World.set <| List.cons World.em <|
     List.cons World.fn <| List.cons World.prime <| List.cons World.factor <| List.cons World.vec <| List.cons World.linmap <|
     List.cons World.deriv <| List.cons World.wave <|
-    List.cons World.event <| List.cons World.chance <| List.cons World.cond <| List.cons World.expect List.nil
+    List.cons World.event <| List.cons World.chance <| List.cons World.cond <| List.cons World.expect <|
+    List.cons World.less <| List.cons World.posit <| List.cons World.abs List.nil
 
 /-- The trees of the garden, in the order the map shows them. Every world names one of
 them in `tree`. A tree opens when one of its worlds does. -/
@@ -80,6 +82,7 @@ def trees : List TreeData :=
     List.cons { id := "logic", name := "논리" } <| List.cons { id := "prime", name := "소수", hand := "nat" } <|
     List.cons { id := "linear", name := "선형대수", hand := "algebra" } <|
     List.cons { id := "calculus", name := "미적분", hand := "algebra" } <|
-    List.cons { id := "prob", name := "확률", hand := "algebra" } List.nil
+    List.cons { id := "prob", name := "확률", hand := "algebra" } <|
+    List.cons { id := "real", name := "실수", hand := "algebra" } List.nil
 
 end Garden

@@ -73,6 +73,9 @@ def baseConstants : List Name := [
   ``Rng.E, ``Rng.Var, ``Rng.Cov, ``EmptyCollection.emptyCollection,
   ``Garden.RingData.ev, ``Garden.RingData.einter, ``Garden.RingData.eunion, ``Garden.RingData.ecompl,
   ``Garden.RingData.enone, ``Garden.RingData.esure, ``Garden.RingData.P, ``Garden.RingData.Pc, ``Garden.RingData.E,
+  -- the real number tree: the order, the absolute value and the half
+  ``LT.lt, ``Rng.instLT, ``Rng.le, ``Rng.instLE, ``Rng.abs, ``Rng.half,
+  ``Garden.RingData.lt, ``Garden.RingData.abs,
   -- the sets of the logic tree: what `∈`, `∩`, `∪`, `\`, `⊆` and `ᶜ` are made of
   ``Sets.Set, ``Sets.U, ``Sets.Set.Mem, ``Sets.instMembershipSet, ``Sets.Set.inter, ``Sets.instInterSet,
   ``Sets.Set.union, ``Sets.instUnionSet, ``Sets.Set.diff, ``Sets.instSDiffSet, ``Sets.Set.Subset,
@@ -307,6 +310,9 @@ partial def valueProblem (rules : Rules) (lctx : LocalContext) (stx : Syntax) : 
           if postfixOps.contains op.trimAscii.toString
               && (match k with | .str _ s => s == s!"term_{op.trimAscii}" | _ => false) then
             return ← go args[0]!
+      -- `-a`: the minus chip in front of one value, where the level has the chip `-`.
+      if args.size == 2 && k == Name.mkSimple "term-_" && infixOps.contains "-" then
+        return ← go args[1]!
       if args.size == 3 then
         if let .atom _ op := args[1]! then
           if infixOps.contains op.trimAscii.toString

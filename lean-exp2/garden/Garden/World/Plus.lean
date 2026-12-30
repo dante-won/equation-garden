@@ -48,6 +48,17 @@ structure RingData where
   inv : carrier → carrier
   zero_ne_one : zero ≠ one
   mul_inv : ∀ a, a ≠ zero → mul a (inv a) = one
+  /-- The real number tree: an order, and the absolute value. `a ≤ b` is short for
+  "`a < b` or `a = b`" and is not a field of its own. -/
+  lt : carrier → carrier → Prop
+  abs : carrier → carrier
+  lt_irrefl : ∀ a, ¬ lt a a
+  lt_trans : ∀ a b c, lt a b → lt b c → lt a c
+  lt_trichotomy : ∀ a b, lt a b ∨ a = b ∨ lt b a
+  add_lt_add_right : ∀ a b c, lt a b → lt (add a c) (add b c)
+  mul_pos : ∀ a b, lt zero a → lt zero b → lt zero (mul a b)
+  abs_of_nonneg : ∀ a, lt zero a ∨ zero = a → abs a = a
+  abs_of_neg : ∀ a, lt a zero → abs a = neg a
   /-- The probability tree: events and their probabilities (`P`, and `Pc A B` for A given B),
   and the elements read as random variables with their expected value `E`. -/
   ev : Type
@@ -76,24 +87,40 @@ structure RingData where
   E_one : E one = one
   E_E_mul : ∀ a b, E (mul (E a) b) = mul (E a) (E b)
 
-/-- There is a field: the one with two elements, `false` for 0 and `true` for 1. -/
+/-- The probability of the model: two events, the impossible one and the sure one. -/
+private def RingData.prob (a : Bool) : Rat := if a then 1 else 0
+
+/-- There is such a field: the rational numbers, with their order. -/
 instance RingData.instNonempty : Nonempty RingData :=
-  ⟨{ carrier := Bool, add := fun a b => a != b, neg := fun a => a, zero := false,
-     mul := fun a b => a && b, one := true, inv := fun a => a,
-     add_assoc := by decide, add_comm := by decide, add_zero := by decide, add_neg := by decide,
-     mul_assoc := by decide, mul_comm := by decide, mul_one := by decide, mul_add := by decide,
-     zero_ne_one := fun h => Bool.noConfusion h,
-     mul_inv := fun a h => match a, h with | false, h => absurd rfl h | true, _ => rfl,
+  ⟨{ carrier := Rat, add := fun a b => a + b, neg := fun a => -a, zero := 0,
+     mul := fun a b => a * b, one := 1, inv := fun a => a⁻¹,
+     add_assoc := Rat.add_assoc, add_comm := Rat.add_comm, add_zero := Rat.add_zero,
+     add_neg := Rat.add_neg_cancel,
+     mul_assoc := Rat.mul_assoc, mul_comm := Rat.mul_comm, mul_one := Rat.mul_one,
+     mul_add := Rat.mul_add,
+     zero_ne_one := by decide,
+     mul_inv := Rat.mul_inv_cancel,
+     lt := fun a b => a < b, abs := fun a => if 0 ≤ a then a else -a,
+     lt_irrefl := fun _ => Rat.lt_irrefl,
+     lt_trans := fun a b c h1 h2 => by grind,
+     lt_trichotomy := fun a b => by grind,
+     add_lt_add_right := fun a b c h => by grind,
+     mul_pos := fun _ _ => Rat.mul_pos,
+     abs_of_nonneg := fun a h => by grind,
+     abs_of_neg := fun a h => by grind,
      -- Two events, the impossible one and the sure one, with probabilities 0 and 1.
      ev := Bool, einter := fun a b => a && b, eunion := fun a b => a || b, ecompl := fun a => !a,
-     enone := false, esure := true, P := fun a => a, Pc := fun a b => a && b, E := fun a => a,
+     enone := false, esure := true, P := RingData.prob,
+     Pc := fun a b => RingData.prob (a && b), E := fun a => a,
      inter_comm := by decide, union_comm := by decide,
      inter_assoc := by decide, union_assoc := by decide,
      inter_union := by decide, union_distrib := by decide,
      inter_univ := by decide, union_empty := by decide,
      inter_compl := by decide, union_compl := by decide,
-     P_univ := rfl, P_add := by decide, mul_rule := by decide,
-     E_add := by decide, E_one := rfl, E_E_mul := by decide }⟩
+     P_univ := rfl,
+     P_add := fun a b => by revert a b; simp [RingData.prob, Rat.add_zero, Rat.zero_add],
+     mul_rule := fun a b => by revert a b; simp [RingData.prob],
+     E_add := fun _ _ => rfl, E_one := rfl, E_E_mul := fun _ _ => rfl }⟩
 
 end Garden
 

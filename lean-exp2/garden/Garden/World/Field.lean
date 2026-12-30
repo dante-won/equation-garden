@@ -188,6 +188,7 @@ Stage "field.12" "보스: 곱이 0이면" boss par: 7
   hints: "두 수를 곱해서 0이면 둘 중 하나는 0입니다. 방정식을 인수분해해서 풀 수 있는 까닭이 이것입니다. 이번에는 a가 0인지 아닌지 모릅니다. 모르면 나누면 됩니다."
          "have에 eq_zero_or_ne를 올리고 a를 넣어서 h2: a = 0 ∨ a ≠ 0을 만들고 cases로 갈라 주세요. 첫 갈래는 left를 고르면 h2가 곧 목표입니다. 둘째 갈래는 right를 고르고, 앞 판처럼 eq_zero_of_mul_eq_zero에 h2와 h를 넣으면 됩니다."
          "have h2 := eq_zero_or_ne a, cases h2, left, exact h2, right, have h3 := eq_zero_of_mul_eq_zero h2 h, exact h3"
+  unlocks: ["less"]
   theorem mul_eq_zero (a b : R) (h : a * b = 0) : a = 0 ∨ b = 0 := by
     have h2 := eq_zero_or_ne a
     cases h2
