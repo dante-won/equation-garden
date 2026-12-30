@@ -91,6 +91,8 @@ fun CardDrawerSheet(
     onPage: (HandCard) -> Unit = {},
     /** 시트(흰 판)에만 붙는 수식어. 증명 화면은 여기에 올라오고 내려가는 움직임을 단다. */
     sheetModifier: Modifier = Modifier,
+    /** 시트가 화면 폭에서 차지하는 몫. 1 보다 작으면 오른쪽에 붙어 선다(칠판을 옆에 따로 둔 배치). */
+    widthFraction: Float = 1f,
 ) {
     // 아래로 끌면 닫힌다(카드 사전 시트와 같은 손짓). 손잡이를 끌거나, 목록이 맨 위일 때 목록을 아래로 끌면
     // 시트가 따라 내려가고, 놓을 때 충분히(96dp) 내려갔으면 닫고 아니면 제자리로 돌아간다.
@@ -130,7 +132,10 @@ fun CardDrawerSheet(
         }
     }
     val closeLabel = stringResource(Res.string.drawer_close)
-    Box(modifier = modifier.fillMaxSize()) {
+    // 낮은 창(눕힌 폰)에서는 시트가 높이를 다 쓴다. 78% 로는 검색 칸과 탭 줄을 빼면 목록이 한 줄 반뿐이다.
+    val heightFraction = if (isShortWindow()) 1f else 0.78f
+    // 키보드는 바깥에서 비킨다. 시트의 높이를 키보드 위에 남은 자리에서 재야 검색 칸이 키보드에 가려지지 않는다.
+    Box(modifier = modifier.fillMaxSize().windowInsetsPadding(WindowInsets.ime)) {
         // 바깥을 누르면 접힌다.
         Box(
             Modifier
@@ -141,17 +146,17 @@ fun CardDrawerSheet(
         val shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
         Column(
             modifier = Modifier
-                .align(Alignment.BottomCenter)
+                .align(Alignment.BottomEnd)
                 .then(sheetModifier)
                 .offset { IntOffset(0, pulled.roundToInt()) }
                 .nestedScroll(pullToClose)
-                .fillMaxWidth()
-                .fillMaxHeight(0.78f)
+                .fillMaxWidth(widthFraction)
+                .fillMaxHeight(heightFraction)
                 .clip(shape)
                 .background(GardenPalette.Panel)
                 // 아무 데나 눌러도 바깥으로 새지 않게 한다.
                 .clickable(enabled = false) {}
-                .windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets.ime))
+                .windowInsetsPadding(WindowInsets.safeDrawing)
                 .testTag(ProofTags.DRAWER),
         ) {
             Box(

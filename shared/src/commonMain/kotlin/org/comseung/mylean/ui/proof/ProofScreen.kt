@@ -267,7 +267,7 @@ fun ProofScreen(
                 onClearLog = actions::undoAll,
             )
         }
-        val upper: @Composable ColumnScope.() -> Unit = {
+        val tray: @Composable () -> Unit = {
             Box(modifier = Modifier.foldBy(fold)) {
                 AssemblyTray(
                     state = state,
@@ -278,7 +278,9 @@ fun ProofScreen(
                         .onGloballyPositioned { trayBounds = it.boundsInRoot() },
                 )
             }
-            // 펼친 Lean 원문이 길어도 아래를 밀어내지 않게 높이를 묶고 그 안에서 스크롤한다.
+        }
+        // 펼친 Lean 원문이 길어도 아래를 밀어내지 않게 높이를 묶고 그 안에서 스크롤한다.
+        val message: @Composable () -> Unit = {
             MessageLine(state.message, modifier = Modifier.heightIn(max = 120.dp).verticalScroll(rememberScrollState()))
         }
         val lower: @Composable ColumnScope.() -> Unit = {
@@ -324,6 +326,9 @@ fun ProofScreen(
                     onDrop = { card -> if (trayBounds.contains(drag.position)) actions.putCard(card) },
                     onPage = { card -> if (worlds != null) pageCard = card },
                     modifier = Modifier.padding(top = 5.dp),
+                    // 나란히 둔 배치에서는 손잡이 줄을 두지 않고 탭 줄 앞의 단추로 서랍을 연다. 오른쪽 칸의 높이를 아끼고,
+                    // 칸을 미는 손짓이 서랍을 여는 손짓과 겹치지 않는다.
+                    handle = !wide,
                 )
                 }
             }
@@ -333,42 +338,55 @@ fun ProofScreen(
                 .fillMaxSize()
                 .windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets.ime)),
         ) {
+            val typing: @Composable ColumnScope.() -> Unit = {
+                AnimatedVisibility(
+                    visible = typingOpen,
+                    enter = expandVertically(tween(TYPE_MS), expandFrom = Alignment.Top) + fadeIn(tween(TYPE_MS)),
+                    exit = shrinkVertically(tween(TYPE_MS), shrinkTowards = Alignment.Top) + fadeOut(tween(TYPE_MS)),
+                ) {
+                    // 실행하면 입력줄을 접는다. 전에는 키보드만 내려가고 입력줄이 남아서, 둔 수의 결과를 줄어든 칠판으로 봐야 했다.
+                    CommandLine(state.input, state.bar, actions, autoFocus = true, canUndo = state.canUndo && !state.busy, onSubmitted = closeTyping)
+                }
+            }
             if (wide) {
-                // 왼쪽: 제목 줄, 힌트, 칠판. 칠판이 화면 아래까지 내려온다.
-                // 오른쪽: 조립대, 메시지, 택틱 줄, 손패. 폰을 눕힌 높이(360dp 안팎)에는 다 들어가지 않으므로 칸 안에서 스크롤한다.
+                // 왼쪽: 제목 줄, 힌트, 칠판, 메시지. 칠판이 남는 높이를 다 쓴다.
+                // 오른쪽: 조립대, 택틱 줄, 손패, 그리고 펼쳤을 때의 입력줄. 눕힌 폰의 높이(390dp 안팎)에 스크롤 없이 들어가게
+                // 메시지는 칠판 밑으로 보내고 서랍 손잡이 줄은 뺐다. 그래도 모자라면(더 낮은 창, 큰 글꼴) 칸 안에서 스크롤한다.
                 // 높이가 남는 화면(태블릿)에서는 조립대가 위에, 손패가 아래에 붙는다.
                 Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
                     Column(modifier = Modifier.weight(WIDE_BOARD_WEIGHT).fillMaxHeight()) {
-                        TopBar(state, onBack = onBack, onHint = actions::hint, onReview = actions::reviewIntro)
+                        // 낮은 창에서 키보드가 올라오면 제목 줄과 메시지를 접어 칠판에 높이를 준다. 접지 않으면 목표를 못 보고 쳐야 한다.
+                        val leftFold = if (isShortWindow()) typingFold else NoFold
+                        Box(modifier = Modifier.foldBy(leftFold)) {
+                            TopBar(state, onBack = onBack, onHint = actions::hint, onReview = actions::reviewIntro)
+                        }
                         HintStrip(state, onClose = actions::closeHint)
-                        board(Modifier.weight(1f).fillMaxWidth().padding(bottom = 8.dp))
+                        board(Modifier.weight(1f).fillMaxWidth())
+                        Box(modifier = Modifier.foldBy(leftFold)) { message() }
                     }
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                            .verticalScroll(rememberScrollState())
-                            .testTag(ProofTags.SIDE),
-                        verticalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Column(content = upper)
-                        Column(content = lower)
+                    Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxWidth()
+                                .verticalScroll(rememberScrollState())
+                                .testTag(ProofTags.SIDE),
+                            verticalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            tray()
+                            Column(content = lower)
+                        }
+                        typing()
                     }
                 }
             } else {
                 TopBar(state, onBack = onBack, onHint = actions::hint, onReview = actions::reviewIntro)
                 HintStrip(state, onClose = actions::closeHint)
                 board(Modifier.weight(1f).fillMaxWidth())
-                upper()
+                tray()
+                message()
                 lower()
-            }
-            AnimatedVisibility(
-                visible = typingOpen,
-                enter = expandVertically(tween(TYPE_MS), expandFrom = Alignment.Top) + fadeIn(tween(TYPE_MS)),
-                exit = shrinkVertically(tween(TYPE_MS), shrinkTowards = Alignment.Top) + fadeOut(tween(TYPE_MS)),
-            ) {
-                // 실행하면 입력줄을 접는다. 전에는 키보드만 내려가고 입력줄이 남아서, 둔 수의 결과를 줄어든 칠판으로 봐야 했다.
-                CommandLine(state.input, state.bar, actions, autoFocus = true, canUndo = state.canUndo && !state.busy, onSubmitted = closeTyping)
+                typing()
             }
         }
 
@@ -404,6 +422,8 @@ fun ProofScreen(
                 SlowLongPress {
                 CardDrawerSheet(
                     view = drawer,
+                    // 나란히 둔 배치에서는 서랍이 오른쪽 칸만 덮는다. 카드를 찾는 동안에도 칠판이 보인다.
+                    widthFraction = if (wide) 1f / (1f + WIDE_BOARD_WEIGHT) else 1f,
                     pinned = state.pinned,
                     actions = actions,
                     onPage = { card -> if (worlds != null) pageCard = card },
@@ -512,6 +532,13 @@ private val NoFold: () -> Float = { 0f }
 internal fun isWideWindow(): Boolean {
     val size = LocalWindowInfo.current.containerSize
     return with(LocalDensity.current) { splitsBoard(size.width.toDp(), size.height.toDp()) }
+}
+
+/** 창의 높이가 한 줄로 쌓기에 모자란가(눕힌 폰). 이런 창에서는 높이를 아끼는 쪽으로 배치한다. */
+@Composable
+internal fun isShortWindow(): Boolean {
+    val size = LocalWindowInfo.current.containerSize
+    return with(LocalDensity.current) { size.height.toDp() } < StackMinHeight
 }
 
 /** 폭 [width], 높이 [height] 인 창에서 칠판을 옆에 따로 두는가. */

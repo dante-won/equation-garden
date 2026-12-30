@@ -24,6 +24,9 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshots.SnapshotStateMap
 import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
@@ -254,8 +257,11 @@ internal fun CoachOverlay(
                 drawRoundRect(GardenPalette.Sun, hole.topLeft, Size(hole.width, hole.height), corner, style = Stroke(2.5.dp.toPx()))
             }
         }
-        // 말풍선은 밝힌 곳의 위나 아래, 자리가 넓은 쪽에 둔다.
+        // 말풍선은 밝힌 곳의 위나 아래, 자리가 넓은 쪽에 둔다. 옆으로는 밝힌 곳의 가운데 쪽으로 붙인다
+        // (넓은 창에서 창 가운데에 두면 오른쪽 칸의 단추를 짚으면서 왼쪽의 칠판을 덮는다).
+        // 위아래가 모두 좁으면(칠판이 창의 높이를 다 쓰는 나란한 배치) 밝힌 곳의 옆, 넓은 쪽에 세운다.
         val height = constraints.maxHeight.toFloat()
+        val width = constraints.maxWidth.toFloat()
         val bubble: @Composable () -> Unit = {
             CoachBubble(
                 text = step.literal ?: step.text?.let { stringResource(it) }.orEmpty(),
@@ -264,19 +270,43 @@ internal fun CoachOverlay(
                 action = step.action?.let { action -> stringResource(action.label) to { onAction(action.id) } },
             )
         }
-        when {
-            clear == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { bubble() }
-            clear.top > height - clear.bottom -> Box(
-                modifier = Modifier.fillMaxWidth().height(with(density) { clear.top.coerceAtLeast(0f).toDp() }),
-                contentAlignment = Alignment.BottomCenter,
-            ) { bubble() }
-            else -> Box(
-                modifier = Modifier.fillMaxSize().padding(top = with(density) { clear.bottom.coerceAtLeast(0f).toDp() }),
-                contentAlignment = Alignment.TopCenter,
-            ) { bubble() }
+        val toDp = { px: Float -> with(density) { px.coerceAtLeast(0f).toDp() } }
+        if (clear == null) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { bubble() }
+        } else {
+            val above = clear.top
+            val below = height - clear.bottom
+            val before = clear.left
+            val after = width - clear.right
+            val lean = ((clear.center.x / width) * 2f - 1f).coerceIn(-1f, 1f)
+            val tight = with(density) { maxOf(above, below) < BubbleMinHeight.toPx() && maxOf(before, after) >= BubbleMinWidth.toPx() }
+            when {
+                tight && after >= before -> Box(
+                    modifier = Modifier.fillMaxSize().padding(start = toDp(clear.right)),
+                    contentAlignment = Alignment.CenterStart,
+                ) { bubble() }
+                tight -> Box(
+                    modifier = Modifier.fillMaxHeight().width(toDp(clear.left)),
+                    contentAlignment = Alignment.CenterEnd,
+                ) { bubble() }
+                above > below -> Box(
+                    modifier = Modifier.fillMaxWidth().height(toDp(clear.top)),
+                    contentAlignment = BiasAlignment(lean, 1f),
+                ) { bubble() }
+                else -> Box(
+                    modifier = Modifier.fillMaxSize().padding(top = toDp(clear.bottom)),
+                    contentAlignment = BiasAlignment(lean, -1f),
+                ) { bubble() }
+            }
         }
     }
 }
+
+/** 밝힌 곳의 위아래에 남은 높이가 모두 이보다 낮으면 말풍선을 옆에 세운다. 말풍선 글 서너 줄과 단추 줄의 높이다. */
+private val BubbleMinHeight = 150.dp
+
+/** 말풍선을 옆에 세우려면 옆에 적어도 이만큼의 폭이 있어야 한다. */
+private val BubbleMinWidth = 240.dp
 
 @Composable
 private fun CoachBubble(text: String, count: String, onNext: (() -> Unit)?, action: Pair<String, () -> Unit>? = null) {

@@ -375,13 +375,32 @@ fun HandPanel(
     /** 카드를 길게 눌렀다: 카드 사전 시트를 연다. 고정은 그 시트의 버튼으로 한다. */
     onPage: (HandCard) -> Unit,
     modifier: Modifier = Modifier,
+    /** 서랍의 손잡이 줄을 두는가. 두지 않으면(나란히 둔 배치) 탭 줄 맨 앞의 단추가 서랍을 연다. */
+    handle: Boolean = true,
 ) {
     val current = state.currentTab
-    DrawerHandle(state, onOpen = actions::openDrawer, modifier = modifier)
+    if (handle) DrawerHandle(state, onOpen = actions::openDrawer, modifier = modifier)
     Row(
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 14.dp),
+        modifier = (if (handle) Modifier else modifier).fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 14.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
+        if (!handle) {
+            val openLabel = stringResource(Res.string.drawer_open)
+            val shape = RoundedCornerShape(50)
+            Box(
+                modifier = Modifier
+                    .clip(shape)
+                    .border(BorderStroke(1.dp, GardenPalette.Deep), shape)
+                    .defaultMinSize(minWidth = 52.dp, minHeight = GardenDimens.MinTouch)
+                    .clickable(role = Role.Button, onClick = actions::openDrawer)
+                    .semantics { contentDescription = openLabel }
+                    .padding(horizontal = 14.dp)
+                    .testTag(ProofTags.DRAWER_HANDLE),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(stringResource(Res.string.drawer_total, state.handSize), color = GardenPalette.Deep, fontSize = GardenDimens.MinText, maxLines = 1)
+            }
+        }
         for (tab in state.tabs) {
             val on = tab.id == current?.id
             val shape = RoundedCornerShape(50)
