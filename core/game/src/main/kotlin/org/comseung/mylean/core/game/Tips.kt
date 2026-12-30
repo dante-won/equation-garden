@@ -81,6 +81,12 @@ object Tips {
         Concept("expectation", world = "expect", example = CardExample(before = "E (X + Y) = Z", tactic = "rw [E_add]", after = "E X + E Y = Z")),
         Concept("variance", stages = setOf("expect.10")),
         Concept("covariance", stages = setOf("expect.12")),
+        // 실수 나무: 수에 순서가 생긴다. ≤ 는 줄임말이고, 절댓값은 정의 카드 둘로만 안다.
+        Concept("less", world = "less", example = CardExample(hyp = "a < a", before = "b = c", tactic = "apply lt_irrefl at h", after = "b = c", hypAfter = "False")),
+        Concept("lesseq", stages = setOf("less.4")),
+        Concept("positive", world = "posit", example = CardExample(hyp = "a < b", before = "0 < b - a", tactic = "apply sub_pos at h", after = "0 < b - a", hypAfter = "0 < b - a")),
+        Concept("half", stages = setOf("posit.14")),
+        Concept("absolute", world = "abs", example = CardExample(hyp = "0 ≤ a", before = "abs a = a", tactic = "apply abs_of_nonneg at h", after = "abs a = a", hypAfter = "abs a = a")),
     )
 
     /**

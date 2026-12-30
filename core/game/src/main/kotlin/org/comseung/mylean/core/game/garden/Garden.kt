@@ -426,6 +426,7 @@ object TreeLayout {
         LINEAR -> LINEAR_PLANNED
         CALCULUS -> CALCULUS_PLANNED
         PROB -> PROB_PLANNED
+        REAL -> REAL_PLANNED
         else -> emptyList()
     }
 
@@ -512,6 +513,18 @@ object TreeLayout {
         Slot("chance", GameText["world.chance"], 170f, 352f, listOf("event")),
         Slot("cond", GameText["world.cond"], 170f, 238f, listOf("chance")),
         Slot("expect", GameText["world.expect"], 262f, 300f, listOf("chance")),
+    )
+
+    const val REAL: TreeId = "real"
+
+    /**
+     * 실수 나무. 줄기를 따라 아래에서 위로 건다: 순서, 양수와 곱, 절댓값.
+     * 첫 월드는 대수 나무의 체 보스가 연다.
+     */
+    val REAL_PLANNED: List<Slot> get() = listOf(
+        Slot("less", GameText["world.less"], 170f, 452f, emptyList()),
+        Slot("posit", GameText["world.posit"], 170f, 352f, listOf("less")),
+        Slot("abs", GameText["world.abs"], 170f, 238f, listOf("posit")),
     )
 
     val PLANNED: List<Slot> get() = listOf(

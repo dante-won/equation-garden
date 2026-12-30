@@ -86,7 +86,7 @@ private class PrettyWriter(private val dots: Set<ExprPath>, private val explicit
         is Expr.Var, is Expr.Lit -> Int.MAX_VALUE
         is Expr.App -> when {
             e.args.isEmpty() -> Int.MAX_VALUE
-            call(e) -> Int.MAX_VALUE
+            call(e) || bars(e) -> Int.MAX_VALUE
             e.isPostfix() -> POSTFIX_PRECEDENCE
             e.isNeg() -> NEG_PRECEDENCE
             e.isBinder() -> BINDER_PRECEDENCE
@@ -101,6 +101,9 @@ private class PrettyWriter(private val dots: Set<ExprPath>, private val explicit
     /** `f a` 처럼 이름이 글자 하나인 함수에 하나를 넣은 것. f(a) 로 적고, 괄호까지가 한 덩어리다. */
     // 뒤에 붙는 `ᶜ` 도 글자로 세어지므로(U+1D9C) 따로 뺀다. 빼지 않으면 `Aᶜ` 가 `ᶜ(A)` 로 적힌다.
     private fun call(e: Expr) = e is Expr.App && e.args.size == 1 && e.op.length == 1 && e.op[0].isLetter() && !e.isPostfix()
+
+    /** 절댓값 `abs a`. 세로줄 둘로 감싸 |a| 로 적고, 줄까지가 한 덩어리다. */
+    private fun bars(e: Expr) = e is Expr.App && e.op == "abs" && e.args.size == 1
 
     private fun product(e: Expr) = e is Expr.App && e.op == "*" && e.args.size == 2
 
@@ -147,9 +150,15 @@ private class PrettyWriter(private val dots: Set<ExprPath>, private val explicit
         }
         val start = out.length
         when (e) {
-            is Expr.Var -> emit(e.name)
+            // 실수 나무의 반 `half` 는 ½ 로 적는다.
+            is Expr.Var -> emit(if (e.name == "half") "½" else e.name)
             is Expr.Lit -> emit(e.value)
             is Expr.App -> when {
+                bars(e) -> {
+                    emit("|")
+                    write(e.args[0], path + 0, 0, inside = false)
+                    emit("|")
+                }
                 call(e) -> {
                     emit(e.op + "(")
                     write(e.args[0], path + 0, 0, inside = false)

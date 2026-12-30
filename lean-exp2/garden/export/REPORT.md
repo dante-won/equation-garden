@@ -1,6 +1,6 @@
 # export-content report
 
-contentVersion `cc59b89b8f1b0e89`, Lean 4.33.0
+contentVersion `1d4c8e3b733934b7`, Lean 4.33.0
 
 | stage | name | par | moves in the model proof | cards the proof uses |
 | --- | --- | --- | --- | --- |
@@ -799,7 +799,7 @@ contentVersion `cc59b89b8f1b0e89`, Lean 4.33.0
 | posit.12 | 양수의 역수 | 3 | 3 | mul_inv, ne_of_gt |
 | posit.13 | 양수의 역수는 양수 | 15 | 15 | lt_trichotomy, zero_ne_one, mul_zero, mul_inv_of_pos, lt_asymm, mul_lt_mul_left, zero_lt_one |
 | posit.14 | 반 | 3 | 3 | half_def, inv_pos, zero_lt_two |
-| posit.15 | 연습: 반 둘은 하나 | 5 | 5 | one_mul, add_mul, half_def, mul_inv_of_pos, zero_lt_two |
+| posit.15 | 연습: 반 둘은 하나 | 6 | 6 | one_mul, add_mul, half_def, mul_inv_of_pos, zero_lt_two |
 | posit.16 | 반과 반을 더하면 | 4 | 4 | mul_add, two_halves, mul_one |
 | posit.17 | 연습: 양수의 반은 양수 | 3 | 3 | mul_pos, half_pos |
 | posit.18 | 둘보다 작은 양수 | 20 | 20 | le_or_lt, lt_of_lt_of_le, lt_trans |

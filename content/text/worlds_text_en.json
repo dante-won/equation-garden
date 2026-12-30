@@ -20,6 +20,9 @@
     },
     "prob": {
       "name": "Probability"
+    },
+    "real": {
+      "name": "Real Numbers"
     }
   },
   "worlds": {
@@ -136,6 +139,15 @@
     },
     "event": {
       "name": "Events"
+    },
+    "less": {
+      "name": "Comparing"
+    },
+    "posit": {
+      "name": "Positive Numbers"
+    },
+    "abs": {
+      "name": "Absolute Value"
     }
   },
   "stages": {
@@ -6969,6 +6981,537 @@
         "Open the hypothesis with vsub_def and flip it with vadd_comm, so h: -v + u = 0. Use vneg_vadd backwards (with v) to turn 0 into -v + v, so h: -v + u = -v + v, and vadd_left_cancel erases the -v in front.",
         "rw [vsub_def] at h, rw [vadd_comm] at h, rw [← vneg_vadd v] at h, apply vadd_left_cancel at h, exact h"
       ]
+    },
+    "less.1": {
+      "name": "Less than",
+      "teaches": "The new symbol < (less than) and the rule card lt_trans: if a < b and b < c then a < c. Chain two hypotheses with have",
+      "hints": [
+        "Welcome to a new tree. Its numbers are the numbers of the algebra tree, and now they can be compared. a < b says that a is less than b. Such numbers are called real numbers. The first rule card, lt_trans, chains less-than: if a < b and b < c then a < c.",
+        "Put lt_trans on have with h1 and h2 to get a < c. Chain that with h3 once more and you have a < d.",
+        "have h4 := lt_trans h1 h2, have h5 := lt_trans h4 h3, exact h5"
+      ]
+    },
+    "less.2": {
+      "name": "Not both ways",
+      "teaches": "The rule card lt_irrefl: no number is less than itself. a < a is a contradiction",
+      "hints": [
+        "One more rule card has arrived. lt_irrefl says no number satisfies a < a. Apply it to a hypothesis of the form a < a and it becomes False. a cannot be less than b while b is less than a. See what comes out when you chain the two.",
+        "Put lt_trans on have with h1 and h2 to get a < a. Put lt_irrefl on apply and use it on that hypothesis to get False, then hand it over.",
+        "have h3 := lt_trans h1 h2, apply lt_irrefl at h3, exact h3"
+      ]
+    },
+    "less.3": {
+      "name": "Less means different",
+      "teaches": "If a < b the two numbers are different. A ≠ in the goal is taken with intro",
+      "hints": [
+        "If a is less than b they cannot be the same number. As in the field world, a ≠ in the goal is an arrow. Suppose they are equal and look for a contradiction.",
+        "Take h2: b = a with intro and rewrite the b in h with h2, so h becomes a < a. Apply lt_irrefl to h to get False.",
+        "intro, rw [h2] at h, apply lt_irrefl at h, exact h"
+      ]
+    },
+    "less.4": {
+      "name": "Less than or equal",
+      "teaches": "The new symbol ≤ and the definition card le_def: a ≤ b is short for a < b or a = b",
+      "hints": [
+        "a ≤ b says a is less than or equal to b. It is nothing new, only short for a < b ∨ a = b. The definition card le_def opens the abbreviation. Once it is open, choose which side to prove.",
+        "Open the goal with le_def into a < b ∨ a = b. You have a < b, so choose left and hand over h.",
+        "rw [le_def], left, exact h"
+      ]
+    },
+    "less.5": {
+      "name": "Practice: Equal is fine too",
+      "teaches": "Every number is less than or equal to itself. This time choose the equal side",
+      "hints": [
+        "a ≤ a. It is not less, but it is equal. Open the abbreviation and choose the right side.",
+        "Opening with le_def gives a < a ∨ a = a. Choose right and a = a remains.",
+        "rw [le_def], right, rfl"
+      ]
+    },
+    "less.6": {
+      "name": "Chaining ≤ and <",
+      "teaches": "Open a ≤ in a hypothesis and split into two cases. In the equal case, rewrite with the equation",
+      "hints": [
+        "If a ≤ b and b < c then a < c. Opening the ≤ in h1 gives an or. Prove the less case and the equal case separately.",
+        "Use le_def at h1 to open it and split with cases. In the case a < b, chain it with h2 by lt_trans. In the case a = b, rewrite the a in the goal to b with h1 and h2 is the goal itself.",
+        "rw [le_def] at h1, cases h1, have h3 := lt_trans h1 h2, exact h3, rw [h1], exact h2"
+      ]
+    },
+    "less.7": {
+      "name": "Practice: Chaining the other way",
+      "teaches": "A less-than followed by a less-or-equal chains too. Use the equation backwards",
+      "hints": [
+        "This time a < b comes first and b ≤ c second. The path is the same as in the previous level. Just watch which direction the equation has to be used in the equal case.",
+        "Use le_def at h2 to open it and split with cases. In the case b < c, chain with lt_trans. In the case b = c, use h2 backwards to turn the c in the goal into b, and h1 is the goal itself.",
+        "rw [le_def] at h2, cases h2, have h3 := lt_trans h1 h2, exact h3, rw [← h2], exact h1"
+      ]
+    },
+    "less.8": {
+      "name": "Chaining ≤",
+      "teaches": "≤ chains as well. Make a less-than with the previous card and pass it on with le_of_lt",
+      "hints": [
+        "If a ≤ b and b ≤ c then a ≤ c. Only one hypothesis needs opening. The cards you have earned do the rest.",
+        "Use le_def at h2 to open it and split with cases. In the case b < c, put lt_of_le_of_lt on have with h1 and h2 to get a < c, put le_of_lt on apply to turn the goal into a < c, and hand it over. In the case b = c, use h2 backwards to turn the goal into a ≤ b.",
+        "rw [le_def] at h2, cases h2, have h3 := lt_of_le_of_lt h1 h2, apply le_of_lt, exact h3, rw [← h2], exact h1"
+      ]
+    },
+    "less.9": {
+      "name": "One of three",
+      "teaches": "The rule card lt_trichotomy: two numbers are less, equal, or greater. Split the three cases one after another",
+      "hints": [
+        "The rule card lt_trichotomy says any two numbers can be compared: a < b, or a = b, or b < a. Bring this down to two cases: a ≤ b or b < a.",
+        "Put lt_trichotomy on have with a and b and split with cases. In the first case choose left and pass on with le_of_lt. Split what is left once more: in the equal case choose left, rewrite with h, and finish with le_refl; in the last case choose right.",
+        "have h := lt_trichotomy a b, cases h, left, apply le_of_lt, exact h, cases h, left, rw [h], apply le_refl, right, exact h"
+      ]
+    },
+    "less.10": {
+      "name": "Less or equal both ways",
+      "teaches": "If a ≤ b and b ≤ a then a = b. Close the less case by contradiction",
+      "hints": [
+        "If a ≤ b and b ≤ a the two numbers are equal. This is a common way to show that two numbers are the same. Open h1 and show why the case a < b cannot happen.",
+        "Use le_def at h1 to open it and split with cases. In the case a < b, put lt_of_lt_of_le on have with h1 and h2 to get a < a. Apply lt_irrefl to make it False and close with contradiction. In the case a = b, h1 is the goal itself.",
+        "rw [le_def] at h1, cases h1, have h3 := lt_of_lt_of_le h1 h2, apply lt_irrefl at h3, contradiction, exact h1"
+      ]
+    },
+    "less.11": {
+      "name": "Adding to both sides",
+      "teaches": "The rule card add_lt_add_right: adding the same number to both sides keeps less-than. For the form with the number in front, swap the order",
+      "hints": [
+        "The rule card add_lt_add_right says that if a < b then a + c < b + c. It adds the same number at the back of both sides. The form with the number in front is true as well, because the order of addition can be swapped.",
+        "Put add_comm on rw and tap c + a in the goal to turn it into a + c, then tap c + b to turn it as well. Put add_lt_add_right on apply and the goal becomes a < b.",
+        "rw [add_comm c a], rw [add_comm c b], apply add_lt_add_right, exact h"
+      ]
+    },
+    "less.12": {
+      "name": "Adding inequalities",
+      "teaches": "Add two less-thans side by side. Add one side at a time and chain",
+      "hints": [
+        "If a < b and c < d then a + c < b + d. Do not go in one step; put b + c in the middle. a + c < b + c and b + c < b + d.",
+        "Put add_lt_add_right on have with h1 and c to get a + c < b + c. Put add_lt_add_left on have with h2 and b to get b + c < b + d. Chain the two with lt_trans.",
+        "have h3 := add_lt_add_right h1 c, have h4 := add_lt_add_left h2 b, have h5 := lt_trans h3 h4, exact h5"
+      ]
+    },
+    "less.13": {
+      "name": "The negative of a negative number is positive",
+      "teaches": "If a < 0 then 0 < -a. Add -a to both sides and simplify",
+      "hints": [
+        "A number less than 0 is called negative and a number greater than 0 positive. The negative of a negative number is positive. Think about what to add to both sides of a < 0 so that the left side becomes 0.",
+        "Put add_lt_add_right on have with h and -a to get a + -a < 0 + -a. Reduce the left side to 0 with add_neg and the right side to -a with zero_add.",
+        "have h2 := add_lt_add_right h (-a), rw [add_neg] at h2, rw [zero_add] at h2, exact h2"
+      ]
+    },
+    "less.14": {
+      "name": "Practice: The negative of a positive number is negative",
+      "teaches": "If 0 < a then -a < 0. The same path as the previous level",
+      "hints": [
+        "This time the other direction. The negative of a positive number is negative. Add the same number as in the previous level.",
+        "Put add_lt_add_right on have with h and -a to get 0 + -a < a + -a. Reduce with zero_add and add_neg.",
+        "have h2 := add_lt_add_right h (-a), rw [zero_add] at h2, rw [add_neg] at h2, exact h2"
+      ]
+    },
+    "less.15": {
+      "name": "A positive difference",
+      "teaches": "If a < b then b - a is positive. Turn an inequality into a comparison with 0",
+      "hints": [
+        "Saying a < b and saying b - a is positive are the same thing. Once an inequality is a comparison with 0, the rule for multiplication can be used. Add -a to both sides.",
+        "Put add_lt_add_right on have with h and -a to get a + -a < b + -a. Reduce the left side to 0 with add_neg, and use sub_def backwards to fold b + -a into b - a.",
+        "have h2 := add_lt_add_right h (-a), rw [add_neg] at h2, rw [← sub_def] at h2, exact h2"
+      ]
+    },
+    "less.16": {
+      "name": "Practice: If the difference is positive",
+      "teaches": "The way back: if b - a is positive then a < b",
+      "hints": [
+        "Walk the previous level backwards. If b - a is positive then a < b. This time add a to both sides.",
+        "Put add_lt_add_right on have with h and a to get 0 + a < b - a + a. Reduce the left side with zero_add, and the right side to b with the card sub_add_cancel from the addition and subtraction world.",
+        "have h2 := add_lt_add_right h a, rw [zero_add] at h2, rw [sub_add_cancel] at h2, exact h2"
+      ]
+    },
+    "less.17": {
+      "name": "Negating flips the sign",
+      "teaches": "If a < b then -b < -a. Add -a + -b to both sides",
+      "hints": [
+        "Negating both sides flips the inequality. 1 < 2, but -2 < -1. Add -a and -b to both sides at once: on the left a is erased and on the right b is erased.",
+        "Put add_lt_add_right on have with h and -a + -b. Use add_assoc backwards to group a + -a and reduce with add_neg and zero_add, so the left side is -b. On the right, use add_comm with -a to get -b + -a and reduce the same way.",
+        "have h2 := add_lt_add_right h (-a + -b), rw [← add_assoc] at h2, rw [add_neg] at h2, rw [zero_add] at h2, rw [add_comm (-a) (-b)] at h2, rw [← add_assoc] at h2, rw [add_neg] at h2, rw [zero_add] at h2, exact h2"
+      ]
+    },
+    "less.18": {
+      "name": "Adding to both sides of ≤",
+      "teaches": "The same number can be added to both sides of ≤ too. Split into the less case and the equal case",
+      "hints": [
+        "If a ≤ b then a + c ≤ b + c. The rule card speaks only about less-than, so open the hypothesis and split into less and equal.",
+        "Use le_def at h to open it and split with cases. In the less case turn the goal into a + c < b + c with le_of_lt and apply add_lt_add_right. In the equal case rewrite with h and it is le_refl.",
+        "rw [le_def] at h, cases h, apply le_of_lt, apply add_lt_add_right, exact h, rw [h], apply le_refl"
+      ]
+    },
+    "less.19": {
+      "name": "Boss: Adding ≤ to ≤",
+      "teaches": "Add two ≤ side by side. Put a number in the middle and chain with le_trans",
+      "hints": [
+        "If a ≤ b and c ≤ d then a + c ≤ b + d. As when you added less-thans in level 12, put b + c in the middle. This time there is no card that adds in front, so swap the order to match.",
+        "Put add_le_add_right on have with h1 and c to get a + c ≤ b + c, and with h2 and b to get c + b ≤ d + b. Turn the second one into b + c ≤ b + d using add_comm with c and b, then d and b. Chain the two with le_trans.",
+        "have h3 := add_le_add_right h1 c, have h4 := add_le_add_right h2 b, rw [add_comm c b] at h4, rw [add_comm d b] at h4, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "less.c1": {
+      "name": "Challenge: Less or equal cannot be greater",
+      "teaches": "a ≤ b and b < a cannot both hold",
+      "hints": [
+        "It cannot be that a ≤ b and b < a. What comes out when you chain them?",
+        "Put lt_of_le_of_lt on have with h1 and h2 to get a < a. Apply lt_irrefl and it is False.",
+        "have h3 := lt_of_le_of_lt h1 h2, apply lt_irrefl at h3, exact h3"
+      ]
+    },
+    "less.c2": {
+      "name": "Challenge: Different means less or greater",
+      "teaches": "If two numbers differ, one of them is less. Erase the middle case of the three with the hypothesis",
+      "hints": [
+        "If two numbers are different, one of them is the smaller one. Of the three cases only the equal one has to go. The hypothesis h is an arrow: give it a = b and it returns False.",
+        "Put lt_trichotomy on have with a and b and split with cases. In the first case choose left. Split what is left once more: in the equal case put h on apply and use it on h2 to get False, then close with contradiction. In the last case choose right.",
+        "have h2 := lt_trichotomy a b, cases h2, left, exact h2, cases h2, apply h at h2, contradiction, right, exact h2"
+      ]
+    },
+    "less.c3": {
+      "name": "Challenge: Comparing doubles",
+      "teaches": "If a + a < b + b then a < b. Without division, split into three cases and close two by contradiction",
+      "hints": [
+        "If the double is less, so is the number. Dividing by 2 would do it, but division is not available yet. Compare a and b in three cases and show that the two cases other than a < b do not fit the hypothesis.",
+        "Put lt_trichotomy on have with a and b and split with cases. The first case is the goal itself. In the equal case rewrite h with h2 to get b + b < b + b, a contradiction by lt_irrefl. In the case b < a, put add_lt_add on have with h2 twice to get b + b < a + a, and put it together with h into lt_asymm to get False.",
+        "have h2 := lt_trichotomy a b, cases h2, exact h2, cases h2, rw [h2] at h, apply lt_irrefl at h, contradiction, have h3 := add_lt_add h2 h2, have h4 := lt_asymm h h3, contradiction"
+      ]
+    },
+    "posit.1": {
+      "name": "A product of positive numbers",
+      "teaches": "The rule card mul_pos: the product of positive numbers is positive",
+      "hints": [
+        "Only one rule ties multiplication to order. mul_pos says the product of two positive numbers is positive. Everything else comes from it. First multiply three positive numbers.",
+        "Put mul_pos on have with ha and hb to get 0 < a * b. Put it on have once more with that and hc to get 0 < a * b * c.",
+        "have h := mul_pos ha hb, have h2 := mul_pos h hc, exact h2"
+      ]
+    },
+    "posit.2": {
+      "name": "Multiplying by a positive number",
+      "teaches": "Multiplying both sides by a positive number keeps less-than. Turn it into a positive difference and use mul_pos",
+      "hints": [
+        "Multiplying both sides of a < b by a positive number c gives c * a < c * b. mul_pos only speaks about comparisons with 0, so first turn a < b into the statement that b - a is positive.",
+        "Put sub_pos on have with h to get 0 < b - a. Put it into mul_pos together with hc to get 0 < c * (b - a). Expand with mul_sub, then put lt_of_sub_pos on apply and use it on that hypothesis to get c * a < c * b.",
+        "have h2 := sub_pos h, have h3 := mul_pos hc h2, rw [mul_sub] at h3, apply lt_of_sub_pos at h3, exact h3"
+      ]
+    },
+    "posit.3": {
+      "name": "Practice: Multiplying at the back",
+      "teaches": "For the form multiplied at the back, swap the order to fit the previous card",
+      "hints": [
+        "Multiplying by a positive number at the back works the same. The order of multiplication can be swapped.",
+        "Use mul_comm with a and c, then b and c, to turn the goal into c * a < c * b. Put mul_lt_mul_left on apply and the goal splits in two. Hand over hc and then h.",
+        "rw [mul_comm a c], rw [mul_comm b c], apply mul_lt_mul_left, exact hc, exact h"
+      ]
+    },
+    "posit.4": {
+      "name": "0 is less than 1",
+      "teaches": "0 < 1 is a theorem, not a rule. If 1 < 0 then (-1) * (-1) would be positive",
+      "hints": [
+        "0 < 1 looks obvious, but it is not among the rule cards. Compare 0 and 1 in three cases. They cannot be equal (zero_ne_one from the field world). If 1 < 0, then -1 is positive, and so is the product (-1) * (-1). But that product is 1.",
+        "Put lt_trichotomy on have with 0 and 1 and split with cases. The first case is the goal itself. In the equal case apply zero_ne_one to get False and close with contradiction. In the case 1 < 0, make 0 < -1 with neg_pos_of_neg and put it into mul_pos twice. Turn -1 * -1 into 1 * 1 with the card neg_mul_neg from the ring world and reduce with mul_one.",
+        "have h := lt_trichotomy 0 1, cases h, exact h, cases h, apply zero_ne_one at h, contradiction, have h2 := neg_pos_of_neg h, have h3 := mul_pos h2 h2, rw [neg_mul_neg] at h3, rw [mul_one] at h3, exact h3"
+      ]
+    },
+    "posit.5": {
+      "name": "Practice: 2 is positive",
+      "teaches": "0 < 1 + 1. Take a card out with have and use it as a hypothesis",
+      "hints": [
+        "1 is positive, so 1 + 1 is positive too. A card that needs no ingredients becomes a hypothesis when you put it on have as it is.",
+        "Put zero_lt_one on have to take it out. Put it into add_lt_add twice to get 0 + 0 < 1 + 1. Reduce the left side with add_zero.",
+        "have h := zero_lt_one, have h2 := add_lt_add h h, rw [add_zero] at h2, exact h2"
+      ]
+    },
+    "posit.6": {
+      "name": "Practice: Adding 1 makes it bigger",
+      "teaches": "a < a + 1. Add a to both sides of 0 < 1",
+      "hints": [
+        "Every number grows when 1 is added. Add a in front of both sides of 0 < 1.",
+        "Put zero_lt_one on have to take it out, then put it into add_lt_add_left with a to get a + 0 < a + 1. Reduce the left side with add_zero.",
+        "have h := zero_lt_one, have h2 := add_lt_add_left h a, rw [add_zero] at h2, exact h2"
+      ]
+    },
+    "posit.7": {
+      "name": "Multiplying by a negative number flips the sign",
+      "teaches": "Multiplying both sides by a negative number flips the inequality. -c is positive, so multiply by it and then negate",
+      "hints": [
+        "Multiplying both sides by a negative number changes the direction of the inequality. A rule memorized at school is a theorem here. If c is negative then -c is positive. Make the inequality multiplied by -c and flip it by negating both sides.",
+        "Put hc into neg_pos_of_neg to get 0 < -c, and put that with h into mul_lt_mul_left to get -c * a < -c * b. Use neg_mul twice to get -(c * a) < -(c * b), then put neg_lt_neg on apply to flip it. Use neg_neg twice to remove the doubled signs.",
+        "have h2 := neg_pos_of_neg hc, have h3 := mul_lt_mul_left h2 h, rw [neg_mul] at h3, rw [neg_mul] at h3, apply neg_lt_neg at h3, rw [neg_neg] at h3, rw [neg_neg] at h3, exact h3"
+      ]
+    },
+    "posit.8": {
+      "name": "A square is not negative",
+      "teaches": "The square of any number is 0 or more. Split into negative, 0 and positive",
+      "hints": [
+        "No number times itself is less than 0. Split on whether a is negative, 0 or positive. In the negative case use that (-a) * (-a) equals a * a.",
+        "Put lt_trichotomy on have with a and 0 and split with cases. In the negative case make 0 < -a with neg_pos_of_neg, put it into mul_pos twice, turn it into a * a with neg_mul_neg and pass on with le_of_lt. In the case 0, rewrite with h, use mul_zero, and it is le_refl. In the positive case put h into mul_pos twice.",
+        "have h := lt_trichotomy a 0, cases h, have h2 := neg_pos_of_neg h, have h3 := mul_pos h2 h2, rw [neg_mul_neg] at h3, apply le_of_lt, exact h3, cases h, rw [h], rw [mul_zero], apply le_refl, have h2 := mul_pos h h, apply le_of_lt, exact h2"
+      ]
+    },
+    "posit.9": {
+      "name": "Multiplying by a number that is 0 or more",
+      "teaches": "Multiply both sides of ≤ by a number that is 0 or more. Open both hypotheses and close the cases",
+      "hints": [
+        "Multiplying both sides of a ≤ b by a number c that is 0 or more gives c * a ≤ c * b. Split on c being positive or 0, and when it is positive split again on a < b or a = b.",
+        "Use le_def at hc to open it and split with cases. In the case where c is positive, open h as well and split. The less case is le_of_lt and mul_lt_mul_left; in the equal case rewrite with h and it is le_refl. In the case where c is 0, use hc backwards to turn c into 0 and use zero_mul twice to get 0 ≤ 0.",
+        "rw [le_def] at hc, cases hc, rw [le_def] at h, cases h, apply le_of_lt, apply mul_lt_mul_left, exact hc, exact h, rw [h], apply le_refl, rw [← hc], rw [zero_mul], rw [zero_mul], apply le_refl"
+      ]
+    },
+    "posit.10": {
+      "name": "Practice: A product of numbers that are 0 or more",
+      "teaches": "The product of numbers that are 0 or more is 0 or more. Put 0 into the previous card",
+      "hints": [
+        "Multiply two numbers that are 0 or more and the result is 0 or more. It comes straight out of the previous card when the smaller number is 0.",
+        "Put mul_le_mul_left on have with ha and hb to get a * 0 ≤ a * b. Reduce the left side to 0 with mul_zero.",
+        "have h := mul_le_mul_left ha hb, rw [mul_zero] at h, exact h"
+      ]
+    },
+    "posit.11": {
+      "name": "Multiplying ≤ by ≤",
+      "teaches": "Multiply two ≤ between numbers that are 0 or more. Put a * d in the middle and chain",
+      "hints": [
+        "When a ≤ b and c ≤ d, a * c ≤ b * d, provided the numbers multiplied are 0 or more. Put a * d in the middle: a * c ≤ a * d and a * d ≤ b * d.",
+        "Put ha and h2 into mul_le_mul_left to get a * c ≤ a * d, and hd and h1 to get d * a ≤ d * b. Turn the second into a * d ≤ b * d using mul_comm with d and a, then d and b. Chain the two with le_trans.",
+        "have h3 := mul_le_mul_left ha h2, have h4 := mul_le_mul_left hd h1, rw [mul_comm d a] at h4, rw [mul_comm d b] at h4, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "posit.12": {
+      "name": "The reciprocal of a positive number",
+      "teaches": "A positive number is not 0, so times its reciprocal it is 1. Change the hypothesis with two cards",
+      "hints": [
+        "mul_inv from the field world needs the hypothesis that a is not 0. A positive number is not 0. A card from the previous world says exactly that.",
+        "Put ne_of_gt on apply and use it on h, so h becomes a ≠ 0. Apply mul_inv to it and it becomes a * a⁻¹ = 1.",
+        "apply ne_of_gt at h, apply mul_inv at h, exact h"
+      ]
+    },
+    "posit.13": {
+      "name": "The reciprocal of a positive number is positive",
+      "teaches": "The reciprocal of a positive number is positive. If it were 0 or negative, a * a⁻¹ = 1 would fail",
+      "hints": [
+        "The reciprocal of a positive number is positive as well. Compare 0 and a⁻¹ in three cases. If the reciprocal is 0 the product is 0 and cannot be 1. If the reciprocal is negative, multiplying both sides by the positive number a gives 1 < 0.",
+        "Take out lt_trichotomy 0 a⁻¹ and mul_inv_of_pos hp with have, then split with cases. In the equal case use h backwards to turn h2 into a * 0 = 1 and make False with mul_zero and zero_ne_one. In the negative case put hp and h into mul_lt_mul_left and reduce with h2 and mul_zero to get 1 < 0. Take out zero_lt_one and put both into lt_asymm to get False.",
+        "have h := lt_trichotomy 0 a⁻¹, have h2 := mul_inv_of_pos hp, cases h, exact h, cases h, rw [← h] at h2, rw [mul_zero] at h2, apply zero_ne_one at h2, contradiction, have h3 := mul_lt_mul_left hp h, rw [h2] at h3, rw [mul_zero] at h3, have h4 := zero_lt_one, have h5 := lt_asymm h3 h4, contradiction"
+      ]
+    },
+    "posit.14": {
+      "name": "Half",
+      "teaches": "The new number half and the definition card half_def: half is the reciprocal of 1 + 1. Half is positive",
+      "hints": [
+        "The new number half is one half. As the definition card half_def says, it is the reciprocal of 1 + 1. Later it is used to split a positive number in two. First show that half is positive.",
+        "Open the half in the goal into (1 + 1)⁻¹ with half_def. Put inv_pos on apply and the goal becomes 0 < 1 + 1; hand over zero_lt_two.",
+        "rw [half_def], apply inv_pos, exact zero_lt_two"
+      ]
+    },
+    "posit.15": {
+      "name": "Practice: Two halves make one",
+      "teaches": "half + half = 1. Written with a factor 1 and grouped, it is 1 + 1 times its reciprocal",
+      "hints": [
+        "Half plus half is 1. Write half as 1 * half and the two can be grouped into (1 + 1) * half. That is 1 + 1 times its reciprocal.",
+        "Use one_mul backwards and tap the first half to turn it into 1 * half, then tap the second half as well. Use add_mul backwards to group them into (1 + 1) * half, and open half with half_def. Put mul_inv_of_pos on apply and the goal becomes 0 < 1 + 1; hand over zero_lt_two.",
+        "nth_rw 1 [← one_mul half], nth_rw 2 [← one_mul half], rw [← add_mul], rw [half_def], apply mul_inv_of_pos, exact zero_lt_two"
+      ]
+    },
+    "posit.16": {
+      "name": "Half plus half",
+      "teaches": "a * half + a * half = a. Any number can be split into two equal parts",
+      "hints": [
+        "Half of a plus half of a is a. With limits, this card is used to split the allowed difference in two. Factor out a and the shape of the previous level appears.",
+        "Use mul_add backwards to group into a * (half + half). Turn half + half into 1 with two_halves and remove it with mul_one.",
+        "rw [← mul_add], rw [two_halves], rw [mul_one], rfl"
+      ]
+    },
+    "posit.17": {
+      "name": "Practice: Half of a positive number is positive",
+      "teaches": "Half of a positive number is positive. Applying mul_pos to the goal splits it in two",
+      "hints": [
+        "Half of a positive number is positive too, because it is a product of positive numbers.",
+        "Put mul_pos on apply and the goal splits into 0 < a and 0 < half. Hand over h and then half_pos.",
+        "apply mul_pos, exact h, exact half_pos"
+      ]
+    },
+    "posit.18": {
+      "name": "A positive number below both",
+      "teaches": "Given two positive numbers, the smaller one can be chosen. An and (∧) is proved in two parts with constructor",
+      "hints": [
+        "For positive numbers a and b there is a positive number e such that anything less than e is less than a and less than b. Offer whichever of the two is not the larger. Which one that is, is not known, so split with le_or_lt. The and (∧) in the goal is split in two with constructor and proved one part at a time.",
+        "Put le_or_lt on have with a and b and split with cases. In the case a ≤ b, offer a with use and split with constructor. 0 < a is ha. For the second part use intro twice to take y and h2: y < a, split with constructor again, and hand over h2 and lt_of_lt_of_le h2 h. In the case b < a, offer b and do the same with lt_trans.",
+        "have h := le_or_lt a b, cases h, use a, constructor, exact ha, intro, intro, constructor, exact h2, have h3 := lt_of_lt_of_le h2 h, exact h3, use b, constructor, exact hb, intro, intro, constructor, have h3 := lt_trans h2 h, exact h3, exact h2"
+      ]
+    },
+    "posit.19": {
+      "name": "Boss: Multiplying inequalities between positive numbers",
+      "teaches": "Multiply two less-thans between positive numbers. Put b * c in the middle and chain",
+      "hints": [
+        "If a < b and c < d, and a and c are positive, then a * c < b * d. Put b * c in the middle. The second inequality needs b to be positive.",
+        "Put hc and h1 into mul_lt_mul_right to get a * c < b * c. Put ha and h1 into lt_trans to get 0 < b, and put that with h2 into mul_lt_mul_left to get b * c < b * d. Chain the two with lt_trans.",
+        "have h3 := mul_lt_mul_right hc h1, have h4 := lt_trans ha h1, have h5 := mul_lt_mul_left h4 h2, have h6 := lt_trans h3 h5, exact h6"
+      ]
+    },
+    "posit.c1": {
+      "name": "Challenge: A number in between",
+      "teaches": "Between two numbers there is always another. Offer half of their sum",
+      "hints": [
+        "If a < b there is a number between them. Offer the midpoint, half of a plus b. Use that two halves of a make a and two halves of b make b, and both sides can be shown.",
+        "Offer (a + b) * half with use and expand with add_mul. Take out half_pos and put it with h into mul_lt_mul_right to get a * half < b * half. Split with constructor. For the first part add a * half in front of both sides and reduce with half_add_half. For the second part add b * half at the back of both sides and reduce with the same card.",
+        "use (a + b) * half, rw [add_mul], have h2 := half_pos, have h3 := mul_lt_mul_right h2 h, constructor, have h4 := add_lt_add_left h3 (a * half), rw [half_add_half] at h4, exact h4, have h4 := add_lt_add_right h3 (b * half), rw [half_add_half] at h4, exact h4"
+      ]
+    },
+    "posit.c2": {
+      "name": "Challenge: Reciprocals flip",
+      "teaches": "Between positive numbers, if a < b then b⁻¹ < a⁻¹. Multiply both sides by the two reciprocals in turn",
+      "hints": [
+        "Among positive numbers the larger one has the smaller reciprocal. 2 < 3, but one third is less than one half. Multiply both sides of a < b by a⁻¹ and then by b⁻¹. You have seen that both reciprocals are positive.",
+        "Make 0 < b with lt_trans and take out with inv_pos that both reciprocals are positive. Put h3 and h into mul_lt_mul_left to get a⁻¹ * a < a⁻¹ * b. Turn the left side into 1 with mul_comm and mul_inv_of_pos. Put h4 and that inequality into mul_lt_mul_left again, and tidy the left side with mul_one and the right side with mul_left_comm, mul_comm, mul_inv_of_pos and mul_one.",
+        "have h2 := lt_trans ha h, have h3 := inv_pos ha, have h4 := inv_pos h2, have h5 := mul_lt_mul_left h3 h, rw [mul_comm] at h5, have h6 := mul_inv_of_pos ha, rw [h6] at h5, have h7 := mul_lt_mul_left h4 h5, rw [mul_one] at h7, rw [mul_left_comm] at h7, rw [mul_comm b⁻¹ b] at h7, have h8 := mul_inv_of_pos h2, rw [h8] at h7, rw [mul_one] at h7, exact h7"
+      ]
+    },
+    "abs.1": {
+      "name": "Absolute value",
+      "teaches": "The new symbol abs (absolute value) and the definition card abs_of_nonneg: the absolute value of a number that is 0 or more is the number itself",
+      "hints": [
+        "abs a is the absolute value of a, its distance from 0. The definition comes in two parts. The first card, abs_of_nonneg, says that if a is 0 or more then abs a = a. It takes a hypothesis of the form 0 ≤ a. Make such a hypothesis for 1.",
+        "Put zero_lt_one on have to take it out, then put le_of_lt on apply and use it to get 0 ≤ 1. Apply abs_of_nonneg to that and it becomes abs 1 = 1.",
+        "have h := zero_lt_one, apply le_of_lt at h, apply abs_of_nonneg at h, exact h"
+      ]
+    },
+    "abs.2": {
+      "name": "Practice: The absolute value of 0",
+      "teaches": "abs 0 = 0. Applying the card to the goal leaves 0 ≤ 0",
+      "hints": [
+        "The absolute value of 0 is 0. This time apply the card to the goal.",
+        "Put abs_of_nonneg on apply and the goal becomes 0 ≤ 0. Put le_refl on apply to close it.",
+        "apply abs_of_nonneg, apply le_refl"
+      ]
+    },
+    "abs.3": {
+      "name": "The absolute value of a negative number",
+      "teaches": "The definition card abs_of_neg: the absolute value of a negative number is the number without its sign",
+      "hints": [
+        "The second card of the definition, abs_of_neg, says that if a is negative then abs a = -a. Negating a negative number makes it positive, so this takes the sign off. Try it on -1.",
+        "Put zero_lt_one on have to take it out and apply neg_neg_of_pos to get -1 < 0. Apply abs_of_neg to that to get abs (-1) = - -1, and remove the doubled sign with neg_neg.",
+        "have h := zero_lt_one, apply neg_neg_of_pos at h, apply abs_of_neg at h, rw [neg_neg] at h, exact h"
+      ]
+    },
+    "abs.4": {
+      "name": "An absolute value is not negative",
+      "teaches": "An absolute value is always 0 or more. Split on 0 or more versus negative and use the definition",
+      "hints": [
+        "An absolute value is a distance, so it cannot be negative. With absolute values the path is always the same: split on whether the number inside is 0 or more or negative, and in each case take abs off with the matching definition card.",
+        "Put le_or_lt on have with 0 and a and split with cases. In the case 0 ≤ a, take out the equation with abs_of_nonneg h and rewrite the goal; h is the goal itself. In the case a < 0, rewrite with abs_of_neg h so the goal is 0 ≤ -a, and close with le_of_lt and neg_pos_of_neg.",
+        "have h := le_or_lt 0 a, cases h, have h2 := abs_of_nonneg h, rw [h2], exact h, have h2 := abs_of_neg h, rw [h2], apply le_of_lt, apply neg_pos_of_neg, exact h"
+      ]
+    },
+    "abs.5": {
+      "name": "The absolute value of a number that is 0 or less",
+      "teaches": "If a ≤ 0 then abs a = -a. When a is 0, close with the first definition card",
+      "hints": [
+        "The second definition card speaks only about negative numbers. abs a = -a is also true when a is 0, since both sides are 0. Open the hypothesis and split.",
+        "Use le_def at h to open it and split with cases. In the negative case apply abs_of_neg to the goal. In the case 0, turn a into 0 with h and use neg_zero, leaving abs 0 = 0. Apply abs_of_nonneg and close with le_refl.",
+        "rw [le_def] at h, cases h, apply abs_of_neg, exact h, rw [h], rw [neg_zero], apply abs_of_nonneg, apply le_refl"
+      ]
+    },
+    "abs.6": {
+      "name": "A number is at most its absolute value",
+      "teaches": "a ≤ abs a. When a is negative, chain through 0",
+      "hints": [
+        "No number is greater than its absolute value. If it is 0 or more the two are equal. If it is negative, a is below 0 and the absolute value is 0 or more.",
+        "Put le_or_lt on have with 0 and a and split with cases. In the case 0 ≤ a, rewrite with abs_of_nonneg h and it is le_refl. In the case a < 0, take out abs_nonneg a, put it with h into lt_of_lt_of_le to get a < abs a, and pass on with le_of_lt.",
+        "have h := le_or_lt 0 a, cases h, have h2 := abs_of_nonneg h, rw [h2], apply le_refl, have h2 := abs_nonneg a, have h3 := lt_of_lt_of_le h h2, apply le_of_lt, exact h3"
+      ]
+    },
+    "abs.7": {
+      "name": "The absolute value of a negative",
+      "teaches": "abs (-a) = abs a. In the three cases negative, 0 and positive, take abs off on both sides",
+      "hints": [
+        "a and -a are at the same distance from 0. Split into three cases. In each case one of a and -a is negative and the other positive.",
+        "Put lt_trichotomy on have with a and 0 and split with cases. In the case a < 0, turn the right side into -a with abs_of_neg h, apply abs_of_nonneg to the goal, and close with le_of_lt and neg_pos_of_neg. In the case 0, rewrite with h and use neg_zero. In the positive case make -a < 0 with neg_neg_of_pos, turn the left side into - -a and remove the signs with neg_neg, then take abs off the right side with abs_of_nonneg.",
+        "have h := lt_trichotomy a 0, cases h, have h2 := abs_of_neg h, rw [h2], apply abs_of_nonneg, apply le_of_lt, apply neg_pos_of_neg, exact h, cases h, rw [h], rw [neg_zero], rfl, have h2 := neg_neg_of_pos h, have h3 := abs_of_neg h2, rw [h3], rw [neg_neg], have h4 := le_of_lt h, have h5 := abs_of_nonneg h4, rw [h5], rfl"
+      ]
+    },
+    "abs.8": {
+      "name": "Practice: The negative is at most the absolute value too",
+      "teaches": "-a ≤ abs a. Turn the right side into abs (-a) and it is a shape you have seen",
+      "hints": [
+        "-a is not greater than the absolute value of a either. Use the card of the previous level to turn the right side into the absolute value of -a.",
+        "Use abs_neg backwards to turn abs a into abs (-a), so the goal is -a ≤ abs (-a). Put le_abs_self on apply to close it.",
+        "rw [← abs_neg], apply le_abs_self"
+      ]
+    },
+    "abs.9": {
+      "name": "What a small absolute value means",
+      "teaches": "If a ≤ b and -a ≤ b then abs a ≤ b. Turn an inequality about an absolute value into two without abs",
+      "hints": [
+        "To show abs a ≤ b it is enough to show a ≤ b and -a ≤ b, because the absolute value is one of a and -a. With this card you can work with the absolute value taken off.",
+        "Put le_or_lt on have with 0 and a and split with cases. In the case 0 ≤ a, rewrite with abs_of_nonneg h and h1 is the goal itself. In the case a < 0, rewrite with abs_of_neg h and h2 is the goal itself.",
+        "have h3 := le_or_lt 0 a, cases h3, have h4 := abs_of_nonneg h3, rw [h4], exact h1, have h4 := abs_of_neg h3, rw [h4], exact h2"
+      ]
+    },
+    "abs.10": {
+      "name": "Practice: With less-than too",
+      "teaches": "Walk the same path once more with <",
+      "hints": [
+        "With less-than in place of less-or-equal the path is the same.",
+        "Put le_or_lt on have with 0 and a and split with cases. In each case rewrite abs a with the matching definition card, and h1 and h2 are the goals themselves.",
+        "have h3 := le_or_lt 0 a, cases h3, have h4 := abs_of_nonneg h3, rw [h4], exact h1, have h4 := abs_of_neg h3, rw [h4], exact h2"
+      ]
+    },
+    "abs.11": {
+      "name": "A number that is 0 or more comes outside",
+      "teaches": "If a is 0 or more then abs (a * b) = a * abs b. Split on the sign of b",
+      "hints": [
+        "This is the first step toward the absolute value of a product. If a is 0 or more, a can be taken outside the absolute value. Split on whether b is 0 or more or negative. When it is negative, a * b is 0 or less.",
+        "Put le_or_lt on have with 0 and b and split with cases. In the case 0 ≤ b, make 0 ≤ a * b with mul_nonneg to take abs off the left side, and take it off the right side with abs_of_nonneg h2. In the case b < 0, turn the right side into a * -b with abs_of_neg h2, make it -(a * b) with mul_neg, and apply abs_of_nonpos to the goal. The remaining a * b ≤ 0 comes from putting h and b ≤ 0 into mul_le_mul_left and reducing with mul_zero.",
+        "have h2 := le_or_lt 0 b, cases h2, have h3 := mul_nonneg h h2, have h4 := abs_of_nonneg h3, rw [h4], have h5 := abs_of_nonneg h2, rw [h5], rfl, have h3 := abs_of_neg h2, rw [h3], rw [mul_neg], apply abs_of_nonpos, have h4 := le_of_lt h2, have h5 := mul_le_mul_left h h4, rw [mul_zero] at h5, exact h5"
+      ]
+    },
+    "abs.12": {
+      "name": "The absolute value of a product",
+      "teaches": "abs (a * b) = abs a * abs b. If a is negative, pass the sign to b and use the previous card",
+      "hints": [
+        "The absolute value of a product is the product of the absolute values. If a is 0 or more it is the previous level. If a is negative, rewrite a * b as (-a) * (-b). -a is positive, and the absolute value of -b equals that of b.",
+        "Put le_or_lt on have with 0 and a and split with cases. In the case 0 ≤ a, rewrite with abs_of_nonneg h and apply abs_mul_of_nonneg. In the case a < 0, rewrite with abs_of_neg h, then use neg_mul_neg backwards (tap a * b) to turn the left side into abs (-a * -b), and abs_neg backwards (tap abs b) to turn the right side into -a * abs (-b). Apply abs_mul_of_nonneg and 0 ≤ -a remains.",
+        "have h := le_or_lt 0 a, cases h, have h2 := abs_of_nonneg h, rw [h2], apply abs_mul_of_nonneg, exact h, have h2 := abs_of_neg h, rw [h2], rw [← neg_mul_neg a b], rw [← abs_neg b], apply abs_mul_of_nonneg, apply le_of_lt, apply neg_pos_of_neg, exact h"
+      ]
+    },
+    "abs.13": {
+      "name": "Boss: The triangle inequality",
+      "teaches": "abs (a + b) ≤ abs a + abs b. Apply the card that takes abs off and it becomes two additions of inequalities",
+      "hints": [
+        "This is the triangle inequality. The absolute value of a sum is not greater than the sum of the absolute values. Almost every proof about limits leans on it. No case split is needed. Apply abs_le_of to the goal and two inequalities without absolute values around the sum remain.",
+        "Put abs_le_of on apply and the goal splits into a + b ≤ abs a + abs b and -(a + b) ≤ abs a + abs b. For the first, apply add_le_add and then le_abs_self twice. For the second, expand into -a + -b with neg_add_distrib, apply add_le_add and then neg_le_abs twice.",
+        "apply abs_le_of, apply add_le_add, apply le_abs_self, apply le_abs_self, rw [neg_add_distrib], apply add_le_add, apply neg_le_abs, apply neg_le_abs"
+      ]
+    },
+    "abs.c1": {
+      "name": "Challenge: The absolute value of an absolute value",
+      "teaches": "abs (abs a) = abs a",
+      "hints": [
+        "Taking the absolute value twice changes nothing, because what is inside is already 0 or more.",
+        "Put abs_of_nonneg on apply and the goal becomes 0 ≤ abs a. Apply abs_nonneg to close it.",
+        "apply abs_of_nonneg, apply abs_nonneg"
+      ]
+    },
+    "abs.c2": {
+      "name": "Challenge: Distance does not care about order",
+      "teaches": "abs (a - b) = abs (b - a). The distance between two numbers",
+      "hints": [
+        "abs (a - b) is the distance between a and b. It is the same measured from either side. a - b and b - a are negatives of each other.",
+        "Use the card neg_sub from the addition and subtraction world backwards, and the a - b on the left becomes -(b - a). Remove the sign with abs_neg.",
+        "rw [← neg_sub], rw [abs_neg], rfl"
+      ]
+    },
+    "abs.c3": {
+      "name": "Challenge: If the absolute value is 0",
+      "teaches": "If abs a = 0 then a = 0. Make a ≤ 0 and 0 ≤ a separately and join them",
+      "hints": [
+        "If the distance from 0 is 0, the number is 0. It works without a case split. From the two cards saying that a and -a are at most the absolute value, make a ≤ 0 and 0 ≤ a, and join them with the card that says less-or-equal both ways means equal.",
+        "Take out le_abs_self a and neg_le_abs a, and turn abs a into 0 in both with h, giving a ≤ 0 and -a ≤ 0. Put the second with a into add_le_add_right and reduce with neg_add and zero_add to get 0 ≤ a. Put both into le_antisymm to get a = 0.",
+        "have h2 := le_abs_self a, have h3 := neg_le_abs a, rw [h] at h2, rw [h] at h3, have h4 := add_le_add_right h3 a, rw [neg_add] at h4, rw [zero_add] at h4, have h5 := le_antisymm h2 h4, exact h5"
+      ]
     }
   },
   "cards": {
@@ -8055,6 +8598,201 @@
     },
     "Rng.compl_unique": {
       "about": "There is only one complement. An event that cannot happen together with A and that gives Ω when joined with A is Aᶜ. Put it on have with the two hypotheses and B = Aᶜ comes out."
+    },
+    "Rng.lt_trans": {
+      "about": "Rule of order: if a < b and b < c then a < c. It takes two hypotheses, so use it with have. We accept it without proof."
+    },
+    "Rng.lt_irrefl": {
+      "about": "Rule of order: no number is less than itself. Apply it to a hypothesis of the form a < a and it becomes False. We accept it without proof."
+    },
+    "Rng.le_def": {
+      "about": "Definition: a ≤ b is short for a < b ∨ a = b. Use rw to open the abbreviation, and turn on ← to fold it back."
+    },
+    "Rng.lt_trichotomy": {
+      "about": "Rule of order: two numbers are less, equal, or greater. Put it on have with two numbers to get that hypothesis, and split it with cases. We accept it without proof."
+    },
+    "Rng.add_lt_add_right": {
+      "about": "Rule of order: adding the same number at the back of both sides keeps less-than. Put it on have with a hypothesis and the number to add. We accept it without proof."
+    },
+    "Rng.mul_pos": {
+      "about": "Rule of order: the product of positive numbers is positive. It takes two hypotheses, so use it with have. We accept it without proof."
+    },
+    "Rng.half_def": {
+      "about": "Definition: half is the reciprocal of 1 + 1. Use rw to open half."
+    },
+    "Rng.abs_of_nonneg": {
+      "about": "Definition of the absolute value, part 1: the absolute value of a number that is 0 or more is the number itself. Feed it the hypothesis 0 ≤ a and you get abs a = a."
+    },
+    "Rng.abs_of_neg": {
+      "about": "Definition of the absolute value, part 2: the absolute value of a negative number is the number without its sign. Feed it the hypothesis a < 0 and you get abs a = -a."
+    },
+    "Rng.lt_asymm": {
+      "about": "It cannot be that a < b and b < a. Feed it both hypotheses and you get False."
+    },
+    "Rng.ne_of_gt": {
+      "about": "A smaller and a larger number are different. Feed it the hypothesis a < b and you get b ≠ a. Use it to get that a positive number is not 0."
+    },
+    "Rng.le_of_lt": {
+      "about": "Less implies less or equal. It turns the hypothesis a < b into a ≤ b, or the goal a ≤ b into a < b."
+    },
+    "Rng.le_refl": {
+      "about": "Every number is less than or equal to itself. If the goal is a ≤ a, this card finishes it."
+    },
+    "Rng.lt_of_le_of_lt": {
+      "about": "Chaining a ≤ b and b < c gives a < c. It takes two hypotheses, so use it with have."
+    },
+    "Rng.lt_of_lt_of_le": {
+      "about": "Chaining a < b and b ≤ c gives a < c. It takes two hypotheses, so use it with have."
+    },
+    "Rng.le_trans": {
+      "about": "Chaining a ≤ b and b ≤ c gives a ≤ c. It takes two hypotheses, so use it with have."
+    },
+    "Rng.le_or_lt": {
+      "about": "For two numbers a and b, either a ≤ b or b < a. Put it on have with two numbers and split it with cases."
+    },
+    "Rng.le_antisymm": {
+      "about": "If a ≤ b and b ≤ a then a = b. Use it to show that two numbers are equal by two inequalities."
+    },
+    "Rng.add_lt_add_left": {
+      "about": "Adding the same number in front of both sides keeps less-than. Put it on have with a hypothesis and the number to add."
+    },
+    "Rng.add_lt_add": {
+      "about": "Adds two less-thans side by side. If a < b and c < d then a + c < b + d."
+    },
+    "Rng.neg_pos_of_neg": {
+      "about": "The negative of a negative number is positive. Feed it the hypothesis a < 0 and you get 0 < -a."
+    },
+    "Rng.neg_neg_of_pos": {
+      "about": "The negative of a positive number is negative. Feed it the hypothesis 0 < a and you get -a < 0."
+    },
+    "Rng.sub_pos": {
+      "about": "If a < b then b - a is positive. It turns an inequality into a comparison with 0."
+    },
+    "Rng.lt_of_sub_pos": {
+      "about": "If b - a is positive then a < b. It is sub_pos walked backwards."
+    },
+    "Rng.neg_lt_neg": {
+      "about": "Negating both sides flips the inequality. Feed it the hypothesis a < b and you get -b < -a."
+    },
+    "Rng.add_le_add_right": {
+      "about": "Adds the same number at the back of both sides of ≤. Put it on have with a hypothesis and the number to add."
+    },
+    "Rng.add_le_add": {
+      "about": "Adds two ≤ side by side. If a ≤ b and c ≤ d then a + c ≤ b + d."
+    },
+    "Rng.not_lt_of_le": {
+      "about": "a ≤ b and b < a cannot both hold. Feed it both hypotheses and you get False."
+    },
+    "Rng.lt_or_gt_of_ne": {
+      "about": "If two numbers differ, one of them is less. Feed it the hypothesis a ≠ b and you get a < b ∨ b < a."
+    },
+    "Rng.lt_of_double_lt": {
+      "about": "If the double is less, so is the number. Feed it the hypothesis a + a < b + b and you get a < b."
+    },
+    "Rng.mul_lt_mul_left": {
+      "about": "Multiplying by a positive number in front of both sides keeps less-than. Feed it 0 < c and a < b and you get c * a < c * b."
+    },
+    "Rng.mul_lt_mul_right": {
+      "about": "Multiplying by a positive number at the back of both sides keeps less-than. Feed it 0 < c and a < b and you get a * c < b * c."
+    },
+    "Rng.zero_lt_one": {
+      "about": "0 is less than 1. Put it on have to take it out as a hypothesis."
+    },
+    "Rng.zero_lt_two": {
+      "about": "1 + 1 is positive. Put it on have to take it out, or hand it straight to the goal."
+    },
+    "Rng.lt_add_one": {
+      "about": "Every number grows when 1 is added. Put it on have with a number to get a < a + 1."
+    },
+    "Rng.mul_lt_mul_of_neg": {
+      "about": "Multiplying both sides by a negative number flips the inequality. Feed it c < 0 and a < b and you get c * b < c * a."
+    },
+    "Rng.mul_self_nonneg": {
+      "about": "The square of any number is 0 or more. Put it on have with a number to get 0 ≤ a * a."
+    },
+    "Rng.mul_le_mul_left": {
+      "about": "Multiplies both sides of ≤ in front by a number that is 0 or more. Feed it 0 ≤ c and a ≤ b and you get c * a ≤ c * b."
+    },
+    "Rng.mul_nonneg": {
+      "about": "The product of numbers that are 0 or more is 0 or more. It takes two hypotheses, so use it with have."
+    },
+    "Rng.mul_le_mul": {
+      "about": "Multiplies two ≤ between numbers that are 0 or more. Put the four hypotheses (a ≤ b, c ≤ d, 0 ≤ a, 0 ≤ d) on have in order and you get a * c ≤ b * d."
+    },
+    "Rng.mul_inv_of_pos": {
+      "about": "A positive number times its reciprocal is 1. Feed it the hypothesis 0 < a and you get a * a⁻¹ = 1."
+    },
+    "Rng.inv_pos": {
+      "about": "The reciprocal of a positive number is positive. Feed it the hypothesis 0 < a and you get 0 < a⁻¹."
+    },
+    "Rng.half_pos": {
+      "about": "half is positive. Put it on have to take it out, or hand it straight to the goal."
+    },
+    "Rng.two_halves": {
+      "about": "Half plus half is 1."
+    },
+    "Rng.half_add_half": {
+      "about": "Half of a number plus half of it is the number. Use it to split one positive number into two equal parts."
+    },
+    "Rng.mul_half_pos": {
+      "about": "Half of a positive number is positive. Feed it the hypothesis 0 < a and you get 0 < a * half."
+    },
+    "Rng.exists_lt_both": {
+      "about": "For two positive numbers there is a positive number e that is not above either. Anything less than e is less than a and less than b. Use it to meet two conditions at once."
+    },
+    "Rng.mul_lt_mul": {
+      "about": "Multiplies two less-thans between positive numbers. Put the four hypotheses (a < b, c < d, 0 < a, 0 < c) on have in order and you get a * c < b * d."
+    },
+    "Rng.exists_between": {
+      "about": "Between two numbers there is always another. Feed it the hypothesis a < b and you get the hypothesis that such a number exists."
+    },
+    "Rng.inv_lt_inv": {
+      "about": "Among positive numbers the larger one has the smaller reciprocal. Feed it 0 < a and a < b and you get b⁻¹ < a⁻¹."
+    },
+    "Rng.abs_one": {
+      "about": "The absolute value of 1 is 1."
+    },
+    "Rng.abs_zero": {
+      "about": "The absolute value of 0 is 0."
+    },
+    "Rng.abs_nonneg": {
+      "about": "An absolute value is always 0 or more. Put it on have with a number to get 0 ≤ abs a."
+    },
+    "Rng.abs_of_nonpos": {
+      "about": "The absolute value of a number that is 0 or less is the number without its sign. Feed it the hypothesis a ≤ 0 and you get abs a = -a."
+    },
+    "Rng.le_abs_self": {
+      "about": "No number is greater than its absolute value. Put it on have with a number to get a ≤ abs a."
+    },
+    "Rng.abs_neg": {
+      "about": "The absolute value of a negative equals the absolute value of the number."
+    },
+    "Rng.neg_le_abs": {
+      "about": "The negative is not greater than the absolute value either. Put it on have with a number to get -a ≤ abs a."
+    },
+    "Rng.abs_le_of": {
+      "about": "If a ≤ b and -a ≤ b then abs a ≤ b. It turns an inequality about an absolute value into two without it."
+    },
+    "Rng.abs_lt_of": {
+      "about": "If a < b and -a < b then abs a < b. It turns an inequality about an absolute value into two without it."
+    },
+    "Rng.abs_mul_of_nonneg": {
+      "about": "A number that is 0 or more can be taken outside the absolute value. Feed it the hypothesis 0 ≤ a and you get abs (a * b) = a * abs b."
+    },
+    "Rng.abs_mul": {
+      "about": "The absolute value of a product is the product of the absolute values."
+    },
+    "Rng.abs_add": {
+      "about": "The triangle inequality: the absolute value of a sum is not greater than the sum of the absolute values. Put it on have with two numbers."
+    },
+    "Rng.abs_abs": {
+      "about": "Taking the absolute value twice changes nothing."
+    },
+    "Rng.abs_sub_comm": {
+      "about": "The distance between two numbers is the same measured from either side."
+    },
+    "Rng.eq_zero_of_abs_eq_zero": {
+      "about": "A number whose absolute value is 0 is 0. Feed it the hypothesis abs a = 0 and you get a = 0."
     }
   }
 }

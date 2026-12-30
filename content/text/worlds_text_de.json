@@ -20,6 +20,9 @@
     },
     "prob": {
       "name": "Wahrscheinlichkeit"
+    },
+    "real": {
+      "name": "Reelle Zahlen"
     }
   },
   "worlds": {
@@ -136,6 +139,15 @@
     },
     "event": {
       "name": "Ereignisse"
+    },
+    "less": {
+      "name": "Vergleichen"
+    },
+    "posit": {
+      "name": "Positive Zahlen"
+    },
+    "abs": {
+      "name": "Betrag"
     }
   },
   "stages": {
@@ -6969,6 +6981,537 @@
         "Löse die Annahme mit vsub_def auf und drehe sie mit vadd_comm um, also h: -v + u = 0. Benutze vneg_vadd rückwärts (setze v ein), um aus 0 den Ausdruck -v + v zu machen, also h: -v + u = -v + v, und vadd_left_cancel radiert das -v vorn weg.",
         "rw [vsub_def] at h, rw [vadd_comm] at h, rw [← vneg_vadd v] at h, apply vadd_left_cancel at h, exact h"
       ]
+    },
+    "less.1": {
+      "name": "Kleiner als",
+      "teaches": "Das neue Zeichen < (kleiner als) und die Regelkarte lt_trans: Aus a < b und b < c folgt a < c. Mit have zwei Annahmen verketten",
+      "hints": [
+        "Willkommen in einem neuen Baum. Seine Zahlen sind die Zahlen des Algebra-Baums, und jetzt lassen sie sich vergleichen. a < b heißt: a ist kleiner als b. Solche Zahlen heißen reelle Zahlen. Die erste Regelkarte lt_trans verkettet Kleiner-Beziehungen: Aus a < b und b < c folgt a < c.",
+        "Lege lt_trans mit h1 und h2 auf have, dann bekommst du a < c. Verkette das noch einmal mit h3, und du hast a < d.",
+        "have h4 := lt_trans h1 h2, have h5 := lt_trans h4 h3, exact h5"
+      ]
+    },
+    "less.2": {
+      "name": "Nicht in beide Richtungen",
+      "teaches": "Die Regelkarte lt_irrefl: Keine Zahl ist kleiner als sie selbst. a < a ist ein Widerspruch",
+      "hints": [
+        "Eine weitere Regelkarte ist da. lt_irrefl sagt, dass keine Zahl a < a erfüllt. Wende sie auf eine Annahme der Form a < a an, und sie wird zu False. a kann nicht kleiner als b sein, während b kleiner als a ist. Schau, was herauskommt, wenn du beides verkettest.",
+        "Lege lt_trans mit h1 und h2 auf have, dann bekommst du a < a. Lege lt_irrefl auf apply und wende es auf diese Annahme an, dann wird sie zu False. Reiche sie ein.",
+        "have h3 := lt_trans h1 h2, apply lt_irrefl at h3, exact h3"
+      ]
+    },
+    "less.3": {
+      "name": "Kleiner heißt verschieden",
+      "teaches": "Aus a < b folgt, dass die Zahlen verschieden sind. Ein ≠ im Ziel wird mit intro hereingenommen",
+      "hints": [
+        "Ist a kleiner als b, können sie nicht dieselbe Zahl sein. Wie in der Körper-Welt ist ein ≠ im Ziel ein Pfeil. Nimm an, sie seien gleich, und suche einen Widerspruch.",
+        "Nimm h2: b = a mit intro herein und schreibe das b in h mit h2 um, dann wird h zu a < a. Wende lt_irrefl auf h an, und du hast False.",
+        "intro, rw [h2] at h, apply lt_irrefl at h, exact h"
+      ]
+    },
+    "less.4": {
+      "name": "Kleiner oder gleich",
+      "teaches": "Das neue Zeichen ≤ und die Definitionskarte le_def: a ≤ b ist kurz für a < b oder a = b",
+      "hints": [
+        "a ≤ b heißt: a ist kleiner oder gleich b. Das ist nichts Neues, nur eine Abkürzung für a < b ∨ a = b. Die Definitionskarte le_def öffnet die Abkürzung. Danach wählst du, welche Seite du zeigst.",
+        "Öffne das Ziel mit le_def zu a < b ∨ a = b. Du hast a < b, also wähle left und reiche h ein.",
+        "rw [le_def], left, exact h"
+      ]
+    },
+    "less.5": {
+      "name": "Übung: Gleich geht auch",
+      "teaches": "Jede Zahl ist kleiner oder gleich sich selbst. Diesmal die Seite „gleich“ wählen",
+      "hints": [
+        "a ≤ a. Kleiner ist sie nicht, aber gleich. Öffne die Abkürzung und wähle die passende Seite.",
+        "Mit le_def geöffnet steht da a < a ∨ a = a. Wähle right, dann bleibt a = a.",
+        "rw [le_def], right, rfl"
+      ]
+    },
+    "less.6": {
+      "name": "≤ und < verketten",
+      "teaches": "Ein ≤ in einer Annahme öffnen und in zwei Fälle teilen. Im Gleich-Fall mit der Gleichung umschreiben",
+      "hints": [
+        "Aus a ≤ b und b < c folgt a < c. Öffnest du das ≤ in h1, entsteht ein Oder. Zeige den Kleiner-Fall und den Gleich-Fall getrennt.",
+        "Wende le_def auf h1 an und teile mit cases. Im Fall a < b verkettest du mit h2 durch lt_trans. Im Fall a = b schreibst du das a im Ziel mit h1 zu b um, dann ist h2 schon das Ziel.",
+        "rw [le_def] at h1, cases h1, have h3 := lt_trans h1 h2, exact h3, rw [h1], exact h2"
+      ]
+    },
+    "less.7": {
+      "name": "Übung: Andersherum verketten",
+      "teaches": "Auch ein Kleiner gefolgt von einem Kleiner-gleich lässt sich verketten. Die Gleichung rückwärts benutzen",
+      "hints": [
+        "Diesmal kommt a < b zuerst und b ≤ c danach. Der Weg ist derselbe wie im vorigen Level. Achte nur darauf, in welcher Richtung du die Gleichung im Gleich-Fall brauchst.",
+        "Wende le_def auf h2 an und teile mit cases. Im Fall b < c verkettest du mit lt_trans. Im Fall b = c benutzt du h2 rückwärts, um das c im Ziel zu b zu machen, dann ist h1 schon das Ziel.",
+        "rw [le_def] at h2, cases h2, have h3 := lt_trans h1 h2, exact h3, rw [← h2], exact h1"
+      ]
+    },
+    "less.8": {
+      "name": "≤ verketten",
+      "teaches": "Auch ≤ lässt sich verketten. Mit der vorigen Karte ein Kleiner herstellen und mit le_of_lt weitergeben",
+      "hints": [
+        "Aus a ≤ b und b ≤ c folgt a ≤ c. Nur eine Annahme muss geöffnet werden. Den Rest erledigen die Karten, die du schon hast.",
+        "Wende le_def auf h2 an und teile mit cases. Im Fall b < c legst du lt_of_le_of_lt mit h1 und h2 auf have und bekommst a < c. Lege le_of_lt auf apply, dann wird das Ziel zu a < c, und reiche es ein. Im Fall b = c benutzt du h2 rückwärts und machst das Ziel zu a ≤ b.",
+        "rw [le_def] at h2, cases h2, have h3 := lt_of_le_of_lt h1 h2, apply le_of_lt, exact h3, rw [← h2], exact h1"
+      ]
+    },
+    "less.9": {
+      "name": "Eines von dreien",
+      "teaches": "Die Regelkarte lt_trichotomy: Zwei Zahlen sind kleiner, gleich oder größer. Die drei Fälle nacheinander teilen",
+      "hints": [
+        "Die Regelkarte lt_trichotomy sagt, dass sich je zwei Zahlen vergleichen lassen: a < b oder a = b oder b < a. Mach daraus zwei Fälle: a ≤ b oder b < a.",
+        "Lege lt_trichotomy mit a und b auf have und teile mit cases. Im ersten Fall wählst du left und gibst mit le_of_lt weiter. Teile den Rest noch einmal: Im Gleich-Fall wählst du left, schreibst mit h um und schließt mit le_refl; im letzten Fall wählst du right.",
+        "have h := lt_trichotomy a b, cases h, left, apply le_of_lt, exact h, cases h, left, rw [h], apply le_refl, right, exact h"
+      ]
+    },
+    "less.10": {
+      "name": "Kleiner-gleich in beide Richtungen",
+      "teaches": "Aus a ≤ b und b ≤ a folgt a = b. Den Kleiner-Fall durch Widerspruch schließen",
+      "hints": [
+        "Gilt a ≤ b und b ≤ a, sind die Zahlen gleich. So zeigt man oft, dass zwei Zahlen übereinstimmen. Öffne h1 und zeige, warum der Fall a < b nicht eintreten kann.",
+        "Wende le_def auf h1 an und teile mit cases. Im Fall a < b legst du lt_of_lt_of_le mit h1 und h2 auf have und bekommst a < a. Wende lt_irrefl an, dann wird es False, und schließe mit contradiction. Im Fall a = b ist h1 schon das Ziel.",
+        "rw [le_def] at h1, cases h1, have h3 := lt_of_lt_of_le h1 h2, apply lt_irrefl at h3, contradiction, exact h1"
+      ]
+    },
+    "less.11": {
+      "name": "Auf beiden Seiten addieren",
+      "teaches": "Die Regelkarte add_lt_add_right: Addiert man auf beiden Seiten dieselbe Zahl, bleibt das Kleiner bestehen. Für die Form mit der Zahl vorn die Reihenfolge tauschen",
+      "hints": [
+        "Die Regelkarte add_lt_add_right sagt: Aus a < b folgt a + c < b + c. Sie addiert dieselbe Zahl hinten auf beiden Seiten. Die Form mit der Zahl vorn stimmt auch, denn die Reihenfolge beim Addieren lässt sich tauschen.",
+        "Lege add_comm auf rw und tippe im Ziel auf c + a, um es zu a + c zu machen, dann auf c + b. Lege add_lt_add_right auf apply, dann wird das Ziel zu a < b.",
+        "rw [add_comm c a], rw [add_comm c b], apply add_lt_add_right, exact h"
+      ]
+    },
+    "less.12": {
+      "name": "Ungleichungen addieren",
+      "teaches": "Zwei Kleiner-Beziehungen seitenweise addieren. Erst eine Seite, dann die andere, dann verketten",
+      "hints": [
+        "Aus a < b und c < d folgt a + c < b + d. Geh nicht in einem Schritt, sondern setze b + c in die Mitte. a + c < b + c und b + c < b + d.",
+        "Lege add_lt_add_right mit h1 und c auf have, dann bekommst du a + c < b + c. Lege add_lt_add_left mit h2 und b auf have, dann bekommst du b + c < b + d. Verkette beide mit lt_trans.",
+        "have h3 := add_lt_add_right h1 c, have h4 := add_lt_add_left h2 b, have h5 := lt_trans h3 h4, exact h5"
+      ]
+    },
+    "less.13": {
+      "name": "Das Negative einer negativen Zahl ist positiv",
+      "teaches": "Aus a < 0 folgt 0 < -a. Auf beiden Seiten -a addieren und vereinfachen",
+      "hints": [
+        "Eine Zahl kleiner als 0 heißt negativ, eine Zahl größer als 0 positiv. Das Negative einer negativen Zahl ist positiv. Überlege, was du auf beiden Seiten von a < 0 addieren musst, damit links 0 steht.",
+        "Lege add_lt_add_right mit h und -a auf have, dann bekommst du a + -a < 0 + -a. Vereinfache links mit add_neg zu 0 und rechts mit zero_add zu -a.",
+        "have h2 := add_lt_add_right h (-a), rw [add_neg] at h2, rw [zero_add] at h2, exact h2"
+      ]
+    },
+    "less.14": {
+      "name": "Übung: Das Negative einer positiven Zahl ist negativ",
+      "teaches": "Aus 0 < a folgt -a < 0. Derselbe Weg wie im vorigen Level",
+      "hints": [
+        "Diesmal die andere Richtung. Das Negative einer positiven Zahl ist negativ. Addiere dieselbe Zahl wie im vorigen Level.",
+        "Lege add_lt_add_right mit h und -a auf have, dann bekommst du 0 + -a < a + -a. Vereinfache mit zero_add und add_neg.",
+        "have h2 := add_lt_add_right h (-a), rw [zero_add] at h2, rw [add_neg] at h2, exact h2"
+      ]
+    },
+    "less.15": {
+      "name": "Eine positive Differenz",
+      "teaches": "Aus a < b folgt, dass b - a positiv ist. Eine Ungleichung in einen Vergleich mit 0 verwandeln",
+      "hints": [
+        "a < b zu sagen und zu sagen, dass b - a positiv ist, ist dasselbe. Ist eine Ungleichung ein Vergleich mit 0, lässt sich die Regel für die Multiplikation anwenden. Addiere -a auf beiden Seiten.",
+        "Lege add_lt_add_right mit h und -a auf have, dann bekommst du a + -a < b + -a. Vereinfache links mit add_neg zu 0 und benutze sub_def rückwärts, um b + -a zu b - a zusammenzufassen.",
+        "have h2 := add_lt_add_right h (-a), rw [add_neg] at h2, rw [← sub_def] at h2, exact h2"
+      ]
+    },
+    "less.16": {
+      "name": "Übung: Wenn die Differenz positiv ist",
+      "teaches": "Der Rückweg: Ist b - a positiv, dann gilt a < b",
+      "hints": [
+        "Geh das vorige Level rückwärts. Ist b - a positiv, dann gilt a < b. Diesmal addierst du a auf beiden Seiten.",
+        "Lege add_lt_add_right mit h und a auf have, dann bekommst du 0 + a < b - a + a. Vereinfache links mit zero_add und rechts mit der Karte sub_add_cancel aus der Welt „Plus und Minus“ zu b.",
+        "have h2 := add_lt_add_right h a, rw [zero_add] at h2, rw [sub_add_cancel] at h2, exact h2"
+      ]
+    },
+    "less.17": {
+      "name": "Negieren dreht das Zeichen um",
+      "teaches": "Aus a < b folgt -b < -a. Auf beiden Seiten -a + -b addieren",
+      "hints": [
+        "Negiert man beide Seiten, dreht sich die Ungleichung um. 1 < 2, aber -2 < -1. Addiere -a und -b auf einmal auf beiden Seiten: Links verschwindet a, rechts verschwindet b.",
+        "Lege add_lt_add_right mit h und -a + -b auf have. Benutze add_assoc rückwärts, um a + -a zu klammern, und vereinfache mit add_neg und zero_add, dann steht links -b. Rechts machst du mit add_comm (mit -a) daraus -b + -a und vereinfachst genauso.",
+        "have h2 := add_lt_add_right h (-a + -b), rw [← add_assoc] at h2, rw [add_neg] at h2, rw [zero_add] at h2, rw [add_comm (-a) (-b)] at h2, rw [← add_assoc] at h2, rw [add_neg] at h2, rw [zero_add] at h2, exact h2"
+      ]
+    },
+    "less.18": {
+      "name": "Auf beiden Seiten von ≤ addieren",
+      "teaches": "Auch bei ≤ darf man auf beiden Seiten dieselbe Zahl addieren. In Kleiner-Fall und Gleich-Fall teilen",
+      "hints": [
+        "Aus a ≤ b folgt a + c ≤ b + c. Die Regelkarte spricht nur über Kleiner, also öffne die Annahme und teile in kleiner und gleich.",
+        "Wende le_def auf h an und teile mit cases. Im Kleiner-Fall machst du das Ziel mit le_of_lt zu a + c < b + c und wendest add_lt_add_right an. Im Gleich-Fall schreibst du mit h um, dann ist es le_refl.",
+        "rw [le_def] at h, cases h, apply le_of_lt, apply add_lt_add_right, exact h, rw [h], apply le_refl"
+      ]
+    },
+    "less.19": {
+      "name": "Boss: ≤ zu ≤ addieren",
+      "teaches": "Zwei ≤ seitenweise addieren. Eine Zahl in die Mitte setzen und mit le_trans verketten",
+      "hints": [
+        "Aus a ≤ b und c ≤ d folgt a + c ≤ b + d. Wie beim Addieren der Kleiner-Beziehungen in Level 12 setzt du b + c in die Mitte. Diesmal gibt es keine Karte, die vorn addiert, also tausche die Reihenfolge passend.",
+        "Lege add_le_add_right auf have: mit h1 und c bekommst du a + c ≤ b + c, mit h2 und b bekommst du c + b ≤ d + b. Mach die zweite mit add_comm (mit c und b, dann d und b) zu b + c ≤ b + d. Verkette beide mit le_trans.",
+        "have h3 := add_le_add_right h1 c, have h4 := add_le_add_right h2 b, rw [add_comm c b] at h4, rw [add_comm d b] at h4, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "less.c1": {
+      "name": "Herausforderung: Kleiner-gleich kann nicht größer sein",
+      "teaches": "a ≤ b und b < a können nicht beide gelten",
+      "hints": [
+        "Es kann nicht a ≤ b und zugleich b < a gelten. Was kommt heraus, wenn du beides verkettest?",
+        "Lege lt_of_le_of_lt mit h1 und h2 auf have, dann bekommst du a < a. Wende lt_irrefl an, und es ist False.",
+        "have h3 := lt_of_le_of_lt h1 h2, apply lt_irrefl at h3, exact h3"
+      ]
+    },
+    "less.c2": {
+      "name": "Herausforderung: Verschieden heißt kleiner oder größer",
+      "teaches": "Sind zwei Zahlen verschieden, ist eine von ihnen kleiner. Den mittleren der drei Fälle mit der Annahme streichen",
+      "hints": [
+        "Sind zwei Zahlen verschieden, ist eine von ihnen die kleinere. Von den drei Fällen muss nur der Gleich-Fall weg. Die Annahme h ist ein Pfeil: Gib ihr a = b, und sie liefert False.",
+        "Lege lt_trichotomy mit a und b auf have und teile mit cases. Im ersten Fall wählst du left. Teile den Rest noch einmal: Im Gleich-Fall legst du h auf apply und wendest es auf h2 an, dann entsteht False, und du schließt mit contradiction. Im letzten Fall wählst du right.",
+        "have h2 := lt_trichotomy a b, cases h2, left, exact h2, cases h2, apply h at h2, contradiction, right, exact h2"
+      ]
+    },
+    "less.c3": {
+      "name": "Herausforderung: Das Doppelte vergleichen",
+      "teaches": "Aus a + a < b + b folgt a < b. Ohne Division in drei Fälle teilen und zwei durch Widerspruch schließen",
+      "hints": [
+        "Ist das Doppelte kleiner, dann auch die Zahl selbst. Durch 2 teilen würde reichen, aber Division gibt es noch nicht. Vergleiche a und b in drei Fällen und zeige, dass die zwei Fälle außer a < b nicht zur Annahme passen.",
+        "Lege lt_trichotomy mit a und b auf have und teile mit cases. Der erste Fall ist schon das Ziel. Im Gleich-Fall schreibst du h mit h2 um und bekommst b + b < b + b, ein Widerspruch nach lt_irrefl. Im Fall b < a legst du add_lt_add zweimal mit h2 auf have und bekommst b + b < a + a; zusammen mit h in lt_asymm ergibt das False.",
+        "have h2 := lt_trichotomy a b, cases h2, exact h2, cases h2, rw [h2] at h, apply lt_irrefl at h, contradiction, have h3 := add_lt_add h2 h2, have h4 := lt_asymm h h3, contradiction"
+      ]
+    },
+    "posit.1": {
+      "name": "Ein Produkt positiver Zahlen",
+      "teaches": "Die Regelkarte mul_pos: Das Produkt positiver Zahlen ist positiv",
+      "hints": [
+        "Nur eine Regel verbindet Multiplikation und Ordnung. mul_pos sagt, dass das Produkt zweier positiver Zahlen positiv ist. Alles andere folgt daraus. Multipliziere zuerst drei positive Zahlen.",
+        "Lege mul_pos mit ha und hb auf have, dann bekommst du 0 < a * b. Lege es noch einmal mit dem Ergebnis und hc auf have, dann hast du 0 < a * b * c.",
+        "have h := mul_pos ha hb, have h2 := mul_pos h hc, exact h2"
+      ]
+    },
+    "posit.2": {
+      "name": "Mit einer positiven Zahl multiplizieren",
+      "teaches": "Multipliziert man beide Seiten mit einer positiven Zahl, bleibt das Kleiner bestehen. In eine positive Differenz verwandeln und mul_pos benutzen",
+      "hints": [
+        "Multipliziert man beide Seiten von a < b mit einer positiven Zahl c, ergibt sich c * a < c * b. mul_pos spricht nur über Vergleiche mit 0, also mach aus a < b zuerst die Aussage, dass b - a positiv ist.",
+        "Lege sub_pos mit h auf have, dann bekommst du 0 < b - a. Lege es zusammen mit hc in mul_pos, dann bekommst du 0 < c * (b - a). Multipliziere mit mul_sub aus, lege dann lt_of_sub_pos auf apply und wende es auf diese Annahme an, dann wird sie zu c * a < c * b.",
+        "have h2 := sub_pos h, have h3 := mul_pos hc h2, rw [mul_sub] at h3, apply lt_of_sub_pos at h3, exact h3"
+      ]
+    },
+    "posit.3": {
+      "name": "Übung: Hinten multiplizieren",
+      "teaches": "Für die Form mit dem Faktor hinten die Reihenfolge tauschen, damit die vorige Karte passt",
+      "hints": [
+        "Multipliziert man hinten mit einer positiven Zahl, ist es dasselbe. Die Reihenfolge beim Multiplizieren lässt sich tauschen.",
+        "Benutze mul_comm mit a und c, dann mit b und c, um das Ziel zu c * a < c * b zu machen. Lege mul_lt_mul_left auf apply, dann teilt sich das Ziel in zwei. Reiche hc und dann h ein.",
+        "rw [mul_comm a c], rw [mul_comm b c], apply mul_lt_mul_left, exact hc, exact h"
+      ]
+    },
+    "posit.4": {
+      "name": "0 ist kleiner als 1",
+      "teaches": "0 < 1 ist ein Satz, keine Regel. Wäre 1 < 0, dann wäre (-1) * (-1) positiv",
+      "hints": [
+        "0 < 1 sieht selbstverständlich aus, steht aber nicht bei den Regelkarten. Vergleiche 0 und 1 in drei Fällen. Gleich können sie nicht sein (zero_ne_one aus der Körper-Welt). Wäre 1 < 0, dann wäre -1 positiv und damit auch das Produkt (-1) * (-1). Dieses Produkt ist aber 1.",
+        "Lege lt_trichotomy mit 0 und 1 auf have und teile mit cases. Der erste Fall ist schon das Ziel. Im Gleich-Fall wendest du zero_ne_one an, bekommst False und schließt mit contradiction. Im Fall 1 < 0 stellst du mit neg_pos_of_neg 0 < -1 her und legst es zweimal in mul_pos. Mach mit der Karte neg_mul_neg aus der Ring-Welt aus -1 * -1 ein 1 * 1 und vereinfache mit mul_one.",
+        "have h := lt_trichotomy 0 1, cases h, exact h, cases h, apply zero_ne_one at h, contradiction, have h2 := neg_pos_of_neg h, have h3 := mul_pos h2 h2, rw [neg_mul_neg] at h3, rw [mul_one] at h3, exact h3"
+      ]
+    },
+    "posit.5": {
+      "name": "Übung: 2 ist positiv",
+      "teaches": "0 < 1 + 1. Eine Karte mit have herausholen und als Annahme benutzen",
+      "hints": [
+        "1 ist positiv, also auch 1 + 1. Eine Karte, die keine Zutaten braucht, wird zur Annahme, wenn du sie einfach so auf have legst.",
+        "Lege zero_lt_one auf have, um es herauszuholen. Lege es zweimal in add_lt_add, dann bekommst du 0 + 0 < 1 + 1. Vereinfache links mit add_zero.",
+        "have h := zero_lt_one, have h2 := add_lt_add h h, rw [add_zero] at h2, exact h2"
+      ]
+    },
+    "posit.6": {
+      "name": "Übung: Plus 1 macht größer",
+      "teaches": "a < a + 1. Auf beiden Seiten von 0 < 1 a addieren",
+      "hints": [
+        "Jede Zahl wird größer, wenn man 1 addiert. Addiere a vorn auf beiden Seiten von 0 < 1.",
+        "Lege zero_lt_one auf have, um es herauszuholen, und lege es dann mit a in add_lt_add_left, dann bekommst du a + 0 < a + 1. Vereinfache links mit add_zero.",
+        "have h := zero_lt_one, have h2 := add_lt_add_left h a, rw [add_zero] at h2, exact h2"
+      ]
+    },
+    "posit.7": {
+      "name": "Mit einer negativen Zahl multiplizieren dreht das Zeichen um",
+      "teaches": "Multipliziert man beide Seiten mit einer negativen Zahl, dreht sich die Ungleichung um. -c ist positiv, also damit multiplizieren und dann negieren",
+      "hints": [
+        "Multipliziert man beide Seiten mit einer negativen Zahl, ändert die Ungleichung ihre Richtung. Eine Regel aus der Schule ist hier ein Satz. Ist c negativ, dann ist -c positiv. Stelle die mit -c multiplizierte Ungleichung her und drehe sie um, indem du beide Seiten negierst.",
+        "Lege hc in neg_pos_of_neg, dann bekommst du 0 < -c, und lege das mit h in mul_lt_mul_left, dann bekommst du -c * a < -c * b. Benutze neg_mul zweimal und bekomme -(c * a) < -(c * b), lege dann neg_lt_neg auf apply, um sie umzudrehen. Entferne die doppelten Vorzeichen mit zweimal neg_neg.",
+        "have h2 := neg_pos_of_neg hc, have h3 := mul_lt_mul_left h2 h, rw [neg_mul] at h3, rw [neg_mul] at h3, apply neg_lt_neg at h3, rw [neg_neg] at h3, rw [neg_neg] at h3, exact h3"
+      ]
+    },
+    "posit.8": {
+      "name": "Ein Quadrat ist nicht negativ",
+      "teaches": "Das Quadrat jeder Zahl ist mindestens 0. In negativ, 0 und positiv teilen",
+      "hints": [
+        "Keine Zahl mal sich selbst ist kleiner als 0. Teile danach, ob a negativ, 0 oder positiv ist. Im negativen Fall benutzt du, dass (-a) * (-a) gleich a * a ist.",
+        "Lege lt_trichotomy mit a und 0 auf have und teile mit cases. Im negativen Fall stellst du mit neg_pos_of_neg 0 < -a her, legst es zweimal in mul_pos, machst es mit neg_mul_neg zu a * a und gibst mit le_of_lt weiter. Im Fall 0 schreibst du mit h um, benutzt mul_zero, und es ist le_refl. Im positiven Fall legst du h zweimal in mul_pos.",
+        "have h := lt_trichotomy a 0, cases h, have h2 := neg_pos_of_neg h, have h3 := mul_pos h2 h2, rw [neg_mul_neg] at h3, apply le_of_lt, exact h3, cases h, rw [h], rw [mul_zero], apply le_refl, have h2 := mul_pos h h, apply le_of_lt, exact h2"
+      ]
+    },
+    "posit.9": {
+      "name": "Mit einer Zahl ab 0 multiplizieren",
+      "teaches": "Beide Seiten von ≤ mit einer Zahl multiplizieren, die mindestens 0 ist. Beide Annahmen öffnen und die Fälle schließen",
+      "hints": [
+        "Multipliziert man beide Seiten von a ≤ b mit einer Zahl c, die mindestens 0 ist, ergibt sich c * a ≤ c * b. Teile danach, ob c positiv oder 0 ist, und wenn c positiv ist, noch einmal nach a < b oder a = b.",
+        "Wende le_def auf hc an und teile mit cases. Im Fall, dass c positiv ist, öffnest du auch h und teilst. Der Kleiner-Fall ist le_of_lt und mul_lt_mul_left; im Gleich-Fall schreibst du mit h um, und es ist le_refl. Im Fall, dass c gleich 0 ist, benutzt du hc rückwärts, um c zu 0 zu machen, und zweimal zero_mul, dann steht da 0 ≤ 0.",
+        "rw [le_def] at hc, cases hc, rw [le_def] at h, cases h, apply le_of_lt, apply mul_lt_mul_left, exact hc, exact h, rw [h], apply le_refl, rw [← hc], rw [zero_mul], rw [zero_mul], apply le_refl"
+      ]
+    },
+    "posit.10": {
+      "name": "Übung: Ein Produkt von Zahlen ab 0",
+      "teaches": "Das Produkt von Zahlen, die mindestens 0 sind, ist mindestens 0. In die vorige Karte 0 einsetzen",
+      "hints": [
+        "Multipliziert man zwei Zahlen, die mindestens 0 sind, ist das Ergebnis mindestens 0. Es folgt direkt aus der vorigen Karte, wenn die kleinere Zahl 0 ist.",
+        "Lege mul_le_mul_left mit ha und hb auf have, dann bekommst du a * 0 ≤ a * b. Vereinfache links mit mul_zero zu 0.",
+        "have h := mul_le_mul_left ha hb, rw [mul_zero] at h, exact h"
+      ]
+    },
+    "posit.11": {
+      "name": "≤ mit ≤ multiplizieren",
+      "teaches": "Zwei ≤ zwischen Zahlen ab 0 seitenweise multiplizieren. a * d in die Mitte setzen und verketten",
+      "hints": [
+        "Gilt a ≤ b und c ≤ d, dann gilt a * c ≤ b * d, sofern die multiplizierten Zahlen mindestens 0 sind. Setze a * d in die Mitte: a * c ≤ a * d und a * d ≤ b * d.",
+        "Lege ha und h2 in mul_le_mul_left und bekomme a * c ≤ a * d, lege hd und h1 hinein und bekomme d * a ≤ d * b. Mach die zweite mit mul_comm (mit d und a, dann d und b) zu a * d ≤ b * d. Verkette beide mit le_trans.",
+        "have h3 := mul_le_mul_left ha h2, have h4 := mul_le_mul_left hd h1, rw [mul_comm d a] at h4, rw [mul_comm d b] at h4, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "posit.12": {
+      "name": "Der Kehrwert einer positiven Zahl",
+      "teaches": "Eine positive Zahl ist nicht 0, also ergibt sie mal ihren Kehrwert 1. Die Annahme mit zwei Karten umwandeln",
+      "hints": [
+        "mul_inv aus der Körper-Welt braucht die Annahme, dass a nicht 0 ist. Eine positive Zahl ist nicht 0. Genau das sagt eine Karte aus der vorigen Welt.",
+        "Lege ne_of_gt auf apply und wende es auf h an, dann wird h zu a ≠ 0. Wende mul_inv darauf an, dann wird es zu a * a⁻¹ = 1.",
+        "apply ne_of_gt at h, apply mul_inv at h, exact h"
+      ]
+    },
+    "posit.13": {
+      "name": "Der Kehrwert einer positiven Zahl ist positiv",
+      "teaches": "Der Kehrwert einer positiven Zahl ist positiv. Wäre er 0 oder negativ, würde a * a⁻¹ = 1 nicht stimmen",
+      "hints": [
+        "Auch der Kehrwert einer positiven Zahl ist positiv. Vergleiche 0 und a⁻¹ in drei Fällen. Ist der Kehrwert 0, ist das Produkt 0 und kann nicht 1 sein. Ist der Kehrwert negativ, ergibt die Multiplikation beider Seiten mit der positiven Zahl a die Aussage 1 < 0.",
+        "Hole lt_trichotomy 0 a⁻¹ und mul_inv_of_pos hp mit have heraus und teile mit cases. Im Gleich-Fall benutzt du h rückwärts, um h2 zu a * 0 = 1 zu machen, und stellst mit mul_zero und zero_ne_one False her. Im negativen Fall legst du hp und h in mul_lt_mul_left und vereinfachst mit h2 und mul_zero zu 1 < 0. Hole zero_lt_one heraus und lege beides in lt_asymm, dann entsteht False.",
+        "have h := lt_trichotomy 0 a⁻¹, have h2 := mul_inv_of_pos hp, cases h, exact h, cases h, rw [← h] at h2, rw [mul_zero] at h2, apply zero_ne_one at h2, contradiction, have h3 := mul_lt_mul_left hp h, rw [h2] at h3, rw [mul_zero] at h3, have h4 := zero_lt_one, have h5 := lt_asymm h3 h4, contradiction"
+      ]
+    },
+    "posit.14": {
+      "name": "Die Hälfte",
+      "teaches": "Die neue Zahl half und die Definitionskarte half_def: half ist der Kehrwert von 1 + 1. Die Hälfte ist positiv",
+      "hints": [
+        "Die neue Zahl half ist ein Halb. Wie die Definitionskarte half_def sagt, ist sie der Kehrwert von 1 + 1. Später teilt man damit eine positive Zahl in zwei Teile. Zeige zuerst, dass half positiv ist.",
+        "Öffne das half im Ziel mit half_def zu (1 + 1)⁻¹. Lege inv_pos auf apply, dann wird das Ziel zu 0 < 1 + 1; reiche zero_lt_two ein.",
+        "rw [half_def], apply inv_pos, exact zero_lt_two"
+      ]
+    },
+    "posit.15": {
+      "name": "Übung: Zwei Hälften sind eins",
+      "teaches": "half + half = 1. Mit dem Faktor 1 geschrieben und zusammengefasst ist es 1 + 1 mal sein Kehrwert",
+      "hints": [
+        "Eine Hälfte plus eine Hälfte ist 1. Schreibe half als 1 * half, dann lassen sich beide zu (1 + 1) * half zusammenfassen. Das ist 1 + 1 mal sein Kehrwert.",
+        "Benutze one_mul rückwärts und tippe auf das erste half, dann wird es zu 1 * half; tippe danach auf das zweite half. Benutze add_mul rückwärts, um sie zu (1 + 1) * half zusammenzufassen, und öffne half mit half_def. Lege mul_inv_of_pos auf apply, dann wird das Ziel zu 0 < 1 + 1; reiche zero_lt_two ein.",
+        "nth_rw 1 [← one_mul half], nth_rw 2 [← one_mul half], rw [← add_mul], rw [half_def], apply mul_inv_of_pos, exact zero_lt_two"
+      ]
+    },
+    "posit.16": {
+      "name": "Hälfte plus Hälfte",
+      "teaches": "a * half + a * half = a. Jede Zahl lässt sich in zwei gleiche Teile teilen",
+      "hints": [
+        "Die Hälfte von a plus die Hälfte von a ist a. Bei Grenzwerten teilt man mit dieser Karte die erlaubte Abweichung in zwei Teile. Klammere a aus, dann erscheint die Form des vorigen Levels.",
+        "Benutze mul_add rückwärts, um zu a * (half + half) zusammenzufassen. Mach mit two_halves aus half + half eine 1 und entferne sie mit mul_one.",
+        "rw [← mul_add], rw [two_halves], rw [mul_one], rfl"
+      ]
+    },
+    "posit.17": {
+      "name": "Übung: Die Hälfte einer positiven Zahl ist positiv",
+      "teaches": "Die Hälfte einer positiven Zahl ist positiv. Wendet man mul_pos auf das Ziel an, teilt es sich in zwei",
+      "hints": [
+        "Auch die Hälfte einer positiven Zahl ist positiv, denn sie ist ein Produkt positiver Zahlen.",
+        "Lege mul_pos auf apply, dann teilt sich das Ziel in 0 < a und 0 < half. Reiche h und dann half_pos ein.",
+        "apply mul_pos, exact h, exact half_pos"
+      ]
+    },
+    "posit.18": {
+      "name": "Eine positive Zahl unter beiden",
+      "teaches": "Bei zwei positiven Zahlen kann man die kleinere wählen. Ein Und (∧) zeigt man mit constructor in zwei Teilen",
+      "hints": [
+        "Zu positiven Zahlen a und b gibt es eine positive Zahl e, sodass alles, was kleiner als e ist, kleiner als a und kleiner als b ist. Biete diejenige der beiden an, die nicht die größere ist. Welche das ist, weiß man nicht, also teile mit le_or_lt. Das Und (∧) im Ziel teilst du mit constructor in zwei und zeigst die Teile einzeln.",
+        "Lege le_or_lt mit a und b auf have und teile mit cases. Im Fall a ≤ b bietest du a mit use an und teilst mit constructor. 0 < a ist ha. Für den zweiten Teil benutzt du intro zweimal, um y und h2: y < a hereinzunehmen, teilst noch einmal mit constructor und reichst h2 und lt_of_lt_of_le h2 h ein. Im Fall b < a bietest du b an und machst dasselbe mit lt_trans.",
+        "have h := le_or_lt a b, cases h, use a, constructor, exact ha, intro, intro, constructor, exact h2, have h3 := lt_of_lt_of_le h2 h, exact h3, use b, constructor, exact hb, intro, intro, constructor, have h3 := lt_trans h2 h, exact h3, exact h2"
+      ]
+    },
+    "posit.19": {
+      "name": "Boss: Ungleichungen zwischen positiven Zahlen multiplizieren",
+      "teaches": "Zwei Kleiner-Beziehungen zwischen positiven Zahlen seitenweise multiplizieren. b * c in die Mitte setzen und verketten",
+      "hints": [
+        "Gilt a < b und c < d, und sind a und c positiv, dann gilt a * c < b * d. Setze b * c in die Mitte. Für die zweite Ungleichung muss b positiv sein.",
+        "Lege hc und h1 in mul_lt_mul_right, dann bekommst du a * c < b * c. Lege ha und h1 in lt_trans und bekomme 0 < b, und lege das mit h2 in mul_lt_mul_left, dann bekommst du b * c < b * d. Verkette beide mit lt_trans.",
+        "have h3 := mul_lt_mul_right hc h1, have h4 := lt_trans ha h1, have h5 := mul_lt_mul_left h4 h2, have h6 := lt_trans h3 h5, exact h6"
+      ]
+    },
+    "posit.c1": {
+      "name": "Herausforderung: Eine Zahl dazwischen",
+      "teaches": "Zwischen zwei Zahlen liegt immer eine weitere. Die Hälfte ihrer Summe anbieten",
+      "hints": [
+        "Gilt a < b, liegt eine Zahl dazwischen. Biete die Mitte an, die Hälfte von a plus b. Benutze, dass zwei Hälften von a wieder a ergeben und zwei Hälften von b wieder b, dann lassen sich beide Seiten zeigen.",
+        "Biete (a + b) * half mit use an und multipliziere mit add_mul aus. Hole half_pos heraus und lege es mit h in mul_lt_mul_right, dann bekommst du a * half < b * half. Teile mit constructor. Für den ersten Teil addierst du a * half vorn auf beiden Seiten und vereinfachst mit half_add_half. Für den zweiten Teil addierst du b * half hinten auf beiden Seiten und vereinfachst mit derselben Karte.",
+        "use (a + b) * half, rw [add_mul], have h2 := half_pos, have h3 := mul_lt_mul_right h2 h, constructor, have h4 := add_lt_add_left h3 (a * half), rw [half_add_half] at h4, exact h4, have h4 := add_lt_add_right h3 (b * half), rw [half_add_half] at h4, exact h4"
+      ]
+    },
+    "posit.c2": {
+      "name": "Herausforderung: Kehrwerte drehen um",
+      "teaches": "Zwischen positiven Zahlen folgt aus a < b, dass b⁻¹ < a⁻¹. Beide Seiten nacheinander mit den zwei Kehrwerten multiplizieren",
+      "hints": [
+        "Unter positiven Zahlen hat die größere den kleineren Kehrwert. 2 < 3, aber ein Drittel ist kleiner als ein Halb. Multipliziere beide Seiten von a < b mit a⁻¹ und dann mit b⁻¹. Dass beide Kehrwerte positiv sind, hast du schon gesehen.",
+        "Stelle mit lt_trans 0 < b her und hole mit inv_pos heraus, dass beide Kehrwerte positiv sind. Lege h3 und h in mul_lt_mul_left, dann bekommst du a⁻¹ * a < a⁻¹ * b. Mach die linke Seite mit mul_comm und mul_inv_of_pos zu 1. Lege h4 und diese Ungleichung noch einmal in mul_lt_mul_left und räume links mit mul_one und rechts mit mul_left_comm, mul_comm, mul_inv_of_pos und mul_one auf.",
+        "have h2 := lt_trans ha h, have h3 := inv_pos ha, have h4 := inv_pos h2, have h5 := mul_lt_mul_left h3 h, rw [mul_comm] at h5, have h6 := mul_inv_of_pos ha, rw [h6] at h5, have h7 := mul_lt_mul_left h4 h5, rw [mul_one] at h7, rw [mul_left_comm] at h7, rw [mul_comm b⁻¹ b] at h7, have h8 := mul_inv_of_pos h2, rw [h8] at h7, rw [mul_one] at h7, exact h7"
+      ]
+    },
+    "abs.1": {
+      "name": "Betrag",
+      "teaches": "Das neue Zeichen abs (Betrag) und die Definitionskarte abs_of_nonneg: Der Betrag einer Zahl, die mindestens 0 ist, ist die Zahl selbst",
+      "hints": [
+        "abs a ist der Betrag von a, sein Abstand von 0. Die Definition hat zwei Teile. Die erste Karte abs_of_nonneg sagt: Ist a mindestens 0, dann gilt abs a = a. Sie nimmt eine Annahme der Form 0 ≤ a. Stelle eine solche Annahme für 1 her.",
+        "Lege zero_lt_one auf have, um es herauszuholen, lege dann le_of_lt auf apply und wende es an, dann bekommst du 0 ≤ 1. Wende abs_of_nonneg darauf an, dann wird es zu abs 1 = 1.",
+        "have h := zero_lt_one, apply le_of_lt at h, apply abs_of_nonneg at h, exact h"
+      ]
+    },
+    "abs.2": {
+      "name": "Übung: Der Betrag von 0",
+      "teaches": "abs 0 = 0. Wendet man die Karte auf das Ziel an, bleibt 0 ≤ 0",
+      "hints": [
+        "Der Betrag von 0 ist 0. Wende die Karte diesmal auf das Ziel an.",
+        "Lege abs_of_nonneg auf apply, dann wird das Ziel zu 0 ≤ 0. Lege le_refl auf apply, um es zu schließen.",
+        "apply abs_of_nonneg, apply le_refl"
+      ]
+    },
+    "abs.3": {
+      "name": "Der Betrag einer negativen Zahl",
+      "teaches": "Die Definitionskarte abs_of_neg: Der Betrag einer negativen Zahl ist die Zahl ohne ihr Vorzeichen",
+      "hints": [
+        "Die zweite Karte der Definition, abs_of_neg, sagt: Ist a negativ, dann gilt abs a = -a. Negiert man eine negative Zahl, wird sie positiv, das Vorzeichen fällt also weg. Probiere es an -1.",
+        "Lege zero_lt_one auf have, um es herauszuholen, und wende neg_neg_of_pos an, dann bekommst du -1 < 0. Wende abs_of_neg darauf an und bekomme abs (-1) = - -1, und entferne das doppelte Vorzeichen mit neg_neg.",
+        "have h := zero_lt_one, apply neg_neg_of_pos at h, apply abs_of_neg at h, rw [neg_neg] at h, exact h"
+      ]
+    },
+    "abs.4": {
+      "name": "Ein Betrag ist nicht negativ",
+      "teaches": "Ein Betrag ist immer mindestens 0. In mindestens 0 und negativ teilen und die Definition benutzen",
+      "hints": [
+        "Ein Betrag ist ein Abstand, also kann er nicht negativ sein. Bei Beträgen ist der Weg immer derselbe: Teile danach, ob die Zahl darin mindestens 0 oder negativ ist, und entferne abs in jedem Fall mit der passenden Definitionskarte.",
+        "Lege le_or_lt mit 0 und a auf have und teile mit cases. Im Fall 0 ≤ a holst du mit abs_of_nonneg h die Gleichung heraus und schreibst das Ziel um; h ist schon das Ziel. Im Fall a < 0 schreibst du mit abs_of_neg h um, dann ist das Ziel 0 ≤ -a, und du schließt mit le_of_lt und neg_pos_of_neg.",
+        "have h := le_or_lt 0 a, cases h, have h2 := abs_of_nonneg h, rw [h2], exact h, have h2 := abs_of_neg h, rw [h2], apply le_of_lt, apply neg_pos_of_neg, exact h"
+      ]
+    },
+    "abs.5": {
+      "name": "Der Betrag einer Zahl bis 0",
+      "teaches": "Aus a ≤ 0 folgt abs a = -a. Ist a gleich 0, mit der ersten Definitionskarte schließen",
+      "hints": [
+        "Die zweite Definitionskarte spricht nur über negative Zahlen. abs a = -a stimmt auch, wenn a gleich 0 ist, denn beide Seiten sind 0. Öffne die Annahme und teile.",
+        "Wende le_def auf h an und teile mit cases. Im negativen Fall wendest du abs_of_neg auf das Ziel an. Im Fall 0 machst du a mit h zu 0 und benutzt neg_zero, dann bleibt abs 0 = 0. Wende abs_of_nonneg an und schließe mit le_refl.",
+        "rw [le_def] at h, cases h, apply abs_of_neg, exact h, rw [h], rw [neg_zero], apply abs_of_nonneg, apply le_refl"
+      ]
+    },
+    "abs.6": {
+      "name": "Eine Zahl ist höchstens ihr Betrag",
+      "teaches": "a ≤ abs a. Ist a negativ, über die 0 verketten",
+      "hints": [
+        "Keine Zahl ist größer als ihr Betrag. Ist sie mindestens 0, sind beide gleich. Ist sie negativ, liegt a unter 0 und der Betrag ist mindestens 0.",
+        "Lege le_or_lt mit 0 und a auf have und teile mit cases. Im Fall 0 ≤ a schreibst du mit abs_of_nonneg h um, und es ist le_refl. Im Fall a < 0 holst du abs_nonneg a heraus, legst es mit h in lt_of_lt_of_le, bekommst a < abs a und gibst mit le_of_lt weiter.",
+        "have h := le_or_lt 0 a, cases h, have h2 := abs_of_nonneg h, rw [h2], apply le_refl, have h2 := abs_nonneg a, have h3 := lt_of_lt_of_le h h2, apply le_of_lt, exact h3"
+      ]
+    },
+    "abs.7": {
+      "name": "Der Betrag des Negativen",
+      "teaches": "abs (-a) = abs a. In den drei Fällen negativ, 0 und positiv abs auf beiden Seiten entfernen",
+      "hints": [
+        "a und -a haben denselben Abstand von 0. Teile in drei Fälle. In jedem Fall ist von a und -a eine negativ und die andere positiv.",
+        "Lege lt_trichotomy mit a und 0 auf have und teile mit cases. Im Fall a < 0 machst du die rechte Seite mit abs_of_neg h zu -a, wendest abs_of_nonneg auf das Ziel an und schließt mit le_of_lt und neg_pos_of_neg. Im Fall 0 schreibst du mit h um und benutzt neg_zero. Im positiven Fall stellst du mit neg_neg_of_pos -a < 0 her, machst die linke Seite zu - -a, entfernst die Vorzeichen mit neg_neg und entfernst abs rechts mit abs_of_nonneg.",
+        "have h := lt_trichotomy a 0, cases h, have h2 := abs_of_neg h, rw [h2], apply abs_of_nonneg, apply le_of_lt, apply neg_pos_of_neg, exact h, cases h, rw [h], rw [neg_zero], rfl, have h2 := neg_neg_of_pos h, have h3 := abs_of_neg h2, rw [h3], rw [neg_neg], have h4 := le_of_lt h, have h5 := abs_of_nonneg h4, rw [h5], rfl"
+      ]
+    },
+    "abs.8": {
+      "name": "Übung: Auch das Negative ist höchstens der Betrag",
+      "teaches": "-a ≤ abs a. Die rechte Seite zu abs (-a) machen, dann ist es eine bekannte Form",
+      "hints": [
+        "Auch -a ist nicht größer als der Betrag von a. Mach die rechte Seite mit der Karte des vorigen Levels zum Betrag von -a.",
+        "Benutze abs_neg rückwärts, um abs a zu abs (-a) zu machen, dann ist das Ziel -a ≤ abs (-a). Lege le_abs_self auf apply, um es zu schließen.",
+        "rw [← abs_neg], apply le_abs_self"
+      ]
+    },
+    "abs.9": {
+      "name": "Was ein kleiner Betrag bedeutet",
+      "teaches": "Aus a ≤ b und -a ≤ b folgt abs a ≤ b. Eine Ungleichung über einen Betrag in zwei ohne abs verwandeln",
+      "hints": [
+        "Um abs a ≤ b zu zeigen, genügt es, a ≤ b und -a ≤ b zu zeigen, denn der Betrag ist eine der Zahlen a und -a. Mit dieser Karte kannst du ohne den Betrag arbeiten.",
+        "Lege le_or_lt mit 0 und a auf have und teile mit cases. Im Fall 0 ≤ a schreibst du mit abs_of_nonneg h um, dann ist h1 schon das Ziel. Im Fall a < 0 schreibst du mit abs_of_neg h um, dann ist h2 schon das Ziel.",
+        "have h3 := le_or_lt 0 a, cases h3, have h4 := abs_of_nonneg h3, rw [h4], exact h1, have h4 := abs_of_neg h3, rw [h4], exact h2"
+      ]
+    },
+    "abs.10": {
+      "name": "Übung: Auch mit Kleiner",
+      "teaches": "Denselben Weg noch einmal mit < gehen",
+      "hints": [
+        "Mit Kleiner statt Kleiner-gleich ist der Weg derselbe.",
+        "Lege le_or_lt mit 0 und a auf have und teile mit cases. Schreibe abs a in jedem Fall mit der passenden Definitionskarte um, dann sind h1 und h2 schon die Ziele.",
+        "have h3 := le_or_lt 0 a, cases h3, have h4 := abs_of_nonneg h3, rw [h4], exact h1, have h4 := abs_of_neg h3, rw [h4], exact h2"
+      ]
+    },
+    "abs.11": {
+      "name": "Eine Zahl ab 0 kommt nach außen",
+      "teaches": "Ist a mindestens 0, dann gilt abs (a * b) = a * abs b. Nach dem Vorzeichen von b teilen",
+      "hints": [
+        "Das ist der erste Schritt zum Betrag eines Produkts. Ist a mindestens 0, lässt sich a aus dem Betrag herausziehen. Teile danach, ob b mindestens 0 oder negativ ist. Ist b negativ, dann ist a * b höchstens 0.",
+        "Lege le_or_lt mit 0 und b auf have und teile mit cases. Im Fall 0 ≤ b stellst du mit mul_nonneg 0 ≤ a * b her, um abs links zu entfernen, und entfernst es rechts mit abs_of_nonneg h2. Im Fall b < 0 machst du die rechte Seite mit abs_of_neg h2 zu a * -b, mit mul_neg zu -(a * b) und wendest abs_of_nonpos auf das Ziel an. Das übrige a * b ≤ 0 entsteht, indem du h und b ≤ 0 in mul_le_mul_left legst und mit mul_zero vereinfachst.",
+        "have h2 := le_or_lt 0 b, cases h2, have h3 := mul_nonneg h h2, have h4 := abs_of_nonneg h3, rw [h4], have h5 := abs_of_nonneg h2, rw [h5], rfl, have h3 := abs_of_neg h2, rw [h3], rw [mul_neg], apply abs_of_nonpos, have h4 := le_of_lt h2, have h5 := mul_le_mul_left h h4, rw [mul_zero] at h5, exact h5"
+      ]
+    },
+    "abs.12": {
+      "name": "Der Betrag eines Produkts",
+      "teaches": "abs (a * b) = abs a * abs b. Ist a negativ, das Vorzeichen an b weitergeben und die vorige Karte benutzen",
+      "hints": [
+        "Der Betrag eines Produkts ist das Produkt der Beträge. Ist a mindestens 0, ist es das vorige Level. Ist a negativ, schreibe a * b als (-a) * (-b). -a ist positiv, und der Betrag von -b ist gleich dem von b.",
+        "Lege le_or_lt mit 0 und a auf have und teile mit cases. Im Fall 0 ≤ a schreibst du mit abs_of_nonneg h um und wendest abs_mul_of_nonneg an. Im Fall a < 0 schreibst du mit abs_of_neg h um, benutzt dann neg_mul_neg rückwärts (tippe auf a * b), um die linke Seite zu abs (-a * -b) zu machen, und abs_neg rückwärts (tippe auf abs b), um die rechte Seite zu -a * abs (-b) zu machen. Wende abs_mul_of_nonneg an, dann bleibt 0 ≤ -a.",
+        "have h := le_or_lt 0 a, cases h, have h2 := abs_of_nonneg h, rw [h2], apply abs_mul_of_nonneg, exact h, have h2 := abs_of_neg h, rw [h2], rw [← neg_mul_neg a b], rw [← abs_neg b], apply abs_mul_of_nonneg, apply le_of_lt, apply neg_pos_of_neg, exact h"
+      ]
+    },
+    "abs.13": {
+      "name": "Boss: Die Dreiecksungleichung",
+      "teaches": "abs (a + b) ≤ abs a + abs b. Die Karte anwenden, die abs entfernt, dann werden daraus zwei Additionen von Ungleichungen",
+      "hints": [
+        "Das ist die Dreiecksungleichung. Der Betrag einer Summe ist nicht größer als die Summe der Beträge. Fast jeder Beweis über Grenzwerte stützt sich darauf. Eine Fallunterscheidung ist nicht nötig. Wende abs_le_of auf das Ziel an, dann bleiben zwei Ungleichungen ohne Betrag um die Summe.",
+        "Lege abs_le_of auf apply, dann teilt sich das Ziel in a + b ≤ abs a + abs b und -(a + b) ≤ abs a + abs b. Für das erste wendest du add_le_add und dann zweimal le_abs_self an. Für das zweite multiplizierst du mit neg_add_distrib zu -a + -b aus, wendest add_le_add und dann zweimal neg_le_abs an.",
+        "apply abs_le_of, apply add_le_add, apply le_abs_self, apply le_abs_self, rw [neg_add_distrib], apply add_le_add, apply neg_le_abs, apply neg_le_abs"
+      ]
+    },
+    "abs.c1": {
+      "name": "Herausforderung: Der Betrag eines Betrags",
+      "teaches": "abs (abs a) = abs a",
+      "hints": [
+        "Zweimal den Betrag zu nehmen ändert nichts, denn was darin steht, ist schon mindestens 0.",
+        "Lege abs_of_nonneg auf apply, dann wird das Ziel zu 0 ≤ abs a. Wende abs_nonneg an, um es zu schließen.",
+        "apply abs_of_nonneg, apply abs_nonneg"
+      ]
+    },
+    "abs.c2": {
+      "name": "Herausforderung: Dem Abstand ist die Reihenfolge egal",
+      "teaches": "abs (a - b) = abs (b - a). Der Abstand zwischen zwei Zahlen",
+      "hints": [
+        "abs (a - b) ist der Abstand zwischen a und b. Er ist von beiden Seiten gemessen derselbe. a - b und b - a sind Negative voneinander.",
+        "Benutze die Karte neg_sub aus der Welt „Plus und Minus“ rückwärts, dann wird das a - b links zu -(b - a). Entferne das Vorzeichen mit abs_neg.",
+        "rw [← neg_sub], rw [abs_neg], rfl"
+      ]
+    },
+    "abs.c3": {
+      "name": "Herausforderung: Wenn der Betrag 0 ist",
+      "teaches": "Aus abs a = 0 folgt a = 0. a ≤ 0 und 0 ≤ a getrennt herstellen und zusammenfügen",
+      "hints": [
+        "Ist der Abstand von 0 gleich 0, ist die Zahl 0. Es geht ohne Fallunterscheidung. Stelle aus den zwei Karten, nach denen a und -a höchstens der Betrag sind, a ≤ 0 und 0 ≤ a her und füge sie mit der Karte zusammen, nach der Kleiner-gleich in beide Richtungen Gleichheit bedeutet.",
+        "Hole le_abs_self a und neg_le_abs a heraus und mach abs a in beiden mit h zu 0, dann hast du a ≤ 0 und -a ≤ 0. Lege die zweite mit a in add_le_add_right und vereinfache mit neg_add und zero_add zu 0 ≤ a. Lege beide in le_antisymm, dann bekommst du a = 0.",
+        "have h2 := le_abs_self a, have h3 := neg_le_abs a, rw [h] at h2, rw [h] at h3, have h4 := add_le_add_right h3 a, rw [neg_add] at h4, rw [zero_add] at h4, have h5 := le_antisymm h2 h4, exact h5"
+      ]
     }
   },
   "cards": {
@@ -8055,6 +8598,201 @@
     },
     "Rng.compl_unique": {
       "about": "Es gibt nur ein Gegenereignis. Ein Ereignis, das nicht zugleich mit A eintreten kann und mit A zusammen Ω ergibt, ist Aᶜ. Lege sie auf have, gib die beiden Annahmen hinein, und es kommt B = Aᶜ heraus."
+    },
+    "Rng.lt_trans": {
+      "about": "Regel der Ordnung: Aus a < b und b < c folgt a < c. Sie nimmt zwei Annahmen, also benutze sie mit have. Wir akzeptieren sie ohne Beweis."
+    },
+    "Rng.lt_irrefl": {
+      "about": "Regel der Ordnung: Keine Zahl ist kleiner als sie selbst. Wende sie auf eine Annahme der Form a < a an, und sie wird zu False. Wir akzeptieren sie ohne Beweis."
+    },
+    "Rng.le_def": {
+      "about": "Definition: a ≤ b ist kurz für a < b ∨ a = b. Mit rw öffnest du die Abkürzung, mit eingeschaltetem ← schließt du sie wieder."
+    },
+    "Rng.lt_trichotomy": {
+      "about": "Regel der Ordnung: Zwei Zahlen sind kleiner, gleich oder größer. Lege sie mit zwei Zahlen auf have, um diese Annahme zu bekommen, und teile sie mit cases. Wir akzeptieren sie ohne Beweis."
+    },
+    "Rng.add_lt_add_right": {
+      "about": "Regel der Ordnung: Addiert man hinten auf beiden Seiten dieselbe Zahl, bleibt das Kleiner bestehen. Lege sie mit einer Annahme und der zu addierenden Zahl auf have. Wir akzeptieren sie ohne Beweis."
+    },
+    "Rng.mul_pos": {
+      "about": "Regel der Ordnung: Das Produkt positiver Zahlen ist positiv. Sie nimmt zwei Annahmen, also benutze sie mit have. Wir akzeptieren sie ohne Beweis."
+    },
+    "Rng.half_def": {
+      "about": "Definition: half ist der Kehrwert von 1 + 1. Mit rw öffnest du half."
+    },
+    "Rng.abs_of_nonneg": {
+      "about": "Definition des Betrags, Teil 1: Der Betrag einer Zahl, die mindestens 0 ist, ist die Zahl selbst. Füttere sie mit der Annahme 0 ≤ a, und du bekommst abs a = a."
+    },
+    "Rng.abs_of_neg": {
+      "about": "Definition des Betrags, Teil 2: Der Betrag einer negativen Zahl ist die Zahl ohne ihr Vorzeichen. Füttere sie mit der Annahme a < 0, und du bekommst abs a = -a."
+    },
+    "Rng.lt_asymm": {
+      "about": "Es kann nicht a < b und b < a gelten. Füttere sie mit beiden Annahmen, und du bekommst False."
+    },
+    "Rng.ne_of_gt": {
+      "about": "Eine kleinere und eine größere Zahl sind verschieden. Füttere sie mit der Annahme a < b, und du bekommst b ≠ a. Damit holst du heraus, dass eine positive Zahl nicht 0 ist."
+    },
+    "Rng.le_of_lt": {
+      "about": "Kleiner bedeutet auch kleiner oder gleich. Sie macht aus der Annahme a < b ein a ≤ b oder aus dem Ziel a ≤ b ein a < b."
+    },
+    "Rng.le_refl": {
+      "about": "Jede Zahl ist kleiner oder gleich sich selbst. Ist das Ziel a ≤ a, beendet diese Karte es."
+    },
+    "Rng.lt_of_le_of_lt": {
+      "about": "Verkettet man a ≤ b und b < c, ergibt sich a < c. Sie nimmt zwei Annahmen, also benutze sie mit have."
+    },
+    "Rng.lt_of_lt_of_le": {
+      "about": "Verkettet man a < b und b ≤ c, ergibt sich a < c. Sie nimmt zwei Annahmen, also benutze sie mit have."
+    },
+    "Rng.le_trans": {
+      "about": "Verkettet man a ≤ b und b ≤ c, ergibt sich a ≤ c. Sie nimmt zwei Annahmen, also benutze sie mit have."
+    },
+    "Rng.le_or_lt": {
+      "about": "Für zwei Zahlen a und b gilt a ≤ b oder b < a. Lege sie mit zwei Zahlen auf have und teile sie mit cases."
+    },
+    "Rng.le_antisymm": {
+      "about": "Aus a ≤ b und b ≤ a folgt a = b. Damit zeigst du durch zwei Ungleichungen, dass zwei Zahlen gleich sind."
+    },
+    "Rng.add_lt_add_left": {
+      "about": "Addiert man vorn auf beiden Seiten dieselbe Zahl, bleibt das Kleiner bestehen. Lege sie mit einer Annahme und der zu addierenden Zahl auf have."
+    },
+    "Rng.add_lt_add": {
+      "about": "Addiert zwei Kleiner-Beziehungen seitenweise. Aus a < b und c < d folgt a + c < b + d."
+    },
+    "Rng.neg_pos_of_neg": {
+      "about": "Das Negative einer negativen Zahl ist positiv. Füttere sie mit der Annahme a < 0, und du bekommst 0 < -a."
+    },
+    "Rng.neg_neg_of_pos": {
+      "about": "Das Negative einer positiven Zahl ist negativ. Füttere sie mit der Annahme 0 < a, und du bekommst -a < 0."
+    },
+    "Rng.sub_pos": {
+      "about": "Aus a < b folgt, dass b - a positiv ist. Sie verwandelt eine Ungleichung in einen Vergleich mit 0."
+    },
+    "Rng.lt_of_sub_pos": {
+      "about": "Ist b - a positiv, dann gilt a < b. Das ist sub_pos rückwärts."
+    },
+    "Rng.neg_lt_neg": {
+      "about": "Negiert man beide Seiten, dreht sich die Ungleichung um. Füttere sie mit der Annahme a < b, und du bekommst -b < -a."
+    },
+    "Rng.add_le_add_right": {
+      "about": "Addiert hinten auf beiden Seiten von ≤ dieselbe Zahl. Lege sie mit einer Annahme und der zu addierenden Zahl auf have."
+    },
+    "Rng.add_le_add": {
+      "about": "Addiert zwei ≤ seitenweise. Aus a ≤ b und c ≤ d folgt a + c ≤ b + d."
+    },
+    "Rng.not_lt_of_le": {
+      "about": "a ≤ b und b < a können nicht beide gelten. Füttere sie mit beiden Annahmen, und du bekommst False."
+    },
+    "Rng.lt_or_gt_of_ne": {
+      "about": "Sind zwei Zahlen verschieden, ist eine von ihnen kleiner. Füttere sie mit der Annahme a ≠ b, und du bekommst a < b ∨ b < a."
+    },
+    "Rng.lt_of_double_lt": {
+      "about": "Ist das Doppelte kleiner, dann auch die Zahl selbst. Füttere sie mit der Annahme a + a < b + b, und du bekommst a < b."
+    },
+    "Rng.mul_lt_mul_left": {
+      "about": "Multipliziert man vorn auf beiden Seiten mit einer positiven Zahl, bleibt das Kleiner bestehen. Füttere sie mit 0 < c und a < b, und du bekommst c * a < c * b."
+    },
+    "Rng.mul_lt_mul_right": {
+      "about": "Multipliziert man hinten auf beiden Seiten mit einer positiven Zahl, bleibt das Kleiner bestehen. Füttere sie mit 0 < c und a < b, und du bekommst a * c < b * c."
+    },
+    "Rng.zero_lt_one": {
+      "about": "0 ist kleiner als 1. Lege sie auf have, um sie als Annahme herauszuholen."
+    },
+    "Rng.zero_lt_two": {
+      "about": "1 + 1 ist positiv. Lege sie auf have, um sie herauszuholen, oder reiche sie direkt beim Ziel ein."
+    },
+    "Rng.lt_add_one": {
+      "about": "Jede Zahl wird größer, wenn man 1 addiert. Lege sie mit einer Zahl auf have, um a < a + 1 zu bekommen."
+    },
+    "Rng.mul_lt_mul_of_neg": {
+      "about": "Multipliziert man beide Seiten mit einer negativen Zahl, dreht sich die Ungleichung um. Füttere sie mit c < 0 und a < b, und du bekommst c * b < c * a."
+    },
+    "Rng.mul_self_nonneg": {
+      "about": "Das Quadrat jeder Zahl ist mindestens 0. Lege sie mit einer Zahl auf have, um 0 ≤ a * a zu bekommen."
+    },
+    "Rng.mul_le_mul_left": {
+      "about": "Multipliziert beide Seiten von ≤ vorn mit einer Zahl, die mindestens 0 ist. Füttere sie mit 0 ≤ c und a ≤ b, und du bekommst c * a ≤ c * b."
+    },
+    "Rng.mul_nonneg": {
+      "about": "Das Produkt von Zahlen, die mindestens 0 sind, ist mindestens 0. Sie nimmt zwei Annahmen, also benutze sie mit have."
+    },
+    "Rng.mul_le_mul": {
+      "about": "Multipliziert zwei ≤ zwischen Zahlen, die mindestens 0 sind. Lege die vier Annahmen (a ≤ b, c ≤ d, 0 ≤ a, 0 ≤ d) der Reihe nach auf have, und du bekommst a * c ≤ b * d."
+    },
+    "Rng.mul_inv_of_pos": {
+      "about": "Eine positive Zahl mal ihren Kehrwert ist 1. Füttere sie mit der Annahme 0 < a, und du bekommst a * a⁻¹ = 1."
+    },
+    "Rng.inv_pos": {
+      "about": "Der Kehrwert einer positiven Zahl ist positiv. Füttere sie mit der Annahme 0 < a, und du bekommst 0 < a⁻¹."
+    },
+    "Rng.half_pos": {
+      "about": "half ist positiv. Lege sie auf have, um sie herauszuholen, oder reiche sie direkt beim Ziel ein."
+    },
+    "Rng.two_halves": {
+      "about": "Eine Hälfte plus eine Hälfte ist 1."
+    },
+    "Rng.half_add_half": {
+      "about": "Die Hälfte einer Zahl plus ihre Hälfte ist die Zahl. Damit teilst du eine positive Zahl in zwei gleiche Teile."
+    },
+    "Rng.mul_half_pos": {
+      "about": "Die Hälfte einer positiven Zahl ist positiv. Füttere sie mit der Annahme 0 < a, und du bekommst 0 < a * half."
+    },
+    "Rng.exists_lt_both": {
+      "about": "Zu zwei positiven Zahlen gibt es eine positive Zahl e, die über keiner von beiden liegt. Alles, was kleiner als e ist, ist kleiner als a und kleiner als b. Damit erfüllst du zwei Bedingungen auf einmal."
+    },
+    "Rng.mul_lt_mul": {
+      "about": "Multipliziert zwei Kleiner-Beziehungen zwischen positiven Zahlen. Lege die vier Annahmen (a < b, c < d, 0 < a, 0 < c) der Reihe nach auf have, und du bekommst a * c < b * d."
+    },
+    "Rng.exists_between": {
+      "about": "Zwischen zwei Zahlen liegt immer eine weitere. Füttere sie mit der Annahme a < b, und du bekommst die Annahme, dass es eine solche Zahl gibt."
+    },
+    "Rng.inv_lt_inv": {
+      "about": "Unter positiven Zahlen hat die größere den kleineren Kehrwert. Füttere sie mit 0 < a und a < b, und du bekommst b⁻¹ < a⁻¹."
+    },
+    "Rng.abs_one": {
+      "about": "Der Betrag von 1 ist 1."
+    },
+    "Rng.abs_zero": {
+      "about": "Der Betrag von 0 ist 0."
+    },
+    "Rng.abs_nonneg": {
+      "about": "Ein Betrag ist immer mindestens 0. Lege sie mit einer Zahl auf have, um 0 ≤ abs a zu bekommen."
+    },
+    "Rng.abs_of_nonpos": {
+      "about": "Der Betrag einer Zahl, die höchstens 0 ist, ist die Zahl ohne ihr Vorzeichen. Füttere sie mit der Annahme a ≤ 0, und du bekommst abs a = -a."
+    },
+    "Rng.le_abs_self": {
+      "about": "Keine Zahl ist größer als ihr Betrag. Lege sie mit einer Zahl auf have, um a ≤ abs a zu bekommen."
+    },
+    "Rng.abs_neg": {
+      "about": "Der Betrag des Negativen ist gleich dem Betrag der Zahl."
+    },
+    "Rng.neg_le_abs": {
+      "about": "Auch das Negative ist nicht größer als der Betrag. Lege sie mit einer Zahl auf have, um -a ≤ abs a zu bekommen."
+    },
+    "Rng.abs_le_of": {
+      "about": "Aus a ≤ b und -a ≤ b folgt abs a ≤ b. Sie verwandelt eine Ungleichung über einen Betrag in zwei ohne Betrag."
+    },
+    "Rng.abs_lt_of": {
+      "about": "Aus a < b und -a < b folgt abs a < b. Sie verwandelt eine Ungleichung über einen Betrag in zwei ohne Betrag."
+    },
+    "Rng.abs_mul_of_nonneg": {
+      "about": "Eine Zahl, die mindestens 0 ist, lässt sich aus dem Betrag herausziehen. Füttere sie mit der Annahme 0 ≤ a, und du bekommst abs (a * b) = a * abs b."
+    },
+    "Rng.abs_mul": {
+      "about": "Der Betrag eines Produkts ist das Produkt der Beträge."
+    },
+    "Rng.abs_add": {
+      "about": "Die Dreiecksungleichung: Der Betrag einer Summe ist nicht größer als die Summe der Beträge. Lege sie mit zwei Zahlen auf have."
+    },
+    "Rng.abs_abs": {
+      "about": "Zweimal den Betrag zu nehmen ändert nichts."
+    },
+    "Rng.abs_sub_comm": {
+      "about": "Der Abstand zwischen zwei Zahlen ist von beiden Seiten gemessen derselbe."
+    },
+    "Rng.eq_zero_of_abs_eq_zero": {
+      "about": "Eine Zahl, deren Betrag 0 ist, ist 0. Füttere sie mit der Annahme abs a = 0, und du bekommst a = 0."
     }
   }
 }

@@ -20,6 +20,9 @@
     },
     "prob": {
       "name": "確率"
+    },
+    "real": {
+      "name": "実数"
     }
   },
   "worlds": {
@@ -136,6 +139,15 @@
     },
     "event": {
       "name": "事象"
+    },
+    "less": {
+      "name": "大小"
+    },
+    "posit": {
+      "name": "正の数と積"
+    },
+    "abs": {
+      "name": "絶対値"
     }
   },
   "stages": {
@@ -6969,6 +6981,537 @@
         "仮定を vsub_def でほどき、vadd_comm で入れ替えると h: -v + u = 0 です。vneg_vadd を逆向きに使って(v を入れます)0 を -v + v に変えると h: -v + u = -v + v で、vadd_left_cancel が前の -v を消します。",
         "rw [vsub_def] at h, rw [vadd_comm] at h, rw [← vneg_vadd v] at h, apply vadd_left_cancel at h, exact h"
       ]
+    },
+    "less.1": {
+      "name": "小さい",
+      "teaches": "新しい記号 <(小さい)とルールカード lt_trans: a < b かつ b < c なら a < c。have に仮定を二つ入れてつなぐ",
+      "hints": [
+        "新しい木に来ました。この木の数は代数の木の数そのままですが、大きさを比べられるようになります。a < b は a が b より小さいという意味です。こういう数を実数と呼びます。最初のルールカード lt_trans は「小さい」をつなぎます。a < b かつ b < c なら a < c です。",
+        "have に lt_trans を置いて h1 と h2 を入れると a < c ができます。それと h3 をもう一度つなげば a < d です。",
+        "have h4 := lt_trans h1 h2, have h5 := lt_trans h4 h3, exact h5"
+      ]
+    },
+    "less.2": {
+      "name": "互いに小さいことはない",
+      "teaches": "ルールカード lt_irrefl: どの数も自分より小さくはない。a < a が出たら矛盾",
+      "hints": [
+        "ルールカードがもう一枚来ました。lt_irrefl は a < a となる数はないと言っています。このカードを a < a の形の仮定に当てると False になります。a が b より小さく、同時に b が a より小さいことはありません。二つをつなぐと何が出るか見てみましょう。",
+        "have に lt_trans を置いて h1 と h2 を入れると a < a ができます。apply に lt_irrefl を置いてその仮定に当てると False になるので、そのまま差し出します。",
+        "have h3 := lt_trans h1 h2, apply lt_irrefl at h3, exact h3"
+      ]
+    },
+    "less.3": {
+      "name": "小さければ異なる",
+      "teaches": "a < b なら二つの数は異なる。ゴールの ≠ は intro で受ける",
+      "hints": [
+        "a が b より小さければ、二つは同じ数ではありえません。ゴールの ≠ は体のワールドと同じく矢印です。等しいと仮定して矛盾を探しましょう。",
+        "intro で h2: b = a を受け、h2 で h の b を a に書き換えると h が a < a になります。lt_irrefl を h に当てれば False です。",
+        "intro, rw [h2] at h, apply lt_irrefl at h, exact h"
+      ]
+    },
+    "less.4": {
+      "name": "小さいか等しい",
+      "teaches": "新しい記号 ≤ と定義カード le_def: a ≤ b は a < b または a = b の略記",
+      "hints": [
+        "a ≤ b は a が b より小さいか等しいという意味です。新しいものではなく、a < b ∨ a = b の略記です。定義カード le_def で略記を開けます。開いたら、どちらを示すか選ぶだけです。",
+        "le_def でゴールを a < b ∨ a = b に開きます。持っているのは a < b なので left を選んで h を差し出します。",
+        "rw [le_def], left, exact h"
+      ]
+    },
+    "less.5": {
+      "name": "練習: 等しくてもよい",
+      "teaches": "どの数も自分以下である。今度は「等しい」の側を選ぶ",
+      "hints": [
+        "a ≤ a です。小さくはありませんが、等しいからです。略記を開いて、合う側を選びましょう。",
+        "le_def で開くと a < a ∨ a = a です。right を選べば a = a が残ります。",
+        "rw [le_def], right, rfl"
+      ]
+    },
+    "less.6": {
+      "name": "≤ と < をつなぐ",
+      "teaches": "仮定の ≤ を開いて二つの場合に分ける。等しい場合は等式で書き換える",
+      "hints": [
+        "a ≤ b かつ b < c なら a < c です。仮定 h1 の ≤ を開くと「または」が出ます。小さい場合と等しい場合を別々に示せば大丈夫です。",
+        "le_def を h1 に使って開き、cases で分けます。a < b の場合は lt_trans で h2 とつなぎます。a = b の場合は h1 でゴールの a を b に書き換えれば、h2 がそのままゴールです。",
+        "rw [le_def] at h1, cases h1, have h3 := lt_trans h1 h2, exact h3, rw [h1], exact h2"
+      ]
+    },
+    "less.7": {
+      "name": "練習: 順番を変えてつなぐ",
+      "teaches": "「小さい」の次に「以下」が来てもつなげる。等式を逆向きに使う",
+      "hints": [
+        "今度は a < b が先で b ≤ c が後です。前の番と同じ道です。等しい場合に等式をどちら向きに使うかだけ気をつけましょう。",
+        "le_def を h2 に使って開き、cases で分けます。b < c の場合は lt_trans でつなぎます。b = c の場合は h2 を逆向きに使ってゴールの c を b に書き換えれば、h1 がそのままゴールです。",
+        "rw [le_def] at h2, cases h2, have h3 := lt_trans h1 h2, exact h3, rw [← h2], exact h1"
+      ]
+    },
+    "less.8": {
+      "name": "≤ をつなぐ",
+      "teaches": "≤ もつなげる。前のカードで「小さい」を作り、le_of_lt で渡す",
+      "hints": [
+        "a ≤ b かつ b ≤ c なら a ≤ c です。開く仮定は一つで十分です。残りはこれまでに得たカードがやってくれます。",
+        "le_def を h2 に使って開き、cases で分けます。b < c の場合は lt_of_le_of_lt に h1 と h2 を入れて a < c を作り、apply に le_of_lt を置いてゴールを a < c に変えてから差し出します。b = c の場合は h2 を逆向きに使ってゴールを a ≤ b に変えます。",
+        "rw [le_def] at h2, cases h2, have h3 := lt_of_le_of_lt h1 h2, apply le_of_lt, exact h3, rw [← h2], exact h1"
+      ]
+    },
+    "less.9": {
+      "name": "三つのうち一つ",
+      "teaches": "ルールカード lt_trichotomy: 二つの数は小さいか、等しいか、大きい。三つの場合を順に分ける",
+      "hints": [
+        "ルールカード lt_trichotomy は、どの二つの数も比べられると言っています。a < b か a = b か b < a です。これを二つの場合に減らしましょう。a ≤ b か b < a です。",
+        "have に lt_trichotomy を置いて a と b を入れ、cases で分けます。一つ目の場合は left を選んで le_of_lt で渡します。残りをもう一度分けると、等しい場合は left を選んで h で書き換えてから le_refl、最後の場合は right です。",
+        "have h := lt_trichotomy a b, cases h, left, apply le_of_lt, exact h, cases h, left, rw [h], apply le_refl, right, exact h"
+      ]
+    },
+    "less.10": {
+      "name": "両側から以下なら",
+      "teaches": "a ≤ b かつ b ≤ a なら a = b。小さい場合は矛盾で閉じる",
+      "hints": [
+        "a ≤ b かつ b ≤ a なら二つの数は等しいです。二つの数が等しいことを示すのによく使う道です。h1 を開いて、a < b の場合がなぜありえないかを示しましょう。",
+        "le_def を h1 に使って開き、cases で分けます。a < b の場合は lt_of_lt_of_le に h1 と h2 を入れると a < a が出ます。lt_irrefl を当てて False にし、contradiction で閉じます。a = b の場合は h1 がそのままゴールです。",
+        "rw [le_def] at h1, cases h1, have h3 := lt_of_lt_of_le h1 h2, apply lt_irrefl at h3, contradiction, exact h1"
+      ]
+    },
+    "less.11": {
+      "name": "両辺に足す",
+      "teaches": "ルールカード add_lt_add_right: 両辺に同じ数を足しても「小さい」は変わらない。前に足した形は順番を入れ替えて合わせる",
+      "hints": [
+        "ルールカード add_lt_add_right は a < b なら a + c < b + c だと言っています。両辺の後ろに同じ数を足すカードです。前に足した形も正しいです。足す順番は入れ替えられるからです。",
+        "rw に add_comm を置き、ゴールの c + a をタップして a + c に、c + b もタップして変えます。apply に add_lt_add_right を置くとゴールが a < b になります。",
+        "rw [add_comm c a], rw [add_comm c b], apply add_lt_add_right, exact h"
+      ]
+    },
+    "less.12": {
+      "name": "不等式どうしを足す",
+      "teaches": "「小さい」二つを辺ごとに足す。片方ずつ足してからつなぐ",
+      "hints": [
+        "a < b かつ c < d なら a + c < b + d です。一度に行かず、真ん中に b + c を置きましょう。a + c < b + c で、b + c < b + d です。",
+        "have に add_lt_add_right を置いて h1 と c を入れると a + c < b + c ができます。add_lt_add_left に h2 と b を入れると b + c < b + d ができます。二つを lt_trans でつなぎます。",
+        "have h3 := add_lt_add_right h1 c, have h4 := add_lt_add_left h2 b, have h5 := lt_trans h3 h4, exact h5"
+      ]
+    },
+    "less.13": {
+      "name": "負の数の反数は正",
+      "teaches": "a < 0 なら 0 < -a。両辺に -a を足して整理する",
+      "hints": [
+        "0 より小さい数を負の数、0 より大きい数を正の数といいます。負の数の反数は正の数です。a < 0 の両辺に何を足せば左辺が 0 になるか考えてみましょう。",
+        "have に add_lt_add_right を置いて h と -a を入れると a + -a < 0 + -a ができます。add_neg で左辺を 0 に、zero_add で右辺を -a に縮めます。",
+        "have h2 := add_lt_add_right h (-a), rw [add_neg] at h2, rw [zero_add] at h2, exact h2"
+      ]
+    },
+    "less.14": {
+      "name": "練習: 正の数の反数は負",
+      "teaches": "0 < a なら -a < 0。前の番と同じ道",
+      "hints": [
+        "今度は逆です。正の数の反数は負の数です。前の番と同じ数を足せば大丈夫です。",
+        "have に add_lt_add_right を置いて h と -a を入れると 0 + -a < a + -a ができます。zero_add と add_neg で縮めます。",
+        "have h2 := add_lt_add_right h (-a), rw [zero_add] at h2, rw [add_neg] at h2, exact h2"
+      ]
+    },
+    "less.15": {
+      "name": "差が正",
+      "teaches": "a < b なら b - a は正。不等式を 0 と比べる形に変える",
+      "hints": [
+        "a < b ということと b - a が正であることは同じことです。不等式を 0 と比べる形に変えると、掛け算のルールが使えるようになります。両辺に -a を足してみましょう。",
+        "have に add_lt_add_right を置いて h と -a を入れると a + -a < b + -a ができます。add_neg で左辺を 0 に縮め、sub_def を逆向きに使って b + -a を b - a にまとめます。",
+        "have h2 := add_lt_add_right h (-a), rw [add_neg] at h2, rw [← sub_def] at h2, exact h2"
+      ]
+    },
+    "less.16": {
+      "name": "練習: 差が正なら",
+      "teaches": "逆向き: b - a が正なら a < b",
+      "hints": [
+        "前の番を逆にたどります。b - a が正なら a < b です。今度は両辺に a を足します。",
+        "have に add_lt_add_right を置いて h と a を入れると 0 + a < b - a + a ができます。zero_add で左辺を縮め、足し算と引き算のワールドのカード sub_add_cancel で右辺を b に縮めます。",
+        "have h2 := add_lt_add_right h a, rw [zero_add] at h2, rw [sub_add_cancel] at h2, exact h2"
+      ]
+    },
+    "less.17": {
+      "name": "反数をつけると向きが変わる",
+      "teaches": "a < b なら -b < -a。両辺に -a + -b を足す",
+      "hints": [
+        "両辺に反数をつけると不等号の向きが変わります。1 < 2 ですが -2 < -1 です。両辺に -a と -b をまとめて足すと、左では a が、右では b が消えます。",
+        "have に add_lt_add_right を置いて h と -a + -b を入れます。add_assoc を逆向きに使って a + -a をまとめ、add_neg と zero_add で縮めると左辺が -b です。右辺は add_comm に -a を入れて -b + -a に変えてから同じように縮めます。",
+        "have h2 := add_lt_add_right h (-a + -b), rw [← add_assoc] at h2, rw [add_neg] at h2, rw [zero_add] at h2, rw [add_comm (-a) (-b)] at h2, rw [← add_assoc] at h2, rw [add_neg] at h2, rw [zero_add] at h2, exact h2"
+      ]
+    },
+    "less.18": {
+      "name": "≤ の両辺に足す",
+      "teaches": "≤ の両辺にも同じ数を足せる。小さい場合と等しい場合に分ける",
+      "hints": [
+        "a ≤ b なら a + c ≤ b + c です。ルールカードは「小さい」についてだけなので、仮定を開いて小さい場合と等しい場合に分けます。",
+        "le_def を h に使って開き、cases で分けます。小さい場合は le_of_lt でゴールを a + c < b + c に変えて add_lt_add_right を当てます。等しい場合は h で書き換えれば le_refl です。",
+        "rw [le_def] at h, cases h, apply le_of_lt, apply add_lt_add_right, exact h, rw [h], apply le_refl"
+      ]
+    },
+    "less.19": {
+      "name": "ボス: ≤ どうしを足す",
+      "teaches": "≤ 二つを辺ごとに足す。真ん中の数を置いて le_trans でつなぐ",
+      "hints": [
+        "a ≤ b かつ c ≤ d なら a + c ≤ b + d です。12 番で「小さい」どうしを足したように、真ん中に b + c を置きましょう。今度は前に足すカードがないので、順番を入れ替えて合わせます。",
+        "have に add_le_add_right を置き、h1 と c で a + c ≤ b + c を、h2 と b で c + b ≤ d + b を作ります。二つ目は add_comm に c と b、d と b を入れて b + c ≤ b + d に変えます。二つを le_trans でつなぎます。",
+        "have h3 := add_le_add_right h1 c, have h4 := add_le_add_right h2 b, rw [add_comm c b] at h4, rw [add_comm d b] at h4, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "less.c1": {
+      "name": "挑戦: 以下なら大きくはなれない",
+      "teaches": "a ≤ b と b < a は同時には成り立たない",
+      "hints": [
+        "a ≤ b なのに b < a ということはありません。二つをつなぐと何が出るでしょうか。",
+        "have に lt_of_le_of_lt を置いて h1 と h2 を入れると a < a ができます。lt_irrefl を当てれば False です。",
+        "have h3 := lt_of_le_of_lt h1 h2, apply lt_irrefl at h3, exact h3"
+      ]
+    },
+    "less.c2": {
+      "name": "挑戦: 異なれば小さいか大きい",
+      "teaches": "二つの数が異なれば片方が小さい。三つのうち真ん中の場合を仮定で消す",
+      "hints": [
+        "二つの数が異なれば、どちらかがより小さいです。三つの場合のうち「等しい」だけ消せば大丈夫です。仮定 h は矢印です。a = b を渡すと False を返します。",
+        "have に lt_trichotomy を置いて a と b を入れ、cases で分けます。一つ目の場合は left です。残りをもう一度分けると、等しい場合は apply に h を置いて h2 に当てると False になり、contradiction で閉じます。最後の場合は right です。",
+        "have h2 := lt_trichotomy a b, cases h2, left, exact h2, cases h2, apply h at h2, contradiction, right, exact h2"
+      ]
+    },
+    "less.c3": {
+      "name": "挑戦: 二倍どうしを比べる",
+      "teaches": "a + a < b + b なら a < b。割り算なしで三つの場合に分け、二つを矛盾で閉じる",
+      "hints": [
+        "二倍が小さければ、元の数も小さいです。2 で割ればよさそうですが、まだ割り算は使えません。a と b を比べて三つの場合に分け、a < b でない二つの場合が仮定と合わないことを示しましょう。",
+        "have に lt_trichotomy を置いて a と b を入れ、cases で分けます。一つ目の場合はそのままゴールです。等しい場合は h2 で h を書き換えると b + b < b + b になり、lt_irrefl で矛盾です。b < a の場合は add_lt_add に h2 を二回入れて b + b < a + a を作り、h と一緒に lt_asymm に入れると False です。",
+        "have h2 := lt_trichotomy a b, cases h2, exact h2, cases h2, rw [h2] at h, apply lt_irrefl at h, contradiction, have h3 := add_lt_add h2 h2, have h4 := lt_asymm h h3, contradiction"
+      ]
+    },
+    "posit.1": {
+      "name": "正の数どうしの積",
+      "teaches": "ルールカード mul_pos: 正の数どうしの積は正",
+      "hints": [
+        "掛け算と順序をつなぐルールは一枚だけです。mul_pos は正の数二つの積は正だと言っています。残りはすべてここから出てきます。まず正の数を三つ掛けてみましょう。",
+        "have に mul_pos を置いて ha と hb を入れると 0 < a * b ができます。それと hc をもう一度入れれば 0 < a * b * c です。",
+        "have h := mul_pos ha hb, have h2 := mul_pos h hc, exact h2"
+      ]
+    },
+    "posit.2": {
+      "name": "正の数を掛けてもそのまま",
+      "teaches": "両辺に正の数を掛けても「小さい」は変わらない。差が正という形に変えて mul_pos を使う",
+      "hints": [
+        "a < b の両辺に正の数 c を掛けると c * a < c * b です。mul_pos は 0 と比べる話しかしないので、まず a < b を「b - a は正」という形に変えましょう。",
+        "have に sub_pos を置いて h を入れると 0 < b - a ができます。hc と一緒に mul_pos に入れると 0 < c * (b - a) です。mul_sub で展開し、apply に lt_of_sub_pos を置いてその仮定に当てると c * a < c * b になります。",
+        "have h2 := sub_pos h, have h3 := mul_pos hc h2, rw [mul_sub] at h3, apply lt_of_sub_pos at h3, exact h3"
+      ]
+    },
+    "posit.3": {
+      "name": "練習: 後ろに掛ける",
+      "teaches": "後ろに掛けた形は順番を入れ替えて前の番のカードに合わせる",
+      "hints": [
+        "正の数を後ろに掛けても同じです。掛ける順番は入れ替えられます。",
+        "mul_comm に a と c、b と c を入れてゴールを c * a < c * b に変えます。apply に mul_lt_mul_left を置くとゴールが二つに分かれます。hc と h を順に差し出します。",
+        "rw [mul_comm a c], rw [mul_comm b c], apply mul_lt_mul_left, exact hc, exact h"
+      ]
+    },
+    "posit.4": {
+      "name": "0 は 1 より小さい",
+      "teaches": "0 < 1 はルールではなく定理。1 < 0 なら (-1) * (-1) が正になることから出る",
+      "hints": [
+        "0 < 1 は当たり前に見えますが、ルールカードにはありません。0 と 1 を比べて三つの場合に分けましょう。等しいことはありません(体のワールドの zero_ne_one)。1 < 0 だとすると -1 が正で、正の数どうしの積 (-1) * (-1) も正です。ところがその積は 1 です。",
+        "have に lt_trichotomy を置いて 0 と 1 を入れ、cases で分けます。一つ目の場合はそのままゴールです。等しい場合は zero_ne_one を当てて False にし、contradiction で閉じます。1 < 0 の場合は neg_pos_of_neg で 0 < -1 を作り、mul_pos に二回入れます。環のワールドのカード neg_mul_neg で -1 * -1 を 1 * 1 に変え、mul_one で縮めます。",
+        "have h := lt_trichotomy 0 1, cases h, exact h, cases h, apply zero_ne_one at h, contradiction, have h2 := neg_pos_of_neg h, have h3 := mul_pos h2 h2, rw [neg_mul_neg] at h3, rw [mul_one] at h3, exact h3"
+      ]
+    },
+    "posit.5": {
+      "name": "練習: 2 は正",
+      "teaches": "0 < 1 + 1。カードを have で取り出して仮定として使う",
+      "hints": [
+        "1 が正なので 1 + 1 も正です。材料なしで使えるカードは、have にそのまま置いて取り出すと仮定になります。",
+        "have に zero_lt_one を置いて取り出します。add_lt_add に二回入れると 0 + 0 < 1 + 1 ができます。add_zero で左辺を縮めます。",
+        "have h := zero_lt_one, have h2 := add_lt_add h h, rw [add_zero] at h2, exact h2"
+      ]
+    },
+    "posit.6": {
+      "name": "練習: 1 を足すと大きくなる",
+      "teaches": "a < a + 1。0 < 1 の両辺に a を足す",
+      "hints": [
+        "どんな数も 1 を足すと大きくなります。0 < 1 の両辺の前に a を足しましょう。",
+        "have に zero_lt_one を置いて取り出し、add_lt_add_left にそれと a を入れると a + 0 < a + 1 ができます。add_zero で左辺を縮めます。",
+        "have h := zero_lt_one, have h2 := add_lt_add_left h a, rw [add_zero] at h2, exact h2"
+      ]
+    },
+    "posit.7": {
+      "name": "負の数を掛けると向きが変わる",
+      "teaches": "両辺に負の数を掛けると不等号の向きが変わる。-c は正なので、それを掛けてから反数をつける",
+      "hints": [
+        "両辺に負の数を掛けると不等号の向きが変わります。学校で覚えた規則ですが、ここでは定理です。c が負なら -c は正です。-c を掛けた不等式を作り、両辺に反数をつけて向きを変えましょう。",
+        "neg_pos_of_neg に hc を入れて 0 < -c を作り、mul_lt_mul_left にそれと h を入れると -c * a < -c * b ができます。neg_mul を二回使って -(c * a) < -(c * b) に変え、apply に neg_lt_neg を置いて当てると向きが変わります。neg_neg を二回使って重なった符号を消します。",
+        "have h2 := neg_pos_of_neg hc, have h3 := mul_lt_mul_left h2 h, rw [neg_mul] at h3, rw [neg_mul] at h3, apply neg_lt_neg at h3, rw [neg_neg] at h3, rw [neg_neg] at h3, exact h3"
+      ]
+    },
+    "posit.8": {
+      "name": "二乗は負にならない",
+      "teaches": "どんな数も二乗すると 0 以上。負、0、正の三つの場合に分ける",
+      "hints": [
+        "どんな数も自分自身と掛けると 0 より小さくはなりません。a が負か、0 か、正かで分けましょう。負のときは (-a) * (-a) が a * a と等しいことを使います。",
+        "have に lt_trichotomy を置いて a と 0 を入れ、cases で分けます。負の場合は neg_pos_of_neg で 0 < -a を作って mul_pos に二回入れ、neg_mul_neg で a * a に変えてから le_of_lt で渡します。0 の場合は h で書き換えて mul_zero を使えば le_refl です。正の場合は mul_pos に h を二回入れます。",
+        "have h := lt_trichotomy a 0, cases h, have h2 := neg_pos_of_neg h, have h3 := mul_pos h2 h2, rw [neg_mul_neg] at h3, apply le_of_lt, exact h3, cases h, rw [h], rw [mul_zero], apply le_refl, have h2 := mul_pos h h, apply le_of_lt, exact h2"
+      ]
+    },
+    "posit.9": {
+      "name": "0 以上の数を掛ける",
+      "teaches": "≤ の両辺に 0 以上の数を掛ける。仮定を二つ開いて場合を閉じる",
+      "hints": [
+        "a ≤ b の両辺に 0 以上の数 c を掛けると c * a ≤ c * b です。c が正のときと 0 のときに分け、正のときは a < b のときと a = b のときにもう一度分けます。",
+        "le_def を hc に使って開き、cases で分けます。c が正の場合は h も開いて分けます。小さい場合は le_of_lt と mul_lt_mul_left、等しい場合は h で書き換えれば le_refl です。c が 0 の場合は hc を逆向きに使って c を 0 に変え、zero_mul を二回使えば 0 ≤ 0 です。",
+        "rw [le_def] at hc, cases hc, rw [le_def] at h, cases h, apply le_of_lt, apply mul_lt_mul_left, exact hc, exact h, rw [h], apply le_refl, rw [← hc], rw [zero_mul], rw [zero_mul], apply le_refl"
+      ]
+    },
+    "posit.10": {
+      "name": "練習: 0 以上どうしの積",
+      "teaches": "0 以上の数どうしの積は 0 以上。前の番のカードに 0 を入れる",
+      "hints": [
+        "0 以上の数を二つ掛けると 0 以上です。前の番のカードで小さい側の数を 0 にすればすぐ出ます。",
+        "have に mul_le_mul_left を置いて ha と hb を入れると a * 0 ≤ a * b ができます。mul_zero で左辺を 0 に縮めます。",
+        "have h := mul_le_mul_left ha hb, rw [mul_zero] at h, exact h"
+      ]
+    },
+    "posit.11": {
+      "name": "≤ どうしを掛ける",
+      "teaches": "0 以上の数の間の ≤ 二つを辺ごとに掛ける。真ん中に a * d を置いてつなぐ",
+      "hints": [
+        "a ≤ b かつ c ≤ d のとき a * c ≤ b * d です。ただし掛ける数が 0 以上でなければなりません。真ん中に a * d を置きましょう。a * c ≤ a * d で、a * d ≤ b * d です。",
+        "mul_le_mul_left に ha と h2 を入れて a * c ≤ a * d を、hd と h1 を入れて d * a ≤ d * b を作ります。二つ目は mul_comm に d と a、d と b を入れて a * d ≤ b * d に変えます。二つを le_trans でつなぎます。",
+        "have h3 := mul_le_mul_left ha h2, have h4 := mul_le_mul_left hd h1, rw [mul_comm d a] at h4, rw [mul_comm d b] at h4, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "posit.12": {
+      "name": "正の数の逆数",
+      "teaches": "正の数は 0 でないので、逆数と掛ければ 1。仮定をカードで二回変える",
+      "hints": [
+        "体のワールドの mul_inv は a が 0 でないという仮定を受け取ります。正の数は 0 ではありません。前のワールドで得たカードがそれを言ってくれます。",
+        "apply に ne_of_gt を置いて h に当てると h が a ≠ 0 になります。そこに mul_inv を当てると a * a⁻¹ = 1 になります。",
+        "apply ne_of_gt at h, apply mul_inv at h, exact h"
+      ]
+    },
+    "posit.13": {
+      "name": "正の数の逆数は正",
+      "teaches": "正の数の逆数は正。逆数が 0 や負だと a * a⁻¹ = 1 と合わない",
+      "hints": [
+        "正の数の逆数も正です。0 と a⁻¹ を比べて三つの場合に分けましょう。逆数が 0 なら積が 0 になり、1 にはなれません。逆数が負なら、両辺に正の数 a を掛けると 1 < 0 が出ます。",
+        "have で lt_trichotomy 0 a⁻¹ と mul_inv_of_pos hp を取り出してから cases で分けます。等しい場合は h を逆向きに使って h2 を a * 0 = 1 に変え、mul_zero と zero_ne_one で False を作ります。負の場合は mul_lt_mul_left に hp と h を入れ、h2 と mul_zero で縮めると 1 < 0 です。zero_lt_one を取り出して一緒に lt_asymm に入れると False です。",
+        "have h := lt_trichotomy 0 a⁻¹, have h2 := mul_inv_of_pos hp, cases h, exact h, cases h, rw [← h] at h2, rw [mul_zero] at h2, apply zero_ne_one at h2, contradiction, have h3 := mul_lt_mul_left hp h, rw [h2] at h3, rw [mul_zero] at h3, have h4 := zero_lt_one, have h5 := lt_asymm h3 h4, contradiction"
+      ]
+    },
+    "posit.14": {
+      "name": "半分",
+      "teaches": "新しい数 half(半分)と定義カード half_def: half は 1 + 1 の逆数。半分は正",
+      "hints": [
+        "新しい数 half は半分、つまり 2 分の 1 です。定義カード half_def が言うとおり、1 + 1 の逆数です。あとで正の数を二つに分けるときに使います。まず半分が正であることを示しましょう。",
+        "half_def でゴールの half を (1 + 1)⁻¹ に開きます。apply に inv_pos を置くとゴールが 0 < 1 + 1 になるので、zero_lt_two を差し出します。",
+        "rw [half_def], apply inv_pos, exact zero_lt_two"
+      ]
+    },
+    "posit.15": {
+      "name": "練習: 半分二つで一つ",
+      "teaches": "half + half = 1。1 を掛けた形に書いてまとめると、1 + 1 とその逆数の積",
+      "hints": [
+        "半分と半分を足すと 1 です。half を 1 * half と書けば、二つを (1 + 1) * half にまとめられます。それは 1 + 1 とその逆数の積です。",
+        "one_mul を逆向きに使い、前の half をタップして 1 * half に変え、後ろの half もタップして変えます。add_mul を逆向きに使って (1 + 1) * half にまとめ、half_def で half を開きます。apply に mul_inv_of_pos を置くとゴールが 0 < 1 + 1 になるので、zero_lt_two を差し出します。",
+        "nth_rw 1 [← one_mul half], nth_rw 2 [← one_mul half], rw [← add_mul], rw [half_def], apply mul_inv_of_pos, exact zero_lt_two"
+      ]
+    },
+    "posit.16": {
+      "name": "半分と半分を足すと",
+      "teaches": "a * half + a * half = a。どんな数も等しい二つに分けられる",
+      "hints": [
+        "a の半分と a の半分を足すと a です。極限を扱うとき、許される差を二つに分けて使うのにこのカードを使います。a でくくると前の番の形が出てきます。",
+        "mul_add を逆向きに使って a * (half + half) にまとめます。two_halves で half + half を 1 に変え、mul_one で消します。",
+        "rw [← mul_add], rw [two_halves], rw [mul_one], rfl"
+      ]
+    },
+    "posit.17": {
+      "name": "練習: 正の数の半分は正",
+      "teaches": "正の数の半分は正。mul_pos をゴールに当てるとゴールが二つに分かれる",
+      "hints": [
+        "正の数の半分も正です。正の数どうしの積だからです。",
+        "apply に mul_pos を置くとゴールが 0 < a と 0 < half に分かれます。h と half_pos を順に差し出します。",
+        "apply mul_pos, exact h, exact half_pos"
+      ]
+    },
+    "posit.18": {
+      "name": "両方より小さい正の数",
+      "teaches": "正の数が二つあれば、小さいほうを選べる。「かつ」(∧)は constructor で分けて示す",
+      "hints": [
+        "正の数 a と b があれば、「e より小さい数は a よりも b よりも小さい」となる正の数 e があります。二つのうち大きくないほうを出せば大丈夫です。どちらが小さいかは分からないので le_or_lt で分けます。ゴールの「かつ」(∧)は constructor で二つに分け、一つずつ示します。",
+        "have に le_or_lt を置いて a と b を入れ、cases で分けます。a ≤ b の場合は use で a を出し、constructor で分けます。0 < a は ha です。後ろのほうは intro を二回して y と h2: y < a を受け、もう一度 constructor で分けて h2 と lt_of_lt_of_le h2 h を差し出します。b < a の場合は b を出し、lt_trans で同じことをします。",
+        "have h := le_or_lt a b, cases h, use a, constructor, exact ha, intro, intro, constructor, exact h2, have h3 := lt_of_lt_of_le h2 h, exact h3, use b, constructor, exact hb, intro, intro, constructor, have h3 := lt_trans h2 h, exact h3, exact h2"
+      ]
+    },
+    "posit.19": {
+      "name": "ボス: 正の数の不等式どうしを掛ける",
+      "teaches": "正の数の間の「小さい」二つを辺ごとに掛ける。真ん中に b * c を置いてつなぐ",
+      "hints": [
+        "a < b かつ c < d で、a と c が正なら a * c < b * d です。真ん中に b * c を置きましょう。後ろの不等式には b が正であることが必要です。",
+        "mul_lt_mul_right に hc と h1 を入れると a * c < b * c ができます。lt_trans に ha と h1 を入れて 0 < b を作り、mul_lt_mul_left にそれと h2 を入れると b * c < b * d ができます。二つを lt_trans でつなぎます。",
+        "have h3 := mul_lt_mul_right hc h1, have h4 := lt_trans ha h1, have h5 := mul_lt_mul_left h4 h2, have h6 := lt_trans h3 h5, exact h6"
+      ]
+    },
+    "posit.c1": {
+      "name": "挑戦: 間にある数",
+      "teaches": "二つの数の間にはいつも別の数がある。二つを足したものの半分を出す",
+      "hints": [
+        "a < b ならその間に数が一つあります。真ん中、つまり a と b を足したものの半分を出しましょう。a の半分二つを足すと a、b の半分二つを足すと b になることを使えば、両側とも示せます。",
+        "use で (a + b) * half を出し、add_mul で展開します。half_pos を取り出して h と一緒に mul_lt_mul_right に入れると a * half < b * half ができます。constructor で分けたあと、前のほうは両辺の前に a * half を足して half_add_half で縮めます。後ろのほうは両辺の後ろに b * half を足して同じカードで縮めます。",
+        "use (a + b) * half, rw [add_mul], have h2 := half_pos, have h3 := mul_lt_mul_right h2 h, constructor, have h4 := add_lt_add_left h3 (a * half), rw [half_add_half] at h4, exact h4, have h4 := add_lt_add_right h3 (b * half), rw [half_add_half] at h4, exact h4"
+      ]
+    },
+    "posit.c2": {
+      "name": "挑戦: 逆数は向きが変わる",
+      "teaches": "正の数の間で a < b なら b⁻¹ < a⁻¹。両辺に二つの逆数を順に掛ける",
+      "hints": [
+        "正の数どうしでは、大きい数の逆数のほうが小さいです。2 < 3 ですが、3 分の 1 は 2 分の 1 より小さいです。a < b の両辺に a⁻¹ を掛け、さらに b⁻¹ を掛けましょう。二つの逆数が正であることは前に見ました。",
+        "lt_trans で 0 < b を作り、inv_pos で二つの逆数が正であることを取り出します。mul_lt_mul_left に h3 と h を入れると a⁻¹ * a < a⁻¹ * b です。mul_comm と mul_inv_of_pos で左辺を 1 に変えます。もう一度 mul_lt_mul_left に h4 とその不等式を入れ、mul_one で左辺を、mul_left_comm と mul_comm と mul_inv_of_pos と mul_one で右辺を整理します。",
+        "have h2 := lt_trans ha h, have h3 := inv_pos ha, have h4 := inv_pos h2, have h5 := mul_lt_mul_left h3 h, rw [mul_comm] at h5, have h6 := mul_inv_of_pos ha, rw [h6] at h5, have h7 := mul_lt_mul_left h4 h5, rw [mul_one] at h7, rw [mul_left_comm] at h7, rw [mul_comm b⁻¹ b] at h7, have h8 := mul_inv_of_pos h2, rw [h8] at h7, rw [mul_one] at h7, exact h7"
+      ]
+    },
+    "abs.1": {
+      "name": "絶対値",
+      "teaches": "新しい記号 abs(絶対値)と定義カード abs_of_nonneg: 0 以上の数の絶対値はその数",
+      "hints": [
+        "abs a は a の絶対値、つまり 0 から a までの距離です。定義は二つに分かれています。一枚目のカード abs_of_nonneg は、a が 0 以上なら abs a = a だと言っています。このカードは 0 ≤ a の形の仮定を受け取ります。1 についてそういう仮定を作ってみましょう。",
+        "have に zero_lt_one を置いて取り出し、apply に le_of_lt を置いて当てると 0 ≤ 1 になります。そこに abs_of_nonneg を当てると abs 1 = 1 になります。",
+        "have h := zero_lt_one, apply le_of_lt at h, apply abs_of_nonneg at h, exact h"
+      ]
+    },
+    "abs.2": {
+      "name": "練習: 0 の絶対値",
+      "teaches": "abs 0 = 0。カードをゴールに当てると 0 ≤ 0 が残る",
+      "hints": [
+        "0 の絶対値は 0 です。今度はカードをゴールに当ててみましょう。",
+        "apply に abs_of_nonneg を置くとゴールが 0 ≤ 0 になります。apply に le_refl を置けば閉じます。",
+        "apply abs_of_nonneg, apply le_refl"
+      ]
+    },
+    "abs.3": {
+      "name": "負の数の絶対値",
+      "teaches": "定義カード abs_of_neg: 負の数の絶対値は符号を取った数",
+      "hints": [
+        "定義の二枚目のカード abs_of_neg は、a が負なら abs a = -a だと言っています。負の数に反数をつけると正になるので、符号を取ることになります。-1 に使ってみましょう。",
+        "have に zero_lt_one を置いて取り出し、neg_neg_of_pos を当てると -1 < 0 になります。そこに abs_of_neg を当てると abs (-1) = - -1 になり、neg_neg で重なった符号を消します。",
+        "have h := zero_lt_one, apply neg_neg_of_pos at h, apply abs_of_neg at h, rw [neg_neg] at h, exact h"
+      ]
+    },
+    "abs.4": {
+      "name": "絶対値は負にならない",
+      "teaches": "絶対値はいつも 0 以上。0 以上のときと負のときに分けて定義を使う",
+      "hints": [
+        "絶対値は距離なので負にはなれません。絶対値を扱うときはいつも同じ道を行きます。中の数が 0 以上か負かで分け、場合ごとに合う定義カードで abs をはずします。",
+        "have に le_or_lt を置いて 0 と a を入れ、cases で分けます。0 ≤ a の場合は abs_of_nonneg h で等式を取り出してゴールを書き換えれば、h がそのままゴールです。a < 0 の場合は abs_of_neg h で書き換えるとゴールが 0 ≤ -a になり、le_of_lt と neg_pos_of_neg で閉じます。",
+        "have h := le_or_lt 0 a, cases h, have h2 := abs_of_nonneg h, rw [h2], exact h, have h2 := abs_of_neg h, rw [h2], apply le_of_lt, apply neg_pos_of_neg, exact h"
+      ]
+    },
+    "abs.5": {
+      "name": "0 以下の数の絶対値",
+      "teaches": "a ≤ 0 なら abs a = -a。0 のときは一枚目の定義カードで閉じる",
+      "hints": [
+        "二枚目の定義カードは負の数のことしか言っていません。a が 0 のときも abs a = -a は正しいです。両辺とも 0 だからです。仮定を開いて分けましょう。",
+        "le_def を h に使って開き、cases で分けます。負の場合は abs_of_neg をゴールに当てます。0 の場合は h で a を 0 に変えて neg_zero を使うと abs 0 = 0 が残ります。abs_of_nonneg を当てて le_refl で閉じます。",
+        "rw [le_def] at h, cases h, apply abs_of_neg, exact h, rw [h], rw [neg_zero], apply abs_of_nonneg, apply le_refl"
+      ]
+    },
+    "abs.6": {
+      "name": "数は自分の絶対値以下",
+      "teaches": "a ≤ abs a。負のときは 0 を間に置いてつなぐ",
+      "hints": [
+        "どんな数も自分の絶対値より大きくはありません。0 以上なら二つは等しいです。負なら a は 0 より小さく、絶対値は 0 以上です。",
+        "have に le_or_lt を置いて 0 と a を入れ、cases で分けます。0 ≤ a の場合は abs_of_nonneg h で書き換えれば le_refl です。a < 0 の場合は abs_nonneg a を取り出し、h と一緒に lt_of_lt_of_le に入れて a < abs a を作ってから le_of_lt で渡します。",
+        "have h := le_or_lt 0 a, cases h, have h2 := abs_of_nonneg h, rw [h2], apply le_refl, have h2 := abs_nonneg a, have h3 := lt_of_lt_of_le h h2, apply le_of_lt, exact h3"
+      ]
+    },
+    "abs.7": {
+      "name": "反数の絶対値",
+      "teaches": "abs (-a) = abs a。負、0、正の三つの場合で両辺の abs をはずす",
+      "hints": [
+        "a と -a は 0 から同じ距離にあります。三つの場合に分けましょう。どの場合も a と -a のうち片方が負で片方が正です。",
+        "have に lt_trichotomy を置いて a と 0 を入れ、cases で分けます。a < 0 の場合は abs_of_neg h で右辺を -a に変え、abs_of_nonneg をゴールに当ててから le_of_lt と neg_pos_of_neg で閉じます。0 の場合は h で書き換えて neg_zero を使います。正の場合は neg_neg_of_pos で -a < 0 を作って左辺を - -a に変え、neg_neg で消してから、右辺を abs_of_nonneg ではずします。",
+        "have h := lt_trichotomy a 0, cases h, have h2 := abs_of_neg h, rw [h2], apply abs_of_nonneg, apply le_of_lt, apply neg_pos_of_neg, exact h, cases h, rw [h], rw [neg_zero], rfl, have h2 := neg_neg_of_pos h, have h3 := abs_of_neg h2, rw [h3], rw [neg_neg], have h4 := le_of_lt h, have h5 := abs_of_nonneg h4, rw [h5], rfl"
+      ]
+    },
+    "abs.8": {
+      "name": "練習: 反数も絶対値以下",
+      "teaches": "-a ≤ abs a。右辺を abs (-a) に変えれば前に見た形",
+      "hints": [
+        "-a も a の絶対値より大きくはありません。前の番のカードで右辺を -a の絶対値に変えてみましょう。",
+        "abs_neg を逆向きに使って abs a を abs (-a) に変えると、ゴールが -a ≤ abs (-a) です。apply に le_abs_self を置けば閉じます。",
+        "rw [← abs_neg], apply le_abs_self"
+      ]
+    },
+    "abs.9": {
+      "name": "絶対値が小さいということ",
+      "teaches": "a ≤ b かつ -a ≤ b なら abs a ≤ b。絶対値についての不等式を abs のない二つに変える",
+      "hints": [
+        "abs a ≤ b を示すには a ≤ b と -a ≤ b を示せば十分です。絶対値は a と -a のどちらかだからです。このカードがあれば、絶対値をはずしたまま作業できます。",
+        "have に le_or_lt を置いて 0 と a を入れ、cases で分けます。0 ≤ a の場合は abs_of_nonneg h で書き換えれば h1 がそのままゴールです。a < 0 の場合は abs_of_neg h で書き換えれば h2 がそのままゴールです。",
+        "have h3 := le_or_lt 0 a, cases h3, have h4 := abs_of_nonneg h3, rw [h4], exact h1, have h4 := abs_of_neg h3, rw [h4], exact h2"
+      ]
+    },
+    "abs.10": {
+      "name": "練習: 「小さい」でも",
+      "teaches": "同じ道を < でもう一度歩く",
+      "hints": [
+        "「以下」の代わりに「小さい」でも同じ道です。",
+        "have に le_or_lt を置いて 0 と a を入れ、cases で分けます。場合ごとに合う定義カードで abs a を書き換えれば、h1 と h2 がそのままゴールです。",
+        "have h3 := le_or_lt 0 a, cases h3, have h4 := abs_of_nonneg h3, rw [h4], exact h1, have h4 := abs_of_neg h3, rw [h4], exact h2"
+      ]
+    },
+    "abs.11": {
+      "name": "0 以上の数は外へ",
+      "teaches": "a が 0 以上なら abs (a * b) = a * abs b。b の符号で分ける",
+      "hints": [
+        "積の絶対値を扱う最初の一歩です。a が 0 以上なら、a を絶対値の外に出せます。b が 0 以上か負かで分けましょう。負のときは a * b が 0 以下です。",
+        "have に le_or_lt を置いて 0 と b を入れ、cases で分けます。0 ≤ b の場合は mul_nonneg で 0 ≤ a * b を作って左辺をはずし、abs_of_nonneg h2 で右辺をはずします。b < 0 の場合は abs_of_neg h2 で右辺を a * -b に変え、mul_neg で -(a * b) にしてから abs_of_nonpos をゴールに当てます。残った a * b ≤ 0 は、mul_le_mul_left に h と b ≤ 0 を入れて mul_zero で縮めて作ります。",
+        "have h2 := le_or_lt 0 b, cases h2, have h3 := mul_nonneg h h2, have h4 := abs_of_nonneg h3, rw [h4], have h5 := abs_of_nonneg h2, rw [h5], rfl, have h3 := abs_of_neg h2, rw [h3], rw [mul_neg], apply abs_of_nonpos, have h4 := le_of_lt h2, have h5 := mul_le_mul_left h h4, rw [mul_zero] at h5, exact h5"
+      ]
+    },
+    "abs.12": {
+      "name": "積の絶対値",
+      "teaches": "abs (a * b) = abs a * abs b。a が負なら符号を b に渡して前の番のカードを使う",
+      "hints": [
+        "積の絶対値は絶対値の積です。a が 0 以上なら前の番そのままです。a が負なら a * b を (-a) * (-b) と書き直しましょう。-a は正で、-b の絶対値は b の絶対値と等しいです。",
+        "have に le_or_lt を置いて 0 と a を入れ、cases で分けます。0 ≤ a の場合は abs_of_nonneg h で書き換えて abs_mul_of_nonneg を当てます。a < 0 の場合は abs_of_neg h で書き換えたあと、neg_mul_neg を逆向きに使って(a * b をタップ)左辺を abs (-a * -b) に、abs_neg を逆向きに使って(abs b をタップ)右辺を -a * abs (-b) に変えます。abs_mul_of_nonneg を当てると 0 ≤ -a が残ります。",
+        "have h := le_or_lt 0 a, cases h, have h2 := abs_of_nonneg h, rw [h2], apply abs_mul_of_nonneg, exact h, have h2 := abs_of_neg h, rw [h2], rw [← neg_mul_neg a b], rw [← abs_neg b], apply abs_mul_of_nonneg, apply le_of_lt, apply neg_pos_of_neg, exact h"
+      ]
+    },
+    "abs.13": {
+      "name": "ボス: 三角不等式",
+      "teaches": "abs (a + b) ≤ abs a + abs b。絶対値をはずすカードを当てると、不等式どうしの足し算が二つになる",
+      "hints": [
+        "三角不等式です。足したものの絶対値は、絶対値を足したものより大きくはなりません。極限の証明のほとんどがこの不等式に頼っています。場合分けは必要ありません。abs_le_of をゴールに当てると、和に絶対値のない不等式が二つ残ります。",
+        "apply に abs_le_of を置くとゴールが a + b ≤ abs a + abs b と -(a + b) ≤ abs a + abs b に分かれます。一つ目は add_le_add を当てて le_abs_self を二回当てます。二つ目は neg_add_distrib で -a + -b に展開してから add_le_add を当て、neg_le_abs を二回当てます。",
+        "apply abs_le_of, apply add_le_add, apply le_abs_self, apply le_abs_self, rw [neg_add_distrib], apply add_le_add, apply neg_le_abs, apply neg_le_abs"
+      ]
+    },
+    "abs.c1": {
+      "name": "挑戦: 絶対値の絶対値",
+      "teaches": "abs (abs a) = abs a",
+      "hints": [
+        "絶対値を二回かぶせてもそのままです。中のものがすでに 0 以上だからです。",
+        "apply に abs_of_nonneg を置くとゴールが 0 ≤ abs a になります。abs_nonneg を当てれば閉じます。",
+        "apply abs_of_nonneg, apply abs_nonneg"
+      ]
+    },
+    "abs.c2": {
+      "name": "挑戦: 距離は順番を問わない",
+      "teaches": "abs (a - b) = abs (b - a)。二つの数の間の距離",
+      "hints": [
+        "abs (a - b) は a と b の間の距離です。どちらから測っても同じです。a - b と b - a は互いに反数です。",
+        "足し算と引き算のワールドのカード neg_sub を逆向きに使うと、左辺の a - b が -(b - a) に変わります。abs_neg で符号を消します。",
+        "rw [← neg_sub], rw [abs_neg], rfl"
+      ]
+    },
+    "abs.c3": {
+      "name": "挑戦: 絶対値が 0 なら",
+      "teaches": "abs a = 0 なら a = 0。a ≤ 0 と 0 ≤ a を別々に作って合わせる",
+      "hints": [
+        "0 からの距離が 0 なら、その数は 0 です。場合分けなしでもできます。a も -a も絶対値以下という二枚のカードから a ≤ 0 と 0 ≤ a を作り、「両側から以下なら等しい」のカードで合わせましょう。",
+        "le_abs_self a と neg_le_abs a を取り出し、h で二か所の abs a を 0 に変えると a ≤ 0 と -a ≤ 0 になります。add_le_add_right に二つ目と a を入れ、neg_add と zero_add で縮めると 0 ≤ a です。le_antisymm に二つを入れると a = 0 です。",
+        "have h2 := le_abs_self a, have h3 := neg_le_abs a, rw [h] at h2, rw [h] at h3, have h4 := add_le_add_right h3 a, rw [neg_add] at h4, rw [zero_add] at h4, have h5 := le_antisymm h2 h4, exact h5"
+      ]
     }
   },
   "cards": {
@@ -8055,6 +8598,201 @@
     },
     "Rng.compl_unique": {
       "about": "余事象は一つだけです。A と同時に起こらず、A と合わせると Ω になる事象は Aᶜ です。have に置いて仮定を二つ入れると B = Aᶜ が出てきます。"
+    },
+    "Rng.lt_trans": {
+      "about": "順序のルール: a < b かつ b < c なら a < c です。仮定を二つ受け取るカードなので have で使います。証明なしで受け入れます。"
+    },
+    "Rng.lt_irrefl": {
+      "about": "順序のルール: どの数も自分より小さくはありません。a < a の形の仮定に当てると False になります。証明なしで受け入れます。"
+    },
+    "Rng.le_def": {
+      "about": "定義: a ≤ b は a < b ∨ a = b の略記です。rw で略記を開き、← をオンにするとまとめ直します。"
+    },
+    "Rng.lt_trichotomy": {
+      "about": "順序のルール: 二つの数は小さいか、等しいか、大きいかです。have に置いて数を二つ入れるとその仮定ができ、cases で分けて使います。証明なしで受け入れます。"
+    },
+    "Rng.add_lt_add_right": {
+      "about": "順序のルール: 両辺の後ろに同じ数を足しても「小さい」は変わりません。have に仮定と足す数を入れます。証明なしで受け入れます。"
+    },
+    "Rng.mul_pos": {
+      "about": "順序のルール: 正の数どうしの積は正です。仮定を二つ受け取るカードなので have で使います。証明なしで受け入れます。"
+    },
+    "Rng.half_def": {
+      "about": "定義: half(半分)は 1 + 1 の逆数です。rw で half を開いて使います。"
+    },
+    "Rng.abs_of_nonneg": {
+      "about": "絶対値の定義 1: 0 以上の数の絶対値はその数です。仮定 0 ≤ a を入れると abs a = a が出ます。"
+    },
+    "Rng.abs_of_neg": {
+      "about": "絶対値の定義 2: 負の数の絶対値は符号を取った数です。仮定 a < 0 を入れると abs a = -a が出ます。"
+    },
+    "Rng.lt_asymm": {
+      "about": "a < b かつ b < a ということはありません。二つの仮定を入れると False が出ます。"
+    },
+    "Rng.ne_of_gt": {
+      "about": "小さい数と大きい数は異なります。仮定 a < b を入れると b ≠ a が出ます。正の数が 0 でないことを取り出すときに使います。"
+    },
+    "Rng.le_of_lt": {
+      "about": "小さければ、小さいか等しいです。仮定 a < b を a ≤ b に変えたり、ゴール a ≤ b を a < b に変えたりします。"
+    },
+    "Rng.le_refl": {
+      "about": "どの数も自分以下です。ゴールが a ≤ a なら、このカードで終わります。"
+    },
+    "Rng.lt_of_le_of_lt": {
+      "about": "a ≤ b と b < c をつなぐと a < c です。仮定を二つ受け取るカードなので have で使います。"
+    },
+    "Rng.lt_of_lt_of_le": {
+      "about": "a < b と b ≤ c をつなぐと a < c です。仮定を二つ受け取るカードなので have で使います。"
+    },
+    "Rng.le_trans": {
+      "about": "a ≤ b と b ≤ c をつなぐと a ≤ c です。仮定を二つ受け取るカードなので have で使います。"
+    },
+    "Rng.le_or_lt": {
+      "about": "二つの数 a, b について、a ≤ b か b < a です。have に置いて数を二つ入れ、cases で分けて使います。"
+    },
+    "Rng.le_antisymm": {
+      "about": "a ≤ b かつ b ≤ a なら a = b です。二つの数が等しいことを不等式二つで示すときに使います。"
+    },
+    "Rng.add_lt_add_left": {
+      "about": "両辺の前に同じ数を足しても「小さい」は変わりません。have に仮定と足す数を入れます。"
+    },
+    "Rng.add_lt_add": {
+      "about": "「小さい」二つを辺ごとに足します。a < b かつ c < d なら a + c < b + d です。"
+    },
+    "Rng.neg_pos_of_neg": {
+      "about": "負の数の反数は正です。仮定 a < 0 を入れると 0 < -a が出ます。"
+    },
+    "Rng.neg_neg_of_pos": {
+      "about": "正の数の反数は負です。仮定 0 < a を入れると -a < 0 が出ます。"
+    },
+    "Rng.sub_pos": {
+      "about": "a < b なら b - a は正です。不等式を 0 と比べる形に変えます。"
+    },
+    "Rng.lt_of_sub_pos": {
+      "about": "b - a が正なら a < b です。sub_pos を逆にたどったカードです。"
+    },
+    "Rng.neg_lt_neg": {
+      "about": "両辺に反数をつけると不等号の向きが変わります。仮定 a < b を入れると -b < -a が出ます。"
+    },
+    "Rng.add_le_add_right": {
+      "about": "≤ の両辺の後ろに同じ数を足します。have に仮定と足す数を入れます。"
+    },
+    "Rng.add_le_add": {
+      "about": "≤ 二つを辺ごとに足します。a ≤ b かつ c ≤ d なら a + c ≤ b + d です。"
+    },
+    "Rng.not_lt_of_le": {
+      "about": "a ≤ b と b < a は同時には成り立ちません。二つの仮定を入れると False が出ます。"
+    },
+    "Rng.lt_or_gt_of_ne": {
+      "about": "二つの数が異なれば、片方がより小さいです。仮定 a ≠ b を入れると a < b ∨ b < a が出ます。"
+    },
+    "Rng.lt_of_double_lt": {
+      "about": "二倍どうしを比べて小さければ、元の数も小さいです。仮定 a + a < b + b を入れると a < b が出ます。"
+    },
+    "Rng.mul_lt_mul_left": {
+      "about": "両辺の前に正の数を掛けても「小さい」は変わりません。0 < c と a < b を入れると c * a < c * b が出ます。"
+    },
+    "Rng.mul_lt_mul_right": {
+      "about": "両辺の後ろに正の数を掛けても「小さい」は変わりません。0 < c と a < b を入れると a * c < b * c が出ます。"
+    },
+    "Rng.zero_lt_one": {
+      "about": "0 は 1 より小さいです。have に置いて取り出すと仮定になります。"
+    },
+    "Rng.zero_lt_two": {
+      "about": "1 + 1 は正です。have に置いて取り出すか、ゴールにそのまま差し出します。"
+    },
+    "Rng.lt_add_one": {
+      "about": "どんな数も 1 を足すと大きくなります。have に置いて数を入れると a < a + 1 ができます。"
+    },
+    "Rng.mul_lt_mul_of_neg": {
+      "about": "両辺に負の数を掛けると不等号の向きが変わります。c < 0 と a < b を入れると c * b < c * a が出ます。"
+    },
+    "Rng.mul_self_nonneg": {
+      "about": "どんな数も二乗すると 0 以上です。have に置いて数を入れると 0 ≤ a * a ができます。"
+    },
+    "Rng.mul_le_mul_left": {
+      "about": "≤ の両辺の前に 0 以上の数を掛けます。0 ≤ c と a ≤ b を入れると c * a ≤ c * b が出ます。"
+    },
+    "Rng.mul_nonneg": {
+      "about": "0 以上の数どうしの積は 0 以上です。仮定を二つ受け取るカードなので have で使います。"
+    },
+    "Rng.mul_le_mul": {
+      "about": "0 以上の数の間の ≤ 二つを辺ごとに掛けます。仮定四つ(a ≤ b、c ≤ d、0 ≤ a、0 ≤ d)を have に順に入れると a * c ≤ b * d が出ます。"
+    },
+    "Rng.mul_inv_of_pos": {
+      "about": "正の数にその逆数を掛けると 1 です。仮定 0 < a を入れると a * a⁻¹ = 1 が出ます。"
+    },
+    "Rng.inv_pos": {
+      "about": "正の数の逆数は正です。仮定 0 < a を入れると 0 < a⁻¹ が出ます。"
+    },
+    "Rng.half_pos": {
+      "about": "半分(half)は正です。have に置いて取り出すか、ゴールにそのまま差し出します。"
+    },
+    "Rng.two_halves": {
+      "about": "半分と半分を足すと 1 です。"
+    },
+    "Rng.half_add_half": {
+      "about": "ある数の半分と半分を足すとその数です。正の数一つを等しい二つに分けて使うときに使います。"
+    },
+    "Rng.mul_half_pos": {
+      "about": "正の数の半分は正です。仮定 0 < a を入れると 0 < a * half が出ます。"
+    },
+    "Rng.exists_lt_both": {
+      "about": "正の数が二つあれば、どちらよりも大きくない正の数 e があります。e より小さい数は a よりも b よりも小さいです。二つの条件を一度に満たすときに使います。"
+    },
+    "Rng.mul_lt_mul": {
+      "about": "正の数の間の「小さい」二つを辺ごとに掛けます。仮定四つ(a < b、c < d、0 < a、0 < c)を have に順に入れると a * c < b * d が出ます。"
+    },
+    "Rng.exists_between": {
+      "about": "二つの数の間にはいつも別の数があります。仮定 a < b を入れると、そういう数があるという仮定が出ます。"
+    },
+    "Rng.inv_lt_inv": {
+      "about": "正の数どうしでは、大きい数の逆数のほうが小さいです。0 < a と a < b を入れると b⁻¹ < a⁻¹ が出ます。"
+    },
+    "Rng.abs_one": {
+      "about": "1 の絶対値は 1 です。"
+    },
+    "Rng.abs_zero": {
+      "about": "0 の絶対値は 0 です。"
+    },
+    "Rng.abs_nonneg": {
+      "about": "絶対値はいつも 0 以上です。have に置いて数を入れると 0 ≤ abs a ができます。"
+    },
+    "Rng.abs_of_nonpos": {
+      "about": "0 以下の数の絶対値は符号を取った数です。仮定 a ≤ 0 を入れると abs a = -a が出ます。"
+    },
+    "Rng.le_abs_self": {
+      "about": "どんな数も自分の絶対値より大きくはありません。have に置いて数を入れると a ≤ abs a ができます。"
+    },
+    "Rng.abs_neg": {
+      "about": "反数の絶対値は元の数の絶対値と等しいです。"
+    },
+    "Rng.neg_le_abs": {
+      "about": "反数も絶対値より大きくはありません。have に置いて数を入れると -a ≤ abs a ができます。"
+    },
+    "Rng.abs_le_of": {
+      "about": "a ≤ b かつ -a ≤ b なら abs a ≤ b です。絶対値についての不等式を、絶対値のない二つに変えます。"
+    },
+    "Rng.abs_lt_of": {
+      "about": "a < b かつ -a < b なら abs a < b です。絶対値についての不等式を、絶対値のない二つに変えます。"
+    },
+    "Rng.abs_mul_of_nonneg": {
+      "about": "0 以上の数は絶対値の外に出せます。仮定 0 ≤ a を入れると abs (a * b) = a * abs b が出ます。"
+    },
+    "Rng.abs_mul": {
+      "about": "積の絶対値は絶対値の積です。"
+    },
+    "Rng.abs_add": {
+      "about": "三角不等式: 足したものの絶対値は、絶対値を足したものより大きくはなりません。have に置いて数を二つ入れます。"
+    },
+    "Rng.abs_abs": {
+      "about": "絶対値を二回かぶせてもそのままです。"
+    },
+    "Rng.abs_sub_comm": {
+      "about": "二つの数の間の距離は、どちらから測っても同じです。"
+    },
+    "Rng.eq_zero_of_abs_eq_zero": {
+      "about": "絶対値が 0 の数は 0 です。仮定 abs a = 0 を入れると a = 0 が出ます。"
     }
   }
 }

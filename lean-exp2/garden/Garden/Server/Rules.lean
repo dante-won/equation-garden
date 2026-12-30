@@ -274,7 +274,7 @@ holes (`_`, `?_`), no cards, no hypotheses. Whether the value has the right type
 is left to Lean. -/
 partial def valueProblem (rules : Rules) (lctx : LocalContext) (stx : Syntax) : MetaM (Option Syntax) := do
   let infixOps := rules.useOps.filter (useOpKind · == "infix")
-  let prefixOps := rules.useOps.filter (useOpKind · == "prefix")
+  let prefixOps := rules.useOps.filter fun op => useOpKind op == "prefix" && op != signOp
   let postfixOps := rules.useOps.filter (useOpKind · == "postfix")
   let rec go (stx : Syntax) : MetaM (Option Syntax) := do
     match stx with
@@ -310,8 +310,8 @@ partial def valueProblem (rules : Rules) (lctx : LocalContext) (stx : Syntax) : 
           if postfixOps.contains op.trimAscii.toString
               && (match k with | .str _ s => s == s!"term_{op.trimAscii}" | _ => false) then
             return ← go args[0]!
-      -- `-a`: the minus chip in front of one value, where the level has the chip `-`.
-      if args.size == 2 && k == Name.mkSimple "term-_" && infixOps.contains "-" then
+      -- `-a`: the minus chip in an empty slot, where the level says its minus is also a sign.
+      if args.size == 2 && k == Name.mkSimple "term-_" && rules.useOps.contains signOp then
         return ← go args[1]!
       if args.size == 3 then
         if let .atom _ op := args[1]! then
@@ -397,7 +397,7 @@ def preCheck (rules : Rules) (input : String) (stx : Syntax) (goal : MVarId) : M
           if let some bad ← valueProblem rules lctx a then return some bad
         return none
       if let some bad := bad then
-        let allowed := ", ".intercalate rules.useOps
+        let allowed := ", ".intercalate (rules.useOps.filter (· != signOp))
         return some { kind := "value_invalid", name := some "have", pos := posOf input bad
                       message := s!"카드에는 화면의 가정과, 화면의 문자와 숫자, {allowed} 로 만든 수만 넣을 수 있습니다" }
     -- `cases` splits one number, or a hypothesis that says "this or that". Lean's `cases`
@@ -456,7 +456,7 @@ def preCheck (rules : Rules) (input : String) (stx : Syntax) (goal : MVarId) : M
                       name := some "use", pos := posOf input stx : Failure }
       match ← valueProblem rules (← getLCtx) stx[1] with
       | some bad =>
-        let allowed := ", ".intercalate rules.useOps
+        let allowed := ", ".intercalate (rules.useOps.filter (· != signOp))
         return some { kind := "value_invalid", name := some "use", pos := posOf input bad
                       message := s!"값에는 화면의 문자와 숫자, {allowed} 만 쓸 수 있습니다" }
       | none => return none

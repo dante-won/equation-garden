@@ -97,6 +97,18 @@ def useOpKind (op : String) : String :=
   if postfixOps.contains op then "postfix"
   else if (op.front?.map fun c => c.isAlpha || c == '_').getD false then "prefix" else "infix"
 
+/-- The content word for "the minus chip is also a sign". A level that lists it among its
+operations has no chip of its own for it: its `-` chip gets the kind `sign`, so in an empty
+slot it writes `-a` and behind a finished value it writes `a - b`. Only levels whose numbers
+have negatives list it (the real number tree). -/
+def signOp : String := "neg"
+
+/-- The operation chips as the app gets them: `{text, kind}` in the order of the content. -/
+def useOpChips (ops : List String) : Array Lean.Json :=
+  (ops.filter (· != signOp)).toArray.map fun op =>
+    let kind := if op == "-" && ops.contains signOp then "sign" else useOpKind op
+    Lean.Json.mkObj [("text", Lean.Json.str op), ("kind", Lean.Json.str kind)]
+
 /-- How Lean prints "there is an `x` such that …" with the few `Init` modules the app
 ships: `Exists fun x => a * x = b`. The notation `∃ x, …` is in a module that is not
 among them (it would double the data bundle), so the text is put right here. `fun x => …`

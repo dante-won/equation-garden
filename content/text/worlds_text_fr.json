@@ -20,6 +20,9 @@
     },
     "prob": {
       "name": "Probabilité"
+    },
+    "real": {
+      "name": "Nombres réels"
     }
   },
   "worlds": {
@@ -136,6 +139,15 @@
     },
     "event": {
       "name": "Événements"
+    },
+    "less": {
+      "name": "Comparaison"
+    },
+    "posit": {
+      "name": "Nombres positifs"
+    },
+    "abs": {
+      "name": "Valeur absolue"
     }
   },
   "stages": {
@@ -6969,6 +6981,537 @@
         "Ouvre l'hypothèse avec vsub_def et retourne-la avec vadd_comm, donc h : -v + u = 0. Utilise vneg_vadd à l'envers (donne v) pour changer 0 en -v + v, donc h : -v + u = -v + v, et vadd_left_cancel efface le -v de devant.",
         "rw [vsub_def] at h, rw [vadd_comm] at h, rw [← vneg_vadd v] at h, apply vadd_left_cancel at h, exact h"
       ]
+    },
+    "less.1": {
+      "name": "Plus petit que",
+      "teaches": "Le nouveau symbole < (plus petit que) et la carte de règle lt_trans : si a < b et b < c alors a < c. Enchaîner deux hypothèses avec have",
+      "hints": [
+        "Bienvenue dans un nouvel arbre. Ses nombres sont ceux de l'arbre d'algèbre, et on peut maintenant les comparer. a < b dit que a est plus petit que b. De tels nombres s'appellent nombres réels. La première carte de règle, lt_trans, enchaîne les « plus petit que » : si a < b et b < c alors a < c.",
+        "Pose lt_trans sur have avec h1 et h2 pour obtenir a < c. Enchaîne encore une fois avec h3 et tu as a < d.",
+        "have h4 := lt_trans h1 h2, have h5 := lt_trans h4 h3, exact h5"
+      ]
+    },
+    "less.2": {
+      "name": "Pas dans les deux sens",
+      "teaches": "La carte de règle lt_irrefl : aucun nombre n'est plus petit que lui-même. a < a est une contradiction",
+      "hints": [
+        "Une carte de règle de plus est arrivée. lt_irrefl dit qu'aucun nombre ne vérifie a < a. Applique-la à une hypothèse de la forme a < a et elle devient False. a ne peut pas être plus petit que b pendant que b est plus petit que a. Regarde ce qui sort quand tu enchaînes les deux.",
+        "Pose lt_trans sur have avec h1 et h2 pour obtenir a < a. Pose lt_irrefl sur apply et utilise-la sur cette hypothèse pour obtenir False, puis donne-la.",
+        "have h3 := lt_trans h1 h2, apply lt_irrefl at h3, exact h3"
+      ]
+    },
+    "less.3": {
+      "name": "Plus petit veut dire différent",
+      "teaches": "Si a < b, les deux nombres sont différents. Un ≠ dans le but se fait entrer avec intro",
+      "hints": [
+        "Si a est plus petit que b, ils ne peuvent pas être le même nombre. Comme dans le monde des corps, un ≠ dans le but est une flèche. Suppose qu'ils sont égaux et cherche une contradiction.",
+        "Fais entrer h2 : b = a avec intro et réécris le b de h avec h2, h devient a < a. Applique lt_irrefl à h pour obtenir False.",
+        "intro, rw [h2] at h, apply lt_irrefl at h, exact h"
+      ]
+    },
+    "less.4": {
+      "name": "Inférieur ou égal",
+      "teaches": "Le nouveau symbole ≤ et la carte de définition le_def : a ≤ b est une abréviation de a < b ou a = b",
+      "hints": [
+        "a ≤ b dit que a est plus petit que b ou égal à b. Ce n'est rien de nouveau, seulement une abréviation de a < b ∨ a = b. La carte de définition le_def ouvre l'abréviation. Une fois ouverte, choisis le côté à démontrer.",
+        "Ouvre le but avec le_def en a < b ∨ a = b. Tu as a < b, donc choisis left et donne h.",
+        "rw [le_def], left, exact h"
+      ]
+    },
+    "less.5": {
+      "name": "Exercice : Égal convient aussi",
+      "teaches": "Tout nombre est inférieur ou égal à lui-même. Cette fois, choisir le côté « égal »",
+      "hints": [
+        "a ≤ a. Il n'est pas plus petit, mais il est égal. Ouvre l'abréviation et choisis le bon côté.",
+        "En ouvrant avec le_def on obtient a < a ∨ a = a. Choisis right et il reste a = a.",
+        "rw [le_def], right, rfl"
+      ]
+    },
+    "less.6": {
+      "name": "Enchaîner ≤ et <",
+      "teaches": "Ouvrir un ≤ dans une hypothèse et séparer en deux cas. Dans le cas d'égalité, réécrire avec l'équation",
+      "hints": [
+        "Si a ≤ b et b < c alors a < c. Ouvrir le ≤ de h1 donne un « ou ». Démontre séparément le cas plus petit et le cas égal.",
+        "Utilise le_def sur h1 pour l'ouvrir et coupe avec cases. Dans le cas a < b, enchaîne avec h2 par lt_trans. Dans le cas a = b, réécris le a du but en b avec h1 et h2 est le but lui-même.",
+        "rw [le_def] at h1, cases h1, have h3 := lt_trans h1 h2, exact h3, rw [h1], exact h2"
+      ]
+    },
+    "less.7": {
+      "name": "Exercice : Enchaîner dans l'autre ordre",
+      "teaches": "Un « plus petit » suivi d'un « inférieur ou égal » s'enchaîne aussi. Utiliser l'équation à l'envers",
+      "hints": [
+        "Cette fois a < b vient d'abord et b ≤ c ensuite. Le chemin est le même qu'au niveau précédent. Fais seulement attention au sens dans lequel utiliser l'équation dans le cas d'égalité.",
+        "Utilise le_def sur h2 pour l'ouvrir et coupe avec cases. Dans le cas b < c, enchaîne avec lt_trans. Dans le cas b = c, utilise h2 à l'envers pour changer le c du but en b, et h1 est le but lui-même.",
+        "rw [le_def] at h2, cases h2, have h3 := lt_trans h1 h2, exact h3, rw [← h2], exact h1"
+      ]
+    },
+    "less.8": {
+      "name": "Enchaîner ≤",
+      "teaches": "≤ s'enchaîne aussi. Fabriquer un « plus petit » avec la carte précédente et le transmettre avec le_of_lt",
+      "hints": [
+        "Si a ≤ b et b ≤ c alors a ≤ c. Une seule hypothèse doit être ouverte. Les cartes déjà gagnées font le reste.",
+        "Utilise le_def sur h2 pour l'ouvrir et coupe avec cases. Dans le cas b < c, pose lt_of_le_of_lt sur have avec h1 et h2 pour obtenir a < c, pose le_of_lt sur apply pour changer le but en a < c, puis donne-la. Dans le cas b = c, utilise h2 à l'envers pour changer le but en a ≤ b.",
+        "rw [le_def] at h2, cases h2, have h3 := lt_of_le_of_lt h1 h2, apply le_of_lt, exact h3, rw [← h2], exact h1"
+      ]
+    },
+    "less.9": {
+      "name": "L'un des trois",
+      "teaches": "La carte de règle lt_trichotomy : deux nombres sont plus petit, égaux ou plus grand. Séparer les trois cas l'un après l'autre",
+      "hints": [
+        "La carte de règle lt_trichotomy dit que deux nombres se comparent toujours : a < b, ou a = b, ou b < a. Ramène cela à deux cas : a ≤ b ou b < a.",
+        "Pose lt_trichotomy sur have avec a et b et coupe avec cases. Dans le premier cas, choisis left et transmets avec le_of_lt. Coupe encore ce qui reste : dans le cas d'égalité, choisis left, réécris avec h et termine avec le_refl ; dans le dernier cas, choisis right.",
+        "have h := lt_trichotomy a b, cases h, left, apply le_of_lt, exact h, cases h, left, rw [h], apply le_refl, right, exact h"
+      ]
+    },
+    "less.10": {
+      "name": "Inférieur ou égal dans les deux sens",
+      "teaches": "Si a ≤ b et b ≤ a alors a = b. Fermer le cas plus petit par contradiction",
+      "hints": [
+        "Si a ≤ b et b ≤ a, les deux nombres sont égaux. C'est une façon courante de montrer que deux nombres sont les mêmes. Ouvre h1 et montre pourquoi le cas a < b ne peut pas arriver.",
+        "Utilise le_def sur h1 pour l'ouvrir et coupe avec cases. Dans le cas a < b, pose lt_of_lt_of_le sur have avec h1 et h2 pour obtenir a < a. Applique lt_irrefl pour en faire False et ferme avec contradiction. Dans le cas a = b, h1 est le but lui-même.",
+        "rw [le_def] at h1, cases h1, have h3 := lt_of_lt_of_le h1 h2, apply lt_irrefl at h3, contradiction, exact h1"
+      ]
+    },
+    "less.11": {
+      "name": "Ajouter des deux côtés",
+      "teaches": "La carte de règle add_lt_add_right : ajouter le même nombre des deux côtés conserve « plus petit ». Pour la forme avec le nombre devant, échanger l'ordre",
+      "hints": [
+        "La carte de règle add_lt_add_right dit que si a < b alors a + c < b + c. Elle ajoute le même nombre à l'arrière des deux côtés. La forme avec le nombre devant est vraie aussi, car l'ordre d'une addition peut s'échanger.",
+        "Pose add_comm sur rw et touche c + a dans le but pour le changer en a + c, puis touche c + b pour le changer aussi. Pose add_lt_add_right sur apply et le but devient a < b.",
+        "rw [add_comm c a], rw [add_comm c b], apply add_lt_add_right, exact h"
+      ]
+    },
+    "less.12": {
+      "name": "Additionner des inégalités",
+      "teaches": "Additionner deux « plus petit » membre à membre. Ajouter un côté à la fois puis enchaîner",
+      "hints": [
+        "Si a < b et c < d alors a + c < b + d. N'y va pas en une étape ; mets b + c au milieu. a + c < b + c et b + c < b + d.",
+        "Pose add_lt_add_right sur have avec h1 et c pour obtenir a + c < b + c. Pose add_lt_add_left sur have avec h2 et b pour obtenir b + c < b + d. Enchaîne les deux avec lt_trans.",
+        "have h3 := add_lt_add_right h1 c, have h4 := add_lt_add_left h2 b, have h5 := lt_trans h3 h4, exact h5"
+      ]
+    },
+    "less.13": {
+      "name": "L'opposé d'un nombre négatif est positif",
+      "teaches": "Si a < 0 alors 0 < -a. Ajouter -a des deux côtés et simplifier",
+      "hints": [
+        "Un nombre plus petit que 0 est dit négatif, un nombre plus grand que 0 positif. L'opposé d'un nombre négatif est positif. Cherche quoi ajouter des deux côtés de a < 0 pour que le côté gauche devienne 0.",
+        "Pose add_lt_add_right sur have avec h et -a pour obtenir a + -a < 0 + -a. Réduis le côté gauche à 0 avec add_neg et le côté droit à -a avec zero_add.",
+        "have h2 := add_lt_add_right h (-a), rw [add_neg] at h2, rw [zero_add] at h2, exact h2"
+      ]
+    },
+    "less.14": {
+      "name": "Exercice : L'opposé d'un nombre positif est négatif",
+      "teaches": "Si 0 < a alors -a < 0. Le même chemin qu'au niveau précédent",
+      "hints": [
+        "Cette fois dans l'autre sens. L'opposé d'un nombre positif est négatif. Ajoute le même nombre qu'au niveau précédent.",
+        "Pose add_lt_add_right sur have avec h et -a pour obtenir 0 + -a < a + -a. Réduis avec zero_add et add_neg.",
+        "have h2 := add_lt_add_right h (-a), rw [zero_add] at h2, rw [add_neg] at h2, exact h2"
+      ]
+    },
+    "less.15": {
+      "name": "Une différence positive",
+      "teaches": "Si a < b alors b - a est positif. Changer une inégalité en comparaison avec 0",
+      "hints": [
+        "Dire a < b et dire que b - a est positif, c'est la même chose. Une fois l'inégalité devenue une comparaison avec 0, la règle de la multiplication s'applique. Ajoute -a des deux côtés.",
+        "Pose add_lt_add_right sur have avec h et -a pour obtenir a + -a < b + -a. Réduis le côté gauche à 0 avec add_neg, et utilise sub_def à l'envers pour replier b + -a en b - a.",
+        "have h2 := add_lt_add_right h (-a), rw [add_neg] at h2, rw [← sub_def] at h2, exact h2"
+      ]
+    },
+    "less.16": {
+      "name": "Exercice : Si la différence est positive",
+      "teaches": "Le chemin du retour : si b - a est positif alors a < b",
+      "hints": [
+        "Parcours le niveau précédent à l'envers. Si b - a est positif alors a < b. Cette fois, ajoute a des deux côtés.",
+        "Pose add_lt_add_right sur have avec h et a pour obtenir 0 + a < b - a + a. Réduis le côté gauche avec zero_add, et le côté droit à b avec la carte sub_add_cancel du monde « Plus et moins ».",
+        "have h2 := add_lt_add_right h a, rw [zero_add] at h2, rw [sub_add_cancel] at h2, exact h2"
+      ]
+    },
+    "less.17": {
+      "name": "Prendre l'opposé change le sens",
+      "teaches": "Si a < b alors -b < -a. Ajouter -a + -b des deux côtés",
+      "hints": [
+        "Prendre l'opposé des deux côtés retourne l'inégalité. 1 < 2, mais -2 < -1. Ajoute -a et -b d'un coup des deux côtés : à gauche a s'efface, à droite b s'efface.",
+        "Pose add_lt_add_right sur have avec h et -a + -b. Utilise add_assoc à l'envers pour regrouper a + -a et réduis avec add_neg et zero_add, le côté gauche est -b. À droite, utilise add_comm avec -a pour obtenir -b + -a et réduis de la même façon.",
+        "have h2 := add_lt_add_right h (-a + -b), rw [← add_assoc] at h2, rw [add_neg] at h2, rw [zero_add] at h2, rw [add_comm (-a) (-b)] at h2, rw [← add_assoc] at h2, rw [add_neg] at h2, rw [zero_add] at h2, exact h2"
+      ]
+    },
+    "less.18": {
+      "name": "Ajouter des deux côtés de ≤",
+      "teaches": "On peut aussi ajouter le même nombre des deux côtés de ≤. Séparer en cas plus petit et cas égal",
+      "hints": [
+        "Si a ≤ b alors a + c ≤ b + c. La carte de règle ne parle que de « plus petit », donc ouvre l'hypothèse et sépare en plus petit et égal.",
+        "Utilise le_def sur h pour l'ouvrir et coupe avec cases. Dans le cas plus petit, change le but en a + c < b + c avec le_of_lt et applique add_lt_add_right. Dans le cas d'égalité, réécris avec h et c'est le_refl.",
+        "rw [le_def] at h, cases h, apply le_of_lt, apply add_lt_add_right, exact h, rw [h], apply le_refl"
+      ]
+    },
+    "less.19": {
+      "name": "Boss : Additionner ≤ et ≤",
+      "teaches": "Additionner deux ≤ membre à membre. Mettre un nombre au milieu et enchaîner avec le_trans",
+      "hints": [
+        "Si a ≤ b et c ≤ d alors a + c ≤ b + d. Comme pour l'addition des « plus petit » au niveau 12, mets b + c au milieu. Cette fois il n'y a pas de carte qui ajoute devant, donc échange l'ordre pour faire correspondre.",
+        "Pose add_le_add_right sur have avec h1 et c pour obtenir a + c ≤ b + c, et avec h2 et b pour obtenir c + b ≤ d + b. Change la seconde en b + c ≤ b + d avec add_comm, avec c et b puis d et b. Enchaîne les deux avec le_trans.",
+        "have h3 := add_le_add_right h1 c, have h4 := add_le_add_right h2 b, rw [add_comm c b] at h4, rw [add_comm d b] at h4, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "less.c1": {
+      "name": "Défi : Inférieur ou égal ne peut pas être plus grand",
+      "teaches": "a ≤ b et b < a ne peuvent pas être vrais ensemble",
+      "hints": [
+        "On ne peut pas avoir a ≤ b et b < a. Que sort-il quand tu les enchaînes ?",
+        "Pose lt_of_le_of_lt sur have avec h1 et h2 pour obtenir a < a. Applique lt_irrefl et c'est False.",
+        "have h3 := lt_of_le_of_lt h1 h2, apply lt_irrefl at h3, exact h3"
+      ]
+    },
+    "less.c2": {
+      "name": "Défi : Différent veut dire plus petit ou plus grand",
+      "teaches": "Si deux nombres sont différents, l'un des deux est plus petit. Effacer le cas du milieu avec l'hypothèse",
+      "hints": [
+        "Si deux nombres sont différents, l'un des deux est le plus petit. Des trois cas, seul celui de l'égalité doit partir. L'hypothèse h est une flèche : donne-lui a = b et elle rend False.",
+        "Pose lt_trichotomy sur have avec a et b et coupe avec cases. Dans le premier cas, choisis left. Coupe encore ce qui reste : dans le cas d'égalité, pose h sur apply et utilise-la sur h2 pour obtenir False, puis ferme avec contradiction. Dans le dernier cas, choisis right.",
+        "have h2 := lt_trichotomy a b, cases h2, left, exact h2, cases h2, apply h at h2, contradiction, right, exact h2"
+      ]
+    },
+    "less.c3": {
+      "name": "Défi : Comparer les doubles",
+      "teaches": "Si a + a < b + b alors a < b. Sans division, séparer en trois cas et en fermer deux par contradiction",
+      "hints": [
+        "Si le double est plus petit, le nombre l'est aussi. Diviser par 2 suffirait, mais la division n'est pas encore disponible. Compare a et b en trois cas et montre que les deux cas autres que a < b ne vont pas avec l'hypothèse.",
+        "Pose lt_trichotomy sur have avec a et b et coupe avec cases. Le premier cas est le but lui-même. Dans le cas d'égalité, réécris h avec h2 pour obtenir b + b < b + b, une contradiction par lt_irrefl. Dans le cas b < a, pose add_lt_add sur have avec h2 deux fois pour obtenir b + b < a + a, et mets-la avec h dans lt_asymm pour obtenir False.",
+        "have h2 := lt_trichotomy a b, cases h2, exact h2, cases h2, rw [h2] at h, apply lt_irrefl at h, contradiction, have h3 := add_lt_add h2 h2, have h4 := lt_asymm h h3, contradiction"
+      ]
+    },
+    "posit.1": {
+      "name": "Un produit de nombres positifs",
+      "teaches": "La carte de règle mul_pos : le produit de nombres positifs est positif",
+      "hints": [
+        "Une seule règle relie la multiplication à l'ordre. mul_pos dit que le produit de deux nombres positifs est positif. Tout le reste en découle. Commence par multiplier trois nombres positifs.",
+        "Pose mul_pos sur have avec ha et hb pour obtenir 0 < a * b. Pose-la encore sur have avec ce résultat et hc pour obtenir 0 < a * b * c.",
+        "have h := mul_pos ha hb, have h2 := mul_pos h hc, exact h2"
+      ]
+    },
+    "posit.2": {
+      "name": "Multiplier par un nombre positif",
+      "teaches": "Multiplier les deux côtés par un nombre positif conserve « plus petit ». Passer à une différence positive et utiliser mul_pos",
+      "hints": [
+        "Multiplier les deux côtés de a < b par un nombre positif c donne c * a < c * b. mul_pos ne parle que de comparaisons avec 0, donc change d'abord a < b en l'énoncé que b - a est positif.",
+        "Pose sub_pos sur have avec h pour obtenir 0 < b - a. Mets-la dans mul_pos avec hc pour obtenir 0 < c * (b - a). Développe avec mul_sub, puis pose lt_of_sub_pos sur apply et utilise-la sur cette hypothèse pour obtenir c * a < c * b.",
+        "have h2 := sub_pos h, have h3 := mul_pos hc h2, rw [mul_sub] at h3, apply lt_of_sub_pos at h3, exact h3"
+      ]
+    },
+    "posit.3": {
+      "name": "Exercice : Multiplier à l'arrière",
+      "teaches": "Pour la forme multipliée à l'arrière, échanger l'ordre pour retrouver la carte précédente",
+      "hints": [
+        "Multiplier par un nombre positif à l'arrière, c'est pareil. L'ordre d'une multiplication peut s'échanger.",
+        "Utilise mul_comm avec a et c, puis b et c, pour changer le but en c * a < c * b. Pose mul_lt_mul_left sur apply et le but se coupe en deux. Donne hc puis h.",
+        "rw [mul_comm a c], rw [mul_comm b c], apply mul_lt_mul_left, exact hc, exact h"
+      ]
+    },
+    "posit.4": {
+      "name": "0 est plus petit que 1",
+      "teaches": "0 < 1 est un théorème, pas une règle. Si 1 < 0, alors (-1) * (-1) serait positif",
+      "hints": [
+        "0 < 1 paraît évident, mais ce n'est pas une carte de règle. Compare 0 et 1 en trois cas. Ils ne peuvent pas être égaux (zero_ne_one du monde des corps). Si 1 < 0, alors -1 est positif, et le produit (-1) * (-1) aussi. Or ce produit vaut 1.",
+        "Pose lt_trichotomy sur have avec 0 et 1 et coupe avec cases. Le premier cas est le but lui-même. Dans le cas d'égalité, applique zero_ne_one pour obtenir False et ferme avec contradiction. Dans le cas 1 < 0, fabrique 0 < -1 avec neg_pos_of_neg et mets-la deux fois dans mul_pos. Change -1 * -1 en 1 * 1 avec la carte neg_mul_neg du monde des anneaux et réduis avec mul_one.",
+        "have h := lt_trichotomy 0 1, cases h, exact h, cases h, apply zero_ne_one at h, contradiction, have h2 := neg_pos_of_neg h, have h3 := mul_pos h2 h2, rw [neg_mul_neg] at h3, rw [mul_one] at h3, exact h3"
+      ]
+    },
+    "posit.5": {
+      "name": "Exercice : 2 est positif",
+      "teaches": "0 < 1 + 1. Sortir une carte avec have et l'utiliser comme hypothèse",
+      "hints": [
+        "1 est positif, donc 1 + 1 aussi. Une carte qui n'a besoin d'aucun ingrédient devient une hypothèse quand on la pose telle quelle sur have.",
+        "Pose zero_lt_one sur have pour la sortir. Mets-la deux fois dans add_lt_add pour obtenir 0 + 0 < 1 + 1. Réduis le côté gauche avec add_zero.",
+        "have h := zero_lt_one, have h2 := add_lt_add h h, rw [add_zero] at h2, exact h2"
+      ]
+    },
+    "posit.6": {
+      "name": "Exercice : Ajouter 1 agrandit",
+      "teaches": "a < a + 1. Ajouter a des deux côtés de 0 < 1",
+      "hints": [
+        "Tout nombre grandit quand on lui ajoute 1. Ajoute a devant les deux côtés de 0 < 1.",
+        "Pose zero_lt_one sur have pour la sortir, puis mets-la dans add_lt_add_left avec a pour obtenir a + 0 < a + 1. Réduis le côté gauche avec add_zero.",
+        "have h := zero_lt_one, have h2 := add_lt_add_left h a, rw [add_zero] at h2, exact h2"
+      ]
+    },
+    "posit.7": {
+      "name": "Multiplier par un nombre négatif change le sens",
+      "teaches": "Multiplier les deux côtés par un nombre négatif retourne l'inégalité. -c est positif, donc multiplier par lui puis prendre l'opposé",
+      "hints": [
+        "Multiplier les deux côtés par un nombre négatif change le sens de l'inégalité. Une règle apprise à l'école est ici un théorème. Si c est négatif, -c est positif. Fabrique l'inégalité multipliée par -c et retourne-la en prenant l'opposé des deux côtés.",
+        "Mets hc dans neg_pos_of_neg pour obtenir 0 < -c, et mets cela avec h dans mul_lt_mul_left pour obtenir -c * a < -c * b. Utilise neg_mul deux fois pour obtenir -(c * a) < -(c * b), puis pose neg_lt_neg sur apply pour la retourner. Utilise neg_neg deux fois pour retirer les signes doublés.",
+        "have h2 := neg_pos_of_neg hc, have h3 := mul_lt_mul_left h2 h, rw [neg_mul] at h3, rw [neg_mul] at h3, apply neg_lt_neg at h3, rw [neg_neg] at h3, rw [neg_neg] at h3, exact h3"
+      ]
+    },
+    "posit.8": {
+      "name": "Un carré n'est pas négatif",
+      "teaches": "Le carré de tout nombre vaut 0 ou plus. Séparer en négatif, 0 et positif",
+      "hints": [
+        "Aucun nombre multiplié par lui-même n'est plus petit que 0. Sépare selon que a est négatif, nul ou positif. Dans le cas négatif, utilise que (-a) * (-a) est égal à a * a.",
+        "Pose lt_trichotomy sur have avec a et 0 et coupe avec cases. Dans le cas négatif, fabrique 0 < -a avec neg_pos_of_neg, mets-la deux fois dans mul_pos, change-la en a * a avec neg_mul_neg et transmets avec le_of_lt. Dans le cas 0, réécris avec h, utilise mul_zero, et c'est le_refl. Dans le cas positif, mets h deux fois dans mul_pos.",
+        "have h := lt_trichotomy a 0, cases h, have h2 := neg_pos_of_neg h, have h3 := mul_pos h2 h2, rw [neg_mul_neg] at h3, apply le_of_lt, exact h3, cases h, rw [h], rw [mul_zero], apply le_refl, have h2 := mul_pos h h, apply le_of_lt, exact h2"
+      ]
+    },
+    "posit.9": {
+      "name": "Multiplier par un nombre qui vaut 0 ou plus",
+      "teaches": "Multiplier les deux côtés de ≤ par un nombre qui vaut 0 ou plus. Ouvrir les deux hypothèses et fermer les cas",
+      "hints": [
+        "Multiplier les deux côtés de a ≤ b par un nombre c qui vaut 0 ou plus donne c * a ≤ c * b. Sépare selon que c est positif ou nul, et quand il est positif, sépare encore selon a < b ou a = b.",
+        "Utilise le_def sur hc pour l'ouvrir et coupe avec cases. Dans le cas où c est positif, ouvre aussi h et coupe. Le cas plus petit, c'est le_of_lt et mul_lt_mul_left ; dans le cas d'égalité, réécris avec h et c'est le_refl. Dans le cas où c vaut 0, utilise hc à l'envers pour changer c en 0 et utilise zero_mul deux fois pour obtenir 0 ≤ 0.",
+        "rw [le_def] at hc, cases hc, rw [le_def] at h, cases h, apply le_of_lt, apply mul_lt_mul_left, exact hc, exact h, rw [h], apply le_refl, rw [← hc], rw [zero_mul], rw [zero_mul], apply le_refl"
+      ]
+    },
+    "posit.10": {
+      "name": "Exercice : Un produit de nombres qui valent 0 ou plus",
+      "teaches": "Le produit de nombres qui valent 0 ou plus vaut 0 ou plus. Mettre 0 dans la carte précédente",
+      "hints": [
+        "Multiplie deux nombres qui valent 0 ou plus et le résultat vaut 0 ou plus. Cela sort directement de la carte précédente quand le plus petit nombre est 0.",
+        "Pose mul_le_mul_left sur have avec ha et hb pour obtenir a * 0 ≤ a * b. Réduis le côté gauche à 0 avec mul_zero.",
+        "have h := mul_le_mul_left ha hb, rw [mul_zero] at h, exact h"
+      ]
+    },
+    "posit.11": {
+      "name": "Multiplier ≤ par ≤",
+      "teaches": "Multiplier membre à membre deux ≤ entre nombres qui valent 0 ou plus. Mettre a * d au milieu et enchaîner",
+      "hints": [
+        "Quand a ≤ b et c ≤ d, a * c ≤ b * d, à condition que les nombres multipliés valent 0 ou plus. Mets a * d au milieu : a * c ≤ a * d et a * d ≤ b * d.",
+        "Mets ha et h2 dans mul_le_mul_left pour obtenir a * c ≤ a * d, et hd et h1 pour obtenir d * a ≤ d * b. Change la seconde en a * d ≤ b * d avec mul_comm, avec d et a puis d et b. Enchaîne les deux avec le_trans.",
+        "have h3 := mul_le_mul_left ha h2, have h4 := mul_le_mul_left hd h1, rw [mul_comm d a] at h4, rw [mul_comm d b] at h4, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "posit.12": {
+      "name": "L'inverse d'un nombre positif",
+      "teaches": "Un nombre positif n'est pas 0, donc multiplié par son inverse il vaut 1. Changer l'hypothèse avec deux cartes",
+      "hints": [
+        "mul_inv du monde des corps a besoin de l'hypothèse que a n'est pas 0. Un nombre positif n'est pas 0. Une carte du monde précédent dit exactement cela.",
+        "Pose ne_of_gt sur apply et utilise-la sur h, h devient a ≠ 0. Applique-lui mul_inv et elle devient a * a⁻¹ = 1.",
+        "apply ne_of_gt at h, apply mul_inv at h, exact h"
+      ]
+    },
+    "posit.13": {
+      "name": "L'inverse d'un nombre positif est positif",
+      "teaches": "L'inverse d'un nombre positif est positif. S'il était nul ou négatif, a * a⁻¹ = 1 serait faux",
+      "hints": [
+        "L'inverse d'un nombre positif est positif lui aussi. Compare 0 et a⁻¹ en trois cas. Si l'inverse est 0, le produit est 0 et ne peut pas valoir 1. Si l'inverse est négatif, multiplier les deux côtés par le nombre positif a donne 1 < 0.",
+        "Sors lt_trichotomy 0 a⁻¹ et mul_inv_of_pos hp avec have, puis coupe avec cases. Dans le cas d'égalité, utilise h à l'envers pour changer h2 en a * 0 = 1 et fabrique False avec mul_zero et zero_ne_one. Dans le cas négatif, mets hp et h dans mul_lt_mul_left et réduis avec h2 et mul_zero pour obtenir 1 < 0. Sors zero_lt_one et mets les deux dans lt_asymm pour obtenir False.",
+        "have h := lt_trichotomy 0 a⁻¹, have h2 := mul_inv_of_pos hp, cases h, exact h, cases h, rw [← h] at h2, rw [mul_zero] at h2, apply zero_ne_one at h2, contradiction, have h3 := mul_lt_mul_left hp h, rw [h2] at h3, rw [mul_zero] at h3, have h4 := zero_lt_one, have h5 := lt_asymm h3 h4, contradiction"
+      ]
+    },
+    "posit.14": {
+      "name": "La moitié",
+      "teaches": "Le nouveau nombre half et la carte de définition half_def : half est l'inverse de 1 + 1. La moitié est positive",
+      "hints": [
+        "Le nouveau nombre half est un demi. Comme le dit la carte de définition half_def, c'est l'inverse de 1 + 1. Plus tard il sert à couper un nombre positif en deux. Montre d'abord que half est positif.",
+        "Ouvre le half du but en (1 + 1)⁻¹ avec half_def. Pose inv_pos sur apply et le but devient 0 < 1 + 1 ; donne zero_lt_two.",
+        "rw [half_def], apply inv_pos, exact zero_lt_two"
+      ]
+    },
+    "posit.15": {
+      "name": "Exercice : Deux moitiés font un",
+      "teaches": "half + half = 1. Écrit avec un facteur 1 puis regroupé, c'est 1 + 1 fois son inverse",
+      "hints": [
+        "Une moitié plus une moitié fait 1. Écris half comme 1 * half et les deux se regroupent en (1 + 1) * half. C'est 1 + 1 fois son inverse.",
+        "Utilise one_mul à l'envers et touche le premier half pour le changer en 1 * half, puis touche le second half. Utilise add_mul à l'envers pour les regrouper en (1 + 1) * half, et ouvre half avec half_def. Pose mul_inv_of_pos sur apply et le but devient 0 < 1 + 1 ; donne zero_lt_two.",
+        "nth_rw 1 [← one_mul half], nth_rw 2 [← one_mul half], rw [← add_mul], rw [half_def], apply mul_inv_of_pos, exact zero_lt_two"
+      ]
+    },
+    "posit.16": {
+      "name": "Moitié plus moitié",
+      "teaches": "a * half + a * half = a. Tout nombre se coupe en deux parts égales",
+      "hints": [
+        "La moitié de a plus la moitié de a fait a. Avec les limites, cette carte sert à couper en deux l'écart autorisé. Mets a en facteur et la forme du niveau précédent apparaît.",
+        "Utilise mul_add à l'envers pour regrouper en a * (half + half). Change half + half en 1 avec two_halves et retire-le avec mul_one.",
+        "rw [← mul_add], rw [two_halves], rw [mul_one], rfl"
+      ]
+    },
+    "posit.17": {
+      "name": "Exercice : La moitié d'un nombre positif est positive",
+      "teaches": "La moitié d'un nombre positif est positive. Appliquer mul_pos au but le coupe en deux",
+      "hints": [
+        "La moitié d'un nombre positif est positive aussi, car c'est un produit de nombres positifs.",
+        "Pose mul_pos sur apply et le but se coupe en 0 < a et 0 < half. Donne h puis half_pos.",
+        "apply mul_pos, exact h, exact half_pos"
+      ]
+    },
+    "posit.18": {
+      "name": "Un nombre positif sous les deux",
+      "teaches": "Avec deux nombres positifs, on peut choisir le plus petit. Un « et » (∧) se démontre en deux parts avec constructor",
+      "hints": [
+        "Pour des nombres positifs a et b, il existe un nombre positif e tel que tout ce qui est plus petit que e est plus petit que a et plus petit que b. Propose celui des deux qui n'est pas le plus grand. On ne sait pas lequel c'est, donc sépare avec le_or_lt. Le « et » (∧) du but se coupe en deux avec constructor et se démontre une part à la fois.",
+        "Pose le_or_lt sur have avec a et b et coupe avec cases. Dans le cas a ≤ b, propose a avec use et coupe avec constructor. 0 < a, c'est ha. Pour la seconde part, utilise intro deux fois pour faire entrer y et h2 : y < a, coupe encore avec constructor, et donne h2 puis lt_of_lt_of_le h2 h. Dans le cas b < a, propose b et fais de même avec lt_trans.",
+        "have h := le_or_lt a b, cases h, use a, constructor, exact ha, intro, intro, constructor, exact h2, have h3 := lt_of_lt_of_le h2 h, exact h3, use b, constructor, exact hb, intro, intro, constructor, have h3 := lt_trans h2 h, exact h3, exact h2"
+      ]
+    },
+    "posit.19": {
+      "name": "Boss : Multiplier des inégalités entre nombres positifs",
+      "teaches": "Multiplier membre à membre deux « plus petit » entre nombres positifs. Mettre b * c au milieu et enchaîner",
+      "hints": [
+        "Si a < b et c < d, et si a et c sont positifs, alors a * c < b * d. Mets b * c au milieu. La seconde inégalité a besoin que b soit positif.",
+        "Mets hc et h1 dans mul_lt_mul_right pour obtenir a * c < b * c. Mets ha et h1 dans lt_trans pour obtenir 0 < b, et mets cela avec h2 dans mul_lt_mul_left pour obtenir b * c < b * d. Enchaîne les deux avec lt_trans.",
+        "have h3 := mul_lt_mul_right hc h1, have h4 := lt_trans ha h1, have h5 := mul_lt_mul_left h4 h2, have h6 := lt_trans h3 h5, exact h6"
+      ]
+    },
+    "posit.c1": {
+      "name": "Défi : Un nombre entre les deux",
+      "teaches": "Entre deux nombres il y en a toujours un autre. Proposer la moitié de leur somme",
+      "hints": [
+        "Si a < b, il y a un nombre entre eux. Propose le milieu, la moitié de a plus b. Utilise que deux moitiés de a font a et que deux moitiés de b font b, et les deux côtés se démontrent.",
+        "Propose (a + b) * half avec use et développe avec add_mul. Sors half_pos et mets-la avec h dans mul_lt_mul_right pour obtenir a * half < b * half. Coupe avec constructor. Pour la première part, ajoute a * half devant les deux côtés et réduis avec half_add_half. Pour la seconde, ajoute b * half à l'arrière des deux côtés et réduis avec la même carte.",
+        "use (a + b) * half, rw [add_mul], have h2 := half_pos, have h3 := mul_lt_mul_right h2 h, constructor, have h4 := add_lt_add_left h3 (a * half), rw [half_add_half] at h4, exact h4, have h4 := add_lt_add_right h3 (b * half), rw [half_add_half] at h4, exact h4"
+      ]
+    },
+    "posit.c2": {
+      "name": "Défi : Les inverses changent de sens",
+      "teaches": "Entre nombres positifs, si a < b alors b⁻¹ < a⁻¹. Multiplier les deux côtés par les deux inverses tour à tour",
+      "hints": [
+        "Parmi les nombres positifs, le plus grand a le plus petit inverse. 2 < 3, mais un tiers est plus petit qu'un demi. Multiplie les deux côtés de a < b par a⁻¹ puis par b⁻¹. Tu as vu que les deux inverses sont positifs.",
+        "Fabrique 0 < b avec lt_trans et sors avec inv_pos que les deux inverses sont positifs. Mets h3 et h dans mul_lt_mul_left pour obtenir a⁻¹ * a < a⁻¹ * b. Change le côté gauche en 1 avec mul_comm et mul_inv_of_pos. Mets h4 et cette inégalité dans mul_lt_mul_left de nouveau, et range le côté gauche avec mul_one et le côté droit avec mul_left_comm, mul_comm, mul_inv_of_pos et mul_one.",
+        "have h2 := lt_trans ha h, have h3 := inv_pos ha, have h4 := inv_pos h2, have h5 := mul_lt_mul_left h3 h, rw [mul_comm] at h5, have h6 := mul_inv_of_pos ha, rw [h6] at h5, have h7 := mul_lt_mul_left h4 h5, rw [mul_one] at h7, rw [mul_left_comm] at h7, rw [mul_comm b⁻¹ b] at h7, have h8 := mul_inv_of_pos h2, rw [h8] at h7, rw [mul_one] at h7, exact h7"
+      ]
+    },
+    "abs.1": {
+      "name": "Valeur absolue",
+      "teaches": "Le nouveau symbole abs (valeur absolue) et la carte de définition abs_of_nonneg : la valeur absolue d'un nombre qui vaut 0 ou plus est ce nombre",
+      "hints": [
+        "abs a est la valeur absolue de a, sa distance à 0. La définition est en deux parties. La première carte, abs_of_nonneg, dit que si a vaut 0 ou plus alors abs a = a. Elle prend une hypothèse de la forme 0 ≤ a. Fabrique une telle hypothèse pour 1.",
+        "Pose zero_lt_one sur have pour la sortir, puis pose le_of_lt sur apply et utilise-la pour obtenir 0 ≤ 1. Applique-lui abs_of_nonneg et elle devient abs 1 = 1.",
+        "have h := zero_lt_one, apply le_of_lt at h, apply abs_of_nonneg at h, exact h"
+      ]
+    },
+    "abs.2": {
+      "name": "Exercice : La valeur absolue de 0",
+      "teaches": "abs 0 = 0. Appliquer la carte au but laisse 0 ≤ 0",
+      "hints": [
+        "La valeur absolue de 0 est 0. Cette fois, applique la carte au but.",
+        "Pose abs_of_nonneg sur apply et le but devient 0 ≤ 0. Pose le_refl sur apply pour le fermer.",
+        "apply abs_of_nonneg, apply le_refl"
+      ]
+    },
+    "abs.3": {
+      "name": "La valeur absolue d'un nombre négatif",
+      "teaches": "La carte de définition abs_of_neg : la valeur absolue d'un nombre négatif est ce nombre sans son signe",
+      "hints": [
+        "La seconde carte de la définition, abs_of_neg, dit que si a est négatif alors abs a = -a. Prendre l'opposé d'un nombre négatif le rend positif, cela retire donc le signe. Essaie sur -1.",
+        "Pose zero_lt_one sur have pour la sortir et applique neg_neg_of_pos pour obtenir -1 < 0. Applique-lui abs_of_neg pour obtenir abs (-1) = - -1, et retire le signe doublé avec neg_neg.",
+        "have h := zero_lt_one, apply neg_neg_of_pos at h, apply abs_of_neg at h, rw [neg_neg] at h, exact h"
+      ]
+    },
+    "abs.4": {
+      "name": "Une valeur absolue n'est pas négative",
+      "teaches": "Une valeur absolue vaut toujours 0 ou plus. Séparer selon 0 ou plus ou négatif et utiliser la définition",
+      "hints": [
+        "Une valeur absolue est une distance, elle ne peut donc pas être négative. Avec les valeurs absolues le chemin est toujours le même : sépare selon que le nombre à l'intérieur vaut 0 ou plus ou est négatif, et dans chaque cas retire abs avec la carte de définition qui convient.",
+        "Pose le_or_lt sur have avec 0 et a et coupe avec cases. Dans le cas 0 ≤ a, sors l'équation avec abs_of_nonneg h et réécris le but ; h est le but lui-même. Dans le cas a < 0, réécris avec abs_of_neg h, le but est 0 ≤ -a, et ferme avec le_of_lt et neg_pos_of_neg.",
+        "have h := le_or_lt 0 a, cases h, have h2 := abs_of_nonneg h, rw [h2], exact h, have h2 := abs_of_neg h, rw [h2], apply le_of_lt, apply neg_pos_of_neg, exact h"
+      ]
+    },
+    "abs.5": {
+      "name": "La valeur absolue d'un nombre qui vaut 0 ou moins",
+      "teaches": "Si a ≤ 0 alors abs a = -a. Quand a vaut 0, fermer avec la première carte de définition",
+      "hints": [
+        "La seconde carte de définition ne parle que des nombres négatifs. abs a = -a est vrai aussi quand a vaut 0, puisque les deux côtés valent 0. Ouvre l'hypothèse et sépare.",
+        "Utilise le_def sur h pour l'ouvrir et coupe avec cases. Dans le cas négatif, applique abs_of_neg au but. Dans le cas 0, change a en 0 avec h et utilise neg_zero, il reste abs 0 = 0. Applique abs_of_nonneg et ferme avec le_refl.",
+        "rw [le_def] at h, cases h, apply abs_of_neg, exact h, rw [h], rw [neg_zero], apply abs_of_nonneg, apply le_refl"
+      ]
+    },
+    "abs.6": {
+      "name": "Un nombre est au plus sa valeur absolue",
+      "teaches": "a ≤ abs a. Quand a est négatif, enchaîner en passant par 0",
+      "hints": [
+        "Aucun nombre n'est plus grand que sa valeur absolue. S'il vaut 0 ou plus, les deux sont égaux. S'il est négatif, a est sous 0 et la valeur absolue vaut 0 ou plus.",
+        "Pose le_or_lt sur have avec 0 et a et coupe avec cases. Dans le cas 0 ≤ a, réécris avec abs_of_nonneg h et c'est le_refl. Dans le cas a < 0, sors abs_nonneg a, mets-la avec h dans lt_of_lt_of_le pour obtenir a < abs a, et transmets avec le_of_lt.",
+        "have h := le_or_lt 0 a, cases h, have h2 := abs_of_nonneg h, rw [h2], apply le_refl, have h2 := abs_nonneg a, have h3 := lt_of_lt_of_le h h2, apply le_of_lt, exact h3"
+      ]
+    },
+    "abs.7": {
+      "name": "La valeur absolue de l'opposé",
+      "teaches": "abs (-a) = abs a. Dans les trois cas négatif, 0 et positif, retirer abs des deux côtés",
+      "hints": [
+        "a et -a sont à la même distance de 0. Sépare en trois cas. Dans chaque cas, l'un de a et -a est négatif et l'autre positif.",
+        "Pose lt_trichotomy sur have avec a et 0 et coupe avec cases. Dans le cas a < 0, change le côté droit en -a avec abs_of_neg h, applique abs_of_nonneg au but, et ferme avec le_of_lt et neg_pos_of_neg. Dans le cas 0, réécris avec h et utilise neg_zero. Dans le cas positif, fabrique -a < 0 avec neg_neg_of_pos, change le côté gauche en - -a et retire les signes avec neg_neg, puis retire abs du côté droit avec abs_of_nonneg.",
+        "have h := lt_trichotomy a 0, cases h, have h2 := abs_of_neg h, rw [h2], apply abs_of_nonneg, apply le_of_lt, apply neg_pos_of_neg, exact h, cases h, rw [h], rw [neg_zero], rfl, have h2 := neg_neg_of_pos h, have h3 := abs_of_neg h2, rw [h3], rw [neg_neg], have h4 := le_of_lt h, have h5 := abs_of_nonneg h4, rw [h5], rfl"
+      ]
+    },
+    "abs.8": {
+      "name": "Exercice : L'opposé aussi est au plus la valeur absolue",
+      "teaches": "-a ≤ abs a. Changer le côté droit en abs (-a) et c'est une forme déjà vue",
+      "hints": [
+        "-a n'est pas plus grand non plus que la valeur absolue de a. Utilise la carte du niveau précédent pour changer le côté droit en la valeur absolue de -a.",
+        "Utilise abs_neg à l'envers pour changer abs a en abs (-a), le but est -a ≤ abs (-a). Pose le_abs_self sur apply pour le fermer.",
+        "rw [← abs_neg], apply le_abs_self"
+      ]
+    },
+    "abs.9": {
+      "name": "Ce que veut dire une petite valeur absolue",
+      "teaches": "Si a ≤ b et -a ≤ b alors abs a ≤ b. Changer une inégalité sur une valeur absolue en deux sans abs",
+      "hints": [
+        "Pour montrer abs a ≤ b, il suffit de montrer a ≤ b et -a ≤ b, car la valeur absolue est l'un de a et -a. Avec cette carte, tu peux travailler sans la valeur absolue.",
+        "Pose le_or_lt sur have avec 0 et a et coupe avec cases. Dans le cas 0 ≤ a, réécris avec abs_of_nonneg h et h1 est le but lui-même. Dans le cas a < 0, réécris avec abs_of_neg h et h2 est le but lui-même.",
+        "have h3 := le_or_lt 0 a, cases h3, have h4 := abs_of_nonneg h3, rw [h4], exact h1, have h4 := abs_of_neg h3, rw [h4], exact h2"
+      ]
+    },
+    "abs.10": {
+      "name": "Exercice : Avec « plus petit » aussi",
+      "teaches": "Refaire le même chemin avec <",
+      "hints": [
+        "Avec « plus petit » à la place de « inférieur ou égal », le chemin est le même.",
+        "Pose le_or_lt sur have avec 0 et a et coupe avec cases. Dans chaque cas, réécris abs a avec la carte de définition qui convient, et h1 et h2 sont les buts eux-mêmes.",
+        "have h3 := le_or_lt 0 a, cases h3, have h4 := abs_of_nonneg h3, rw [h4], exact h1, have h4 := abs_of_neg h3, rw [h4], exact h2"
+      ]
+    },
+    "abs.11": {
+      "name": "Un nombre qui vaut 0 ou plus sort",
+      "teaches": "Si a vaut 0 ou plus alors abs (a * b) = a * abs b. Séparer selon le signe de b",
+      "hints": [
+        "C'est le premier pas vers la valeur absolue d'un produit. Si a vaut 0 ou plus, a peut sortir de la valeur absolue. Sépare selon que b vaut 0 ou plus ou est négatif. Quand il est négatif, a * b vaut 0 ou moins.",
+        "Pose le_or_lt sur have avec 0 et b et coupe avec cases. Dans le cas 0 ≤ b, fabrique 0 ≤ a * b avec mul_nonneg pour retirer abs du côté gauche, et retire-le du côté droit avec abs_of_nonneg h2. Dans le cas b < 0, change le côté droit en a * -b avec abs_of_neg h2, fais-en -(a * b) avec mul_neg, et applique abs_of_nonpos au but. Le a * b ≤ 0 qui reste vient en mettant h et b ≤ 0 dans mul_le_mul_left et en réduisant avec mul_zero.",
+        "have h2 := le_or_lt 0 b, cases h2, have h3 := mul_nonneg h h2, have h4 := abs_of_nonneg h3, rw [h4], have h5 := abs_of_nonneg h2, rw [h5], rfl, have h3 := abs_of_neg h2, rw [h3], rw [mul_neg], apply abs_of_nonpos, have h4 := le_of_lt h2, have h5 := mul_le_mul_left h h4, rw [mul_zero] at h5, exact h5"
+      ]
+    },
+    "abs.12": {
+      "name": "La valeur absolue d'un produit",
+      "teaches": "abs (a * b) = abs a * abs b. Si a est négatif, passer le signe à b et utiliser la carte précédente",
+      "hints": [
+        "La valeur absolue d'un produit est le produit des valeurs absolues. Si a vaut 0 ou plus, c'est le niveau précédent. Si a est négatif, réécris a * b en (-a) * (-b). -a est positif, et la valeur absolue de -b est égale à celle de b.",
+        "Pose le_or_lt sur have avec 0 et a et coupe avec cases. Dans le cas 0 ≤ a, réécris avec abs_of_nonneg h et applique abs_mul_of_nonneg. Dans le cas a < 0, réécris avec abs_of_neg h, puis utilise neg_mul_neg à l'envers (touche a * b) pour changer le côté gauche en abs (-a * -b), et abs_neg à l'envers (touche abs b) pour changer le côté droit en -a * abs (-b). Applique abs_mul_of_nonneg et il reste 0 ≤ -a.",
+        "have h := le_or_lt 0 a, cases h, have h2 := abs_of_nonneg h, rw [h2], apply abs_mul_of_nonneg, exact h, have h2 := abs_of_neg h, rw [h2], rw [← neg_mul_neg a b], rw [← abs_neg b], apply abs_mul_of_nonneg, apply le_of_lt, apply neg_pos_of_neg, exact h"
+      ]
+    },
+    "abs.13": {
+      "name": "Boss : L'inégalité triangulaire",
+      "teaches": "abs (a + b) ≤ abs a + abs b. Appliquer la carte qui retire abs et cela devient deux additions d'inégalités",
+      "hints": [
+        "C'est l'inégalité triangulaire. La valeur absolue d'une somme n'est pas plus grande que la somme des valeurs absolues. Presque toutes les démonstrations sur les limites s'appuient sur elle. Aucune séparation en cas n'est nécessaire. Applique abs_le_of au but et il reste deux inégalités sans valeur absolue autour de la somme.",
+        "Pose abs_le_of sur apply et le but se coupe en a + b ≤ abs a + abs b et -(a + b) ≤ abs a + abs b. Pour le premier, applique add_le_add puis le_abs_self deux fois. Pour le second, développe en -a + -b avec neg_add_distrib, applique add_le_add puis neg_le_abs deux fois.",
+        "apply abs_le_of, apply add_le_add, apply le_abs_self, apply le_abs_self, rw [neg_add_distrib], apply add_le_add, apply neg_le_abs, apply neg_le_abs"
+      ]
+    },
+    "abs.c1": {
+      "name": "Défi : La valeur absolue d'une valeur absolue",
+      "teaches": "abs (abs a) = abs a",
+      "hints": [
+        "Prendre deux fois la valeur absolue ne change rien, car ce qui est à l'intérieur vaut déjà 0 ou plus.",
+        "Pose abs_of_nonneg sur apply et le but devient 0 ≤ abs a. Applique abs_nonneg pour le fermer.",
+        "apply abs_of_nonneg, apply abs_nonneg"
+      ]
+    },
+    "abs.c2": {
+      "name": "Défi : La distance ne dépend pas de l'ordre",
+      "teaches": "abs (a - b) = abs (b - a). La distance entre deux nombres",
+      "hints": [
+        "abs (a - b) est la distance entre a et b. Elle est la même mesurée d'un côté ou de l'autre. a - b et b - a sont opposés l'un de l'autre.",
+        "Utilise à l'envers la carte neg_sub du monde « Plus et moins », et le a - b de gauche devient -(b - a). Retire le signe avec abs_neg.",
+        "rw [← neg_sub], rw [abs_neg], rfl"
+      ]
+    },
+    "abs.c3": {
+      "name": "Défi : Si la valeur absolue vaut 0",
+      "teaches": "Si abs a = 0 alors a = 0. Fabriquer a ≤ 0 et 0 ≤ a séparément et les joindre",
+      "hints": [
+        "Si la distance à 0 vaut 0, le nombre est 0. Cela marche sans séparer de cas. À partir des deux cartes qui disent que a et -a sont au plus la valeur absolue, fabrique a ≤ 0 et 0 ≤ a, et joins-les avec la carte qui dit qu'inférieur ou égal dans les deux sens veut dire égal.",
+        "Sors le_abs_self a et neg_le_abs a, et change abs a en 0 dans les deux avec h, ce qui donne a ≤ 0 et -a ≤ 0. Mets la seconde avec a dans add_le_add_right et réduis avec neg_add et zero_add pour obtenir 0 ≤ a. Mets les deux dans le_antisymm pour obtenir a = 0.",
+        "have h2 := le_abs_self a, have h3 := neg_le_abs a, rw [h] at h2, rw [h] at h3, have h4 := add_le_add_right h3 a, rw [neg_add] at h4, rw [zero_add] at h4, have h5 := le_antisymm h2 h4, exact h5"
+      ]
     }
   },
   "cards": {
@@ -8055,6 +8598,201 @@
     },
     "Rng.compl_unique": {
       "about": "Le contraire est unique. Un événement qui ne peut pas se produire en même temps que A et qui, réuni à A, donne Ω est Aᶜ. Pose-la sur have, mets les deux hypothèses et il sort B = Aᶜ."
+    },
+    "Rng.lt_trans": {
+      "about": "Règle de l'ordre : si a < b et b < c alors a < c. Elle prend deux hypothèses, donc utilise-la avec have. On l'accepte sans démonstration."
+    },
+    "Rng.lt_irrefl": {
+      "about": "Règle de l'ordre : aucun nombre n'est plus petit que lui-même. Applique-la à une hypothèse de la forme a < a et elle devient False. On l'accepte sans démonstration."
+    },
+    "Rng.le_def": {
+      "about": "Définition : a ≤ b est une abréviation de a < b ∨ a = b. Utilise rw pour ouvrir l'abréviation, et active ← pour la replier."
+    },
+    "Rng.lt_trichotomy": {
+      "about": "Règle de l'ordre : deux nombres sont plus petit, égaux ou plus grand. Pose-la sur have avec deux nombres pour obtenir cette hypothèse, et coupe-la avec cases. On l'accepte sans démonstration."
+    },
+    "Rng.add_lt_add_right": {
+      "about": "Règle de l'ordre : ajouter le même nombre à l'arrière des deux côtés conserve « plus petit ». Pose-la sur have avec une hypothèse et le nombre à ajouter. On l'accepte sans démonstration."
+    },
+    "Rng.mul_pos": {
+      "about": "Règle de l'ordre : le produit de nombres positifs est positif. Elle prend deux hypothèses, donc utilise-la avec have. On l'accepte sans démonstration."
+    },
+    "Rng.half_def": {
+      "about": "Définition : half est l'inverse de 1 + 1. Utilise rw pour ouvrir half."
+    },
+    "Rng.abs_of_nonneg": {
+      "about": "Définition de la valeur absolue, partie 1 : la valeur absolue d'un nombre qui vaut 0 ou plus est ce nombre. Fais-lui passer l'hypothèse 0 ≤ a et tu obtiens abs a = a."
+    },
+    "Rng.abs_of_neg": {
+      "about": "Définition de la valeur absolue, partie 2 : la valeur absolue d'un nombre négatif est ce nombre sans son signe. Fais-lui passer l'hypothèse a < 0 et tu obtiens abs a = -a."
+    },
+    "Rng.lt_asymm": {
+      "about": "On ne peut pas avoir a < b et b < a. Fais-lui passer les deux hypothèses et tu obtiens False."
+    },
+    "Rng.ne_of_gt": {
+      "about": "Un nombre plus petit et un nombre plus grand sont différents. Fais-lui passer l'hypothèse a < b et tu obtiens b ≠ a. Elle sert à obtenir qu'un nombre positif n'est pas 0."
+    },
+    "Rng.le_of_lt": {
+      "about": "Plus petit entraîne inférieur ou égal. Elle change l'hypothèse a < b en a ≤ b, ou le but a ≤ b en a < b."
+    },
+    "Rng.le_refl": {
+      "about": "Tout nombre est inférieur ou égal à lui-même. Si le but est a ≤ a, cette carte le termine."
+    },
+    "Rng.lt_of_le_of_lt": {
+      "about": "Enchaîner a ≤ b et b < c donne a < c. Elle prend deux hypothèses, donc utilise-la avec have."
+    },
+    "Rng.lt_of_lt_of_le": {
+      "about": "Enchaîner a < b et b ≤ c donne a < c. Elle prend deux hypothèses, donc utilise-la avec have."
+    },
+    "Rng.le_trans": {
+      "about": "Enchaîner a ≤ b et b ≤ c donne a ≤ c. Elle prend deux hypothèses, donc utilise-la avec have."
+    },
+    "Rng.le_or_lt": {
+      "about": "Pour deux nombres a et b, on a a ≤ b ou b < a. Pose-la sur have avec deux nombres et coupe-la avec cases."
+    },
+    "Rng.le_antisymm": {
+      "about": "Si a ≤ b et b ≤ a alors a = b. Elle sert à montrer que deux nombres sont égaux par deux inégalités."
+    },
+    "Rng.add_lt_add_left": {
+      "about": "Ajouter le même nombre devant les deux côtés conserve « plus petit ». Pose-la sur have avec une hypothèse et le nombre à ajouter."
+    },
+    "Rng.add_lt_add": {
+      "about": "Additionne deux « plus petit » membre à membre. Si a < b et c < d alors a + c < b + d."
+    },
+    "Rng.neg_pos_of_neg": {
+      "about": "L'opposé d'un nombre négatif est positif. Fais-lui passer l'hypothèse a < 0 et tu obtiens 0 < -a."
+    },
+    "Rng.neg_neg_of_pos": {
+      "about": "L'opposé d'un nombre positif est négatif. Fais-lui passer l'hypothèse 0 < a et tu obtiens -a < 0."
+    },
+    "Rng.sub_pos": {
+      "about": "Si a < b alors b - a est positif. Elle change une inégalité en comparaison avec 0."
+    },
+    "Rng.lt_of_sub_pos": {
+      "about": "Si b - a est positif alors a < b. C'est sub_pos parcourue à l'envers."
+    },
+    "Rng.neg_lt_neg": {
+      "about": "Prendre l'opposé des deux côtés retourne l'inégalité. Fais-lui passer l'hypothèse a < b et tu obtiens -b < -a."
+    },
+    "Rng.add_le_add_right": {
+      "about": "Ajoute le même nombre à l'arrière des deux côtés de ≤. Pose-la sur have avec une hypothèse et le nombre à ajouter."
+    },
+    "Rng.add_le_add": {
+      "about": "Additionne deux ≤ membre à membre. Si a ≤ b et c ≤ d alors a + c ≤ b + d."
+    },
+    "Rng.not_lt_of_le": {
+      "about": "a ≤ b et b < a ne peuvent pas être vrais ensemble. Fais-lui passer les deux hypothèses et tu obtiens False."
+    },
+    "Rng.lt_or_gt_of_ne": {
+      "about": "Si deux nombres sont différents, l'un des deux est plus petit. Fais-lui passer l'hypothèse a ≠ b et tu obtiens a < b ∨ b < a."
+    },
+    "Rng.lt_of_double_lt": {
+      "about": "Si le double est plus petit, le nombre l'est aussi. Fais-lui passer l'hypothèse a + a < b + b et tu obtiens a < b."
+    },
+    "Rng.mul_lt_mul_left": {
+      "about": "Multiplier par un nombre positif devant les deux côtés conserve « plus petit ». Fais-lui passer 0 < c et a < b et tu obtiens c * a < c * b."
+    },
+    "Rng.mul_lt_mul_right": {
+      "about": "Multiplier par un nombre positif à l'arrière des deux côtés conserve « plus petit ». Fais-lui passer 0 < c et a < b et tu obtiens a * c < b * c."
+    },
+    "Rng.zero_lt_one": {
+      "about": "0 est plus petit que 1. Pose-la sur have pour la sortir comme hypothèse."
+    },
+    "Rng.zero_lt_two": {
+      "about": "1 + 1 est positif. Pose-la sur have pour la sortir, ou donne-la directement au but."
+    },
+    "Rng.lt_add_one": {
+      "about": "Tout nombre grandit quand on lui ajoute 1. Pose-la sur have avec un nombre pour obtenir a < a + 1."
+    },
+    "Rng.mul_lt_mul_of_neg": {
+      "about": "Multiplier les deux côtés par un nombre négatif retourne l'inégalité. Fais-lui passer c < 0 et a < b et tu obtiens c * b < c * a."
+    },
+    "Rng.mul_self_nonneg": {
+      "about": "Le carré de tout nombre vaut 0 ou plus. Pose-la sur have avec un nombre pour obtenir 0 ≤ a * a."
+    },
+    "Rng.mul_le_mul_left": {
+      "about": "Multiplie devant les deux côtés de ≤ par un nombre qui vaut 0 ou plus. Fais-lui passer 0 ≤ c et a ≤ b et tu obtiens c * a ≤ c * b."
+    },
+    "Rng.mul_nonneg": {
+      "about": "Le produit de nombres qui valent 0 ou plus vaut 0 ou plus. Elle prend deux hypothèses, donc utilise-la avec have."
+    },
+    "Rng.mul_le_mul": {
+      "about": "Multiplie deux ≤ entre nombres qui valent 0 ou plus. Pose les quatre hypothèses (a ≤ b, c ≤ d, 0 ≤ a, 0 ≤ d) sur have dans l'ordre et tu obtiens a * c ≤ b * d."
+    },
+    "Rng.mul_inv_of_pos": {
+      "about": "Un nombre positif fois son inverse vaut 1. Fais-lui passer l'hypothèse 0 < a et tu obtiens a * a⁻¹ = 1."
+    },
+    "Rng.inv_pos": {
+      "about": "L'inverse d'un nombre positif est positif. Fais-lui passer l'hypothèse 0 < a et tu obtiens 0 < a⁻¹."
+    },
+    "Rng.half_pos": {
+      "about": "half est positif. Pose-la sur have pour la sortir, ou donne-la directement au but."
+    },
+    "Rng.two_halves": {
+      "about": "Une moitié plus une moitié fait 1."
+    },
+    "Rng.half_add_half": {
+      "about": "La moitié d'un nombre plus sa moitié fait ce nombre. Elle sert à couper un nombre positif en deux parts égales."
+    },
+    "Rng.mul_half_pos": {
+      "about": "La moitié d'un nombre positif est positive. Fais-lui passer l'hypothèse 0 < a et tu obtiens 0 < a * half."
+    },
+    "Rng.exists_lt_both": {
+      "about": "Pour deux nombres positifs, il existe un nombre positif e qui n'est au-dessus d'aucun des deux. Tout ce qui est plus petit que e est plus petit que a et plus petit que b. Elle sert à remplir deux conditions à la fois."
+    },
+    "Rng.mul_lt_mul": {
+      "about": "Multiplie deux « plus petit » entre nombres positifs. Pose les quatre hypothèses (a < b, c < d, 0 < a, 0 < c) sur have dans l'ordre et tu obtiens a * c < b * d."
+    },
+    "Rng.exists_between": {
+      "about": "Entre deux nombres il y en a toujours un autre. Fais-lui passer l'hypothèse a < b et tu obtiens l'hypothèse qu'un tel nombre existe."
+    },
+    "Rng.inv_lt_inv": {
+      "about": "Parmi les nombres positifs, le plus grand a le plus petit inverse. Fais-lui passer 0 < a et a < b et tu obtiens b⁻¹ < a⁻¹."
+    },
+    "Rng.abs_one": {
+      "about": "La valeur absolue de 1 est 1."
+    },
+    "Rng.abs_zero": {
+      "about": "La valeur absolue de 0 est 0."
+    },
+    "Rng.abs_nonneg": {
+      "about": "Une valeur absolue vaut toujours 0 ou plus. Pose-la sur have avec un nombre pour obtenir 0 ≤ abs a."
+    },
+    "Rng.abs_of_nonpos": {
+      "about": "La valeur absolue d'un nombre qui vaut 0 ou moins est ce nombre sans son signe. Fais-lui passer l'hypothèse a ≤ 0 et tu obtiens abs a = -a."
+    },
+    "Rng.le_abs_self": {
+      "about": "Aucun nombre n'est plus grand que sa valeur absolue. Pose-la sur have avec un nombre pour obtenir a ≤ abs a."
+    },
+    "Rng.abs_neg": {
+      "about": "La valeur absolue de l'opposé est égale à la valeur absolue du nombre."
+    },
+    "Rng.neg_le_abs": {
+      "about": "L'opposé n'est pas plus grand non plus que la valeur absolue. Pose-la sur have avec un nombre pour obtenir -a ≤ abs a."
+    },
+    "Rng.abs_le_of": {
+      "about": "Si a ≤ b et -a ≤ b alors abs a ≤ b. Elle change une inégalité sur une valeur absolue en deux qui n'en ont pas."
+    },
+    "Rng.abs_lt_of": {
+      "about": "Si a < b et -a < b alors abs a < b. Elle change une inégalité sur une valeur absolue en deux qui n'en ont pas."
+    },
+    "Rng.abs_mul_of_nonneg": {
+      "about": "Un nombre qui vaut 0 ou plus peut sortir de la valeur absolue. Fais-lui passer l'hypothèse 0 ≤ a et tu obtiens abs (a * b) = a * abs b."
+    },
+    "Rng.abs_mul": {
+      "about": "La valeur absolue d'un produit est le produit des valeurs absolues."
+    },
+    "Rng.abs_add": {
+      "about": "L'inégalité triangulaire : la valeur absolue d'une somme n'est pas plus grande que la somme des valeurs absolues. Pose-la sur have avec deux nombres."
+    },
+    "Rng.abs_abs": {
+      "about": "Prendre deux fois la valeur absolue ne change rien."
+    },
+    "Rng.abs_sub_comm": {
+      "about": "La distance entre deux nombres est la même mesurée d'un côté ou de l'autre."
+    },
+    "Rng.eq_zero_of_abs_eq_zero": {
+      "about": "Un nombre dont la valeur absolue vaut 0 est 0. Fais-lui passer l'hypothèse abs a = 0 et tu obtiens a = 0."
     }
   }
 }

@@ -6,7 +6,7 @@ import Garden.StageCmd
 import Garden.Tactic
 
 /-!
-# 실수 나무: 순서(본줄기 19, 도전 3), 양수와 곱(본줄기 19, 도전 2), 절댓값(본줄기 13, 도전 3)
+# 실수 나무: 크기 비교(본줄기 19, 도전 3), 양수와 곱(본줄기 19, 도전 2), 절댓값(본줄기 13, 도전 3)
 
 체 월드의 보스가 연다. 수는 대수 나무의 수 `R` 그대로이고(나무는 대수 나무와 손패를 함께 쓴다: `hand := "algebra"`),
 거기에 순서 `a < b` 가 생긴다. 순서가 있는 체다. 이 나무에서는 그 수를 실수라고 부른다.
@@ -14,7 +14,7 @@ import Garden.Tactic
 
 규칙 카드는 공리뿐이다.
 
-* 순서: `lt_trans`, `lt_irrefl`, `lt_trichotomy`, `add_lt_add_right` (월드 "순서"), `mul_pos` (월드 "양수와 곱").
+* 순서: `lt_trans`, `lt_irrefl`, `lt_trichotomy`, `add_lt_add_right` (월드 "크기 비교"), `mul_pos` (월드 "양수와 곱").
 * 정의: `le_def` (`a ≤ b` 는 `a < b ∨ a = b` 의 줄임말), `half_def` (`half` 는 `1 + 1` 의 역수),
   `abs_of_nonneg`, `abs_of_neg` (절댓값의 정의를 둘로 나눠 적은 것).
 
@@ -193,7 +193,7 @@ Stage "less.11" "양변에 더하기" theorem par: 4
   teaches: "규칙 카드 add_lt_add_right: 양변에 같은 수를 더해도 작다는 그대로다. 앞에 더한 꼴은 순서를 바꿔서 맞춘다"
   cards: [add_lt_add_right]
   hints: "규칙 카드 add_lt_add_right는 a < b이면 a + c < b + c라고 말합니다. 양변의 뒤에 같은 수를 더하는 카드입니다. 앞에 더한 꼴도 참입니다. 더하는 순서는 바꿀 수 있으니까요."
-         "add_comm을 쓰되 수 칸에 c와 a를 넣어 c + a를 a + c로 바꾸고, c와 b를 넣어 c + b도 바꿉니다. apply에 add_lt_add_right를 올리면 목표가 a < b가 됩니다."
+         "rw에 add_comm을 올리고 목표의 c + a를 눌러 a + c로 바꾸고, c + b도 눌러 바꿉니다. apply에 add_lt_add_right를 올리면 목표가 a < b가 됩니다."
          "rw [add_comm c a], rw [add_comm c b], apply add_lt_add_right, exact h"
   theorem add_lt_add_left (a b c : R) (h : a < b) : c + a < c + b := by
     rw [add_comm c a]
@@ -260,13 +260,13 @@ Stage "less.17" "반대수를 붙이면 뒤집힌다" theorem par: 9
   teaches: "a < b이면 -b < -a다. 양변에 -a + -b를 더한다"
   hints: "양변에 반대수를 붙이면 부등호가 뒤집힙니다. 1 < 2이지만 -2 < -1입니다. 양변에 -a와 -b를 한꺼번에 더하면 왼쪽에서는 a가, 오른쪽에서는 b가 지워집니다."
          "have에 add_lt_add_right를 올리고 h와 -a + -b를 넣습니다. add_assoc를 거꾸로 써서 a + -a를 묶고 add_neg와 zero_add로 줄이면 왼쪽이 -b입니다. 오른쪽은 add_comm에 -a를 넣어 -b + -a로 바꾼 다음 같은 식으로 줄입니다."
-         "have h2 := add_lt_add_right h (-a + -b), rw [← add_assoc] at h2, rw [add_neg] at h2, rw [zero_add] at h2, rw [add_comm (-a)] at h2, rw [← add_assoc] at h2, rw [add_neg] at h2, rw [zero_add] at h2, exact h2"
+         "have h2 := add_lt_add_right h (-a + -b), rw [← add_assoc] at h2, rw [add_neg] at h2, rw [zero_add] at h2, rw [add_comm (-a) (-b)] at h2, rw [← add_assoc] at h2, rw [add_neg] at h2, rw [zero_add] at h2, exact h2"
   theorem neg_lt_neg (a b : R) (h : a < b) : -b < -a := by
     have h2 := add_lt_add_right h (-a + -b)
     rw [← add_assoc] at h2
     rw [add_neg] at h2
     rw [zero_add] at h2
-    rw [add_comm (-a)] at h2
+    rw [add_comm (-a) (-b)] at h2
     rw [← add_assoc] at h2
     rw [add_neg] at h2
     rw [zero_add] at h2
@@ -501,7 +501,7 @@ Stage "posit.11" "작거나 같다끼리 곱하기" theorem par: 6
 
 Stage "posit.12" "양수의 역수" theorem par: 3
   teaches: "양수는 0이 아니므로 역수와 곱하면 1이다. 가정을 카드로 두 번 바꾼다"
-  hints: "체 월드의 mul_inv는 a가 0이 아니라는 가정을 받습니다. 양수는 0이 아닙니다. 순서 월드에서 얻은 카드가 그 말을 해 줍니다."
+  hints: "체 월드의 mul_inv는 a가 0이 아니라는 가정을 받습니다. 양수는 0이 아닙니다. 앞 월드에서 얻은 카드가 그 말을 해 줍니다."
          "apply에 ne_of_gt를 올려 h에 대면 h가 a ≠ 0이 됩니다. 거기에 mul_inv를 대면 a * a⁻¹ = 1이 됩니다."
          "apply ne_of_gt at h, apply mul_inv at h, exact h"
   theorem mul_inv_of_pos (a : R) (h : 0 < a) : a * a⁻¹ = 1 := by
@@ -542,13 +542,14 @@ Stage "posit.14" "반" theorem par: 3
     apply inv_pos
     exact zero_lt_two
 
-Stage "posit.15" "연습: 반 둘은 하나" practice par: 5
+Stage "posit.15" "연습: 반 둘은 하나" practice par: 6
   teaches: "half + half = 1. 1을 곱한 꼴로 적어 묶으면 1 + 1과 그 역수의 곱이다"
   hints: "반과 반을 더하면 1입니다. half를 1 * half로 적으면 둘을 (1 + 1) * half로 묶을 수 있습니다. 그것은 1 + 1과 그 역수의 곱입니다."
-         "one_mul을 거꾸로 쓰되 수 칸에 half를 넣으면 half가 모두 1 * half로 바뀝니다. add_mul을 거꾸로 써서 (1 + 1) * half로 묶고, half_def로 half를 풉니다. apply에 mul_inv_of_pos를 올리면 목표가 0 < 1 + 1이 되고, zero_lt_two를 내밉니다."
-         "rw [← one_mul half], rw [← add_mul], rw [half_def], apply mul_inv_of_pos, exact zero_lt_two"
+         "one_mul을 거꾸로 쓰면서 앞의 half를 눌러 1 * half로 바꾸고, 뒤의 half도 눌러 바꿉니다. add_mul을 거꾸로 써서 (1 + 1) * half로 묶고, half_def로 half를 풉니다. apply에 mul_inv_of_pos를 올리면 목표가 0 < 1 + 1이 되고, zero_lt_two를 내밉니다."
+         "nth_rw 1 [← one_mul half], nth_rw 2 [← one_mul half], rw [← add_mul], rw [half_def], apply mul_inv_of_pos, exact zero_lt_two"
   theorem two_halves : half + half = (1 : R) := by
-    rw [← one_mul half]
+    nth_rw 1 [← one_mul half]
+    nth_rw 2 [← one_mul half]
     rw [← add_mul]
     rw [half_def]
     apply mul_inv_of_pos
@@ -637,24 +638,24 @@ Stage "posit.c1" "도전: 사이에 있는 수" challenge par: 11 difficulty: 2
 Stage "posit.c2" "도전: 역수는 뒤집힌다" challenge par: 15 difficulty: 3
   teaches: "양수 사이에서 a < b이면 b⁻¹ < a⁻¹다. 양변에 두 역수를 차례로 곱한다"
   hints: "양수끼리는 큰 수의 역수가 더 작습니다. 2 < 3이지만 3분의 1이 2분의 1보다 작습니다. a < b의 양변에 a⁻¹를 곱하고, 다시 b⁻¹를 곱하세요. 두 역수가 양수라는 것은 앞에서 보았습니다."
-         "lt_trans로 0 < b를 만들고 inv_pos로 두 역수가 양수임을 꺼냅니다. mul_lt_mul_left에 h2와 h를 넣으면 a⁻¹ * a < a⁻¹ * b입니다. mul_comm과 mul_inv_of_pos로 왼쪽을 1로 바꿉니다. 다시 mul_lt_mul_left에 h3과 그 부등식을 넣고, mul_one으로 왼쪽을, mul_left_comm과 mul_comm과 mul_inv_of_pos와 mul_one으로 오른쪽을 정리합니다."
-         "have hb := lt_trans ha h, have h2 := inv_pos ha, have h3 := inv_pos hb, have h4 := mul_lt_mul_left h2 h, rw [mul_comm] at h4, have h5 := mul_inv_of_pos ha, rw [h5] at h4, have h6 := mul_lt_mul_left h3 h4, rw [mul_one] at h6, rw [mul_left_comm] at h6, rw [mul_comm b⁻¹ b] at h6, have h7 := mul_inv_of_pos hb, rw [h7] at h6, rw [mul_one] at h6, exact h6"
+         "lt_trans로 0 < b를 만들고 inv_pos로 두 역수가 양수임을 꺼냅니다. mul_lt_mul_left에 h3과 h를 넣으면 a⁻¹ * a < a⁻¹ * b입니다. mul_comm과 mul_inv_of_pos로 왼쪽을 1로 바꿉니다. 다시 mul_lt_mul_left에 h4와 그 부등식을 넣고, mul_one으로 왼쪽을, mul_left_comm과 mul_comm과 mul_inv_of_pos와 mul_one으로 오른쪽을 정리합니다."
+         "have h2 := lt_trans ha h, have h3 := inv_pos ha, have h4 := inv_pos h2, have h5 := mul_lt_mul_left h3 h, rw [mul_comm] at h5, have h6 := mul_inv_of_pos ha, rw [h6] at h5, have h7 := mul_lt_mul_left h4 h5, rw [mul_one] at h7, rw [mul_left_comm] at h7, rw [mul_comm b⁻¹ b] at h7, have h8 := mul_inv_of_pos h2, rw [h8] at h7, rw [mul_one] at h7, exact h7"
   theorem inv_lt_inv (a b : R) (ha : 0 < a) (h : a < b) : b⁻¹ < a⁻¹ := by
-    have hb := lt_trans ha h
-    have h2 := inv_pos ha
-    have h3 := inv_pos hb
-    have h4 := mul_lt_mul_left h2 h
-    rw [mul_comm] at h4
-    have h5 := mul_inv_of_pos ha
-    rw [h5] at h4
-    have h6 := mul_lt_mul_left h3 h4
-    rw [mul_one] at h6
-    rw [mul_left_comm] at h6
-    rw [mul_comm b⁻¹ b] at h6
-    have h7 := mul_inv_of_pos hb
-    rw [h7] at h6
-    rw [mul_one] at h6
-    exact h6
+    have h2 := lt_trans ha h
+    have h3 := inv_pos ha
+    have h4 := inv_pos h2
+    have h5 := mul_lt_mul_left h3 h
+    rw [mul_comm] at h5
+    have h6 := mul_inv_of_pos ha
+    rw [h6] at h5
+    have h7 := mul_lt_mul_left h4 h5
+    rw [mul_one] at h7
+    rw [mul_left_comm] at h7
+    rw [mul_comm b⁻¹ b] at h7
+    have h8 := mul_inv_of_pos h2
+    rw [h8] at h7
+    rw [mul_one] at h7
+    exact h7
 
 Stage "abs.1" "절댓값" theorem par: 4
   teaches: "새 기호 abs(절댓값)와 정의 카드 abs_of_nonneg: 0 이상인 수의 절댓값은 그 수다"
@@ -779,30 +780,30 @@ Stage "abs.9" "절댓값이 작다는 것" theorem par: 8
   teaches: "a ≤ b이고 -a ≤ b이면 abs a ≤ b다. 절댓값에 대한 부등식을 abs 없는 둘로 바꾼다"
   hints: "abs a ≤ b를 보이려면 a ≤ b와 -a ≤ b를 보이면 됩니다. 절댓값은 a와 -a 가운데 하나이기 때문입니다. 이 카드가 있으면 절댓값을 벗긴 채로 일할 수 있습니다."
          "have에 le_or_lt를 올리고 0과 a를 넣은 뒤 cases로 가릅니다. 0 ≤ a인 갈래는 abs_of_nonneg h로 바꿔 쓰면 h1이 곧 목표입니다. a < 0인 갈래는 abs_of_neg h로 바꿔 쓰면 h2가 곧 목표입니다."
-         "have h := le_or_lt 0 a, cases h, have h3 := abs_of_nonneg h, rw [h3], exact h1, have h3 := abs_of_neg h, rw [h3], exact h2"
+         "have h3 := le_or_lt 0 a, cases h3, have h4 := abs_of_nonneg h3, rw [h4], exact h1, have h4 := abs_of_neg h3, rw [h4], exact h2"
   theorem abs_le_of (a b : R) (h1 : a ≤ b) (h2 : -a ≤ b) : abs a ≤ b := by
-    have h := le_or_lt 0 a
-    cases h
-    have h3 := abs_of_nonneg h
-    rw [h3]
+    have h3 := le_or_lt 0 a
+    cases h3
+    have h4 := abs_of_nonneg h3
+    rw [h4]
     exact h1
-    have h3 := abs_of_neg h
-    rw [h3]
+    have h4 := abs_of_neg h3
+    rw [h4]
     exact h2
 
 Stage "abs.10" "연습: 작다로도" practice par: 8
   teaches: "같은 길을 <로 한 번 더 걷는다"
   hints: "작거나 같다 대신 작다여도 같은 길입니다."
          "have에 le_or_lt를 올리고 0과 a를 넣은 뒤 cases로 가릅니다. 갈래마다 맞는 정의 카드로 abs a를 바꾸면 h1과 h2가 곧 목표입니다."
-         "have h := le_or_lt 0 a, cases h, have h3 := abs_of_nonneg h, rw [h3], exact h1, have h3 := abs_of_neg h, rw [h3], exact h2"
+         "have h3 := le_or_lt 0 a, cases h3, have h4 := abs_of_nonneg h3, rw [h4], exact h1, have h4 := abs_of_neg h3, rw [h4], exact h2"
   theorem abs_lt_of (a b : R) (h1 : a < b) (h2 : -a < b) : abs a < b := by
-    have h := le_or_lt 0 a
-    cases h
-    have h3 := abs_of_nonneg h
-    rw [h3]
+    have h3 := le_or_lt 0 a
+    cases h3
+    have h4 := abs_of_nonneg h3
+    rw [h4]
     exact h1
-    have h3 := abs_of_neg h
-    rw [h3]
+    have h4 := abs_of_neg h3
+    rw [h4]
     exact h2
 
 Stage "abs.11" "0 이상인 수는 밖으로" theorem par: 16
@@ -831,7 +832,7 @@ Stage "abs.11" "0 이상인 수는 밖으로" theorem par: 16
 Stage "abs.12" "곱의 절댓값" theorem par: 14
   teaches: "abs (a * b) = abs a * abs b. a가 음수이면 부호를 b로 넘겨 앞 판의 카드를 쓴다"
   hints: "곱의 절댓값은 절댓값의 곱입니다. a가 0 이상이면 앞 판 그대로입니다. a가 음수이면 a * b를 (-a) * (-b)로 바꿔 적으세요. -a는 양수이고, -b의 절댓값은 b의 절댓값과 같습니다."
-         "have에 le_or_lt를 올리고 0과 a를 넣은 뒤 cases로 가릅니다. 0 ≤ a인 갈래는 abs_of_nonneg h로 바꿔 쓰고 abs_mul_of_nonneg를 댑니다. a < 0인 갈래는 abs_of_neg h로 바꿔 쓴 뒤, neg_mul_neg를 거꾸로 써서(수 칸에 a와 b) 왼쪽을 abs (-a * -b)로, abs_neg를 거꾸로 써서(수 칸에 b) 오른쪽을 -a * abs (-b)로 바꿉니다. abs_mul_of_nonneg를 대면 0 ≤ -a가 남습니다."
+         "have에 le_or_lt를 올리고 0과 a를 넣은 뒤 cases로 가릅니다. 0 ≤ a인 갈래는 abs_of_nonneg h로 바꿔 쓰고 abs_mul_of_nonneg를 댑니다. a < 0인 갈래는 abs_of_neg h로 바꿔 쓴 뒤, neg_mul_neg를 거꾸로 써서(a * b를 눌러) 왼쪽을 abs (-a * -b)로, abs_neg를 거꾸로 써서(abs b를 눌러) 오른쪽을 -a * abs (-b)로 바꿉니다. abs_mul_of_nonneg를 대면 0 ≤ -a가 남습니다."
          "have h := le_or_lt 0 a, cases h, have h2 := abs_of_nonneg h, rw [h2], apply abs_mul_of_nonneg, exact h, have h2 := abs_of_neg h, rw [h2], rw [← neg_mul_neg a b], rw [← abs_neg b], apply abs_mul_of_nonneg, apply le_of_lt, apply neg_pos_of_neg, exact h"
   theorem abs_mul (a b : R) : abs (a * b) = abs a * abs b := by
     have h := le_or_lt 0 a
@@ -905,13 +906,13 @@ namespace Garden
 
 def World.less : WorldData where
   id := "less"
-  name := "순서"
+  name := "크기 비교"
   requires := List.cons "field.12" List.nil
   tree := "real"
   ns := "Rng"
   carrier := "Rng.R"
   useNums := List.cons "0" <| List.cons "1" List.nil
-  useOps := List.cons "+" <| List.cons "-" <| List.cons "*" List.nil
+  useOps := List.cons "+" <| List.cons "-" <| List.cons "neg" <| List.cons "*" List.nil
   stages := List.cons Stage.«less.1» <|
     List.cons Stage.«less.2» <|
     List.cons Stage.«less.3» <|
@@ -943,7 +944,7 @@ def World.posit : WorldData where
   ns := "Rng"
   carrier := "Rng.R"
   useNums := List.cons "0" <| List.cons "1" <| List.cons "half" List.nil
-  useOps := List.cons "+" <| List.cons "-" <| List.cons "*" <| List.cons "⁻¹" List.nil
+  useOps := List.cons "+" <| List.cons "-" <| List.cons "neg" <| List.cons "*" <| List.cons "⁻¹" List.nil
   stages := List.cons Stage.«posit.1» <|
     List.cons Stage.«posit.2» <|
     List.cons Stage.«posit.3» <|
@@ -974,7 +975,7 @@ def World.abs : WorldData where
   ns := "Rng"
   carrier := "Rng.R"
   useNums := List.cons "0" <| List.cons "1" <| List.cons "half" List.nil
-  useOps := List.cons "+" <| List.cons "-" <| List.cons "*" <| List.cons "⁻¹" <| List.cons "abs" List.nil
+  useOps := List.cons "+" <| List.cons "-" <| List.cons "neg" <| List.cons "*" <| List.cons "⁻¹" <| List.cons "abs" List.nil
   stages := List.cons Stage.«abs.1» <|
     List.cons Stage.«abs.2» <|
     List.cons Stage.«abs.3» <|

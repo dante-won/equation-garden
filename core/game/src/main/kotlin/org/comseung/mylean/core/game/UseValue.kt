@@ -45,6 +45,9 @@ data class UseValue(
     /** 앞에 붙이는 연산 칩을 누를 수 있는지. 완성된 값은 통째로 감싸고, 아니면 빈칸에 들어간다. */
     val canPrefix: Boolean get() = ops < MAX_OPS
 
+    /** 부호도 되는 `-` 칩을 누를 수 있는지: 빈칸이 있으면 부호로, 값이 완성돼 있으면 뺄셈으로 들어간다. */
+    val canSign: Boolean get() = ops < MAX_OPS
+
     val canBack: Boolean get() = past.isNotEmpty()
 
     /** 재료 칩: 빈칸에 들어간다. */
@@ -70,6 +73,16 @@ data class UseValue(
         else -> push(fill(root) { Node.Postfix(op, null) })
     }
 
+    /**
+     * 부호도 되는 `-` 칩(실수 나무). 계산기처럼 빈칸에서 누르면 부호가 되고(`-☐`), 완성된 값 뒤에서 누르면
+     * 뺄셈이 된다(`a - ☐`). 그래서 `-a + -b` 는 -, a, +, -, b 로 만든다.
+     */
+    fun sign(op: String): UseValue = when {
+        !canSign -> this
+        complete -> push(Node.Infix(op, root, null))
+        else -> push(fill(root) { Node.Prefix(op, null) })
+    }
+
     /** ⌫ : 한 동작을 되돌린다. */
     fun back(): UseValue = if (canBack) UseValue(past.last(), past.dropLast(1)) else this
 
@@ -88,6 +101,8 @@ data class UseValue(
     companion object {
         /** 한 값에 쓸 수 있는 연산의 수. 그보다 긴 값이 필요한 판은 드물고, 슬롯이 한 줄에 들어간다. */
         const val MAX_OPS = 3
+
+        private const val MINUS = "-"
 
         private fun hasHole(n: Node?): Boolean = when (n) {
             null -> true
@@ -116,6 +131,12 @@ data class UseValue(
         private fun print(n: Node?, hole: String): String = when (n) {
             null -> hole
             is Node.Atom -> n.text
+            // 부호는 값에 붙여 쓴다(`-a`, `-(a + b)`). 부호가 겹치면 띄운다(`- -a`). `--` 는 Lean 의 주석이다.
+            is Node.Prefix if n.op == MINUS -> when (val arg = n.arg) {
+                null, is Node.Atom, is Node.Postfix -> MINUS + print(arg, hole)
+                is Node.Prefix -> if (arg.op == MINUS) MINUS + " " + print(arg, hole) else MINUS + "(" + print(arg, hole) + ")"
+                is Node.Infix -> MINUS + "(" + print(arg, hole) + ")"
+            }
             is Node.Prefix -> n.op + " " + (if (n.arg == null || n.arg is Node.Atom) print(n.arg, hole) else "(" + print(n.arg, hole) + ")")
             // 글자 하나와 또 다른 `⁻¹` 뒤에는 그대로 붙고(`a⁻¹`, `a⁻¹⁻¹`), 나머지는 감싼다(`(a * b)⁻¹`).
             is Node.Postfix -> (if (n.arg == null || n.arg is Node.Atom || n.arg is Node.Postfix) print(n.arg, hole) else "(" + print(n.arg, hole) + ")") + n.op

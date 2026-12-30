@@ -183,6 +183,19 @@ class NotationTest {
         assertEquals("∀ a b, a ≤ n → aa = 2(bb) → a = 0", pretty("∀ (a b : MyNat), a ≤ n → a * a = 2 * (b * b) → a = 0"))
     }
 
+    /** 실수 나무: 절댓값은 세로줄로 감싸고, 반은 ½ 로 적는다. 보통 표기는 Lean 이 적는 그대로다 */
+    @Test
+    fun absoluteValuesGetBarsAndHalfIsAFraction() {
+        assertEquals("|a|", pretty("abs a"))
+        assertEquals("|a + b| ≤ |a| + |b|", pretty("abs (a + b) ≤ abs a + abs b"))
+        assertEquals("|ab| = |a| · |b|", pretty("abs (a * b) = abs a * abs b"))
+        assertEquals("|-a| = |a|", pretty("abs (-a) = abs a"))
+        assertEquals("||a|| = |a|", pretty("abs (abs a) = abs a"))
+        assertEquals("a · ½ + a · ½ = a", pretty("a * half + a * half = a"))
+        assertEquals("0 < ½", pretty("0 < half"))
+        for (text in listOf("abs (a + b) ≤ abs a + abs b", "0 < half")) assertEquals(text, expr(text).write(pretty = false).text)
+    }
+
     /** 이름이 글자 하나인 함수는 넣는 것을 괄호로 감싸 붙여 적는다. 낱말 이름(succ)은 그대로다 */
     @Test
     fun oneLetterFunctionsTakeParentheses() {
