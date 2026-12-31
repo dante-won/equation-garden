@@ -180,7 +180,7 @@ fun CardBackSheet(
                     .semantics { contentDescription = closeLabel },
                 contentAlignment = Alignment.Center,
             ) {
-                Box(Modifier.width(36.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(Color(0xFFC3CFBD)))
+                Box(Modifier.width(36.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(GardenPalette.Grip))
             }
             Column(
                 modifier = Modifier
@@ -256,7 +256,7 @@ fun CardBackSheet(
                     }
                 }
                 back.note?.let { note ->
-                    Text(note, color = if (back.stale) GardenPalette.Error else GardenPalette.InkSoft, fontSize = GardenDimens.MinText)
+                    Text(note, color = if (back.stale) GardenPalette.ErrorInk else GardenPalette.InkSoft, fontSize = GardenDimens.MinText)
                 }
             }
             val replay = back.replay
@@ -281,7 +281,7 @@ fun CardBackSheet(
                 SheetButton(
                     label = secondary.label,
                     background = GardenPalette.Panel,
-                    textColor = GardenPalette.Error,
+                    textColor = GardenPalette.ErrorInk,
                     tag = InventoryTags.SHEET_SECONDARY,
                     onClick = secondary.onClick,
                 )
@@ -321,16 +321,16 @@ fun CardExampleBox(example: CardExample) {
             .testTag(InventoryTags.EXAMPLE),
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
-        if (example.hyp.isNotBlank()) ExampleLine("h : ", GardenPalette.Hyp, expr = example.hyp)
+        if (example.hyp.isNotBlank()) ExampleLine("h : ", GardenPalette.HypInk, expr = example.hyp)
         // 가정을 둘 받는 수(have 에 올린 le_trans)의 둘째 가정.
-        if (example.hyp2.isNotBlank()) ExampleLine("h2 : ", GardenPalette.Hyp, expr = example.hyp2)
-        if (example.hyp3.isNotBlank()) ExampleLine("h3 : ", GardenPalette.Hyp, expr = example.hyp3)
+        if (example.hyp2.isNotBlank()) ExampleLine("h2 : ", GardenPalette.HypInk, expr = example.hyp2)
+        if (example.hyp3.isNotBlank()) ExampleLine("h3 : ", GardenPalette.HypInk, expr = example.hyp3)
         ExampleLine("⊢ ", expr = example.before)
-        ExampleLine("↓ ${example.tactic}", GardenPalette.Tactic, bold = true)
+        ExampleLine("↓ ${example.tactic}", GardenPalette.TacticInk, bold = true)
         // 가정을 바꾸는 수(rw … at h, apply … at h, intro)는 수를 둔 뒤의 가정도 보여 준다.
-        if (example.hypAfter.isNotBlank()) ExampleLine("${example.hypAfterName} : ", GardenPalette.Hyp, expr = example.hypAfter)
+        if (example.hypAfter.isNotBlank()) ExampleLine("${example.hypAfterName} : ", GardenPalette.HypInk, expr = example.hypAfter)
         if (example.after.isBlank()) {
-            ExampleLine(stringResource(Res.string.example_done), GardenPalette.Leaf, bold = true)
+            ExampleLine(stringResource(Res.string.example_done), GardenPalette.LeafInk, bold = true)
         } else {
             // 목표가 여럿으로 갈라지면(induction) " / " 로 이어 온다. 한 줄에 하나씩.
             for (goal in example.after.split(" / ")) ExampleLine("⊢ ", expr = goal)

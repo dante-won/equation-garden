@@ -83,7 +83,7 @@ fun AssemblyTray(
             .heightIn(min = 112.dp)
             .coachMark(Coach.TRAY)
             .background(GardenPalette.Panel, RoundedCornerShape(16.dp))
-            .outline(if (live || dragOver) GardenPalette.Tactic else Color(0xFFB9C9B1), dashed = !live && !dragOver, radius = 16.dp)
+            .outline(if (live || dragOver) GardenPalette.TacticInk else GardenPalette.FieldLine, dashed = !live && !dragOver, radius = 16.dp)
             .padding(10.dp)
             .testTag(ProofTags.TRAY),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -170,7 +170,7 @@ fun AssemblyTray(
                         Mono("]", center)
                     }
                     draft.tactic != null -> Token(draft.tactic.orEmpty(), GardenPalette.Tactic, center)
-                    else -> Text(stringResource(Res.string.tray_empty), modifier = center, color = Color(0xFF6B7C70), fontSize = 14.sp)
+                    else -> Text(stringResource(Res.string.tray_empty), modifier = center, color = GardenPalette.Hint, fontSize = 14.sp)
                 }
             }
             // 잘못 넣은 카드나 택틱을 한 번에 비운다. 비어 있으면 숨긴다.
@@ -320,7 +320,7 @@ private fun ClearDraftButton(onClick: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Box(
-            modifier = Modifier.size(28.dp).clip(RoundedCornerShape(50)).background(Color(0xFFE3EADD)),
+            modifier = Modifier.size(28.dp).clip(RoundedCornerShape(50)).background(GardenPalette.Rule),
             contentAlignment = Alignment.Center,
         ) {
             Text("×", color = GardenPalette.InkSoft, fontWeight = FontWeight.Bold, fontSize = 18.sp)
@@ -348,8 +348,8 @@ internal fun UndoButton(enabled: Boolean, onClick: () -> Unit, modifier: Modifie
             modifier = Modifier
                 .size(38.dp)
                 .clip(RoundedCornerShape(50))
-                .background(Color(0xFFE3EADD).copy(alpha = if (enabled) 1f else 0.5f))
-                .border(BorderStroke(1.dp, GardenPalette.Deep.copy(alpha = if (enabled) 0.35f else 0.1f)), RoundedCornerShape(50)),
+                .background(GardenPalette.Rule.copy(alpha = if (enabled) 1f else 0.5f))
+                .border(BorderStroke(1.dp, GardenPalette.DeepInk.copy(alpha = if (enabled) 0.35f else 0.1f)), RoundedCornerShape(50)),
             contentAlignment = Alignment.Center,
         ) {
             LineIconView(LineIcon.UNDO, GardenPalette.Ink.copy(alpha = if (enabled) 1f else 0.3f), size = 20.dp)
@@ -427,20 +427,20 @@ private fun Slot(
             .then(if (onClick != null) Modifier.clip(RoundedCornerShape(10.dp)).clickable(role = Role.Button, onClick = onClick) else Modifier)
             .background(
                 when {
-                    over -> Color(0xFFDBE4FB)
+                    over -> GardenPalette.TacticOver
                     filled -> GardenPalette.TacticSoft
                     else -> Color.Transparent
                 },
                 RoundedCornerShape(10.dp),
             )
-            .outline(GardenPalette.Tactic, dashed = !filled, radius = 10.dp)
+            .outline(GardenPalette.TacticInk, dashed = !filled, radius = 10.dp)
             .padding(horizontal = 8.dp)
             .testTag(tag),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text,
-            color = if (filled) GardenPalette.Ink else GardenPalette.Tactic,
+            color = if (filled) GardenPalette.Ink else GardenPalette.TacticInk,
             fontFamily = if (filled) FontFamily.Monospace else FontFamily.Default,
             fontWeight = if (filled) FontWeight.Bold else FontWeight.Normal,
             fontSize = 14.sp,
@@ -466,7 +466,7 @@ private fun ValueSlot(
             .defaultMinSize(minWidth = if (onClick != null) 64.dp else 104.dp, minHeight = if (onClick != null) GardenDimens.MinTouch else 38.dp)
             .then(if (onClick != null) Modifier.clip(RoundedCornerShape(10.dp)).clickable(role = Role.Button, onClick = onClick) else Modifier)
             .background(GardenPalette.TacticSoft, RoundedCornerShape(10.dp))
-            .outline(if (focused) GardenPalette.Deep else GardenPalette.Tactic, dashed = TacticDraft.SLOT in text, radius = 10.dp)
+            .outline(if (focused) GardenPalette.DeepInk else GardenPalette.TacticInk, dashed = TacticDraft.SLOT in text, radius = 10.dp)
             .padding(horizontal = 10.dp)
             .semantics { contentDescription = label }
             .testTag(tag),
@@ -502,7 +502,7 @@ private fun HavePreviewLine(preview: HavePreview?) {
     Text(
         if (problem != null) AnnotatedString(problem.text) else previewText(preview.name, preview.type),
         modifier = Modifier.fillMaxWidth().testTag(ProofTags.HAVE_PREVIEW),
-        color = if (problem != null) GardenPalette.Error else GardenPalette.InkSoft,
+        color = if (problem != null) GardenPalette.ErrorInk else GardenPalette.InkSoft,
         fontSize = 14.sp,
     )
 }
@@ -581,12 +581,12 @@ private fun Chip(
     onClick: () -> Unit,
 ) {
     val shape = RoundedCornerShape(10.dp)
-    val color = if (operation) GardenPalette.Deep else GardenPalette.Tactic
+    val color = if (operation) GardenPalette.DeepInk else GardenPalette.TacticInk
     Box(
         modifier = Modifier
             .defaultMinSize(minWidth = GardenDimens.MinTouch, minHeight = GardenDimens.MinTouch)
             .clip(shape)
-            .background(if (operation) Color(0xFFE3EADD) else GardenPalette.TacticSoft)
+            .background(if (operation) GardenPalette.Rule else GardenPalette.TacticSoft)
             .border(BorderStroke(1.dp, color.copy(alpha = if (enabled) 0.55f else 0.18f)), shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label }

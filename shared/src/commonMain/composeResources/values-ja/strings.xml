@@ -168,6 +168,9 @@
     </string-array>
     <string name="settings_language">言語</string>
     <string name="settings_language_system">システムのデフォルト</string>
+    <string name="settings_theme">テーマ</string>
+    <string name="settings_theme_light">ライト</string>
+    <string name="settings_theme_dark">ダーク</string>
     <string name="settings_sound">サウンド</string>
     <string name="settings_music">BGM</string>
     <string name="settings_music_note">庭と証明の画面で流れる音楽</string>

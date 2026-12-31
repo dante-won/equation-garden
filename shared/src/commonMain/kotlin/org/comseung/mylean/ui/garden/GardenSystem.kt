@@ -20,3 +20,10 @@ expect fun rememberReduceMotion(): Boolean
  */
 @Composable
 internal expect fun LightIconsOnSky()
+
+/**
+ * 앱의 테마가 어두운지를 기기에 알린다. 어두운 테마에서는 상태 표시줄의 아이콘이 밝은 색이 된다.
+ * 하늘이 보이는 화면([LightIconsOnSky])은 어느 테마에서든 밝은 아이콘이다.
+ */
+@Composable
+internal expect fun SystemBarIcons(darkTheme: Boolean)

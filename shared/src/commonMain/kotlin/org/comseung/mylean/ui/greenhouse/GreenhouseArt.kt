@@ -47,8 +47,8 @@ internal object GreenhouseInk {
     val Lavender = Color(0xFFE3D2FB)
     val Glass = Color(0xFFFFE1A3)
     val Pane = Color(0xFFF0BD62)
-    val Wash = Color(0xFFF1E9FB)
-    val Edge = Color(0xFFCDB6EC)
+    val Wash: Color get() = GardenPalette.Wash
+    val Edge: Color get() = GardenPalette.WashEdge
 }
 
 /**
@@ -171,7 +171,7 @@ internal fun GreenhouseEmpty(steps: List<String>, slot: String, onStart: () -> U
                 .testTag(GreenhouseTags.EMPTY_SLOT),
             contentAlignment = Alignment.Center,
         ) {
-            Text(slot, color = GardenPalette.Custom, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+            Text(slot, color = GardenPalette.CustomInk, fontWeight = FontWeight.Bold, fontSize = 15.sp)
         }
     }
 }

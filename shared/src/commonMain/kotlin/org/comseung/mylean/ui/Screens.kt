@@ -51,6 +51,8 @@ import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.unit.dp
 import org.comseung.mylean.res.*
+import org.comseung.mylean.core.ui.ThemeChoice
+import org.comseung.mylean.ui.garden.LightIconsOnSky
 import org.comseung.mylean.audio.MusicChoice
 import org.comseung.mylean.audio.Track
 import androidx.compose.material3.TextButton
@@ -130,6 +132,8 @@ fun GardenHomeScreen(content: ContentStatus, onOpenStage: (StageId) -> Unit) {
  */
 @Composable
 fun LoadingScreen() {
+    // 바탕이 남보라 밤이라 상태 표시줄의 아이콘은 테마와 상관없이 밝은 색이다(정원의 하늘과 같다).
+    LightIconsOnSky()
     Box(modifier = Modifier.fillMaxSize().background(GardenPalette.Night).testTag("loading")) {
         Image(
             painterResource(Res.drawable.ic_launcher_foreground),
@@ -182,6 +186,12 @@ class SoundSettings(
     val onPreview: (Track?) -> Unit = {},
 )
 
+/** 설정 탭의 화면 테마 설정. */
+class ThemeSetting(
+    val choice: ThemeChoice,
+    val onChoice: (ThemeChoice) -> Unit,
+)
+
 /** 설정 탭의 수식 표기 설정. 칠판과 인벤토리의 `x²` 단추와 같은 값이다. */
 class MathSetting(
     val pretty: Boolean,
@@ -206,6 +216,7 @@ fun AboutScreen(
     sound: SoundSettings? = null,
     math: MathSetting? = null,
     tacticNotes: TacticNotesSetting? = null,
+    theme: ThemeSetting? = null,
 ) {
     val context = LocalPlatformContext.current
     val version = remember {
@@ -246,6 +257,7 @@ fun AboutScreen(
                 modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 20.dp, bottom = 4.dp),
             )
             LanguageRow()
+            if (theme != null) ThemeRow(theme.choice, theme.onChoice)
             if (sound != null) {
                 Text(
                     stringResource(Res.string.settings_sound),
@@ -397,6 +409,58 @@ private fun LanguageRow() {
                         ) {
                             RadioButton(selected = tag == current, onClick = null)
                             Text(name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 16.dp))
+                        }
+                    }
+                }
+            },
+            confirmButton = {},
+        )
+    }
+}
+
+@Composable
+private fun ThemeChoice.label(): String = when (this) {
+    ThemeChoice.SYSTEM -> stringResource(Res.string.settings_language_system)
+    ThemeChoice.LIGHT -> stringResource(Res.string.settings_theme_light)
+    ThemeChoice.DARK -> stringResource(Res.string.settings_theme_dark)
+}
+
+/**
+ * 화면 테마를 고르는 줄: 시스템 기본값(기기의 다크 모드를 따름), 밝게, 어둡게. 누르면 고르는 창이 뜨고, 고르면 바로 바뀐다.
+ * 정원과 지도의 밤하늘은 어느 테마에서든 같다. 바뀌는 것은 증명 화면, 인벤토리, 온실, 설정과 그 위의 시트와 창이다.
+ */
+@Composable
+private fun ThemeRow(current: ThemeChoice, onChoice: (ThemeChoice) -> Unit) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    val title = stringResource(Res.string.settings_theme)
+    ListItem(
+        headlineContent = { Text(title) },
+        supportingContent = { Text(current.label()) },
+        modifier = Modifier
+            .padding(horizontal = 8.dp)
+            .clickable(role = Role.Button) { open = true }
+            .testTag("about:theme"),
+    )
+    if (open) {
+        AlertDialog(
+            onDismissRequest = { open = false },
+            title = { Text(title) },
+            text = {
+                Column(Modifier.selectableGroup()) {
+                    for (choice in ThemeChoice.entries) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .selectable(selected = choice == current, role = Role.RadioButton) {
+                                    open = false
+                                    if (choice != current) onChoice(choice)
+                                }
+                                .padding(vertical = 12.dp)
+                                .testTag("about:theme:${choice.key ?: "system"}"),
+                        ) {
+                            RadioButton(selected = choice == current, onClick = null)
+                            Text(choice.label(), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 16.dp))
                         }
                     }
                 }

@@ -570,7 +570,7 @@ private fun TypeToggle(open: Boolean, onClick: () -> Unit, /** 글 없이 그림
             if (iconOnly) "⌨" else "⌨ $label",
             modifier = Modifier
                 .background(if (open) GardenPalette.Deep else GardenPalette.Panel, shape)
-                .border(BorderStroke(1.dp, if (open) GardenPalette.Deep else Color(0xFFD3DDCC)), shape)
+                .border(BorderStroke(1.dp, if (open) GardenPalette.Deep else GardenPalette.Edge), shape)
                 .padding(horizontal = 12.dp, vertical = 6.dp),
             color = if (open) Color.White else GardenPalette.InkSoft,
             fontSize = GardenDimens.MinText,
@@ -683,7 +683,7 @@ private fun HintStrip(state: ProofUiState, onClose: () -> Unit) {
             .animateContentSize(tween(MESSAGE_MS))
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFFFFF6DA))
+            .background(GardenPalette.SunSoft)
             .border(BorderStroke(1.dp, GardenPalette.Sun.copy(alpha = 0.6f)), RoundedCornerShape(12.dp))
             .clickable(role = Role.Button) { folded = !folded }
             .heightIn(min = GardenDimens.MinTouch)
@@ -692,7 +692,7 @@ private fun HintStrip(state: ProofUiState, onClose: () -> Unit) {
             .testTag(ProofTags.HINT_STRIP),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        LineIconView(LineIcon.HINT, GardenPalette.OnSun, size = 18.dp)
+        LineIconView(LineIcon.HINT, GardenPalette.OnSunSoft, size = 18.dp)
         // 긴 힌트(열 줄이 넘는 것도 있다)가 칠판을 밀어내지 않게 높이를 네 줄 반으로 막고, 넘치면 띠 안에서 스크롤한다.
         // 반 줄을 걸쳐 두어 아래에 글이 더 있다는 것이 보인다.
         val scroll = rememberScrollState()
@@ -713,12 +713,12 @@ private fun HintStrip(state: ProofUiState, onClose: () -> Unit) {
                 .padding(horizontal = 8.dp)
                 .then(if (folded) Modifier else Modifier.heightIn(max = maxHeight).verticalScroll(scroll))
                 .testTag(ProofTags.HINT_TEXT),
-            color = GardenPalette.OnSun,
+            color = GardenPalette.OnSunSoft,
             style = style,
             maxLines = if (folded) 1 else Int.MAX_VALUE,
             overflow = TextOverflow.Ellipsis,
         )
-        Text(if (folded) "▾" else "▴", color = GardenPalette.OnSun.copy(alpha = 0.7f), fontSize = GardenDimens.MinText)
+        Text(if (folded) "▾" else "▴", color = GardenPalette.OnSunSoft.copy(alpha = 0.7f), fontSize = GardenDimens.MinText)
         val closeLabel = stringResource(Res.string.proof_hint_close)
         Box(
             modifier = Modifier
@@ -730,7 +730,7 @@ private fun HintStrip(state: ProofUiState, onClose: () -> Unit) {
                 .testTag(ProofTags.HINT_CLOSE),
             contentAlignment = Alignment.Center,
         ) {
-            Text("×", color = GardenPalette.OnSun.copy(alpha = 0.8f), fontWeight = FontWeight.Bold, fontSize = 18.sp)
+            Text("×", color = GardenPalette.OnSunSoft.copy(alpha = 0.8f), fontWeight = FontWeight.Bold, fontSize = 18.sp)
         }
     }
 }
@@ -797,7 +797,7 @@ private fun MessageLine(message: ProofMessage?, modifier: Modifier = Modifier) {
                 Text(
                     message.text,
                     modifier = Modifier.weight(1f, fill = false),
-                    color = if (message.bad) GardenPalette.Error else GardenPalette.InkSoft,
+                    color = if (message.bad) GardenPalette.ErrorInk else GardenPalette.InkSoft,
                     fontSize = GardenDimens.MinText,
                 )
                 // Lean 원문이 있으면 눌러서 펼칠 수 있다는 것을 글로도 적는다. 꺽쇠만으로는 눈에 띄지 않았다.
@@ -879,7 +879,7 @@ private fun IntroSheet(cards: List<Card>, review: Boolean, onDismiss: () -> Unit
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
                             card.name,
-                            color = if (card.kind == CardKind.SEED) GardenPalette.Seed else GardenPalette.Tactic,
+                            color = if (card.kind == CardKind.SEED) GardenPalette.SeedInk else GardenPalette.TacticInk,
                             // 카드 이름은 Lean 의 이름이라 고정폭으로 적는다. 개념 설명의 이름은 말이라서 본문 글꼴로 적는다.
                             fontFamily = if (Tips.isTip(card)) FontFamily.Default else FontFamily.Monospace,
                             fontWeight = FontWeight.Bold,

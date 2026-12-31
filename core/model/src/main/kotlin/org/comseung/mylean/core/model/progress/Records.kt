@@ -233,6 +233,9 @@ object SettingKeys {
     /** 증명 화면에서 틀 곡(앱의 `MusicChoice.key`): 없음(자동), "calm"(보스 판에서도 차분한 곡), 곡 이름(그 곡만). */
     const val MUSIC_CHOICE = "audio.musicChoice"
 
+    /** 화면 테마(앱의 `ThemeChoice.key`): 없음(기기의 다크 모드를 따름), "light", "dark". */
+    const val THEME = "display.theme"
+
     /** 효과음을 껐는지. "true" 또는 없음(켜짐). */
     const val SOUND_OFF = "audio.soundOff"
 

@@ -25,12 +25,33 @@ import java.util.Calendar
 // 정원 화면이 기기에 묻는 것(GardenSystem.kt)의 안드로이드 쪽.
 
 /**
- * 화면을 가장자리까지 쓰고, 상태 표시줄의 아이콘을 어두운 색으로 둔다.
- * 앱은 밝은 테마로 고정이다(`GardenTheme`). 기본값(`enableEdgeToEdge()`)은 시스템의 다크 모드를 따라 아이콘을 밝게 바꾸므로,
- * 다크 모드인 폰에서는 인벤토리, 정보, 증명 화면의 밝은 바탕 위에서 시계와 아이콘이 보이지 않는다.
+ * 화면을 가장자리까지 쓰고, 상태 표시줄의 아이콘을 앱의 테마에 맞춘다: 밝은 테마에서는 어두운 아이콘, 어두운 테마에서는 밝은 아이콘.
+ * 기본값(`enableEdgeToEdge()`)은 앱이 아니라 시스템의 다크 모드를 따르므로, 설정 탭에서 시스템과 다른 테마를 고르면
+ * 인벤토리, 설정, 증명 화면의 바탕 위에서 시계와 아이콘이 보이지 않는다. 테마는 [SystemBarIcons] 가 알려 준다.
  */
 fun ComponentActivity.enableGardenEdgeToEdge() =
-    enableEdgeToEdge(statusBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT))
+    if (appDark) {
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(AndroidColor.argb(0x80, 0x1b, 0x1b, 0x1b)),
+        )
+    } else {
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT))
+    }
+
+/** 앱의 테마가 어두운지. [SystemBarIcons] 가 넣는다. */
+private var appDark = false
+
+@Composable
+internal actual fun SystemBarIcons(darkTheme: Boolean) {
+    val activity = LocalActivity.current as? ComponentActivity
+    DisposableEffect(activity, darkTheme) {
+        appDark = darkTheme
+        // 하늘이 보이는 화면이 떠 있으면 그 화면의 밝은 아이콘을 그대로 둔다. 그 화면이 떠날 때 이 테마의 것으로 돌아온다.
+        if (skyScreens == 0) activity?.enableGardenEdgeToEdge()
+        onDispose { }
+    }
+}
 
 /** 폰의 지금 시각을 0~24 의 수로. 6.5 는 6시 30분. */
 actual fun deviceHour(): Float {

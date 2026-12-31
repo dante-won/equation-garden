@@ -98,6 +98,8 @@ SLICE=sim sh native/ios/build-garden.sh       # Lean 쪽을 고친 뒤. libgarde
 화면 코드나 `shared/src/iosMain` 을 고쳤으면 `./gradlew :shared:compileKotlinIosSimulatorArm64` 로 iOS 쪽도 컴파일되는지 본다. 이 명령은 Windows(WSL)에서도 돈다.
 `:shared` 가 Mac 에서만 컴파일되는 `:engine:ios` 에 기대지 않게 해 두었기 때문이다(엔진은 `iosApp` 이 켜질 때 넣는다). `iosApp` 과 `engine/ios` 는 Mac 에서만 컴파일된다.
 화면 문구는 `shared/src/commonMain/composeResources/values*/strings.xml` 에 넣고 `stringResource(Res.string.이름)` 으로 읽는다(`docs/CONTENT.md` 의 "문구 규칙").
+화면의 색은 `GardenPalette` 의 이름으로 쓴다(`core/ui/GardenPalette.kt`). 밝은 테마와 어두운 테마의 값이 따로 있고, 설정 탭의 "화면 테마"가 고른다(기본은 기기의 다크 모드).
+밝은 바탕이나 어두운 글자를 `Color(0xFF...)` 로 바로 적으면 어두운 테마에서 그 자리만 밝게 남는다. 종류의 색을 바탕 위의 글자로 쓸 때는 `LeafInk` 같은 `...Ink` 를 쓴다. 정원과 지도의 밤하늘 색은 테마를 따르지 않는다.
 
 공통 코드(`src/main/kotlin`)에는 JVM 전용 호출을 쓰지 않는다. 정규식에는 `\p{N}` 대신 `\p{Nd}\p{Nl}\p{No}` 를 쓴다(iOS 의 정규식 엔진이 `\p{N}` 을 모른다).
 

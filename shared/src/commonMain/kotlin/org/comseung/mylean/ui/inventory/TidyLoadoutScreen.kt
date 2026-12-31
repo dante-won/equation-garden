@@ -201,7 +201,7 @@ fun TidyLoadoutScreen(
                         Text(
                             stringResource(Res.string.tidy_full),
                             modifier = Modifier.testTag(TidyTags.NOTICE),
-                            color = GardenPalette.Error,
+                            color = GardenPalette.ErrorInk,
                             fontSize = GardenDimens.MinText,
                         )
                     }
@@ -292,7 +292,7 @@ private fun Example() {
     ) {
         Text(stringResource(Res.string.tidy_example_title), color = GardenPalette.Ink, fontWeight = FontWeight.Bold, fontSize = GardenDimens.MinText)
         Text(mathText(Tidy.EXAMPLE_BEFORE), color = GardenPalette.InkSoft, fontFamily = FontFamily.Monospace, fontSize = GardenDimens.MinText)
-        Text(stringResource(Res.string.tidy_example_step), color = GardenPalette.Tidy, fontWeight = FontWeight.Bold, fontSize = GardenDimens.MinText)
+        Text(stringResource(Res.string.tidy_example_step), color = GardenPalette.TidyInk, fontWeight = FontWeight.Bold, fontSize = GardenDimens.MinText)
         Text(mathText(Tidy.EXAMPLE_AFTER), color = GardenPalette.Ink, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = GardenDimens.MinText)
         Text(stringResource(Res.string.tidy_example_note), color = GardenPalette.InkSoft, fontSize = GardenDimens.MinText)
     }

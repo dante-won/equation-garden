@@ -181,6 +181,9 @@
     </string-array>
     <string name="settings_language">언어</string>
     <string name="settings_language_system">시스템 기본값</string>
+    <string name="settings_theme">화면 테마</string>
+    <string name="settings_theme_light">밝게</string>
+    <string name="settings_theme_dark">어둡게</string>
     <string name="settings_sound">소리</string>
     <string name="settings_music">배경음악</string>
     <string name="settings_music_note">정원과 증명 화면에 깔리는 음악</string>

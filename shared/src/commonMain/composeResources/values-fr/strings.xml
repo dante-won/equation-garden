@@ -192,6 +192,9 @@
     </string-array>
     <string name="settings_language">Langue</string>
     <string name="settings_language_system">Langue du système</string>
+    <string name="settings_theme">Thème</string>
+    <string name="settings_theme_light">Clair</string>
+    <string name="settings_theme_dark">Sombre</string>
     <string name="settings_sound">Son</string>
     <string name="settings_music">Musique</string>
     <string name="settings_music_note">Joue dans le jardin et pendant les preuves</string>
