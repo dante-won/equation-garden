@@ -503,6 +503,9 @@ object TreeLayout {
         // 연쇄 법칙은 미분 계산에서 오른쪽으로 난 가지이고, 사슬 잇기는 그 위에 걸린다.
         Slot("chain", GameText["world.chain"], 262f, 300f, listOf("deriv")),
         Slot("link", GameText["world.link"], 290f, 206f, listOf("chain")),
+        // 삼각함수 묶음: 덧셈정리는 사슬 잇기 위의 가지 끝이고, 삼각함수의 미분은 거기서 우듬지로 건너간다.
+        Slot("angle", GameText["world.angle"], 286f, 110f, listOf("link")),
+        Slot("trig", GameText["world.trig"], 222f, 44f, listOf("angle")),
     )
 
     const val PROB: TreeId = "prob"

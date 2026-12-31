@@ -169,6 +169,12 @@
     },
     "link": {
       "name": "Menyambung rantai"
+    },
+    "angle": {
+      "name": "Rumus Penjumlahan"
+    },
+    "trig": {
+      "name": "Turunan Sinus dan Kosinus"
     }
   },
   "stages": {
@@ -8451,6 +8457,195 @@
         "Dapatkan Der f a (-1) dengan der_id dan der_neg. Beri titik f a ke he dan gabungkan dengan der_comp. Rapikan dengan mul_neg dan mul_one, lalu pakai hq secara terbalik untuk mengelompokkan e (f a) menjadi q a.",
         "have h := der_id hv a, have h2 := der_neg h hf, have h3 := he (f a), have h4 := der_comp h2 h3 hq, rw [mul_neg] at h4, rw [mul_one] at h4, rw [← hq] at h4, exact h4"
       ]
+    },
+    "angle.1": {
+      "name": "Rumus penjumlahan kosinus",
+      "teaches": "Terima rumus penjumlahan sebagai asumsi dan pakai. Sudut yang sama dijumlahkan dua kali memberi c (a + a) = c a * c a - s a * s a",
+      "hints": [
+        "Dunia baru. s dan c adalah fungsi seperti sinus dan kosinus. Apa mereka itu dikatakan oleh asumsi. hc adalah rumus penjumlahan kosinus. Ia berlaku untuk setiap x dan y, jadi memakainya dengan rw langsung membuka c (a + a).",
+        "rw dengan hc membuka c (a + a) menjadi c a * c a - s a * s a. Kedua sisi sama, jadi selesaikan dengan rfl.",
+        "rw [hc], rfl"
+      ]
+    },
+    "angle.2": {
+      "name": "Latihan: sudut rangkap untuk sinus",
+      "teaches": "Memasukkan sudut yang sama ke rumus penjumlahan sinus memberi s (a + a) = (1 + 1) * (s a * c a)",
+      "hints": [
+        "hs adalah rumus penjumlahan sinus. Menjumlahkan sudut yang sama dua kali membuat kedua suku sama, jadi hasilnya dua kali lipat. 2 ditulis 1 + 1.",
+        "Buka s (a + a) dengan hs. Ubah c a * s a menjadi s a * c a dengan mul_comm, lalu itu menjadi jumlah dua hal yang sama. Buka (1 + 1) * di tujuan dengan add_mul dan one_mul, dan kedua sisi sama.",
+        "rw [hs], rw [mul_comm (c a) (s a)], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "angle.3": {
+      "name": "Sudut rangkap kosinus, dengan sinus",
+      "teaches": "Pakai s x * s x + c x * c x = 1 untuk menunjukkan c (a + a) = 1 - (1 + 1) * (s a * s a)",
+      "hints": [
+        "Asumsi baru hp mengatakan kuadrat sinus ditambah kuadrat kosinus adalah 1. Pakai itu untuk membuang c a * c a dari rumus sudut rangkap sehingga hanya sinus yang tersisa. c a * c a sama dengan 1 - s a * s a. Buat persamaan itu sebagai asumsi dan pakai terbalik di tujuan.",
+        "Buka dengan hc. Beri have add_sub_cancel dan bilangan c a * c a dan s a * s a. Beri a ke hp, tukar urutan hasilnya dengan add_comm, dan pakai di sana untuk mendapat 1 - s a * s a = c a * c a. Pakai itu terbalik untuk mengubah c a * c a di tujuan. Buka sisi kanan dengan add_mul dan one_mul, lalu bawa ke bentuk sisi kiri dengan sub_def, neg_add_distrib, add_assoc terbalik, dan sub_def terbalik dua kali.",
+        "rw [hc], have h := add_sub_cancel (c a * c a) (s a * s a), have h2 := hp a, rw [add_comm] at h2, rw [h2] at h, rw [← h], rw [add_mul], rw [one_mul], rw [sub_def 1 (s a * s a + s a * s a)], rw [neg_add_distrib], rw [← add_assoc], rw [← sub_def], rw [← sub_def], rfl"
+      ]
+    },
+    "angle.4": {
+      "name": "Latihan: sudut rangkap kosinus, dengan kosinus",
+      "teaches": "Dengan jalan yang sama, tunjukkan c (a + a) = (1 + 1) * (c a * c a) - 1",
+      "hints": [
+        "Kali ini buang s a * s a sehingga hanya kosinus yang tersisa. s a * s a sama dengan 1 - c a * c a.",
+        "Buka dengan hc. Beri s a * s a dan c a * c a ke add_sub_cancel dan pakai hp a di sana untuk mendapat 1 - c a * c a = s a * s a. Pakai terbalik untuk mengubah s a * s a di tujuan. Buka kurung pengurangan dengan sub_def dan neg_sub, dan buka sisi kanan dengan add_mul dan one_mul. Ubah dua pengurangan yang tersisa menjadi penjumlahan dengan sub_def dan pakai add_assoc terbalik, lalu kedua sisi sama.",
+        "rw [hc], have h := add_sub_cancel (s a * s a) (c a * c a), have h2 := hp a, rw [h2] at h, rw [← h], rw [sub_def (c a * c a) (1 - c a * c a)], rw [neg_sub], rw [add_mul], rw [one_mul], rw [sub_def (c a * c a) 1], rw [sub_def], rw [← add_assoc], rfl"
+      ]
+    },
+    "angle.5": {
+      "name": "Rumus setengah sudut",
+      "teaches": "Dibaca terbalik, rumus sudut rangkap mengatakan (1 + 1) * (s a * s a) = 1 - c (a + a)",
+      "hints": [
+        "Kamu menerima rumus sudut rangkap yang baru kamu buktikan sebagai asumsi hd. Menyelesaikannya untuk kuadrat sinus memberi rumus setengah sudut. Kalau kamu tahu kosinus sudut a + a, kamu tahu kuadrat sinus sudut a.",
+        "Buka c (a + a) dengan hd. Muncul bentuk 1 - (1 - …). Buka kurungnya dengan sub_def dan neg_sub, tukar urutan dengan add_comm, lalu buang 1 dengan sub_add_cancel.",
+        "rw [hd], rw [sub_def 1 (1 - (1 + 1) * (s a * s a))], rw [neg_sub], rw [add_comm 1 ((1 + 1) * (s a * s a) - 1)], rw [sub_add_cancel], rfl"
+      ]
+    },
+    "angle.6": {
+      "name": "Rumus selisih",
+      "teaches": "Pakai s (-x) = -s x dan c (-x) = c x untuk menunjukkan s (a - b) = s a * c b - c a * s b",
+      "hints": [
+        "Mengurangi berarti menambah bilangan negatif. Sinus berganti tanda saat diberi -x (ho), dan kosinus tetap (he). Masukkan -b ke rumus penjumlahan dan rapikan dengan keduanya.",
+        "Ubah a - b menjadi a + -b dengan sub_def dan buka dengan hs. Ubah c (-b) menjadi c b dengan he dan s (-b) menjadi -s b dengan ho. Keluarkan tandanya dengan mul_neg dan pakai sub_def terbalik untuk menggabungkan menjadi pengurangan.",
+        "rw [sub_def], rw [hs], rw [he], rw [ho], rw [mul_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "angle.7": {
+      "name": "Latihan: selisih untuk kosinus",
+      "teaches": "Dengan jalan yang sama, tunjukkan c (a - b) = c a * c b + s a * s b",
+      "hints": [
+        "Masukkan -b ke rumus penjumlahan kosinus. Bilangan negatif setelah pengurangan menjadi penjumlahan.",
+        "Sampai sub_def, hc, he, ho, mul_neg sama seperti tahap sebelumnya. Ubah pengurangan yang tersisa menjadi penjumlahan dengan sub_def dan buang dua tanda dengan neg_neg.",
+        "rw [sub_def], rw [hc], rw [he], rw [ho], rw [mul_neg], rw [sub_def], rw [neg_neg], rfl"
+      ]
+    },
+    "angle.8": {
+      "name": "Menjumlahkan jumlah dan selisih",
+      "teaches": "s (a + b) + s (a - b) = (1 + 1) * (s a * c b). Rumus yang mengubah hasil kali menjadi jumlah",
+      "hints": [
+        "Jumlahkan rumus jumlah hs dan rumus selisih hm: c a * s b saling menghapus dan s a * c b tersisa dua kali.",
+        "Buka dengan hs dan hm. Ubah pengurangan menjadi penjumlahan dengan sub_def, dan tukar dua yang terakhir dengan menulis s a * c b dan -(c a * s b) di add_comm. Pakai add_assoc terbalik untuk memindahkan kurung, lalu add_neg_cancel_right menghapusnya. Buka sisi kanan dengan add_mul dan one_mul.",
+        "rw [hs], rw [hm], rw [sub_def], rw [add_comm (s a * c b) (-(c a * s b))], rw [← add_assoc], rw [add_neg_cancel_right], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "angle.9": {
+      "name": "Bos: kuadrat dari jumlah",
+      "teaches": "(s a + c a) * (s a + c a) = 1 + s (a + a)",
+      "hints": [
+        "Mengkuadratkan jumlah sinus dan kosinus memberi dua kuadrat dan dua hasil kali. Dua kuadrat itu bersama menjadi 1, dan dua hasil kali itu adalah sinus sudut rangkap. Buka dulu sisi kanan menjadi empat suku, lalu buka sisi kiri dan samakan urutannya.",
+        "Buka s (a + a) dengan hs. Pakai terbalik asumsi dari memberi a ke hp untuk mengubah 1 menjadi jumlah kuadrat. Buka sisi kiri dengan add_mul dan mul_add dua kali. Tukar dengan menulis c a * s a dan c a * c a di add_comm, lalu tulis bilangan di add_assoc dan add_comm untuk menukar dua suku tengah.",
+        "rw [hs], have h := hp a, rw [← h], rw [add_mul], rw [mul_add], rw [mul_add], rw [add_comm (c a * s a) (c a * c a)], rw [add_assoc (s a * s a) (s a * c a) (c a * c a + c a * s a)], rw [← add_assoc (s a * c a) (c a * c a) (c a * s a)], rw [add_comm (s a * c a) (c a * c a)], rw [add_assoc (c a * c a) (s a * c a) (c a * s a)], rw [← add_assoc (s a * s a) (c a * c a) (s a * c a + c a * s a)], rfl"
+      ]
+    },
+    "angle.c1": {
+      "name": "Tantangan: jumlah kali selisih",
+      "teaches": "c (a + a) = (c a + s a) * (c a - s a)",
+      "hints": [
+        "Kosinus sudut rangkap adalah selisih kuadrat. Selisih kuadrat bisa digabung menjadi jumlah kali selisih.",
+        "Buka dengan hc, lalu buka sisi kanan tujuan dengan add_mul_sub.",
+        "rw [hc], rw [add_mul_sub], rfl"
+      ]
+    },
+    "angle.c2": {
+      "name": "Tantangan: sinus jumlah kali sinus selisih",
+      "teaches": "s (a + b) * s (a - b) = s a * s a * (c b * c b) - c a * c a * (s b * s b)",
+      "hints": [
+        "Mengalikan rumus jumlah dengan rumus selisih memberi jumlah kali selisih. Buka menjadi selisih kuadrat dan pecah tiap kuadrat hasil kali menjadi hasil kali kuadrat.",
+        "Buka dengan hs dan hm. Buat selisih kuadrat dengan add_mul_sub dan pakai mul_mul_self dua kali.",
+        "rw [hs], rw [hm], rw [add_mul_sub], rw [mul_mul_self], rw [mul_mul_self], rfl"
+      ]
+    },
+    "trig.1": {
+      "name": "x dikurangi konstanta",
+      "teaches": "Fungsi v x = x - c punya turunan 1 di mana pun. Tunjukkan dengan definisi",
+      "hints": [
+        "Dunia baru. Tujuannya adalah turunan sinus, kosinus, dan fungsi eksponen. Kalau kamu tahu turunan di 0, rumus penjumlahan memberi turunan di setiap titik. Untuk itu perlu fungsi x - c yang memindahkan titik. Tunjukkan dulu dengan definisi bahwa turunannya 1. Galatnya 0, jadi rentangnya boleh 1.",
+        "Buka dengan der_def, intro dua kali, use 1, constructor, exact zero_lt_one, intro dua kali. Buka v x dan v a dengan hv. Tulis bilangan di sub_def untuk mengubah dua pengurangan menjadi penjumlahan, lalu add_sub_add_right membuang c. one_mul, sub_self, dan abs_zero membuat sisi kiri menjadi 0. Tunjukkan sisi kanan paling sedikit 0 dengan le_of_lt, abs_nonneg, dan mul_nonneg.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hv], rw [hv], rw [sub_def x c], rw [sub_def a c], rw [add_sub_add_right], rw [one_mul], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "trig.2": {
+      "name": "Latihan: fungsi yang digeser ke samping",
+      "teaches": "Kalau g punya fungsi turunan u, turunan f x = g (x - c) adalah u (a - c)",
+      "hints": [
+        "f adalah grafik g yang digeser ke samping sejauh c. Kemiringannya ikut bergeser. Pakai kartu yang baru kamu dapat dan aturan rantai.",
+        "Beri hv dan a ke der_sub_const. Beri titik v a ke hg. Beri keduanya bersama hf ke der_comp, buang 1 dengan mul_one, lalu buka v a dengan hv.",
+        "have h := der_sub_const hv a, have h2 := hg (v a), have h3 := der_comp h h2 hf, rw [mul_one] at h3, rw [hv] at h3, exact h3"
+      ]
+    },
+    "trig.3": {
+      "name": "Memindahkan dari 0 ke a",
+      "teaches": "Kalau f x = u (x - a) dan turunan u di 0 adalah m, turunan f di a adalah m",
+      "hints": [
+        "Kamu tahu turunan u di 0, dan f adalah u yang digeser sejauh a. Maka f punya turunan yang sama di a. Untuk memasukkan hu ke aturan rantai, 0 di dalamnya harus ditulis sebagai v a. v a adalah a - a, yaitu 0.",
+        "Beri hv dan a ke der_sub_const. Beri have hv dan a untuk mendapat v a = a - a, dan ubah menjadi v a = 0 dengan sub_self. Pakai terbalik untuk mengubah 0 di hu menjadi v a. Gabungkan dengan der_comp dan rapikan dengan mul_one.",
+        "have h := der_sub_const hv a, have h2 := hv a, rw [sub_self] at h2, rw [← h2] at hu, have h3 := der_comp h hu hf, rw [mul_one] at h3, exact h3"
+      ]
+    },
+    "trig.4": {
+      "name": "Turunan fungsi eksponen",
+      "teaches": "Kalau e x = e a * e (x - a) dan turunan di 0 adalah 1, turunan e di a adalah e a",
+      "hints": [
+        "e adalah fungsi seperti fungsi eksponen. Fungsi eksponen mengubah jumlah menjadi hasil kali. Jadi e x adalah e a kali e (x - a). Di sini itu ditulis dengan nama w x = e (x - a). Dari satu fakta bahwa kemiringan di 0 adalah 1, keluar kemiringan di setiap titik.",
+        "Beri hd, hv, hw ke der_shift dan kamu mendapat Der w a 1. Beri itu dan he ke der_smul dan rapikan dengan mul_one.",
+        "have h := der_shift hd hv hw, have h2 := der_smul h he, rw [mul_one] at h2, exact h2"
+      ]
+    },
+    "trig.5": {
+      "name": "Latihan: fungsi eksponen dengan laju k",
+      "teaches": "Kalau turunan di 0 adalah k, turunan di a adalah k * e a",
+      "hints": [
+        "Fungsi yang kemiringannya di 0 adalah k, bukan 1. Fungsi seperti 2ˣ begitu. Di setiap titik kemiringannya k kali nilai di sana.",
+        "Sampai der_shift dan der_smul sama seperti tahap sebelumnya. Tukar urutan dengan mul_comm dan hasilnya sama dengan tujuan.",
+        "have h := der_shift hd hv hw, have h2 := der_smul h he, rw [mul_comm] at h2, exact h2"
+      ]
+    },
+    "trig.6": {
+      "name": "Turunan sinus",
+      "teaches": "Dari rumus penjumlahan dan dua turunan di 0, tunjukkan turunan s di a adalah c a",
+      "hints": [
+        "Rumus penjumlahan sinus mengatakan s x = s a * c (x - a) + c a * s (x - a). Di sini tiap potongan punya nama. p adalah s a * c, q adalah c a * s, u adalah jumlahnya, dan s x = u (x - a). Di 0 kemiringan s adalah 1 dan kemiringan c adalah 0. Cari turunan u di 0 dan pindahkan ke a.",
+        "Beri hc bersama hp, dan hs bersama hq, ke der_smul untuk mendapat turunan p dan q. Dapatkan turunan u dengan der_add dan beri bersama hv dan hf ke der_shift. Rapikan dengan mul_zero, zero_add, dan mul_one, dan hasilnya c a.",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_add h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [zero_add] at h4, rw [mul_one] at h4, exact h4"
+      ]
+    },
+    "trig.7": {
+      "name": "Latihan: turunan kosinus",
+      "teaches": "Dengan jalan yang sama, tunjukkan turunan c di a adalah -s a",
+      "hints": [
+        "Rumus penjumlahan kosinus adalah c x = c a * c (x - a) - s a * s (x - a). Kali ini dua potongannya dikurangkan.",
+        "Sampai der_smul dua kali, der_sub, dan der_shift sama seperti tahap sebelumnya. Rapikan dengan mul_zero dan mul_one dan tersisa 0 - s a. Ubah menjadi -s a dengan sub_def dan zero_add.",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_sub h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [mul_one] at h4, rw [sub_def] at h4, rw [zero_add] at h4, exact h4"
+      ]
+    },
+    "trig.8": {
+      "name": "Bos: satu limit dasar sudah cukup",
+      "teaches": "Dari rumus setengah sudut dan turunan s di 0, tunjukkan turunan c di 0 adalah 0",
+      "hints": [
+        "Dua tahap sebelumnya menerima dua kemiringan di 0. Sebenarnya satu saja cukup. Rumus setengah sudut mengatakan c x = 1 - 2 s(setengah x)². Tiap potongan punya nama. i adalah x itu sendiri, v adalah setengahnya, p adalah s (v x), q adalah kuadrat p, r adalah dua kalinya, u adalah 1, dan c x = u x - r x. Nilai p di 0 adalah s 0, yaitu 0, jadi kemiringan kuadratnya 0.",
+        "Dapatkan Der v 0 (half * 1) dengan der_id dan der_smul. Beri 0 ke hv, ubah menjadi v 0 = 0 dengan hi dan mul_zero, lalu pakai terbalik untuk mengubah 0 di hs menjadi v 0. Dapatkan turunan p dengan der_comp dan turunan q dengan der_fsq. Ubah p 0 di dalamnya menjadi 0 dengan hp, asumsi yang baru kamu buat, dan hz, lalu jadikan 0 dengan zero_mul dan mul_zero. Gabungkan dengan der_smul, der_const, dan der_sub, dan rapikan dengan mul_zero dan sub_self.",
+        "have h := der_id hi 0, have h2 := der_smul h hv, have h3 := hv 0, rw [hi] at h3, rw [mul_zero] at h3, rw [← h3] at hs, have h4 := der_comp h2 hs hp, have h5 := der_fsq h4 hq, rw [hp] at h5, rw [h3] at h5, rw [hz] at h5, rw [zero_mul] at h5, rw [mul_zero] at h5, have h6 := der_smul h5 hr, have h7 := der_const hu 0, have h8 := der_sub h7 h6 hc, rw [mul_zero] at h8, rw [sub_self] at h8, exact h8"
+      ]
+    },
+    "trig.c1": {
+      "name": "Tantangan: pasangan yang hanya memakai tambah",
+      "teaches": "Untuk pasangan dengan c x = c a * c (x - a) + s a * s (x - a), turunan c adalah s a",
+      "hints": [
+        "Pasangan seperti kosinus dan sinus, tetapi tanda di rumus penjumlahannya adalah tambah. Fungsi hiperbolik begitu. Pada pasangan ini, menurunkan c memberi s tanpa tanda.",
+        "Jalan yang sama dengan turunan sinus: der_smul dua kali, der_add, der_shift, lalu mul_zero, zero_add, mul_one.",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_add h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [zero_add] at h4, rw [mul_one] at h4, exact h4"
+      ]
+    },
+    "trig.c2": {
+      "name": "Tantangan: turunan sudut rangkap",
+      "teaches": "Kalau s punya fungsi turunan c, turunan w x = s (x + x) adalah (1 + 1) * c (a + a)",
+      "hints": [
+        "Sinus dari dua kali sudut. Turunan bagian dalam x + x adalah 1 + 1, jadi menurut aturan rantai kamu mengalikan turunan bagian luar dengan itu.",
+        "Beri hv dan a ke der_id, dan beri itu dua kali bersama hd ke der_add untuk mendapat Der d a (1 + 1). Beri titik d a ke hs dan gabungkan dengan der_comp. Buka d a menjadi a + a dengan hd dan hv, dan tukar urutan dengan mul_comm.",
+        "have h := der_id hv a, have h2 := der_add h h hd, have h3 := hs (d a), have h4 := der_comp h2 h3 hw, rw [hd] at h4, rw [hv] at h4, rw [mul_comm] at h4, exact h4"
+      ]
     }
   },
   "cards": {
@@ -9936,6 +10131,12 @@
     },
     "Rng.der_congr": {
       "about": "Fungsi yang nilainya sama di mana pun punya turunan yang sama. Beri turunan dan g x = f x ke have, lalu kamu mendapat Der g a m."
+    },
+    "Rng.der_sub_const": {
+      "about": "Fungsi x - c, x dikurangi konstanta, punya turunan 1 di mana pun. Beri have v x = x - c dan titik a."
+    },
+    "Rng.der_shift": {
+      "about": "Memindahkan turunan di 0 ke a. Kalau turunan u di 0 adalah m dan f x = u (x - a), turunan f di a adalah m. Beri have turunannya, v x = x - a, dan f x = u (v x)."
     }
   }
 }

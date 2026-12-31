@@ -1,6 +1,6 @@
 # export-content report
 
-contentVersion `3e689efe080c878a`, Lean 4.33.0
+contentVersion `f02529dbacf78c94`, Lean 4.33.0
 
 | stage | name | par | moves in the model proof | cards the proof uses |
 | --- | --- | --- | --- | --- |
@@ -924,6 +924,27 @@ contentVersion `3e689efe080c878a`, Lean 4.33.0
 | link.8 | 보스: 좌우가 같은 함수 | 11 | 11 | mul_one, mul_neg, der_congr, der_comp, der_neg, der_id, neg_neg |
 | link.c1 | 도전: 뒤집으면 부호가 바뀌는 함수 | 12 | 12 | neg_neg, mul_one, mul_neg, der_neg, der_comp, der_id |
 | link.c2 | 도전: 줄어드는 지수함수 | 8 | 8 | mul_one, mul_neg, der_comp, der_neg, der_id |
+| angle.1 | 코사인의 덧셈정리 | 2 | 2 |  |
+| angle.2 | 연습: 사인의 배각 | 5 | 5 | mul_comm, add_mul, one_mul |
+| angle.3 | 코사인의 배각을 사인으로 | 14 | 14 | add_comm, add_sub_cancel, add_mul, one_mul, sub_def, neg_add_distrib, add_assoc |
+| angle.4 | 연습: 코사인의 배각을 코사인으로 | 13 | 13 | add_sub_cancel, sub_def, neg_sub, add_mul, one_mul, add_assoc |
+| angle.5 | 반각 공식 | 6 | 6 | sub_def, neg_sub, add_comm, sub_add_cancel |
+| angle.6 | 차의 공식 | 7 | 7 | sub_def, mul_neg |
+| angle.7 | 연습: 코사인의 차 | 8 | 8 | sub_def, mul_neg, neg_neg |
+| angle.8 | 합과 차를 더하면 | 9 | 9 | sub_def, add_comm, add_assoc, add_neg_cancel_right, add_mul, one_mul |
+| angle.9 | 보스: 합의 제곱 | 13 | 13 | add_mul, mul_add, add_comm, add_assoc |
+| angle.c1 | 도전: 합 곱하기 차 | 3 | 3 | add_mul_sub |
+| angle.c2 | 도전: 합의 사인 곱하기 차의 사인 | 6 | 6 | add_mul_sub, mul_mul_self |
+| trig.1 | x에서 상수를 뺀 함수 | 20 | 20 | der_def, zero_lt_one, sub_def, add_sub_add_right, one_mul, sub_self, abs_zero, mul_nonneg, le_of_lt, abs_nonneg |
+| trig.2 | 연습: 옆으로 옮긴 함수 | 6 | 6 | mul_one, der_comp, der_sub_const |
+| trig.3 | 0에서 a로 옮기기 | 7 | 7 | mul_one, der_comp, der_sub_const, sub_self |
+| trig.4 | 지수함수의 미분 | 4 | 4 | mul_one, der_smul, der_shift |
+| trig.5 | 연습: 빠르기가 k인 지수함수 | 4 | 4 | mul_comm, der_smul, der_shift |
+| trig.6 | 사인의 미분 | 8 | 8 | mul_one, zero_add, mul_zero, der_shift, der_add, der_smul |
+| trig.7 | 연습: 코사인의 미분 | 9 | 9 | zero_add, sub_def, mul_one, mul_zero, der_shift, der_sub, der_smul |
+| trig.8 | 보스: 기본 극한은 하나면 된다 | 19 | 19 | sub_self, mul_zero, der_sub, der_const, der_smul, zero_mul, der_fsq, der_comp, der_id |
+| trig.c1 | 도전: 더하기만 있는 짝 | 8 | 8 | mul_one, zero_add, mul_zero, der_shift, der_add, der_smul |
+| trig.c2 | 도전: 배각의 미분 | 8 | 8 | mul_comm, der_comp, der_add, der_id |
 
 Game `rfl` guards (each must fail):
 

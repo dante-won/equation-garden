@@ -169,6 +169,12 @@
     },
     "link": {
       "name": "鎖をつなぐ"
+    },
+    "angle": {
+      "name": "加法定理"
+    },
+    "trig": {
+      "name": "三角関数の微分"
     }
   },
   "stages": {
@@ -8451,6 +8457,195 @@
         "der_id と der_neg で Der f a (-1) を得ます。he に点 f a を入れ、der_comp で集めます。mul_neg、mul_one で整えたあと、hq を逆向きに使って e (f a) を q a にまとめます。",
         "have h := der_id hv a, have h2 := der_neg h hf, have h3 := he (f a), have h4 := der_comp h2 h3 hq, rw [mul_neg] at h4, rw [mul_one] at h4, rw [← hq] at h4, exact h4"
       ]
+    },
+    "angle.1": {
+      "name": "コサインの加法定理",
+      "teaches": "加法定理を仮定として受け取って使う。同じ角を 2 回足すと c (a + a) = c a * c a - s a * s a",
+      "hints": [
+        "新しいワールドです。s と c はサインとコサインに似た関数です。この 2 つが何であるかは仮定が言います。hc はコサインの加法定理です。どんな x、y を入れても成り立つので、rw に使うと c (a + a) がそのまま開きます。",
+        "rw に hc を使うと c (a + a) が c a * c a - s a * s a に開きます。両辺が同じなので rfl で終えます。",
+        "rw [hc], rfl"
+      ]
+    },
+    "angle.2": {
+      "name": "練習: サインの倍角",
+      "teaches": "サインの加法定理に同じ角を入れると s (a + a) = (1 + 1) * (s a * c a)",
+      "hints": [
+        "hs はサインの加法定理です。同じ角を 2 回足すと 2 つの項が同じものになり、2 倍になります。2 は 1 + 1 と書きます。",
+        "hs で s (a + a) を開きます。mul_comm で c a * s a を s a * c a に変えると、同じもの 2 つの和です。目標の (1 + 1) * を add_mul と one_mul で開けば同じになります。",
+        "rw [hs], rw [mul_comm (c a) (s a)], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "angle.3": {
+      "name": "コサインの倍角をサインで",
+      "teaches": "s x * s x + c x * c x = 1 を使って c (a + a) = 1 - (1 + 1) * (s a * s a) を示す",
+      "hints": [
+        "新しい仮定 hp は、サインの 2 乗とコサインの 2 乗を足すと 1 だというものです。これで倍角の公式から c a * c a を消してサインだけを残します。c a * c a は 1 - s a * s a と同じです。この等式を仮定として作り、目標に逆向きに使いましょう。",
+        "hc で開きます。have に add_sub_cancel と数 c a * c a、s a * s a を入れます。hp に a を入れて得た仮定を add_comm で順番を変え、そこに使うと 1 - s a * s a = c a * c a になります。それを逆向きに使って目標の c a * c a を変えます。右辺は add_mul、one_mul で開き、sub_def、neg_add_distrib、add_assoc(逆向き)、sub_def(逆向きに 2 回)で左辺と同じ形にします。",
+        "rw [hc], have h := add_sub_cancel (c a * c a) (s a * s a), have h2 := hp a, rw [add_comm] at h2, rw [h2] at h, rw [← h], rw [add_mul], rw [one_mul], rw [sub_def 1 (s a * s a + s a * s a)], rw [neg_add_distrib], rw [← add_assoc], rw [← sub_def], rw [← sub_def], rfl"
+      ]
+    },
+    "angle.4": {
+      "name": "練習: コサインの倍角をコサインで",
+      "teaches": "同じ道で c (a + a) = (1 + 1) * (c a * c a) - 1 を示す",
+      "hints": [
+        "今度は s a * s a を消してコサインだけを残します。s a * s a は 1 - c a * c a と同じです。",
+        "hc で開きます。add_sub_cancel に s a * s a と c a * c a を入れ、hp a をそこに使うと 1 - c a * c a = s a * s a です。逆向きに使って目標の s a * s a を変えます。sub_def と neg_sub で引き算のかっこを開き、右辺は add_mul、one_mul で開きます。残った引き算 2 つを sub_def で足し算に変え、add_assoc を逆向きに使えば同じです。",
+        "rw [hc], have h := add_sub_cancel (s a * s a) (c a * c a), have h2 := hp a, rw [h2] at h, rw [← h], rw [sub_def (c a * c a) (1 - c a * c a)], rw [neg_sub], rw [add_mul], rw [one_mul], rw [sub_def (c a * c a) 1], rw [sub_def], rw [← add_assoc], rfl"
+      ]
+    },
+    "angle.5": {
+      "name": "半角の公式",
+      "teaches": "倍角の公式を逆に読むと (1 + 1) * (s a * s a) = 1 - c (a + a)",
+      "hints": [
+        "いま示した倍角の公式を仮定 hd として受け取りました。これをサインの 2 乗について解くと半角の公式です。角 a + a のコサインがわかれば、角 a のサインの 2 乗がわかります。",
+        "hd で c (a + a) を開きます。1 - (1 - …) の形になります。sub_def と neg_sub でかっこを開き、add_comm で順番を変えてから sub_add_cancel で 1 を消します。",
+        "rw [hd], rw [sub_def 1 (1 - (1 + 1) * (s a * s a))], rw [neg_sub], rw [add_comm 1 ((1 + 1) * (s a * s a) - 1)], rw [sub_add_cancel], rfl"
+      ]
+    },
+    "angle.6": {
+      "name": "差の公式",
+      "teaches": "s (-x) = -s x と c (-x) = c x を使って s (a - b) = s a * c b - c a * s b を示す",
+      "hints": [
+        "引き算は負の数を足すことです。サインは -x を入れると符号が変わり(ho)、コサインはそのままです(he)。加法定理に -b を入れて、この 2 つで整理しましょう。",
+        "sub_def で a - b を a + -b に変え、hs で開きます。he で c (-b) を c b に、ho で s (-b) を -s b に変えます。mul_neg で符号を外に出し、sub_def を逆向きに使って引き算にまとめます。",
+        "rw [sub_def], rw [hs], rw [he], rw [ho], rw [mul_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "angle.7": {
+      "name": "練習: コサインの差",
+      "teaches": "同じ道で c (a - b) = c a * c b + s a * s b を示す",
+      "hints": [
+        "コサインの加法定理に -b を入れます。引き算のあとに負の数が来るので足し算になります。",
+        "sub_def、hc、he、ho、mul_neg までは前のステージと同じです。残った引き算を sub_def で足し算に変え、neg_neg で符号 2 つを消します。",
+        "rw [sub_def], rw [hc], rw [he], rw [ho], rw [mul_neg], rw [sub_def], rw [neg_neg], rfl"
+      ]
+    },
+    "angle.8": {
+      "name": "和と差を足すと",
+      "teaches": "s (a + b) + s (a - b) = (1 + 1) * (s a * c b)。積を和に変える公式",
+      "hints": [
+        "和の公式 hs と差の公式 hm を足すと、c a * s b が消えて s a * c b が 2 回残ります。",
+        "hs と hm で開きます。sub_def で引き算を足し算に変え、add_comm に s a * c b と -(c a * s b) を書いて後ろの 2 つを入れ替えます。add_assoc を逆向きに使ってかっこを移すと、add_neg_cancel_right が消します。右辺は add_mul、one_mul で開きます。",
+        "rw [hs], rw [hm], rw [sub_def], rw [add_comm (s a * c b) (-(c a * s b))], rw [← add_assoc], rw [add_neg_cancel_right], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "angle.9": {
+      "name": "ボス: 和の 2 乗",
+      "teaches": "(s a + c a) * (s a + c a) = 1 + s (a + a)",
+      "hints": [
+        "サインとコサインの和を 2 乗すると、2 乗が 2 つと積が 2 つ出ます。2 乗 2 つは足して 1、積 2 つは倍角のサインです。先に右辺を開いて 4 つの項にし、左辺を開いてから順番を合わせましょう。",
+        "hs で s (a + a) を開きます。hp に a を入れた仮定を逆向きに使って 1 を 2 乗の和に変えます。左辺は add_mul、mul_add 2 回で開きます。add_comm に c a * s a と c a * c a を書いて入れ替え、add_assoc と add_comm に数を書きながら真ん中の 2 つの項を入れ替えます。",
+        "rw [hs], have h := hp a, rw [← h], rw [add_mul], rw [mul_add], rw [mul_add], rw [add_comm (c a * s a) (c a * c a)], rw [add_assoc (s a * s a) (s a * c a) (c a * c a + c a * s a)], rw [← add_assoc (s a * c a) (c a * c a) (c a * s a)], rw [add_comm (s a * c a) (c a * c a)], rw [add_assoc (c a * c a) (s a * c a) (c a * s a)], rw [← add_assoc (s a * s a) (c a * c a) (s a * c a + c a * s a)], rfl"
+      ]
+    },
+    "angle.c1": {
+      "name": "挑戦: 和かける差",
+      "teaches": "c (a + a) = (c a + s a) * (c a - s a)",
+      "hints": [
+        "倍角のコサインは 2 乗の差です。2 乗の差は和かける差にまとまります。",
+        "hc で開き、目標の右辺を add_mul_sub で開きます。",
+        "rw [hc], rw [add_mul_sub], rfl"
+      ]
+    },
+    "angle.c2": {
+      "name": "挑戦: 和のサインかける差のサイン",
+      "teaches": "s (a + b) * s (a - b) = s a * s a * (c b * c b) - c a * c a * (s b * s b)",
+      "hints": [
+        "和の公式と差の公式を掛けると、和かける差の形です。2 乗の差に開き、積の 2 乗を 2 乗の積に分けましょう。",
+        "hs と hm で開きます。add_mul_sub で 2 乗の差を作り、mul_mul_self を 2 回使います。",
+        "rw [hs], rw [hm], rw [add_mul_sub], rw [mul_mul_self], rw [mul_mul_self], rfl"
+      ]
+    },
+    "trig.1": {
+      "name": "x から定数を引いた関数",
+      "teaches": "v x = x - c である関数の微分係数はどこでも 1。定義で示す",
+      "hints": [
+        "新しいワールドです。目標はサイン、コサイン、指数関数の微分です。0 での微分係数を 1 つ知っていれば、加法定理がすべての点の微分係数を教えてくれます。そのためには点を移す関数 x - c が必要です。まずこの関数の微分係数が 1 であることを定義で示しましょう。誤差が 0 なので範囲は 1 で足ります。",
+        "der_def で開き、intro 2 回、use 1、constructor、exact zero_lt_one、intro 2 回。hv で v x と v a を開きます。sub_def に数を書いて引き算 2 つを足し算に変えると、add_sub_add_right が c を消します。one_mul、sub_self、abs_zero で左辺が 0 になります。le_of_lt、abs_nonneg、mul_nonneg で右辺が 0 以上であることを示します。",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hv], rw [hv], rw [sub_def x c], rw [sub_def a c], rw [add_sub_add_right], rw [one_mul], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "trig.2": {
+      "name": "練習: 横にずらした関数",
+      "teaches": "g の導関数が u なら、f x = g (x - c) の微分係数は u (a - c)",
+      "hints": [
+        "f は g のグラフを横に c だけずらした関数です。傾きもそのままずれます。もらったばかりのカードと連鎖律を使いましょう。",
+        "der_sub_const に hv と a を入れます。hg に点 v a を入れます。2 つと hf を der_comp に入れ、mul_one で 1 を消してから hv で v a を開きます。",
+        "have h := der_sub_const hv a, have h2 := hg (v a), have h3 := der_comp h h2 hf, rw [mul_one] at h3, rw [hv] at h3, exact h3"
+      ]
+    },
+    "trig.3": {
+      "name": "0 から a へ移す",
+      "teaches": "f x = u (x - a) で、u の 0 での微分係数が m なら、f の a での微分係数は m",
+      "hints": [
+        "u の 0 での微分係数がわかっていて、f は u を a だけずらした関数です。すると f の a での微分係数は同じです。連鎖律に入れるには hu の 0 を v a と書く必要があります。v a は a - a、つまり 0 です。",
+        "der_sub_const に hv と a を入れます。have に hv と a を入れて v a = a - a を得て、sub_self で v a = 0 にします。それを逆向きに使って hu の 0 を v a に変えます。der_comp で集め、mul_one で整えます。",
+        "have h := der_sub_const hv a, have h2 := hv a, rw [sub_self] at h2, rw [← h2] at hu, have h3 := der_comp h hu hf, rw [mul_one] at h3, exact h3"
+      ]
+    },
+    "trig.4": {
+      "name": "指数関数の微分",
+      "teaches": "e x = e a * e (x - a) で 0 での微分係数が 1 なら、e の a での微分係数は e a",
+      "hints": [
+        "e は指数関数に似た関数です。指数関数は足したものを積に変えます。だから e x は e a かける e (x - a) です。ここでは w x = e (x - a) と名前を付けて書いてあります。0 での傾きが 1 だということ 1 つから、すべての点の傾きが出ます。",
+        "der_shift に hd、hv、hw を入れると Der w a 1 です。それと he を der_smul に入れ、mul_one で整えます。",
+        "have h := der_shift hd hv hw, have h2 := der_smul h he, rw [mul_one] at h2, exact h2"
+      ]
+    },
+    "trig.5": {
+      "name": "練習: 速さが k の指数関数",
+      "teaches": "0 での微分係数が k なら、a での微分係数は k * e a",
+      "hints": [
+        "0 での傾きが 1 ではなく k の関数です。2ˣ のような関数がそうです。どの点でも傾きはその点の値の k 倍です。",
+        "der_shift、der_smul までは前のステージと同じです。mul_comm で順番を変えれば目標と同じです。",
+        "have h := der_shift hd hv hw, have h2 := der_smul h he, rw [mul_comm] at h2, exact h2"
+      ]
+    },
+    "trig.6": {
+      "name": "サインの微分",
+      "teaches": "加法定理と 0 での微分係数 2 つから、s の a での微分係数が c a であることを示す",
+      "hints": [
+        "サインの加法定理は s x = s a * c (x - a) + c a * s (x - a) と言っています。ここでは部品ごとに名前を付けました。p は s a * c、q は c a * s、u は 2 つの和で、s x = u (x - a) です。0 での s の傾きは 1、c の傾きは 0 です。u の 0 での微分係数を求めて a に移しましょう。",
+        "der_smul に hc と hp、hs と hq を入れて p と q の微分係数を得ます。der_add で u の微分係数を得て、hv、hf と一緒に der_shift に入れます。mul_zero、zero_add、mul_one で整えると c a です。",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_add h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [zero_add] at h4, rw [mul_one] at h4, exact h4"
+      ]
+    },
+    "trig.7": {
+      "name": "練習: コサインの微分",
+      "teaches": "同じ道で、c の a での微分係数が -s a であることを示す",
+      "hints": [
+        "コサインの加法定理は c x = c a * c (x - a) - s a * s (x - a) です。今度は部品 2 つを引きます。",
+        "der_smul 2 回、der_sub、der_shift までは前のステージと同じです。mul_zero、mul_one で整えると 0 - s a が残ります。sub_def と zero_add で -s a にします。",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_sub h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [mul_one] at h4, rw [sub_def] at h4, rw [zero_add] at h4, exact h4"
+      ]
+    },
+    "trig.8": {
+      "name": "ボス: 基本の極限は 1 つで足りる",
+      "teaches": "半角の公式と s の 0 での微分係数から、c の 0 での微分係数が 0 であることを示す",
+      "hints": [
+        "前の 2 つのステージは 0 での傾きを 2 つ受け取りました。実は 1 つで足ります。半角の公式は c x = 1 - 2 s(x の半分)² と言っています。部品ごとに名前を付けました。i は x そのまま、v はその半分、p は s (v x)、q は p の 2 乗、r はその 2 倍、u は 1 で、c x = u x - r x です。p の 0 での値は s 0、つまり 0 なので、2 乗の傾きは 0 になります。",
+        "der_id と der_smul で Der v 0 (half * 1) を得ます。hv に 0 を入れ、hi、mul_zero で v 0 = 0 にしてから、逆向きに使って hs の 0 を v 0 に変えます。der_comp で p の微分係数を、der_fsq で q の微分係数を得ます。その中の p 0 を hp、いま得た仮定、hz で 0 に変え、zero_mul、mul_zero で 0 にします。der_smul、der_const、der_sub で集め、mul_zero、sub_self で整えます。",
+        "have h := der_id hi 0, have h2 := der_smul h hv, have h3 := hv 0, rw [hi] at h3, rw [mul_zero] at h3, rw [← h3] at hs, have h4 := der_comp h2 hs hp, have h5 := der_fsq h4 hq, rw [hp] at h5, rw [h3] at h5, rw [hz] at h5, rw [zero_mul] at h5, rw [mul_zero] at h5, have h6 := der_smul h5 hr, have h7 := der_const hu 0, have h8 := der_sub h7 h6 hc, rw [mul_zero] at h8, rw [sub_self] at h8, exact h8"
+      ]
+    },
+    "trig.c1": {
+      "name": "挑戦: 足し算だけの組",
+      "teaches": "c x = c a * c (x - a) + s a * s (x - a) である組では、c の微分係数は s a",
+      "hints": [
+        "コサインとサインに似ていますが、加法定理の符号が足し算の組です。双曲線関数がそうです。この組では c を微分すると符号なしで s が出ます。",
+        "サインの微分と同じ道です。der_smul 2 回、der_add、der_shift、そして mul_zero、zero_add、mul_one です。",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_add h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [zero_add] at h4, rw [mul_one] at h4, exact h4"
+      ]
+    },
+    "trig.c2": {
+      "name": "挑戦: 倍角の微分",
+      "teaches": "s の導関数が c なら、w x = s (x + x) の微分係数は (1 + 1) * c (a + a)",
+      "hints": [
+        "角を 2 倍にしたサインです。内側の x + x の微分係数は 1 + 1 なので、連鎖律で外側の微分係数にそれを掛けます。",
+        "der_id に hv と a を入れ、それを 2 回と hd を der_add に入れると Der d a (1 + 1) です。hs に点 d a を入れ、der_comp で集めます。hd、hv で d a を a + a に開き、mul_comm で順番を変えます。",
+        "have h := der_id hv a, have h2 := der_add h h hd, have h3 := hs (d a), have h4 := der_comp h2 h3 hw, rw [hd] at h4, rw [hv] at h4, rw [mul_comm] at h4, exact h4"
+      ]
     }
   },
   "cards": {
@@ -9936,6 +10131,12 @@
     },
     "Rng.der_congr": {
       "about": "どこでも値が同じ関数は微分係数も同じです。have に微分と g x = f x を入れると Der g a m ができます。"
+    },
+    "Rng.der_sub_const": {
+      "about": "x から定数を引いた関数 x - c の微分係数はどこでも 1 です。have に v x = x - c と点 a を入れます。"
+    },
+    "Rng.der_shift": {
+      "about": "0 での微分係数を a に移します。u の 0 での微分係数が m で f x = u (x - a) なら、f の a での微分係数は m です。have に微分、v x = x - a、f x = u (v x) を入れます。"
     }
   }
 }

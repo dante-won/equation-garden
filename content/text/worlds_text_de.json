@@ -169,6 +169,12 @@
     },
     "link": {
       "name": "Ketten knüpfen"
+    },
+    "angle": {
+      "name": "Additionstheoreme"
+    },
+    "trig": {
+      "name": "Ableitungen von Sinus und Kosinus"
     }
   },
   "stages": {
@@ -8451,6 +8457,195 @@
         "Hol Der f a (-1) mit der_id und der_neg. Gib he die Stelle f a und füge mit der_comp zusammen. Räume mit mul_neg und mul_one auf und nutze dann hq rückwärts, um e (f a) zu q a zusammenzufassen.",
         "have h := der_id hv a, have h2 := der_neg h hf, have h3 := he (f a), have h4 := der_comp h2 h3 hq, rw [mul_neg] at h4, rw [mul_one] at h4, rw [← hq] at h4, exact h4"
       ]
+    },
+    "angle.1": {
+      "name": "Das Additionstheorem für den Kosinus",
+      "teaches": "Nimm ein Additionstheorem als Annahme und benutze es. Derselbe Winkel zweimal addiert ergibt c (a + a) = c a * c a - s a * s a",
+      "hints": [
+        "Eine neue Welt. s und c sind Funktionen wie Sinus und Kosinus. Was sie sind, sagen Annahmen. hc ist das Additionstheorem für den Kosinus. Es gilt für jedes x und y, also öffnet rw damit c (a + a) sofort.",
+        "rw mit hc öffnet c (a + a) zu c a * c a - s a * s a. Beide Seiten sind gleich, also schließe mit rfl.",
+        "rw [hc], rfl"
+      ]
+    },
+    "angle.2": {
+      "name": "Übung: der doppelte Winkel für den Sinus",
+      "teaches": "Setzt man denselben Winkel in das Additionstheorem für den Sinus ein, ist s (a + a) = (1 + 1) * (s a * c a)",
+      "hints": [
+        "hs ist das Additionstheorem für den Sinus. Addiert man denselben Winkel zweimal, werden die zwei Terme gleich, also ist es das Doppelte. 2 wird als 1 + 1 geschrieben.",
+        "Öffne s (a + a) mit hs. Mach mit mul_comm aus c a * s a den Ausdruck s a * c a, dann ist es eine Summe zweier gleicher Dinge. Öffne das (1 + 1) * im Ziel mit add_mul und one_mul, und die Seiten stimmen überein.",
+        "rw [hs], rw [mul_comm (c a) (s a)], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "angle.3": {
+      "name": "Der doppelte Winkel für den Kosinus, mit Sinus",
+      "teaches": "Zeige mit s x * s x + c x * c x = 1, dass c (a + a) = 1 - (1 + 1) * (s a * s a) ist",
+      "hints": [
+        "Die neue Annahme hp sagt, dass Sinus zum Quadrat plus Kosinus zum Quadrat 1 ist. Entferne damit c a * c a aus der Formel für den doppelten Winkel, sodass nur Sinus übrig bleibt. c a * c a ist gleich 1 - s a * s a. Mach diese Gleichung zu einer Annahme und benutze sie rückwärts im Ziel.",
+        "Öffne mit hc. Gib have add_sub_cancel und die Zahlen c a * c a und s a * s a. Gib hp die Zahl a, tausche die Reihenfolge im Ergebnis mit add_comm und benutze es dort, dann hast du 1 - s a * s a = c a * c a. Benutze das rückwärts, um c a * c a im Ziel zu ändern. Öffne die rechte Seite mit add_mul und one_mul und bring sie mit sub_def, neg_add_distrib, add_assoc rückwärts und zweimal sub_def rückwärts in die Form der linken.",
+        "rw [hc], have h := add_sub_cancel (c a * c a) (s a * s a), have h2 := hp a, rw [add_comm] at h2, rw [h2] at h, rw [← h], rw [add_mul], rw [one_mul], rw [sub_def 1 (s a * s a + s a * s a)], rw [neg_add_distrib], rw [← add_assoc], rw [← sub_def], rw [← sub_def], rfl"
+      ]
+    },
+    "angle.4": {
+      "name": "Übung: der doppelte Winkel für den Kosinus, mit Kosinus",
+      "teaches": "Zeige auf demselben Weg c (a + a) = (1 + 1) * (c a * c a) - 1",
+      "hints": [
+        "Diesmal entfernst du s a * s a, sodass nur Kosinus übrig bleibt. s a * s a ist gleich 1 - c a * c a.",
+        "Öffne mit hc. Gib add_sub_cancel die Zahlen s a * s a und c a * c a und benutze dort hp a, dann hast du 1 - c a * c a = s a * s a. Benutze es rückwärts, um s a * s a im Ziel zu ändern. Öffne die Klammer der Subtraktion mit sub_def und neg_sub und die rechte Seite mit add_mul und one_mul. Mach die zwei übrigen Subtraktionen mit sub_def zu Additionen und benutze add_assoc rückwärts, dann stimmen die Seiten überein.",
+        "rw [hc], have h := add_sub_cancel (s a * s a) (c a * c a), have h2 := hp a, rw [h2] at h, rw [← h], rw [sub_def (c a * c a) (1 - c a * c a)], rw [neg_sub], rw [add_mul], rw [one_mul], rw [sub_def (c a * c a) 1], rw [sub_def], rw [← add_assoc], rfl"
+      ]
+    },
+    "angle.5": {
+      "name": "Die Formel für den halben Winkel",
+      "teaches": "Rückwärts gelesen sagt die Formel für den doppelten Winkel: (1 + 1) * (s a * s a) = 1 - c (a + a)",
+      "hints": [
+        "Die eben bewiesene Formel für den doppelten Winkel bekommst du als Annahme hd. Nach dem Quadrat des Sinus aufgelöst ist sie die Formel für den halben Winkel. Kennst du den Kosinus des Winkels a + a, kennst du das Quadrat des Sinus des Winkels a.",
+        "Öffne c (a + a) mit hd. Es entsteht die Form 1 - (1 - …). Öffne die Klammer mit sub_def und neg_sub, tausche die Reihenfolge mit add_comm und entferne die 1 mit sub_add_cancel.",
+        "rw [hd], rw [sub_def 1 (1 - (1 + 1) * (s a * s a))], rw [neg_sub], rw [add_comm 1 ((1 + 1) * (s a * s a) - 1)], rw [sub_add_cancel], rfl"
+      ]
+    },
+    "angle.6": {
+      "name": "Die Differenzformel",
+      "teaches": "Zeige mit s (-x) = -s x und c (-x) = c x, dass s (a - b) = s a * c b - c a * s b ist",
+      "hints": [
+        "Subtrahieren heißt, eine negative Zahl zu addieren. Der Sinus wechselt das Vorzeichen, wenn man -x einsetzt (ho), der Kosinus bleibt gleich (he). Setze -b in das Additionstheorem ein und räume mit diesen beiden auf.",
+        "Mach mit sub_def aus a - b den Ausdruck a + -b und öffne mit hs. Mach mit he aus c (-b) ein c b und mit ho aus s (-b) ein -s b. Zieh das Vorzeichen mit mul_neg heraus und benutze sub_def rückwärts, um zu einer Subtraktion zusammenzufassen.",
+        "rw [sub_def], rw [hs], rw [he], rw [ho], rw [mul_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "angle.7": {
+      "name": "Übung: die Differenz für den Kosinus",
+      "teaches": "Zeige auf demselben Weg c (a - b) = c a * c b + s a * s b",
+      "hints": [
+        "Setze -b in das Additionstheorem für den Kosinus ein. Eine negative Zahl nach einer Subtraktion ergibt eine Addition.",
+        "Bis sub_def, hc, he, ho, mul_neg ist es wie im letzten Level. Mach die übrige Subtraktion mit sub_def zu einer Addition und entferne die zwei Vorzeichen mit neg_neg.",
+        "rw [sub_def], rw [hc], rw [he], rw [ho], rw [mul_neg], rw [sub_def], rw [neg_neg], rfl"
+      ]
+    },
+    "angle.8": {
+      "name": "Summe und Differenz addieren",
+      "teaches": "s (a + b) + s (a - b) = (1 + 1) * (s a * c b). Die Formel, die ein Produkt in eine Summe verwandelt",
+      "hints": [
+        "Addiere die Summenformel hs und die Differenzformel hm: c a * s b hebt sich auf, und s a * c b bleibt zweimal.",
+        "Öffne mit hs und hm. Mach die Subtraktion mit sub_def zu einer Addition und tausche die letzten zwei, indem du s a * c b und -(c a * s b) in add_comm schreibst. Benutze add_assoc rückwärts, um die Klammer zu verschieben, dann hebt add_neg_cancel_right auf. Öffne die rechte Seite mit add_mul und one_mul.",
+        "rw [hs], rw [hm], rw [sub_def], rw [add_comm (s a * c b) (-(c a * s b))], rw [← add_assoc], rw [add_neg_cancel_right], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "angle.9": {
+      "name": "Boss: das Quadrat der Summe",
+      "teaches": "(s a + c a) * (s a + c a) = 1 + s (a + a)",
+      "hints": [
+        "Quadriert man die Summe von Sinus und Kosinus, entstehen zwei Quadrate und zwei Produkte. Die zwei Quadrate ergeben zusammen 1, und die zwei Produkte sind der Sinus des doppelten Winkels. Öffne zuerst die rechte Seite zu vier Termen, dann die linke Seite, und bring die Reihenfolge in Übereinstimmung.",
+        "Öffne s (a + a) mit hs. Benutze die Annahme aus hp mit a rückwärts, um die 1 zur Summe der Quadrate zu machen. Öffne die linke Seite mit add_mul und zweimal mul_add. Tausche, indem du c a * s a und c a * c a in add_comm schreibst, und schreibe dann die Zahlen in add_assoc und add_comm, um die zwei mittleren Terme zu tauschen.",
+        "rw [hs], have h := hp a, rw [← h], rw [add_mul], rw [mul_add], rw [mul_add], rw [add_comm (c a * s a) (c a * c a)], rw [add_assoc (s a * s a) (s a * c a) (c a * c a + c a * s a)], rw [← add_assoc (s a * c a) (c a * c a) (c a * s a)], rw [add_comm (s a * c a) (c a * c a)], rw [add_assoc (c a * c a) (s a * c a) (c a * s a)], rw [← add_assoc (s a * s a) (c a * c a) (s a * c a + c a * s a)], rfl"
+      ]
+    },
+    "angle.c1": {
+      "name": "Herausforderung: Summe mal Differenz",
+      "teaches": "c (a + a) = (c a + s a) * (c a - s a)",
+      "hints": [
+        "Der Kosinus des doppelten Winkels ist eine Differenz von Quadraten. Eine Differenz von Quadraten lässt sich zu Summe mal Differenz zusammenfassen.",
+        "Öffne mit hc und öffne die rechte Seite des Ziels mit add_mul_sub.",
+        "rw [hc], rw [add_mul_sub], rfl"
+      ]
+    },
+    "angle.c2": {
+      "name": "Herausforderung: Sinus der Summe mal Sinus der Differenz",
+      "teaches": "s (a + b) * s (a - b) = s a * s a * (c b * c b) - c a * c a * (s b * s b)",
+      "hints": [
+        "Multipliziert man die Summenformel mit der Differenzformel, entsteht Summe mal Differenz. Öffne es zu einer Differenz von Quadraten und teile jedes Quadrat eines Produkts in ein Produkt von Quadraten.",
+        "Öffne mit hs und hm. Mach mit add_mul_sub die Differenz der Quadrate und benutze zweimal mul_mul_self.",
+        "rw [hs], rw [hm], rw [add_mul_sub], rw [mul_mul_self], rw [mul_mul_self], rfl"
+      ]
+    },
+    "trig.1": {
+      "name": "x minus eine Konstante",
+      "teaches": "Die Funktion v x = x - c hat überall die Ableitung 1. Zeige es mit der Definition",
+      "hints": [
+        "Eine neue Welt. Das Ziel sind die Ableitungen von Sinus, Kosinus und der Exponentialfunktion. Kennst du eine Ableitung bei 0, sagt dir das Additionstheorem die Ableitung an jeder Stelle. Dafür brauchst du die Funktion x - c, die die Stelle verschiebt. Zeige zuerst mit der Definition, dass ihre Ableitung 1 ist. Der Fehler ist 0, also genügt der Bereich 1.",
+        "Öffne mit der_def, zweimal intro, use 1, constructor, exact zero_lt_one, zweimal intro. Öffne v x und v a mit hv. Schreibe die Zahlen in sub_def, um die zwei Subtraktionen zu Additionen zu machen, dann entfernt add_sub_add_right das c. one_mul, sub_self und abs_zero machen die linke Seite zu 0. Zeige mit le_of_lt, abs_nonneg und mul_nonneg, dass die rechte Seite mindestens 0 ist.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hv], rw [hv], rw [sub_def x c], rw [sub_def a c], rw [add_sub_add_right], rw [one_mul], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "trig.2": {
+      "name": "Übung: eine seitlich verschobene Funktion",
+      "teaches": "Hat g die Ableitungsfunktion u, dann ist die Ableitung von f x = g (x - c) gleich u (a - c)",
+      "hints": [
+        "f ist der um c seitlich verschobene Graph von g. Die Steigung verschiebt sich mit. Benutze die Karte von eben und die Kettenregel.",
+        "Gib hv und a an der_sub_const. Gib hg die Stelle v a. Gib beide mit hf an der_comp, entferne die 1 mit mul_one und öffne v a mit hv.",
+        "have h := der_sub_const hv a, have h2 := hg (v a), have h3 := der_comp h h2 hf, rw [mul_one] at h3, rw [hv] at h3, exact h3"
+      ]
+    },
+    "trig.3": {
+      "name": "Von 0 nach a verschieben",
+      "teaches": "Ist f x = u (x - a) und die Ableitung von u bei 0 gleich m, dann ist die Ableitung von f bei a gleich m",
+      "hints": [
+        "Du kennst die Ableitung von u bei 0, und f ist das um a verschobene u. Dann hat f bei a dieselbe Ableitung. Um hu in die Kettenregel zu geben, musst du seine 0 als v a schreiben. v a ist a - a, also 0.",
+        "Gib hv und a an der_sub_const. Gib have hv und a, um v a = a - a zu bekommen, und mach daraus mit sub_self v a = 0. Benutze es rückwärts, um die 0 in hu zu v a zu machen. Füge mit der_comp zusammen und räume mit mul_one auf.",
+        "have h := der_sub_const hv a, have h2 := hv a, rw [sub_self] at h2, rw [← h2] at hu, have h3 := der_comp h hu hf, rw [mul_one] at h3, exact h3"
+      ]
+    },
+    "trig.4": {
+      "name": "Die Ableitung der Exponentialfunktion",
+      "teaches": "Ist e x = e a * e (x - a) und die Ableitung bei 0 gleich 1, dann ist die Ableitung von e bei a gleich e a",
+      "hints": [
+        "e ist eine Funktion wie die Exponentialfunktion. Die Exponentialfunktion macht aus einer Summe ein Produkt. Also ist e x gleich e a mal e (x - a). Hier steht das mit dem Namen w x = e (x - a). Aus der einen Tatsache, dass die Steigung bei 0 gleich 1 ist, folgt die Steigung an jeder Stelle.",
+        "Gib hd, hv, hw an der_shift, und du bekommst Der w a 1. Gib das und he an der_smul und räume mit mul_one auf.",
+        "have h := der_shift hd hv hw, have h2 := der_smul h he, rw [mul_one] at h2, exact h2"
+      ]
+    },
+    "trig.5": {
+      "name": "Übung: eine Exponentialfunktion mit Rate k",
+      "teaches": "Ist die Ableitung bei 0 gleich k, dann ist die Ableitung bei a gleich k * e a",
+      "hints": [
+        "Eine Funktion, deren Steigung bei 0 nicht 1, sondern k ist. Eine Funktion wie 2ˣ ist so. An jeder Stelle ist die Steigung das k-Fache des Werts dort.",
+        "Bis der_shift und der_smul ist es wie im letzten Level. Tausche die Reihenfolge mit mul_comm, und es stimmt mit dem Ziel überein.",
+        "have h := der_shift hd hv hw, have h2 := der_smul h he, rw [mul_comm] at h2, exact h2"
+      ]
+    },
+    "trig.6": {
+      "name": "Die Ableitung des Sinus",
+      "teaches": "Zeige aus dem Additionstheorem und den zwei Ableitungen bei 0, dass die Ableitung von s bei a gleich c a ist",
+      "hints": [
+        "Das Additionstheorem für den Sinus sagt s x = s a * c (x - a) + c a * s (x - a). Hier hat jedes Stück einen Namen. p ist s a * c, q ist c a * s, u ist ihre Summe, und s x = u (x - a). Bei 0 ist die Steigung von s gleich 1 und die von c gleich 0. Bestimme die Ableitung von u bei 0 und verschiebe sie nach a.",
+        "Gib hc mit hp und hs mit hq an der_smul, um die Ableitungen von p und q zu bekommen. Hol die Ableitung von u mit der_add und gib sie mit hv und hf an der_shift. Räume mit mul_zero, zero_add und mul_one auf, und es ist c a.",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_add h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [zero_add] at h4, rw [mul_one] at h4, exact h4"
+      ]
+    },
+    "trig.7": {
+      "name": "Übung: die Ableitung des Kosinus",
+      "teaches": "Zeige auf demselben Weg, dass die Ableitung von c bei a gleich -s a ist",
+      "hints": [
+        "Das Additionstheorem für den Kosinus ist c x = c a * c (x - a) - s a * s (x - a). Diesmal werden die zwei Stücke subtrahiert.",
+        "Bis zweimal der_smul, der_sub und der_shift ist es wie im letzten Level. Räume mit mul_zero und mul_one auf, dann bleibt 0 - s a. Mach daraus mit sub_def und zero_add ein -s a.",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_sub h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [mul_one] at h4, rw [sub_def] at h4, rw [zero_add] at h4, exact h4"
+      ]
+    },
+    "trig.8": {
+      "name": "Boss: ein Grundgrenzwert genügt",
+      "teaches": "Zeige aus der Formel für den halben Winkel und der Ableitung von s bei 0, dass die Ableitung von c bei 0 gleich 0 ist",
+      "hints": [
+        "Die letzten zwei Level bekamen zwei Steigungen bei 0. Tatsächlich genügt eine. Die Formel für den halben Winkel sagt c x = 1 - 2 s(Hälfte von x)². Jedes Stück hat einen Namen. i ist x selbst, v ist die Hälfte davon, p ist s (v x), q ist das Quadrat von p, r ist das Doppelte davon, u ist 1, und c x = u x - r x. Der Wert von p bei 0 ist s 0, also 0, deshalb ist die Steigung des Quadrats 0.",
+        "Hol Der v 0 (half * 1) mit der_id und der_smul. Gib hv die Zahl 0, mach mit hi und mul_zero daraus v 0 = 0 und benutze es rückwärts, um die 0 in hs zu v 0 zu machen. Hol die Ableitung von p mit der_comp und die von q mit der_fsq. Mach das p 0 darin mit hp, der eben gemachten Annahme und hz zu 0 und mach es mit zero_mul und mul_zero zu 0. Füge mit der_smul, der_const und der_sub zusammen und räume mit mul_zero und sub_self auf.",
+        "have h := der_id hi 0, have h2 := der_smul h hv, have h3 := hv 0, rw [hi] at h3, rw [mul_zero] at h3, rw [← h3] at hs, have h4 := der_comp h2 hs hp, have h5 := der_fsq h4 hq, rw [hp] at h5, rw [h3] at h5, rw [hz] at h5, rw [zero_mul] at h5, rw [mul_zero] at h5, have h6 := der_smul h5 hr, have h7 := der_const hu 0, have h8 := der_sub h7 h6 hc, rw [mul_zero] at h8, rw [sub_self] at h8, exact h8"
+      ]
+    },
+    "trig.c1": {
+      "name": "Herausforderung: ein Paar nur mit Plus",
+      "teaches": "Für ein Paar mit c x = c a * c (x - a) + s a * s (x - a) ist die Ableitung von c gleich s a",
+      "hints": [
+        "Ein Paar wie Kosinus und Sinus, aber das Vorzeichen im Additionstheorem ist ein Plus. Die Hyperbelfunktionen sind so. Bei diesem Paar ergibt das Ableiten von c einfach s ohne Vorzeichen.",
+        "Derselbe Weg wie bei der Ableitung des Sinus: zweimal der_smul, der_add, der_shift, dann mul_zero, zero_add, mul_one.",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_add h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [zero_add] at h4, rw [mul_one] at h4, exact h4"
+      ]
+    },
+    "trig.c2": {
+      "name": "Herausforderung: die Ableitung des doppelten Winkels",
+      "teaches": "Hat s die Ableitungsfunktion c, dann ist die Ableitung von w x = s (x + x) gleich (1 + 1) * c (a + a)",
+      "hints": [
+        "Der Sinus des doppelten Winkels. Die Ableitung des Inneren x + x ist 1 + 1, also multiplizierst du nach der Kettenregel die Ableitung des Äußeren damit.",
+        "Gib hv und a an der_id und gib das zweimal mit hd an der_add, um Der d a (1 + 1) zu bekommen. Gib hs die Stelle d a und füge mit der_comp zusammen. Öffne d a mit hd und hv zu a + a und tausche die Reihenfolge mit mul_comm.",
+        "have h := der_id hv a, have h2 := der_add h h hd, have h3 := hs (d a), have h4 := der_comp h2 h3 hw, rw [hd] at h4, rw [hv] at h4, rw [mul_comm] at h4, exact h4"
+      ]
     }
   },
   "cards": {
@@ -9936,6 +10131,12 @@
     },
     "Rng.der_congr": {
       "about": "Funktionen mit überall gleichem Wert haben dieselbe Ableitung. Gib have die Ableitung und g x = f x, und du bekommst Der g a m."
+    },
+    "Rng.der_sub_const": {
+      "about": "Die Funktion x - c, x minus eine Konstante, hat überall die Ableitung 1. Gib have v x = x - c und die Stelle a."
+    },
+    "Rng.der_shift": {
+      "about": "Verschiebt eine Ableitung bei 0 nach a. Ist die Ableitung von u bei 0 gleich m und f x = u (x - a), dann ist die Ableitung von f bei a gleich m. Gib have die Ableitung, v x = x - a und f x = u (v x)."
     }
   }
 }

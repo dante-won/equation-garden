@@ -169,6 +169,12 @@
     },
     "link": {
       "name": "Relier les chaînes"
+    },
+    "angle": {
+      "name": "Formules d'addition"
+    },
+    "trig": {
+      "name": "Dérivées du sinus et du cosinus"
     }
   },
   "stages": {
@@ -8451,6 +8457,195 @@
         "Obtiens Der f a (-1) avec der_id et der_neg. Donne le point f a à he et réunis avec der_comp. Range avec mul_neg et mul_one, puis utilise hq à l'envers pour regrouper e (f a) en q a.",
         "have h := der_id hv a, have h2 := der_neg h hf, have h3 := he (f a), have h4 := der_comp h2 h3 hq, rw [mul_neg] at h4, rw [mul_one] at h4, rw [← hq] at h4, exact h4"
       ]
+    },
+    "angle.1": {
+      "name": "La formule d'addition du cosinus",
+      "teaches": "Prends une formule d'addition comme hypothèse et utilise-la. Le même angle ajouté deux fois donne c (a + a) = c a * c a - s a * s a",
+      "hints": [
+        "Un nouveau monde. s et c sont des fonctions comme le sinus et le cosinus. Ce qu'elles sont, des hypothèses le disent. hc est la formule d'addition du cosinus. Elle vaut pour tous x et y, donc rw avec elle ouvre c (a + a) tout de suite.",
+        "rw avec hc ouvre c (a + a) en c a * c a - s a * s a. Les deux côtés sont identiques, donc termine avec rfl.",
+        "rw [hc], rfl"
+      ]
+    },
+    "angle.2": {
+      "name": "Exercice : l'angle double pour le sinus",
+      "teaches": "Mettre le même angle dans la formule d'addition du sinus donne s (a + a) = (1 + 1) * (s a * c a)",
+      "hints": [
+        "hs est la formule d'addition du sinus. Ajouter deux fois le même angle rend les deux termes égaux, donc on obtient le double. 2 s'écrit 1 + 1.",
+        "Ouvre s (a + a) avec hs. Change c a * s a en s a * c a avec mul_comm : c'est une somme de deux choses égales. Ouvre le (1 + 1) * du but avec add_mul et one_mul, et les côtés sont identiques.",
+        "rw [hs], rw [mul_comm (c a) (s a)], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "angle.3": {
+      "name": "L'angle double du cosinus, en sinus",
+      "teaches": "Utilise s x * s x + c x * c x = 1 pour montrer c (a + a) = 1 - (1 + 1) * (s a * s a)",
+      "hints": [
+        "La nouvelle hypothèse hp dit que le carré du sinus plus le carré du cosinus vaut 1. Sers-t'en pour enlever c a * c a de la formule de l'angle double et ne garder que des sinus. c a * c a est égal à 1 - s a * s a. Fabrique cette égalité comme hypothèse et utilise-la à l'envers dans le but.",
+        "Ouvre avec hc. Donne à have add_sub_cancel et les nombres c a * c a et s a * s a. Donne a à hp, change l'ordre du résultat avec add_comm et utilise-le là pour obtenir 1 - s a * s a = c a * c a. Utilise cela à l'envers pour changer c a * c a dans le but. Ouvre le côté droit avec add_mul et one_mul, puis amène-le à la forme du gauche avec sub_def, neg_add_distrib, add_assoc à l'envers et sub_def à l'envers deux fois.",
+        "rw [hc], have h := add_sub_cancel (c a * c a) (s a * s a), have h2 := hp a, rw [add_comm] at h2, rw [h2] at h, rw [← h], rw [add_mul], rw [one_mul], rw [sub_def 1 (s a * s a + s a * s a)], rw [neg_add_distrib], rw [← add_assoc], rw [← sub_def], rw [← sub_def], rfl"
+      ]
+    },
+    "angle.4": {
+      "name": "Exercice : l'angle double du cosinus, en cosinus",
+      "teaches": "Par le même chemin, montre c (a + a) = (1 + 1) * (c a * c a) - 1",
+      "hints": [
+        "Cette fois, enlève s a * s a pour ne garder que des cosinus. s a * s a est égal à 1 - c a * c a.",
+        "Ouvre avec hc. Donne s a * s a et c a * c a à add_sub_cancel et utilise hp a là pour obtenir 1 - c a * c a = s a * s a. Utilise-la à l'envers pour changer s a * s a dans le but. Ouvre la parenthèse de la soustraction avec sub_def et neg_sub, et ouvre le côté droit avec add_mul et one_mul. Change les deux soustractions restantes en additions avec sub_def et utilise add_assoc à l'envers : les côtés sont identiques.",
+        "rw [hc], have h := add_sub_cancel (s a * s a) (c a * c a), have h2 := hp a, rw [h2] at h, rw [← h], rw [sub_def (c a * c a) (1 - c a * c a)], rw [neg_sub], rw [add_mul], rw [one_mul], rw [sub_def (c a * c a) 1], rw [sub_def], rw [← add_assoc], rfl"
+      ]
+    },
+    "angle.5": {
+      "name": "La formule de l'angle moitié",
+      "teaches": "Lue à l'envers, la formule de l'angle double dit (1 + 1) * (s a * s a) = 1 - c (a + a)",
+      "hints": [
+        "Tu reçois la formule de l'angle double que tu viens de prouver comme hypothèse hd. La résoudre pour le carré du sinus donne la formule de l'angle moitié. Si tu connais le cosinus de l'angle a + a, tu connais le carré du sinus de l'angle a.",
+        "Ouvre c (a + a) avec hd. Tu obtiens la forme 1 - (1 - …). Ouvre la parenthèse avec sub_def et neg_sub, change l'ordre avec add_comm, puis enlève le 1 avec sub_add_cancel.",
+        "rw [hd], rw [sub_def 1 (1 - (1 + 1) * (s a * s a))], rw [neg_sub], rw [add_comm 1 ((1 + 1) * (s a * s a) - 1)], rw [sub_add_cancel], rfl"
+      ]
+    },
+    "angle.6": {
+      "name": "La formule de la différence",
+      "teaches": "Utilise s (-x) = -s x et c (-x) = c x pour montrer s (a - b) = s a * c b - c a * s b",
+      "hints": [
+        "Soustraire, c'est ajouter un nombre négatif. Le sinus change de signe quand on met -x (ho), et le cosinus reste le même (he). Mets -b dans la formule d'addition et range avec ces deux hypothèses.",
+        "Change a - b en a + -b avec sub_def et ouvre avec hs. Change c (-b) en c b avec he et s (-b) en -s b avec ho. Sors le signe avec mul_neg et utilise sub_def à l'envers pour regrouper en une soustraction.",
+        "rw [sub_def], rw [hs], rw [he], rw [ho], rw [mul_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "angle.7": {
+      "name": "Exercice : la différence pour le cosinus",
+      "teaches": "Par le même chemin, montre c (a - b) = c a * c b + s a * s b",
+      "hints": [
+        "Mets -b dans la formule d'addition du cosinus. Un nombre négatif après une soustraction donne une addition.",
+        "Jusqu'à sub_def, hc, he, ho, mul_neg, c'est comme au niveau précédent. Change la soustraction restante en addition avec sub_def et enlève les deux signes avec neg_neg.",
+        "rw [sub_def], rw [hc], rw [he], rw [ho], rw [mul_neg], rw [sub_def], rw [neg_neg], rfl"
+      ]
+    },
+    "angle.8": {
+      "name": "Ajouter la somme et la différence",
+      "teaches": "s (a + b) + s (a - b) = (1 + 1) * (s a * c b). La formule qui change un produit en somme",
+      "hints": [
+        "Additionne la formule de la somme hs et celle de la différence hm : c a * s b s'annule et s a * c b reste deux fois.",
+        "Ouvre avec hs et hm. Change la soustraction en addition avec sub_def, et échange les deux derniers en écrivant s a * c b et -(c a * s b) dans add_comm. Utilise add_assoc à l'envers pour déplacer la parenthèse, et add_neg_cancel_right annule. Ouvre le côté droit avec add_mul et one_mul.",
+        "rw [hs], rw [hm], rw [sub_def], rw [add_comm (s a * c b) (-(c a * s b))], rw [← add_assoc], rw [add_neg_cancel_right], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "angle.9": {
+      "name": "Boss : le carré de la somme",
+      "teaches": "(s a + c a) * (s a + c a) = 1 + s (a + a)",
+      "hints": [
+        "Mettre au carré la somme du sinus et du cosinus donne deux carrés et deux produits. Les deux carrés font 1 ensemble, et les deux produits sont le sinus de l'angle double. Ouvre d'abord le côté droit pour avoir quatre termes, puis ouvre le côté gauche et accorde l'ordre.",
+        "Ouvre s (a + a) avec hs. Utilise à l'envers l'hypothèse obtenue en donnant a à hp pour changer 1 en la somme des carrés. Ouvre le côté gauche avec add_mul et mul_add deux fois. Échange en écrivant c a * s a et c a * c a dans add_comm, puis écris les nombres dans add_assoc et add_comm pour échanger les deux termes du milieu.",
+        "rw [hs], have h := hp a, rw [← h], rw [add_mul], rw [mul_add], rw [mul_add], rw [add_comm (c a * s a) (c a * c a)], rw [add_assoc (s a * s a) (s a * c a) (c a * c a + c a * s a)], rw [← add_assoc (s a * c a) (c a * c a) (c a * s a)], rw [add_comm (s a * c a) (c a * c a)], rw [add_assoc (c a * c a) (s a * c a) (c a * s a)], rw [← add_assoc (s a * s a) (c a * c a) (s a * c a + c a * s a)], rfl"
+      ]
+    },
+    "angle.c1": {
+      "name": "Défi : somme fois différence",
+      "teaches": "c (a + a) = (c a + s a) * (c a - s a)",
+      "hints": [
+        "Le cosinus de l'angle double est une différence de carrés. Une différence de carrés se regroupe en une somme fois une différence.",
+        "Ouvre avec hc, puis ouvre le côté droit du but avec add_mul_sub.",
+        "rw [hc], rw [add_mul_sub], rfl"
+      ]
+    },
+    "angle.c2": {
+      "name": "Défi : sinus de la somme fois sinus de la différence",
+      "teaches": "s (a + b) * s (a - b) = s a * s a * (c b * c b) - c a * c a * (s b * s b)",
+      "hints": [
+        "Multiplier la formule de la somme par celle de la différence donne une somme fois une différence. Ouvre-la en une différence de carrés et coupe chaque carré d'un produit en un produit de carrés.",
+        "Ouvre avec hs et hm. Fabrique la différence de carrés avec add_mul_sub et utilise mul_mul_self deux fois.",
+        "rw [hs], rw [hm], rw [add_mul_sub], rw [mul_mul_self], rw [mul_mul_self], rfl"
+      ]
+    },
+    "trig.1": {
+      "name": "x moins une constante",
+      "teaches": "La fonction v x = x - c a pour dérivée 1 partout. Montre-le avec la définition",
+      "hints": [
+        "Un nouveau monde. Le but : les dérivées du sinus, du cosinus et de l'exponentielle. Si tu connais une dérivée en 0, la formule d'addition te donne la dérivée en chaque point. Pour cela il faut la fonction x - c qui déplace le point. Montre d'abord avec la définition que sa dérivée est 1. L'erreur est 0, donc l'intervalle peut être 1.",
+        "Ouvre avec der_def, intro deux fois, use 1, constructor, exact zero_lt_one, intro deux fois. Ouvre v x et v a avec hv. Écris les nombres dans sub_def pour changer les deux soustractions en additions, et add_sub_add_right enlève c. one_mul, sub_self et abs_zero rendent le côté gauche égal à 0. Montre que le côté droit est au moins 0 avec le_of_lt, abs_nonneg et mul_nonneg.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hv], rw [hv], rw [sub_def x c], rw [sub_def a c], rw [add_sub_add_right], rw [one_mul], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "trig.2": {
+      "name": "Exercice : une fonction déplacée sur le côté",
+      "teaches": "Si g a pour fonction dérivée u, la dérivée de f x = g (x - c) est u (a - c)",
+      "hints": [
+        "f est le graphe de g déplacé de c sur le côté. La pente se déplace avec lui. Utilise la carte que tu viens d'obtenir et la règle de la chaîne.",
+        "Donne hv et a à der_sub_const. Donne le point v a à hg. Donne les deux avec hf à der_comp, enlève le 1 avec mul_one, puis ouvre v a avec hv.",
+        "have h := der_sub_const hv a, have h2 := hg (v a), have h3 := der_comp h h2 hf, rw [mul_one] at h3, rw [hv] at h3, exact h3"
+      ]
+    },
+    "trig.3": {
+      "name": "Déplacer de 0 vers a",
+      "teaches": "Si f x = u (x - a) et que la dérivée de u en 0 est m, la dérivée de f en a est m",
+      "hints": [
+        "Tu connais la dérivée de u en 0, et f est u déplacée de a. Alors f a la même dérivée en a. Pour mettre hu dans la règle de la chaîne, il faut écrire son 0 sous la forme v a. v a vaut a - a, c'est-à-dire 0.",
+        "Donne hv et a à der_sub_const. Donne à have hv et a pour obtenir v a = a - a, et fais-en v a = 0 avec sub_self. Utilise-la à l'envers pour changer le 0 de hu en v a. Réunis avec der_comp et range avec mul_one.",
+        "have h := der_sub_const hv a, have h2 := hv a, rw [sub_self] at h2, rw [← h2] at hu, have h3 := der_comp h hu hf, rw [mul_one] at h3, exact h3"
+      ]
+    },
+    "trig.4": {
+      "name": "La dérivée de l'exponentielle",
+      "teaches": "Si e x = e a * e (x - a) et que la dérivée en 0 est 1, la dérivée de e en a est e a",
+      "hints": [
+        "e est une fonction comme l'exponentielle. L'exponentielle change une somme en produit. Donc e x vaut e a fois e (x - a). Ici, cela s'écrit avec le nom w x = e (x - a). Du seul fait que la pente en 0 est 1, tu obtiens la pente en chaque point.",
+        "Donne hd, hv, hw à der_shift et tu obtiens Der w a 1. Donne cela et he à der_smul et range avec mul_one.",
+        "have h := der_shift hd hv hw, have h2 := der_smul h he, rw [mul_one] at h2, exact h2"
+      ]
+    },
+    "trig.5": {
+      "name": "Exercice : une exponentielle de taux k",
+      "teaches": "Si la dérivée en 0 est k, la dérivée en a est k * e a",
+      "hints": [
+        "Une fonction dont la pente en 0 est k au lieu de 1. Une fonction comme 2ˣ est ainsi. En chaque point, la pente vaut k fois la valeur en ce point.",
+        "Jusqu'à der_shift et der_smul, c'est comme au niveau précédent. Change l'ordre avec mul_comm et c'est le but.",
+        "have h := der_shift hd hv hw, have h2 := der_smul h he, rw [mul_comm] at h2, exact h2"
+      ]
+    },
+    "trig.6": {
+      "name": "La dérivée du sinus",
+      "teaches": "À partir de la formule d'addition et des deux dérivées en 0, montre que la dérivée de s en a est c a",
+      "hints": [
+        "La formule d'addition du sinus dit s x = s a * c (x - a) + c a * s (x - a). Ici chaque morceau a un nom. p est s a * c, q est c a * s, u est leur somme, et s x = u (x - a). En 0, la pente de s est 1 et celle de c est 0. Trouve la dérivée de u en 0 et déplace-la en a.",
+        "Donne hc avec hp, et hs avec hq, à der_smul pour obtenir les dérivées de p et q. Obtiens la dérivée de u avec der_add et donne-la avec hv et hf à der_shift. Range avec mul_zero, zero_add et mul_one, et c'est c a.",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_add h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [zero_add] at h4, rw [mul_one] at h4, exact h4"
+      ]
+    },
+    "trig.7": {
+      "name": "Exercice : la dérivée du cosinus",
+      "teaches": "Par le même chemin, montre que la dérivée de c en a est -s a",
+      "hints": [
+        "La formule d'addition du cosinus est c x = c a * c (x - a) - s a * s (x - a). Cette fois les deux morceaux sont soustraits.",
+        "Jusqu'à der_smul deux fois, der_sub et der_shift, c'est comme au niveau précédent. Range avec mul_zero et mul_one, et il reste 0 - s a. Fais-en -s a avec sub_def et zero_add.",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_sub h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [mul_one] at h4, rw [sub_def] at h4, rw [zero_add] at h4, exact h4"
+      ]
+    },
+    "trig.8": {
+      "name": "Boss : une seule limite de base suffit",
+      "teaches": "À partir de la formule de l'angle moitié et de la dérivée de s en 0, montre que la dérivée de c en 0 est 0",
+      "hints": [
+        "Les deux niveaux précédents recevaient deux pentes en 0. En fait une seule suffit. La formule de l'angle moitié dit c x = 1 - 2 s(moitié de x)². Chaque morceau a un nom. i est x lui-même, v en est la moitié, p est s (v x), q est le carré de p, r en est le double, u vaut 1, et c x = u x - r x. La valeur de p en 0 est s 0, c'est-à-dire 0, donc la pente du carré est 0.",
+        "Obtiens Der v 0 (half * 1) avec der_id et der_smul. Donne 0 à hv, fais-en v 0 = 0 avec hi et mul_zero, puis utilise-la à l'envers pour changer le 0 de hs en v 0. Obtiens la dérivée de p avec der_comp et celle de q avec der_fsq. Change le p 0 qui s'y trouve en 0 avec hp, l'hypothèse que tu viens de faire et hz, puis rends-le nul avec zero_mul et mul_zero. Réunis avec der_smul, der_const et der_sub, et range avec mul_zero et sub_self.",
+        "have h := der_id hi 0, have h2 := der_smul h hv, have h3 := hv 0, rw [hi] at h3, rw [mul_zero] at h3, rw [← h3] at hs, have h4 := der_comp h2 hs hp, have h5 := der_fsq h4 hq, rw [hp] at h5, rw [h3] at h5, rw [hz] at h5, rw [zero_mul] at h5, rw [mul_zero] at h5, have h6 := der_smul h5 hr, have h7 := der_const hu 0, have h8 := der_sub h7 h6 hc, rw [mul_zero] at h8, rw [sub_self] at h8, exact h8"
+      ]
+    },
+    "trig.c1": {
+      "name": "Défi : une paire avec seulement des plus",
+      "teaches": "Pour une paire telle que c x = c a * c (x - a) + s a * s (x - a), la dérivée de c est s a",
+      "hints": [
+        "Une paire comme le cosinus et le sinus, mais le signe de la formule d'addition est un plus. Les fonctions hyperboliques sont ainsi. Pour cette paire, dériver c donne s sans signe.",
+        "Le même chemin que pour la dérivée du sinus : der_smul deux fois, der_add, der_shift, puis mul_zero, zero_add, mul_one.",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_add h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [zero_add] at h4, rw [mul_one] at h4, exact h4"
+      ]
+    },
+    "trig.c2": {
+      "name": "Défi : la dérivée de l'angle double",
+      "teaches": "Si s a pour fonction dérivée c, la dérivée de w x = s (x + x) est (1 + 1) * c (a + a)",
+      "hints": [
+        "Le sinus du double de l'angle. La dérivée de l'intérieur x + x est 1 + 1, donc par la règle de la chaîne tu multiplies la dérivée de l'extérieur par cela.",
+        "Donne hv et a à der_id, et donne cela deux fois avec hd à der_add pour obtenir Der d a (1 + 1). Donne le point d a à hs et réunis avec der_comp. Ouvre d a en a + a avec hd et hv, et change l'ordre avec mul_comm.",
+        "have h := der_id hv a, have h2 := der_add h h hd, have h3 := hs (d a), have h4 := der_comp h2 h3 hw, rw [hd] at h4, rw [hv] at h4, rw [mul_comm] at h4, exact h4"
+      ]
     }
   },
   "cards": {
@@ -9936,6 +10131,12 @@
     },
     "Rng.der_congr": {
       "about": "Des fonctions qui ont partout la même valeur ont la même dérivée. Donne à have la dérivée et g x = f x, et tu obtiens Der g a m."
+    },
+    "Rng.der_sub_const": {
+      "about": "La fonction x - c, x moins une constante, a pour dérivée 1 partout. Donne à have v x = x - c et le point a."
+    },
+    "Rng.der_shift": {
+      "about": "Déplace une dérivée en 0 vers a. Si la dérivée de u en 0 est m et que f x = u (x - a), la dérivée de f en a est m. Donne à have la dérivée, v x = x - a et f x = u (v x)."
     }
   }
 }

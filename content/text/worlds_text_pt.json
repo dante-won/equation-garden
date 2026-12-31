@@ -169,6 +169,12 @@
     },
     "link": {
       "name": "Ligar cadeias"
+    },
+    "angle": {
+      "name": "Fórmulas de adição"
+    },
+    "trig": {
+      "name": "Derivadas do seno e do cosseno"
     }
   },
   "stages": {
@@ -8451,6 +8457,195 @@
         "Obtenha Der f a (-1) com der_id e der_neg. Dê o ponto f a a he e junte com der_comp. Arrume com mul_neg e mul_one, e depois use hq ao contrário para agrupar e (f a) em q a.",
         "have h := der_id hv a, have h2 := der_neg h hf, have h3 := he (f a), have h4 := der_comp h2 h3 hq, rw [mul_neg] at h4, rw [mul_one] at h4, rw [← hq] at h4, exact h4"
       ]
+    },
+    "angle.1": {
+      "name": "A fórmula de adição do cosseno",
+      "teaches": "Receba uma fórmula de adição como hipótese e use. O mesmo ângulo somado duas vezes dá c (a + a) = c a * c a - s a * s a",
+      "hints": [
+        "Um mundo novo. s e c são funções como o seno e o cosseno. O que elas são é dito por hipóteses. hc é a fórmula de adição do cosseno. Ela vale para quaisquer x e y, então usá-la com rw abre c (a + a) na hora.",
+        "rw com hc abre c (a + a) em c a * c a - s a * s a. Os dois lados são iguais, então termine com rfl.",
+        "rw [hc], rfl"
+      ]
+    },
+    "angle.2": {
+      "name": "Prática: o ângulo duplo para o seno",
+      "teaches": "Pôr o mesmo ângulo na fórmula de adição do seno dá s (a + a) = (1 + 1) * (s a * c a)",
+      "hints": [
+        "hs é a fórmula de adição do seno. Somar duas vezes o mesmo ângulo deixa os dois termos iguais, então sai o dobro. 2 é escrito 1 + 1.",
+        "Abra s (a + a) com hs. Troque c a * s a por s a * c a com mul_comm e você tem uma soma de duas coisas iguais. Abra o (1 + 1) * do objetivo com add_mul e one_mul e os lados ficam iguais.",
+        "rw [hs], rw [mul_comm (c a) (s a)], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "angle.3": {
+      "name": "O ângulo duplo do cosseno, em senos",
+      "teaches": "Use s x * s x + c x * c x = 1 para mostrar c (a + a) = 1 - (1 + 1) * (s a * s a)",
+      "hints": [
+        "A nova hipótese hp diz que o quadrado do seno mais o quadrado do cosseno é 1. Use-a para tirar c a * c a da fórmula do ângulo duplo e deixar só senos. c a * c a é igual a 1 - s a * s a. Faça essa igualdade como hipótese e use-a ao contrário no objetivo.",
+        "Abra com hc. Dê a have add_sub_cancel e os números c a * c a e s a * s a. Dê a a hp, troque a ordem do resultado com add_comm e use-o ali para obter 1 - s a * s a = c a * c a. Use isso ao contrário para trocar c a * c a no objetivo. Abra o lado direito com add_mul e one_mul, e leve-o à forma do esquerdo com sub_def, neg_add_distrib, add_assoc ao contrário e sub_def ao contrário duas vezes.",
+        "rw [hc], have h := add_sub_cancel (c a * c a) (s a * s a), have h2 := hp a, rw [add_comm] at h2, rw [h2] at h, rw [← h], rw [add_mul], rw [one_mul], rw [sub_def 1 (s a * s a + s a * s a)], rw [neg_add_distrib], rw [← add_assoc], rw [← sub_def], rw [← sub_def], rfl"
+      ]
+    },
+    "angle.4": {
+      "name": "Prática: o ângulo duplo do cosseno, em cossenos",
+      "teaches": "Pelo mesmo caminho, mostre c (a + a) = (1 + 1) * (c a * c a) - 1",
+      "hints": [
+        "Desta vez tire s a * s a para deixar só cossenos. s a * s a é igual a 1 - c a * c a.",
+        "Abra com hc. Dê s a * s a e c a * c a a add_sub_cancel e use hp a ali para obter 1 - c a * c a = s a * s a. Use-a ao contrário para trocar s a * s a no objetivo. Abra o parêntese da subtração com sub_def e neg_sub, e abra o lado direito com add_mul e one_mul. Troque as duas subtrações que sobram por somas com sub_def e use add_assoc ao contrário, e os lados ficam iguais.",
+        "rw [hc], have h := add_sub_cancel (s a * s a) (c a * c a), have h2 := hp a, rw [h2] at h, rw [← h], rw [sub_def (c a * c a) (1 - c a * c a)], rw [neg_sub], rw [add_mul], rw [one_mul], rw [sub_def (c a * c a) 1], rw [sub_def], rw [← add_assoc], rfl"
+      ]
+    },
+    "angle.5": {
+      "name": "A fórmula do ângulo metade",
+      "teaches": "Lida ao contrário, a fórmula do ângulo duplo diz (1 + 1) * (s a * s a) = 1 - c (a + a)",
+      "hints": [
+        "Você recebe a fórmula do ângulo duplo que acabou de provar como hipótese hd. Resolvê-la para o quadrado do seno dá a fórmula do ângulo metade. Se você conhece o cosseno do ângulo a + a, conhece o quadrado do seno do ângulo a.",
+        "Abra c (a + a) com hd. Sai a forma 1 - (1 - …). Abra o parêntese com sub_def e neg_sub, troque a ordem com add_comm e tire o 1 com sub_add_cancel.",
+        "rw [hd], rw [sub_def 1 (1 - (1 + 1) * (s a * s a))], rw [neg_sub], rw [add_comm 1 ((1 + 1) * (s a * s a) - 1)], rw [sub_add_cancel], rfl"
+      ]
+    },
+    "angle.6": {
+      "name": "A fórmula da diferença",
+      "teaches": "Use s (-x) = -s x e c (-x) = c x para mostrar s (a - b) = s a * c b - c a * s b",
+      "hints": [
+        "Subtrair é somar um negativo. O seno troca de sinal quando se põe -x (ho), e o cosseno fica igual (he). Ponha -b na fórmula de adição e arrume com essas duas.",
+        "Troque a - b por a + -b com sub_def e abra com hs. Troque c (-b) por c b com he e s (-b) por -s b com ho. Tire o sinal para fora com mul_neg e use sub_def ao contrário para agrupar em uma subtração.",
+        "rw [sub_def], rw [hs], rw [he], rw [ho], rw [mul_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "angle.7": {
+      "name": "Prática: a diferença para o cosseno",
+      "teaches": "Pelo mesmo caminho, mostre c (a - b) = c a * c b + s a * s b",
+      "hints": [
+        "Ponha -b na fórmula de adição do cosseno. Um negativo depois de uma subtração dá uma soma.",
+        "Até sub_def, hc, he, ho, mul_neg é igual à fase anterior. Troque a subtração que sobra por uma soma com sub_def e tire os dois sinais com neg_neg.",
+        "rw [sub_def], rw [hc], rw [he], rw [ho], rw [mul_neg], rw [sub_def], rw [neg_neg], rfl"
+      ]
+    },
+    "angle.8": {
+      "name": "Somar a soma e a diferença",
+      "teaches": "s (a + b) + s (a - b) = (1 + 1) * (s a * c b). A fórmula que transforma um produto em soma",
+      "hints": [
+        "Some a fórmula da soma hs e a da diferença hm: c a * s b se cancela e s a * c b sobra duas vezes.",
+        "Abra com hs e hm. Troque a subtração por uma soma com sub_def, e troque os dois últimos escrevendo s a * c b e -(c a * s b) em add_comm. Use add_assoc ao contrário para mover o parêntese, e add_neg_cancel_right cancela. Abra o lado direito com add_mul e one_mul.",
+        "rw [hs], rw [hm], rw [sub_def], rw [add_comm (s a * c b) (-(c a * s b))], rw [← add_assoc], rw [add_neg_cancel_right], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "angle.9": {
+      "name": "Chefe: o quadrado da soma",
+      "teaches": "(s a + c a) * (s a + c a) = 1 + s (a + a)",
+      "hints": [
+        "Elevar ao quadrado a soma do seno e do cosseno dá dois quadrados e dois produtos. Os dois quadrados somam 1, e os dois produtos são o seno do ângulo duplo. Abra primeiro o lado direito para ter quatro termos, depois abra o lado esquerdo e acerte a ordem.",
+        "Abra s (a + a) com hs. Use ao contrário a hipótese que sai de dar a a hp para trocar 1 pela soma dos quadrados. Abra o lado esquerdo com add_mul e mul_add duas vezes. Troque escrevendo c a * s a e c a * c a em add_comm, e depois escreva os números em add_assoc e add_comm para trocar os dois termos do meio.",
+        "rw [hs], have h := hp a, rw [← h], rw [add_mul], rw [mul_add], rw [mul_add], rw [add_comm (c a * s a) (c a * c a)], rw [add_assoc (s a * s a) (s a * c a) (c a * c a + c a * s a)], rw [← add_assoc (s a * c a) (c a * c a) (c a * s a)], rw [add_comm (s a * c a) (c a * c a)], rw [add_assoc (c a * c a) (s a * c a) (c a * s a)], rw [← add_assoc (s a * s a) (c a * c a) (s a * c a + c a * s a)], rfl"
+      ]
+    },
+    "angle.c1": {
+      "name": "Desafio: soma vezes diferença",
+      "teaches": "c (a + a) = (c a + s a) * (c a - s a)",
+      "hints": [
+        "O cosseno do ângulo duplo é uma diferença de quadrados. Uma diferença de quadrados se agrupa em soma vezes diferença.",
+        "Abra com hc, e abra o lado direito do objetivo com add_mul_sub.",
+        "rw [hc], rw [add_mul_sub], rfl"
+      ]
+    },
+    "angle.c2": {
+      "name": "Desafio: seno da soma vezes seno da diferença",
+      "teaches": "s (a + b) * s (a - b) = s a * s a * (c b * c b) - c a * c a * (s b * s b)",
+      "hints": [
+        "Multiplicar a fórmula da soma pela da diferença dá uma soma vezes uma diferença. Abra em uma diferença de quadrados e parta cada quadrado de um produto em um produto de quadrados.",
+        "Abra com hs e hm. Faça a diferença de quadrados com add_mul_sub e use mul_mul_self duas vezes.",
+        "rw [hs], rw [hm], rw [add_mul_sub], rw [mul_mul_self], rw [mul_mul_self], rfl"
+      ]
+    },
+    "trig.1": {
+      "name": "x menos uma constante",
+      "teaches": "A função v x = x - c tem derivada 1 em todo lugar. Mostre pela definição",
+      "hints": [
+        "Um mundo novo. O objetivo são as derivadas do seno, do cosseno e da exponencial. Se você conhece uma derivada em 0, a fórmula de adição dá a derivada em cada ponto. Para isso é preciso a função x - c, que move o ponto. Primeiro mostre pela definição que a derivada dela é 1. O erro é 0, então a margem pode ser 1.",
+        "Abra com der_def, intro duas vezes, use 1, constructor, exact zero_lt_one, intro duas vezes. Abra v x e v a com hv. Escreva os números em sub_def para trocar as duas subtrações por somas, e add_sub_add_right tira c. one_mul, sub_self e abs_zero deixam o lado esquerdo em 0. Mostre que o lado direito é pelo menos 0 com le_of_lt, abs_nonneg e mul_nonneg.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hv], rw [hv], rw [sub_def x c], rw [sub_def a c], rw [add_sub_add_right], rw [one_mul], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "trig.2": {
+      "name": "Prática: uma função movida de lado",
+      "teaches": "Se g tem função derivada u, a derivada de f x = g (x - c) é u (a - c)",
+      "hints": [
+        "f é o gráfico de g movido de lado em c. A inclinação se move junto. Use a carta que você acabou de receber e a regra da cadeia.",
+        "Dê hv e a a der_sub_const. Dê o ponto v a a hg. Dê as duas com hf a der_comp, tire o 1 com mul_one e abra v a com hv.",
+        "have h := der_sub_const hv a, have h2 := hg (v a), have h3 := der_comp h h2 hf, rw [mul_one] at h3, rw [hv] at h3, exact h3"
+      ]
+    },
+    "trig.3": {
+      "name": "Mover de 0 para a",
+      "teaches": "Se f x = u (x - a) e a derivada de u em 0 é m, a derivada de f em a é m",
+      "hints": [
+        "Você conhece a derivada de u em 0, e f é u movida em a. Então f tem a mesma derivada em a. Para pôr hu na regra da cadeia você precisa escrever o 0 dela como v a. v a é a - a, ou seja, 0.",
+        "Dê hv e a a der_sub_const. Dê a have hv e a para obter v a = a - a, e transforme-a em v a = 0 com sub_self. Use-a ao contrário para trocar o 0 de hu por v a. Junte com der_comp e arrume com mul_one.",
+        "have h := der_sub_const hv a, have h2 := hv a, rw [sub_self] at h2, rw [← h2] at hu, have h3 := der_comp h hu hf, rw [mul_one] at h3, exact h3"
+      ]
+    },
+    "trig.4": {
+      "name": "A derivada da exponencial",
+      "teaches": "Se e x = e a * e (x - a) e a derivada em 0 é 1, a derivada de e em a é e a",
+      "hints": [
+        "e é uma função como a exponencial. A exponencial transforma uma soma em produto. Então e x é e a vezes e (x - a). Aqui isso é escrito com o nome w x = e (x - a). Do único fato de que a inclinação em 0 é 1 sai a inclinação em cada ponto.",
+        "Dê hd, hv, hw a der_shift e você obtém Der w a 1. Dê isso e he a der_smul e arrume com mul_one.",
+        "have h := der_shift hd hv hw, have h2 := der_smul h he, rw [mul_one] at h2, exact h2"
+      ]
+    },
+    "trig.5": {
+      "name": "Prática: uma exponencial de taxa k",
+      "teaches": "Se a derivada em 0 é k, a derivada em a é k * e a",
+      "hints": [
+        "Uma função cuja inclinação em 0 é k em vez de 1. Uma função como 2ˣ é assim. Em cada ponto a inclinação é k vezes o valor ali.",
+        "Até der_shift e der_smul é igual à fase anterior. Troque a ordem com mul_comm e fica igual ao objetivo.",
+        "have h := der_shift hd hv hw, have h2 := der_smul h he, rw [mul_comm] at h2, exact h2"
+      ]
+    },
+    "trig.6": {
+      "name": "A derivada do seno",
+      "teaches": "A partir da fórmula de adição e das duas derivadas em 0, mostre que a derivada de s em a é c a",
+      "hints": [
+        "A fórmula de adição do seno diz s x = s a * c (x - a) + c a * s (x - a). Aqui cada pedaço tem nome. p é s a * c, q é c a * s, u é a soma deles, e s x = u (x - a). Em 0 a inclinação de s é 1 e a de c é 0. Ache a derivada de u em 0 e leve-a para a.",
+        "Dê hc com hp, e hs com hq, a der_smul para obter as derivadas de p e q. Obtenha a derivada de u com der_add e dê-a com hv e hf a der_shift. Arrume com mul_zero, zero_add e mul_one, e é c a.",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_add h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [zero_add] at h4, rw [mul_one] at h4, exact h4"
+      ]
+    },
+    "trig.7": {
+      "name": "Prática: a derivada do cosseno",
+      "teaches": "Pelo mesmo caminho, mostre que a derivada de c em a é -s a",
+      "hints": [
+        "A fórmula de adição do cosseno é c x = c a * c (x - a) - s a * s (x - a). Desta vez os dois pedaços são subtraídos.",
+        "Até der_smul duas vezes, der_sub e der_shift é igual à fase anterior. Arrume com mul_zero e mul_one e sobra 0 - s a. Transforme em -s a com sub_def e zero_add.",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_sub h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [mul_one] at h4, rw [sub_def] at h4, rw [zero_add] at h4, exact h4"
+      ]
+    },
+    "trig.8": {
+      "name": "Chefe: basta um limite básico",
+      "teaches": "A partir da fórmula do ângulo metade e da derivada de s em 0, mostre que a derivada de c em 0 é 0",
+      "hints": [
+        "As duas fases anteriores recebiam duas inclinações em 0. Na verdade basta uma. A fórmula do ângulo metade diz c x = 1 - 2 s(metade de x)². Cada pedaço tem nome. i é o próprio x, v é a metade dele, p é s (v x), q é o quadrado de p, r é o dobro disso, u é 1, e c x = u x - r x. O valor de p em 0 é s 0, ou seja 0, então a inclinação do quadrado é 0.",
+        "Obtenha Der v 0 (half * 1) com der_id e der_smul. Dê 0 a hv, transforme em v 0 = 0 com hi e mul_zero, e use-a ao contrário para trocar o 0 de hs por v 0. Obtenha a derivada de p com der_comp e a de q com der_fsq. Troque o p 0 que está dentro por 0 com hp, a hipótese que você acabou de fazer e hz, e deixe em 0 com zero_mul e mul_zero. Junte com der_smul, der_const e der_sub, e arrume com mul_zero e sub_self.",
+        "have h := der_id hi 0, have h2 := der_smul h hv, have h3 := hv 0, rw [hi] at h3, rw [mul_zero] at h3, rw [← h3] at hs, have h4 := der_comp h2 hs hp, have h5 := der_fsq h4 hq, rw [hp] at h5, rw [h3] at h5, rw [hz] at h5, rw [zero_mul] at h5, rw [mul_zero] at h5, have h6 := der_smul h5 hr, have h7 := der_const hu 0, have h8 := der_sub h7 h6 hc, rw [mul_zero] at h8, rw [sub_self] at h8, exact h8"
+      ]
+    },
+    "trig.c1": {
+      "name": "Desafio: um par só com mais",
+      "teaches": "Para um par com c x = c a * c (x - a) + s a * s (x - a), a derivada de c é s a",
+      "hints": [
+        "Um par como o cosseno e o seno, mas o sinal da fórmula de adição é um mais. As funções hiperbólicas são assim. Nesse par, derivar c dá s sem sinal.",
+        "O mesmo caminho da derivada do seno: der_smul duas vezes, der_add, der_shift, e depois mul_zero, zero_add, mul_one.",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_add h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [zero_add] at h4, rw [mul_one] at h4, exact h4"
+      ]
+    },
+    "trig.c2": {
+      "name": "Desafio: a derivada do ângulo duplo",
+      "teaches": "Se s tem função derivada c, a derivada de w x = s (x + x) é (1 + 1) * c (a + a)",
+      "hints": [
+        "O seno do dobro do ângulo. A derivada do que está dentro, x + x, é 1 + 1, então pela regra da cadeia você multiplica a derivada do que está fora por isso.",
+        "Dê hv e a a der_id, e dê isso duas vezes com hd a der_add para obter Der d a (1 + 1). Dê o ponto d a a hs e junte com der_comp. Abra d a em a + a com hd e hv, e troque a ordem com mul_comm.",
+        "have h := der_id hv a, have h2 := der_add h h hd, have h3 := hs (d a), have h4 := der_comp h2 h3 hw, rw [hd] at h4, rw [hv] at h4, rw [mul_comm] at h4, exact h4"
+      ]
     }
   },
   "cards": {
@@ -9936,6 +10131,12 @@
     },
     "Rng.der_congr": {
       "about": "Funções com o mesmo valor em todo lugar têm a mesma derivada. Dê a have a derivada e g x = f x, e você obtém Der g a m."
+    },
+    "Rng.der_sub_const": {
+      "about": "A função x - c, x menos uma constante, tem derivada 1 em todo lugar. Dê a have v x = x - c e o ponto a."
+    },
+    "Rng.der_shift": {
+      "about": "Leva uma derivada em 0 para a. Se a derivada de u em 0 é m e f x = u (x - a), a derivada de f em a é m. Dê a have a derivada, v x = x - a e f x = u (v x)."
     }
   }
 }

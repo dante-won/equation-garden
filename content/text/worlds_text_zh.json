@@ -169,6 +169,12 @@
     },
     "link": {
       "name": "接上链条"
+    },
+    "angle": {
+      "name": "和角公式"
+    },
+    "trig": {
+      "name": "三角函数的导数"
     }
   },
   "stages": {
@@ -8451,6 +8457,195 @@
         "用 der_id 和 der_neg 得到 Der f a (-1)。把点 f a 交给 he，用 der_comp 合起来。用 mul_neg、mul_one 整理后，反向用 hq 把 e (f a) 合成 q a。",
         "have h := der_id hv a, have h2 := der_neg h hf, have h3 := he (f a), have h4 := der_comp h2 h3 hq, rw [mul_neg] at h4, rw [mul_one] at h4, rw [← hq] at h4, exact h4"
       ]
+    },
+    "angle.1": {
+      "name": "余弦的和角公式",
+      "teaches": "把和角公式当作假设来用。同一个角加两次，c (a + a) = c a * c a - s a * s a",
+      "hints": [
+        "新的世界。s 和 c 是像正弦和余弦的函数。它们是什么，由假设来说明。hc 是余弦的和角公式。它对任何 x、y 都成立，所以用在 rw 上，c (a + a) 就直接展开。",
+        "对 rw 用 hc，c (a + a) 展开成 c a * c a - s a * s a。两边相同，用 rfl 结束。",
+        "rw [hc], rfl"
+      ]
+    },
+    "angle.2": {
+      "name": "练习：正弦的倍角",
+      "teaches": "把同一个角放进正弦的和角公式，s (a + a) = (1 + 1) * (s a * c a)",
+      "hints": [
+        "hs 是正弦的和角公式。同一个角加两次，两项变成一样的，就是它的 2 倍。2 写成 1 + 1。",
+        "用 hs 展开 s (a + a)。用 mul_comm 把 c a * s a 换成 s a * c a，就是两个相同的东西的和。用 add_mul 和 one_mul 展开目标里的 (1 + 1) *，两边就相同。",
+        "rw [hs], rw [mul_comm (c a) (s a)], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "angle.3": {
+      "name": "用正弦写余弦的倍角",
+      "teaches": "用 s x * s x + c x * c x = 1 证明 c (a + a) = 1 - (1 + 1) * (s a * s a)",
+      "hints": [
+        "新假设 hp 说，正弦的平方加余弦的平方等于 1。用它把倍角公式里的 c a * c a 消掉，只留下正弦。c a * c a 等于 1 - s a * s a。把这个等式做成假设，反向用到目标上。",
+        "用 hc 展开。把 add_sub_cancel 和数 c a * c a、s a * s a 交给 have。把 a 交给 hp，用 add_comm 把得到的假设换个顺序，再用到那里，就得到 1 - s a * s a = c a * c a。反向用它换掉目标里的 c a * c a。右边用 add_mul、one_mul 展开，再用 sub_def、neg_add_distrib、add_assoc（反向）、sub_def（反向两次）变成和左边一样的形状。",
+        "rw [hc], have h := add_sub_cancel (c a * c a) (s a * s a), have h2 := hp a, rw [add_comm] at h2, rw [h2] at h, rw [← h], rw [add_mul], rw [one_mul], rw [sub_def 1 (s a * s a + s a * s a)], rw [neg_add_distrib], rw [← add_assoc], rw [← sub_def], rw [← sub_def], rfl"
+      ]
+    },
+    "angle.4": {
+      "name": "练习：用余弦写余弦的倍角",
+      "teaches": "走同一条路，证明 c (a + a) = (1 + 1) * (c a * c a) - 1",
+      "hints": [
+        "这次消掉 s a * s a，只留下余弦。s a * s a 等于 1 - c a * c a。",
+        "用 hc 展开。把 s a * s a 和 c a * c a 交给 add_sub_cancel，再把 hp a 用到那里，得到 1 - c a * c a = s a * s a。反向用它换掉目标里的 s a * s a。用 sub_def 和 neg_sub 去掉减法的括号，右边用 add_mul、one_mul 展开。用 sub_def 把剩下的两个减法改成加法，再反向用 add_assoc，两边就相同。",
+        "rw [hc], have h := add_sub_cancel (s a * s a) (c a * c a), have h2 := hp a, rw [h2] at h, rw [← h], rw [sub_def (c a * c a) (1 - c a * c a)], rw [neg_sub], rw [add_mul], rw [one_mul], rw [sub_def (c a * c a) 1], rw [sub_def], rw [← add_assoc], rfl"
+      ]
+    },
+    "angle.5": {
+      "name": "半角公式",
+      "teaches": "把倍角公式反过来读，(1 + 1) * (s a * s a) = 1 - c (a + a)",
+      "hints": [
+        "刚证明的倍角公式作为假设 hd 给了你。把它对正弦的平方解出来，就是半角公式。知道角 a + a 的余弦，就知道角 a 的正弦的平方。",
+        "用 hd 展开 c (a + a)，得到 1 - (1 - …) 的形状。用 sub_def 和 neg_sub 去掉括号，用 add_comm 换顺序，再用 sub_add_cancel 消掉 1。",
+        "rw [hd], rw [sub_def 1 (1 - (1 + 1) * (s a * s a))], rw [neg_sub], rw [add_comm 1 ((1 + 1) * (s a * s a) - 1)], rw [sub_add_cancel], rfl"
+      ]
+    },
+    "angle.6": {
+      "name": "差角公式",
+      "teaches": "用 s (-x) = -s x 和 c (-x) = c x 证明 s (a - b) = s a * c b - c a * s b",
+      "hints": [
+        "减法就是加上负数。正弦放进 -x 会变号（ho），余弦不变（he）。把 -b 放进和角公式，再用这两条整理。",
+        "用 sub_def 把 a - b 改成 a + -b，再用 hs 展开。用 he 把 c (-b) 换成 c b，用 ho 把 s (-b) 换成 -s b。用 mul_neg 把符号提到外面，再反向用 sub_def 合成减法。",
+        "rw [sub_def], rw [hs], rw [he], rw [ho], rw [mul_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "angle.7": {
+      "name": "练习：余弦的差角",
+      "teaches": "走同一条路，证明 c (a - b) = c a * c b + s a * s b",
+      "hints": [
+        "把 -b 放进余弦的和角公式。减法后面是负数，就成了加法。",
+        "到 sub_def、hc、he、ho、mul_neg 为止和上一关相同。用 sub_def 把剩下的减法改成加法，再用 neg_neg 消掉两个符号。",
+        "rw [sub_def], rw [hc], rw [he], rw [ho], rw [mul_neg], rw [sub_def], rw [neg_neg], rfl"
+      ]
+    },
+    "angle.8": {
+      "name": "和与差相加",
+      "teaches": "s (a + b) + s (a - b) = (1 + 1) * (s a * c b)。把乘积变成和的公式",
+      "hints": [
+        "把和角公式 hs 与差角公式 hm 相加，c a * s b 消掉，s a * c b 剩下两次。",
+        "用 hs 和 hm 展开。用 sub_def 把减法改成加法，在 add_comm 里写上 s a * c b 和 -(c a * s b)，把后面两项交换。反向用 add_assoc 移动括号，add_neg_cancel_right 就能消掉。右边用 add_mul、one_mul 展开。",
+        "rw [hs], rw [hm], rw [sub_def], rw [add_comm (s a * c b) (-(c a * s b))], rw [← add_assoc], rw [add_neg_cancel_right], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "angle.9": {
+      "name": "首领：和的平方",
+      "teaches": "(s a + c a) * (s a + c a) = 1 + s (a + a)",
+      "hints": [
+        "把正弦与余弦的和平方，得到两个平方和两个乘积。两个平方加起来是 1，两个乘积是倍角的正弦。先展开右边得到四项，再展开左边，把顺序对齐。",
+        "用 hs 展开 s (a + a)。把 a 交给 hp 得到的假设反向使用，把 1 换成平方和。左边用 add_mul、两次 mul_add 展开。在 add_comm 里写上 c a * s a 和 c a * c a 来交换，再在 add_assoc 和 add_comm 里写上数，把中间两项交换。",
+        "rw [hs], have h := hp a, rw [← h], rw [add_mul], rw [mul_add], rw [mul_add], rw [add_comm (c a * s a) (c a * c a)], rw [add_assoc (s a * s a) (s a * c a) (c a * c a + c a * s a)], rw [← add_assoc (s a * c a) (c a * c a) (c a * s a)], rw [add_comm (s a * c a) (c a * c a)], rw [add_assoc (c a * c a) (s a * c a) (c a * s a)], rw [← add_assoc (s a * s a) (c a * c a) (s a * c a + c a * s a)], rfl"
+      ]
+    },
+    "angle.c1": {
+      "name": "挑战：和乘差",
+      "teaches": "c (a + a) = (c a + s a) * (c a - s a)",
+      "hints": [
+        "倍角的余弦是平方差。平方差可以合成和乘差。",
+        "用 hc 展开，再用 add_mul_sub 展开目标的右边。",
+        "rw [hc], rw [add_mul_sub], rfl"
+      ]
+    },
+    "angle.c2": {
+      "name": "挑战：和的正弦乘差的正弦",
+      "teaches": "s (a + b) * s (a - b) = s a * s a * (c b * c b) - c a * c a * (s b * s b)",
+      "hints": [
+        "把和角公式与差角公式相乘，就是和乘差的形状。展开成平方差，再把乘积的平方拆成平方的乘积。",
+        "用 hs 和 hm 展开。用 add_mul_sub 得到平方差，再用两次 mul_mul_self。",
+        "rw [hs], rw [hm], rw [add_mul_sub], rw [mul_mul_self], rw [mul_mul_self], rfl"
+      ]
+    },
+    "trig.1": {
+      "name": "x 减去常数的函数",
+      "teaches": "函数 v x = x - c 的导数处处是 1。用定义证明",
+      "hints": [
+        "新的世界。目标是正弦、余弦和指数函数的导数。只要知道 0 处的一个导数，和角公式就告诉你每一点的导数。为此需要移动点的函数 x - c。先用定义证明它的导数是 1。误差是 0，所以范围取 1 就够了。",
+        "用 der_def 展开，intro 两次，use 1，constructor，exact zero_lt_one，intro 两次。用 hv 展开 v x 和 v a。在 sub_def 里写上数，把两个减法改成加法，add_sub_add_right 就消掉 c。用 one_mul、sub_self、abs_zero 把左边变成 0。用 le_of_lt、abs_nonneg、mul_nonneg 证明右边不小于 0。",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hv], rw [hv], rw [sub_def x c], rw [sub_def a c], rw [add_sub_add_right], rw [one_mul], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "trig.2": {
+      "name": "练习：向旁边平移的函数",
+      "teaches": "如果 g 的导函数是 u，f x = g (x - c) 的导数是 u (a - c)",
+      "hints": [
+        "f 是把 g 的图像向旁边平移 c 的函数。斜率也跟着平移。使用刚得到的卡和链式法则。",
+        "把 hv 和 a 交给 der_sub_const。把点 v a 交给 hg。把两者和 hf 交给 der_comp，用 mul_one 去掉 1，再用 hv 展开 v a。",
+        "have h := der_sub_const hv a, have h2 := hg (v a), have h3 := der_comp h h2 hf, rw [mul_one] at h3, rw [hv] at h3, exact h3"
+      ]
+    },
+    "trig.3": {
+      "name": "从 0 搬到 a",
+      "teaches": "如果 f x = u (x - a)，且 u 在 0 处的导数是 m，那么 f 在 a 处的导数是 m",
+      "hints": [
+        "已知 u 在 0 处的导数，f 是把 u 平移 a 的函数。那么 f 在 a 处的导数相同。要交给链式法则，必须把 hu 里的 0 写成 v a。v a 是 a - a，也就是 0。",
+        "把 hv 和 a 交给 der_sub_const。把 hv 和 a 交给 have，得到 v a = a - a，再用 sub_self 变成 v a = 0。反向用它把 hu 里的 0 换成 v a。用 der_comp 合起来，用 mul_one 整理。",
+        "have h := der_sub_const hv a, have h2 := hv a, rw [sub_self] at h2, rw [← h2] at hu, have h3 := der_comp h hu hf, rw [mul_one] at h3, exact h3"
+      ]
+    },
+    "trig.4": {
+      "name": "指数函数的导数",
+      "teaches": "如果 e x = e a * e (x - a)，且 0 处的导数是 1，那么 e 在 a 处的导数是 e a",
+      "hints": [
+        "e 是像指数函数的函数。指数函数把和变成乘积。所以 e x 等于 e a 乘 e (x - a)。这里起了名字 w x = e (x - a) 来写。只凭 0 处的斜率是 1 这一条，就得到每一点的斜率。",
+        "把 hd、hv、hw 交给 der_shift，得到 Der w a 1。把它和 he 交给 der_smul，用 mul_one 整理。",
+        "have h := der_shift hd hv hw, have h2 := der_smul h he, rw [mul_one] at h2, exact h2"
+      ]
+    },
+    "trig.5": {
+      "name": "练习：速率为 k 的指数函数",
+      "teaches": "如果 0 处的导数是 k，a 处的导数是 k * e a",
+      "hints": [
+        "0 处的斜率不是 1 而是 k 的函数。像 2ˣ 这样的函数就是。在每一点，斜率都是那一点的值的 k 倍。",
+        "到 der_shift、der_smul 为止和上一关相同。用 mul_comm 换顺序，就和目标相同。",
+        "have h := der_shift hd hv hw, have h2 := der_smul h he, rw [mul_comm] at h2, exact h2"
+      ]
+    },
+    "trig.6": {
+      "name": "正弦的导数",
+      "teaches": "从和角公式和 0 处的两个导数，证明 s 在 a 处的导数是 c a",
+      "hints": [
+        "正弦的和角公式说 s x = s a * c (x - a) + c a * s (x - a)。这里给每一块起了名字。p 是 s a * c，q 是 c a * s，u 是两者的和，s x = u (x - a)。在 0 处 s 的斜率是 1，c 的斜率是 0。求出 u 在 0 处的导数，再搬到 a。",
+        "把 hc 和 hp、hs 和 hq 交给 der_smul，得到 p 和 q 的导数。用 der_add 得到 u 的导数，和 hv、hf 一起交给 der_shift。用 mul_zero、zero_add、mul_one 整理，就是 c a。",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_add h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [zero_add] at h4, rw [mul_one] at h4, exact h4"
+      ]
+    },
+    "trig.7": {
+      "name": "练习：余弦的导数",
+      "teaches": "走同一条路，证明 c 在 a 处的导数是 -s a",
+      "hints": [
+        "余弦的和角公式是 c x = c a * c (x - a) - s a * s (x - a)。这次两块相减。",
+        "到两次 der_smul、der_sub、der_shift 为止和上一关相同。用 mul_zero、mul_one 整理后剩下 0 - s a。用 sub_def 和 zero_add 变成 -s a。",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_sub h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [mul_one] at h4, rw [sub_def] at h4, rw [zero_add] at h4, exact h4"
+      ]
+    },
+    "trig.8": {
+      "name": "首领：基本极限一个就够",
+      "teaches": "从半角公式和 s 在 0 处的导数，证明 c 在 0 处的导数是 0",
+      "hints": [
+        "前两关收到了 0 处的两个斜率。其实一个就够。半角公式说 c x = 1 - 2 s(x 的一半)²。这里给每一块起了名字。i 是 x 本身，v 是它的一半，p 是 s (v x)，q 是 p 的平方，r 是它的 2 倍，u 是 1，c x = u x - r x。p 在 0 处的值是 s 0，也就是 0，所以平方的斜率是 0。",
+        "用 der_id 和 der_smul 得到 Der v 0 (half * 1)。把 0 交给 hv，用 hi、mul_zero 变成 v 0 = 0，再反向用它把 hs 里的 0 换成 v 0。用 der_comp 得到 p 的导数，用 der_fsq 得到 q 的导数。把其中的 p 0 用 hp、刚得到的假设、hz 换成 0，再用 zero_mul、mul_zero 变成 0。用 der_smul、der_const、der_sub 合起来，用 mul_zero、sub_self 整理。",
+        "have h := der_id hi 0, have h2 := der_smul h hv, have h3 := hv 0, rw [hi] at h3, rw [mul_zero] at h3, rw [← h3] at hs, have h4 := der_comp h2 hs hp, have h5 := der_fsq h4 hq, rw [hp] at h5, rw [h3] at h5, rw [hz] at h5, rw [zero_mul] at h5, rw [mul_zero] at h5, have h6 := der_smul h5 hr, have h7 := der_const hu 0, have h8 := der_sub h7 h6 hc, rw [mul_zero] at h8, rw [sub_self] at h8, exact h8"
+      ]
+    },
+    "trig.c1": {
+      "name": "挑战：只有加号的一对",
+      "teaches": "对满足 c x = c a * c (x - a) + s a * s (x - a) 的一对，c 的导数是 s a",
+      "hints": [
+        "像余弦和正弦，但和角公式里的符号是加号的一对。双曲函数就是这样。对这一对，c 求导得到不带符号的 s。",
+        "和正弦的导数是同一条路：两次 der_smul、der_add、der_shift，然后 mul_zero、zero_add、mul_one。",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_add h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [zero_add] at h4, rw [mul_one] at h4, exact h4"
+      ]
+    },
+    "trig.c2": {
+      "name": "挑战：倍角的导数",
+      "teaches": "如果 s 的导函数是 c，w x = s (x + x) 的导数是 (1 + 1) * c (a + a)",
+      "hints": [
+        "两倍角的正弦。里层 x + x 的导数是 1 + 1，所以按链式法则把外层的导数乘上它。",
+        "把 hv 和 a 交给 der_id，把它用两次并和 hd 一起交给 der_add，得到 Der d a (1 + 1)。把点 d a 交给 hs，用 der_comp 合起来。用 hd、hv 把 d a 展开成 a + a，再用 mul_comm 换顺序。",
+        "have h := der_id hv a, have h2 := der_add h h hd, have h3 := hs (d a), have h4 := der_comp h2 h3 hw, rw [hd] at h4, rw [hv] at h4, rw [mul_comm] at h4, exact h4"
+      ]
     }
   },
   "cards": {
@@ -9936,6 +10131,12 @@
     },
     "Rng.der_congr": {
       "about": "值处处相同的函数，导数也相同。把导数和 g x = f x 交给 have，就得到 Der g a m。"
+    },
+    "Rng.der_sub_const": {
+      "about": "x 减去常数的函数 x - c，导数处处是 1。把 v x = x - c 和点 a 交给 have。"
+    },
+    "Rng.der_shift": {
+      "about": "把 0 处的导数搬到 a。如果 u 在 0 处的导数是 m，且 f x = u (x - a)，那么 f 在 a 处的导数是 m。把导数、v x = x - a、f x = u (v x) 交给 have。"
     }
   }
 }
