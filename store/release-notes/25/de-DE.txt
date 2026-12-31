@@ -1,4 +1,7 @@
-- Dunkles Design: Wähle Systemstandard, Hell oder Dunkel unter "Design" in den Optionen.
+- Fünf neue Bäume: Primzahlen, Lineare Algebra, Analysis, Wahrscheinlichkeit, Reelle Zahlen
+- 24 neue Welten und 423 neue Level (insgesamt 941)
+- Neue Welten „Körper“ (Algebra) und „Funktionen“ (Logik)
+- Querformat und Tablets: Tafel und Karten nebeneinander.
+- Dunkles Design: Wähle es unter "Design" in den Optionen.
 - Die Musik läuft weiter, wenn du den Bildschirm drehst.
-- Die Hand eines Levels zeigt keine Karten anderer Bäume mehr, die dort nicht nutzbar sind (Vektoren, Ereignisse).
-- Die Welt Funktionen und der Baum Analysis verwenden in ihren Erklärungen jetzt den Namen "Umkehrfunktion".
+- Die Hand eines Levels zeigt keine unbrauchbaren Karten anderer Bäume mehr.

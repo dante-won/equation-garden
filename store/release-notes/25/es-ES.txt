@@ -1,4 +1,7 @@
-- Tema oscuro: elige Predeterminado del sistema, Claro u Oscuro en "Tema" en Ajustes.
+- Cinco árboles nuevos: primos, álgebra lineal, cálculo, probabilidad, números reales
+- 24 mundos nuevos y 423 niveles nuevos (941 en total)
+- Mundos nuevos «Cuerpos» (Álgebra) y «Funciones» (Lógica)
+- Horizontal y tabletas: la pizarra y las cartas, lado a lado.
+- Tema oscuro: elígelo en "Tema" en Ajustes.
 - La música sigue sonando al girar la pantalla.
-- La mano de un nivel ya no muestra cartas de otros árboles que no se pueden usar allí (vectores, sucesos).
-- El mundo Funciones y el árbol de Cálculo usan ahora el nombre "función inversa" en sus explicaciones.
+- La mano de un nivel ya no muestra cartas de otros árboles que no puede usar.

@@ -1,4 +1,7 @@
-- Tema gelap: pilih Bawaan sistem, Terang, atau Gelap di "Tema" di Setelan.
+- Lima pohon baru: Bilangan Prima, Aljabar Linear, Kalkulus, Peluang, Bilangan Real
+- 24 dunia baru dan 423 tahap baru (total 941)
+- Dunia baru "Lapangan" (Aljabar) dan "Fungsi" (Logika)
+- Lanskap dan tablet: papan tulis dan kartu berdampingan.
+- Tema gelap: pilih di "Tema" pada Setelan.
 - Musik tetap berlanjut saat layar diputar.
-- Kartu di tangan pada sebuah level tidak lagi menampilkan kartu dari pohon lain yang tidak bisa dipakai di sana (vektor, kejadian).
-- Dunia Fungsi dan pohon Kalkulus kini memakai nama "fungsi invers" dalam penjelasannya.
+- Kartu di tangan tidak lagi menampilkan kartu pohon lain yang tidak bisa dipakai di level itu.
