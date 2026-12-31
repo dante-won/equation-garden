@@ -73,6 +73,9 @@ def baseConstants : List Name := [
   ``Rng.E, ``Rng.Var, ``Rng.Cov, ``EmptyCollection.emptyCollection,
   ``Garden.RingData.ev, ``Garden.RingData.einter, ``Garden.RingData.eunion, ``Garden.RingData.ecompl,
   ``Garden.RingData.enone, ``Garden.RingData.esure, ``Garden.RingData.P, ``Garden.RingData.Pc, ``Garden.RingData.E,
+  -- the real number tree: the order, the absolute value and the half
+  ``LT.lt, ``Rng.instLT, ``Rng.le, ``Rng.instLE, ``Rng.abs, ``Rng.half,
+  ``Garden.RingData.lt, ``Garden.RingData.abs,
   -- the sets of the logic tree: what `∈`, `∩`, `∪`, `\`, `⊆` and `ᶜ` are made of
   ``Sets.Set, ``Sets.U, ``Sets.Set.Mem, ``Sets.instMembershipSet, ``Sets.Set.inter, ``Sets.instInterSet,
   ``Sets.Set.union, ``Sets.instUnionSet, ``Sets.Set.diff, ``Sets.instSDiffSet, ``Sets.Set.Subset,
@@ -271,7 +274,7 @@ holes (`_`, `?_`), no cards, no hypotheses. Whether the value has the right type
 is left to Lean. -/
 partial def valueProblem (rules : Rules) (lctx : LocalContext) (stx : Syntax) : MetaM (Option Syntax) := do
   let infixOps := rules.useOps.filter (useOpKind · == "infix")
-  let prefixOps := rules.useOps.filter (useOpKind · == "prefix")
+  let prefixOps := rules.useOps.filter fun op => useOpKind op == "prefix" && op != signOp
   let postfixOps := rules.useOps.filter (useOpKind · == "postfix")
   let rec go (stx : Syntax) : MetaM (Option Syntax) := do
     match stx with
@@ -289,6 +292,9 @@ partial def valueProblem (rules : Rules) (lctx : LocalContext) (stx : Syntax) : 
         | some n => return if rules.useChipsOnly && !rules.useNums.contains (toString n) then some stx else none
         | none => return some stx
       if k == ``Lean.Parser.Term.paren && args.size == 3 then return ← go args[1]!
+      -- `Aᶜ` is written the same for sets and for events, so with both notations open the
+      -- parser hands back every reading. They are the same text: one of them is enough to check.
+      if k == choiceKind && args.size > 0 then return ← go args[0]!
       -- `∅`, the event that never happens, is a number chip of the probability tree.
       if args.size == 1 then
         if let .atom _ a := args[0]! then
@@ -304,6 +310,9 @@ partial def valueProblem (rules : Rules) (lctx : LocalContext) (stx : Syntax) : 
           if postfixOps.contains op.trimAscii.toString
               && (match k with | .str _ s => s == s!"term_{op.trimAscii}" | _ => false) then
             return ← go args[0]!
+      -- `-a`: the minus chip in an empty slot, where the level says its minus is also a sign.
+      if args.size == 2 && k == Name.mkSimple "term-_" && rules.useOps.contains signOp then
+        return ← go args[1]!
       if args.size == 3 then
         if let .atom _ op := args[1]! then
           if infixOps.contains op.trimAscii.toString
@@ -388,7 +397,7 @@ def preCheck (rules : Rules) (input : String) (stx : Syntax) (goal : MVarId) : M
           if let some bad ← valueProblem rules lctx a then return some bad
         return none
       if let some bad := bad then
-        let allowed := ", ".intercalate rules.useOps
+        let allowed := ", ".intercalate (rules.useOps.filter (· != signOp))
         return some { kind := "value_invalid", name := some "have", pos := posOf input bad
                       message := s!"카드에는 화면의 가정과, 화면의 문자와 숫자, {allowed} 로 만든 수만 넣을 수 있습니다" }
     -- `cases` splits one number, or a hypothesis that says "this or that". Lean's `cases`
@@ -447,7 +456,7 @@ def preCheck (rules : Rules) (input : String) (stx : Syntax) (goal : MVarId) : M
                       name := some "use", pos := posOf input stx : Failure }
       match ← valueProblem rules (← getLCtx) stx[1] with
       | some bad =>
-        let allowed := ", ".intercalate rules.useOps
+        let allowed := ", ".intercalate (rules.useOps.filter (· != signOp))
         return some { kind := "value_invalid", name := some "use", pos := posOf input bad
                       message := s!"값에는 화면의 문자와 숫자, {allowed} 만 쓸 수 있습니다" }
       | none => return none

@@ -45,7 +45,7 @@ object Board {
      * 그 곱만 가운뎃점으로 적어(a·b), 어느 자리든 그 식에만 속한 글자가 하나는 있게 한다.
      */
     fun write(expr: Expr, pretty: Boolean, places: List<ExprPath> = emptyList()): Written {
-        val joined = expr.write(pretty)
+        val joined = expr.write(pretty, kinds = true)
         if (!pretty) return joined
         val dots = places.filterTo(HashSet()) { p ->
             val inner = places.filter { it.size > p.size && it.subList(0, p.size) == p }.mapNotNull(joined::range)
@@ -53,7 +53,7 @@ object Board {
             !own && at(expr, p).let { it is Expr.App && it.op == "*" && it.args.size == 2 }
         }
         // 가운뎃점은 그 곱의 글자라서, 넣어도 바깥 자리들이 가진 글자는 달라지지 않는다. 한 번이면 된다.
-        return if (dots.isEmpty()) joined else expr.write(pretty = true, dots = dots)
+        return if (dots.isEmpty()) joined else expr.write(pretty = true, dots = dots, kinds = true)
     }
 
     /** [path] 가 가리키는 하위 식. 그런 자리가 없으면 null. */

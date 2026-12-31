@@ -25,6 +25,29 @@ class NotationTest {
 
     private fun pretty(text: String, explicit: Boolean = false) = shown(expr(text).write(pretty = true, explicit = explicit))
 
+    /** 화면에 그릴 때는 묶는 말 안의 종류 이름을 화면의 말로 적는다. 자리는 적은 글에서 다시 찾는다 */
+    @Test
+    fun bindersShowTheKindInTheScreenLanguage() {
+        val before = org.comseung.mylean.core.model.text.GameText.locale
+        try {
+            org.comseung.mylean.core.model.text.GameText.locale = java.util.Locale.KOREAN
+            val text = "∀ (d : MyNat), d ∣ p → d = 1"
+            assertEquals(text, expr(text).write(pretty = false).text)
+            val w = expr(text).write(pretty = false, kinds = true)
+            assertEquals("∀ (d : 자연수), d ∣ p → d = 1", w.text)
+            assertEquals("d ∣ p → d = 1", w.text.substring(w.range(listOf(0))!!.first, w.range(listOf(0))!!.last + 1))
+            assertEquals("(∀ (v : 벡터), f v = 0) → f w = 0", expr("(∀ (v : V), f v = 0) → f w = 0").write(pretty = false, kinds = true).text)
+            assertEquals("∀ (v : 벡터), f(v) = 0", expr("∀ (v : V), f v = 0").write(pretty = true, kinds = true).text)
+            assertEquals("∀ d, d = d", expr("∀ (d : MyNat), d = d").write(pretty = true, kinds = true).text)
+            assertEquals("∃ x, x = a ∧ ∀ (A : 집합), A = A", Kinds.inText("∃ x, x = a ∧ ∀ (A : Set U), A = A"))
+            assertEquals("(2 : MyNat) ≤ 0", Kinds.inText("(2 : MyNat) ≤ 0"))
+            org.comseung.mylean.core.model.text.GameText.locale = java.util.Locale.ENGLISH
+            assertEquals("∀ (d : natural number), d = d", expr("∀ (d : MyNat), d = d").write(pretty = false, kinds = true).text)
+        } finally {
+            org.comseung.mylean.core.model.text.GameText.locale = before
+        }
+    }
+
     /** 여사건과 여집합의 `ᶜ` 는 예쁜 표기에서도 뒤에 붙는다 */
     @Test
     fun complementStaysBehind() {
@@ -158,6 +181,19 @@ class NotationTest {
         assertEquals("∀ (x : G), xx = 1", pretty("∀ (x : G), x * x = 1"))
         // 자연수를 묶는 말은 종류를 떼고 적는다(√2 판의 목표와 귀납 가정).
         assertEquals("∀ a b, a ≤ n → aa = 2(bb) → a = 0", pretty("∀ (a b : MyNat), a ≤ n → a * a = 2 * (b * b) → a = 0"))
+    }
+
+    /** 실수 나무: 절댓값은 세로줄로 감싸고, 반은 ½ 로 적는다. 보통 표기는 Lean 이 적는 그대로다 */
+    @Test
+    fun absoluteValuesGetBarsAndHalfIsAFraction() {
+        assertEquals("|a|", pretty("abs a"))
+        assertEquals("|a + b| ≤ |a| + |b|", pretty("abs (a + b) ≤ abs a + abs b"))
+        assertEquals("|ab| = |a| · |b|", pretty("abs (a * b) = abs a * abs b"))
+        assertEquals("|-a| = |a|", pretty("abs (-a) = abs a"))
+        assertEquals("||a|| = |a|", pretty("abs (abs a) = abs a"))
+        assertEquals("a · ½ + a · ½ = a", pretty("a * half + a * half = a"))
+        assertEquals("0 < ½", pretty("0 < half"))
+        for (text in listOf("abs (a + b) ≤ abs a + abs b", "0 < half")) assertEquals(text, expr(text).write(pretty = false).text)
     }
 
     /** 이름이 글자 하나인 함수는 넣는 것을 괄호로 감싸 붙여 적는다. 낱말 이름(succ)은 그대로다 */

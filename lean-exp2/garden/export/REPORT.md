@@ -1,6 +1,6 @@
 # export-content report
 
-contentVersion `11b2a9e5a7f8d823`, Lean 4.33.0
+contentVersion `1d4c8e3b733934b7`, Lean 4.33.0
 
 | stage | name | par | moves in the model proof | cards the proof uses |
 | --- | --- | --- | --- | --- |
@@ -589,7 +589,10 @@ contentVersion `11b2a9e5a7f8d823`, Lean 4.33.0
 | factor.6 | 연습: 계승은 그 수 이상 | 6 | 6 | zero_le, fact_succ, le_mul_of_one_le, fact_pos |
 | factor.7 | n 이하의 수는 n!을 나눈다 | 23 | 23 | succ_ne_zero, one_eq_succ_zero, le_zero, le_succ_split, fact_succ, dvd_mul_of_dvd_right, dvd_mul_right |
 | factor.8 | 연습: 2 이상이면 계승은 짝수 | 4 | 4 | dvd_fact, two_eq_succ_one, one_le_succ |
-| factor.9 | 소수이거나, 더 작은 약수가 있거나 | 5 | 5 | prime_or_composite |
+| factor.zero | 0은 2 이상이 아니다 | 4 | 4 | succ_ne_zero, two_eq_succ_one, le_zero |
+| factor.nodiv | 더 작은 약수가 없으면 소수 | 30 | 30 | le_or_lt, le_succ_split, one_eq_succ_zero, not_two_le_zero, eq_zero_of_zero_dvd, le_zero, le_of_dvd, eq_or_succ_le, two_eq_succ_one |
+| factor.pc | 소수이거나, 더 작은 약수가 있거나 | 7 | 7 | divisor_or_none, prime_of_no_divisor |
+| factor.9 | 연습: 소수가 아니면 | 5 | 5 | prime_or_composite |
 | factor.10 | 소수는 스스로가 소인수 | 6 | 6 | mul_one |
 | factor.11 | 연습: 짝수의 소인수 | 4 | 4 | prime_two, dvd_mul_right |
 | factor.12 | 약수의 소인수는 내 소인수 | 7 | 7 | dvd_trans |
@@ -601,8 +604,13 @@ contentVersion `11b2a9e5a7f8d823`, Lean 4.33.0
 | vec.2 | 연습: 괄호와 순서 | 4 | 4 | vadd_assoc, vadd_comm |
 | vec.3 | 자기를 빼면 | 3 | 3 | vsub_def, vadd_neg |
 | vec.4 | 두 배 | 3 | 3 | add_smul, one_smul |
+| vec.negl | 반대 벡터를 앞에 더해도 | 3 | 3 | vadd_comm, vadd_neg |
+| vec.undo | 더했다가 되돌리기 | 4 | 4 | vadd_assoc, vneg_vadd, zero_vadd |
+| vec.cancel | 앞에서 지우기 | 5 | 5 | vneg_vadd_cancel_left |
+| vec.self | 더해도 그대로면 | 3 | 3 | vadd_left_cancel, vadd_zero |
 | vec.5 | 0배는 영벡터 | 4 | 4 | eq_zero_of_vadd_self, add_smul, add_zero |
 | vec.6 | 영벡터를 늘여도 | 4 | 4 | eq_zero_of_vadd_self, smul_add, vadd_zero |
+| vec.opp | 더해서 영벡터면 반대 벡터 | 3 | 3 | vadd_left_cancel, vadd_neg |
 | vec.7 | 반대수를 곱하면 | 5 | 5 | eq_vneg_of_vadd_eq_zero, add_smul, add_neg, zero_smul |
 | vec.8 | -1배는 반대 벡터 | 3 | 3 | neg_smul, one_smul |
 | vec.9 | 반대 벡터를 늘이면 | 5 | 5 | eq_vneg_of_vadd_eq_zero, smul_add, vadd_neg, smul_zero |
@@ -611,6 +619,7 @@ contentVersion `11b2a9e5a7f8d823`, Lean 4.33.0
 | vec.12 | 연습: 곱을 풀어 늘이기 | 3 | 3 | mul_comm, mul_smul |
 | vec.13 | 뺀 것을 늘이면 | 5 | 5 | vsub_def, smul_add, smul_neg |
 | vec.14 | 뺀 수로 늘이면 | 5 | 5 | sub_def, add_smul, neg_smul, vsub_def |
+| vec.same | 빼서 영벡터면 같은 벡터 | 5 | 5 | vadd_left_cancel, vneg_vadd, vadd_comm, vsub_def |
 | vec.15 | 차가 0배면 같은 배 | 3 | 3 | eq_of_vsub_eq_zero, sub_smul |
 | vec.16 | 연습: 같은 배면 차는 0배 | 4 | 4 | sub_smul, vsub_self |
 | vec.17 | 보스: 합의 반대 벡터 | 5 | 5 | neg_one_smul, smul_add |
@@ -683,6 +692,22 @@ contentVersion `11b2a9e5a7f8d823`, Lean 4.33.0
 | wave.c2 | 도전: x eˣ의 적분 | 6 | 6 | D_sub, D_X_mul, D_exp, add_comm, add_sub_cancel |
 | wave.c3 | 도전: 서로가 되는 짝 | 8 | 8 | D_sub, D_sq, mul_comm, sub_self |
 | wave.c4 | 도전: 지수함수의 역수 | 12 | 12 | one_mul, mul_comm, mul_assoc, eq_neg_of_add_eq_zero, D_exp, D_of_inv, mul_neg, mul_one |
+| event.1 | 반드시 일어나는 사건과 겹치면 | 3 | 3 | inter_comm, inter_univ |
+| event.2 | 연습: 일어날 수 없는 사건과 합치면 | 3 | 3 | union_comm, union_empty |
+| event.3 | 사건을 둘로 쪼개기 | 4 | 4 | inter_union, union_compl, inter_univ |
+| event.4 | 자기 자신과 겹치면 | 4 | 4 | union_empty, inter_compl, split |
+| event.5 | 일어날 수 없는 사건과 겹치면 | 4 | 4 | inter_compl, inter_assoc, inter_self |
+| event.6 | 반드시 일어나는 사건의 반대 | 3 | 3 | inter_compl, univ_inter |
+| event.7 | 나머지는 겹치지 않는다 | 6 | 6 | inter_comm, inter_assoc, inter_compl, inter_empty |
+| event.8 | 두 조각은 겹치지 않는다 | 8 | 8 | inter_comm, inter_assoc, inter_compl, inter_empty |
+| event.9 | 자기 자신과 합치면 | 7 | 7 | inter_univ, union_compl, union_empty, inter_compl, union_distrib |
+| event.10 | 반드시 일어나는 사건과 합치면 | 4 | 4 | union_compl, union_assoc, union_self |
+| event.11 | 합친 사건을 쪼개기 | 4 | 4 | union_distrib, union_compl, inter_univ |
+| event.12 | 뒤에서 나눠 주기 | 5 | 5 | inter_comm, inter_union |
+| event.13 | 보스: 여사건은 하나뿐 | 10 | 10 | inter_univ, union_compl, inter_union, inter_comm, inter_compl, union_inter, univ_inter |
+| event.c1 | 도전: 아닌 것의 아닌 것 | 7 | 7 | compl_unique, inter_comm, inter_compl, union_comm, union_compl |
+| event.c2 | 도전: 삼키기 | 6 | 6 | inter_univ, inter_union, union_comm, union_univ |
+| event.c3 | 도전: 드모르간의 법칙 | 24 | 24 | compl_unique, inter_union, inter_assoc, inter_compl, inter_empty, union_empty, inter_comm, union_comm, union_distrib, union_assoc, union_compl, union_univ, inter_univ |
 | chance.1 | 겹치지 않는 두 사건 | 3 | 3 | add_comm, P_add |
 | chance.2 | 연습: 세 사건 | 5 | 5 | P_add |
 | chance.3 | 일어나거나 일어나지 않거나 | 6 | 6 | P_univ, union_compl, P_add, inter_compl |
@@ -738,6 +763,65 @@ contentVersion `11b2a9e5a7f8d823`, Lean 4.33.0
 | expect.c2 | 도전: 평균이 0이면 | 5 | 5 | var_def, mul_zero, sub_zero |
 | expect.c3 | 도전: 0 아니면 1인 확률변수 | 5 | 5 | var_def, mul_sub, mul_one |
 | expect.c4 | 도전: 상수배의 분산 | 12 | 12 | var_def, mul_mul_self, mul_assoc, E_E_mul, mul_sub |
+| less.1 | 작다 | 3 | 3 | lt_trans |
+| less.2 | 서로 작을 수는 없다 | 3 | 3 | lt_irrefl, lt_trans |
+| less.3 | 작으면 다르다 | 4 | 4 | lt_irrefl |
+| less.4 | 작거나 같다 | 3 | 3 | le_def |
+| less.5 | 연습: 같아도 된다 | 3 | 3 | le_def |
+| less.6 | 작거나 같다와 작다를 잇기 | 6 | 6 | le_def, lt_trans |
+| less.7 | 연습: 순서를 바꿔 잇기 | 6 | 6 | le_def, lt_trans |
+| less.8 | 작거나 같다를 잇기 | 7 | 7 | le_def, le_of_lt, lt_of_le_of_lt |
+| less.9 | 셋 중 하나 | 11 | 11 | lt_trichotomy, le_of_lt, le_refl |
+| less.10 | 양쪽에서 작거나 같으면 | 6 | 6 | le_def, lt_irrefl, lt_of_lt_of_le |
+| less.11 | 양변에 더하기 | 4 | 4 | add_comm, add_lt_add_right |
+| less.12 | 부등식끼리 더하기 | 4 | 4 | lt_trans, add_lt_add_right, add_lt_add_left |
+| less.13 | 음수의 반대수는 양수 | 4 | 4 | zero_add, add_neg, add_lt_add_right |
+| less.14 | 연습: 양수의 반대수는 음수 | 4 | 4 | add_neg, zero_add, add_lt_add_right |
+| less.15 | 차가 양수 | 4 | 4 | sub_def, add_neg, add_lt_add_right |
+| less.16 | 연습: 차가 양수이면 | 4 | 4 | sub_add_cancel, zero_add, add_lt_add_right |
+| less.17 | 반대수를 붙이면 뒤집힌다 | 9 | 9 | zero_add, add_neg, add_assoc, add_comm, add_lt_add_right |
+| less.18 | 작거나 같다의 양변에 더하기 | 7 | 7 | le_def, le_of_lt, add_lt_add_right, le_refl |
+| less.19 | 보스: 작거나 같다끼리 더하기 | 6 | 6 | le_trans, add_le_add_right, add_comm |
+| less.c1 | 도전: 작거나 같으면 클 수 없다 | 3 | 3 | lt_irrefl, lt_of_le_of_lt |
+| less.c2 | 도전: 다르면 작거나 크다 | 9 | 9 | lt_trichotomy |
+| less.c3 | 도전: 두 배끼리 견주기 | 10 | 10 | lt_trichotomy, lt_irrefl, lt_asymm, add_lt_add |
+| posit.1 | 양수끼리 곱하면 | 3 | 3 | mul_pos |
+| posit.2 | 양수를 곱해도 그대로 | 5 | 5 | lt_of_sub_pos, mul_sub, mul_pos, sub_pos |
+| posit.3 | 연습: 뒤에 곱하기 | 5 | 5 | mul_comm, mul_lt_mul_left |
+| posit.4 | 0은 1보다 작다 | 11 | 11 | lt_trichotomy, zero_ne_one, mul_one, neg_mul_neg, mul_pos, neg_pos_of_neg |
+| posit.5 | 연습: 2는 양수 | 4 | 4 | add_zero, add_lt_add, zero_lt_one |
+| posit.6 | 연습: 1을 더하면 커진다 | 4 | 4 | add_zero, add_lt_add_left, zero_lt_one |
+| posit.7 | 음수를 곱하면 뒤집힌다 | 8 | 8 | neg_neg, neg_lt_neg, neg_mul, mul_lt_mul_left, neg_pos_of_neg |
+| posit.8 | 제곱은 음수가 아니다 | 14 | 14 | lt_trichotomy, le_of_lt, neg_mul_neg, mul_pos, neg_pos_of_neg, mul_zero, le_refl |
+| posit.9 | 0 이상인 수를 곱하기 | 14 | 14 | le_def, le_of_lt, mul_lt_mul_left, le_refl, zero_mul |
+| posit.10 | 연습: 0 이상끼리 곱하면 | 3 | 3 | mul_zero, mul_le_mul_left |
+| posit.11 | 작거나 같다끼리 곱하기 | 6 | 6 | le_trans, mul_le_mul_left, mul_comm |
+| posit.12 | 양수의 역수 | 3 | 3 | mul_inv, ne_of_gt |
+| posit.13 | 양수의 역수는 양수 | 15 | 15 | lt_trichotomy, zero_ne_one, mul_zero, mul_inv_of_pos, lt_asymm, mul_lt_mul_left, zero_lt_one |
+| posit.14 | 반 | 3 | 3 | half_def, inv_pos, zero_lt_two |
+| posit.15 | 연습: 반 둘은 하나 | 6 | 6 | one_mul, add_mul, half_def, mul_inv_of_pos, zero_lt_two |
+| posit.16 | 반과 반을 더하면 | 4 | 4 | mul_add, two_halves, mul_one |
+| posit.17 | 연습: 양수의 반은 양수 | 3 | 3 | mul_pos, half_pos |
+| posit.18 | 둘보다 작은 양수 | 20 | 20 | le_or_lt, lt_of_lt_of_le, lt_trans |
+| posit.19 | 보스: 양수끼리의 부등식을 곱하기 | 5 | 5 | lt_trans, mul_lt_mul_right, mul_lt_mul_left |
+| posit.c1 | 도전: 사이에 있는 수 | 11 | 11 | add_mul, half_add_half, add_lt_add_left, mul_lt_mul_right, half_pos, add_lt_add_right |
+| posit.c2 | 도전: 역수는 뒤집힌다 | 15 | 15 | mul_one, mul_inv_of_pos, lt_trans, mul_comm, mul_left_comm, mul_lt_mul_left, inv_pos |
+| abs.1 | 절댓값 | 4 | 4 | abs_of_nonneg, le_of_lt, zero_lt_one |
+| abs.2 | 연습: 0의 절댓값 | 2 | 2 | abs_of_nonneg, le_refl |
+| abs.3 | 음수의 절댓값 | 5 | 5 | neg_neg, abs_of_neg, neg_neg_of_pos, zero_lt_one |
+| abs.4 | 절댓값은 음수가 아니다 | 10 | 10 | le_or_lt, abs_of_nonneg, abs_of_neg, le_of_lt, neg_pos_of_neg |
+| abs.5 | 0 이하인 수의 절댓값 | 8 | 8 | le_def, abs_of_neg, neg_zero, abs_of_nonneg, le_refl |
+| abs.6 | 수는 제 절댓값 이하 | 9 | 9 | le_or_lt, abs_of_nonneg, le_refl, le_of_lt, lt_of_lt_of_le, abs_nonneg |
+| abs.7 | 반대수의 절댓값 | 20 | 20 | lt_trichotomy, abs_of_neg, abs_of_nonneg, le_of_lt, neg_pos_of_neg, neg_zero, neg_neg_of_pos, neg_neg |
+| abs.8 | 연습: 반대수도 절댓값 이하 | 2 | 2 | abs_neg, le_abs_self |
+| abs.9 | 절댓값이 작다는 것 | 8 | 8 | le_or_lt, abs_of_nonneg, abs_of_neg |
+| abs.10 | 연습: 작다로도 | 8 | 8 | le_or_lt, abs_of_nonneg, abs_of_neg |
+| abs.11 | 0 이상인 수는 밖으로 | 16 | 16 | le_or_lt, abs_of_nonneg, mul_nonneg, abs_of_neg, mul_neg, abs_of_nonpos, mul_zero, mul_le_mul_left, le_of_lt |
+| abs.12 | 곱의 절댓값 | 14 | 14 | le_or_lt, abs_of_nonneg, abs_mul_of_nonneg, abs_of_neg, neg_mul_neg, abs_neg, le_of_lt, neg_pos_of_neg |
+| abs.13 | 보스: 삼각부등식 | 8 | 8 | abs_le_of, add_le_add, le_abs_self, neg_add_distrib, neg_le_abs |
+| abs.c1 | 도전: 절댓값의 절댓값 | 2 | 2 | abs_of_nonneg, abs_nonneg |
+| abs.c2 | 도전: 거리는 순서를 가리지 않는다 | 3 | 3 | neg_sub, abs_neg |
+| abs.c3 | 도전: 절댓값이 0이면 | 9 | 9 | le_antisymm, le_abs_self, zero_add, neg_add, add_le_add_right, neg_le_abs |
 
 Game `rfl` guards (each must fail):
 

@@ -20,6 +20,9 @@
     },
     "prob": {
       "name": "Peluang"
+    },
+    "real": {
+      "name": "Bilangan real"
     }
   },
   "worlds": {
@@ -126,13 +129,25 @@
       "name": "Eksponen dan Gelombang"
     },
     "chance": {
-      "name": "Kejadian dan Peluang"
+      "name": "Menjumlahkan Peluang"
     },
     "cond": {
       "name": "Peluang Bersyarat"
     },
     "expect": {
       "name": "Nilai Harapan"
+    },
+    "event": {
+      "name": "Kejadian"
+    },
+    "less": {
+      "name": "Perbandingan"
+    },
+    "posit": {
+      "name": "Bilangan positif"
+    },
+    "abs": {
+      "name": "Nilai mutlak"
     }
   },
   "stages": {
@@ -5402,10 +5417,10 @@
       ]
     },
     "factor.9": {
-      "name": "Prima, atau punya pembagi yang lebih kecil",
-      "teaches": "Kartu yang diterima, prime_or_composite: bilangan yang paling sedikit 2 adalah bilangan prima, atau punya pembagi yang paling sedikit 2 dan lebih kecil darinya",
+      "name": "Latihan: Jika bukan prima",
+      "teaches": "Mengambil prime_or_composite lalu memisahkannya: bilangan yang paling sedikit 2 dan bukan prima punya pembagi yang lebih kecil",
       "hints": [
-        "Kamu menerima kartu baru, prime_or_composite. Bilangan n yang paling sedikit 2 adalah bilangan prima, atau punya pembagi d yang paling sedikit 2 dan lebih kecil dari n (d < n ditulis succ d ≤ n). Ini terlihat kalau pembaginya diperiksa satu per satu, tetapi langkah-langkah permainan ini tidak bisa menuliskan \"periksa satu per satu\", jadi kamu menerimanya tanpa membuktikannya.",
+        "Coba pakai prime_or_composite yang kamu buat di level sebelumnya. Bilangan n yang paling sedikit 2 adalah bilangan prima, atau punya pembagi d yang paling sedikit 2 dan lebih kecil dari n. Di sini ada hipotesis hn bahwa n bukan prima, jadi satu cabang hilang.",
         "Keluarkan dengan have h2 := prime_or_composite h dan pisahkan dengan cases. Di cabang bilangan prima, masukkan ke hn untuk mendapat False dan tutup dengan contradiction. Cabang lainnya adalah tujuan itu sendiri.",
         "have h2 := prime_or_composite h, cases h2, apply hn at h2, contradiction, exact h2"
       ]
@@ -5513,7 +5528,7 @@
       "name": "0 kali adalah vektor nol",
       "teaches": "0 kali suatu vektor adalah vektor nol. Tukar \"apakah ini vektor nol?\" dengan \"apakah ia tetap sama saat dijumlahkan dengan dirinya sendiri?\"",
       "hints": [
-        "Mengalikan dengan bilangan 0 menghasilkan vektor nol. 0 di kiri tanda sama dengan adalah bilangan dan 0 di kanan adalah vektor nol. Ini teorema, bukan aturan. Kartu yang kamu terima, eq_zero_of_vadd_self, berkata \"jika v + v = v maka v = 0\". Ini gagasan yang kamu pakai di dunia gelanggang untuk menunjukkan a * 0 = 0, dan buktinya sama, jadi kamu menerimanya begitu saja.",
+        "Mengalikan dengan bilangan 0 menghasilkan vektor nol. 0 di kiri tanda sama dengan adalah bilangan dan 0 di kanan adalah vektor nol. Ini teorema, bukan aturan. Pakai eq_zero_of_vadd_self yang kamu buat di level sebelumnya pada tujuan, dan \"apakah 0 * v vektor nol?\" berubah menjadi \"apakah 0 * v tetap sama saat dijumlahkan dengan dirinya sendiri?\". Ini gagasan yang kamu pakai di dunia gelanggang untuk menunjukkan a * 0 = 0.",
         "Taruh eq_zero_of_vadd_self pada apply dan tujuannya menjadi 0 * v + 0 * v = 0 * v. Pakai add_smul terbalik untuk menggabungkannya menjadi (0 + 0) * v, dan kartu gelanggang add_zero menyusutkan 0 + 0 menjadi 0.",
         "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
       ]
@@ -5531,7 +5546,7 @@
       "name": "Mengalikan dengan bilangan lawan",
       "teaches": "Bilangan lawan menghasilkan vektor lawan. Tukar \"apakah ini vektor lawan?\" dengan \"apakah jumlahnya vektor nol?\"",
       "hints": [
-        "-a kali suatu vektor adalah lawan dari a kali vektor itu. Kartu yang kamu terima, eq_vneg_of_vadd_eq_zero, berkata \"jika u + v = 0 maka v = -u\". Untuk menunjukkan sesuatu adalah vektor lawan, tunjukkan bahwa jumlahnya vektor nol.",
+        "-a kali suatu vektor adalah lawan dari a kali vektor itu. eq_vneg_of_vadd_eq_zero yang kamu buat di level sebelumnya berkata \"jika u + v = 0 maka v = -u\". Untuk menunjukkan sesuatu adalah vektor lawan, tunjukkan bahwa jumlahnya vektor nol.",
         "Taruh eq_vneg_of_vadd_eq_zero pada apply dan tujuannya menjadi a * v + -a * v = 0. Pakai add_smul terbalik untuk menggabungkannya menjadi (a + -a) * v, buat 0 * v dengan add_neg, lalu pakai zero_smul yang kamu buat tadi.",
         "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
       ]
@@ -5601,9 +5616,9 @@
     },
     "vec.15": {
       "name": "Jika selisihnya meregangkan sampai nol",
-      "teaches": "Kartu yang diterima, eq_of_vsub_eq_zero: jika selisihnya vektor nol, kedua vektor itu sama",
+      "teaches": "Memakai kartu level sebelumnya, eq_of_vsub_eq_zero, pada hipotesis",
       "hints": [
-        "Kartu yang kamu terima, eq_of_vsub_eq_zero, berkata \"jika u - v = 0 maka u = v\". Buktinya sama dengan di gelanggang, jadi kamu menerimanya begitu saja. Tunjukkan bahwa jika (a - b) kali v adalah vektor nol, maka a kali v dan b kali v sama.",
+        "eq_of_vsub_eq_zero yang kamu buat di level sebelumnya berkata \"jika u - v = 0 maka u = v\". Tunjukkan bahwa jika (a - b) kali v adalah vektor nol, maka a kali v dan b kali v sama.",
         "Pakai sub_smul pada asumsi h dan ia menjadi a * v - b * v = 0. Terapkan eq_of_vsub_eq_zero pada h dan ia menjadi a * v = b * v.",
         "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
       ]
@@ -6249,9 +6264,9 @@
     },
     "chance.1": {
       "name": "Dua kejadian yang tidak beririsan",
-      "teaches": "Kejadian dan peluang P. Kartu aturan P_add: jika dua kejadian tidak beririsan, peluangnya dijumlahkan",
+      "teaches": "Peluang P. Kartu aturan P_add: jika dua kejadian tidak beririsan, peluangnya dijumlahkan",
       "hints": [
-        "Kamu tiba di pohon baru. A dan B adalah kejadian, misalnya \"dadu menunjukkan bilangan genap\". A ∪ B adalah \"A atau B\", A ∩ B adalah \"A dan B\", dan ∅ adalah kejadian yang tidak mungkin terjadi. P A adalah peluang A terjadi, dan itu bilangan di gelanggang. Jadi kartu penjumlahan dan perkalian sama dengan yang dipakai di gelanggang. Aturan pertama adalah P_add: jika dua kejadian tidak bisa terjadi bersamaan (A ∩ B = ∅), peluang \"A atau B\" adalah jumlah kedua peluang.",
+        "Sekarang kejadian diberi peluang. P A adalah peluang A terjadi, dan itu bilangan di gelanggang. Jadi kartu penjumlahan dan perkalian sama dengan yang dipakai di gelanggang. Aturan pertama adalah P_add: jika dua kejadian tidak bisa terjadi bersamaan (A ∩ B = ∅), peluang \"A atau B\" adalah jumlah kedua peluang.",
         "Ruas kanan tujuan adalah P B + P A, urutannya terbalik. Ubah menjadi P A + P B dengan add_comm lalu taruh P_add di apply; tujuan yang tersisa adalah A ∩ B = ∅, tepat hipotesis h.",
         "rw [add_comm], apply P_add, exact h"
       ]
@@ -6267,9 +6282,9 @@
     },
     "chance.3": {
       "name": "Terjadi atau tidak terjadi",
-      "teaches": "Komplemen Aᶜ dan kejadian pasti Ω. Peluang A ditambah peluang bukan A sama dengan 1",
+      "teaches": "Kartu aturan P_univ: peluang Ω adalah 1. Peluang A ditambah peluang bukan A sama dengan 1",
       "hints": [
-        "Aᶜ adalah kejadian \"A tidak terjadi\" (komplemen). Ω adalah kejadian yang pasti terjadi, dan peluangnya 1 (P_univ). A dan Aᶜ tidak terjadi bersamaan (inter_compl), dan salah satunya pasti terjadi (union_compl). Dengan tiga hal ini, tunjukkan bahwa peluang terjadi ditambah peluang tidak terjadi sama dengan 1. Jangan mulai dari tujuan: ambil fakta yang sudah diketahui sebagai hipotesis lalu olah.",
+        "Kartu aturan kedua adalah P_univ: kejadian pasti Ω berpeluang 1. A dan Aᶜ tidak terjadi bersamaan (inter_compl), dan salah satunya pasti terjadi (union_compl). Dengan tiga hal ini, tunjukkan bahwa peluang terjadi ditambah peluang tidak terjadi sama dengan 1. Jangan mulai dari tujuan: ambil fakta yang sudah diketahui sebagai hipotesis lalu olah.",
         "Taruh inter_compl di have dan isi A; kamu mendapat h: A ∩ Aᶜ = ∅. Pakai P_add pada h dan h menjadi P (A ∪ Aᶜ) = P A + P Aᶜ. Dengan union_compl dan P_univ ruas kiri h menjadi 1, yaitu h: 1 = P A + P Aᶜ. Pakai h terbalik untuk menutup tujuan.",
         "have h := inter_compl A, apply P_add at h, rw [union_compl] at h, rw [P_univ] at h, rw [← h], rfl"
       ]
@@ -6296,7 +6311,7 @@
       "name": "Kejadian mustahil",
       "teaches": "Peluang kejadian mustahil adalah 0. Ini tidak ada di aturan, harus diturunkan",
       "hints": [
-        "Peluang ∅ adalah 0 tampak jelas, tetapi tidak ada di kartu aturan. Ini harus diturunkan. ∅ adalah komplemen Ω (compl_univ). Jadi jika Ω diisi ke P_compl_add, keluar 1 + P ∅ = 1. Sekarang kamu ingin menghapus 1 di kedua ruas, tetapi untuk itu ruas kanan juga harus berbentuk \"1 ditambah sesuatu\".",
+        "Peluang ∅ adalah 0 tampak jelas, tetapi tidak ada di kartu aturan. Ini harus diturunkan. ∅ adalah komplemen Ω (compl_univ dari dunia kejadian). Jadi jika Ω diisi ke P_compl_add, keluar 1 + P ∅ = 1. Sekarang kamu ingin menghapus 1 di kedua ruas, tetapi untuk itu ruas kanan juga harus berbentuk \"1 ditambah sesuatu\".",
         "Taruh P_compl_add di have dan isi Ω. Pakai P_univ dan compl_univ pada h sehingga h: 1 + P ∅ = 1. Pakai add_zero terbalik untuk mengubah hanya 1 yang kedua menjadi 1 + 0 (nth_rw 2); jadinya h: 1 + P ∅ = 1 + 0. Pakai add_left_cancel pada h dan 1 di depan hilang: h: P ∅ = 0.",
         "have h := P_compl_add Ω, rw [P_univ] at h, rw [compl_univ] at h, nth_rw 2 [← add_zero 1] at h, apply add_left_cancel at h, exact h"
       ]
@@ -6357,9 +6372,9 @@
     },
     "chance.13": {
       "name": "Komplemen dari komplemen",
-      "teaches": "Peluang komplemen dari komplemen adalah peluang semula. Ditunjukkan hanya dengan peluang, tanpa aturan bahwa kejadiannya sama",
+      "teaches": "Peluang komplemen dari komplemen adalah peluang semula. Ditunjukkan dengan hitungan peluang, tanpa menyentuh kejadiannya",
       "hints": [
-        "\"Tidak benar bahwa A tidak terjadi\" seharusnya kejadian yang sama dengan A, tetapi tidak ada kartu aturan seperti itu. Meski begitu, bisa ditunjukkan bahwa peluangnya sama. Pakai P_compl dua kali dan keluar 1 - (1 - P A). Sisanya hitungan di gelanggang.",
+        "\"Tidak benar bahwa A tidak terjadi\" adalah kejadian yang sama dengan A (level tantangan di dunia kejadian). Kartu itu tidak ada di tanganmu, tetapi bahwa peluangnya sama bisa ditunjukkan hanya dengan hitungan peluang. Pakai P_compl dua kali dan keluar 1 - (1 - P A). Sisanya hitungan di gelanggang.",
         "Pakai P_compl dua kali sehingga 1 - (1 - P A) = P A. Dengan sub_def 1 (1 - P A), buka pengurangan luar menjadi 1 + -(1 - P A), lalu dengan neg_sub balik -(1 - P A) menjadi P A - 1. Dengan add_comm kamu mendapat P A - 1 + 1, dan sub_add_cancel menutupnya.",
         "rw [P_compl], rw [P_compl], rw [sub_def 1 (1 - P A)], rw [neg_sub], rw [add_comm], rw [sub_add_cancel], rfl"
       ]
@@ -6368,7 +6383,7 @@
       "name": "Bos: Gabungan dan irisan",
       "teaches": "Ketika dua kejadian beririsan: peluang gabungan ditambah peluang irisan sama dengan jumlah kedua peluang",
       "hints": [
-        "Jika P A dan P B langsung dijumlahkan, bagian bersama A ∩ B terhitung dua kali. Karena itu P (A ∪ B) + P (A ∩ B) = P A + P B. Ini disebut prinsip inklusi-eksklusi. Pakai dua cara memecah yang sudah kamu buat: di kiri, pecah A ∪ B menjadi A dan sisanya; di kanan, pecah B menjadi bagian bersama A dan sisanya. Aturan baru inter_comm mengatakan A ∩ B dan B ∩ A adalah kejadian yang sama.",
+        "Jika P A dan P B langsung dijumlahkan, bagian bersama A ∩ B terhitung dua kali. Karena itu P (A ∪ B) + P (A ∩ B) = P A + P B. Ini disebut prinsip inklusi-eksklusi. Pakai dua cara memecah yang sudah kamu buat: di kiri, pecah A ∪ B menjadi A dan sisanya; di kanan, pecah B menjadi bagian bersama A dan sisanya. Samakan B ∩ A dan A ∩ B dengan inter_comm.",
         "Dengan P_union_rest ruas kiri menjadi P A + P (B ∩ Aᶜ) + P (A ∩ B). Taruh P_split di have dan isi B dan A untuk mengambil h: P (B ∩ A) + P (B ∩ Aᶜ) = P B; pakai h terbalik untuk memecah P B di kanan. Dengan inter_comm B A ubah B ∩ A menjadi A ∩ B, dan kedua ruas punya tiga suku yang sama. Geser kurung di kiri ke belakang dengan add_assoc dan tukar dua suku terakhir dengan add_comm; jadinya bentuk yang sama.",
         "rw [P_union_rest], have h := P_split B A, rw [← h], rw [inter_comm B A], rw [add_assoc], rw [add_comm (P (B ∩ Aᶜ)) (P (A ∩ B))], rfl"
       ]
@@ -6422,7 +6437,7 @@
       "name": "Syarat yang sama saja dengan tanpa syarat",
       "teaches": "Dengan kejadian pasti sebagai syarat, hasilnya peluang biasa",
       "hints": [
-        "Ω pasti terjadi, jadi syarat \"ketika Ω terjadi\" tidak memberi tahu apa-apa. Karena itu Pc A Ω hanyalah P A. Aturan baru inter_univ mengatakan A ∩ Ω = A.",
+        "Ω pasti terjadi, jadi syarat \"ketika Ω terjadi\" tidak memberi tahu apa-apa. Karena itu Pc A Ω hanyalah P A. inter_univ dari dunia kejadian menyusutkan A ∩ Ω menjadi A.",
         "Taruh mul_rule di have dan isi A dan Ω; kamu mendapat h: Pc A Ω * P Ω = P (A ∩ Ω). Dengan P_univ dan mul_one ruas kiri menjadi Pc A Ω, dan dengan inter_univ ruas kanan menjadi P A.",
         "have h := mul_rule A Ω, rw [P_univ] at h, rw [mul_one] at h, rw [inter_univ] at h, exact h"
       ]
@@ -6431,7 +6446,7 @@
       "name": "Latihan: Dirinya sendiri sebagai syarat",
       "teaches": "Peluang A ketika A terjadi",
       "hints": [
-        "Jika diketahui A sudah terjadi, A jelas terjadi. Tanpa pembagian, \"Pc A A = 1\" tidak bisa ditulis, jadi ditulis dalam bentuk dikali P A. Aturan baru inter_self adalah A ∩ A = A.",
+        "Jika diketahui A sudah terjadi, A jelas terjadi. Tanpa pembagian, \"Pc A A = 1\" tidak bisa ditulis, jadi ditulis dalam bentuk dikali P A. inter_self yang kamu buat di dunia kejadian menyusutkan A ∩ A menjadi A.",
         "Dengan mul_rule kamu mendapat P (A ∩ A); sederhanakan dengan inter_self.",
         "rw [mul_rule], rw [inter_self], rfl"
       ]
@@ -6740,6 +6755,762 @@
         "Jika nilainya digandakan, sebarannya (variansi) menjadi empat kali. Secara umum, dikali c membuat variansi dikali c * c. Membuka kedua ruas dengan definisi kelihatannya panjang, tetapi kartu mul_mul_self dari dunia gelanggang (a * b * (a * b) = a * a * (b * b)) merapikan urutan perkalian sekaligus. Untuk mengeluarkan konstanta c dari E, c harus ditulis ulang sebagai E c.",
         "Pakai var_def dua kali untuk membuka kedua ruas. Dengan mul_mul_self ubah c * X * (c * X) menjadi c * c * (X * X), lalu geser dengan mul_assoc menjadi c * (c * (X * X)). Pakai hc terbalik untuk mengubah semua c menjadi E c; sekarang E_E_mul bisa dipakai tiga kali dan ruas kiri menjadi E c * (E c * E (X * X)) - E c * E X * (E c * E X). Buka ruas kanan dengan mul_sub; di kiri, cocokkan bagian depan dengan mul_assoc terbalik dan bagian belakang dengan mul_mul_self.",
         "rw [var_def], rw [var_def], rw [mul_mul_self], rw [mul_assoc], rw [← hc], rw [E_E_mul], rw [E_E_mul], rw [E_E_mul], rw [mul_sub], rw [← mul_assoc], rw [mul_mul_self], rfl"
+      ]
+    },
+    "event.1": {
+      "name": "Beririsan dengan kejadian pasti",
+      "teaches": "Jenis baru, kejadian (A, B, C), dan ∩ (dan). Beririsan dengan kejadian pasti Ω tidak mengubah apa pun",
+      "hints": [
+        "Kamu tiba di pohon baru. Tokoh utamanya adalah kejadian. Kejadian ditulis A, B, C, misalnya \"dadu menunjukkan bilangan genap\". A ∩ B adalah \"A dan B\", yaitu kejadian bahwa keduanya terjadi. Ω adalah kejadian yang pasti terjadi. Kamu menerima dua kartu aturan. inter_comm adalah A ∩ B = B ∩ A, dan inter_univ adalah A ∩ Ω = A. Peluang muncul di dunia berikutnya. Biasakan dulu berhitung dengan kejadian.",
+        "Balik Ω ∩ A menjadi A ∩ Ω dengan inter_comm lalu hapus Ω dengan inter_univ.",
+        "rw [inter_comm], rw [inter_univ], rfl"
+      ]
+    },
+    "event.2": {
+      "name": "Latihan: Menggabung dengan kejadian mustahil",
+      "teaches": "∪ (atau) dan kejadian mustahil ∅. Menggabung dengan ∅ tidak mengubah apa pun",
+      "hints": [
+        "A ∪ B adalah \"A atau B\", yaitu kejadian bahwa paling sedikit satu dari keduanya terjadi. ∅ adalah kejadian yang tidak mungkin terjadi. Aturannya berpasangan dengan aturan di level sebelumnya. union_comm adalah A ∪ B = B ∪ A, dan union_empty adalah A ∪ ∅ = A.",
+        "Balik ∅ ∪ A menjadi A ∪ ∅ dengan union_comm lalu hapus ∅ dengan union_empty.",
+        "rw [union_comm], rw [union_empty], rfl"
+      ]
+    },
+    "event.3": {
+      "name": "Memecah kejadian menjadi dua",
+      "teaches": "Komplemen Aᶜ dan aturan membagikan. A adalah gabungan \"A dan B\" dengan \"A dan bukan B\"",
+      "hints": [
+        "Bᶜ adalah kejadian \"B tidak terjadi\" (komplemen). Salah satu dari B dan Bᶜ pasti terjadi (union_compl: B ∪ Bᶜ = Ω). Selain itu ∩ bisa dibagikan ke ∪ (inter_union: A ∩ (B ∪ C) = A ∩ B ∪ A ∩ C). Bentuknya sama dengan perkalian yang dibagikan ke penjumlahan di gelanggang. Pecah kejadian A menjadi dua potong menurut terjadi tidaknya B, lalu tunjukkan bahwa keduanya digabung kembali menjadi A.",
+        "Pakai inter_union terbalik dan ruas kiri terkumpul menjadi A ∩ (B ∪ Bᶜ). union_compl mengubah isi kurung menjadi Ω dan inter_univ menghapus Ω.",
+        "rw [← inter_union], rw [union_compl], rw [inter_univ], rfl"
+      ]
+    },
+    "event.4": {
+      "name": "Beririsan dengan dirinya sendiri",
+      "teaches": "A ∩ A = A bukan aturan, melainkan teorema. Isi kejadian yang sama dua kali ke kartu yang sudah kamu buat",
+      "hints": [
+        "\"A dan A\" tentu saja A, tetapi tidak ada di kartu aturan. Ini harus diturunkan. Aturan baru inter_compl adalah A ∩ Aᶜ = ∅: A dan Aᶜ tidak bisa terjadi bersamaan. Petunjuknya adalah kartu dari level sebelumnya. split memecah A dengan B apa pun. Bagaimana kalau di tempat B kamu mengisi A sendiri?",
+        "Taruh split di have dan isi A, A untuk mengambil h: A ∩ A ∪ A ∩ Aᶜ = A. inter_compl mengubah potongan kedua menjadi ∅ dan union_empty menghapus ∅, sehingga h persis tujuannya.",
+        "have h := split A A, rw [inter_compl] at h, rw [union_empty] at h, exact h"
+      ]
+    },
+    "event.5": {
+      "name": "Beririsan dengan kejadian mustahil",
+      "teaches": "Beririsan dengan ∅ menghasilkan ∅. Aturan inter_assoc yang memindahkan kurung",
+      "hints": [
+        "Yang terjadi bersamaan dengan kejadian mustahil tidak mungkin terjadi. Ini juga teorema. Aturan baru inter_assoc adalah A ∩ B ∩ C = A ∩ (B ∩ C), artinya kurung boleh dipindahkan. Mulailah dengan menulis ∅ sebagai A ∩ Aᶜ.",
+        "Pakai inter_compl terbalik (isi A) dan kedua ∅ menjadi A ∩ Aᶜ, sehingga diperoleh A ∩ (A ∩ Aᶜ) = A ∩ Aᶜ. Pakai inter_assoc terbalik untuk memindahkan kurung ke depan, menjadi A ∩ A ∩ Aᶜ, lalu inter_self dari level sebelumnya menyusutkan A ∩ A menjadi A.",
+        "rw [← inter_compl A], rw [← inter_assoc], rw [inter_self], rfl"
+      ]
+    },
+    "event.6": {
+      "name": "Lawan dari kejadian pasti",
+      "teaches": "Komplemen Ω adalah ∅",
+      "hints": [
+        "Kejadian yang pasti terjadi tidak pernah gagal terjadi. Tulis ∅ sebagai Ω ∩ Ωᶜ dan kamu bisa memakai kartu yang dibuat di level 1.",
+        "Pakai inter_compl terbalik (isi Ω) untuk mengubah ∅ menjadi Ω ∩ Ωᶜ. univ_inter dari level 1 menyusutkan Ω ∩ Ωᶜ menjadi Ωᶜ.",
+        "rw [← inter_compl Ω], rw [univ_inter], rfl"
+      ]
+    },
+    "event.7": {
+      "name": "Sisanya tidak beririsan",
+      "teaches": "A dan \"bagian B di luar A\" tidak bisa terjadi bersamaan. Pindahkan urutan dan kurung agar A bertemu Aᶜ",
+      "hints": [
+        "B ∩ Aᶜ adalah \"B terjadi tetapi A tidak\". Ini tidak bisa terjadi bersamaan dengan A. Di dalam ekspresi, A dan Aᶜ terpisah. Tukar urutan dan pindahkan kurung agar keduanya berdampingan.",
+        "Balik bagian dalam menjadi Aᶜ ∩ B dengan inter_comm B Aᶜ, lalu pakai inter_assoc terbalik untuk mendapat A ∩ Aᶜ ∩ B. inter_compl mengubah A ∩ Aᶜ menjadi ∅ sehingga tersisa ∅ ∩ B. Balik dengan inter_comm dan tutup dengan inter_empty yang sudah kamu buat.",
+        "rw [inter_comm B Aᶜ], rw [← inter_assoc], rw [inter_compl], rw [inter_comm], rw [inter_empty], rfl"
+      ]
+    },
+    "event.8": {
+      "name": "Kedua potongan tidak beririsan",
+      "teaches": "\"A dan B\" dan \"A dan bukan B\" tidak bisa terjadi bersamaan",
+      "hints": [
+        "Di level 3 kamu memecah A menjadi dua potong. Kedua potong itu tidak beririsan: di satu potong B terjadi, di potong lain tidak. Dampingkan B dan Bᶜ dengan cara yang sama seperti di level sebelumnya. Ini agak panjang.",
+        "Balik potongan kedua menjadi Bᶜ ∩ A dengan inter_comm A Bᶜ, lalu pakai inter_assoc terbalik untuk membentangkannya menjadi A ∩ B ∩ Bᶜ ∩ A. Kumpulkan bagian tengah dengan inter_assoc A B Bᶜ menjadi A ∩ (B ∩ Bᶜ) ∩ A, lalu inter_compl dan inter_empty menjadikannya ∅ ∩ A. Balik dengan inter_comm dan tutup dengan inter_empty.",
+        "rw [inter_comm A Bᶜ], rw [← inter_assoc], rw [inter_assoc A B Bᶜ], rw [inter_compl], rw [inter_empty], rw [inter_comm], rw [inter_empty], rfl"
+      ]
+    },
+    "event.9": {
+      "name": "Menggabung dengan dirinya sendiri",
+      "teaches": "Aturan membagikan di sisi ∪, union_distrib. Lakukan pada ∪ apa yang kamu lakukan pada ∩",
+      "hints": [
+        "Aturan kejadian tetap benar jika ∩ ditukar dengan ∪ dan ∅ ditukar dengan Ω. Aturan baru union_distrib adalah pasangan inter_union: A ∪ B ∩ C = (A ∪ B) ∩ (A ∪ C). Ini aturan yang tidak ada di gelanggang. Di level 4 kamu menunjukkan A ∩ A = A, jadi kali ini A ∪ A = A. Ambil aturan baru dengan A, A, Aᶜ sebagai hipotesis lalu rapikan kedua ruasnya.",
+        "Taruh union_distrib di have dan isi A, A, Aᶜ untuk mengambil h: A ∪ A ∩ Aᶜ = (A ∪ A) ∩ (A ∪ Aᶜ). Ruas kiri menjadi A dengan inter_compl dan union_empty, dan ruas kanan menjadi A ∪ A dengan union_compl dan inter_univ. Pakai h: A = A ∪ A terbalik untuk menutup tujuan.",
+        "have h := union_distrib A A Aᶜ, rw [inter_compl] at h, rw [union_empty] at h, rw [union_compl] at h, rw [inter_univ] at h, rw [← h], rfl"
+      ]
+    },
+    "event.10": {
+      "name": "Menggabung dengan kejadian pasti",
+      "teaches": "Menggabung dengan Ω menghasilkan Ω. Aturan union_assoc yang memindahkan kurung",
+      "hints": [
+        "Digabung dengan kejadian yang pasti terjadi, hasilnya pasti terjadi. Ini pasangan level 5. Aturan baru union_assoc adalah A ∪ B ∪ C = A ∪ (B ∪ C). Mulailah dengan menulis Ω sebagai A ∪ Aᶜ.",
+        "Pakai union_compl terbalik (isi A) dan kedua Ω menjadi A ∪ Aᶜ, sehingga diperoleh A ∪ (A ∪ Aᶜ) = A ∪ Aᶜ. Pakai union_assoc terbalik untuk memindahkan kurung ke depan lalu susutkan A ∪ A menjadi A dengan union_self.",
+        "rw [← union_compl A], rw [← union_assoc], rw [union_self], rfl"
+      ]
+    },
+    "event.11": {
+      "name": "Memecah gabungan",
+      "teaches": "A ∪ B adalah A bersama \"bagian B di luar A\"",
+      "hints": [
+        "Walaupun A dan B mungkin beririsan, A ∪ B bisa dipecah lagi menjadi dua potong yang tidak beririsan: seluruh A, dan bagian B di luar A (B ∩ Aᶜ). Bahwa kedua potong itu tidak beririsan sudah ditunjukkan di level 7. Kali ini tunjukkan bahwa keduanya digabung menjadi A ∪ B. Aturan union_distrib dari level 9 adalah kuncinya.",
+        "Bentangkan ruas kiri menjadi (A ∪ B) ∩ (A ∪ Aᶜ) dengan union_distrib. union_compl mengubah kurung kedua menjadi Ω dan inter_univ menghapus Ω.",
+        "rw [union_distrib], rw [union_compl], rw [inter_univ], rfl"
+      ]
+    },
+    "event.12": {
+      "name": "Membagikan dari belakang",
+      "teaches": "Membuat aturan membagikan bisa dipakai juga saat ∩ ada di belakang",
+      "hints": [
+        "inter_union membagikan saat ∩ ada di depan. Buat kartu untuk saat ∩ ada di belakang. Tempatnya sama dengan add_mul di gelanggang. Kartu ini dipakai di bos.",
+        "Balik ruas kiri menjadi C ∩ (A ∪ B) dengan inter_comm (A ∪ B) C lalu bagikan dengan inter_union. Balik C ∩ A dan C ∩ B satu per satu dengan inter_comm dan hasilnya sama dengan ruas kanan.",
+        "rw [inter_comm (A ∪ B) C], rw [inter_union], rw [inter_comm C A], rw [inter_comm C B], rfl"
+      ]
+    },
+    "event.13": {
+      "name": "Bos: Komplemen hanya satu",
+      "teaches": "Satu-satunya kejadian yang tidak beririsan dengan A dan yang bersama A menjadi semuanya adalah Aᶜ",
+      "hints": [
+        "Aᶜ ditentukan oleh dua hal. Ia tidak bisa terjadi bersamaan dengan A (A ∩ Aᶜ = ∅), dan salah satunya pasti terjadi (A ∪ Aᶜ = Ω). Sebaliknya, kejadian B yang memenuhi kedua hal itu pastilah Aᶜ. Mulailah dengan mengiriskan B dengan Ω. Tulis Ω sebagai A ∪ Aᶜ untuk memecah B menjadi dua potong, hapus satu potong dengan hipotesis, lalu kumpulkan lagi dalam bentuk lain.",
+        "Pakai inter_univ terbalik (isi B) untuk menjadikan B sebagai B ∩ Ω, dan union_compl terbalik (isi A) untuk mengubah Ω menjadi A ∪ Aᶜ. Bagikan dengan inter_union sehingga menjadi B ∩ A ∪ B ∩ Aᶜ. Balik dengan inter_comm B A lalu ubah A ∩ B menjadi ∅ dengan h1. Tulis ∅ itu sebagai A ∩ Aᶜ dengan inter_compl terbalik (isi A), sehingga menjadi A ∩ Aᶜ ∪ B ∩ Aᶜ. Pakai union_inter dari level sebelumnya secara terbalik untuk mengumpulkannya menjadi (A ∪ B) ∩ Aᶜ, lalu tutup dengan h2 dan univ_inter.",
+        "rw [← inter_univ B], rw [← union_compl A], rw [inter_union], rw [inter_comm B A], rw [h1], rw [← inter_compl A], rw [← union_inter], rw [h2], rw [univ_inter], rfl"
+      ]
+    },
+    "event.c1": {
+      "name": "Tantangan: Komplemen dari komplemen",
+      "teaches": "Komplemen dari komplemen adalah kejadian semula",
+      "hints": [
+        "\"Tidak benar bahwa A tidak terjadi\" adalah A. Kartu compl_unique dari bos bisa dipakai saat tujuan berbentuk (sesuatu) = (suatu kejadian)ᶜ. Setelah itu tersisa dua hal untuk ditunjukkan: Aᶜ dan A tidak beririsan, dan keduanya digabung menjadi Ω.",
+        "Taruh compl_unique di apply dan tujuannya menjadi dua. Yang pertama, Aᶜ ∩ A = ∅: balik dengan inter_comm lalu inter_compl menutupnya. Yang kedua, Aᶜ ∪ A = Ω: balik dengan union_comm lalu union_compl menutupnya.",
+        "apply compl_unique, rw [inter_comm], rw [inter_compl], rfl, rw [union_comm], rw [union_compl], rfl"
+      ]
+    },
+    "event.c2": {
+      "name": "Tantangan: Menelan",
+      "teaches": "Menggabungkan \"A dan B\" ke A tetap menghasilkan A (hukum penyerapan)",
+      "hints": [
+        "\"A dan B\" sudah ada di dalam A, jadi menggabungkannya ke A tidak mengubah apa pun. Untuk menunjukkannya dengan ekspresi, tulis A yang pertama sebagai A ∩ Ω agar kedua suku berbentuk sama.",
+        "Pakai inter_univ terbalik hanya pada A yang pertama (nth_rw 1) sehingga menjadi A ∩ Ω ∪ A ∩ B. Pakai inter_union terbalik untuk mengumpulkannya menjadi A ∩ (Ω ∪ B). Balik menjadi B ∪ Ω dengan union_comm, union_univ mengubahnya menjadi Ω, dan inter_univ menutup.",
+        "nth_rw 1 [← inter_univ A], rw [← inter_union], rw [union_comm], rw [union_univ], rw [inter_univ], rfl"
+      ]
+    },
+    "event.c3": {
+      "name": "Tantangan: Hukum De Morgan",
+      "teaches": "\"Bukan (A dan B)\" sama dengan \"bukan A, atau bukan B\"",
+      "hints": [
+        "Hukum De Morgan, yang kamu temui di pohon logika, ditunjukkan untuk kejadian. Ini level terpanjang di dunia ini. Pakai kartu bos compl_unique dan ada dua hal untuk ditunjukkan. Yang satu, A ∩ B dan Aᶜ ∪ Bᶜ tidak beririsan. Yang lain, keduanya digabung menjadi Ω. Untuk masing-masing, bentangkan dengan aturan membagikan lalu pertemukan A dengan Aᶜ dan B dengan Bᶜ. Kalau terasa panjang, kamu boleh membuat kedua potong itu dulu sebagai teorema di rumah kaca.",
+        "Taruh compl_unique di apply. Bentangkan tujuan pertama menjadi A ∩ B ∩ Aᶜ ∪ A ∩ B ∩ Bᶜ dengan inter_union, lalu hapus potongan kedua dengan inter_assoc A B Bᶜ, inter_compl, inter_empty, union_empty. A ∩ B ∩ Aᶜ yang tersisa dibalik dengan inter_comm A B lalu ditutup dengan inter_assoc, inter_compl, inter_empty. Balik tujuan kedua dengan union_comm (A ∩ B) (Aᶜ ∪ Bᶜ) lalu bentangkan menjadi (Aᶜ ∪ Bᶜ ∪ A) ∩ (Aᶜ ∪ Bᶜ ∪ B) dengan union_distrib. Kurung kedua menjadi Ω dengan union_assoc Aᶜ Bᶜ B, union_comm Bᶜ B, union_compl, union_univ, lalu inter_univ menghapusnya. Kurung pertama menjadi Ω dengan union_comm Aᶜ Bᶜ, union_assoc, union_comm Aᶜ A, union_compl, union_univ.",
+        "apply compl_unique, rw [inter_union], rw [inter_assoc A B Bᶜ], rw [inter_compl], rw [inter_empty], rw [union_empty], rw [inter_comm A B], rw [inter_assoc], rw [inter_compl], rw [inter_empty], rfl, rw [union_comm (A ∩ B) (Aᶜ ∪ Bᶜ)], rw [union_distrib], rw [union_assoc Aᶜ Bᶜ B], rw [union_comm Bᶜ B], rw [union_compl], rw [union_univ], rw [inter_univ], rw [union_comm Aᶜ Bᶜ], rw [union_assoc], rw [union_comm Aᶜ A], rw [union_compl], rw [union_univ], rfl"
+      ]
+    },
+    "factor.zero": {
+      "name": "0 tidak paling sedikit 2",
+      "teaches": "2 ≤ 0 adalah kontradiksi. Kartu kecil yang dipakai beberapa kali di level berikutnya",
+      "hints": [
+        "0 bukan bilangan yang paling sedikit 2. Ini jelas, tetapi sebagai kartu ia membuatmu bisa menutup \"cabang dengan n = 0\" dalam satu langkah nanti.",
+        "le_zero mengubah h menjadi 2 = 0. Tulis 2 sebagai succ 1 dan succ_ne_zero memberi False.",
+        "apply le_zero at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, contradiction"
+      ]
+    },
+    "factor.nodiv": {
+      "name": "Tanpa pembagi lebih kecil berarti prima",
+      "teaches": "Cara lain menunjukkan suatu bilangan prima: paling sedikit 2 dan tidak punya pembagi yang lebih kecil darinya. Periksa pembagi d menurut besarnya",
+      "hints": [
+        "Definisi bilangan prima adalah \"pembaginya hanya 1 dan dirinya sendiri\". Kali ini kamu berangkat dari hipotesis berbentuk lain. hno berkata \"tidak ada d yang membagi n, paling sedikit 2, dan lebih kecil dari n\" (d < n ditulis succ d ≤ n). Pisahkan dengan constructor, ambil pembagi d, lalu mulai dengan memisahkan apakah d paling banyak 1 atau paling sedikit 2.",
+        "Ambil d dan h2 : d ∣ n dengan constructor, exact h, intro, intro. Pisahkan dengan have h3 := le_or_lt d 1. Jika d ≤ 1, tulis 1 sebagai succ 0 lalu pisahkan d ≤ 0 dari d = succ 0 dengan le_succ_split. d ≤ 0 menjadi d = 0 dengan le_zero, maka n = 0, sehingga h adalah 2 ≤ 0 dan not_two_le_zero dari level sebelumnya menutupnya. Jika 2 ≤ d, dapatkan d ≤ n dengan le_of_dvd lalu pisahkan d = n dari succ d ≤ n dengan eq_or_succ_le. Di cabang terakhir masukkan h2, h3, h4 ke hno dan keluar False.",
+        "constructor, exact h, intro, intro, have h3 := le_or_lt d 1, cases h3, rw [one_eq_succ_zero] at h3, apply le_succ_split at h3, cases h3, apply le_zero at h3, rw [h3] at h2, apply eq_zero_of_zero_dvd at h2, rw [h2] at h, apply not_two_le_zero at h, contradiction, rw [← one_eq_succ_zero] at h3, left, exact h3, rw [← two_eq_succ_one] at h3, have h4 := le_of_dvd h2, cases h4, apply eq_or_succ_le at h4, cases h4, right, exact h4, have h5 := hno h2 h3 h4, contradiction, rw [h4] at h, apply not_two_le_zero at h, contradiction"
+      ]
+    },
+    "factor.pc": {
+      "name": "Prima, atau punya pembagi yang lebih kecil",
+      "teaches": "Kartu aturan divisor_or_none: pembagi yang lebih kecil itu ada atau tidak ada. Sisi yang tidak ada menjadi prima berkat level sebelumnya",
+      "hints": [
+        "Kamu menerima kartu aturan divisor_or_none. Untuk bilangan n apa pun, pembagi yang paling sedikit 2 dan lebih kecil dari n itu ada, atau tidak ada sama sekali. \"Ada atau tidak ada\" adalah aturan logika yang tidak perlu dibuktikan (hukum tiada jalan tengah). Dengan kartu ini, pisahkan bilangan yang paling sedikit 2 menjadi prima dan bukan prima.",
+        "Ambil dengan have h2 := divisor_or_none n lalu pisahkan dengan cases. Di cabang yang ada pembaginya, pilih right dan h2 sudah persis tujuannya. Di cabang yang tidak ada, pilih left lalu masukkan h dan h2 ke prime_of_no_divisor dari level sebelumnya.",
+        "have h2 := divisor_or_none n, cases h2, right, exact h2, left, have h3 := prime_of_no_divisor h h2, exact h3"
+      ]
+    },
+    "vec.negl": {
+      "name": "Vektor lawan di depan",
+      "teaches": "Vektor lawan juga menghasilkan vektor nol saat dijumlahkan di depan",
+      "hints": [
+        "Di sini kamu membuat beberapa alat. Ini versi vektor dari alat yang kamu buat di dunia gelanggang \"Plus dan Minus\". Aturan vadd_neg adalah v + -v = 0, dengan vektor lawan dijumlahkan di belakang. Buat juga kartu untuk bentuk dengan vektor lawan di depan.",
+        "Balik -v + v menjadi v + -v dengan vadd_comm lalu vadd_neg mengubahnya menjadi 0.",
+        "rw [vadd_comm], rw [vadd_neg], rfl"
+      ]
+    },
+    "vec.undo": {
+      "name": "Menjumlahkan lalu membatalkan",
+      "teaches": "Menjumlahkan -u di depan sesuatu yang sudah ditambah u mengembalikannya seperti semula",
+      "hints": [
+        "Tambahkan u ke v, lalu tambahkan -u di depannya, dan kamu kembali ke v. Kartu ini dipakai untuk menghapus vektor yang sama dari kedua ruas di level berikutnya.",
+        "Pakai vadd_assoc terbalik untuk memindahkan kurung ke depan, menjadi -u + u + v. vneg_vadd yang baru kamu buat mengubah -u + u menjadi 0, dan zero_vadd dari level 1 menyusutkan 0 + v menjadi v.",
+        "rw [← vadd_assoc], rw [vneg_vadd], rw [zero_vadd], rfl"
+      ]
+    },
+    "vec.cancel": {
+      "name": "Menghapus di depan",
+      "teaches": "Vektor yang sama di depan kedua ruas bisa dihapus. Rapikan hipotesis yang diambil dengan have",
+      "hints": [
+        "Jika vektor u yang sama dijumlahkan di depan kedua ruas, ia bisa dihapus. Caranya sama seperti saat kamu membuat penghapus di dunia gelanggang \"Plus dan Minus\". Ambil kartu yang baru kamu buat sebagai hipotesis dengan have, lalu kamu bisa memakai h pada u + v di dalamnya.",
+        "Taruh vneg_vadd_cancel_left di have dan isi u dan v untuk mengambil h2: -u + (u + v) = v. Ubah u + v di dalam h2 menjadi u + w dengan h, lalu susutkan ruas kiri h2 dengan kartu yang sama, sehingga h2 adalah w = v. Pakai hipotesis itu untuk mengubah w pada tujuan menjadi v.",
+        "have h2 := vneg_vadd_cancel_left u v, rw [h] at h2, rw [vneg_vadd_cancel_left] at h2, rw [h2], rfl"
+      ]
+    },
+    "vec.self": {
+      "name": "Jika menjumlahkan tidak mengubah apa pun",
+      "teaches": "Satu-satunya vektor yang tetap sama saat dijumlahkan dengan dirinya sendiri adalah vektor nol. Kunci level berikutnya",
+      "hints": [
+        "Kamu mencari vektor yang tetap sama saat dijumlahkan dengan dirinya sendiri. Tulis v di kanan hipotesis sebagai v + 0 dan kedua ruas diawali v, jadi kamu bisa memakai penghapus yang baru dibuat.",
+        "Pakai vadd_zero terbalik untuk mengubah hanya v yang ketiga pada hipotesis menjadi v + 0. Saat hipotesis menjadi v + v = v + 0, pakai vadd_left_cancel dan keluar v = 0.",
+        "nth_rw 3 [← vadd_zero v] at h, apply vadd_left_cancel at h, exact h"
+      ]
+    },
+    "vec.opp": {
+      "name": "Jumlahnya nol berarti lawan",
+      "teaches": "Satu-satunya vektor yang menghasilkan vektor nol saat dijumlahkan dengan u adalah -u. Alat untuk tujuan berbentuk (sesuatu) = -u",
+      "hints": [
+        "Buat satu alat lagi. Jika v dijumlahkan dengan u menghasilkan vektor nol, v adalah vektor lawan dari u. Tulis 0 pada hipotesis sebagai u + -u dan kedua ruas diawali u.",
+        "Pakai vadd_neg terbalik (isi u) untuk mengubah 0 pada hipotesis menjadi u + -u, sehingga h: u + v = u + -u. Pakai vadd_left_cancel pada h dan ia menjadi v = -u.",
+        "rw [← vadd_neg u] at h, apply vadd_left_cancel at h, exact h"
+      ]
+    },
+    "vec.same": {
+      "name": "Selisihnya nol berarti sama",
+      "teaches": "Jika selisihnya vektor nol, kedua vektor itu sama",
+      "hints": [
+        "Jika u dikurangi v adalah vektor nol, u dan v adalah vektor yang sama. Membuka pengurangan memberi u + -v = 0. Vektor lain yang menghasilkan vektor nol saat dijumlahkan dengan -v adalah v. Dampingkan keduanya lalu hapus -v.",
+        "Buka hipotesis dengan vsub_def lalu balik dengan vadd_comm, sehingga h: -v + u = 0. Pakai vneg_vadd terbalik (isi v) untuk mengubah 0 menjadi -v + v, sehingga h: -v + u = -v + v, lalu vadd_left_cancel menghapus -v di depan.",
+        "rw [vsub_def] at h, rw [vadd_comm] at h, rw [← vneg_vadd v] at h, apply vadd_left_cancel at h, exact h"
+      ]
+    },
+    "less.1": {
+      "name": "Lebih kecil dari",
+      "teaches": "Simbol baru < (lebih kecil dari) dan kartu aturan lt_trans: jika a < b dan b < c maka a < c. Menyambung dua hipotesis dengan have",
+      "hints": [
+        "Selamat datang di pohon baru. Bilangannya adalah bilangan dari pohon aljabar, dan sekarang bisa dibandingkan. a < b berarti a lebih kecil dari b. Bilangan seperti ini disebut bilangan real. Kartu aturan pertama, lt_trans, menyambung «lebih kecil»: jika a < b dan b < c maka a < c.",
+        "Taruh lt_trans di have dengan h1 dan h2 untuk mendapat a < c. Sambung sekali lagi dengan h3 dan kamu mendapat a < d.",
+        "have h4 := lt_trans h1 h2, have h5 := lt_trans h4 h3, exact h5"
+      ]
+    },
+    "less.2": {
+      "name": "Tidak dua arah",
+      "teaches": "Kartu aturan lt_irrefl: tidak ada bilangan yang lebih kecil dari dirinya sendiri. a < a adalah kontradiksi",
+      "hints": [
+        "Satu kartu aturan lagi datang. lt_irrefl berkata tidak ada bilangan yang memenuhi a < a. Terapkan pada hipotesis berbentuk a < a dan hipotesis itu menjadi False. a tidak bisa lebih kecil dari b sementara b lebih kecil dari a. Lihat apa yang keluar kalau keduanya disambung.",
+        "Taruh lt_trans di have dengan h1 dan h2 untuk mendapat a < a. Taruh lt_irrefl di apply dan pakai pada hipotesis itu untuk mendapat False, lalu serahkan.",
+        "have h3 := lt_trans h1 h2, apply lt_irrefl at h3, exact h3"
+      ]
+    },
+    "less.3": {
+      "name": "Lebih kecil berarti berbeda",
+      "teaches": "Jika a < b maka kedua bilangan berbeda. ≠ pada tujuan diterima dengan intro",
+      "hints": [
+        "Jika a lebih kecil dari b, keduanya tidak mungkin bilangan yang sama. Seperti di dunia lapangan, ≠ pada tujuan adalah panah. Andaikan keduanya sama lalu cari kontradiksi.",
+        "Terima h2: b = a dengan intro dan tulis ulang b pada h dengan h2, sehingga h menjadi a < a. Terapkan lt_irrefl pada h dan keluar False.",
+        "intro, rw [h2] at h, apply lt_irrefl at h, exact h"
+      ]
+    },
+    "less.4": {
+      "name": "Lebih kecil atau sama",
+      "teaches": "Simbol baru ≤ dan kartu definisi le_def: a ≤ b adalah singkatan dari a < b atau a = b",
+      "hints": [
+        "a ≤ b berarti a lebih kecil atau sama dengan b. Ini bukan hal baru, hanya singkatan dari a < b ∨ a = b. Kartu definisi le_def membuka singkatan itu. Setelah terbuka, pilih sisi mana yang mau dibuktikan.",
+        "Buka tujuan dengan le_def menjadi a < b ∨ a = b. Kamu punya a < b, jadi pilih left dan serahkan h.",
+        "rw [le_def], left, exact h"
+      ]
+    },
+    "less.5": {
+      "name": "Latihan: Sama juga boleh",
+      "teaches": "Setiap bilangan lebih kecil atau sama dengan dirinya sendiri. Kali ini pilih sisi «sama»",
+      "hints": [
+        "a ≤ a. Tidak lebih kecil, tetapi sama. Buka singkatannya dan pilih sisi yang tepat.",
+        "Setelah dibuka dengan le_def tujuan menjadi a < a ∨ a = a. Pilih right dan tersisa a = a.",
+        "rw [le_def], right, rfl"
+      ]
+    },
+    "less.6": {
+      "name": "Menyambung ≤ dan <",
+      "teaches": "Membuka ≤ pada hipotesis dan memisah menjadi dua kasus. Pada kasus sama, tulis ulang dengan persamaannya",
+      "hints": [
+        "Jika a ≤ b dan b < c maka a < c. Membuka ≤ pada h1 memberi «atau». Buktikan kasus lebih kecil dan kasus sama secara terpisah.",
+        "Pakai le_def pada h1 untuk membukanya dan pisah dengan cases. Pada kasus a < b, sambung dengan h2 lewat lt_trans. Pada kasus a = b, tulis ulang a pada tujuan menjadi b dengan h1 dan h2 adalah tujuan itu sendiri.",
+        "rw [le_def] at h1, cases h1, have h3 := lt_trans h1 h2, exact h3, rw [h1], exact h2"
+      ]
+    },
+    "less.7": {
+      "name": "Latihan: Menyambung dengan urutan lain",
+      "teaches": "«Lebih kecil» lalu «lebih kecil atau sama» juga bisa disambung. Memakai persamaan secara terbalik",
+      "hints": [
+        "Kali ini a < b lebih dulu dan b ≤ c sesudahnya. Jalannya sama dengan level sebelumnya. Perhatikan saja ke arah mana persamaan dipakai pada kasus sama.",
+        "Pakai le_def pada h2 untuk membukanya dan pisah dengan cases. Pada kasus b < c, sambung dengan lt_trans. Pada kasus b = c, pakai h2 secara terbalik untuk mengubah c pada tujuan menjadi b, dan h1 adalah tujuan itu sendiri.",
+        "rw [le_def] at h2, cases h2, have h3 := lt_trans h1 h2, exact h3, rw [← h2], exact h1"
+      ]
+    },
+    "less.8": {
+      "name": "Menyambung ≤",
+      "teaches": "≤ juga bisa disambung. Buat «lebih kecil» dengan kartu sebelumnya dan teruskan dengan le_of_lt",
+      "hints": [
+        "Jika a ≤ b dan b ≤ c maka a ≤ c. Cukup satu hipotesis yang dibuka. Kartu yang sudah kamu dapat mengerjakan sisanya.",
+        "Pakai le_def pada h2 untuk membukanya dan pisah dengan cases. Pada kasus b < c, taruh lt_of_le_of_lt di have dengan h1 dan h2 untuk mendapat a < c, taruh le_of_lt di apply untuk mengubah tujuan menjadi a < c, lalu serahkan. Pada kasus b = c, pakai h2 secara terbalik untuk mengubah tujuan menjadi a ≤ b.",
+        "rw [le_def] at h2, cases h2, have h3 := lt_of_le_of_lt h1 h2, apply le_of_lt, exact h3, rw [← h2], exact h1"
+      ]
+    },
+    "less.9": {
+      "name": "Satu dari tiga",
+      "teaches": "Kartu aturan lt_trichotomy: dua bilangan itu lebih kecil, sama, atau lebih besar. Memisah tiga kasus satu per satu",
+      "hints": [
+        "Kartu aturan lt_trichotomy berkata dua bilangan selalu bisa dibandingkan: a < b, atau a = b, atau b < a. Ringkas menjadi dua kasus: a ≤ b atau b < a.",
+        "Taruh lt_trichotomy di have dengan a dan b dan pisah dengan cases. Pada kasus pertama pilih left dan teruskan dengan le_of_lt. Pisah lagi yang tersisa: pada kasus sama pilih left, tulis ulang dengan h dan selesaikan dengan le_refl; pada kasus terakhir pilih right.",
+        "have h := lt_trichotomy a b, cases h, left, apply le_of_lt, exact h, cases h, left, rw [h], apply le_refl, right, exact h"
+      ]
+    },
+    "less.10": {
+      "name": "Lebih kecil atau sama di dua arah",
+      "teaches": "Jika a ≤ b dan b ≤ a maka a = b. Menutup kasus lebih kecil dengan kontradiksi",
+      "hints": [
+        "Jika a ≤ b dan b ≤ a, kedua bilangan sama. Ini cara yang sering dipakai untuk menunjukkan dua bilangan sama. Buka h1 dan tunjukkan mengapa kasus a < b tidak mungkin terjadi.",
+        "Pakai le_def pada h1 untuk membukanya dan pisah dengan cases. Pada kasus a < b, taruh lt_of_lt_of_le di have dengan h1 dan h2 untuk mendapat a < a. Terapkan lt_irrefl untuk menjadikannya False dan tutup dengan contradiction. Pada kasus a = b, h1 adalah tujuan itu sendiri.",
+        "rw [le_def] at h1, cases h1, have h3 := lt_of_lt_of_le h1 h2, apply lt_irrefl at h3, contradiction, exact h1"
+      ]
+    },
+    "less.11": {
+      "name": "Menambah di kedua sisi",
+      "teaches": "Kartu aturan add_lt_add_right: menambah bilangan yang sama di kedua sisi mempertahankan «lebih kecil». Untuk bentuk dengan bilangan di depan, tukar urutannya",
+      "hints": [
+        "Kartu aturan add_lt_add_right berkata jika a < b maka a + c < b + c. Kartu ini menambah bilangan yang sama di belakang kedua sisi. Bentuk dengan bilangan di depan juga benar, karena urutan penjumlahan boleh ditukar.",
+        "Taruh add_comm di rw dan ketuk c + a pada tujuan untuk mengubahnya menjadi a + c, lalu ketuk c + b untuk mengubahnya juga. Taruh add_lt_add_right di apply dan tujuan menjadi a < b.",
+        "rw [add_comm c a], rw [add_comm c b], apply add_lt_add_right, exact h"
+      ]
+    },
+    "less.12": {
+      "name": "Menjumlahkan pertidaksamaan",
+      "teaches": "Menjumlahkan dua «lebih kecil» sisi demi sisi. Tambah satu sisi dulu lalu sambung",
+      "hints": [
+        "Jika a < b dan c < d maka a + c < b + d. Jangan dalam satu langkah; taruh b + c di tengah. a + c < b + c dan b + c < b + d.",
+        "Taruh add_lt_add_right di have dengan h1 dan c untuk mendapat a + c < b + c. Taruh add_lt_add_left di have dengan h2 dan b untuk mendapat b + c < b + d. Sambung keduanya dengan lt_trans.",
+        "have h3 := add_lt_add_right h1 c, have h4 := add_lt_add_left h2 b, have h5 := lt_trans h3 h4, exact h5"
+      ]
+    },
+    "less.13": {
+      "name": "Lawan bilangan negatif itu positif",
+      "teaches": "Jika a < 0 maka 0 < -a. Tambah -a di kedua sisi lalu sederhanakan",
+      "hints": [
+        "Bilangan yang lebih kecil dari 0 disebut negatif dan yang lebih besar dari 0 disebut positif. Lawan dari bilangan negatif adalah positif. Pikirkan apa yang ditambahkan ke kedua sisi a < 0 supaya sisi kiri menjadi 0.",
+        "Taruh add_lt_add_right di have dengan h dan -a untuk mendapat a + -a < 0 + -a. Sederhanakan sisi kiri menjadi 0 dengan add_neg dan sisi kanan menjadi -a dengan zero_add.",
+        "have h2 := add_lt_add_right h (-a), rw [add_neg] at h2, rw [zero_add] at h2, exact h2"
+      ]
+    },
+    "less.14": {
+      "name": "Latihan: Lawan bilangan positif itu negatif",
+      "teaches": "Jika 0 < a maka -a < 0. Jalan yang sama dengan level sebelumnya",
+      "hints": [
+        "Kali ini arah sebaliknya. Lawan dari bilangan positif adalah negatif. Tambahkan bilangan yang sama seperti di level sebelumnya.",
+        "Taruh add_lt_add_right di have dengan h dan -a untuk mendapat 0 + -a < a + -a. Sederhanakan dengan zero_add dan add_neg.",
+        "have h2 := add_lt_add_right h (-a), rw [zero_add] at h2, rw [add_neg] at h2, exact h2"
+      ]
+    },
+    "less.15": {
+      "name": "Selisih yang positif",
+      "teaches": "Jika a < b maka b - a positif. Mengubah pertidaksamaan menjadi perbandingan dengan 0",
+      "hints": [
+        "Berkata a < b dan berkata b - a positif itu sama saja. Setelah pertidaksamaan menjadi perbandingan dengan 0, aturan perkalian bisa dipakai. Tambah -a di kedua sisi.",
+        "Taruh add_lt_add_right di have dengan h dan -a untuk mendapat a + -a < b + -a. Sederhanakan sisi kiri menjadi 0 dengan add_neg, dan pakai sub_def secara terbalik untuk melipat b + -a menjadi b - a.",
+        "have h2 := add_lt_add_right h (-a), rw [add_neg] at h2, rw [← sub_def] at h2, exact h2"
+      ]
+    },
+    "less.16": {
+      "name": "Latihan: Jika selisihnya positif",
+      "teaches": "Jalan pulang: jika b - a positif maka a < b",
+      "hints": [
+        "Jalani level sebelumnya secara terbalik. Jika b - a positif maka a < b. Kali ini tambah a di kedua sisi.",
+        "Taruh add_lt_add_right di have dengan h dan a untuk mendapat 0 + a < b - a + a. Sederhanakan sisi kiri dengan zero_add, dan sisi kanan menjadi b dengan kartu sub_add_cancel dari dunia «Plus dan Minus».",
+        "have h2 := add_lt_add_right h a, rw [zero_add] at h2, rw [sub_add_cancel] at h2, exact h2"
+      ]
+    },
+    "less.17": {
+      "name": "Mengambil lawan membalik arah",
+      "teaches": "Jika a < b maka -b < -a. Tambah -a + -b di kedua sisi",
+      "hints": [
+        "Mengambil lawan di kedua sisi membalik pertidaksamaan. 1 < 2, tetapi -2 < -1. Tambah -a dan -b sekaligus di kedua sisi: di kiri a hilang dan di kanan b hilang.",
+        "Taruh add_lt_add_right di have dengan h dan -a + -b. Pakai add_assoc secara terbalik untuk mengelompokkan a + -a dan sederhanakan dengan add_neg dan zero_add, sehingga sisi kiri menjadi -b. Di kanan, pakai add_comm dengan -a untuk mendapat -b + -a dan sederhanakan dengan cara yang sama.",
+        "have h2 := add_lt_add_right h (-a + -b), rw [← add_assoc] at h2, rw [add_neg] at h2, rw [zero_add] at h2, rw [add_comm (-a) (-b)] at h2, rw [← add_assoc] at h2, rw [add_neg] at h2, rw [zero_add] at h2, exact h2"
+      ]
+    },
+    "less.18": {
+      "name": "Menambah di kedua sisi ≤",
+      "teaches": "Bilangan yang sama juga boleh ditambahkan di kedua sisi ≤. Pisah menjadi kasus lebih kecil dan kasus sama",
+      "hints": [
+        "Jika a ≤ b maka a + c ≤ b + c. Kartu aturan hanya bicara tentang «lebih kecil», jadi buka hipotesisnya dan pisah menjadi lebih kecil dan sama.",
+        "Pakai le_def pada h untuk membukanya dan pisah dengan cases. Pada kasus lebih kecil, ubah tujuan menjadi a + c < b + c dengan le_of_lt dan terapkan add_lt_add_right. Pada kasus sama, tulis ulang dengan h dan itu le_refl.",
+        "rw [le_def] at h, cases h, apply le_of_lt, apply add_lt_add_right, exact h, rw [h], apply le_refl"
+      ]
+    },
+    "less.19": {
+      "name": "Bos: Menjumlahkan ≤ dengan ≤",
+      "teaches": "Menjumlahkan dua ≤ sisi demi sisi. Taruh satu bilangan di tengah dan sambung dengan le_trans",
+      "hints": [
+        "Jika a ≤ b dan c ≤ d maka a + c ≤ b + d. Seperti menjumlahkan «lebih kecil» di level 12, taruh b + c di tengah. Kali ini tidak ada kartu yang menambah di depan, jadi tukar urutannya supaya cocok.",
+        "Taruh add_le_add_right di have dengan h1 dan c untuk mendapat a + c ≤ b + c, dan dengan h2 dan b untuk mendapat c + b ≤ d + b. Ubah yang kedua menjadi b + c ≤ b + d dengan add_comm, dengan c dan b lalu d dan b. Sambung keduanya dengan le_trans.",
+        "have h3 := add_le_add_right h1 c, have h4 := add_le_add_right h2 b, rw [add_comm c b] at h4, rw [add_comm d b] at h4, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "less.c1": {
+      "name": "Tantangan: Lebih kecil atau sama tidak bisa lebih besar",
+      "teaches": "a ≤ b dan b < a tidak bisa benar bersamaan",
+      "hints": [
+        "Tidak mungkin a ≤ b dan b < a. Apa yang keluar kalau keduanya disambung?",
+        "Taruh lt_of_le_of_lt di have dengan h1 dan h2 untuk mendapat a < a. Terapkan lt_irrefl dan itu False.",
+        "have h3 := lt_of_le_of_lt h1 h2, apply lt_irrefl at h3, exact h3"
+      ]
+    },
+    "less.c2": {
+      "name": "Tantangan: Berbeda berarti lebih kecil atau lebih besar",
+      "teaches": "Jika dua bilangan berbeda, salah satunya lebih kecil. Hapus kasus tengah dengan hipotesis",
+      "hints": [
+        "Jika dua bilangan berbeda, salah satunya yang lebih kecil. Dari tiga kasus, hanya kasus sama yang harus dibuang. Hipotesis h adalah panah: beri a = b dan ia mengembalikan False.",
+        "Taruh lt_trichotomy di have dengan a dan b dan pisah dengan cases. Pada kasus pertama pilih left. Pisah lagi yang tersisa: pada kasus sama taruh h di apply dan pakai pada h2 untuk mendapat False, lalu tutup dengan contradiction. Pada kasus terakhir pilih right.",
+        "have h2 := lt_trichotomy a b, cases h2, left, exact h2, cases h2, apply h at h2, contradiction, right, exact h2"
+      ]
+    },
+    "less.c3": {
+      "name": "Tantangan: Membandingkan dua kali lipat",
+      "teaches": "Jika a + a < b + b maka a < b. Tanpa pembagian, pisah menjadi tiga kasus dan tutup dua dengan kontradiksi",
+      "hints": [
+        "Jika dua kali lipatnya lebih kecil, bilangannya juga lebih kecil. Membagi dengan 2 sudah cukup, tetapi pembagian belum tersedia. Bandingkan a dan b dalam tiga kasus dan tunjukkan bahwa dua kasus selain a < b tidak cocok dengan hipotesis.",
+        "Taruh lt_trichotomy di have dengan a dan b dan pisah dengan cases. Kasus pertama adalah tujuan itu sendiri. Pada kasus sama, tulis ulang h dengan h2 untuk mendapat b + b < b + b, kontradiksi lewat lt_irrefl. Pada kasus b < a, taruh add_lt_add di have dengan h2 dua kali untuk mendapat b + b < a + a, dan masukkan bersama h ke lt_asymm untuk mendapat False.",
+        "have h2 := lt_trichotomy a b, cases h2, exact h2, cases h2, rw [h2] at h, apply lt_irrefl at h, contradiction, have h3 := add_lt_add h2 h2, have h4 := lt_asymm h h3, contradiction"
+      ]
+    },
+    "posit.1": {
+      "name": "Hasil kali bilangan positif",
+      "teaches": "Kartu aturan mul_pos: hasil kali bilangan positif adalah positif",
+      "hints": [
+        "Hanya satu aturan yang menghubungkan perkalian dengan urutan. mul_pos berkata hasil kali dua bilangan positif adalah positif. Semua yang lain keluar dari sini. Pertama, kalikan tiga bilangan positif.",
+        "Taruh mul_pos di have dengan ha dan hb untuk mendapat 0 < a * b. Taruh lagi di have dengan hasil itu dan hc untuk mendapat 0 < a * b * c.",
+        "have h := mul_pos ha hb, have h2 := mul_pos h hc, exact h2"
+      ]
+    },
+    "posit.2": {
+      "name": "Mengalikan dengan bilangan positif",
+      "teaches": "Mengalikan kedua sisi dengan bilangan positif mempertahankan «lebih kecil». Pindah ke selisih positif lalu pakai mul_pos",
+      "hints": [
+        "Mengalikan kedua sisi a < b dengan bilangan positif c memberi c * a < c * b. mul_pos hanya bicara tentang perbandingan dengan 0, jadi ubah dulu a < b menjadi pernyataan bahwa b - a positif.",
+        "Taruh sub_pos di have dengan h untuk mendapat 0 < b - a. Masukkan ke mul_pos bersama hc untuk mendapat 0 < c * (b - a). Jabarkan dengan mul_sub, lalu taruh lt_of_sub_pos di apply dan pakai pada hipotesis itu untuk mendapat c * a < c * b.",
+        "have h2 := sub_pos h, have h3 := mul_pos hc h2, rw [mul_sub] at h3, apply lt_of_sub_pos at h3, exact h3"
+      ]
+    },
+    "posit.3": {
+      "name": "Latihan: Mengalikan di belakang",
+      "teaches": "Untuk bentuk yang dikalikan di belakang, tukar urutan supaya cocok dengan kartu sebelumnya",
+      "hints": [
+        "Mengalikan dengan bilangan positif di belakang itu sama saja. Urutan perkalian boleh ditukar.",
+        "Pakai mul_comm dengan a dan c, lalu b dan c, untuk mengubah tujuan menjadi c * a < c * b. Taruh mul_lt_mul_left di apply dan tujuan terbelah dua. Serahkan hc lalu h.",
+        "rw [mul_comm a c], rw [mul_comm b c], apply mul_lt_mul_left, exact hc, exact h"
+      ]
+    },
+    "posit.4": {
+      "name": "0 lebih kecil dari 1",
+      "teaches": "0 < 1 adalah teorema, bukan aturan. Jika 1 < 0, maka (-1) * (-1) positif",
+      "hints": [
+        "0 < 1 tampak jelas, tetapi tidak ada di antara kartu aturan. Bandingkan 0 dan 1 dalam tiga kasus. Keduanya tidak mungkin sama (zero_ne_one dari dunia lapangan). Jika 1 < 0, maka -1 positif, dan hasil kali (-1) * (-1) juga. Padahal hasil kali itu 1.",
+        "Taruh lt_trichotomy di have dengan 0 dan 1 dan pisah dengan cases. Kasus pertama adalah tujuan itu sendiri. Pada kasus sama terapkan zero_ne_one untuk mendapat False dan tutup dengan contradiction. Pada kasus 1 < 0, buat 0 < -1 dengan neg_pos_of_neg dan masukkan dua kali ke mul_pos. Ubah -1 * -1 menjadi 1 * 1 dengan kartu neg_mul_neg dari dunia gelanggang dan sederhanakan dengan mul_one.",
+        "have h := lt_trichotomy 0 1, cases h, exact h, cases h, apply zero_ne_one at h, contradiction, have h2 := neg_pos_of_neg h, have h3 := mul_pos h2 h2, rw [neg_mul_neg] at h3, rw [mul_one] at h3, exact h3"
+      ]
+    },
+    "posit.5": {
+      "name": "Latihan: 2 itu positif",
+      "teaches": "0 < 1 + 1. Mengeluarkan kartu dengan have dan memakainya sebagai hipotesis",
+      "hints": [
+        "1 positif, jadi 1 + 1 juga. Kartu yang tidak butuh bahan menjadi hipotesis kalau ditaruh begitu saja di have.",
+        "Taruh zero_lt_one di have untuk mengeluarkannya. Masukkan dua kali ke add_lt_add untuk mendapat 0 + 0 < 1 + 1. Sederhanakan sisi kiri dengan add_zero.",
+        "have h := zero_lt_one, have h2 := add_lt_add h h, rw [add_zero] at h2, exact h2"
+      ]
+    },
+    "posit.6": {
+      "name": "Latihan: Menambah 1 memperbesar",
+      "teaches": "a < a + 1. Tambah a di kedua sisi 0 < 1",
+      "hints": [
+        "Setiap bilangan membesar kalau ditambah 1. Tambah a di depan kedua sisi 0 < 1.",
+        "Taruh zero_lt_one di have untuk mengeluarkannya, lalu masukkan ke add_lt_add_left dengan a untuk mendapat a + 0 < a + 1. Sederhanakan sisi kiri dengan add_zero.",
+        "have h := zero_lt_one, have h2 := add_lt_add_left h a, rw [add_zero] at h2, exact h2"
+      ]
+    },
+    "posit.7": {
+      "name": "Mengalikan dengan bilangan negatif membalik arah",
+      "teaches": "Mengalikan kedua sisi dengan bilangan negatif membalik pertidaksamaan. -c positif, jadi kalikan dengannya lalu ambil lawannya",
+      "hints": [
+        "Mengalikan kedua sisi dengan bilangan negatif mengubah arah pertidaksamaan. Aturan yang dipelajari di sekolah di sini adalah teorema. Jika c negatif, -c positif. Buat pertidaksamaan yang dikalikan -c lalu balik dengan mengambil lawan di kedua sisi.",
+        "Masukkan hc ke neg_pos_of_neg untuk mendapat 0 < -c, dan masukkan itu bersama h ke mul_lt_mul_left untuk mendapat -c * a < -c * b. Pakai neg_mul dua kali untuk mendapat -(c * a) < -(c * b), lalu taruh neg_lt_neg di apply untuk membaliknya. Pakai neg_neg dua kali untuk membuang tanda ganda.",
+        "have h2 := neg_pos_of_neg hc, have h3 := mul_lt_mul_left h2 h, rw [neg_mul] at h3, rw [neg_mul] at h3, apply neg_lt_neg at h3, rw [neg_neg] at h3, rw [neg_neg] at h3, exact h3"
+      ]
+    },
+    "posit.8": {
+      "name": "Kuadrat tidak negatif",
+      "teaches": "Kuadrat bilangan apa pun adalah 0 atau lebih. Pisah menjadi negatif, 0, dan positif",
+      "hints": [
+        "Tidak ada bilangan yang dikalikan dirinya sendiri lebih kecil dari 0. Pisah menurut a negatif, 0, atau positif. Pada kasus negatif, pakai bahwa (-a) * (-a) sama dengan a * a.",
+        "Taruh lt_trichotomy di have dengan a dan 0 dan pisah dengan cases. Pada kasus negatif buat 0 < -a dengan neg_pos_of_neg, masukkan dua kali ke mul_pos, ubah menjadi a * a dengan neg_mul_neg dan teruskan dengan le_of_lt. Pada kasus 0, tulis ulang dengan h, pakai mul_zero, dan itu le_refl. Pada kasus positif masukkan h dua kali ke mul_pos.",
+        "have h := lt_trichotomy a 0, cases h, have h2 := neg_pos_of_neg h, have h3 := mul_pos h2 h2, rw [neg_mul_neg] at h3, apply le_of_lt, exact h3, cases h, rw [h], rw [mul_zero], apply le_refl, have h2 := mul_pos h h, apply le_of_lt, exact h2"
+      ]
+    },
+    "posit.9": {
+      "name": "Mengalikan dengan bilangan yang 0 atau lebih",
+      "teaches": "Mengalikan kedua sisi ≤ dengan bilangan yang 0 atau lebih. Buka kedua hipotesis dan tutup kasus-kasusnya",
+      "hints": [
+        "Mengalikan kedua sisi a ≤ b dengan bilangan c yang 0 atau lebih memberi c * a ≤ c * b. Pisah menurut c positif atau 0, dan kalau positif pisah lagi menurut a < b atau a = b.",
+        "Pakai le_def pada hc untuk membukanya dan pisah dengan cases. Pada kasus c positif, buka juga h dan pisah. Kasus lebih kecil adalah le_of_lt dan mul_lt_mul_left; pada kasus sama tulis ulang dengan h dan itu le_refl. Pada kasus c adalah 0, pakai hc secara terbalik untuk mengubah c menjadi 0 dan pakai zero_mul dua kali untuk mendapat 0 ≤ 0.",
+        "rw [le_def] at hc, cases hc, rw [le_def] at h, cases h, apply le_of_lt, apply mul_lt_mul_left, exact hc, exact h, rw [h], apply le_refl, rw [← hc], rw [zero_mul], rw [zero_mul], apply le_refl"
+      ]
+    },
+    "posit.10": {
+      "name": "Latihan: Hasil kali bilangan yang 0 atau lebih",
+      "teaches": "Hasil kali bilangan yang 0 atau lebih adalah 0 atau lebih. Masukkan 0 ke kartu sebelumnya",
+      "hints": [
+        "Kalikan dua bilangan yang 0 atau lebih dan hasilnya 0 atau lebih. Ini langsung keluar dari kartu sebelumnya kalau bilangan yang lebih kecil adalah 0.",
+        "Taruh mul_le_mul_left di have dengan ha dan hb untuk mendapat a * 0 ≤ a * b. Sederhanakan sisi kiri menjadi 0 dengan mul_zero.",
+        "have h := mul_le_mul_left ha hb, rw [mul_zero] at h, exact h"
+      ]
+    },
+    "posit.11": {
+      "name": "Mengalikan ≤ dengan ≤",
+      "teaches": "Mengalikan sisi demi sisi dua ≤ di antara bilangan yang 0 atau lebih. Taruh a * d di tengah lalu sambung",
+      "hints": [
+        "Jika a ≤ b dan c ≤ d, maka a * c ≤ b * d, asalkan bilangan yang dikalikan 0 atau lebih. Taruh a * d di tengah: a * c ≤ a * d dan a * d ≤ b * d.",
+        "Masukkan ha dan h2 ke mul_le_mul_left untuk mendapat a * c ≤ a * d, dan hd dan h1 untuk mendapat d * a ≤ d * b. Ubah yang kedua menjadi a * d ≤ b * d dengan mul_comm, dengan d dan a lalu d dan b. Sambung keduanya dengan le_trans.",
+        "have h3 := mul_le_mul_left ha h2, have h4 := mul_le_mul_left hd h1, rw [mul_comm d a] at h4, rw [mul_comm d b] at h4, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "posit.12": {
+      "name": "Kebalikan bilangan positif",
+      "teaches": "Bilangan positif bukan 0, jadi dikali kebalikannya hasilnya 1. Mengubah hipotesis dengan dua kartu",
+      "hints": [
+        "mul_inv dari dunia lapangan butuh hipotesis bahwa a bukan 0. Bilangan positif bukan 0. Satu kartu dari dunia sebelumnya berkata persis begitu.",
+        "Taruh ne_of_gt di apply dan pakai pada h, sehingga h menjadi a ≠ 0. Terapkan mul_inv padanya dan ia menjadi a * a⁻¹ = 1.",
+        "apply ne_of_gt at h, apply mul_inv at h, exact h"
+      ]
+    },
+    "posit.13": {
+      "name": "Kebalikan bilangan positif itu positif",
+      "teaches": "Kebalikan bilangan positif adalah positif. Kalau 0 atau negatif, a * a⁻¹ = 1 akan gagal",
+      "hints": [
+        "Kebalikan bilangan positif juga positif. Bandingkan 0 dan a⁻¹ dalam tiga kasus. Jika kebalikannya 0, hasil kalinya 0 dan tidak mungkin 1. Jika kebalikannya negatif, mengalikan kedua sisi dengan bilangan positif a memberi 1 < 0.",
+        "Keluarkan lt_trichotomy 0 a⁻¹ dan mul_inv_of_pos hp dengan have, lalu pisah dengan cases. Pada kasus sama pakai h secara terbalik untuk mengubah h2 menjadi a * 0 = 1 dan buat False dengan mul_zero dan zero_ne_one. Pada kasus negatif masukkan hp dan h ke mul_lt_mul_left dan sederhanakan dengan h2 dan mul_zero untuk mendapat 1 < 0. Keluarkan zero_lt_one dan masukkan keduanya ke lt_asymm untuk mendapat False.",
+        "have h := lt_trichotomy 0 a⁻¹, have h2 := mul_inv_of_pos hp, cases h, exact h, cases h, rw [← h] at h2, rw [mul_zero] at h2, apply zero_ne_one at h2, contradiction, have h3 := mul_lt_mul_left hp h, rw [h2] at h3, rw [mul_zero] at h3, have h4 := zero_lt_one, have h5 := lt_asymm h3 h4, contradiction"
+      ]
+    },
+    "posit.14": {
+      "name": "Setengah",
+      "teaches": "Bilangan baru half dan kartu definisi half_def: half adalah kebalikan dari 1 + 1. Setengah itu positif",
+      "hints": [
+        "Bilangan baru half adalah satu per dua. Seperti kata kartu definisi half_def, ia adalah kebalikan dari 1 + 1. Nanti ia dipakai untuk membelah bilangan positif menjadi dua. Pertama, tunjukkan bahwa half positif.",
+        "Buka half pada tujuan menjadi (1 + 1)⁻¹ dengan half_def. Taruh inv_pos di apply dan tujuan menjadi 0 < 1 + 1; serahkan zero_lt_two.",
+        "rw [half_def], apply inv_pos, exact zero_lt_two"
+      ]
+    },
+    "posit.15": {
+      "name": "Latihan: Dua setengah menjadi satu",
+      "teaches": "half + half = 1. Ditulis dengan faktor 1 lalu dikelompokkan, ini 1 + 1 kali kebalikannya",
+      "hints": [
+        "Setengah tambah setengah adalah 1. Tulis half sebagai 1 * half dan keduanya terkelompok menjadi (1 + 1) * half. Itu 1 + 1 kali kebalikannya.",
+        "Pakai one_mul secara terbalik dan ketuk half yang pertama untuk mengubahnya menjadi 1 * half, lalu ketuk half yang kedua. Pakai add_mul secara terbalik untuk mengelompokkannya menjadi (1 + 1) * half, dan buka half dengan half_def. Taruh mul_inv_of_pos di apply dan tujuan menjadi 0 < 1 + 1; serahkan zero_lt_two.",
+        "nth_rw 1 [← one_mul half], nth_rw 2 [← one_mul half], rw [← add_mul], rw [half_def], apply mul_inv_of_pos, exact zero_lt_two"
+      ]
+    },
+    "posit.16": {
+      "name": "Setengah tambah setengah",
+      "teaches": "a * half + a * half = a. Bilangan apa pun bisa dibelah menjadi dua bagian sama",
+      "hints": [
+        "Setengah dari a tambah setengah dari a adalah a. Pada limit, kartu ini dipakai untuk membelah dua selisih yang diizinkan. Keluarkan a sebagai faktor dan muncul bentuk dari level sebelumnya.",
+        "Pakai mul_add secara terbalik untuk mengelompokkan menjadi a * (half + half). Ubah half + half menjadi 1 dengan two_halves dan buang dengan mul_one.",
+        "rw [← mul_add], rw [two_halves], rw [mul_one], rfl"
+      ]
+    },
+    "posit.17": {
+      "name": "Latihan: Setengah dari bilangan positif itu positif",
+      "teaches": "Setengah dari bilangan positif adalah positif. Menerapkan mul_pos pada tujuan membelahnya menjadi dua",
+      "hints": [
+        "Setengah dari bilangan positif juga positif, karena itu hasil kali bilangan positif.",
+        "Taruh mul_pos di apply dan tujuan terbelah menjadi 0 < a dan 0 < half. Serahkan h lalu half_pos.",
+        "apply mul_pos, exact h, exact half_pos"
+      ]
+    },
+    "posit.18": {
+      "name": "Bilangan positif di bawah keduanya",
+      "teaches": "Dari dua bilangan positif, yang lebih kecil bisa dipilih. «Dan» (∧) dibuktikan dalam dua bagian dengan constructor",
+      "hints": [
+        "Untuk bilangan positif a dan b ada bilangan positif e sehingga apa pun yang lebih kecil dari e juga lebih kecil dari a dan lebih kecil dari b. Ajukan yang bukan lebih besar di antara keduanya. Tidak diketahui yang mana, jadi pisah dengan le_or_lt. «Dan» (∧) pada tujuan terbelah dua dengan constructor dan dibuktikan satu bagian setiap kali.",
+        "Taruh le_or_lt di have dengan a dan b dan pisah dengan cases. Pada kasus a ≤ b, ajukan a dengan use dan belah dengan constructor. 0 < a adalah ha. Untuk bagian kedua pakai intro dua kali untuk menerima y dan h2: y < a, belah lagi dengan constructor, dan serahkan h2 lalu lt_of_lt_of_le h2 h. Pada kasus b < a, ajukan b dan lakukan hal yang sama dengan lt_trans.",
+        "have h := le_or_lt a b, cases h, use a, constructor, exact ha, intro, intro, constructor, exact h2, have h3 := lt_of_lt_of_le h2 h, exact h3, use b, constructor, exact hb, intro, intro, constructor, have h3 := lt_trans h2 h, exact h3, exact h2"
+      ]
+    },
+    "posit.19": {
+      "name": "Bos: Mengalikan pertidaksamaan antara bilangan positif",
+      "teaches": "Mengalikan sisi demi sisi dua «lebih kecil» di antara bilangan positif. Taruh b * c di tengah lalu sambung",
+      "hints": [
+        "Jika a < b dan c < d, serta a dan c positif, maka a * c < b * d. Taruh b * c di tengah. Pertidaksamaan kedua butuh b positif.",
+        "Masukkan hc dan h1 ke mul_lt_mul_right untuk mendapat a * c < b * c. Masukkan ha dan h1 ke lt_trans untuk mendapat 0 < b, dan masukkan itu bersama h2 ke mul_lt_mul_left untuk mendapat b * c < b * d. Sambung keduanya dengan lt_trans.",
+        "have h3 := mul_lt_mul_right hc h1, have h4 := lt_trans ha h1, have h5 := mul_lt_mul_left h4 h2, have h6 := lt_trans h3 h5, exact h6"
+      ]
+    },
+    "posit.c1": {
+      "name": "Tantangan: Bilangan di antara keduanya",
+      "teaches": "Di antara dua bilangan selalu ada bilangan lain. Ajukan setengah dari jumlahnya",
+      "hints": [
+        "Jika a < b ada bilangan di antaranya. Ajukan titik tengah, setengah dari a tambah b. Pakai bahwa dua setengah a menjadi a dan dua setengah b menjadi b, dan kedua sisi bisa ditunjukkan.",
+        "Ajukan (a + b) * half dengan use dan jabarkan dengan add_mul. Keluarkan half_pos dan masukkan bersama h ke mul_lt_mul_right untuk mendapat a * half < b * half. Belah dengan constructor. Untuk bagian pertama tambah a * half di depan kedua sisi dan sederhanakan dengan half_add_half. Untuk bagian kedua tambah b * half di belakang kedua sisi dan sederhanakan dengan kartu yang sama.",
+        "use (a + b) * half, rw [add_mul], have h2 := half_pos, have h3 := mul_lt_mul_right h2 h, constructor, have h4 := add_lt_add_left h3 (a * half), rw [half_add_half] at h4, exact h4, have h4 := add_lt_add_right h3 (b * half), rw [half_add_half] at h4, exact h4"
+      ]
+    },
+    "posit.c2": {
+      "name": "Tantangan: Kebalikan berganti arah",
+      "teaches": "Di antara bilangan positif, jika a < b maka b⁻¹ < a⁻¹. Kalikan kedua sisi dengan kedua kebalikan bergantian",
+      "hints": [
+        "Di antara bilangan positif, yang lebih besar punya kebalikan yang lebih kecil. 2 < 3, tetapi sepertiga lebih kecil dari setengah. Kalikan kedua sisi a < b dengan a⁻¹ lalu dengan b⁻¹. Kamu sudah melihat bahwa kedua kebalikan positif.",
+        "Buat 0 < b dengan lt_trans dan keluarkan dengan inv_pos bahwa kedua kebalikan positif. Masukkan h3 dan h ke mul_lt_mul_left untuk mendapat a⁻¹ * a < a⁻¹ * b. Ubah sisi kiri menjadi 1 dengan mul_comm dan mul_inv_of_pos. Masukkan h4 dan pertidaksamaan itu ke mul_lt_mul_left lagi, dan rapikan sisi kiri dengan mul_one dan sisi kanan dengan mul_left_comm, mul_comm, mul_inv_of_pos, dan mul_one.",
+        "have h2 := lt_trans ha h, have h3 := inv_pos ha, have h4 := inv_pos h2, have h5 := mul_lt_mul_left h3 h, rw [mul_comm] at h5, have h6 := mul_inv_of_pos ha, rw [h6] at h5, have h7 := mul_lt_mul_left h4 h5, rw [mul_one] at h7, rw [mul_left_comm] at h7, rw [mul_comm b⁻¹ b] at h7, have h8 := mul_inv_of_pos h2, rw [h8] at h7, rw [mul_one] at h7, exact h7"
+      ]
+    },
+    "abs.1": {
+      "name": "Nilai mutlak",
+      "teaches": "Simbol baru abs (nilai mutlak) dan kartu definisi abs_of_nonneg: nilai mutlak bilangan yang 0 atau lebih adalah bilangan itu sendiri",
+      "hints": [
+        "abs a adalah nilai mutlak a, jaraknya dari 0. Definisinya datang dalam dua bagian. Kartu pertama, abs_of_nonneg, berkata jika a adalah 0 atau lebih maka abs a = a. Kartu ini menerima hipotesis berbentuk 0 ≤ a. Buat hipotesis seperti itu untuk 1.",
+        "Taruh zero_lt_one di have untuk mengeluarkannya, lalu taruh le_of_lt di apply dan pakai untuk mendapat 0 ≤ 1. Terapkan abs_of_nonneg padanya dan ia menjadi abs 1 = 1.",
+        "have h := zero_lt_one, apply le_of_lt at h, apply abs_of_nonneg at h, exact h"
+      ]
+    },
+    "abs.2": {
+      "name": "Latihan: Nilai mutlak 0",
+      "teaches": "abs 0 = 0. Menerapkan kartu pada tujuan menyisakan 0 ≤ 0",
+      "hints": [
+        "Nilai mutlak 0 adalah 0. Kali ini terapkan kartu pada tujuan.",
+        "Taruh abs_of_nonneg di apply dan tujuan menjadi 0 ≤ 0. Taruh le_refl di apply untuk menutupnya.",
+        "apply abs_of_nonneg, apply le_refl"
+      ]
+    },
+    "abs.3": {
+      "name": "Nilai mutlak bilangan negatif",
+      "teaches": "Kartu definisi abs_of_neg: nilai mutlak bilangan negatif adalah bilangan itu tanpa tandanya",
+      "hints": [
+        "Kartu kedua dari definisi, abs_of_neg, berkata jika a negatif maka abs a = -a. Mengambil lawan bilangan negatif menjadikannya positif, jadi ini membuang tandanya. Coba pada -1.",
+        "Taruh zero_lt_one di have untuk mengeluarkannya dan terapkan neg_neg_of_pos untuk mendapat -1 < 0. Terapkan abs_of_neg padanya untuk mendapat abs (-1) = - -1, dan buang tanda ganda dengan neg_neg.",
+        "have h := zero_lt_one, apply neg_neg_of_pos at h, apply abs_of_neg at h, rw [neg_neg] at h, exact h"
+      ]
+    },
+    "abs.4": {
+      "name": "Nilai mutlak tidak negatif",
+      "teaches": "Nilai mutlak selalu 0 atau lebih. Pisah menurut 0 atau lebih atau negatif lalu pakai definisi",
+      "hints": [
+        "Nilai mutlak adalah jarak, jadi tidak mungkin negatif. Dengan nilai mutlak jalannya selalu sama: pisah menurut bilangan di dalamnya 0 atau lebih atau negatif, dan pada tiap kasus buang abs dengan kartu definisi yang cocok.",
+        "Taruh le_or_lt di have dengan 0 dan a dan pisah dengan cases. Pada kasus 0 ≤ a, keluarkan persamaan dengan abs_of_nonneg h dan tulis ulang tujuan; h adalah tujuan itu sendiri. Pada kasus a < 0, tulis ulang dengan abs_of_neg h, tujuannya 0 ≤ -a, dan tutup dengan le_of_lt dan neg_pos_of_neg.",
+        "have h := le_or_lt 0 a, cases h, have h2 := abs_of_nonneg h, rw [h2], exact h, have h2 := abs_of_neg h, rw [h2], apply le_of_lt, apply neg_pos_of_neg, exact h"
+      ]
+    },
+    "abs.5": {
+      "name": "Nilai mutlak bilangan yang 0 atau kurang",
+      "teaches": "Jika a ≤ 0 maka abs a = -a. Kalau a adalah 0, tutup dengan kartu definisi pertama",
+      "hints": [
+        "Kartu definisi kedua hanya bicara tentang bilangan negatif. abs a = -a juga benar kalau a adalah 0, karena kedua sisi 0. Buka hipotesisnya dan pisah.",
+        "Pakai le_def pada h untuk membukanya dan pisah dengan cases. Pada kasus negatif terapkan abs_of_neg pada tujuan. Pada kasus 0, ubah a menjadi 0 dengan h dan pakai neg_zero, tersisa abs 0 = 0. Terapkan abs_of_nonneg dan tutup dengan le_refl.",
+        "rw [le_def] at h, cases h, apply abs_of_neg, exact h, rw [h], rw [neg_zero], apply abs_of_nonneg, apply le_refl"
+      ]
+    },
+    "abs.6": {
+      "name": "Bilangan paling besar sama dengan nilai mutlaknya",
+      "teaches": "a ≤ abs a. Kalau a negatif, sambung lewat 0",
+      "hints": [
+        "Tidak ada bilangan yang lebih besar dari nilai mutlaknya. Kalau 0 atau lebih, keduanya sama. Kalau negatif, a di bawah 0 dan nilai mutlaknya 0 atau lebih.",
+        "Taruh le_or_lt di have dengan 0 dan a dan pisah dengan cases. Pada kasus 0 ≤ a, tulis ulang dengan abs_of_nonneg h dan itu le_refl. Pada kasus a < 0, keluarkan abs_nonneg a, masukkan bersama h ke lt_of_lt_of_le untuk mendapat a < abs a, dan teruskan dengan le_of_lt.",
+        "have h := le_or_lt 0 a, cases h, have h2 := abs_of_nonneg h, rw [h2], apply le_refl, have h2 := abs_nonneg a, have h3 := lt_of_lt_of_le h h2, apply le_of_lt, exact h3"
+      ]
+    },
+    "abs.7": {
+      "name": "Nilai mutlak dari lawan",
+      "teaches": "abs (-a) = abs a. Pada tiga kasus negatif, 0, dan positif, buang abs di kedua sisi",
+      "hints": [
+        "a dan -a berjarak sama dari 0. Pisah menjadi tiga kasus. Pada tiap kasus, salah satu dari a dan -a negatif dan yang lain positif.",
+        "Taruh lt_trichotomy di have dengan a dan 0 dan pisah dengan cases. Pada kasus a < 0, ubah sisi kanan menjadi -a dengan abs_of_neg h, terapkan abs_of_nonneg pada tujuan, dan tutup dengan le_of_lt dan neg_pos_of_neg. Pada kasus 0, tulis ulang dengan h dan pakai neg_zero. Pada kasus positif, buat -a < 0 dengan neg_neg_of_pos, ubah sisi kiri menjadi - -a dan buang tandanya dengan neg_neg, lalu buang abs di sisi kanan dengan abs_of_nonneg.",
+        "have h := lt_trichotomy a 0, cases h, have h2 := abs_of_neg h, rw [h2], apply abs_of_nonneg, apply le_of_lt, apply neg_pos_of_neg, exact h, cases h, rw [h], rw [neg_zero], rfl, have h2 := neg_neg_of_pos h, have h3 := abs_of_neg h2, rw [h3], rw [neg_neg], have h4 := le_of_lt h, have h5 := abs_of_nonneg h4, rw [h5], rfl"
+      ]
+    },
+    "abs.8": {
+      "name": "Latihan: Lawannya juga paling besar sama dengan nilai mutlak",
+      "teaches": "-a ≤ abs a. Ubah sisi kanan menjadi abs (-a) dan itu bentuk yang sudah dilihat",
+      "hints": [
+        "-a juga tidak lebih besar dari nilai mutlak a. Pakai kartu dari level sebelumnya untuk mengubah sisi kanan menjadi nilai mutlak -a.",
+        "Pakai abs_neg secara terbalik untuk mengubah abs a menjadi abs (-a), sehingga tujuannya -a ≤ abs (-a). Taruh le_abs_self di apply untuk menutupnya.",
+        "rw [← abs_neg], apply le_abs_self"
+      ]
+    },
+    "abs.9": {
+      "name": "Arti nilai mutlak yang kecil",
+      "teaches": "Jika a ≤ b dan -a ≤ b maka abs a ≤ b. Mengubah pertidaksamaan tentang nilai mutlak menjadi dua tanpa abs",
+      "hints": [
+        "Untuk menunjukkan abs a ≤ b cukup menunjukkan a ≤ b dan -a ≤ b, karena nilai mutlak adalah salah satu dari a dan -a. Dengan kartu ini kamu bisa bekerja tanpa nilai mutlak.",
+        "Taruh le_or_lt di have dengan 0 dan a dan pisah dengan cases. Pada kasus 0 ≤ a, tulis ulang dengan abs_of_nonneg h dan h1 adalah tujuan itu sendiri. Pada kasus a < 0, tulis ulang dengan abs_of_neg h dan h2 adalah tujuan itu sendiri.",
+        "have h3 := le_or_lt 0 a, cases h3, have h4 := abs_of_nonneg h3, rw [h4], exact h1, have h4 := abs_of_neg h3, rw [h4], exact h2"
+      ]
+    },
+    "abs.10": {
+      "name": "Latihan: Dengan «lebih kecil» juga",
+      "teaches": "Jalani jalan yang sama sekali lagi dengan <",
+      "hints": [
+        "Dengan «lebih kecil» sebagai ganti «lebih kecil atau sama» jalannya sama.",
+        "Taruh le_or_lt di have dengan 0 dan a dan pisah dengan cases. Pada tiap kasus tulis ulang abs a dengan kartu definisi yang cocok, dan h1 serta h2 adalah tujuan itu sendiri.",
+        "have h3 := le_or_lt 0 a, cases h3, have h4 := abs_of_nonneg h3, rw [h4], exact h1, have h4 := abs_of_neg h3, rw [h4], exact h2"
+      ]
+    },
+    "abs.11": {
+      "name": "Bilangan yang 0 atau lebih keluar",
+      "teaches": "Jika a adalah 0 atau lebih maka abs (a * b) = a * abs b. Pisah menurut tanda b",
+      "hints": [
+        "Ini langkah pertama menuju nilai mutlak hasil kali. Jika a adalah 0 atau lebih, a boleh keluar dari nilai mutlak. Pisah menurut b 0 atau lebih atau negatif. Kalau negatif, a * b adalah 0 atau kurang.",
+        "Taruh le_or_lt di have dengan 0 dan b dan pisah dengan cases. Pada kasus 0 ≤ b, buat 0 ≤ a * b dengan mul_nonneg untuk membuang abs di sisi kiri, dan buang di sisi kanan dengan abs_of_nonneg h2. Pada kasus b < 0, ubah sisi kanan menjadi a * -b dengan abs_of_neg h2, jadikan -(a * b) dengan mul_neg, dan terapkan abs_of_nonpos pada tujuan. a * b ≤ 0 yang tersisa didapat dengan memasukkan h dan b ≤ 0 ke mul_le_mul_left dan menyederhanakan dengan mul_zero.",
+        "have h2 := le_or_lt 0 b, cases h2, have h3 := mul_nonneg h h2, have h4 := abs_of_nonneg h3, rw [h4], have h5 := abs_of_nonneg h2, rw [h5], rfl, have h3 := abs_of_neg h2, rw [h3], rw [mul_neg], apply abs_of_nonpos, have h4 := le_of_lt h2, have h5 := mul_le_mul_left h h4, rw [mul_zero] at h5, exact h5"
+      ]
+    },
+    "abs.12": {
+      "name": "Nilai mutlak hasil kali",
+      "teaches": "abs (a * b) = abs a * abs b. Jika a negatif, pindahkan tandanya ke b lalu pakai kartu sebelumnya",
+      "hints": [
+        "Nilai mutlak hasil kali adalah hasil kali nilai mutlak. Jika a adalah 0 atau lebih, ini level sebelumnya. Jika a negatif, tulis ulang a * b sebagai (-a) * (-b). -a positif, dan nilai mutlak -b sama dengan nilai mutlak b.",
+        "Taruh le_or_lt di have dengan 0 dan a dan pisah dengan cases. Pada kasus 0 ≤ a, tulis ulang dengan abs_of_nonneg h dan terapkan abs_mul_of_nonneg. Pada kasus a < 0, tulis ulang dengan abs_of_neg h, lalu pakai neg_mul_neg secara terbalik (ketuk a * b) untuk mengubah sisi kiri menjadi abs (-a * -b), dan abs_neg secara terbalik (ketuk abs b) untuk mengubah sisi kanan menjadi -a * abs (-b). Terapkan abs_mul_of_nonneg dan tersisa 0 ≤ -a.",
+        "have h := le_or_lt 0 a, cases h, have h2 := abs_of_nonneg h, rw [h2], apply abs_mul_of_nonneg, exact h, have h2 := abs_of_neg h, rw [h2], rw [← neg_mul_neg a b], rw [← abs_neg b], apply abs_mul_of_nonneg, apply le_of_lt, apply neg_pos_of_neg, exact h"
+      ]
+    },
+    "abs.13": {
+      "name": "Bos: Pertidaksamaan segitiga",
+      "teaches": "abs (a + b) ≤ abs a + abs b. Terapkan kartu yang membuang abs dan ini menjadi dua penjumlahan pertidaksamaan",
+      "hints": [
+        "Inilah pertidaksamaan segitiga. Nilai mutlak sebuah jumlah tidak lebih besar dari jumlah nilai mutlaknya. Hampir semua bukti tentang limit bersandar padanya. Tidak perlu memisah kasus. Terapkan abs_le_of pada tujuan dan tersisa dua pertidaksamaan tanpa nilai mutlak di sekeliling jumlahnya.",
+        "Taruh abs_le_of di apply dan tujuan terbelah menjadi a + b ≤ abs a + abs b dan -(a + b) ≤ abs a + abs b. Untuk yang pertama terapkan add_le_add lalu le_abs_self dua kali. Untuk yang kedua, jabarkan menjadi -a + -b dengan neg_add_distrib, terapkan add_le_add lalu neg_le_abs dua kali.",
+        "apply abs_le_of, apply add_le_add, apply le_abs_self, apply le_abs_self, rw [neg_add_distrib], apply add_le_add, apply neg_le_abs, apply neg_le_abs"
+      ]
+    },
+    "abs.c1": {
+      "name": "Tantangan: Nilai mutlak dari nilai mutlak",
+      "teaches": "abs (abs a) = abs a",
+      "hints": [
+        "Mengambil nilai mutlak dua kali tidak mengubah apa pun, karena yang di dalam sudah 0 atau lebih.",
+        "Taruh abs_of_nonneg di apply dan tujuan menjadi 0 ≤ abs a. Terapkan abs_nonneg untuk menutupnya.",
+        "apply abs_of_nonneg, apply abs_nonneg"
+      ]
+    },
+    "abs.c2": {
+      "name": "Tantangan: Jarak tidak peduli urutan",
+      "teaches": "abs (a - b) = abs (b - a). Jarak antara dua bilangan",
+      "hints": [
+        "abs (a - b) adalah jarak antara a dan b. Jaraknya sama diukur dari sisi mana pun. a - b dan b - a saling berlawanan.",
+        "Pakai secara terbalik kartu neg_sub dari dunia «Plus dan Minus», dan a - b di kiri menjadi -(b - a). Buang tandanya dengan abs_neg.",
+        "rw [← neg_sub], rw [abs_neg], rfl"
+      ]
+    },
+    "abs.c3": {
+      "name": "Tantangan: Jika nilai mutlaknya 0",
+      "teaches": "Jika abs a = 0 maka a = 0. Buat a ≤ 0 dan 0 ≤ a secara terpisah lalu gabungkan",
+      "hints": [
+        "Jika jarak dari 0 adalah 0, bilangannya 0. Ini bisa tanpa memisah kasus. Dari dua kartu yang berkata a dan -a paling besar sama dengan nilai mutlak, buat a ≤ 0 dan 0 ≤ a, lalu gabungkan dengan kartu yang berkata lebih kecil atau sama di dua arah berarti sama.",
+        "Keluarkan le_abs_self a dan neg_le_abs a, dan ubah abs a menjadi 0 pada keduanya dengan h, sehingga didapat a ≤ 0 dan -a ≤ 0. Masukkan yang kedua bersama a ke add_le_add_right dan sederhanakan dengan neg_add dan zero_add untuk mendapat 0 ≤ a. Masukkan keduanya ke le_antisymm untuk mendapat a = 0.",
+        "have h2 := le_abs_self a, have h3 := neg_le_abs a, rw [h] at h2, rw [h] at h3, have h4 := add_le_add_right h3 a, rw [neg_add] at h4, rw [zero_add] at h4, have h5 := le_antisymm h2 h4, exact h5"
       ]
     }
   },
@@ -7493,7 +8264,7 @@
       "about": "Bilangan d yang paling sedikit 1 dan paling banyak n membagi faktorial dari n, karena faktorial adalah hasil kali semua bilangan dari 1 sampai n. Kartu ini menerima asumsi 1 ≤ d dan d ≤ n, jadi pakailah dengan have."
     },
     "MyNat.prime_or_composite": {
-      "about": "Bilangan yang paling sedikit 2 adalah bilangan prima, atau punya pembagi yang paling sedikit 2 dan lebih kecil darinya (d lebih kecil dari n ditulis succ d ≤ n). Ini terlihat kalau pembaginya diperiksa satu per satu, jadi kamu menerimanya tanpa bukti. Masukkan asumsi 2 ≤ n dan keluar asumsi \"atau\". Pisahkan dengan cases."
+      "about": "Bilangan yang paling sedikit 2 adalah bilangan prima, atau punya pembagi yang paling sedikit 2 dan lebih kecil darinya (d lebih kecil dari n ditulis succ d ≤ n). Masukkan hipotesis 2 ≤ n dan keluar hipotesis \"atau\". Pisahkan dengan cases."
     },
     "MyNat.prime_factor_self": {
       "about": "Faktor prima dari bilangan prima p adalah p sendiri. Masukkan asumsi Prime p dan keluar \"p punya faktor prima\"."
@@ -7535,7 +8306,7 @@
       "about": "(1 + 1) kali suatu vektor adalah vektor itu dijumlahkan dengan dirinya sendiri."
     },
     "Rng.eq_zero_of_vadd_self": {
-      "about": "Satu-satunya vektor yang tetap sama saat dijumlahkan dengan dirinya sendiri adalah vektor nol. Saat tujuannya \"… = 0\", apply menukarnya menjadi \"apakah ia tetap sama saat dijumlahkan dengan dirinya sendiri?\". Buktinya sama dengan eq_zero_of_add_self pada gelanggang, jadi kartu ini diterima tanpa bukti."
+      "about": "Satu-satunya vektor yang tetap sama saat dijumlahkan dengan dirinya sendiri adalah vektor nol. Saat tujuannya \"… = 0\", apply menukarnya menjadi \"apakah ia tetap sama saat dijumlahkan dengan dirinya sendiri?\"."
     },
     "Rng.zero_smul": {
       "about": "Bilangan 0 kali suatu vektor adalah vektor nol. 0 di kiri adalah bilangan dan 0 di kanan adalah vektor nol."
@@ -7547,7 +8318,7 @@
       "about": "Vektor nol tetap vektor nol, seberapa pun diregangkan."
     },
     "Rng.eq_vneg_of_vadd_eq_zero": {
-      "about": "Vektor yang menghasilkan vektor nol saat dijumlahkan dengan u adalah -u. Saat tujuannya \"… = -u\", apply menukarnya menjadi \"apakah jumlahnya vektor nol?\". Buktinya sama dengan eq_neg_of_add_eq_zero pada gelanggang, jadi kartu ini diterima tanpa bukti."
+      "about": "Vektor yang menghasilkan vektor nol saat dijumlahkan dengan u adalah -u. Saat tujuannya \"… = -u\", apply menukarnya menjadi \"apakah jumlahnya vektor nol?\"."
     },
     "Rng.neg_smul": {
       "about": "-a kali suatu vektor adalah lawan dari a kali vektor itu."
@@ -7571,7 +8342,7 @@
       "about": "(a - b) kali suatu vektor adalah a kali dikurangi b kali."
     },
     "Rng.eq_of_vsub_eq_zero": {
-      "about": "Jika selisihnya vektor nol, kedua vektor itu sama. Masukkan asumsi u - v = 0 dan keluar u = v. Buktinya sama dengan eq_of_sub_eq_zero pada gelanggang, jadi kartu ini diterima tanpa bukti."
+      "about": "Jika selisihnya vektor nol, kedua vektor itu sama. Masukkan hipotesis u - v = 0 dan keluar u = v."
     },
     "Rng.f_add": {
       "about": "Aturan 1 pemetaan linear: f mengirim jumlah ke jumlah."
@@ -7676,7 +8447,7 @@
       "about": "Peluang tidak terjadi adalah 1 dikurangi peluang terjadi."
     },
     "Rng.compl_univ": {
-      "about": "Aturan kejadian: komplemen kejadian pasti adalah kejadian mustahil."
+      "about": "Komplemen kejadian pasti adalah kejadian mustahil."
     },
     "Rng.P_empty": {
       "about": "Peluang kejadian mustahil adalah 0."
@@ -7685,10 +8456,10 @@
       "about": "Mengurangi 0 tidak mengubah apa pun."
     },
     "Rng.split": {
-      "about": "Aturan kejadian: A adalah gabungan \"A dan B\" dengan \"A dan bukan B\"."
+      "about": "A adalah gabungan \"A dan B\" dengan \"A dan bukan B\"."
     },
     "Rng.split_disj": {
-      "about": "Aturan kejadian: \"A dan B\" dan \"A dan bukan B\" tidak terjadi bersamaan. Taruh di have, isi dua kejadian, dan pakai sebagai hipotesis."
+      "about": "\"A dan B\" dan \"A dan bukan B\" tidak terjadi bersamaan. Taruh di have, isi dua kejadian, dan pakai sebagai hipotesis."
     },
     "Rng.P_split": {
       "about": "Peluang A terbagi menjadi sisi ketika B terjadi dan sisi ketika B tidak terjadi. Jika dipakai terbalik, P A dipecah menjadi jumlah dua bagian."
@@ -7697,10 +8468,10 @@
       "about": "Peluang A terjadi dan B tidak adalah peluang A dikurangi peluang keduanya terjadi."
     },
     "Rng.union_rest": {
-      "about": "Aturan kejadian: A digabung dengan \"bagian B yang bukan A\" adalah A ∪ B."
+      "about": "A digabung dengan \"bagian B yang bukan A\" adalah A ∪ B."
     },
     "Rng.rest_disj": {
-      "about": "Aturan kejadian: A dan \"bagian B yang bukan A\" tidak terjadi bersamaan. Taruh di have, isi dua kejadian, dan pakai sebagai hipotesis."
+      "about": "A dan \"bagian B yang bukan A\" tidak terjadi bersamaan. Taruh di have, isi dua kejadian, dan pakai sebagai hipotesis."
     },
     "Rng.P_union_rest": {
       "about": "Memecah peluang gabungan menjadi dua bagian yang tidak beririsan: seluruh A dan bagian B yang bukan A."
@@ -7721,7 +8492,7 @@
       "about": "Dengan kejadian pasti sebagai syarat, hasilnya peluang biasa."
     },
     "Rng.inter_self": {
-      "about": "Aturan kejadian: \"A dan A\" adalah A."
+      "about": "\"A dan A\" adalah A."
     },
     "Rng.bayes": {
       "about": "Teorema Bayes: membalik syarat. Peluang A dengan syarat B dikali peluang B sama dengan peluang B dengan syarat A dikali peluang A."
@@ -7773,6 +8544,255 @@
     },
     "Rng.cov_center": {
       "about": "Kovariansi adalah nilai harapan dari hasil kali simpangan masing-masing terhadap rata-ratanya."
+    },
+    "MyNat.not_two_le_zero": {
+      "about": "0 bukan bilangan yang paling sedikit 2. Masukkan hipotesis 2 ≤ 0 dan keluar False."
+    },
+    "MyNat.prime_of_no_divisor": {
+      "about": "Bilangan yang paling sedikit 2 dan tidak punya satu pun pembagi yang paling sedikit 2 dan lebih kecil darinya adalah bilangan prima. Kartu ini menerima dua hipotesis, jadi dipakai dengan have. Jika hanya satu yang dimasukkan, keluar panah yang menunggu hipotesis satunya."
+    },
+    "MyNat.divisor_or_none": {
+      "about": "Aturan: pembagi n yang paling sedikit 2 dan lebih kecil dari n itu ada, atau tidak ada sama sekali (d lebih kecil dari n ditulis succ d ≤ n). \"Ada atau tidak ada\" adalah aturan logika. Ambil dengan have lalu pisahkan dengan cases."
+    },
+    "Rng.vneg_vadd": {
+      "about": "Vektor lawan yang dijumlahkan di depan juga menghasilkan vektor nol."
+    },
+    "Rng.vneg_vadd_cancel_left": {
+      "about": "Membatalkan dari depan vektor yang tadi dijumlahkan. -u dan u bertemu lalu hilang."
+    },
+    "Rng.vadd_left_cancel": {
+      "about": "Penghapus: jika kedua ruas persamaan diawali vektor yang sama, kamu bisa menghapusnya. Masukkan hipotesis u + v = u + w dan kamu mendapat v = w."
+    },
+    "Rng.univ_inter": {
+      "about": "Menghubungkan kejadian pasti di depan dengan \"dan\" tidak mengubah apa pun."
+    },
+    "Rng.union_comm": {
+      "about": "Aturan kejadian: \"A atau B\" dan \"B atau A\" adalah kejadian yang sama."
+    },
+    "Rng.union_empty": {
+      "about": "Aturan kejadian: menghubungkan dengan \"atau\" ke kejadian mustahil tidak mengubah apa pun."
+    },
+    "Rng.inter_union": {
+      "about": "Aturan kejadian: ∩ dibagikan ke ∪. Bentuknya seperti mul_add pada gelanggang."
+    },
+    "Rng.inter_assoc": {
+      "about": "Aturan kejadian: dengan ∩ pada tiga kejadian, memindahkan kurung memberi kejadian yang sama."
+    },
+    "Rng.inter_empty": {
+      "about": "Menghubungkan dengan \"dan\" ke kejadian mustahil menghasilkan kejadian mustahil."
+    },
+    "Rng.union_distrib": {
+      "about": "Aturan kejadian: ∪ dibagikan ke ∩. Ini pasangan inter_union, dan aturan yang tidak dimiliki gelanggang. Kamu juga bisa menaruhnya di have, mengisi tiga kejadian, dan mengambilnya sebagai hipotesis."
+    },
+    "Rng.union_self": {
+      "about": "\"A atau A\" adalah A."
+    },
+    "Rng.union_assoc": {
+      "about": "Aturan kejadian: dengan ∪ pada tiga kejadian, memindahkan kurung memberi kejadian yang sama."
+    },
+    "Rng.union_univ": {
+      "about": "Menghubungkan dengan \"atau\" ke kejadian pasti menghasilkan kejadian pasti."
+    },
+    "Rng.union_inter": {
+      "about": "Membagikan ∩ dari belakang. Ini inter_union yang dibalik."
+    },
+    "Rng.compl_unique": {
+      "about": "Komplemen hanya ada satu. Kejadian yang tidak bisa terjadi bersamaan dengan A dan yang digabung dengan A menghasilkan Ω adalah Aᶜ. Taruh di have, masukkan kedua hipotesis, dan keluar B = Aᶜ."
+    },
+    "Rng.lt_trans": {
+      "about": "Aturan urutan: jika a < b dan b < c maka a < c. Kartu ini menerima dua hipotesis, jadi pakai dengan have. Kita menerimanya tanpa bukti."
+    },
+    "Rng.lt_irrefl": {
+      "about": "Aturan urutan: tidak ada bilangan yang lebih kecil dari dirinya sendiri. Terapkan pada hipotesis berbentuk a < a dan hipotesis itu menjadi False. Kita menerimanya tanpa bukti."
+    },
+    "Rng.le_def": {
+      "about": "Definisi: a ≤ b adalah singkatan dari a < b ∨ a = b. Pakai rw untuk membuka singkatannya, dan nyalakan ← untuk melipatnya kembali."
+    },
+    "Rng.lt_trichotomy": {
+      "about": "Aturan urutan: dua bilangan itu lebih kecil, sama, atau lebih besar. Taruh di have dengan dua bilangan untuk mendapat hipotesis itu, lalu pisah dengan cases. Kita menerimanya tanpa bukti."
+    },
+    "Rng.add_lt_add_right": {
+      "about": "Aturan urutan: menambah bilangan yang sama di belakang kedua sisi mempertahankan «lebih kecil». Taruh di have dengan satu hipotesis dan bilangan yang ditambahkan. Kita menerimanya tanpa bukti."
+    },
+    "Rng.mul_pos": {
+      "about": "Aturan urutan: hasil kali bilangan positif adalah positif. Kartu ini menerima dua hipotesis, jadi pakai dengan have. Kita menerimanya tanpa bukti."
+    },
+    "Rng.half_def": {
+      "about": "Definisi: half adalah kebalikan dari 1 + 1. Pakai rw untuk membuka half."
+    },
+    "Rng.abs_of_nonneg": {
+      "about": "Definisi nilai mutlak, bagian 1: nilai mutlak bilangan yang 0 atau lebih adalah bilangan itu sendiri. Lewatkan hipotesis 0 ≤ a dan keluar abs a = a."
+    },
+    "Rng.abs_of_neg": {
+      "about": "Definisi nilai mutlak, bagian 2: nilai mutlak bilangan negatif adalah bilangan itu tanpa tandanya. Lewatkan hipotesis a < 0 dan keluar abs a = -a."
+    },
+    "Rng.lt_asymm": {
+      "about": "Tidak mungkin a < b dan b < a. Lewatkan kedua hipotesis dan keluar False."
+    },
+    "Rng.ne_of_gt": {
+      "about": "Bilangan yang lebih kecil dan yang lebih besar itu berbeda. Lewatkan hipotesis a < b dan keluar b ≠ a. Dipakai untuk mendapat bahwa bilangan positif bukan 0."
+    },
+    "Rng.le_of_lt": {
+      "about": "Lebih kecil berarti lebih kecil atau sama. Kartu ini mengubah hipotesis a < b menjadi a ≤ b, atau tujuan a ≤ b menjadi a < b."
+    },
+    "Rng.le_refl": {
+      "about": "Setiap bilangan lebih kecil atau sama dengan dirinya sendiri. Jika tujuannya a ≤ a, kartu ini menyelesaikannya."
+    },
+    "Rng.lt_of_le_of_lt": {
+      "about": "Menyambung a ≤ b dan b < c memberi a < c. Kartu ini menerima dua hipotesis, jadi pakai dengan have."
+    },
+    "Rng.lt_of_lt_of_le": {
+      "about": "Menyambung a < b dan b ≤ c memberi a < c. Kartu ini menerima dua hipotesis, jadi pakai dengan have."
+    },
+    "Rng.le_trans": {
+      "about": "Menyambung a ≤ b dan b ≤ c memberi a ≤ c. Kartu ini menerima dua hipotesis, jadi pakai dengan have."
+    },
+    "Rng.le_or_lt": {
+      "about": "Untuk dua bilangan a dan b, a ≤ b atau b < a. Taruh di have dengan dua bilangan lalu pisah dengan cases."
+    },
+    "Rng.le_antisymm": {
+      "about": "Jika a ≤ b dan b ≤ a maka a = b. Dipakai untuk menunjukkan dua bilangan sama lewat dua pertidaksamaan."
+    },
+    "Rng.add_lt_add_left": {
+      "about": "Menambah bilangan yang sama di depan kedua sisi mempertahankan «lebih kecil». Taruh di have dengan satu hipotesis dan bilangan yang ditambahkan."
+    },
+    "Rng.add_lt_add": {
+      "about": "Menjumlahkan dua «lebih kecil» sisi demi sisi. Jika a < b dan c < d maka a + c < b + d."
+    },
+    "Rng.neg_pos_of_neg": {
+      "about": "Lawan bilangan negatif adalah positif. Lewatkan hipotesis a < 0 dan keluar 0 < -a."
+    },
+    "Rng.neg_neg_of_pos": {
+      "about": "Lawan bilangan positif adalah negatif. Lewatkan hipotesis 0 < a dan keluar -a < 0."
+    },
+    "Rng.sub_pos": {
+      "about": "Jika a < b maka b - a positif. Kartu ini mengubah pertidaksamaan menjadi perbandingan dengan 0."
+    },
+    "Rng.lt_of_sub_pos": {
+      "about": "Jika b - a positif maka a < b. Ini sub_pos yang dijalani terbalik."
+    },
+    "Rng.neg_lt_neg": {
+      "about": "Mengambil lawan di kedua sisi membalik pertidaksamaan. Lewatkan hipotesis a < b dan keluar -b < -a."
+    },
+    "Rng.add_le_add_right": {
+      "about": "Menambah bilangan yang sama di belakang kedua sisi ≤. Taruh di have dengan satu hipotesis dan bilangan yang ditambahkan."
+    },
+    "Rng.add_le_add": {
+      "about": "Menjumlahkan dua ≤ sisi demi sisi. Jika a ≤ b dan c ≤ d maka a + c ≤ b + d."
+    },
+    "Rng.not_lt_of_le": {
+      "about": "a ≤ b dan b < a tidak bisa benar bersamaan. Lewatkan kedua hipotesis dan keluar False."
+    },
+    "Rng.lt_or_gt_of_ne": {
+      "about": "Jika dua bilangan berbeda, salah satunya lebih kecil. Lewatkan hipotesis a ≠ b dan keluar a < b ∨ b < a."
+    },
+    "Rng.lt_of_double_lt": {
+      "about": "Jika dua kali lipatnya lebih kecil, bilangannya juga lebih kecil. Lewatkan hipotesis a + a < b + b dan keluar a < b."
+    },
+    "Rng.mul_lt_mul_left": {
+      "about": "Mengalikan dengan bilangan positif di depan kedua sisi mempertahankan «lebih kecil». Lewatkan 0 < c dan a < b dan keluar c * a < c * b."
+    },
+    "Rng.mul_lt_mul_right": {
+      "about": "Mengalikan dengan bilangan positif di belakang kedua sisi mempertahankan «lebih kecil». Lewatkan 0 < c dan a < b dan keluar a * c < b * c."
+    },
+    "Rng.zero_lt_one": {
+      "about": "0 lebih kecil dari 1. Taruh di have untuk mengeluarkannya sebagai hipotesis."
+    },
+    "Rng.zero_lt_two": {
+      "about": "1 + 1 positif. Taruh di have untuk mengeluarkannya, atau serahkan langsung ke tujuan."
+    },
+    "Rng.lt_add_one": {
+      "about": "Setiap bilangan membesar kalau ditambah 1. Taruh di have dengan satu bilangan untuk mendapat a < a + 1."
+    },
+    "Rng.mul_lt_mul_of_neg": {
+      "about": "Mengalikan kedua sisi dengan bilangan negatif membalik pertidaksamaan. Lewatkan c < 0 dan a < b dan keluar c * b < c * a."
+    },
+    "Rng.mul_self_nonneg": {
+      "about": "Kuadrat bilangan apa pun adalah 0 atau lebih. Taruh di have dengan satu bilangan untuk mendapat 0 ≤ a * a."
+    },
+    "Rng.mul_le_mul_left": {
+      "about": "Mengalikan di depan kedua sisi ≤ dengan bilangan yang 0 atau lebih. Lewatkan 0 ≤ c dan a ≤ b dan keluar c * a ≤ c * b."
+    },
+    "Rng.mul_nonneg": {
+      "about": "Hasil kali bilangan yang 0 atau lebih adalah 0 atau lebih. Kartu ini menerima dua hipotesis, jadi pakai dengan have."
+    },
+    "Rng.mul_le_mul": {
+      "about": "Mengalikan dua ≤ di antara bilangan yang 0 atau lebih. Taruh keempat hipotesis (a ≤ b, c ≤ d, 0 ≤ a, 0 ≤ d) di have secara berurutan dan keluar a * c ≤ b * d."
+    },
+    "Rng.mul_inv_of_pos": {
+      "about": "Bilangan positif kali kebalikannya adalah 1. Lewatkan hipotesis 0 < a dan keluar a * a⁻¹ = 1."
+    },
+    "Rng.inv_pos": {
+      "about": "Kebalikan bilangan positif adalah positif. Lewatkan hipotesis 0 < a dan keluar 0 < a⁻¹."
+    },
+    "Rng.half_pos": {
+      "about": "half positif. Taruh di have untuk mengeluarkannya, atau serahkan langsung ke tujuan."
+    },
+    "Rng.two_halves": {
+      "about": "Setengah tambah setengah adalah 1."
+    },
+    "Rng.half_add_half": {
+      "about": "Setengah dari sebuah bilangan tambah setengahnya adalah bilangan itu. Dipakai untuk membelah bilangan positif menjadi dua bagian sama."
+    },
+    "Rng.mul_half_pos": {
+      "about": "Setengah dari bilangan positif adalah positif. Lewatkan hipotesis 0 < a dan keluar 0 < a * half."
+    },
+    "Rng.exists_lt_both": {
+      "about": "Untuk dua bilangan positif ada bilangan positif e yang tidak di atas keduanya. Apa pun yang lebih kecil dari e juga lebih kecil dari a dan lebih kecil dari b. Dipakai untuk memenuhi dua syarat sekaligus."
+    },
+    "Rng.mul_lt_mul": {
+      "about": "Mengalikan dua «lebih kecil» di antara bilangan positif. Taruh keempat hipotesis (a < b, c < d, 0 < a, 0 < c) di have secara berurutan dan keluar a * c < b * d."
+    },
+    "Rng.exists_between": {
+      "about": "Di antara dua bilangan selalu ada bilangan lain. Lewatkan hipotesis a < b dan keluar hipotesis bahwa bilangan seperti itu ada."
+    },
+    "Rng.inv_lt_inv": {
+      "about": "Di antara bilangan positif, yang lebih besar punya kebalikan yang lebih kecil. Lewatkan 0 < a dan a < b dan keluar b⁻¹ < a⁻¹."
+    },
+    "Rng.abs_one": {
+      "about": "Nilai mutlak 1 adalah 1."
+    },
+    "Rng.abs_zero": {
+      "about": "Nilai mutlak 0 adalah 0."
+    },
+    "Rng.abs_nonneg": {
+      "about": "Nilai mutlak selalu 0 atau lebih. Taruh di have dengan satu bilangan untuk mendapat 0 ≤ abs a."
+    },
+    "Rng.abs_of_nonpos": {
+      "about": "Nilai mutlak bilangan yang 0 atau kurang adalah bilangan itu tanpa tandanya. Lewatkan hipotesis a ≤ 0 dan keluar abs a = -a."
+    },
+    "Rng.le_abs_self": {
+      "about": "Tidak ada bilangan yang lebih besar dari nilai mutlaknya. Taruh di have dengan satu bilangan untuk mendapat a ≤ abs a."
+    },
+    "Rng.abs_neg": {
+      "about": "Nilai mutlak dari lawan sama dengan nilai mutlak bilangannya."
+    },
+    "Rng.neg_le_abs": {
+      "about": "Lawannya juga tidak lebih besar dari nilai mutlak. Taruh di have dengan satu bilangan untuk mendapat -a ≤ abs a."
+    },
+    "Rng.abs_le_of": {
+      "about": "Jika a ≤ b dan -a ≤ b maka abs a ≤ b. Kartu ini mengubah pertidaksamaan tentang nilai mutlak menjadi dua yang tanpa nilai mutlak."
+    },
+    "Rng.abs_lt_of": {
+      "about": "Jika a < b dan -a < b maka abs a < b. Kartu ini mengubah pertidaksamaan tentang nilai mutlak menjadi dua yang tanpa nilai mutlak."
+    },
+    "Rng.abs_mul_of_nonneg": {
+      "about": "Bilangan yang 0 atau lebih boleh keluar dari nilai mutlak. Lewatkan hipotesis 0 ≤ a dan keluar abs (a * b) = a * abs b."
+    },
+    "Rng.abs_mul": {
+      "about": "Nilai mutlak hasil kali adalah hasil kali nilai mutlak."
+    },
+    "Rng.abs_add": {
+      "about": "Pertidaksamaan segitiga: nilai mutlak sebuah jumlah tidak lebih besar dari jumlah nilai mutlaknya. Taruh di have dengan dua bilangan."
+    },
+    "Rng.abs_abs": {
+      "about": "Mengambil nilai mutlak dua kali tidak mengubah apa pun."
+    },
+    "Rng.abs_sub_comm": {
+      "about": "Jarak antara dua bilangan sama diukur dari sisi mana pun."
+    },
+    "Rng.eq_zero_of_abs_eq_zero": {
+      "about": "Bilangan yang nilai mutlaknya 0 adalah 0. Lewatkan hipotesis abs a = 0 dan keluar a = 0."
     }
   }
 }

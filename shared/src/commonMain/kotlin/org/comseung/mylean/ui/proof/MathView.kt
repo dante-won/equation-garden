@@ -36,6 +36,7 @@ import org.comseung.mylean.core.game.Board
 import org.comseung.mylean.core.game.ExprText
 import org.comseung.mylean.core.model.expr.Expr
 import org.comseung.mylean.core.model.expr.ExprPath
+import org.comseung.mylean.core.model.expr.Kinds
 import org.comseung.mylean.core.model.expr.Written
 import org.comseung.mylean.core.model.expr.write
 import org.comseung.mylean.core.ui.GardenDimens
@@ -109,10 +110,10 @@ class BoardExpr(val text: String, val expr: Expr?) {
      * 곱과 그 안의 수가 함께 고를 자리이면 그 곱은 가운뎃점으로 적는다.
      */
     fun written(pretty: Boolean, places: List<ExprPath> = emptyList()): Written =
-        expr?.let { Board.write(it, pretty, places) } ?: Written(text, emptyList())
+        expr?.let { Board.write(it, pretty, places) } ?: Written(Kinds.inText(text), emptyList())
 
     /** [path] 의 하위 식만 따로 적은 것(자리 단추의 글). 그런 자리가 없으면 null. */
-    fun part(path: ExprPath, pretty: Boolean): Written? = expr?.let { Board.at(it, path) }?.write(pretty)
+    fun part(path: ExprPath, pretty: Boolean): Written? = expr?.let { Board.at(it, path) }?.write(pretty, kinds = true)
 }
 
 /**
@@ -129,7 +130,7 @@ fun mathText(text: String, small: Boolean = true): AnnotatedString {
 
 fun mathText(text: String, pretty: Boolean, small: Boolean = true): AnnotatedString {
     val expr = if (pretty) Board.expr(text, null) else null
-    return if (expr == null) AnnotatedString(ExprText.forDisplay(text)) else buildAnnotatedString { appendMath(expr.write(pretty = true), small) }
+    return if (expr == null) AnnotatedString(ExprText.forDisplay(Kinds.inText(text))) else buildAnnotatedString { appendMath(expr.write(pretty = true, kinds = true), small) }
 }
 
 /**

@@ -133,8 +133,7 @@ def witnessJson (target : Expr) (rules : Rules) : MetaM (Option Json) := do
   let body ← withLocalDeclD (Name.mkSimple blankStandIn) dom fun x => do
     let b := (mkApp pred x).headBeta
     return (fill ((← ppShown b)), mapStrings fill (← exprTree b))
-  let ops := rules.useOps.toArray.map fun op =>
-    Json.mkObj [("text", Json.str op), ("kind", Json.str (useOpKind op))]
+  let ops := useOpChips rules.useOps
   return some <| Json.mkObj [
     ("var", Json.str blank),
     ("body", Json.str body.1),
@@ -158,8 +157,7 @@ def chipsJson (rules : Rules) : MetaM (Option Json) := do
     if t.isConstOf rules.carrier || (rules.carrier == `Prop && t.isProp)
         || (rules.carrier == `Rng.R && (t.isConstOf `Rng.V || t.isConstOf `Rng.Ev)) then
       vars := vars.push (toString ld.userName)
-  let ops := rules.useOps.toArray.map fun op =>
-    Json.mkObj [("text", Json.str op), ("kind", Json.str (useOpKind op))]
+  let ops := useOpChips rules.useOps
   return some <| Json.mkObj [
     ("vars", toJson vars),
     ("nums", toJson rules.useNums),
