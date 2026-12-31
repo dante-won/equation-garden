@@ -1,0 +1,4 @@
+- Tema escuro: escolha Padrão do sistema, Claro ou Escuro em "Tema" nos Ajustes.
+- A música continua tocando quando você gira a tela.
+- A mão de uma fase não mostra mais cartas de outras árvores que não podem ser usadas ali (vetores, eventos).
+- O mundo Funções e a árvore de Cálculo agora usam o nome "função inversa" nas explicações.
