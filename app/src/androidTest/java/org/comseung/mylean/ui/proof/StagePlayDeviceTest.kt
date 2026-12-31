@@ -333,7 +333,9 @@ class StagePlayDeviceTest {
                         tapCard(arg)
                     } else {
                         // `(succ n)`, `(a - k)` 처럼 만든 수는 use 와 같이 칩을 차례로 누른다: succ, n 그리고 a, -, k.
-                        val tokens = chipTokens(arg)
+                        // 부호도 되는 `-` 칩이 있는 판에서는 `-a` 를 -, a 로 누른다.
+                        val signed = rule.onAllNodesWithTag(ProofTags.useChip("-")).fetchSemanticsNodes().isNotEmpty()
+                        val tokens = chipTokens(if (signed) arg.replace("-", " - ") else arg)
                         // 둘째 칸부터 앞에 붙는 칩(`f`)으로 시작하면 그 칸을 먼저 누른다. 누르지 않으면 앞 칸의 값을 감싼다(`f (f x)`).
                         if (num > 0 && state.value.chips?.ops?.any { it.text == tokens.first() } == true) {
                             rule.onNodeWithTag(ProofTags.haveNum(num)).reach().performClick()
@@ -446,9 +448,9 @@ class StagePlayDeviceTest {
         throw AssertionError("칩으로 $expr 를 만들지 못함 (${state.value.input})")
     }
 
-    /** 값을 누를 칩으로 나눈다. 괄호는 떼고, 뒤에 붙는 `⁻¹` 은 따로 누르는 칩이다: `a⁻¹ * b` 는 a, ⁻¹, *, b. */
+    /** 값을 누를 칩으로 나눈다. 괄호는 떼고, 뒤에 붙는 `⁻¹` 과 `ᶜ` 은 따로 누르는 칩이다: `a⁻¹ * b` 는 a, ⁻¹, *, b. */
     private fun chipTokens(expr: String): List<String> =
-        expr.replace("(", " ").replace(")", " ").replace("⁻¹", " ⁻¹ ").split(' ').filter { it.isNotEmpty() }
+        expr.replace("(", " ").replace(")", " ").replace("⁻¹", " ⁻¹ ").replace("ᶜ", " ᶜ ").split(' ').filter { it.isNotEmpty() }
 
     /** [text] 의 첫 글자가 여는 괄호일 때 짝이 되는 닫는 괄호의 자리. 없으면 -1. */
     private fun closes(text: String): Int {
