@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
@@ -431,10 +432,16 @@ private fun SortPicker(letter: String, sort: Greenhouse.Sort, options: List<Gree
             Text(sort.label, color = if (sort == Greenhouse.Sort.NAT) GardenPalette.Mute else GardenPalette.CustomInk, fontWeight = FontWeight.Medium, fontSize = 14.sp)
             Text("▾", color = GardenPalette.Mute, fontSize = 12.sp)
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        // 어두운 테마에서는 목록의 바탕이 화면 바탕과 거의 같아서, 테두리로 가장자리를 보여 준다.
+        DropdownMenu(
+            expanded = open,
+            onDismissRequest = { open = false },
+            containerColor = GardenPalette.Panel,
+            border = BorderStroke(1.dp, GardenPalette.Line),
+        ) {
             for (option in options) {
                 DropdownMenuItem(
-                    text = { Text(option.label + (option.hint?.let { " · $it" } ?: "")) },
+                    text = { Text(option.label + (option.hint?.let { " · $it" } ?: ""), color = GardenPalette.Ink) },
                     onClick = {
                         open = false
                         onPick(option)

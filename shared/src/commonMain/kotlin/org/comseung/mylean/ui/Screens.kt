@@ -52,6 +52,7 @@ import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.unit.dp
 import org.comseung.mylean.res.*
 import org.comseung.mylean.core.ui.ThemeChoice
+import org.comseung.mylean.ui.garden.LightIconsOnSky
 import org.comseung.mylean.audio.MusicChoice
 import org.comseung.mylean.audio.Track
 import androidx.compose.material3.TextButton
@@ -131,6 +132,8 @@ fun GardenHomeScreen(content: ContentStatus, onOpenStage: (StageId) -> Unit) {
  */
 @Composable
 fun LoadingScreen() {
+    // 바탕이 남보라 밤이라 상태 표시줄의 아이콘은 테마와 상관없이 밝은 색이다(정원의 하늘과 같다).
+    LightIconsOnSky()
     Box(modifier = Modifier.fillMaxSize().background(GardenPalette.Night).testTag("loading")) {
         Image(
             painterResource(Res.drawable.ic_launcher_foreground),
