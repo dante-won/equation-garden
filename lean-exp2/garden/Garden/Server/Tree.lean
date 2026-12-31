@@ -83,9 +83,18 @@ partial def exprTree (e : Expr) (path : Array Nat := #[]) : MetaM Json := do
     | .const c _ =>
       if c == ``Exists && args.size == 2 then
         if let .lam n d b bi := args[1]! then
-          return ← withLocalDecl n bi d fun x => do
+          -- The body may speak of a letter of the board with the binder's own name
+          -- (`∃ e, … y < e * k` where the second `e` is the board's). Lean prints the binder as `e_1` then.
+          -- Name it the same way here, or the parts would show the board's letter as `e✝`.
+          let used ← (collectFVars {} b).fvarIds.mapM (·.getUserName)
+          let mut name := n
+          let mut i := 1
+          while used.contains name do
+            name := n.appendIndexAfter i
+            i := i + 1
+          return ← withLocalDecl name bi d fun x => do
             let body ← exprTree (b.instantiate1 x) (path.push 0)
-            return mk [("op", Json.str "∃"), ("args", Json.arr #[body]), ("binder", Json.str (toString n))]
+            return mk [("op", Json.str "∃"), ("args", Json.arr #[body]), ("binder", Json.str (toString name))]
       let info ← getFunInfoNArgs f args.size
       let mut explicit : Array Expr := #[]
       for i in [0:args.size] do
@@ -94,6 +103,10 @@ partial def exprTree (e : Expr) (path : Array Nat := #[]) : MetaM Json := do
       -- `x ∈ A` is `Membership.mem A x`: the element is written first.
       let shown := if c == ``Membership.mem && explicit.size == 2 then #[explicit[1]!, explicit[0]!] else explicit
       opNode (opName c) shown
+    -- A function that is a letter of the board (`f : R → R` in the real tree): `f x` is read like `abs x`.
+    | .fvar id =>
+      let name ← id.getUserName
+      opNode (toString name) args
     | _ => return mk [("op", Json.str str), ("args", Json.arr #[])]
 
 /-- How the number asked for is written in `witness`: the blank the app draws, so

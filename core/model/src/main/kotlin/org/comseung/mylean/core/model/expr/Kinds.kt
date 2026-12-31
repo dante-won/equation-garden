@@ -11,6 +11,7 @@ object Kinds {
     private val KEYS = mapOf(
         "MyNat" to "kind.nat", "G" to "kind.group", "R" to "kind.ring", "Prop" to "kind.prop",
         "U" to "kind.element", "V" to "kind.vector", "Ev" to "kind.event", SET_TYPE to "kind.set",
+        "R → R" to "kind.fn",
     )
     private val GROUP = Regex("""\(([^:()]+) : ([^()]+)\)""")
     private val BINDER = Regex("""[∀∃] (?:\([^:()]+ : [^()]+\) ?)+,""")

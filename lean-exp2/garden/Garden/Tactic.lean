@@ -256,7 +256,12 @@ meta def evalObtain (h : Syntax) : TacticM Unit := withMainContext do
   let type ← withReducibleAndInstances (whnf (← instantiateMVars d.type))
   unless type.isAppOfArity ``Exists 2 do
     throwErrorAt h "가정 {h.getId} 에는 꺼낼 수가 없습니다. obtain 은 a ≤ b 처럼 \"어떤 수를 더하면\"이라는 가정에 씁니다"
+  -- On a board with a function (`f : R → R`) the letters `f` and `g` stay names of functions.
+  let mut hasFn := false
+  for l in lctx do
+    if !l.isImplementationDetail && l.type.isArrow && !(← isProp l.type) then hasFn := true
   let taken (n : Name) : Bool := (lctx.findFromUserName? n).isSome
+    || (hasFn && (n == `f || n == `g))
   let some x := obtainNames.find? fun x => !taken (Name.mkSimple x) && !taken (Name.mkSimple ("h" ++ x))
     | throwError "새 수에 붙일 이름이 남지 않았습니다"
   let xId := mkIdent (Name.mkSimple x)

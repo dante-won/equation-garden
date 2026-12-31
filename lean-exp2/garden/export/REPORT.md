@@ -1,6 +1,6 @@
 # export-content report
 
-contentVersion `1d4c8e3b733934b7`, Lean 4.33.0
+contentVersion `2b8e7ece0fc7fb53`, Lean 4.33.0
 
 | stage | name | par | moves in the model proof | cards the proof uses |
 | --- | --- | --- | --- | --- |
@@ -822,6 +822,86 @@ contentVersion `1d4c8e3b733934b7`, Lean 4.33.0
 | abs.c1 | 도전: 절댓값의 절댓값 | 2 | 2 | abs_of_nonneg, abs_nonneg |
 | abs.c2 | 도전: 거리는 순서를 가리지 않는다 | 3 | 3 | neg_sub, abs_neg |
 | abs.c3 | 도전: 절댓값이 0이면 | 9 | 9 | le_antisymm, le_abs_self, zero_add, neg_add, add_le_add_right, neg_le_abs |
+| limit.1 | 극한 | 4 | 4 | lim_def, zero_lt_one |
+| limit.2 | 상수 함수의 극한 | 13 | 13 | lim_def, zero_lt_one, sub_self, abs_zero |
+| limit.3 | 연습: 그대로 내놓는 함수 | 11 | 11 | lim_def |
+| limit.4 | 같은 수를 더한 둘의 차 | 7 | 7 | sub_def, neg_add_distrib, add_comm, add_assoc, add_neg_cancel_right |
+| limit.5 | 연습: 옮긴 함수 | 12 | 12 | lim_def, add_sub_add_right |
+| limit.6 | 거리로 누르기 | 12 | 12 | lim_def, lt_of_le_of_lt |
+| limit.7 | 다른 점에서 같은 함수 | 17 | 17 | lim_def |
+| limit.8 | 연습: 반대수끼리의 차 | 4 | 4 | sub_def, neg_add_distrib |
+| limit.9 | 반대 함수의 극한 | 18 | 18 | lim_def, neg_sub_neg, abs_neg |
+| limit.10 | 가까우면 크기도 비슷하다 | 6 | 6 | add_comm, lt_of_le_of_lt, sub_add_cancel, abs_add, add_lt_add_right |
+| limit.11 | 극한이 있으면 근처에서 갇힌다 | 14 | 14 | lim_def, zero_lt_one, abs_lt_add_of_sub |
+| limit.12 | 보스: 양수를 곱한 함수 | 29 | 29 | lim_def, mul_pos, inv_pos, mul_sub, abs_mul, abs_of_nonneg, le_of_lt, one_mul, mul_inv_of_pos, mul_assoc, mul_comm, mul_lt_mul_left |
+| limit.c1 | 도전: 카드로 극한 구하기 | 3 | 3 | lim_neg, lim_id |
+| limit.c2 | 도전: 뒤집어 옮긴 함수 | 18 | 18 | lim_def, neg_sub, neg_sub_neg, abs_neg, sub_def, add_sub_add_right |
+| limlaw.1 | 합끼리의 차 | 10 | 10 | sub_def, neg_add_distrib, add_assoc, add_comm |
+| limlaw.2 | 삼각부등식으로 더하기 | 4 | 4 | lt_of_le_of_lt, abs_add, add_lt_add |
+| limlaw.3 | 연습: 반씩 모으기 | 3 | 3 | half_add_half, abs_add_lt |
+| limlaw.4 | 합의 극한 | 29 | 29 | lim_def, mul_half_pos, exists_lt_both, add_sub_add_comm, abs_add_lt_of_halves |
+| limlaw.5 | 연습: 0을 빼기 | 4 | 4 | sub_def, neg_zero, add_zero |
+| limlaw.6 | 0 이상인 수끼리 곱하기 | 6 | 6 | lt_of_le_of_lt, mul_le_mul_left, le_of_lt, mul_lt_mul_right |
+| limlaw.7 | 0으로 가는 함수와 갇힌 함수의 곱 | 30 | 30 | lim_def, mul_pos, inv_pos, sub_zero_right, abs_mul, mul_one, mul_inv_of_pos, mul_comm, mul_assoc, mul_lt_mul_of_nonneg, abs_nonneg |
+| limlaw.8 | 연습: 작거나 같다도 뒤집힌다 | 7 | 7 | le_def, le_of_lt, neg_lt_neg, le_refl |
+| limlaw.9 | 한없이 가까우면 같다 | 16 | 16 | eq_of_sub_eq_zero, le_def, abs_nonneg, lt_irrefl, le_antisymm, le_abs_self, neg_neg, neg_zero, neg_le_neg, neg_le_abs |
+| limlaw.10 | 한 점에서 둘 다 가까우면 | 5 | 5 | sub_add_sub, abs_add_lt_of_halves, abs_neg, neg_sub |
+| limlaw.11 | 가까운 다른 점 | 15 | 15 | ne_of_gt, zero_add, add_lt_add_right, mul_half_pos, add_sub_cancel, abs_of_nonneg, le_of_lt, half_add_half, add_zero, add_lt_add_left |
+| limlaw.12 | 보스: 극한은 하나뿐 | 24 | 24 | eq_of_abs_sub_lt, lim_def, mul_half_pos, exists_lt_both, exists_near, abs_sub_lt |
+| limlaw.c1 | 도전: 카드로 차의 극한 구하기 | 3 | 3 | lim_add, lim_neg |
+| limlaw.c2 | 도전: 샌드위치 정리 | 42 | 42 | lim_def, exists_lt_both, abs_lt_of, lt_of_le_of_lt, le_trans, sub_def, add_le_add_right, le_abs_self, neg_le_neg, neg_le_abs |
+| limmul.1 | 절댓값에 1을 더하면 양수 | 4 | 4 | lt_of_le_of_lt, abs_nonneg, lt_add_one |
+| limmul.2 | 곱끼리의 차 | 4 | 4 | sub_mul, mul_sub, sub_add_sub |
+| limmul.3 | 곱의 절댓값 가두기 | 5 | 5 | abs_mul, mul_lt_mul_of_nonneg, abs_nonneg |
+| limmul.4 | 0으로 가는 둘의 곱 | 32 | 32 | lim_def, zero_lt_one, exists_lt_both, sub_zero_right, mul_one, abs_mul_lt |
+| limmul.5 | 연습: 나눴다가 곱하기 | 6 | 6 | mul_assoc, mul_comm, mul_inv_of_pos, mul_one |
+| limmul.6 | 셋보다 작은 양수 | 17 | 17 | exists_lt_both |
+| limmul.7 | 극한을 0으로 옮기기 | 17 | 17 | lim_def, sub_zero_right |
+| limmul.8 | 연습: 더해서 커졌으면 양수 | 4 | 4 | add_sub_cancel, add_comm, sub_pos |
+| limmul.9 | 극한이 양수이면 근처에서도 양수 | 18 | 18 | lim_def, pos_of_lt_add, sub_add_cancel, add_lt_add_right, neg_sub, lt_of_le_of_lt, neg_le_abs |
+| limmul.10 | 어떤 수를 곱해도 | 25 | 25 | lim_def, mul_pos, inv_pos, abs_add_one_pos, mul_sub, inv_mul_cancel_right, mul_comm, abs_mul_lt, lt_add_one |
+| limmul.11 | 곱의 차 가두기 | 7 | 7 | mul_sub_mul, abs_add_lt, abs_mul_lt, mul_comm, lt_add_one |
+| limmul.12 | 보스: 곱의 극한 | 44 | 44 | lim_def, lim_bound, mul_pos, mul_half_pos, inv_pos, abs_add_one_pos, exists_lt_three, half_add_half, inv_mul_cancel_right, abs_mul_sub_lt |
+| limmul.c1 | 도전: 제곱 함수의 극한 | 3 | 3 | lim_mul, lim_id |
+| limmul.c2 | 도전: 0으로 가는 함수에 곱하기 | 3 | 3 | zero_mul, lim_mul |
+| cont.1 | 연속 | 4 | 4 | cont_def, lim_const |
+| cont.2 | 연습: 그대로 내놓는 함수 | 4 | 4 | cont_def, lim_id |
+| cont.3 | 연속인 둘의 합 | 6 | 6 | cont_def, lim_add |
+| cont.4 | 연습: 연속인 둘의 곱 | 6 | 6 | cont_def, lim_mul |
+| cont.5 | 연속이면 극한은 함숫값 | 3 | 3 | lim_unique, cont_def |
+| cont.6 | 연습: 작으면 다르다 | 4 | 4 | lt_irrefl |
+| cont.7 | 같거나 다르거나 | 11 | 11 | lt_trichotomy, ne_of_lt, ne_of_gt |
+| cont.8 | a 자신까지 넣기 | 18 | 18 | lim_def, cont_def, eq_or_ne, sub_self, abs_zero |
+| cont.9 | 연습: 더한 것을 넘기기 | 4 | 4 | sub_def, add_neg_cancel_right, add_le_add_right |
+| cont.10 | 절댓값의 차 | 4 | 4 | sub_le_of_le_add, sub_add_cancel, abs_add |
+| cont.11 | 연습: 양쪽에서 | 7 | 7 | abs_le_of, abs_sub_abs_le, abs_neg, neg_sub |
+| cont.12 | 절댓값을 씌운 함수 | 21 | 21 | cont_def, lim_def, lt_of_le_of_lt, abs_abs_sub_le |
+| cont.13 | 연습: 양수는 근처에서도 양수 | 3 | 3 | lim_pos, cont_def |
+| cont.14 | 보스: 연속인 함수의 합성 | 23 | 23 | cont_def, lim_def, cont_near |
+| cont.c1 | 도전: 제곱 함수는 연속 | 3 | 3 | cont_mul, cont_id |
+| cont.c2 | 도전: 다항식은 연속 | 5 | 5 | cont_add, cont_mul, cont_id, cont_const |
+| cont.c3 | 도전: 극한을 안으로 | 20 | 20 | lim_def, cont_near |
+| der.1 | 미분계수 | 18 | 18 | der_def, zero_lt_one, sub_self, zero_mul, sub_zero_right, abs_zero, mul_nonneg, le_of_lt, abs_nonneg |
+| der.2 | 연습: 그대로 내놓는 함수 | 17 | 17 | der_def, zero_lt_one, one_mul, sub_self, abs_zero, mul_nonneg, le_of_lt, abs_nonneg |
+| der.3 | 연습: 일차함수 | 18 | 18 | der_def, zero_lt_one, add_sub_add_right, mul_sub, sub_self, abs_zero, mul_nonneg, le_of_lt, abs_nonneg |
+| der.4 | 반씩 모으기 | 6 | 6 | le_trans, abs_add, half_add_half, add_mul, add_le_add |
+| der.5 | 합의 미분 | 31 | 31 | der_def, mul_half_pos, exists_lt_both, add_mul, add_sub_add_comm, abs_add_le_halves |
+| der.6 | 연습: 제곱의 차에서 접선 빼기 | 6 | 6 | mul_sub_mul, add_mul, mul_comm, add_sub_add_right, sub_mul |
+| der.7 | 제곱 함수의 미분 | 17 | 17 | der_def, sq_sub_sq_sub, abs_mul, mul_comm, mul_le_mul_left, abs_nonneg, le_of_lt |
+| der.8 | 연습: 나눠도 양수 | 4 | 4 | mul_pos, inv_pos, abs_add_one_pos |
+| der.9 | 나눈 만큼 곱해도 넘지 않는다 | 14 | 14 | inv_mul_cancel_right, abs_add_one_pos, mul_assoc, mul_comm, mul_le_mul_left, mul_nonneg, le_of_lt, scale_pos, lt_add_one |
+| der.10 | 연습: 상수배의 오차 | 6 | 6 | abs_mul, le_trans, mul_le_mul_left, abs_nonneg, scale_le |
+| der.11 | 상수배의 미분 | 22 | 22 | der_def, scale_pos, mul_assoc, mul_sub, abs_smul_le, abs_nonneg |
+| der.12 | 연습: 뺀 것을 옮기기 | 5 | 5 | le_trans, sub_add_cancel, abs_add, add_le_add_right |
+| der.13 | 미분할 수 있으면 연속이다 | 35 | 35 | cont_def, lim_def, der_def, zero_lt_one, exists_lt_both, scale_pos, lt_of_le_of_lt, abs_mul, abs_le_add_of_sub, one_mul, add_comm, add_mul, inv_mul_cancel_right, abs_add_one_pos, mul_comm, mul_lt_mul_left |
+| der.14 | 연습: 셋을 모으기 | 4 | 4 | add_assoc, abs_add_le_halves |
+| der.15 | 곱의 오차를 세 조각으로 | 12 | 12 | sub_mul, mul_sub, sub_add_sub, add_sub_add_comm, mul_sub_mul, add_mul, mul_assoc, mul_comm |
+| der.16 | 갇힌 수를 곱한 오차 | 13 | 13 | abs_mul, inv_mul_cancel_right, lt_of_le_of_lt, abs_nonneg, mul_assoc, mul_comm, mul_le_mul, le_of_lt |
+| der.17 | 연습: 작은 변화를 곱한 것 | 8 | 8 | mul_assoc, abs_smul_le, abs_nonneg, mul_comm, abs_mul, mul_le_mul_left, le_of_lt |
+| der.18 | 보스: 곱의 미분 | 54 | 54 | der_def, scale_pos, mul_half_pos, cont_near, der_cont, zero_lt_one, exists_lt_three, exists_lt_both, mul_der_split, abs_add_le_three, abs_mul_le_of_bound, abs_lt_add_of_sub, abs_mul_mul_le, abs_smul_le, abs_nonneg |
+| der.c1 | 도전: 카드로 다항식 미분하기 | 4 | 4 | der_add, der_sq, der_const |
+| der.c2 | 도전: 곱의 미분으로 제곱 미분하기 | 3 | 3 | der_mul, der_id |
+| der.c3 | 도전: 세제곱의 미분 | 4 | 4 | der_mul, der_id |
 
 Game `rfl` guards (each must fail):
 

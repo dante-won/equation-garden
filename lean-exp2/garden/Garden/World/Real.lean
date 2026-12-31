@@ -855,6 +855,7 @@ Stage "abs.13" "보스: 삼각부등식" boss par: 8
   hints: "삼각부등식입니다. 더한 것의 절댓값은 절댓값을 더한 것보다 크지 않습니다. 극한의 거의 모든 증명이 이 부등식에 기대고 있습니다. 갈래를 나눌 필요는 없습니다. abs_le_of를 목표에 대면 절댓값 없는 부등식 둘이 남습니다."
          "apply에 abs_le_of를 올리면 목표가 a + b ≤ abs a + abs b와 -(a + b) ≤ abs a + abs b로 나뉩니다. 첫째는 add_le_add를 대고 le_abs_self를 두 번 댑니다. 둘째는 neg_add_distrib로 -a + -b로 편 뒤 add_le_add를 대고 neg_le_abs를 두 번 댑니다."
          "apply abs_le_of, apply add_le_add, apply le_abs_self, apply le_abs_self, rw [neg_add_distrib], apply add_le_add, apply neg_le_abs, apply neg_le_abs"
+  unlocks: ["limit"]
   theorem abs_add (a b : R) : abs (a + b) ≤ abs a + abs b := by
     apply abs_le_of
     apply add_le_add

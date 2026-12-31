@@ -79,8 +79,38 @@ object ScriptedEngine {
     /**
      * 스테이지 녹화본만으로 도는 엔진. 증명 화면이 진짜 Lean 의 응답(식 트리, 오류 위치 포함)을 받는다.
      * golden 의 녹화본은 섞지 않는다. 같은 정리(`MyNat.zero_add`)를 여는 판이 거기에도 있어서다.
+     *
+     * 녹화본은 판을 열 때 그 판의 것만 읽는다. 모두 합치면 수십 MB 라서, 앱을 켤 때 한꺼번에 읽으면 폰의 메모리가 모자란다.
      */
-    fun forStages(stageIds: List<StageId>): ProofEngine = create(loadStageRecordings(stageIds))
+    fun forStages(stageIds: List<StageId>): ProofEngine = JsonLineProofEngine(
+        ScriptedTransport(
+            names = stageIds.map { "stages/$it" },
+            load = ::stageScript,
+            // 판을 여는 줄만 읽는다. 어느 녹화본이 어느 정리를 여는지 알려고 모두를 다 풀어 읽지 않게.
+            opens = { name -> stageOpens.getOrPut(name) { readOpens(name) } },
+        ),
+    )
+
+    /** 마지막에 읽은 판의 녹화본 하나. 같은 판을 다시 열 때(이어하기, 새 엔진) 또 풀어 읽지 않는다. 녹화본은 바뀌지 않으니 나눠 써도 된다. */
+    private var lastStage: Script? = null
+
+    private fun stageScript(name: String): Script? {
+        lastStage?.let { if (it.name == name) return it }
+        return readRecording("recordings/$name.jsonl")?.let { text -> Script.parse(name, text) }?.also { lastStage = it }
+    }
+
+    /** 판의 녹화본이 여는 정리. 한 번 읽으면 엔진을 새로 만들어도 다시 읽지 않는다. `theorem` 과 `statement` 만 남긴다. */
+    private val stageOpens = HashMap<String, List<JsonObject>>()
+
+    private fun readOpens(name: String): List<JsonObject> =
+        readRecording("recordings/$name.jsonl").orEmpty().lineSequence()
+            .filter { OPEN_LEVEL in it }
+            .map { Json.parseToJsonElement(it).jsonObject }
+            .filter { it["cmd"]?.jsonPrimitive?.content == "openLevel" }
+            .map { req -> JsonObject(req.filterKeys { it == "cmd" || it == "theorem" || it == "statement" }) }
+            .toList()
+
+    private const val OPEN_LEVEL = "\"cmd\":\"openLevel\""
 }
 
 /**
@@ -88,10 +118,38 @@ object ScriptedEngine {
  *
  * 녹화본마다 stateId 가 0부터 시작하므로, 여기서 새 번호를 내주고 (녹화본, 녹화된 번호)와 짝지어 둔다.
  * 그래서 한 엔진에서 여러 스테이지를 차례로 열어도 번호가 겹치지 않는다.
+ *
+ * 녹화본은 이름만 받아 두고 쓸 때 읽을 수도 있다([load]). 그때는 마지막에 읽은 하나와, 열려 있는 상태가 붙든 것만 메모리에 남는다.
  */
-class ScriptedTransport(private val scripts: List<Script>) : LineTransport {
+class ScriptedTransport(
+    private val names: List<String>,
+    private val load: (String) -> Script?,
+    private val opens: (String) -> List<JsonObject> = { name -> load(name)?.exchanges.orEmpty().map { it.first }.filter { it["cmd"]?.jsonPrimitive?.content == "openLevel" } },
+) : LineTransport {
+
+    constructor(scripts: List<Script>) : this(scripts.map { it.name }, scripts.associateBy { it.name }.let { byName -> { name -> byName[name] } })
+
+    /** 판을 여는 요청(정리 이름이나 문장)마다 그것이 처음 나오는 녹화본의 이름. 처음 판을 열 때 한 번 만든다. */
+    private val opening: Map<Pair<JsonElement?, JsonElement?>, String> by lazy {
+        val found = HashMap<Pair<JsonElement?, JsonElement?>, String>()
+        for (name in names) for (req in opens(name)) {
+            val key = req["theorem"] to req["statement"]
+            if (key !in found) found[key] = name
+        }
+        found
+    }
 
     private data class Recorded(val script: Script, val stateId: Long)
+
+    private var last: Script? = null
+
+    private fun script(name: String): Script? {
+        last?.let { if (it.name == name) return it }
+        return load(name)?.also { last = it }
+    }
+
+    /** 녹화본을 차례로 하나씩. 다 붙들고 있지 않는다. */
+    private val scripts: Sequence<Script> get() = names.asSequence().mapNotNull { script(it) }
 
     private val recordedOf = HashMap<Long, Recorded>()
     private val virtualOf = HashMap<Recorded, Long>()
@@ -124,8 +182,9 @@ class ScriptedTransport(private val scripts: List<Script>) : LineTransport {
     /** 같은 `theorem` 이나 `statement` 로 시작한 녹화본을 찾는다. 규칙 필드(`cards` 등)는 보지 않는다. */
     private fun openLevel(request: JsonObject): JsonObject {
         fun key(o: JsonObject) = o["theorem"] to o["statement"]
-        for (script in scripts) for ((req, resp) in script.exchanges) {
-            if (req["cmd"] == request["cmd"] && key(req) == key(request)) return translate(script, resp)
+        val script = opening[key(request)]?.let { script(it) }
+        for ((req, resp) in script?.exchanges.orEmpty()) {
+            if (req["cmd"] == request["cmd"] && key(req) == key(request)) return translate(script!!, resp)
         }
         return notRecorded("이 스테이지는 녹화본에 없습니다")
     }

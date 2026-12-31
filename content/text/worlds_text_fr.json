@@ -148,6 +148,21 @@
     },
     "abs": {
       "name": "Valeur absolue"
+    },
+    "limit": {
+      "name": "Limites"
+    },
+    "limlaw": {
+      "name": "Lois des limites"
+    },
+    "limmul": {
+      "name": "Limite d'un produit"
+    },
+    "cont": {
+      "name": "Continuité"
+    },
+    "der": {
+      "name": "La dérivée"
     }
   },
   "stages": {
@@ -7512,6 +7527,726 @@
         "Sors le_abs_self a et neg_le_abs a, et change abs a en 0 dans les deux avec h, ce qui donne a ≤ 0 et -a ≤ 0. Mets la seconde avec a dans add_le_add_right et réduis avec neg_add et zero_add pour obtenir 0 ≤ a. Mets les deux dans le_antisymm pour obtenir a = 0.",
         "have h2 := le_abs_self a, have h3 := neg_le_abs a, rw [h] at h2, rw [h] at h3, have h4 := add_le_add_right h3 a, rw [neg_add] at h4, rw [zero_add] at h4, have h5 := le_antisymm h2 h4, exact h5"
       ]
+    },
+    "limit.1": {
+      "name": "La limite",
+      "teaches": "Le nouveau mot Lim f a L et la carte de définition lim_def : f x s'approche de L quand x s'approche de a. Ouvre la définition et essaie un nombre positif",
+      "hints": [
+        "Un nouveau monde. f est une fonction qui prend un nombre et rend un nombre. Lim f a L dit que f x s'approche de L quand x s'approche de a ; L s'appelle la limite de f en a. Le sens exact est sur la carte de définition lim_def : quel que soit le e positif reçu, il existe un d positif tel que f x est à moins de e de L dès que x est à moins de d de a. Ouvre la définition et mets 1 à la place de e.",
+        "Ouvre hf avec lim_def. Pose zero_lt_one sur have pour obtenir 0 < 1, puis pose hf sur apply et utilise-le sur cette hypothèse : elle devient l'énoncé avec e égal à 1. Présente-la telle quelle.",
+        "rw [lim_def] at hf, have h := zero_lt_one, apply hf at h, exact h"
+      ]
+    },
+    "limit.2": {
+      "name": "La limite d'une fonction constante",
+      "teaches": "Comment prouver une limite : prendre e, donner d, prendre x et mesurer la distance. Une fonction qui vaut toujours c a pour limite c",
+      "hints": [
+        "Si f rend toujours c, sa limite est c partout. Une limite se prouve toujours de la même façon. Ouvre la définition, prends e et 0 < e avec intro, donne d avec use et sépare avec constructor. Pour cette fonction la distance de f x à c est toujours 0, donc n'importe quel d positif convient.",
+        "Ouvre le but avec lim_def et utilise intro deux fois. Donne 1 avec use, sépare avec constructor et ferme 0 < 1 avec zero_lt_one. Utilise intro trois fois pour prendre x et les hypothèses, puis réécris f x en c avec hf : il reste abs (c - c) < e. sub_self et abs_zero en font 0 < e, qui est h.",
+        "rw [lim_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, intro, rw [hf], rw [sub_self], rw [abs_zero], exact h"
+      ]
+    },
+    "limit.3": {
+      "name": "Exercice : la fonction qui rend son entrée",
+      "teaches": "Si f x = x, la limite en a est a. Donne e lui-même comme d",
+      "hints": [
+        "Cette fonction rend le nombre qu'elle prend. Quand x s'approche de a, f x aussi. La distance de f x à a est la distance de x à a, donc donne e lui-même comme d.",
+        "Ouvre avec lim_def, utilise intro deux fois et donne e avec use. Sépare avec constructor et ferme 0 < e avec h. Utilise intro trois fois et réécris f x en x avec hf : la dernière hypothèse prise est le but.",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, rw [hf], exact h3"
+      ]
+    },
+    "limit.4": {
+      "name": "La différence après avoir ajouté le même nombre",
+      "teaches": "a + c - (b + c) = a - b. Ajouter le même nombre aux deux ne change pas leur différence",
+      "hints": [
+        "Ajouter le même nombre à deux nombres ne change pas leur différence. Tu auras besoin de cette carte à l'étape suivante. Ouvre les soustractions en additions et opposés pour que c rencontre -c.",
+        "Ouvre la soustraction avec sub_def et sépare -(b + c) en -b + -c avec neg_add_distrib. Change-le en -c + -b avec add_comm et regroupe vers l'avant avec add_assoc à l'envers : a + c + -c + -b. Enlève c avec add_neg_cancel_right et reviens à a - b avec sub_def à l'envers.",
+        "rw [sub_def], rw [neg_add_distrib], rw [add_comm (-b) (-c)], rw [← add_assoc], rw [add_neg_cancel_right], rw [← sub_def], rfl"
+      ]
+    },
+    "limit.5": {
+      "name": "Exercice : une fonction décalée",
+      "teaches": "Si f x = x + c, la limite en a est a + c. La carte de l'étape précédente raccourcit la distance",
+      "hints": [
+        "Cette fonction ajoute c au nombre qu'elle prend. Quand x s'approche de a, f x s'approche de a + c. La différence entre f x et a + c devient x - a avec la carte de l'étape précédente.",
+        "Ouvre avec lim_def, utilise intro deux fois et donne e avec use. Sépare avec constructor et ferme la première partie avec h. Utilise intro trois fois, réécris avec hf puis avec add_sub_add_right : la dernière hypothèse prise est le but.",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, rw [hf], rw [add_sub_add_right], exact h3"
+      ]
+    },
+    "limit.6": {
+      "name": "Bornée par la distance",
+      "teaches": "Si la distance de f x à L est au plus la distance de x à a, la limite est L. Mets x dans l'hypothèse hf",
+      "hints": [
+        "La distance de f x à L ne dépasse jamais la distance de x à a. Donc quand x s'approche de a, f x doit s'approcher de L. Encore une fois d est e. hf est un énoncé sur tout x ; pose-le sur have et donne-lui x pour obtenir l'énoncé sur ce x.",
+        "lim_def, deux intro, use e, constructor, exact h et trois intro sont comme avant. Pose hf sur have et donne-lui x : tu obtiens abs (f x - L) ≤ abs (x - a). Donne cela et h3 à lt_of_le_of_lt et le but sort.",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, have h4 := hf x, have h5 := lt_of_le_of_lt h4 h3, exact h5"
+      ]
+    },
+    "limit.7": {
+      "name": "Des fonctions égales ailleurs qu'en a",
+      "teaches": "Comment utiliser une limite donnée : l'appliquer à e, sortir d avec obtain, séparer avec cases. Deux fonctions égales ailleurs qu'en a ont la même limite en a",
+      "hints": [
+        "Cette fois la limite est une hypothèse. g est égale à f partout sauf en a. C'est pour cela que la définition contient x ≠ a : une limite ne regarde pas la valeur en a même. Une limite donnée s'utilise ainsi : applique hf au 0 < e que tu as pris et il devient l'énoncé qu'un tel d existe ; sors le nombre avec obtain et sépare le « et » avec cases.",
+        "Ouvre les deux définitions et utilise intro deux fois. Pose hf sur apply et utilise-le sur h, sors c et hc avec obtain h, et sépare avec cases hc. Donne c avec use, puis constructor et exact hc. Après trois intro, pose hg sur have avec h2 pour obtenir g x = f x et réécris le but. Pose h sur have avec h2 et h3 et le but sort.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := hg h2, rw [h4], have h5 := h h2 h3, exact h5"
+      ]
+    },
+    "limit.8": {
+      "name": "Exercice : la différence de deux opposés",
+      "teaches": "-a - -b = -(a - b)",
+      "hints": [
+        "La différence de deux opposés est l'opposé de la différence. Tu auras besoin de cette carte à l'étape suivante. Ouvre les soustractions jusqu'à ce que les deux côtés se ressemblent.",
+        "Utilise sub_def deux fois pour ouvrir les soustractions des deux côtés. Sépare -(a + -b) à droite avec neg_add_distrib et les deux côtés coïncident.",
+        "rw [sub_def], rw [sub_def], rw [neg_add_distrib], rfl"
+      ]
+    },
+    "limit.9": {
+      "name": "La limite de l'opposé d'une fonction",
+      "teaches": "Si la limite de f est L, la limite de -f est -L. Passe le e reçu directement à f",
+      "hints": [
+        "Si g rend l'opposé de ce que rend f, la limite devient aussi l'opposé, car la distance de -f x à -L est la distance de f x à L. Passe le e que tu as pris à hf pour obtenir d, et donne ce d.",
+        "Comme il y a deux étapes : ouvre les définitions, deux intro, applique hf à h, obtain h, cases hc, use c, constructor, exact hc, trois intro. Réécris g x avec hg, puis neg_sub_neg et abs_neg font du but abs (f x - L) < e. Pose h sur have avec h2 et h3 et cela sort.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, rw [hg], rw [neg_sub_neg], rw [abs_neg], have h4 := h h2 h3, exact h4"
+      ]
+    },
+    "limit.10": {
+      "name": "Des nombres proches ont des tailles voisines",
+      "teaches": "Si abs (a - b) < e alors abs a < abs b + e. Mets a - b et b dans l'inégalité triangulaire",
+      "hints": [
+        "Si a est à moins de e de b, la valeur absolue de a est inférieure à celle de b plus e. a est (a - b) + b. Mets ces deux nombres dans l'inégalité triangulaire.",
+        "Pose abs_add sur have avec a - b et b, et raccourcis le côté gauche en abs a avec sub_add_cancel. Pose add_lt_add_right sur have avec h et abs b : abs (a - b) + abs b < e + abs b. Relie les deux avec lt_of_le_of_lt, utilise add_comm sur le but pour ajuster sa forme, et présente-le.",
+        "have h2 := abs_add (a - b) b, rw [sub_add_cancel] at h2, have h3 := add_lt_add_right h (abs b), have h4 := lt_of_le_of_lt h2 h3, rw [add_comm], exact h4"
+      ]
+    },
+    "limit.11": {
+      "name": "Une fonction qui a une limite reste bornée près du point",
+      "teaches": "Une fonction qui a une limite est plus petite que abs L + 1 en taille près de a. Choisis 1 pour e",
+      "hints": [
+        "Si la limite de f est L, alors près de a les valeurs f x restent proches de L et ne peuvent pas grandir sans borne. Cette fois c'est toi qui choisis e. Choisis 1 et termine avec la carte de l'étape précédente.",
+        "Ouvre hf, prends zero_lt_one et applique-lui hf : un énoncé qu'un tel d existe. obtain h, cases hc, use c, constructor, exact hc, trois intro. Pose h sur have avec h2 et h3 pour obtenir abs (f x - L) < 1, et applique-lui abs_lt_add_of_sub : c'est le but.",
+        "rw [lim_def] at hf, have h := zero_lt_one, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := h h2 h3, apply abs_lt_add_of_sub at h4, exact h4"
+      ]
+    },
+    "limit.12": {
+      "name": "Boss : un multiple positif d'une fonction",
+      "teaches": "Si la limite de f est L, la limite de k * f est k * L (k positif). Passe e * k⁻¹ à f",
+      "hints": [
+        "g rend k fois ce que rend f, avec k positif. La distance de k * f x à k * L est k fois la distance de f x à L. Passer e à f ne suffit donc pas : passe e divisé par k, c'est-à-dire e * k⁻¹. Il faut d'abord montrer que c'est positif.",
+        "Ouvre les définitions et utilise intro deux fois. Donne hk à inv_pos, puis h et cela à mul_pos : 0 < e * k⁻¹. Applique-lui hf, puis obtain, cases, use c, constructor, exact hc, trois intro. Réécris avec hg, regroupe en k * (f x - L) avec mul_sub à l'envers et sépare avec abs_mul. Fabrique abs k = k avec le_of_lt et abs_of_nonneg et réécris. Donne les deux hypothèses à h3, puis donne cela avec hk à mul_lt_mul_left : k * abs (f x - L) < k * (e * k⁻¹). mul_comm e, mul_assoc à l'envers, mul_inv_of_pos et one_mul raccourcissent le côté droit en e.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := inv_pos hk, have h3 := mul_pos h h2, apply hf at h3, obtain h3, cases hc, use c, constructor, exact hc, intro, intro, intro, rw [hg], rw [← mul_sub], rw [abs_mul], have h6 := le_of_lt hk, apply abs_of_nonneg at h6, rw [h6], have h7 := h3 h4 h5, have h8 := mul_lt_mul_left hk h7, rw [mul_comm e k⁻¹] at h8, rw [← mul_assoc] at h8, have h9 := mul_inv_of_pos hk, rw [h9] at h8, rw [one_mul] at h8, exact h8"
+      ]
+    },
+    "limit.c1": {
+      "name": "Défi : une limite avec des cartes",
+      "teaches": "Enchaîne les cartes de limite. Inutile d'ouvrir la définition",
+      "hints": [
+        "f rend le nombre qu'elle prend et g lui met un signe moins. La limite de g en a est -a. Cette fois tu n'as pas besoin d'ouvrir la définition : deux cartes de limite déjà gagnées suffisent.",
+        "Pose lim_id sur have avec hf et a : tu obtiens Lim f a a. Pose lim_neg sur have avec cette hypothèse et hg et le but sort.",
+        "have h := lim_id hf a, have h2 := lim_neg h hg, exact h2"
+      ]
+    },
+    "limit.c2": {
+      "name": "Défi : une fonction retournée et décalée",
+      "teaches": "Si f x = c - x, la limite en a est c - a. Retourne les différences pour ajuster la distance",
+      "hints": [
+        "Cette fonction soustrait de c le nombre qu'elle prend. Quand x s'approche de a, f x s'approche de c - a. Montre que la valeur absolue de c - x - (c - a) est celle de x - a. Retourne les deux différences en opposés et utilise deux cartes de ce monde.",
+        "use e, les trois intro et la réécriture avec hf sont comme aux étapes précédentes. Utilise neg_sub à l'envers pour changer c - x en -(x - c) et c - a en -(a - c). neg_sub_neg et abs_neg enlèvent le signe extérieur et laissent abs (x - c - (a - c)). Ouvre les deux différences avec sub_def et utilise add_sub_add_right : abs (x - a).",
+        "rw [lim_def], intro, intro, use e, constructor, exact h, intro, intro, intro, rw [hf], rw [← neg_sub x c], rw [← neg_sub a c], rw [neg_sub_neg], rw [abs_neg], rw [sub_def x c], rw [sub_def a c], rw [add_sub_add_right], exact h3"
+      ]
+    },
+    "limlaw.1": {
+      "name": "La différence de deux sommes",
+      "teaches": "a + b - (c + d) = a - c + (b - d). Une différence de sommes devient une somme de différences",
+      "hints": [
+        "Pour la limite d'une somme, la différence entre f x + g x et L + M doit être séparée en la différence du côté de f et celle du côté de g. Fabrique d'abord la carte qui fait cela. Ouvre toutes les soustractions et échange les deux termes du milieu.",
+        "Utilise sub_def trois fois et sépare -(c + d) avec neg_add_distrib. Utilise add_assoc deux fois pour mettre les deux côtés sous la forme a + (…), puis add_assoc à l'envers pour regrouper b avec -c d'un côté et -c avec b de l'autre. add_comm change b + -c en -c + b et les deux côtés coïncident.",
+        "rw [sub_def], rw [sub_def], rw [sub_def], rw [neg_add_distrib], rw [add_assoc], rw [add_assoc], rw [← add_assoc b (-c) (-d)], rw [← add_assoc (-c) b (-d)], rw [add_comm b (-c)], rfl"
+      ]
+    },
+    "limlaw.2": {
+      "name": "Additionner avec l'inégalité triangulaire",
+      "teaches": "Si abs a < c et abs b < d alors abs (a + b) < c + d",
+      "hints": [
+        "Si les valeurs absolues de deux nombres sont inférieures à c et d, la valeur absolue de leur somme est inférieure à c + d. Relie l'inégalité triangulaire à l'addition de deux inégalités.",
+        "Pose abs_add sur have avec a et b. Donne h1 et h2 à add_lt_add : abs a + abs b < c + d. Relie les deux avec lt_of_le_of_lt et le but sort.",
+        "have h3 := abs_add a b, have h4 := add_lt_add h1 h2, have h5 := lt_of_le_of_lt h3 h4, exact h5"
+      ]
+    },
+    "limlaw.3": {
+      "name": "Exercice : deux moitiés",
+      "teaches": "Si les deux sont inférieurs à la moitié de e, la somme est inférieure à e",
+      "hints": [
+        "C'est l'astuce pour additionner deux limites. Partage le e reçu en moitiés et passes-en une à chaque fonction : chaque différence est inférieure à la moitié de e, et la somme est inférieure à e. Utilise la carte de l'étape précédente et la carte qui additionne deux moitiés.",
+        "Pose abs_add_lt sur have avec h1 et h2 : abs (a + b) < e * half + e * half. Raccourcis le côté droit en e avec half_add_half et présente-le.",
+        "have h3 := abs_add_lt h1 h2, rw [half_add_half] at h3, exact h3"
+      ]
+    },
+    "limlaw.4": {
+      "name": "La limite d'une somme",
+      "teaches": "Si la limite de f est L et celle de g est M, la limite de f + g est L + M. Passe la moitié de e à chacune et ajuste les deux d avec exists_lt_both",
+      "hints": [
+        "Le premier grand théorème de ce monde. Si s rend f x + g x, sa limite est L + M. Passe la moitié du e reçu à f et à g, et tu obtiens deux d. x doit être à l'intérieur des deux ; utilise donc la carte exists_lt_both du monde « Nombres positifs » pour obtenir un nombre positif qui ne dépasse aucun des deux, et donne-le. C'est long, mais tu as déjà fait chacun des pas.",
+        "Ouvre les trois définitions et utilise intro deux fois. Applique mul_half_pos à h : 0 < e * half. Pose hf sur have avec h, et applique hg à h. Deux obtain et deux cases donnent c, d et quatre hypothèses. Donne hc et hd à exists_lt_both, puis obtain et cases donnent p. use p, constructor, exact hp, trois intro. Applique h3 à h5 et sépare avec cases : x est à moins de c et à moins de d. Réécris avec hs et sépare avec add_sub_add_comm. Donne les hypothèses à h et h2 pour obtenir les deux différences, et donne-les à abs_add_lt_of_halves : le but sort.",
+        "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hg, intro, intro, apply mul_half_pos at h, have h2 := hf h, apply hg at h, obtain h2, obtain h, cases hc, cases hd, have h3 := exists_lt_both hc hd, obtain h3, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h3 at h5, cases h5, rw [hs], rw [add_sub_add_comm], have h7 := h h4 h5, have h8 := h2 h4 h6, have h9 := abs_add_lt_of_halves h7 h8, exact h9"
+      ]
+    },
+    "limlaw.5": {
+      "name": "Exercice : soustraire zéro",
+      "teaches": "a - 0 = a",
+      "hints": [
+        "Pour travailler avec une fonction dont la limite est 0, il faut raccourcir f x - 0 en f x. Fabrique cette carte.",
+        "sub_def donne a + -0. neg_zero change -0 en 0 et add_zero l'enlève.",
+        "rw [sub_def], rw [neg_zero], rw [add_zero], rfl"
+      ]
+    },
+    "limlaw.6": {
+      "name": "Multiplier des nombres non négatifs",
+      "teaches": "Si 0 ≤ a < b et 0 ≤ c < d alors a * c < b * d. Mets a * d au milieu",
+      "hints": [
+        "Le boss du monde « Nombres positifs » multipliait des inégalités entre nombres positifs. Une valeur absolue peut valoir 0, il faut donc une carte pour les nombres qui valent 0 ou plus. Mets a * d au milieu : a * c ≤ a * d et a * d < b * d.",
+        "Fabrique c ≤ d avec le_of_lt et donne-le avec ha à mul_le_mul_left : a * c ≤ a * d. Donne hc et h2 à lt_of_le_of_lt pour obtenir 0 < d, et donne-le avec h1 à mul_lt_mul_right : a * d < b * d. Relie les deux avec lt_of_le_of_lt.",
+        "have h3 := le_of_lt h2, have h4 := mul_le_mul_left ha h3, have h5 := lt_of_le_of_lt hc h2, have h6 := mul_lt_mul_right h5 h1, have h7 := lt_of_le_of_lt h4 h6, exact h7"
+      ]
+    },
+    "limlaw.7": {
+      "name": "Une fonction qui tend vers 0 fois une fonction bornée",
+      "teaches": "Si la limite de f est 0 et que g est plus petite que M en taille, la limite de f * g est 0. Passe e * M⁻¹ à f",
+      "hints": [
+        "f x s'approche de 0 et la taille de g x est toujours inférieure à M. Alors le produit s'approche aussi de 0. La taille du produit est abs (f x) * abs (g x), et le second facteur est inférieur à M ; passe donc e divisé par M à f.",
+        "Ouvre les définitions et utilise intro deux fois. Fabrique 0 < e * M⁻¹ avec inv_pos et mul_pos, applique-lui hf, puis obtain, cases, use c, constructor, exact hc, trois intro. Donne les deux hypothèses à h3 et raccourcis avec sub_zero_right : abs (f x) < e * M⁻¹. Transforme le but en abs (f x) * abs (g x) < e avec sub_zero_right, hs et abs_mul. Donne x à hg, prends les deux abs_nonneg et donne les quatre à mul_lt_mul_of_nonneg. mul_assoc, mul_comm M⁻¹, mul_inv_of_pos et mul_one font du côté droit e.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := inv_pos hM, have h3 := mul_pos h h2, apply hf at h3, obtain h3, cases hc, use c, constructor, exact hc, intro, intro, intro, have h6 := h3 h4 h5, rw [sub_zero_right] at h6, rw [sub_zero_right], rw [hs], rw [abs_mul], have h7 := hg x, have h8 := abs_nonneg (f x), have h9 := abs_nonneg (g x), have h10 := mul_lt_mul_of_nonneg h8 h6 h9 h7, rw [mul_assoc] at h10, rw [mul_comm M⁻¹ M] at h10, have h11 := mul_inv_of_pos hM, rw [h11] at h10, rw [mul_one] at h10, exact h10"
+      ]
+    },
+    "limlaw.8": {
+      "name": "Exercice : inférieur ou égal se retourne aussi",
+      "teaches": "Si a ≤ b alors -b ≤ -a",
+      "hints": [
+        "Tu as vu dans le monde « Comparaison » qu'un signe moins retourne l'inférieur strict. Il retourne aussi l'inférieur ou égal. Ouvre le ≤ et sépare en deux cas.",
+        "Ouvre h avec le_def et sépare avec cases. Quand a < b, applique neg_lt_neg à h puis le_of_lt : c'est le but. Quand a = b, réécris le but avec h : -b ≤ -b, fermé par le_refl.",
+        "rw [le_def] at h, cases h, apply neg_lt_neg at h, apply le_of_lt at h, exact h, rw [h], apply le_refl"
+      ]
+    },
+    "limlaw.9": {
+      "name": "Arbitrairement proches, donc égaux",
+      "teaches": "Si la distance entre deux nombres est inférieure à tout nombre positif, ils sont égaux. Si la distance est positive, mets la distance elle-même à la place de e pour obtenir une contradiction",
+      "hints": [
+        "Si la distance entre a et b est inférieure à tout nombre positif, cette distance vaut 0 et les nombres sont égaux. La distance abs (a - b) vaut 0 ou plus. Si elle est supérieure à 0, mets la distance elle-même à la place de e. Si elle vaut 0, montre que a - b est au plus 0 et au moins 0.",
+        "Pose eq_of_sub_eq_zero sur apply pour changer le but en a - b = 0. Prends abs_nonneg (a - b), ouvre-le avec le_def et sépare avec cases. Quand 0 < abs (a - b), applique-lui h : abs (a - b) < abs (a - b), terminé par lt_irrefl et contradiction. Quand 0 = abs (a - b), applique le_antisymm pour séparer en deux. Pour le premier, réécris le 0 avec h2 et c'est le_abs_self. Pour le second, prends neg_le_abs (a - b), réécris à l'envers avec h2 pour obtenir -(a - b) ≤ 0, applique neg_le_neg et range avec neg_zero et neg_neg.",
+        "apply eq_of_sub_eq_zero, have h2 := abs_nonneg (a - b), rw [le_def] at h2, cases h2, apply h at h2, apply lt_irrefl at h2, contradiction, apply le_antisymm, rw [h2], apply le_abs_self, have h3 := neg_le_abs (a - b), rw [← h2] at h3, apply neg_le_neg at h3, rw [neg_zero] at h3, rw [neg_neg] at h3, exact h3"
+      ]
+    },
+    "limlaw.10": {
+      "name": "Proche des deux depuis un même point",
+      "teaches": "Si c est à moins de la moitié de e de a et de b, alors a et b sont à moins de e l'un de l'autre",
+      "hints": [
+        "Si un nombre c est proche de a et proche de b, alors a et b sont proches l'un de l'autre. a - b est (a - c) + (c - b). Retourne la différence de h1 en a - c et utilise la carte des deux moitiés.",
+        "Utilise neg_sub à l'envers sur h1 puis abs_neg : abs (a - c) < e * half. Donne h1 et h2 à abs_add_lt_of_halves, raccourcis a - c + (c - b) en a - b avec sub_add_sub et présente-le.",
+        "rw [← neg_sub] at h1, rw [abs_neg] at h1, have h3 := abs_add_lt_of_halves h1 h2, rw [sub_add_sub] at h3, exact h3"
+      ]
+    },
+    "limlaw.11": {
+      "name": "Un autre point tout près",
+      "teaches": "À moins de d de a il y a un nombre autre que a. Donne d * half + a",
+      "hints": [
+        "La définition de la limite ne regarde que les x autres que a. Y a-t-il vraiment un tel x près de a ? Oui : a plus la moitié de d. Montre qu'il est différent de a et qu'il est à moins de d de a.",
+        "Donne d * half + a avec use, obtiens 0 < d * half en donnant h à mul_half_pos, et sépare avec constructor. Pour la première partie, donne h2 et a à add_lt_add_right et raccourcis avec zero_add : a < d * half + a, et ne_of_gt en fait l'énoncé qu'ils diffèrent. Pour la seconde, add_sub_cancel donne abs (d * half) < d, et le_of_lt avec abs_of_nonneg enlève le abs. Donne h2 et d * half à add_lt_add_left et range avec add_zero et half_add_half : d * half < d.",
+        "use (d * half) + a, have h2 := mul_half_pos h, constructor, have h3 := add_lt_add_right h2 a, rw [zero_add] at h3, apply ne_of_gt at h3, exact h3, rw [add_sub_cancel], have h3 := le_of_lt h2, apply abs_of_nonneg at h3, rw [h3], have h4 := add_lt_add_left h2 (d * half), rw [add_zero] at h4, rw [half_add_half] at h4, exact h4"
+      ]
+    },
+    "limlaw.12": {
+      "name": "Boss : la limite est unique",
+      "teaches": "Une fonction n'a qu'une limite en un point. Prends un point proche des deux limites et rends la distance entre les limites inférieure à e",
+      "hints": [
+        "Si la limite de f en a est L et aussi M, alors L = M. C'est le moment de rassembler les cartes. Montre que la distance entre L et M est inférieure à tout e positif. Passe la moitié de e aux deux limites pour obtenir deux d, et prends un point autre que a qui soit à l'intérieur des deux. En ce point la valeur de f est à moins de la moitié de e de L et de M.",
+        "Pose eq_of_abs_sub_lt sur apply, ouvre les deux définitions et utilise intro deux fois. Applique mul_half_pos à h, donne h à h1, et applique h2 à h. Deux obtain, deux cases. Donne hc et hd à exists_lt_both, puis obtain et cases donnent p. Donne hp et a à exists_near, puis obtain et cases donnent q. Applique h5 à h6 et sépare avec cases. Donne les hypothèses à h3 et h4 pour obtenir les deux distances, et donne-les à abs_sub_lt : le but sort.",
+        "apply eq_of_abs_sub_lt, rw [lim_def] at h1, rw [lim_def] at h2, intro, intro, apply mul_half_pos at h, have h3 := h1 h, apply h2 at h, obtain h3, obtain h, cases hc, cases hd, have h5 := exists_lt_both hc hd, obtain h5, cases hp, have h6 := exists_near hp a, obtain h6, cases hq, apply h5 at h6, cases h6, have h8 := h3 hq h6, have h9 := h4 hq h7, have h10 := abs_sub_lt h8 h9, exact h10"
+      ]
+    },
+    "limlaw.c1": {
+      "name": "Défi : la limite d'une différence avec des cartes",
+      "teaches": "Enchaîne deux cartes de limite pour obtenir la limite de f - g",
+      "hints": [
+        "u met un signe moins sur ce que rend g, et s additionne f et u. Donc s est f moins g. Inutile d'ouvrir la définition : enchaîne la carte de l'opposé d'une fonction et la carte de la somme.",
+        "Pose lim_neg sur have avec hg et hu : tu obtiens Lim u a (-M). Pose lim_add sur have avec hf, cette hypothèse et hs et le but sort.",
+        "have h := lim_neg hg hu, have h2 := lim_add hf h hs, exact h2"
+      ]
+    },
+    "limlaw.c2": {
+      "name": "Défi : le théorème des gendarmes",
+      "teaches": "Si f ≤ g ≤ s et que les limites de f et de s sont toutes deux L, la limite de g est aussi L",
+      "hints": [
+        "Si g est prise entre f et s, et que les deux tendent vers la même limite L, alors g tend aussi vers L. C'est une étape très longue. Passe le e reçu tel quel à f et à s, obtiens deux d et ajuste-les avec exists_lt_both. Sépare ensuite le but avec abs_lt_of en g x - L < e et -(g x - L) < e. s tient g par le haut et f par le bas.",
+        "Ouvre les trois définitions et utilise intro deux fois. Donne h à hf et applique hs à h. Deux obtain, deux cases, exists_lt_both, obtain, cases, use p, constructor, exact hp, trois intro. Applique h5 à h6, sépare avec cases, et donne les hypothèses à h3 et h4 pour obtenir les deux distances. Applique abs_lt_of. Pour la partie haute, donne x à h2, ajoute -L avec add_le_add_right et utilise sub_def à l'envers deux fois : g x - L ≤ s x - L. Relie avec le_abs_self (s x - L), le_trans et lt_of_le_of_lt. Pour la partie basse, donne x à h1, fabrique f x - L ≤ g x - L de la même façon, applique neg_le_neg, et relie avec neg_le_abs (f x - L) pour fermer.",
+        "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hs, intro, intro, have h3 := hf h, apply hs at h, obtain h3, obtain h, cases hc, cases hd, have h5 := exists_lt_both hc hd, obtain h5, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h5 at h6, cases h6, have h8 := h3 h h6, have h9 := h4 h h7, apply abs_lt_of, have h10 := h2 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, have h12 := le_abs_self (s x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h9, exact h14, have h10 := h1 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, apply neg_le_neg at h11, have h12 := neg_le_abs (f x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h8, exact h14"
+      ]
+    },
+    "limmul.1": {
+      "name": "Une valeur absolue plus 1 est positive",
+      "teaches": "0 < abs a + 1. Toute valeur absolue plus 1 est positive. L'astuce pour fabriquer un nombre par lequel on peut diviser",
+      "hints": [
+        "Un nouveau monde. Le but est la limite d'un produit : si la limite de f est L et celle de g est M, la limite de f * g est L * M. En chemin, il faut diviser e par un nombre avant de le transmettre, et pour diviser, ce nombre doit être positif. abs a peut valoir 0, mais abs a + 1 est toujours positif. Montre-le d'abord.",
+        "Mets a dans abs_nonneg pour obtenir 0 ≤ abs a, et abs a dans lt_add_one pour obtenir abs a < abs a + 1. Relie les deux avec lt_of_le_of_lt et c'est le but.",
+        "have h := abs_nonneg a, have h2 := lt_add_one (abs a), have h3 := lt_of_le_of_lt h h2, exact h3"
+      ]
+    },
+    "limmul.2": {
+      "name": "La différence de deux produits",
+      "teaches": "a * b - c * d = (a - c) * b + c * (b - d). Coupe une différence de produits en deux différences, en changeant un côté à la fois",
+      "hints": [
+        "Pour traiter la différence entre f x * g x et L * M, ne change qu'un côté à la fois. Change d'abord a en c, puis b en d. Développe le côté droit et regarde le c * b du milieu disparaître.",
+        "Développe (a - c) * b avec sub_mul et c * (b - d) avec mul_sub. Le côté droit devient a * b - c * b + (c * b - c * d), et sub_add_sub enlève le milieu pour laisser a * b - c * d.",
+        "rw [sub_mul], rw [mul_sub], rw [sub_add_sub], rfl"
+      ]
+    },
+    "limmul.3": {
+      "name": "Borner la valeur absolue d'un produit",
+      "teaches": "Si abs a < c et abs b < d alors abs (a * b) < c * d. Multiplier deux tailles bornées",
+      "hints": [
+        "Si les tailles de deux nombres sont inférieures à c et à d, la taille de leur produit est inférieure à c * d. La valeur absolue d'un produit est le produit des valeurs absolues, et les valeurs absolues valent 0 ou plus, donc la carte mul_lt_mul_of_nonneg des Lois des limites s'applique.",
+        "Transforme le but en abs a * abs b < c * d avec abs_mul. Mets a et b dans abs_nonneg pour obtenir les deux faits qu'elles valent 0 ou plus, et donne les quatre à mul_lt_mul_of_nonneg dans l'ordre. C'est le but.",
+        "rw [abs_mul], have h3 := abs_nonneg a, have h4 := abs_nonneg b, have h5 := mul_lt_mul_of_nonneg h3 h1 h4 h2, exact h5"
+      ]
+    },
+    "limmul.4": {
+      "name": "Le produit de deux fonctions qui tendent vers 0",
+      "teaches": "Si les limites de f et de g sont toutes deux 0, la limite de f * g est 0. Donne e à f et 1 à g",
+      "hints": [
+        "Si les deux tendent vers 0, le produit aussi. Pas besoin de couper e en deux. Donne e tel quel à f et 1 à g, et la taille du produit est inférieure à e * 1. Tu obtiens deux d, alors accorde-les avec exists_lt_both.",
+        "Ouvre les trois définitions et utilise intro deux fois. Applique hf à h, sors zero_lt_one et applique-lui hg. Deux obtain, deux cases, exists_lt_both, obtain, cases, use p, constructor, exact hp, trois intro. Applique h3 à h5, sépare avec cases, et donne les hypothèses à h et h2 pour obtenir les deux distances. Raccourcis les deux avec sub_zero_right et donne-les à abs_mul_lt : abs (f x * g x) < e * 1. Raccourcis avec mul_one, transforme le but avec sub_zero_right et hs, et ils coïncident.",
+        "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hg, intro, intro, apply hf at h, have h2 := zero_lt_one, apply hg at h2, obtain h, obtain h2, cases hc, cases hd, have h3 := exists_lt_both hc hd, obtain h3, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h3 at h5, cases h5, have h7 := h h4 h5, have h8 := h2 h4 h6, rw [sub_zero_right] at h7, rw [sub_zero_right] at h8, have h9 := abs_mul_lt h7 h8, rw [mul_one] at h9, rw [sub_zero_right], rw [hs], exact h9"
+      ]
+    },
+    "limmul.5": {
+      "name": "Exercice : diviser, puis multiplier",
+      "teaches": "Si 0 < b alors a * b⁻¹ * b = a. Diviser par b puis multiplier par b redonne l'original",
+      "hints": [
+        "Après avoir transmis e divisé par un b positif, il faut multiplier de nouveau par b pour revenir à e. Voici la carte pour cela. Rapproche b⁻¹ et b pour faire 1.",
+        "Regroupe en a * (b⁻¹ * b) avec mul_assoc et échange en b * b⁻¹ avec mul_comm. Donne h à mul_inv_of_pos pour obtenir b * b⁻¹ = 1, réécris avec, et raccourcis avec mul_one.",
+        "rw [mul_assoc], rw [mul_comm b⁻¹ b], have h2 := mul_inv_of_pos h, rw [h2], rw [mul_one], rfl"
+      ]
+    },
+    "limmul.6": {
+      "name": "Un nombre positif sous trois autres",
+      "teaches": "Étant donnés trois nombres positifs, il existe un nombre positif qui n'en dépasse aucun. Utilise exists_lt_both deux fois",
+      "hints": [
+        "La limite d'un produit donne trois d. Pour être à l'intérieur des trois, il faut un nombre positif qui n'en dépasse aucun. Utilise deux fois la carte pour deux, exists_lt_both. Lie d'abord b et c, puis lie le résultat avec a.",
+        "Donne hb et hc à exists_lt_both, puis obtain et cases donnent d. Donne ha et hd à exists_lt_both de nouveau, puis obtain et cases donnent e. use e, constructor, exact he, deux intro. Applique h2 à h3 et sépare avec cases : y < a et y < d. Sépare avec constructor, ferme la première partie avec h3, et pour la seconde applique h à h4.",
+        "have h := exists_lt_both hb hc, obtain h, cases hd, have h2 := exists_lt_both ha hd, obtain h2, cases he, use e, constructor, exact he, intro, intro, apply h2 at h3, cases h3, constructor, exact h3, apply h at h4, exact h4"
+      ]
+    },
+    "limmul.7": {
+      "name": "Ramener une limite à 0",
+      "teaches": "Si la limite de f est L, la limite de f - L est 0. Rends le même d",
+      "hints": [
+        "Dire que f x s'approche de L revient à dire que f x - L s'approche de 0. Si g donne f x - L, la limite de g est 0. Transmets tel quel le e reçu et rends tel quel le d reçu.",
+        "Ouvre les définitions, deux intro, applique hf à h, puis obtain, cases, use c, constructor, exact hc, trois intro. Transforme le but en abs (f x - L) < e avec sub_zero_right et hg, et donner h2 et h3 à h produit exactement cela.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, rw [sub_zero_right], rw [hg], have h4 := h h2 h3, exact h4"
+      ]
+    },
+    "limmul.8": {
+      "name": "Exercice : si ajouter l'a agrandi, c'est positif",
+      "teaches": "Si a < a + b alors 0 < b",
+      "hints": [
+        "Si ajouter b à a l'a rendu plus grand, b est positif. Tu auras besoin de cette carte à l'étape suivante. Commence avec sub_pos du monde Comparaison pour obtenir que la différence est positive.",
+        "Donne h à sub_pos : 0 < a + b - a. Échange en b + a - a avec add_comm et raccourcis avec add_sub_cancel : 0 < b.",
+        "have h2 := sub_pos h, rw [add_comm] at h2, rw [add_sub_cancel] at h2, exact h2"
+      ]
+    },
+    "limmul.9": {
+      "name": "Une limite positive donne du positif autour",
+      "teaches": "Si la limite L de f est positive, f x est positif près de a. Donne L lui-même comme e",
+      "hints": [
+        "Si la limite est positive, les valeurs près de a le sont aussi. Cette fois, c'est toi qui choisis e. Donne L lui-même. Si f x est à moins de L de L, il ne peut pas descendre sous 0.",
+        "Ouvre hf, pose hf sur have avec hL, puis obtain, cases, use c, constructor, exact hc, trois intro. Donne les deux hypothèses à h : abs (f x - L) < L. Mets f x - L dans neg_le_abs et relie avec lt_of_le_of_lt : -(f x - L) < L, que neg_sub transforme en L - f x < L. Ajoute f x avec add_lt_add_right et raccourcis avec sub_add_cancel : L < L + f x. Applique pos_of_lt_add et c'est le but.",
+        "rw [lim_def] at hf, have h := hf hL, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := h h2 h3, have h5 := neg_le_abs (f x - L), have h6 := lt_of_le_of_lt h5 h4, rw [neg_sub] at h6, have h7 := add_lt_add_right h6 (f x), rw [sub_add_cancel] at h7, apply pos_of_lt_add at h7, exact h7"
+      ]
+    },
+    "limmul.10": {
+      "name": "Multiplier par n'importe quel nombre",
+      "teaches": "Si la limite de f est L, la limite de k * f est k * L. k n'a pas besoin d'être positif. Donne e divisé par abs k + 1",
+      "hints": [
+        "Le boss du monde Limites ne traitait qu'un k positif. Maintenant k peut être n'importe quel nombre. On ne peut pas diviser par k, mais on peut diviser par abs k + 1. Donne à f le e divisé par abs k + 1. abs k est inférieur à abs k + 1, donc le produit sort inférieur à e.",
+        "Ouvre les définitions et utilise intro deux fois. Mets k dans abs_add_one_pos, fabrique 0 < e * (abs k + 1)⁻¹ avec inv_pos et mul_pos, et applique-lui hf. obtain, cases, use c, constructor, exact hc, trois intro. Donne les deux hypothèses à h4 pour obtenir la distance, et donne-la à abs_mul_lt avec lt_add_one de abs k. Échange l'ordre avec mul_comm, et utilise l'égalité de inv_mul_cancel_right avec h2 et e pour raccourcir le côté droit en e. Amène le but à la même forme avec hg et mul_sub à l'envers.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := abs_add_one_pos k, have h3 := inv_pos h2, have h4 := mul_pos h h3, apply hf at h4, obtain h4, cases hc, use c, constructor, exact hc, intro, intro, intro, have h7 := h4 h5 h6, have h8 := lt_add_one (abs k), have h9 := abs_mul_lt h8 h7, rw [mul_comm (abs k + 1) (e * (abs k + 1)⁻¹)] at h9, have h10 := inv_mul_cancel_right h2 e, rw [h10] at h9, rw [hg], rw [← mul_sub], exact h9"
+      ]
+    },
+    "limmul.11": {
+      "name": "Borner la différence de produits",
+      "teaches": "Si x est près de L, y près de M et la taille de y sous B, alors x * y est près de L * M. Prépare l'inégalité pour le boss",
+      "hints": [
+        "Voici l'inégalité que le boss utilisera. Coupe x * y - L * M en (x - L) * y + L * (y - M). La première partie est inférieure à p * B, et comme abs L est inférieur à abs L + 1, la seconde est inférieure à (abs L + 1) * q. Deux cartes de ce monde suffisent.",
+        "Coupe le but avec mul_sub_mul. Donne h1 et h2 à abs_mul_lt, puis donne lt_add_one de abs L et h3 à abs_mul_lt de nouveau. Échange la seconde en q * (abs L + 1) avec mul_comm. Donne les deux à abs_add_lt et c'est le but.",
+        "rw [mul_sub_mul], have h4 := abs_mul_lt h1 h2, have h5 := lt_add_one (abs L), have h6 := abs_mul_lt h5 h3, rw [mul_comm (abs L + 1) q] at h6, have h7 := abs_add_lt h4 h6, exact h7"
+      ]
+    },
+    "limmul.12": {
+      "name": "Boss : la limite d'un produit",
+      "teaches": "Si la limite de f est L et celle de g est M, la limite de f * g est L * M. Obtiens trois d et accorde-les avec exists_lt_three",
+      "hints": [
+        "Le but de ce monde. Il faut trois choses : la taille de g est sous abs M + 1 (lim_bound), f x est à moins de la moitié de e divisée par abs M + 1 de L, et g x est à moins de la moitié de e divisée par abs L + 1 de M. Alors la carte de l'étape précédente borne la différence par la somme de deux moitiés de e. C'est long, mais tu as déjà fait chacun des pas.",
+        "Donne d'abord hg à lim_bound et garde le résultat. Ouvre les trois définitions, deux intro, applique mul_half_pos. Mets M dans abs_add_one_pos, fabrique un nombre positif avec inv_pos et mul_pos, et applique-lui hf. Fais de même avec L et applique hg. Trois obtain, trois cases, donne hd, hc, hp à exists_lt_three, puis obtain, cases, use q, constructor, exact hq, trois intro. Applique h11 à h12 et utilise cases deux fois : x est dans les trois intervalles. Donne les hypothèses à h9, h8 et h10 pour obtenir trois faits, et donne-les à abs_mul_sub_lt. Utilise les deux égalités de inv_mul_cancel_right avec h3 et e * half, et avec h6 et e * half, pour raccourcir le côté droit en e * half + e * half, et fais e avec half_add_half. Transforme le but avec hs et ils coïncident.",
+        "have h := lim_bound hg, rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hg, intro, intro, apply mul_half_pos at h2, have h3 := abs_add_one_pos M, have h4 := inv_pos h3, have h5 := mul_pos h2 h4, apply hf at h5, have h6 := abs_add_one_pos L, have h7 := inv_pos h6, have h8 := mul_pos h2 h7, apply hg at h8, obtain h, obtain h5, obtain h8, cases hc, cases hd, cases hp, have h11 := exists_lt_three hd hc hp, obtain h11, cases hq, use q, constructor, exact hq, intro, intro, intro, apply h11 at h12, cases h12, cases h13, have h15 := h9 h h12, have h16 := h8 h h13, have h17 := h10 h h14, have h18 := abs_mul_sub_lt h15 h16 h17, have h19 := inv_mul_cancel_right h3 (e * half), rw [h19] at h18, have h20 := inv_mul_cancel_right h6 (e * half), rw [h20] at h18, rw [half_add_half] at h18, rw [hs], exact h18"
+      ]
+    },
+    "limmul.c1": {
+      "name": "Défi : la limite de la fonction carré",
+      "teaches": "Enchaîne des cartes pour obtenir la limite de x * x. Pas besoin d'ouvrir la définition",
+      "hints": [
+        "g rend le nombre qu'elle prend et f le multiplie par lui-même. La limite de f en a est a * a. Tu n'as pas besoin d'ouvrir la définition : deux cartes de limite suffisent.",
+        "Pose lim_id sur have avec hg et a : Lim g a a. Pose lim_mul sur have avec cette hypothèse deux fois puis hf, et le but sort.",
+        "have h := lim_id hg a, have h2 := lim_mul h h hf, exact h2"
+      ]
+    },
+    "limmul.c2": {
+      "name": "Défi : multiplier une fonction qui tend vers 0",
+      "teaches": "Si la limite de f est 0 et que g a une limite, la limite de f * g est 0. Une seule carte de produit suffit",
+      "hints": [
+        "Dans les Lois des limites, la taille de g devait être sous M partout. Maintenant il suffit que g ait une limite. Utilise la carte du produit et raccourcis 0 * M.",
+        "Pose lim_mul sur have avec hf, hg et hs : Lim s a (0 * M). Raccourcis 0 * M en 0 avec zero_mul et c'est le but.",
+        "have h := lim_mul hf hg hs, rw [zero_mul] at h, exact h"
+      ]
+    },
+    "cont.1": {
+      "name": "Continuité",
+      "teaches": "Le nouveau mot Cont f a et la carte de définition cont_def : la limite de f en a est égale à la valeur f a. Une fonction constante est continue",
+      "hints": [
+        "Un nouveau monde. Cont f a dit que f est continue en a. Le sens est sur la carte de définition cont_def : la limite de f en a est la valeur f a en ce point même. Une limite ne regardait jamais la valeur en a, mais la continuité exige que cette valeur corresponde aussi. Montre qu'une fonction qui donne toujours c est continue.",
+        "Ouvre avec cont_def : Lim f a (f a). Change f a en c avec hf : Lim f a c. Pose lim_const sur apply et il reste hf.",
+        "rw [cont_def], rw [hf], apply lim_const, exact hf"
+      ]
+    },
+    "cont.2": {
+      "name": "Exercice : la fonction qui rend son entrée",
+      "teaches": "Une fonction avec f x = x est continue partout",
+      "hints": [
+        "La fonction qui rend le nombre qu'elle prend est continue aussi. Même chemin qu'à l'étape précédente : ouvre la définition, change la valeur et utilise la carte de limite.",
+        "Ouvre avec cont_def et change f a en a avec hf : Lim f a a. Pose lim_id sur apply et ferme avec hf.",
+        "rw [cont_def], rw [hf], apply lim_id, exact hf"
+      ]
+    },
+    "cont.3": {
+      "name": "La somme de deux fonctions continues",
+      "teaches": "Si f et g sont continues en a, f + g l'est aussi. Cela vient directement de la carte de la limite d'une somme",
+      "hints": [
+        "Ajouter deux fonctions continues garde la continuité. La continuité dit que la limite est la valeur, alors ouvre les définitions et utilise la carte de la limite d'une somme. À la fin, change s a en f a + g a pour accorder la forme.",
+        "Ouvre le but, hf et hg avec cont_def. Donne hf, hg et hs à lim_add : Lim s a (f a + g a). Change le s a du but avec hs et ils coïncident.",
+        "rw [cont_def], rw [cont_def] at hf, rw [cont_def] at hg, have h := lim_add hf hg hs, rw [hs], exact h"
+      ]
+    },
+    "cont.4": {
+      "name": "Exercice : le produit de deux fonctions continues",
+      "teaches": "Si f et g sont continues en a, f * g l'est aussi",
+      "hints": [
+        "Il en va de même pour les produits. Prends le même chemin qu'à l'étape précédente avec la carte de la limite d'un produit.",
+        "Ouvre le but, hf et hg avec cont_def. Donne hf, hg et hs à lim_mul, change le s a du but avec hs, et ils coïncident.",
+        "rw [cont_def], rw [cont_def] at hf, rw [cont_def] at hg, have h := lim_mul hf hg hs, rw [hs], exact h"
+      ]
+    },
+    "cont.5": {
+      "name": "Si continue, la limite est la valeur",
+      "teaches": "Si f est continue en a et que sa limite est L, alors L = f a. La limite est unique",
+      "hints": [
+        "Pour trouver la limite d'une fonction continue, il suffit de mettre le nombre dedans. Même si l'on dit que la limite est L, la limite est unique, donc L ne peut être que f a.",
+        "Ouvre hf avec cont_def et donne hL et hf à lim_unique : L = f a.",
+        "rw [cont_def] at hf, have h := lim_unique hL hf, exact h"
+      ]
+    },
+    "cont.6": {
+      "name": "Exercice : plus petit veut dire différent",
+      "teaches": "Si a < b alors a ≠ b",
+      "hints": [
+        "Dans le monde Comparaison, tu as montré que a < b donne b ≠ a. L'autre sens est nécessaire aussi. Prends l'égalité et fabrique une contradiction.",
+        "Prends a = b avec intro. Réécris h avec pour obtenir b < b, et applique lt_irrefl : False.",
+        "intro, rw [h2] at h, apply lt_irrefl at h, exact h"
+      ]
+    },
+    "cont.7": {
+      "name": "Égaux ou différents",
+      "teaches": "Deux nombres sont égaux ou différents. Cela vient de l'axiome d'ordre lt_trichotomy",
+      "hints": [
+        "Deux nombres sont égaux ou différents. Cela semble évident, mais cela aussi se tire de l'axiome d'ordre. Des trois branches que donne lt_trichotomy, deux disent différents et une dit égaux.",
+        "Mets a et b dans lt_trichotomy et sépare avec cases. Quand a < b, choisis right et applique ne_of_lt. Sépare encore avec cases : quand a = b choisis left, et quand b < a choisis right et applique ne_of_gt.",
+        "have h := lt_trichotomy a b, cases h, right, apply ne_of_lt, exact h, cases h, left, exact h, right, apply ne_of_gt, exact h"
+      ]
+    },
+    "cont.8": {
+      "name": "Inclure a lui-même",
+      "teaches": "Avec la continuité, la condition x ≠ a n'est pas nécessaire. Quand x = a la distance est 0",
+      "hints": [
+        "La définition d'une limite ne regardait que les x différents de a. Avec la continuité, tu peux mettre a lui-même, car quand x vaut a, la distance entre f x et f a est 0. Utilise la carte de l'étape précédente pour séparer la branche x = a de l'autre.",
+        "Ouvre hf avec cont_def et lim_def, pose hf sur have avec he, puis obtain, cases, use c, constructor, exact hc, deux intro. Mets x et a dans eq_or_ne et sépare avec cases. Quand x = a, réécris avec, raccourcis avec sub_self et abs_zero, et ferme avec he. Quand x ≠ a, donne h3 et h2 à h et le but sort.",
+        "rw [cont_def] at hf, rw [lim_def] at hf, have h := hf he, obtain h, cases hc, use c, constructor, exact hc, intro, intro, have h3 := eq_or_ne x a, cases h3, rw [h3], rw [sub_self], rw [abs_zero], exact he, have h4 := h h3 h2, exact h4"
+      ]
+    },
+    "cont.9": {
+      "name": "Exercice : faire passer un nombre ajouté",
+      "teaches": "Si a ≤ b + c alors a - c ≤ b",
+      "hints": [
+        "Faire passer à gauche le c ajouté à droite en fait une soustraction. Tu auras besoin de cette carte à l'étape suivante. Ajoute -c des deux côtés.",
+        "Donne h et -c à add_le_add_right : a + -c ≤ b + c + -c. Raccourcis le côté droit en b avec add_neg_cancel_right, et utilise sub_def à l'envers pour faire du côté gauche a - c.",
+        "have h2 := add_le_add_right h (-c), rw [add_neg_cancel_right] at h2, rw [← sub_def] at h2, exact h2"
+      ]
+    },
+    "cont.10": {
+      "name": "La différence des valeurs absolues",
+      "teaches": "abs a - abs b ≤ abs (a - b). La différence de taille ne dépasse pas la distance",
+      "hints": [
+        "La différence entre les tailles de deux nombres ne dépasse pas la distance entre eux. Vois a comme (a - b) + b et mets-le dans l'inégalité triangulaire.",
+        "Mets a - b et b dans abs_add et raccourcis le côté gauche en abs a avec sub_add_cancel : abs a ≤ abs (a - b) + abs b. Applique sub_le_of_le_add et c'est le but.",
+        "have h := abs_add (a - b) b, rw [sub_add_cancel] at h, apply sub_le_of_le_add at h, exact h"
+      ]
+    },
+    "cont.11": {
+      "name": "Exercice : des deux côtés",
+      "teaches": "abs (abs a - abs b) ≤ abs (a - b). Utilise l'étape précédente dans les deux sens pour poser la valeur absolue",
+      "hints": [
+        "L'inégalité de l'étape précédente marche aussi en échangeant a et b. Alors abs a - abs b et son opposé valent tous deux au plus la distance, donc abs_le_of du monde Valeur absolue pose la valeur absolue.",
+        "Mets a, b dans abs_sub_abs_le, puis b, a. Dans la seconde, utilise neg_sub à l'envers pour changer abs b - abs a en -(abs a - abs b) et b - a en -(a - b), et enlève le signe avec abs_neg. Donne les deux à abs_le_of et c'est le but.",
+        "have h := abs_sub_abs_le a b, have h2 := abs_sub_abs_le b a, rw [← neg_sub (abs a) (abs b)] at h2, rw [← neg_sub a b] at h2, rw [abs_neg] at h2, have h3 := abs_le_of h h2, exact h3"
+      ]
+    },
+    "cont.12": {
+      "name": "Une fonction sous une valeur absolue",
+      "teaches": "Si f est continue en a, la fonction qui donne abs (f x) est continue en a aussi",
+      "hints": [
+        "Si g donne la valeur absolue de f x, alors g est continue partout où f l'est, car la distance entre abs (f x) et abs (f a) ne dépasse pas la distance entre f x et f a. Transmets tel quel le e reçu.",
+        "Ouvre toutes les définitions, deux intro, applique hf à h, puis obtain, cases, use c, constructor, exact hc, trois intro. Donne les deux hypothèses à h : abs (f x - f a) < e. Réécris le but avec hg deux fois, et relie abs_abs_sub_le de f x et f a avec lui par lt_of_le_of_lt : c'est le but.",
+        "rw [cont_def], rw [cont_def] at hf, rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := h h2 h3, rw [hg], rw [hg], have h5 := abs_abs_sub_le (f x) (f a), have h6 := lt_of_le_of_lt h5 h4, exact h6"
+      ]
+    },
+    "cont.13": {
+      "name": "Exercice : le positif reste positif autour",
+      "teaches": "Si f est continue en a et que f a est positif, f x est positif près de a",
+      "hints": [
+        "Une fonction continue reste positive près d'un point où sa valeur est positive. La carte lim_pos de Limite d'un produit est déjà la réponse.",
+        "Ouvre hf avec cont_def et donne hf et hp à lim_pos : c'est le but.",
+        "rw [cont_def] at hf, have h := lim_pos hf hp, exact h"
+      ]
+    },
+    "cont.14": {
+      "name": "Boss : composer des fonctions continues",
+      "teaches": "Si f est continue en a et g continue en f a, la fonction qui donne g (f x) est continue en a",
+      "hints": [
+        "g (f x) met x dans f puis met le résultat dans g. Suis-la à rebours. Donne à g le e reçu et tu obtiens un intervalle c. Donne ce c à f à la place de e et tu obtiens un intervalle d. Si x est à moins de d de a, alors f x est à moins de c de f a, et alors g (f x) est à moins de e de g (f a). f x peut être égal à f a, donc utilise cont_near du côté de g.",
+        "Ouvre le but et hf avec cont_def et lim_def, et utilise intro deux fois. Donne hg et h à cont_near, puis obtain et cases. Applique hf à hc, puis obtain, cases, use d, constructor, exact hd, trois intro. Donne les deux hypothèses à h3 : abs (f x - f a) < c, et applique h2 : abs (g (f x) - g (f a)) < e. Réécris le but avec hs deux fois et ils coïncident.",
+        "rw [cont_def], rw [lim_def], rw [cont_def] at hf, rw [lim_def] at hf, intro, intro, have h2 := cont_near hg h, obtain h2, cases hc, apply hf at hc, obtain hc, cases hd, use d, constructor, exact hd, intro, intro, intro, have h6 := h3 h4 h5, apply h2 at h6, rw [hs], rw [hs], exact h6"
+      ]
+    },
+    "cont.c1": {
+      "name": "Défi : la fonction carré est continue",
+      "teaches": "Enchaîne des cartes pour montrer que x * x est continue",
+      "hints": [
+        "g rend le nombre qu'elle prend et f le multiplie par lui-même. Tu n'as pas besoin d'ouvrir la définition : deux cartes de continuité suffisent.",
+        "Pose cont_id sur have avec hg et a. Pose cont_mul sur have avec cette hypothèse deux fois puis hf, et le but sort.",
+        "have h := cont_id hg a, have h2 := cont_mul h h hf, exact h2"
+      ]
+    },
+    "cont.c2": {
+      "name": "Défi : un polynôme est continu",
+      "teaches": "Enchaîne des cartes pour montrer que x * x + c est continue",
+      "hints": [
+        "g rend son entrée, u donne toujours c, f multiplie g par elle-même, et s ajoute f et u. Donc s est x * x + c. Enchaîne les cartes de continuité l'une après l'autre.",
+        "Donne hg et a à cont_id, cette hypothèse deux fois et hf à cont_mul, hu et a à cont_const, et les deux résultats et hs à cont_add, dans cet ordre : le but sort.",
+        "have h := cont_id hg a, have h2 := cont_mul h h hf, have h3 := cont_const hu a, have h4 := cont_add h2 h3 hs, exact h4"
+      ]
+    },
+    "cont.c3": {
+      "name": "Défi : faire entrer une limite",
+      "teaches": "Si la limite de f est b et que g est continue en b, la limite de g (f x) est g b. Une limite entre dans une fonction continue",
+      "hints": [
+        "Si g est continue, une limite peut entrer dans g. Même chemin que le boss : donne à g le e reçu pour obtenir c, et donne ce c à f pour obtenir d.",
+        "Ouvre le but et hf avec lim_def et utilise intro deux fois. Donne hg et h à cont_near, puis obtain et cases. Applique hf à hc, puis obtain, cases, use d, constructor, exact hd, trois intro. Donne les deux hypothèses à h3 et applique h2 : abs (g (f x) - g b) < e. Réécris le but avec hs et ils coïncident.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := cont_near hg h, obtain h2, cases hc, apply hf at hc, obtain hc, cases hd, use d, constructor, exact hd, intro, intro, intro, have h6 := h3 h4 h5, apply h2 at h6, rw [hs], exact h6"
+      ]
+    },
+    "der.1": {
+      "name": "La dérivée en un point",
+      "teaches": "Le nouveau mot Der f a m et la carte de définition der_def : la dérivée de f en a est m. Une fonction constante a pour dérivée 0",
+      "hints": [
+        "Un nouveau monde. Der f a m dit que la dérivée de f en a est m. Son sens est sur la carte de définition der_def : près de a, l'écart entre f x - f a et m * (x - a) est au plus e * abs (x - a). Divise les deux côtés par abs (x - a) et cela dit que la pente (f x - f a) / (x - a) est à moins de e de m. Montre qu'une fonction qui rend toujours c a pour dérivée 0. N'importe quel nombre positif convient pour d.",
+        "Ouvre avec der_def, intro deux fois, use 1, constructor, exact zero_lt_one, intro deux fois. Change f x et f a en c avec hf, puis rends le côté gauche égal à 0 avec sub_self, zero_mul, sub_zero_right, abs_zero. Pour le 0 ≤ e * abs (x - a) qui reste, change h avec le_of_lt et donne-le à mul_nonneg avec abs_nonneg de x - a.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [sub_self], rw [zero_mul], rw [sub_zero_right], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.2": {
+      "name": "Exercice : la fonction qui rend son entrée",
+      "teaches": "Une fonction avec f x = x a pour dérivée 1 partout",
+      "hints": [
+        "La fonction qui rend le nombre qu'elle reçoit a une pente de 1. Retire 1 * (x - a) de x - a et il reste 0. Même chemin qu'au niveau précédent.",
+        "Ouvre avec der_def, intro deux fois, use 1, constructor, exact zero_lt_one, intro deux fois. Réécris deux fois avec hf, puis rends le côté gauche égal à 0 avec one_mul, sub_self, abs_zero. Ferme le reste comme au niveau précédent avec le_of_lt, abs_nonneg, mul_nonneg.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [one_mul], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.3": {
+      "name": "Exercice : une fonction affine",
+      "teaches": "Une fonction avec f x = k * x + c a pour dérivée k partout",
+      "hints": [
+        "La pente d'une fonction affine est le nombre k qui multiplie x. Retire k * a + c de k * x + c : c disparaît et il reste k * (x - a).",
+        "Ouvre avec der_def, intro deux fois, use 1, constructor, exact zero_lt_one, intro deux fois. Réécris deux fois avec hf, enlève c avec add_sub_add_right, puis utilise mul_sub à l'envers pour regrouper en k * (x - a). Obtiens 0 avec sub_self et abs_zero et ferme comme au niveau précédent.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [add_sub_add_right], rw [← mul_sub], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.4": {
+      "name": "Rassembler deux moitiés",
+      "teaches": "Si abs a et abs b sont tous deux au plus e * half * t, alors abs (a + b) ≤ e * t. L'inégalité pour la dérivée d'une somme",
+      "hints": [
+        "La définition de la dérivée dit que l'erreur est au plus e * abs (x - a). Pour additionner deux erreurs, donne la moitié de e à chacune et rassemble-les. Sépare avec l'inégalité triangulaire, additionne les deux inégalités, puis réunis les deux moitiés.",
+        "Mets a, b dans abs_add, et donne h1 et h2 à add_le_add. Regroupe son côté droit avec add_mul à l'envers et réduis-le à e * t avec half_add_half. Enchaîne les deux avec le_trans et c'est le but.",
+        "have h3 := abs_add a b, have h4 := add_le_add h1 h2, rw [← add_mul] at h4, rw [half_add_half] at h4, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "der.5": {
+      "name": "La dérivée d'une somme",
+      "teaches": "Si la dérivée de f est m et celle de g est n, la dérivée de f + g est m + n",
+      "hints": [
+        "Même chemin que pour la limite d'une somme. Donne la moitié de e à f et à g, obtiens deux d et accorde-les avec exists_lt_both. Rassemble les deux erreurs avec la carte du niveau précédent. Utilise add_sub_add_comm deux fois pour changer le but en l'erreur de f plus l'erreur de g.",
+        "Ouvre les trois définitions et intro deux fois. Applique mul_half_pos à h, puis donne hf et h, et hg et h, à have. Deux obtain, deux cases, exists_lt_both, obtain, cases, use p, constructor, exact hp, intro deux fois. Applique h4 à h5, sépare avec cases, puis applique h2 et h3 : ce sont les deux inégalités d'erreur. Donne les deux à abs_add_le_halves. Le but prend la même forme avec hs deux fois, add_mul, et add_sub_add_comm deux fois.",
+        "rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, apply mul_half_pos at h, have h2 := hf h, have h3 := hg h, obtain h2, obtain h3, cases hc, cases hd, have h4 := exists_lt_both hc hd, obtain h4, cases hp, use p, constructor, exact hp, intro, intro, apply h4 at h5, cases h5, apply h2 at h5, apply h3 at h6, have h7 := abs_add_le_halves h5 h6, rw [hs], rw [hs], rw [add_mul], rw [add_sub_add_comm], rw [add_sub_add_comm], exact h7"
+      ]
+    },
+    "der.6": {
+      "name": "Exercice : un carré moins sa tangente",
+      "teaches": "x * x - a * a - (a + a) * (x - a) = (x - a) * (x - a). Retire la tangente du carré et il reste la distance au carré",
+      "hints": [
+        "Une identité pour le niveau suivant. Retire (a + a) * (x - a) de la différence de x * x et a * a et il ne reste que (x - a) * (x - a). Commence avec la carte mul_sub_mul de Limite d'un produit.",
+        "Sépare en (x - a) * x + a * (x - a) avec mul_sub_mul et développe l'arrière avec add_mul. Change (x - a) * x en x * (x - a) avec mul_comm et enlève a * (x - a) avec add_sub_add_right. Utilise sub_mul à l'envers et les deux côtés sont pareils.",
+        "rw [mul_sub_mul], rw [add_mul], rw [mul_comm (x - a) x], rw [add_sub_add_right], rw [← sub_mul], rfl"
+      ]
+    },
+    "der.7": {
+      "name": "La dérivée du carré",
+      "teaches": "Si f x = x * x, la dérivée en a est a + a. Rends comme d le e que tu as reçu",
+      "hints": [
+        "La pente de la fonction carré en a est a + a, c'est-à-dire 2a. Avec l'identité du niveau précédent l'erreur devient (x - a) * (x - a). Pour qu'elle soit au plus e * abs (x - a), il suffit que abs (x - a) soit au plus e. Réponds donc e pour d.",
+        "Ouvre avec der_def, intro deux fois, use e, constructor, exact h, intro deux fois. Change le côté gauche du but en abs (x - a) * abs (x - a) avec hf deux fois, sq_sub_sq_sub et abs_mul. Change h2 avec le_of_lt et donne-le à mul_le_mul_left avec abs_nonneg de x - a. Retourne e * abs (x - a) dans le but avec mul_comm et ils coïncident.",
+        "rw [der_def], intro, intro, use e, constructor, exact h, intro, intro, rw [hf], rw [hf], rw [sq_sub_sq_sub], rw [abs_mul], apply le_of_lt at h2, have h3 := abs_nonneg (x - a), have h4 := mul_le_mul_left h3 h2, rw [mul_comm e (abs (x - a))], exact h4"
+      ]
+    },
+    "der.8": {
+      "name": "Exercice : encore positif après division",
+      "teaches": "Si 0 < e alors 0 < e * (abs k + 1)⁻¹. Un nombre positif divisé par abs k + 1 reste positif",
+      "hints": [
+        "Comme dans Limite d'un produit, tu vas souvent transmettre e divisé par abs k + 1. Fais une carte qui dit que ce nombre est positif. abs k + 1 est positif, donc son inverse aussi, et un produit de positifs est positif.",
+        "Mets k dans abs_add_one_pos et applique inv_pos. Donne h et cela à mul_pos et c'est le but.",
+        "have h2 := abs_add_one_pos k, apply inv_pos at h2, have h3 := mul_pos h h2, exact h3"
+      ]
+    },
+    "der.9": {
+      "name": "Remultiplier ne dépasse pas",
+      "teaches": "abs k * (e * (abs k + 1)⁻¹ * t) ≤ e * t. Divise par abs k + 1, multiplie par abs k, et tu ne dépasses pas le départ",
+      "hints": [
+        "Tu vas transmettre e divisé par abs k + 1. Quand abs k sera multiplié plus tard, le résultat ne doit pas dépasser e * t. Multiplie le fait que abs k est au plus abs k + 1 par le nombre e * (abs k + 1)⁻¹ * t, qui vaut 0 ou plus, et réduis le côté droit à e * t.",
+        "Donne h et le nombre k à scale_pos pour obtenir 0 < e * (abs k + 1)⁻¹, change-le avec le_of_lt et donne-le avec ht à mul_nonneg. Mets abs k dans lt_add_one et change-le avec le_of_lt. Donne les deux à mul_le_mul_left. Retourne le côté gauche avec mul_comm, et à droite amène abs k + 1 à côté de l'inverse avec mul_assoc, mul_comm et mul_assoc à l'envers. Réduis avec l'égalité de inv_mul_cancel_right à qui tu donnes abs_add_one_pos de k et e.",
+        "have h2 := scale_pos h k, apply le_of_lt at h2, have h3 := mul_nonneg h2 ht, have h4 := lt_add_one (abs k), apply le_of_lt at h4, have h5 := mul_le_mul_left h3 h4, rw [mul_comm (e * (abs k + 1)⁻¹ * t) (abs k)] at h5, rw [mul_assoc (e * (abs k + 1)⁻¹) t (abs k + 1)] at h5, rw [mul_comm t (abs k + 1)] at h5, rw [← mul_assoc (e * (abs k + 1)⁻¹) (abs k + 1) t] at h5, have h6 := abs_add_one_pos k, have h7 := inv_mul_cancel_right h6 e, rw [h7] at h5, exact h5"
+      ]
+    },
+    "der.10": {
+      "name": "Exercice : l'erreur d'un multiple",
+      "teaches": "Si abs u ≤ e * (abs k + 1)⁻¹ * t alors abs (k * u) ≤ e * t",
+      "hints": [
+        "Utilise tout de suite la carte du niveau précédent. abs (k * u) vaut abs k * abs u ; multiplie l'inégalité sur abs u par abs k et enchaîne avec la carte précédente.",
+        "Sépare le but avec abs_mul. Donne abs_nonneg de k et hu à mul_le_mul_left, et donne h, ht et le nombre k à scale_le. Enchaîne les deux avec le_trans et c'est le but.",
+        "rw [abs_mul], have h2 := abs_nonneg k, have h3 := mul_le_mul_left h2 hu, have h4 := scale_le h ht k, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "der.11": {
+      "name": "La dérivée d'un multiple",
+      "teaches": "Si la dérivée de f est m, la dérivée de k * f est k * m. Transmets e divisé par abs k + 1",
+      "hints": [
+        "La pente de k fois une fonction est k fois la pente. Transmets à f e divisé par abs k + 1. Donne l'inégalité d'erreur obtenue à la carte du niveau précédent et elle devient l'inégalité de l'erreur fois k. À la fin fais entrer k et utilise hg à l'envers pour l'écrire avec g.",
+        "Ouvre les définitions et intro deux fois. Donne h et le nombre k à scale_pos et applique hf à ce nombre positif. obtain, cases, use c, constructor, exact hc, intro deux fois. Applique h2 à h3 : c'est l'inégalité d'erreur. Mets x - a dans abs_nonneg et donne h, h4, h3 à abs_smul_le. mul_sub deux fois, mul_assoc à l'envers, hg à l'envers deux fois, et cela coïncide avec le but.",
+        "rw [der_def], rw [der_def] at hf, intro, intro, have h2 := scale_pos h k, apply hf at h2, obtain h2, cases hc, use c, constructor, exact hc, intro, intro, apply h2 at h3, have h4 := abs_nonneg (x - a), have h5 := abs_smul_le h h4 h3, rw [mul_sub] at h5, rw [mul_sub] at h5, rw [← mul_assoc] at h5, rw [← hg] at h5, rw [← hg] at h5, exact h5"
+      ]
+    },
+    "der.12": {
+      "name": "Exercice : déplacer ce qui est soustrait",
+      "teaches": "Si abs (a - b) ≤ c alors abs a ≤ c + abs b",
+      "hints": [
+        "Vois a comme (a - b) + b et mets-le dans l'inégalité triangulaire. Cela ressemble à abs_lt_add_of_sub de Limites, mais cette fois avec inférieur ou égal.",
+        "Mets a - b et b dans abs_add et réduis le côté gauche à abs a avec sub_add_cancel. Donne h et abs b à add_le_add_right et enchaîne les deux avec le_trans : c'est le but.",
+        "have h2 := abs_add (a - b) b, rw [sub_add_cancel] at h2, have h3 := add_le_add_right h (abs b), have h4 := le_trans h2 h3, exact h4"
+      ]
+    },
+    "der.13": {
+      "name": "Dérivable donc continue",
+      "teaches": "Si f a une dérivée en a, elle est continue en a. Transmets 1 comme e",
+      "hints": [
+        "Une fonction qui a une dérivée en un point y est continue. Transmets 1 comme e dans la définition et la taille de f x - f a est au plus abs (x - a) + abs m * abs (x - a). Il suffit donc que abs (x - a) soit plus petit que e divisé par abs m + 1. Accorde les deux d avec exists_lt_both.",
+        "Ouvre le but avec cont_def et lim_def et ouvre hf avec der_def. intro deux fois. Applique hf à zero_lt_one, puis obtain, cases. Donne h et le nombre m à scale_pos pour obtenir 0 < e * (abs m + 1)⁻¹, puis exists_lt_both, obtain, cases, use d, constructor, exact hd, trois intro. Applique h4 à h6, cases, applique h2, puis arrange avec one_mul, abs_le_add_of_sub, abs_mul. Donne abs_add_one_pos de m et h7 à mul_lt_mul_left, réduis le côté droit à e avec mul_comm et l'égalité de inv_mul_cancel_right, puis accorde le côté gauche avec add_mul, one_mul, add_comm. Enchaîne avec lt_of_le_of_lt et c'est le but.",
+        "rw [cont_def], rw [lim_def], rw [der_def] at hf, intro, intro, have h2 := zero_lt_one, apply hf at h2, obtain h2, cases hc, have h3 := scale_pos h m, have h4 := exists_lt_both hc h3, obtain h4, cases hd, use d, constructor, exact hd, intro, intro, intro, apply h4 at h6, cases h6, apply h2 at h6, rw [one_mul] at h6, apply abs_le_add_of_sub at h6, rw [abs_mul] at h6, have h8 := abs_add_one_pos m, have h9 := mul_lt_mul_left h8 h7, rw [mul_comm (abs m + 1) (e * (abs m + 1)⁻¹)] at h9, have h10 := inv_mul_cancel_right h8 e, rw [h10] at h9, rw [add_mul] at h9, rw [one_mul] at h9, rw [add_comm] at h9, have h11 := lt_of_le_of_lt h6 h9, exact h11"
+      ]
+    },
+    "der.14": {
+      "name": "Exercice : en rassembler trois",
+      "teaches": "Rassemble une moitié et deux quarts : abs (a + b + c) ≤ e * t",
+      "hints": [
+        "Le but est maintenant la dérivée d'un produit. L'erreur se coupe en trois morceaux, donc tu transmets une moitié de e et deux quarts de e. Rassemble d'abord les deux derniers, puis cela avec le premier. Utilise deux fois la carte des moitiés.",
+        "Regroupe en a + (b + c) avec add_assoc. Donne h2 et h3 à abs_add_le_halves, puis donne h1 et ce résultat de nouveau à abs_add_le_halves : c'est le but.",
+        "rw [add_assoc], have h4 := abs_add_le_halves h2 h3, have h5 := abs_add_le_halves h1 h4, exact h5"
+      ]
+    },
+    "der.15": {
+      "name": "L'erreur d'un produit en trois morceaux",
+      "teaches": "Coupe x * y - a * b - (m * b + a * n) * t en (x - a - m * t) * y + m * t * (y - b) + a * (y - b - n * t)",
+      "hints": [
+        "La clé de la dérivée d'un produit. Coupe l'erreur de f x * g x en trois morceaux : l'erreur de f fois g x, m * t fois la variation de g, et f a fois l'erreur de g. Développe le côté droit et montre qu'il est égal au gauche. Le m * t * y du milieu disparaît.",
+        "Développe le côté droit avec sub_mul et mul_sub, et enlève m * t * y avec sub_add_sub. Développe le dernier morceau avec mul_sub et utilise add_sub_add_comm à l'envers pour réunir ce qui est soustrait. Développe le côté gauche avec mul_sub_mul et add_mul. Seul l'ordre des facteurs diffère encore ; accorde-le avec mul_assoc et mul_comm.",
+        "rw [sub_mul], rw [mul_sub], rw [sub_add_sub], rw [mul_sub], rw [← add_sub_add_comm], rw [mul_sub_mul], rw [add_mul], rw [← mul_assoc], rw [mul_assoc m t b], rw [mul_comm t b], rw [← mul_assoc], rfl"
+      ]
+    },
+    "der.16": {
+      "name": "Une erreur fois un nombre borné",
+      "teaches": "Si abs u ≤ e * b⁻¹ * t et abs y < b alors abs (u * y) ≤ e * t. Borne le premier morceau",
+      "hints": [
+        "Le premier morceau est l'erreur de f fois g x. Si la taille de g x est sous b, prends l'erreur comme e divisé par b. abs y vaut 0 ou plus, donc b est positif. Multiplie les deux inégalités et fais se rencontrer b⁻¹ et b.",
+        "Sépare avec abs_mul. Mets y dans abs_nonneg et enchaîne avec hy par lt_of_le_of_lt pour obtenir 0 < b. Change hy avec le_of_lt, et donne-le à mul_le_mul avec abs_nonneg de u et avec 0 < b changé par le_of_lt. Amène b à côté de l'inverse à droite avec mul_assoc, mul_comm et mul_assoc à l'envers, et réduis avec l'égalité de inv_mul_cancel_right.",
+        "rw [abs_mul], have h := abs_nonneg y, have h2 := lt_of_le_of_lt h hy, apply le_of_lt at hy, have h3 := abs_nonneg u, have h4 := le_of_lt h2, have h5 := mul_le_mul hu hy h3 h4, rw [mul_assoc (e * b⁻¹) t b] at h5, rw [mul_comm t b] at h5, rw [← mul_assoc] at h5, have h6 := inv_mul_cancel_right h2 e, rw [h6] at h5, exact h5"
+      ]
+    },
+    "der.17": {
+      "name": "Exercice : fois une petite variation",
+      "teaches": "Si abs d < e * (abs m + 1)⁻¹ alors abs (m * t * d) ≤ e * abs t. Borne le deuxième morceau",
+      "hints": [
+        "Le deuxième morceau est m * t fois la variation d de g. Il suffit que d soit plus petit que e divisé par abs m + 1. Borne d'abord la taille de t * d et donne-la à la carte de l'erreur d'un multiple.",
+        "Regroupe en m * (t * d) avec mul_assoc. Change hd avec le_of_lt et donne-le à mul_le_mul_left avec abs_nonneg de t. Utilise abs_mul à l'envers pour regrouper le côté gauche en abs (t * d), et retourne le côté droit avec mul_comm. Donne h, h2, h3 à abs_smul_le et c'est le but.",
+        "rw [mul_assoc], apply le_of_lt at hd, have h2 := abs_nonneg t, have h3 := mul_le_mul_left h2 hd, rw [← abs_mul] at h3, rw [mul_comm (abs t) (e * (abs m + 1)⁻¹)] at h3, have h4 := abs_smul_le h h2 h3, exact h4"
+      ]
+    },
+    "der.18": {
+      "name": "Boss : la dérivée d'un produit",
+      "teaches": "Si la dérivée de f est m et celle de g est n, la dérivée de f * g est m * g a + f a * n. Obtiens quatre d et accorde-les",
+      "hints": [
+        "Le but de ce monde. Il faut quatre choses : l'erreur de f (transmets la moitié de e divisée par abs (g a) + 1 ; scale_pos dit que ce nombre est positif), que la taille de g x soit sous abs (g a) + 1, que la variation de g soit petite, et l'erreur de g. Les deux du milieu viennent de la continuité de g (der_cont et cont_near). Accorde les quatre d avec exists_lt_three et exists_lt_both, borne les trois morceaux un par un avec les cartes des niveaux précédents, puis rassemble-les. C'est long, mais tu as déjà fait chaque pas.",
+        "Donne d'abord hg à der_cont et garde le résultat. Ouvre les trois définitions et intro deux fois. Utilise mul_half_pos deux fois pour faire la moitié et le quart de e. Donne h3 et le nombre g a à scale_pos et applique hf à ce nombre positif. Donne h et zero_lt_one à cont_near. Donne h4 et le nombre m à scale_pos et donne cela avec h à cont_near. Donne h4 et le nombre f a à scale_pos et applique-lui hg. Quatre obtain, quatre cases, donne hc, hd, hp à exists_lt_three, puis hr, hq à exists_lt_both, puis use t, constructor, exact ht, intro deux fois. Sépare h15 pour obtenir que x est dans les quatre intervalles et applique h9, h10, h11, h12. Change h17 en abs (g x) < abs (g a) + 1 avec abs_lt_add_of_sub. Borne le premier morceau en donnant h15 et h17 à abs_mul_le_of_bound, le deuxième en donnant h4, h18 et le nombre x - a à abs_mul_mul_le, et le troisième en donnant h4, h21, h16 à abs_smul_le avec abs_nonneg de x - a. Donne les trois à abs_add_le_three, change le but avec hs deux fois et mul_der_split, et ils coïncident.",
+        "have h := der_cont hg, rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, have h3 := mul_half_pos h2, have h4 := mul_half_pos h3, have h5 := scale_pos h3 (g a), apply hf at h5, have h6 := zero_lt_one, have h7 := cont_near h h6, have h8 := scale_pos h4 m, have h9 := cont_near h h8, have h10 := scale_pos h4 (f a), apply hg at h10, obtain h5, obtain h7, obtain h9, obtain h10, cases hc, cases hd, cases hp, cases hq, have h13 := exists_lt_three hc hd hp, obtain h13, cases hr, have h14 := exists_lt_both hr hq, obtain h14, cases ht, use t, constructor, exact ht, intro, intro, apply h14 at h15, cases h15, apply h13 at h15, cases h15, cases h17, apply h9 at h15, apply h10 at h17, apply h11 at h18, apply h12 at h16, apply abs_lt_add_of_sub at h17, have h19 := abs_mul_le_of_bound h15 h17, have h20 := abs_mul_mul_le h4 h18 (x - a), have h21 := abs_nonneg (x - a), have h22 := abs_smul_le h4 h21 h16, have h23 := abs_add_le_three h19 h20 h22, rw [hs], rw [hs], rw [mul_der_split], exact h23"
+      ]
+    },
+    "der.c1": {
+      "name": "Défi : dériver un polynôme avec des cartes",
+      "teaches": "Enchaîne des cartes pour obtenir la dérivée de x * x + c. Pas besoin d'ouvrir la définition",
+      "hints": [
+        "g est la fonction carré, u rend toujours c, et s est leur somme. Tu n'as pas besoin d'ouvrir la définition. Enchaîne trois cartes de dérivée.",
+        "Donne hg et a à der_sq, hu et a à der_const, puis les deux résultats et hs à der_add : c'est le but.",
+        "have h := der_sq hg a, have h2 := der_const hu a, have h3 := der_add h h2 hs, exact h3"
+      ]
+    },
+    "der.c2": {
+      "name": "Défi : le carré par la dérivée d'un produit",
+      "teaches": "Vois x * x comme x fois x et obtiens sa dérivée avec la carte du produit",
+      "hints": [
+        "g rend le nombre qu'elle reçoit et f le multiplie par lui-même. Donne deux fois la même dérivée à la carte du produit. La réponse sort sous la forme 1 * g a + g a * 1.",
+        "Donne hg et a à der_id, puis donne cette hypothèse deux fois et hf à der_mul : c'est le but.",
+        "have h := der_id hg a, have h2 := der_mul h h hf, exact h2"
+      ]
+    },
+    "der.c3": {
+      "name": "Défi : la dérivée du cube",
+      "teaches": "Vois x * x * x comme le carré fois x et utilise deux fois la carte du produit",
+      "hints": [
+        "g rend le nombre qu'elle reçoit, u multiplie g par elle-même, et f multiplie u par g. Utilise deux fois la carte du produit : d'abord pour u, puis pour f.",
+        "Donne hg et a à der_id. Donne cette hypothèse deux fois et hu à der_mul pour obtenir la dérivée de u, puis donne-la, la dérivée de g et hf de nouveau à der_mul : c'est le but.",
+        "have h := der_id hg a, have h2 := der_mul h h hu, have h3 := der_mul h2 h hf, exact h3"
+      ]
     }
   },
   "cards": {
@@ -8793,6 +9528,219 @@
     },
     "Rng.eq_zero_of_abs_eq_zero": {
       "about": "Un nombre dont la valeur absolue vaut 0 est 0. Fais-lui passer l'hypothèse abs a = 0 et tu obtiens a = 0."
+    },
+    "Rng.lim_def": {
+      "about": "Définition : Lim f a L dit que f x s'approche de L quand x s'approche de a. Pour tout e positif il existe un d positif tel que f x est à moins de e de L dès que x n'est pas a et est à moins de d de a. Ouvre-la avec rw."
+    },
+    "Rng.lim_const": {
+      "about": "Une fonction qui rend toujours c a pour limite c partout. Appliquée au but, elle laisse à montrer f x = c pour tout x."
+    },
+    "Rng.lim_id": {
+      "about": "La fonction qui rend son entrée a pour limite a en a. Appliquée au but, elle laisse à montrer f x = x pour tout x."
+    },
+    "Rng.add_sub_add_right": {
+      "about": "Ajouter le même nombre aux deux ne change pas la différence. Raccourcit a + c - (b + c) en a - b."
+    },
+    "Rng.lim_of_le": {
+      "about": "Si la distance de f x à L est au plus la distance de x à a, la limite de f en a est L. Appliquée au but, elle laisse cette inégalité à montrer."
+    },
+    "Rng.lim_congr": {
+      "about": "Deux fonctions égales ailleurs qu'en a ont la même limite en a. Une limite ne regarde pas la valeur en a même. Donne à have la limite et l'égalité."
+    },
+    "Rng.neg_sub_neg": {
+      "about": "La différence de deux opposés est l'opposé de la différence. Change -a - -b en -(a - b)."
+    },
+    "Rng.lim_neg": {
+      "about": "Si la limite de f est L, la limite de -f est -L. Donne à have la limite et g x = -f x."
+    },
+    "Rng.abs_lt_add_of_sub": {
+      "about": "Si a est à moins de e de b, la valeur absolue de a est inférieure à abs b + e. Des nombres proches ont des tailles voisines."
+    },
+    "Rng.lim_bound": {
+      "about": "Une fonction qui a une limite est plus petite que abs L + 1 en taille près du point. Donne-lui la limite et tu obtiens une hypothèse qu'un tel d existe."
+    },
+    "Rng.lim_smul": {
+      "about": "Si la limite de f est L, la limite de k fois f, avec k positif, est k * L. Donne à have 0 < k, la limite et g x = k * f x."
+    },
+    "Rng.add_sub_add_comm": {
+      "about": "Sépare une différence de sommes en une somme de différences. Change a + b - (c + d) en a - c + (b - d)."
+    },
+    "Rng.abs_add_lt": {
+      "about": "Si abs a < c et abs b < d alors abs (a + b) < c + d. L'inégalité triangulaire reliée à l'addition de deux inégalités."
+    },
+    "Rng.abs_add_lt_of_halves": {
+      "about": "Si les deux sont inférieurs à la moitié de e, la somme est inférieure à e. L'astuce de partager e en moitiés quand on additionne deux limites."
+    },
+    "Rng.lim_add": {
+      "about": "Limite d'une somme : si la limite de f est L et celle de g est M, la limite de f + g est L + M. Donne à have les deux limites et s x = f x + g x."
+    },
+    "Rng.sub_zero_right": {
+      "about": "Soustraire 0 ne change rien. Raccourcit a - 0 en a."
+    },
+    "Rng.mul_lt_mul_of_nonneg": {
+      "about": "Multiplie deux inégalités strictes entre nombres qui valent 0 ou plus. Si 0 ≤ a < b et 0 ≤ c < d alors a * c < b * d."
+    },
+    "Rng.lim_zero_mul": {
+      "about": "Une fonction qui tend vers 0 fois une fonction plus petite que M en taille tend vers 0. Donne à have la limite, s x = f x * g x, 0 < M et abs (g x) < M."
+    },
+    "Rng.neg_le_neg": {
+      "about": "Un signe moins retourne aussi l'inférieur ou égal. Si a ≤ b alors -b ≤ -a."
+    },
+    "Rng.eq_of_abs_sub_lt": {
+      "about": "Si la distance entre deux nombres est inférieure à tout nombre positif, ils sont égaux. Appliquée au but a = b, elle laisse à montrer que la distance est inférieure à tout e."
+    },
+    "Rng.abs_sub_lt": {
+      "about": "Si c est à moins de la moitié de e de a et de b, alors a et b sont à moins de e l'un de l'autre. Elle prend deux hypothèses, utilise-la donc avec have."
+    },
+    "Rng.exists_near": {
+      "about": "À moins de d de a il y a un nombre autre que a. Donne à have 0 < d et a pour obtenir une hypothèse qu'un tel x existe, et sors-le avec obtain."
+    },
+    "Rng.lim_unique": {
+      "about": "La limite est unique. Donne-lui deux limites d'une même fonction en un même point et tu obtiens l'égalité des deux."
+    },
+    "Rng.lim_squeeze": {
+      "about": "Théorème des gendarmes : si f ≤ g ≤ s et que les limites de f et de s sont toutes deux L, la limite de g est aussi L. Donne à have les deux limites et les deux inégalités."
+    },
+    "Rng.abs_add_one_pos": {
+      "about": "Toute valeur absolue plus 1 est positive. Pose-la sur have avec un nombre pour obtenir 0 < abs a + 1. Sers-t'en quand il te faut un nombre positif pour diviser."
+    },
+    "Rng.mul_sub_mul": {
+      "about": "Coupe une différence de produits en deux différences, en changeant un côté à la fois. Change a * b - c * d en (a - c) * b + c * (b - d)."
+    },
+    "Rng.abs_mul_lt": {
+      "about": "Si abs a < c et abs b < d alors abs (a * b) < c * d. Multiplie deux tailles bornées."
+    },
+    "Rng.lim_zero_mul_zero": {
+      "about": "Le produit de deux fonctions dont les limites sont toutes deux 0 a pour limite 0. Donne à have les deux limites et s x = f x * g x."
+    },
+    "Rng.inv_mul_cancel_right": {
+      "about": "Diviser par un b positif puis multiplier par b redonne l'original. Donne à have 0 < b et un nombre a pour obtenir a * b⁻¹ * b = a."
+    },
+    "Rng.exists_lt_three": {
+      "about": "Étant donnés trois nombres positifs, il existe un e positif qui n'en dépasse aucun. Tout ce qui est inférieur à e est inférieur aux trois. Sers-t'en pour remplir trois conditions à la fois."
+    },
+    "Rng.lim_sub_const": {
+      "about": "Si la limite de f est L, la limite de f - L est 0. Donne à have la limite et g x = f x - L."
+    },
+    "Rng.pos_of_lt_add": {
+      "about": "Si ajouter b à a l'a rendu plus grand, b est positif. Donne-lui l'hypothèse a < a + b et tu obtiens 0 < b."
+    },
+    "Rng.lim_pos": {
+      "about": "Si la limite est positive, les valeurs près du point le sont aussi. Donne à have la limite et 0 < L pour obtenir une hypothèse disant qu'un tel d existe."
+    },
+    "Rng.lim_mul_const": {
+      "about": "Si la limite de f est L, la limite de k fois f est k * L, pour tout nombre k. k n'a pas besoin d'être positif. Donne à have la limite et g x = k * f x."
+    },
+    "Rng.abs_mul_sub_lt": {
+      "about": "Si x est à moins de p de L, y à moins de q de M et la taille de y sous B, alors x * y est à moins de p * B + q * (abs L + 1) de L * M. L'inégalité utilisée pour la limite d'un produit."
+    },
+    "Rng.lim_mul": {
+      "about": "Limite d'un produit : si la limite de f est L et celle de g est M, la limite de f * g est L * M. Donne à have les deux limites et s x = f x * g x."
+    },
+    "Rng.lim_zero_mul_near": {
+      "about": "Une fonction de limite 0 fois une fonction qui a une limite a pour limite 0. Donne à have les deux limites et s x = f x * g x."
+    },
+    "Rng.cont_def": {
+      "about": "Définition : Cont f a dit que f est continue en a. La limite de f en a est égale à la valeur f a en ce point. Ouvre-la avec rw."
+    },
+    "Rng.cont_const": {
+      "about": "Une fonction qui donne toujours c est continue partout. Donne à have f x = c et le point a."
+    },
+    "Rng.cont_id": {
+      "about": "La fonction qui rend son entrée est continue partout. Donne à have f x = x et le point a."
+    },
+    "Rng.cont_add": {
+      "about": "La somme de deux fonctions continues en a est continue en a. Donne à have les deux continuités et s x = f x + g x."
+    },
+    "Rng.cont_mul": {
+      "about": "Le produit de deux fonctions continues en a est continu en a. Donne à have les deux continuités et s x = f x * g x."
+    },
+    "Rng.ne_of_lt": {
+      "about": "Un nombre plus petit et un plus grand sont différents. Donne-lui l'hypothèse a < b et tu obtiens a ≠ b."
+    },
+    "Rng.eq_or_ne": {
+      "about": "Deux nombres sont égaux ou différents. Pose-la sur have avec deux nombres et sépare avec cases."
+    },
+    "Rng.cont_near": {
+      "about": "Avec la continuité, tu peux inclure a lui-même. Donne à have la continuité et 0 < e pour obtenir une hypothèse disant qu'il existe un d tel que f x soit à moins de e de f a pour tout x à moins de d de a."
+    },
+    "Rng.sub_le_of_le_add": {
+      "about": "Faire passer à gauche un nombre ajouté à droite en fait une soustraction. Donne-lui l'hypothèse a ≤ b + c et tu obtiens a - c ≤ b."
+    },
+    "Rng.abs_sub_abs_le": {
+      "about": "La différence de taille ne dépasse pas la distance. Pose-la sur have avec deux nombres pour obtenir abs a - abs b ≤ abs (a - b)."
+    },
+    "Rng.abs_abs_sub_le": {
+      "about": "La distance entre valeurs absolues ne dépasse pas la distance d'origine. Pose-la sur have avec deux nombres pour obtenir abs (abs a - abs b) ≤ abs (a - b)."
+    },
+    "Rng.cont_abs": {
+      "about": "Si f est continue en a, la fonction qui donne abs (f x) est continue en a aussi. Donne à have la continuité et g x = abs (f x)."
+    },
+    "Rng.cont_pos": {
+      "about": "Une fonction continue reste positive près d'un point où sa valeur est positive. Donne à have la continuité et 0 < f a pour obtenir une hypothèse disant qu'un tel d existe."
+    },
+    "Rng.cont_comp": {
+      "about": "Composée : si f est continue en a et g continue en f a, la fonction qui donne g (f x) est continue en a. Donne à have les deux continuités et s x = g (f x)."
+    },
+    "Rng.lim_comp": {
+      "about": "Si la limite de f est b et que g est continue en b, la limite de g (f x) est g b. Une limite entre dans une fonction continue. Donne à have la limite, la continuité et s x = g (f x)."
+    },
+    "Rng.der_def": {
+      "about": "Définition : Der f a m dit que la dérivée de f en a est m. Pour tout x près de a, l'écart entre f x - f a et m * (x - a) est au plus e * abs (x - a). Ouvre-la avec rw."
+    },
+    "Rng.der_const": {
+      "about": "Une fonction qui rend toujours c a pour dérivée 0 partout. Donne à have f x = c et le point a."
+    },
+    "Rng.der_id": {
+      "about": "La fonction qui rend son entrée a pour dérivée 1 partout. Donne à have f x = x et le point a."
+    },
+    "Rng.der_linear": {
+      "about": "La fonction affine k * x + c a pour dérivée k partout. Donne à have f x = k * x + c et le point a."
+    },
+    "Rng.abs_add_le_halves": {
+      "about": "Si abs a et abs b sont tous deux au plus e * half * t, alors abs (a + b) ≤ e * t. Rassemble deux erreurs qui ont reçu chacune une moitié."
+    },
+    "Rng.der_add": {
+      "about": "Dérivée d'une somme : si la dérivée de f est m et celle de g est n, la dérivée de f + g est m + n. Donne à have les deux dérivées et s x = f x + g x."
+    },
+    "Rng.sq_sub_sq_sub": {
+      "about": "Retire la tangente d'une différence de carrés et il reste la distance au carré. Change x * x - a * a - (a + a) * (x - a) en (x - a) * (x - a)."
+    },
+    "Rng.der_sq": {
+      "about": "La dérivée de la fonction carré x * x en a est a + a. Donne à have f x = x * x et le point a."
+    },
+    "Rng.scale_pos": {
+      "about": "Un nombre positif divisé par abs k + 1 reste positif. Donne à have 0 < e et le nombre k pour obtenir 0 < e * (abs k + 1)⁻¹."
+    },
+    "Rng.scale_le": {
+      "about": "Divise par abs k + 1, multiplie par abs k, et tu ne dépasses pas le départ. Donne à have 0 < e, 0 ≤ t et le nombre k pour obtenir abs k * (e * (abs k + 1)⁻¹ * t) ≤ e * t."
+    },
+    "Rng.abs_smul_le": {
+      "about": "Si abs u ≤ e * (abs k + 1)⁻¹ * t alors abs (k * u) ≤ e * t. Donne à have 0 < e, 0 ≤ t et cette inégalité."
+    },
+    "Rng.der_smul": {
+      "about": "Dérivée d'un multiple : si la dérivée de f est m, la dérivée de k * f est k * m. Donne à have la dérivée et g x = k * f x."
+    },
+    "Rng.abs_le_add_of_sub": {
+      "about": "Si abs (a - b) ≤ c alors abs a ≤ c + abs b. Applique-la à une hypothèse pour la changer ainsi."
+    },
+    "Rng.der_cont": {
+      "about": "Une fonction qui a une dérivée en a est continue en a. Donne la dérivée à have pour obtenir Cont f a."
+    },
+    "Rng.abs_add_le_three": {
+      "about": "Si abs a ≤ e * half * t, et si abs b et abs c sont au plus e * half * half * t, alors abs (a + b + c) ≤ e * t. Rassemble une moitié et deux quarts."
+    },
+    "Rng.mul_der_split": {
+      "about": "Coupe l'erreur d'un produit en trois morceaux. Change x * y - a * b - (m * b + a * n) * t en (x - a - m * t) * y + m * t * (y - b) + a * (y - b - n * t)."
+    },
+    "Rng.abs_mul_le_of_bound": {
+      "about": "Si abs u ≤ e * b⁻¹ * t et abs y < b alors abs (u * y) ≤ e * t. Multiplie une erreur par un nombre borné."
+    },
+    "Rng.abs_mul_mul_le": {
+      "about": "Si abs d < e * (abs m + 1)⁻¹ alors abs (m * t * d) ≤ e * abs t. Donne à have 0 < e, cette inégalité et le nombre t."
+    },
+    "Rng.der_mul": {
+      "about": "Dérivée d'un produit : si la dérivée de f est m et celle de g est n, la dérivée de f * g est m * g a + f a * n. Donne à have les deux dérivées et s x = f x * g x."
     }
   }
 }

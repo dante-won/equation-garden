@@ -324,6 +324,7 @@ fun CardExampleBox(example: CardExample) {
         if (example.hyp.isNotBlank()) ExampleLine("h : ", GardenPalette.Hyp, expr = example.hyp)
         // 가정을 둘 받는 수(have 에 올린 le_trans)의 둘째 가정.
         if (example.hyp2.isNotBlank()) ExampleLine("h2 : ", GardenPalette.Hyp, expr = example.hyp2)
+        if (example.hyp3.isNotBlank()) ExampleLine("h3 : ", GardenPalette.Hyp, expr = example.hyp3)
         ExampleLine("⊢ ", expr = example.before)
         ExampleLine("↓ ${example.tactic}", GardenPalette.Tactic, bold = true)
         // 가정을 바꾸는 수(rw … at h, apply … at h, intro)는 수를 둔 뒤의 가정도 보여 준다.
