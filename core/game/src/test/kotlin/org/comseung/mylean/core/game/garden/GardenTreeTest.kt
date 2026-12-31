@@ -177,7 +177,7 @@ class GardenTreeTest {
         val probStages = real.stages.count { real.treeOf(it) == TreeLayout.PROB }
         assertEquals(71, probStages)
         val realStages = real.stages.count { real.treeOf(it) == TreeLayout.REAL }
-        assertEquals(118, realStages)
+        assertEquals(139, realStages)
         assertEquals(real.stages.size - algebraStages - logicStages - primeStages - linearStages - calculusStages - probStages - realStages - boardStages, last.flowers)
         assertEquals(realStages, GardenTree.of(real, done, TreeLayout.REAL).flowers)
         assertEquals(probStages, GardenTree.of(real, done, TreeLayout.PROB).flowers)

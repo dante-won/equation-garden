@@ -160,6 +160,9 @@
     },
     "cont": {
       "name": "Kekontinuan"
+    },
+    "der": {
+      "name": "Turunan"
     }
   },
   "stages": {
@@ -8055,6 +8058,195 @@
         "Buka tujuan dan hf dengan lim_def dan pakai intro dua kali. Beri hg dan h ke cont_near, lalu obtain dan cases. Terapkan hf pada hc, lalu obtain, cases, use d, constructor, exact hd, tiga intro. Beri kedua hipotesis ke h3 dan terapkan h2: abs (g (f x) - g b) < e. Tulis ulang tujuan dengan hs dan keduanya cocok.",
         "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := cont_near hg h, obtain h2, cases hc, apply hf at hc, obtain hc, cases hd, use d, constructor, exact hd, intro, intro, intro, have h6 := h3 h4 h5, apply h2 at h6, rw [hs], exact h6"
       ]
+    },
+    "der.1": {
+      "name": "Turunan di suatu titik",
+      "teaches": "Kata baru Der f a m dan kartu definisi der_def: turunan f di a adalah m. Fungsi konstan punya turunan 0",
+      "hints": [
+        "Dunia baru. Der f a m berarti turunan f di a adalah m. Maknanya ada di kartu definisi der_def: di dekat a, selisih antara f x - f a dan m * (x - a) paling banyak e * abs (x - a). Bagi kedua sisi dengan abs (x - a) dan artinya kemiringan (f x - f a) / (x - a) berjarak kurang dari e dari m. Tunjukkan bahwa fungsi yang selalu memberi c punya turunan 0. Bilangan positif apa pun bisa menjadi d.",
+        "Buka dengan der_def, intro dua kali, use 1, constructor, exact zero_lt_one, intro dua kali. Ubah f x dan f a menjadi c dengan hf, lalu jadikan sisi kiri 0 dengan sub_self, zero_mul, sub_zero_right, abs_zero. Untuk 0 ≤ e * abs (x - a) yang tersisa, ubah h dengan le_of_lt dan beri ke mul_nonneg bersama abs_nonneg dari x - a.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [sub_self], rw [zero_mul], rw [sub_zero_right], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.2": {
+      "name": "Latihan: fungsi yang mengembalikan masukannya",
+      "teaches": "Fungsi dengan f x = x punya turunan 1 di mana pun",
+      "hints": [
+        "Fungsi yang mengembalikan bilangan yang diterimanya punya kemiringan 1. Kurangi x - a dengan 1 * (x - a) dan hasilnya 0. Jalan yang sama dengan tahap sebelumnya.",
+        "Buka dengan der_def, intro dua kali, use 1, constructor, exact zero_lt_one, intro dua kali. Tulis ulang dengan hf dua kali, lalu jadikan sisi kiri 0 dengan one_mul, sub_self, abs_zero. Tutup sisanya seperti tahap sebelumnya dengan le_of_lt, abs_nonneg, mul_nonneg.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [one_mul], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.3": {
+      "name": "Latihan: fungsi linear",
+      "teaches": "Fungsi dengan f x = k * x + c punya turunan k di mana pun",
+      "hints": [
+        "Kemiringan fungsi linear adalah bilangan k yang dikalikan ke x. Kurangi k * x + c dengan k * a + c: c hilang dan tersisa k * (x - a).",
+        "Buka dengan der_def, intro dua kali, use 1, constructor, exact zero_lt_one, intro dua kali. Tulis ulang dengan hf dua kali, hapus c dengan add_sub_add_right, lalu pakai mul_sub terbalik untuk mengelompokkannya menjadi k * (x - a). Buat 0 dengan sub_self dan abs_zero dan tutup seperti tahap sebelumnya.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [add_sub_add_right], rw [← mul_sub], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.4": {
+      "name": "Mengumpulkan dua setengah",
+      "teaches": "Kalau abs a dan abs b sama-sama paling banyak e * half * t, maka abs (a + b) ≤ e * t. Pertidaksamaan untuk turunan jumlah",
+      "hints": [
+        "Definisi turunan mengatakan galatnya paling banyak e * abs (x - a). Untuk menjumlah dua galat, teruskan setengah e ke masing-masing lalu kumpulkan. Pisahkan dengan ketaksamaan segitiga, jumlahkan kedua pertidaksamaan, dan satukan dua setengah itu.",
+        "Masukkan a, b ke abs_add, dan beri h1 dan h2 ke add_le_add. Kelompokkan sisi kanannya dengan add_mul terbalik dan pendekkan menjadi e * t dengan half_add_half. Sambungkan keduanya dengan le_trans dan itulah tujuannya.",
+        "have h3 := abs_add a b, have h4 := add_le_add h1 h2, rw [← add_mul] at h4, rw [half_add_half] at h4, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "der.5": {
+      "name": "Turunan jumlah",
+      "teaches": "Kalau turunan f adalah m dan turunan g adalah n, turunan f + g adalah m + n",
+      "hints": [
+        "Jalan yang sama dengan limit jumlah. Teruskan setengah e ke f dan ke g, dapatkan dua d dan cocokkan dengan exists_lt_both. Kumpulkan kedua galat dengan kartu dari tahap sebelumnya. Pakai add_sub_add_comm dua kali untuk mengubah tujuan menjadi galat f ditambah galat g.",
+        "Buka ketiga definisi dan intro dua kali. Terapkan mul_half_pos pada h, lalu beri hf dan h, serta hg dan h, ke have. Dua obtain, dua cases, exists_lt_both, obtain, cases, use p, constructor, exact hp, intro dua kali. Terapkan h4 pada h5, pisahkan dengan cases, lalu terapkan h2 dan h3: itulah dua pertidaksamaan galat. Beri keduanya ke abs_add_le_halves. Tujuan menjadi bentuk yang sama dengan hs dua kali, add_mul, dan add_sub_add_comm dua kali.",
+        "rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, apply mul_half_pos at h, have h2 := hf h, have h3 := hg h, obtain h2, obtain h3, cases hc, cases hd, have h4 := exists_lt_both hc hd, obtain h4, cases hp, use p, constructor, exact hp, intro, intro, apply h4 at h5, cases h5, apply h2 at h5, apply h3 at h6, have h7 := abs_add_le_halves h5 h6, rw [hs], rw [hs], rw [add_mul], rw [add_sub_add_comm], rw [add_sub_add_comm], exact h7"
+      ]
+    },
+    "der.6": {
+      "name": "Latihan: kuadrat dikurangi garis singgungnya",
+      "teaches": "x * x - a * a - (a + a) * (x - a) = (x - a) * (x - a). Kurangi kuadrat dengan garis singgungnya dan tersisa kuadrat jarak",
+      "hints": [
+        "Persamaan untuk tahap berikutnya. Kurangi selisih x * x dan a * a dengan (a + a) * (x - a) dan hanya (x - a) * (x - a) yang tersisa. Mulai dengan kartu mul_sub_mul dari Limit Hasil Kali.",
+        "Pisahkan menjadi (x - a) * x + a * (x - a) dengan mul_sub_mul dan jabarkan bagian belakang dengan add_mul. Ubah (x - a) * x menjadi x * (x - a) dengan mul_comm dan hapus a * (x - a) dengan add_sub_add_right. Pakai sub_mul terbalik dan kedua sisi sama.",
+        "rw [mul_sub_mul], rw [add_mul], rw [mul_comm (x - a) x], rw [add_sub_add_right], rw [← sub_mul], rfl"
+      ]
+    },
+    "der.7": {
+      "name": "Turunan fungsi kuadrat",
+      "teaches": "Kalau f x = x * x, turunan di a adalah a + a. Kembalikan e yang kamu terima sebagai d",
+      "hints": [
+        "Kemiringan fungsi kuadrat di a adalah a + a, yaitu 2a. Dengan persamaan dari tahap sebelumnya galatnya menjadi (x - a) * (x - a). Supaya itu paling banyak e * abs (x - a), cukup abs (x - a) paling banyak e. Jadi jawab d dengan e.",
+        "Buka dengan der_def, intro dua kali, use e, constructor, exact h, intro dua kali. Ubah sisi kiri tujuan menjadi abs (x - a) * abs (x - a) dengan hf dua kali, sq_sub_sq_sub, dan abs_mul. Ubah h2 dengan le_of_lt dan beri ke mul_le_mul_left bersama abs_nonneg dari x - a. Balik e * abs (x - a) di tujuan dengan mul_comm dan keduanya cocok.",
+        "rw [der_def], intro, intro, use e, constructor, exact h, intro, intro, rw [hf], rw [hf], rw [sq_sub_sq_sub], rw [abs_mul], apply le_of_lt at h2, have h3 := abs_nonneg (x - a), have h4 := mul_le_mul_left h3 h2, rw [mul_comm e (abs (x - a))], exact h4"
+      ]
+    },
+    "der.8": {
+      "name": "Latihan: tetap positif setelah dibagi",
+      "teaches": "Kalau 0 < e maka 0 < e * (abs k + 1)⁻¹. Bilangan positif dibagi abs k + 1 tetap positif",
+      "hints": [
+        "Seperti di Limit Hasil Kali, kamu akan sering meneruskan e dibagi abs k + 1. Buat satu kartu yang mengatakan bilangan itu positif. abs k + 1 positif, jadi kebalikannya positif, dan hasil kali bilangan positif itu positif.",
+        "Masukkan k ke abs_add_one_pos dan terapkan inv_pos. Beri h dan itu ke mul_pos dan itulah tujuannya.",
+        "have h2 := abs_add_one_pos k, apply inv_pos at h2, have h3 := mul_pos h h2, exact h3"
+      ]
+    },
+    "der.9": {
+      "name": "Mengalikan kembali tidak melampaui",
+      "teaches": "abs k * (e * (abs k + 1)⁻¹ * t) ≤ e * t. Bagi dengan abs k + 1, kalikan dengan abs k, dan hasilnya tidak di atas yang semula",
+      "hints": [
+        "Kamu akan meneruskan e dibagi abs k + 1. Ketika abs k dikalikan nanti, hasilnya tidak boleh melebihi e * t. Kalikan fakta bahwa abs k paling banyak abs k + 1 dengan bilangan e * (abs k + 1)⁻¹ * t, yang 0 atau lebih, dan pendekkan sisi kanan menjadi e * t.",
+        "Beri h dan bilangan k ke scale_pos untuk mendapat 0 < e * (abs k + 1)⁻¹, ubah dengan le_of_lt dan beri bersama ht ke mul_nonneg. Masukkan abs k ke lt_add_one dan ubah dengan le_of_lt. Beri keduanya ke mul_le_mul_left. Balik sisi kiri dengan mul_comm, dan di kanan bawa abs k + 1 ke sebelah kebalikannya dengan mul_assoc, mul_comm, dan mul_assoc terbalik. Pendekkan dengan persamaan dari inv_mul_cancel_right yang diberi abs_add_one_pos dari k dan e.",
+        "have h2 := scale_pos h k, apply le_of_lt at h2, have h3 := mul_nonneg h2 ht, have h4 := lt_add_one (abs k), apply le_of_lt at h4, have h5 := mul_le_mul_left h3 h4, rw [mul_comm (e * (abs k + 1)⁻¹ * t) (abs k)] at h5, rw [mul_assoc (e * (abs k + 1)⁻¹) t (abs k + 1)] at h5, rw [mul_comm t (abs k + 1)] at h5, rw [← mul_assoc (e * (abs k + 1)⁻¹) (abs k + 1) t] at h5, have h6 := abs_add_one_pos k, have h7 := inv_mul_cancel_right h6 e, rw [h7] at h5, exact h5"
+      ]
+    },
+    "der.10": {
+      "name": "Latihan: galat kelipatan",
+      "teaches": "Kalau abs u ≤ e * (abs k + 1)⁻¹ * t maka abs (k * u) ≤ e * t",
+      "hints": [
+        "Langsung pakai kartu dari tahap sebelumnya. abs (k * u) adalah abs k * abs u; kalikan pertidaksamaan untuk abs u dengan abs k dan sambungkan dengan kartu tadi.",
+        "Pisahkan tujuan dengan abs_mul. Beri abs_nonneg dari k dan hu ke mul_le_mul_left, dan beri h, ht, dan bilangan k ke scale_le. Sambungkan keduanya dengan le_trans dan itulah tujuannya.",
+        "rw [abs_mul], have h2 := abs_nonneg k, have h3 := mul_le_mul_left h2 hu, have h4 := scale_le h ht k, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "der.11": {
+      "name": "Turunan kelipatan",
+      "teaches": "Kalau turunan f adalah m, turunan k * f adalah k * m. Teruskan e dibagi abs k + 1",
+      "hints": [
+        "Kemiringan k kali suatu fungsi adalah k kali kemiringannya. Teruskan e dibagi abs k + 1 ke f. Beri pertidaksamaan galat yang kamu dapat ke kartu dari tahap sebelumnya dan ia menjadi pertidaksamaan untuk galat kali k. Di akhir masukkan k ke dalam dan pakai hg terbalik untuk menulisnya dengan g.",
+        "Buka definisi dan intro dua kali. Beri h dan bilangan k ke scale_pos dan terapkan hf pada bilangan positif itu. obtain, cases, use c, constructor, exact hc, intro dua kali. Terapkan h2 pada h3: itulah pertidaksamaan galat. Masukkan x - a ke abs_nonneg dan beri h, h4, h3 ke abs_smul_le. mul_sub dua kali, mul_assoc terbalik, hg terbalik dua kali, dan cocok dengan tujuan.",
+        "rw [der_def], rw [der_def] at hf, intro, intro, have h2 := scale_pos h k, apply hf at h2, obtain h2, cases hc, use c, constructor, exact hc, intro, intro, apply h2 at h3, have h4 := abs_nonneg (x - a), have h5 := abs_smul_le h h4 h3, rw [mul_sub] at h5, rw [mul_sub] at h5, rw [← mul_assoc] at h5, rw [← hg] at h5, rw [← hg] at h5, exact h5"
+      ]
+    },
+    "der.12": {
+      "name": "Latihan: memindahkan yang dikurangkan",
+      "teaches": "Kalau abs (a - b) ≤ c maka abs a ≤ c + abs b",
+      "hints": [
+        "Pandang a sebagai (a - b) + b dan masukkan ke ketaksamaan segitiga. Mirip abs_lt_add_of_sub dari Limit, tetapi kali ini dengan kurang dari atau sama dengan.",
+        "Masukkan a - b dan b ke abs_add dan pendekkan sisi kiri menjadi abs a dengan sub_add_cancel. Beri h dan abs b ke add_le_add_right dan sambungkan keduanya dengan le_trans: itulah tujuannya.",
+        "have h2 := abs_add (a - b) b, rw [sub_add_cancel] at h2, have h3 := add_le_add_right h (abs b), have h4 := le_trans h2 h3, exact h4"
+      ]
+    },
+    "der.13": {
+      "name": "Punya turunan berarti kontinu",
+      "teaches": "Kalau f punya turunan di a, f kontinu di a. Teruskan 1 sebagai e",
+      "hints": [
+        "Fungsi yang punya turunan di suatu titik kontinu di sana. Teruskan 1 sebagai e ke definisi dan besar f x - f a paling banyak abs (x - a) + abs m * abs (x - a). Jadi cukup abs (x - a) lebih kecil dari e dibagi abs m + 1. Cocokkan kedua d dengan exists_lt_both.",
+        "Buka tujuan dengan cont_def dan lim_def dan buka hf dengan der_def. intro dua kali. Terapkan hf pada zero_lt_one, lalu obtain, cases. Beri h dan bilangan m ke scale_pos untuk mendapat 0 < e * (abs m + 1)⁻¹, lalu exists_lt_both, obtain, cases, use d, constructor, exact hd, tiga intro. Terapkan h4 pada h6, cases, terapkan h2, lalu rapikan dengan one_mul, abs_le_add_of_sub, abs_mul. Beri abs_add_one_pos dari m dan h7 ke mul_lt_mul_left, pendekkan sisi kanan menjadi e dengan mul_comm dan persamaan dari inv_mul_cancel_right, lalu cocokkan sisi kiri dengan add_mul, one_mul, add_comm. Sambungkan dengan lt_of_le_of_lt dan itulah tujuannya.",
+        "rw [cont_def], rw [lim_def], rw [der_def] at hf, intro, intro, have h2 := zero_lt_one, apply hf at h2, obtain h2, cases hc, have h3 := scale_pos h m, have h4 := exists_lt_both hc h3, obtain h4, cases hd, use d, constructor, exact hd, intro, intro, intro, apply h4 at h6, cases h6, apply h2 at h6, rw [one_mul] at h6, apply abs_le_add_of_sub at h6, rw [abs_mul] at h6, have h8 := abs_add_one_pos m, have h9 := mul_lt_mul_left h8 h7, rw [mul_comm (abs m + 1) (e * (abs m + 1)⁻¹)] at h9, have h10 := inv_mul_cancel_right h8 e, rw [h10] at h9, rw [add_mul] at h9, rw [one_mul] at h9, rw [add_comm] at h9, have h11 := lt_of_le_of_lt h6 h9, exact h11"
+      ]
+    },
+    "der.14": {
+      "name": "Latihan: mengumpulkan tiga",
+      "teaches": "Kumpulkan satu setengah dan dua seperempat: abs (a + b + c) ≤ e * t",
+      "hints": [
+        "Tujuannya sekarang turunan hasil kali. Galatnya terpisah menjadi tiga potong, jadi kamu meneruskan satu setengah e dan dua seperempat e. Kumpulkan dua yang terakhir dulu, lalu kumpulkan itu dengan yang pertama. Pakai kartu setengah-setengah dua kali.",
+        "Kelompokkan menjadi a + (b + c) dengan add_assoc. Beri h2 dan h3 ke abs_add_le_halves, lalu beri h1 dan hasil itu ke abs_add_le_halves lagi: itulah tujuannya.",
+        "rw [add_assoc], have h4 := abs_add_le_halves h2 h3, have h5 := abs_add_le_halves h1 h4, exact h5"
+      ]
+    },
+    "der.15": {
+      "name": "Galat hasil kali dalam tiga potong",
+      "teaches": "Pisahkan x * y - a * b - (m * b + a * n) * t menjadi (x - a - m * t) * y + m * t * (y - b) + a * (y - b - n * t)",
+      "hints": [
+        "Kunci turunan hasil kali. Pisahkan galat f x * g x menjadi tiga potong: galat f kali g x, m * t kali perubahan g, dan f a kali galat g. Jabarkan sisi kanan dan tunjukkan ia sama dengan sisi kiri. m * t * y di tengah menghilang.",
+        "Jabarkan sisi kanan dengan sub_mul dan mul_sub, dan hapus m * t * y dengan sub_add_sub. Jabarkan potong terakhir dengan mul_sub dan pakai add_sub_add_comm terbalik untuk mengumpulkan yang dikurangkan. Jabarkan sisi kiri dengan mul_sub_mul dan add_mul. Yang masih berbeda hanya urutan faktor; cocokkan dengan mul_assoc dan mul_comm.",
+        "rw [sub_mul], rw [mul_sub], rw [sub_add_sub], rw [mul_sub], rw [← add_sub_add_comm], rw [mul_sub_mul], rw [add_mul], rw [← mul_assoc], rw [mul_assoc m t b], rw [mul_comm t b], rw [← mul_assoc], rfl"
+      ]
+    },
+    "der.16": {
+      "name": "Galat kali bilangan yang terbatas",
+      "teaches": "Kalau abs u ≤ e * b⁻¹ * t dan abs y < b maka abs (u * y) ≤ e * t. Membatasi potong pertama",
+      "hints": [
+        "Potong pertama adalah galat f kali g x. Kalau besar g x di bawah b, ambil galatnya sebagai e dibagi b. abs y bernilai 0 atau lebih, jadi b positif. Kalikan kedua pertidaksamaan dan pertemukan b⁻¹ dengan b.",
+        "Pisahkan dengan abs_mul. Masukkan y ke abs_nonneg dan sambungkan dengan hy memakai lt_of_le_of_lt untuk mendapat 0 < b. Ubah hy dengan le_of_lt, dan beri ke mul_le_mul bersama abs_nonneg dari u dan 0 < b yang diubah dengan le_of_lt. Bawa b ke sebelah kebalikannya di kanan dengan mul_assoc, mul_comm, dan mul_assoc terbalik, lalu pendekkan dengan persamaan dari inv_mul_cancel_right.",
+        "rw [abs_mul], have h := abs_nonneg y, have h2 := lt_of_le_of_lt h hy, apply le_of_lt at hy, have h3 := abs_nonneg u, have h4 := le_of_lt h2, have h5 := mul_le_mul hu hy h3 h4, rw [mul_assoc (e * b⁻¹) t b] at h5, rw [mul_comm t b] at h5, rw [← mul_assoc] at h5, have h6 := inv_mul_cancel_right h2 e, rw [h6] at h5, exact h5"
+      ]
+    },
+    "der.17": {
+      "name": "Latihan: kali perubahan kecil",
+      "teaches": "Kalau abs d < e * (abs m + 1)⁻¹ maka abs (m * t * d) ≤ e * abs t. Membatasi potong kedua",
+      "hints": [
+        "Potong kedua adalah m * t kali perubahan d pada g. Cukup d lebih kecil dari e dibagi abs m + 1. Batasi dulu besar t * d lalu beri ke kartu galat kelipatan.",
+        "Kelompokkan menjadi m * (t * d) dengan mul_assoc. Ubah hd dengan le_of_lt dan beri ke mul_le_mul_left bersama abs_nonneg dari t. Pakai abs_mul terbalik untuk mengelompokkan sisi kiri menjadi abs (t * d), dan balik sisi kanan dengan mul_comm. Beri h, h2, h3 ke abs_smul_le dan itulah tujuannya.",
+        "rw [mul_assoc], apply le_of_lt at hd, have h2 := abs_nonneg t, have h3 := mul_le_mul_left h2 hd, rw [← abs_mul] at h3, rw [mul_comm (abs t) (e * (abs m + 1)⁻¹)] at h3, have h4 := abs_smul_le h h2 h3, exact h4"
+      ]
+    },
+    "der.18": {
+      "name": "Bos: turunan hasil kali",
+      "teaches": "Kalau turunan f adalah m dan turunan g adalah n, turunan f * g adalah m * g a + f a * n. Dapatkan empat d dan cocokkan",
+      "hints": [
+        "Tujuan dunia ini. Perlu empat hal: galat f (teruskan setengah e dibagi abs (g a) + 1; scale_pos mengatakan bilangan itu positif), bahwa besar g x di bawah abs (g a) + 1, bahwa perubahan g kecil, dan galat g. Dua yang di tengah datang dari kekontinuan g (der_cont dan cont_near). Cocokkan keempat d dengan exists_lt_three dan exists_lt_both, batasi ketiga potong satu per satu dengan kartu dari tahap-tahap sebelumnya, lalu kumpulkan. Panjang, tetapi setiap langkahnya sudah pernah kamu lakukan.",
+        "Pertama beri hg ke der_cont dan simpan hasilnya. Buka ketiga definisi dan intro dua kali. Pakai mul_half_pos dua kali untuk membuat setengah dan seperempat e. Beri h3 dan bilangan g a ke scale_pos dan terapkan hf pada bilangan positif itu. Beri h dan zero_lt_one ke cont_near. Beri h4 dan bilangan m ke scale_pos dan beri itu bersama h ke cont_near. Beri h4 dan bilangan f a ke scale_pos dan terapkan hg padanya. Empat obtain, empat cases, beri hc, hd, hp ke exists_lt_three, lalu hr, hq ke exists_lt_both, lalu use t, constructor, exact ht, intro dua kali. Pisahkan h15 untuk mendapat bahwa x berada di dalam keempat rentang dan terapkan h9, h10, h11, h12. Ubah h17 menjadi abs (g x) < abs (g a) + 1 dengan abs_lt_add_of_sub. Batasi potong pertama dengan memberi h15 dan h17 ke abs_mul_le_of_bound, yang kedua dengan memberi h4, h18, dan bilangan x - a ke abs_mul_mul_le, dan yang ketiga dengan memberi h4, h21, h16 ke abs_smul_le bersama abs_nonneg dari x - a. Beri ketiganya ke abs_add_le_three, ubah tujuan dengan hs dua kali dan mul_der_split, dan keduanya cocok.",
+        "have h := der_cont hg, rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, have h3 := mul_half_pos h2, have h4 := mul_half_pos h3, have h5 := scale_pos h3 (g a), apply hf at h5, have h6 := zero_lt_one, have h7 := cont_near h h6, have h8 := scale_pos h4 m, have h9 := cont_near h h8, have h10 := scale_pos h4 (f a), apply hg at h10, obtain h5, obtain h7, obtain h9, obtain h10, cases hc, cases hd, cases hp, cases hq, have h13 := exists_lt_three hc hd hp, obtain h13, cases hr, have h14 := exists_lt_both hr hq, obtain h14, cases ht, use t, constructor, exact ht, intro, intro, apply h14 at h15, cases h15, apply h13 at h15, cases h15, cases h17, apply h9 at h15, apply h10 at h17, apply h11 at h18, apply h12 at h16, apply abs_lt_add_of_sub at h17, have h19 := abs_mul_le_of_bound h15 h17, have h20 := abs_mul_mul_le h4 h18 (x - a), have h21 := abs_nonneg (x - a), have h22 := abs_smul_le h4 h21 h16, have h23 := abs_add_le_three h19 h20 h22, rw [hs], rw [hs], rw [mul_der_split], exact h23"
+      ]
+    },
+    "der.c1": {
+      "name": "Tantangan: menurunkan polinom dengan kartu",
+      "teaches": "Rangkai kartu untuk mendapat turunan x * x + c. Definisi tidak perlu dibuka",
+      "hints": [
+        "g adalah fungsi kuadrat, u selalu memberi c, dan s adalah jumlah keduanya. Kamu tidak perlu membuka definisi. Rangkai tiga kartu turunan.",
+        "Beri hg dan a ke der_sq, hu dan a ke der_const, lalu kedua hasil dan hs ke der_add: itulah tujuannya.",
+        "have h := der_sq hg a, have h2 := der_const hu a, have h3 := der_add h h2 hs, exact h3"
+      ]
+    },
+    "der.c2": {
+      "name": "Tantangan: kuadrat dengan turunan hasil kali",
+      "teaches": "Pandang x * x sebagai x kali x dan dapatkan turunannya dengan kartu hasil kali",
+      "hints": [
+        "g mengembalikan bilangan yang diterimanya dan f mengalikannya dengan dirinya sendiri. Beri turunan yang sama dua kali ke kartu hasil kali. Jawabannya keluar dalam bentuk 1 * g a + g a * 1.",
+        "Beri hg dan a ke der_id, lalu beri hipotesis itu dua kali dan hf ke der_mul: itulah tujuannya.",
+        "have h := der_id hg a, have h2 := der_mul h h hf, exact h2"
+      ]
+    },
+    "der.c3": {
+      "name": "Tantangan: turunan pangkat tiga",
+      "teaches": "Pandang x * x * x sebagai kuadrat kali x dan pakai kartu hasil kali dua kali",
+      "hints": [
+        "g mengembalikan bilangan yang diterimanya, u mengalikan g dengan dirinya sendiri, dan f mengalikan u dengan g. Pakai kartu hasil kali dua kali: pertama untuk u, lalu untuk f.",
+        "Beri hg dan a ke der_id. Beri hipotesis itu dua kali dan hu ke der_mul untuk mendapat turunan u, lalu beri itu, turunan g, dan hf ke der_mul lagi: itulah tujuannya.",
+        "have h := der_id hg a, have h2 := der_mul h h hu, have h3 := der_mul h2 h hf, exact h3"
+      ]
     }
   },
   "cards": {
@@ -9492,6 +9684,63 @@
     },
     "Rng.lim_comp": {
       "about": "Kalau limit f adalah b dan g kontinu di b, limit g (f x) adalah g b. Limit bisa masuk ke dalam fungsi kontinu. Beri limit, kekontinuan, dan s x = g (f x) ke have."
+    },
+    "Rng.der_def": {
+      "about": "Definisi: Der f a m berarti turunan f di a adalah m. Untuk setiap x di dekat a, selisih antara f x - f a dan m * (x - a) paling banyak e * abs (x - a). Buka dengan rw."
+    },
+    "Rng.der_const": {
+      "about": "Fungsi yang selalu memberi c punya turunan 0 di mana pun. Beri f x = c dan titik a ke have."
+    },
+    "Rng.der_id": {
+      "about": "Fungsi yang mengembalikan masukannya punya turunan 1 di mana pun. Beri f x = x dan titik a ke have."
+    },
+    "Rng.der_linear": {
+      "about": "Fungsi linear k * x + c punya turunan k di mana pun. Beri f x = k * x + c dan titik a ke have."
+    },
+    "Rng.abs_add_le_halves": {
+      "about": "Kalau abs a dan abs b sama-sama paling banyak e * half * t, maka abs (a + b) ≤ e * t. Mengumpulkan dua galat yang masing-masing mendapat setengah."
+    },
+    "Rng.der_add": {
+      "about": "Turunan jumlah: kalau turunan f adalah m dan turunan g adalah n, turunan f + g adalah m + n. Beri kedua turunan dan s x = f x + g x ke have."
+    },
+    "Rng.sq_sub_sq_sub": {
+      "about": "Kurangi selisih kuadrat dengan garis singgungnya dan tersisa kuadrat jarak. Mengubah x * x - a * a - (a + a) * (x - a) menjadi (x - a) * (x - a)."
+    },
+    "Rng.der_sq": {
+      "about": "Turunan fungsi kuadrat x * x di a adalah a + a. Beri f x = x * x dan titik a ke have."
+    },
+    "Rng.scale_pos": {
+      "about": "Bilangan positif dibagi abs k + 1 tetap positif. Beri 0 < e dan bilangan k ke have untuk mendapat 0 < e * (abs k + 1)⁻¹."
+    },
+    "Rng.scale_le": {
+      "about": "Bagi dengan abs k + 1, kalikan dengan abs k, dan hasilnya tidak di atas yang semula. Beri 0 < e, 0 ≤ t, dan bilangan k ke have untuk mendapat abs k * (e * (abs k + 1)⁻¹ * t) ≤ e * t."
+    },
+    "Rng.abs_smul_le": {
+      "about": "Kalau abs u ≤ e * (abs k + 1)⁻¹ * t maka abs (k * u) ≤ e * t. Beri 0 < e, 0 ≤ t, dan pertidaksamaan itu ke have."
+    },
+    "Rng.der_smul": {
+      "about": "Turunan kelipatan: kalau turunan f adalah m, turunan k * f adalah k * m. Beri turunan dan g x = k * f x ke have."
+    },
+    "Rng.abs_le_add_of_sub": {
+      "about": "Kalau abs (a - b) ≤ c maka abs a ≤ c + abs b. Terapkan pada hipotesis untuk mengubahnya begitu."
+    },
+    "Rng.der_cont": {
+      "about": "Fungsi yang punya turunan di a kontinu di a. Beri turunan ke have untuk mendapat Cont f a."
+    },
+    "Rng.abs_add_le_three": {
+      "about": "Kalau abs a ≤ e * half * t, dan abs b serta abs c paling banyak e * half * half * t, maka abs (a + b + c) ≤ e * t. Mengumpulkan satu setengah dan dua seperempat."
+    },
+    "Rng.mul_der_split": {
+      "about": "Memisah galat hasil kali menjadi tiga potong. Mengubah x * y - a * b - (m * b + a * n) * t menjadi (x - a - m * t) * y + m * t * (y - b) + a * (y - b - n * t)."
+    },
+    "Rng.abs_mul_le_of_bound": {
+      "about": "Kalau abs u ≤ e * b⁻¹ * t dan abs y < b maka abs (u * y) ≤ e * t. Mengalikan galat dengan bilangan yang terbatas."
+    },
+    "Rng.abs_mul_mul_le": {
+      "about": "Kalau abs d < e * (abs m + 1)⁻¹ maka abs (m * t * d) ≤ e * abs t. Beri 0 < e, pertidaksamaan itu, dan bilangan t ke have."
+    },
+    "Rng.der_mul": {
+      "about": "Turunan hasil kali: kalau turunan f adalah m dan turunan g adalah n, turunan f * g adalah m * g a + f a * n. Beri kedua turunan dan s x = f x * g x ke have."
     }
   }
 }

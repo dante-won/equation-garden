@@ -96,6 +96,8 @@ object Tips {
         Concept("limmul", world = "limmul"),
         Concept("continuous", world = "cont"),
         Concept("compose", stages = setOf("cont.14")),
+        Concept("derivative", world = "der"),
+        Concept("dermul", stages = setOf("der.14")),
     )
 
     /**

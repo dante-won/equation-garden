@@ -160,6 +160,9 @@
     },
     "cont": {
       "name": "Stetigkeit"
+    },
+    "der": {
+      "name": "Die Ableitung"
     }
   },
   "stages": {
@@ -8055,6 +8058,195 @@
         "Öffne das Ziel und hf mit lim_def und benutze intro zweimal. Gib hg und h an cont_near, dann obtain und cases. Wende hf auf hc an, dann obtain, cases, use d, constructor, exact hd, dreimal intro. Gib die beiden Annahmen an h3 und wende h2 an: abs (g (f x) - g b) < e. Schreib das Ziel mit hs um, und sie stimmen überein.",
         "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := cont_near hg h, obtain h2, cases hc, apply hf at hc, obtain hc, cases hd, use d, constructor, exact hd, intro, intro, intro, have h6 := h3 h4 h5, apply h2 at h6, rw [hs], exact h6"
       ]
+    },
+    "der.1": {
+      "name": "Die Ableitung an einer Stelle",
+      "teaches": "Das neue Wort Der f a m und die Definitionskarte der_def: Die Ableitung von f bei a ist m. Eine konstante Funktion hat Ableitung 0",
+      "hints": [
+        "Eine neue Welt. Der f a m sagt, dass die Ableitung von f bei a gleich m ist. Die Bedeutung steht auf der Definitionskarte der_def: Nahe bei a ist der Unterschied zwischen f x - f a und m * (x - a) höchstens e * abs (x - a). Teile beide Seiten durch abs (x - a), und es heißt: Die Steigung (f x - f a) / (x - a) liegt näher als e an m. Zeige, dass eine Funktion, die immer c zurückgibt, Ableitung 0 hat. Als d geht jede positive Zahl.",
+        "Öffne mit der_def, zweimal intro, use 1, constructor, exact zero_lt_one, zweimal intro. Mach f x und f a mit hf zu c und die linke Seite mit sub_self, zero_mul, sub_zero_right, abs_zero zu 0. Für das übrige 0 ≤ e * abs (x - a): Ändere h mit le_of_lt und gib es zusammen mit abs_nonneg von x - a an mul_nonneg.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [sub_self], rw [zero_mul], rw [sub_zero_right], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.2": {
+      "name": "Übung: die Funktion, die ihre Eingabe zurückgibt",
+      "teaches": "Eine Funktion mit f x = x hat überall Ableitung 1",
+      "hints": [
+        "Die Funktion, die ihre Eingabe zurückgibt, hat Steigung 1. Zieh 1 * (x - a) von x - a ab, und es bleibt 0. Derselbe Weg wie im letzten Level.",
+        "Öffne mit der_def, zweimal intro, use 1, constructor, exact zero_lt_one, zweimal intro. Forme zweimal mit hf um und mach die linke Seite mit one_mul, sub_self, abs_zero zu 0. Schließe den Rest wie im letzten Level mit le_of_lt, abs_nonneg, mul_nonneg.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [one_mul], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.3": {
+      "name": "Übung: eine lineare Funktion",
+      "teaches": "Eine Funktion mit f x = k * x + c hat überall Ableitung k",
+      "hints": [
+        "Die Steigung einer linearen Funktion ist die Zahl k vor dem x. Zieh k * a + c von k * x + c ab: c verschwindet, und k * (x - a) bleibt.",
+        "Öffne mit der_def, zweimal intro, use 1, constructor, exact zero_lt_one, zweimal intro. Forme zweimal mit hf um, entferne c mit add_sub_add_right und fasse mit mul_sub rückwärts zu k * (x - a) zusammen. Mach mit sub_self und abs_zero 0 daraus und schließe wie im letzten Level.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [add_sub_add_right], rw [← mul_sub], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.4": {
+      "name": "Zwei Hälften sammeln",
+      "teaches": "Sind abs a und abs b beide höchstens e * half * t, dann ist abs (a + b) ≤ e * t. Die Ungleichung für die Ableitung einer Summe",
+      "hints": [
+        "Die Definition der Ableitung sagt, dass der Fehler höchstens e * abs (x - a) ist. Um zwei Fehler zu addieren, gib jedem die Hälfte von e und sammle sie ein. Zerlege mit der Dreiecksungleichung, addiere die beiden Ungleichungen und füge die zwei Hälften zusammen.",
+        "Setze a, b in abs_add ein und gib h1 und h2 an add_le_add. Fasse dessen rechte Seite mit add_mul rückwärts zusammen und kürze sie mit half_add_half zu e * t. Verkette beide mit le_trans, und das ist das Ziel.",
+        "have h3 := abs_add a b, have h4 := add_le_add h1 h2, rw [← add_mul] at h4, rw [half_add_half] at h4, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "der.5": {
+      "name": "Die Ableitung einer Summe",
+      "teaches": "Ist die Ableitung von f gleich m und die von g gleich n, dann ist die Ableitung von f + g gleich m + n",
+      "hints": [
+        "Derselbe Weg wie beim Grenzwert einer Summe. Gib die Hälfte von e an f und an g, hol dir zwei d und gleiche sie mit exists_lt_both an. Sammle die beiden Fehler mit der Karte aus dem letzten Level. Mit zweimal add_sub_add_comm wird das Ziel zum Fehler von f plus dem Fehler von g.",
+        "Öffne die drei Definitionen und zweimal intro. Wende mul_half_pos auf h an und gib dann hf und h sowie hg und h an have. Zweimal obtain, zweimal cases, exists_lt_both, obtain, cases, use p, constructor, exact hp, zweimal intro. Wende h4 auf h5 an, trenne mit cases und wende h2 und h3 an: Das sind die beiden Fehlerungleichungen. Gib beide an abs_add_le_halves. Das Ziel bekommt mit zweimal hs, add_mul und zweimal add_sub_add_comm dieselbe Form.",
+        "rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, apply mul_half_pos at h, have h2 := hf h, have h3 := hg h, obtain h2, obtain h3, cases hc, cases hd, have h4 := exists_lt_both hc hd, obtain h4, cases hp, use p, constructor, exact hp, intro, intro, apply h4 at h5, cases h5, apply h2 at h5, apply h3 at h6, have h7 := abs_add_le_halves h5 h6, rw [hs], rw [hs], rw [add_mul], rw [add_sub_add_comm], rw [add_sub_add_comm], exact h7"
+      ]
+    },
+    "der.6": {
+      "name": "Übung: ein Quadrat minus seine Tangente",
+      "teaches": "x * x - a * a - (a + a) * (x - a) = (x - a) * (x - a). Zieh die Tangente vom Quadrat ab, und der quadrierte Abstand bleibt",
+      "hints": [
+        "Eine Gleichung für das nächste Level. Zieh (a + a) * (x - a) von der Differenz aus x * x und a * a ab, und nur (x - a) * (x - a) bleibt. Beginne mit der Karte mul_sub_mul aus Grenzwert eines Produkts.",
+        "Zerlege mit mul_sub_mul in (x - a) * x + a * (x - a) und multipliziere hinten mit add_mul aus. Mach (x - a) * x mit mul_comm zu x * (x - a) und entferne a * (x - a) mit add_sub_add_right. Nutze sub_mul rückwärts, und beide Seiten sind gleich.",
+        "rw [mul_sub_mul], rw [add_mul], rw [mul_comm (x - a) x], rw [add_sub_add_right], rw [← sub_mul], rfl"
+      ]
+    },
+    "der.7": {
+      "name": "Die Ableitung des Quadrats",
+      "teaches": "Ist f x = x * x, dann ist die Ableitung bei a gleich a + a. Gib das erhaltene e als d zurück",
+      "hints": [
+        "Die Steigung der Quadratfunktion bei a ist a + a, also 2a. Mit der Gleichung aus dem letzten Level wird der Fehler zu (x - a) * (x - a). Damit das höchstens e * abs (x - a) ist, reicht es, dass abs (x - a) höchstens e ist. Antworte also mit e als d.",
+        "Öffne mit der_def, zweimal intro, use e, constructor, exact h, zweimal intro. Mach die linke Seite des Ziels mit zweimal hf, sq_sub_sq_sub und abs_mul zu abs (x - a) * abs (x - a). Ändere h2 mit le_of_lt und gib es mit abs_nonneg von x - a an mul_le_mul_left. Dreh e * abs (x - a) im Ziel mit mul_comm um, und sie stimmen überein.",
+        "rw [der_def], intro, intro, use e, constructor, exact h, intro, intro, rw [hf], rw [hf], rw [sq_sub_sq_sub], rw [abs_mul], apply le_of_lt at h2, have h3 := abs_nonneg (x - a), have h4 := mul_le_mul_left h3 h2, rw [mul_comm e (abs (x - a))], exact h4"
+      ]
+    },
+    "der.8": {
+      "name": "Übung: nach dem Teilen noch positiv",
+      "teaches": "Ist 0 < e, dann ist 0 < e * (abs k + 1)⁻¹. Eine positive Zahl geteilt durch abs k + 1 bleibt positiv",
+      "hints": [
+        "Wie bei Grenzwert eines Produkts wirst du oft e geteilt durch abs k + 1 weitergeben. Mach eine Karte daraus, dass diese Zahl positiv ist. abs k + 1 ist positiv, also auch der Kehrwert, und ein Produkt positiver Zahlen ist positiv.",
+        "Setze k in abs_add_one_pos ein und wende inv_pos an. Gib h und das an mul_pos, und das ist das Ziel.",
+        "have h2 := abs_add_one_pos k, apply inv_pos at h2, have h3 := mul_pos h h2, exact h3"
+      ]
+    },
+    "der.9": {
+      "name": "Zurückmultiplizieren schießt nicht über",
+      "teaches": "abs k * (e * (abs k + 1)⁻¹ * t) ≤ e * t. Teile durch abs k + 1, multipliziere mit abs k, und du liegst nicht über dem Anfang",
+      "hints": [
+        "Du gibst e geteilt durch abs k + 1 weiter. Wenn später abs k dazukommt, darf das Ergebnis e * t nicht übersteigen. Multipliziere die Tatsache, dass abs k höchstens abs k + 1 ist, mit der Zahl e * (abs k + 1)⁻¹ * t, die 0 oder größer ist, und kürze die rechte Seite zu e * t.",
+        "Gib h und die Zahl k an scale_pos für 0 < e * (abs k + 1)⁻¹, ändere es mit le_of_lt und gib es mit ht an mul_nonneg. Setze abs k in lt_add_one ein und ändere es mit le_of_lt. Gib beide an mul_le_mul_left. Dreh die linke Seite mit mul_comm um und bring rechts abs k + 1 mit mul_assoc, mul_comm und mul_assoc rückwärts neben den Kehrwert. Kürze mit der Gleichung aus inv_mul_cancel_right, dem du abs_add_one_pos von k und e gibst.",
+        "have h2 := scale_pos h k, apply le_of_lt at h2, have h3 := mul_nonneg h2 ht, have h4 := lt_add_one (abs k), apply le_of_lt at h4, have h5 := mul_le_mul_left h3 h4, rw [mul_comm (e * (abs k + 1)⁻¹ * t) (abs k)] at h5, rw [mul_assoc (e * (abs k + 1)⁻¹) t (abs k + 1)] at h5, rw [mul_comm t (abs k + 1)] at h5, rw [← mul_assoc (e * (abs k + 1)⁻¹) (abs k + 1) t] at h5, have h6 := abs_add_one_pos k, have h7 := inv_mul_cancel_right h6 e, rw [h7] at h5, exact h5"
+      ]
+    },
+    "der.10": {
+      "name": "Übung: der Fehler eines Vielfachen",
+      "teaches": "Ist abs u ≤ e * (abs k + 1)⁻¹ * t, dann ist abs (k * u) ≤ e * t",
+      "hints": [
+        "Nutze die Karte aus dem letzten Level sofort. abs (k * u) ist abs k * abs u; multipliziere die Ungleichung für abs u mit abs k und verkette sie mit der letzten Karte.",
+        "Zerlege das Ziel mit abs_mul. Gib abs_nonneg von k und hu an mul_le_mul_left, und gib h, ht und die Zahl k an scale_le. Verkette beide mit le_trans, und das ist das Ziel.",
+        "rw [abs_mul], have h2 := abs_nonneg k, have h3 := mul_le_mul_left h2 hu, have h4 := scale_le h ht k, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "der.11": {
+      "name": "Die Ableitung eines Vielfachen",
+      "teaches": "Ist die Ableitung von f gleich m, dann ist die Ableitung von k * f gleich k * m. Gib e geteilt durch abs k + 1 weiter",
+      "hints": [
+        "Die Steigung des k-Fachen einer Funktion ist das k-Fache der Steigung. Gib e geteilt durch abs k + 1 an f. Gib die erhaltene Fehlerungleichung an die Karte aus dem letzten Level, und sie wird zur Ungleichung für den Fehler mal k. Zieh am Ende k hinein und nutze hg rückwärts, um es mit g zu schreiben.",
+        "Öffne die Definitionen und zweimal intro. Gib h und die Zahl k an scale_pos und wende hf auf diese positive Zahl an. obtain, cases, use c, constructor, exact hc, zweimal intro. Wende h2 auf h3 an: Das ist die Fehlerungleichung. Setze x - a in abs_nonneg ein und gib h, h4, h3 an abs_smul_le. Zweimal mul_sub, mul_assoc rückwärts, zweimal hg rückwärts, und es stimmt mit dem Ziel überein.",
+        "rw [der_def], rw [der_def] at hf, intro, intro, have h2 := scale_pos h k, apply hf at h2, obtain h2, cases hc, use c, constructor, exact hc, intro, intro, apply h2 at h3, have h4 := abs_nonneg (x - a), have h5 := abs_smul_le h h4 h3, rw [mul_sub] at h5, rw [mul_sub] at h5, rw [← mul_assoc] at h5, rw [← hg] at h5, rw [← hg] at h5, exact h5"
+      ]
+    },
+    "der.12": {
+      "name": "Übung: das Abgezogene verschieben",
+      "teaches": "Ist abs (a - b) ≤ c, dann ist abs a ≤ c + abs b",
+      "hints": [
+        "Sieh a als (a - b) + b und setze es in die Dreiecksungleichung ein. Es ähnelt abs_lt_add_of_sub aus Grenzwerte, aber diesmal mit kleiner oder gleich.",
+        "Setze a - b und b in abs_add ein und kürze die linke Seite mit sub_add_cancel zu abs a. Gib h und abs b an add_le_add_right und verkette beide mit le_trans: Das ist das Ziel.",
+        "have h2 := abs_add (a - b) b, rw [sub_add_cancel] at h2, have h3 := add_le_add_right h (abs b), have h4 := le_trans h2 h3, exact h4"
+      ]
+    },
+    "der.13": {
+      "name": "Ableitung heißt stetig",
+      "teaches": "Hat f bei a eine Ableitung, dann ist f bei a stetig. Gib 1 als e weiter",
+      "hints": [
+        "Eine Funktion mit Ableitung an einer Stelle ist dort stetig. Gib 1 als e in die Definition, und die Größe von f x - f a ist höchstens abs (x - a) + abs m * abs (x - a). Es reicht also, dass abs (x - a) kleiner ist als e geteilt durch abs m + 1. Gleiche die zwei d mit exists_lt_both an.",
+        "Öffne das Ziel mit cont_def und lim_def und hf mit der_def. Zweimal intro. Wende hf auf zero_lt_one an, dann obtain, cases. Gib h und die Zahl m an scale_pos für 0 < e * (abs m + 1)⁻¹, dann exists_lt_both, obtain, cases, use d, constructor, exact hd, dreimal intro. Wende h4 auf h6 an, cases, wende h2 an und richte mit one_mul, abs_le_add_of_sub, abs_mul her. Gib abs_add_one_pos von m und h7 an mul_lt_mul_left, kürze die rechte Seite mit mul_comm und der Gleichung aus inv_mul_cancel_right zu e und gleiche die linke Seite mit add_mul, one_mul, add_comm an. Verkette mit lt_of_le_of_lt, und das ist das Ziel.",
+        "rw [cont_def], rw [lim_def], rw [der_def] at hf, intro, intro, have h2 := zero_lt_one, apply hf at h2, obtain h2, cases hc, have h3 := scale_pos h m, have h4 := exists_lt_both hc h3, obtain h4, cases hd, use d, constructor, exact hd, intro, intro, intro, apply h4 at h6, cases h6, apply h2 at h6, rw [one_mul] at h6, apply abs_le_add_of_sub at h6, rw [abs_mul] at h6, have h8 := abs_add_one_pos m, have h9 := mul_lt_mul_left h8 h7, rw [mul_comm (abs m + 1) (e * (abs m + 1)⁻¹)] at h9, have h10 := inv_mul_cancel_right h8 e, rw [h10] at h9, rw [add_mul] at h9, rw [one_mul] at h9, rw [add_comm] at h9, have h11 := lt_of_le_of_lt h6 h9, exact h11"
+      ]
+    },
+    "der.14": {
+      "name": "Übung: drei sammeln",
+      "teaches": "Eine Hälfte und zwei Viertel sammeln: abs (a + b + c) ≤ e * t",
+      "hints": [
+        "Das Ziel ist jetzt die Produktregel. Der Fehler zerfällt in drei Stücke, also gibst du eine Hälfte von e und zwei Viertel von e weiter. Sammle zuerst die letzten beiden und dann das mit dem ersten. Nutze die Hälften-Karte zweimal.",
+        "Fasse mit add_assoc zu a + (b + c) zusammen. Gib h2 und h3 an abs_add_le_halves und dann h1 und dieses Ergebnis noch einmal an abs_add_le_halves: Das ist das Ziel.",
+        "rw [add_assoc], have h4 := abs_add_le_halves h2 h3, have h5 := abs_add_le_halves h1 h4, exact h5"
+      ]
+    },
+    "der.15": {
+      "name": "Der Fehler eines Produkts in drei Stücken",
+      "teaches": "Zerlege x * y - a * b - (m * b + a * n) * t in (x - a - m * t) * y + m * t * (y - b) + a * (y - b - n * t)",
+      "hints": [
+        "Der Schlüssel zur Produktregel. Zerlege den Fehler von f x * g x in drei Stücke: den Fehler von f mal g x, m * t mal die Änderung von g, und f a mal den Fehler von g. Multipliziere die rechte Seite aus und zeige, dass sie gleich der linken ist. Das m * t * y in der Mitte verschwindet.",
+        "Multipliziere die rechte Seite mit sub_mul und mul_sub aus und entferne m * t * y mit sub_add_sub. Multipliziere das letzte Stück mit mul_sub aus und sammle mit add_sub_add_comm rückwärts, was abgezogen wird. Multipliziere die linke Seite mit mul_sub_mul und add_mul aus. Nur die Reihenfolge der Faktoren ist noch verschieden; gleiche sie mit mul_assoc und mul_comm an.",
+        "rw [sub_mul], rw [mul_sub], rw [sub_add_sub], rw [mul_sub], rw [← add_sub_add_comm], rw [mul_sub_mul], rw [add_mul], rw [← mul_assoc], rw [mul_assoc m t b], rw [mul_comm t b], rw [← mul_assoc], rfl"
+      ]
+    },
+    "der.16": {
+      "name": "Ein Fehler mal eine beschränkte Zahl",
+      "teaches": "Ist abs u ≤ e * b⁻¹ * t und abs y < b, dann ist abs (u * y) ≤ e * t. Schließt das erste Stück ein",
+      "hints": [
+        "Das erste Stück ist der Fehler von f mal g x. Ist die Größe von g x kleiner als b, dann nimm den Fehler als e geteilt durch b. abs y ist 0 oder größer, also ist b positiv. Multipliziere die beiden Ungleichungen und bring b⁻¹ und b zusammen.",
+        "Zerlege mit abs_mul. Setze y in abs_nonneg ein und verkette es mit hy über lt_of_le_of_lt zu 0 < b. Ändere hy mit le_of_lt und gib es an mul_le_mul, zusammen mit abs_nonneg von u und mit dem durch le_of_lt geänderten 0 < b. Bring rechts b mit mul_assoc, mul_comm und mul_assoc rückwärts neben den Kehrwert und kürze mit der Gleichung aus inv_mul_cancel_right.",
+        "rw [abs_mul], have h := abs_nonneg y, have h2 := lt_of_le_of_lt h hy, apply le_of_lt at hy, have h3 := abs_nonneg u, have h4 := le_of_lt h2, have h5 := mul_le_mul hu hy h3 h4, rw [mul_assoc (e * b⁻¹) t b] at h5, rw [mul_comm t b] at h5, rw [← mul_assoc] at h5, have h6 := inv_mul_cancel_right h2 e, rw [h6] at h5, exact h5"
+      ]
+    },
+    "der.17": {
+      "name": "Übung: mal eine kleine Änderung",
+      "teaches": "Ist abs d < e * (abs m + 1)⁻¹, dann ist abs (m * t * d) ≤ e * abs t. Schließt das zweite Stück ein",
+      "hints": [
+        "Das zweite Stück ist m * t mal die Änderung d von g. Es reicht, dass d kleiner ist als e geteilt durch abs m + 1. Schließe zuerst die Größe von t * d ein und gib sie an die Karte für den Fehler eines Vielfachen.",
+        "Fasse mit mul_assoc zu m * (t * d) zusammen. Ändere hd mit le_of_lt und gib es mit abs_nonneg von t an mul_le_mul_left. Fasse die linke Seite mit abs_mul rückwärts zu abs (t * d) zusammen und dreh die rechte mit mul_comm um. Gib h, h2, h3 an abs_smul_le, und das ist das Ziel.",
+        "rw [mul_assoc], apply le_of_lt at hd, have h2 := abs_nonneg t, have h3 := mul_le_mul_left h2 hd, rw [← abs_mul] at h3, rw [mul_comm (abs t) (e * (abs m + 1)⁻¹)] at h3, have h4 := abs_smul_le h h2 h3, exact h4"
+      ]
+    },
+    "der.18": {
+      "name": "Boss: die Produktregel",
+      "teaches": "Ist die Ableitung von f gleich m und die von g gleich n, dann ist die Ableitung von f * g gleich m * g a + f a * n. Hol dir vier d und gleiche sie an",
+      "hints": [
+        "Das Ziel dieser Welt. Du brauchst vier Dinge: den Fehler von f (gib die Hälfte von e geteilt durch abs (g a) + 1 weiter; scale_pos sagt, dass diese Zahl positiv ist), dass die Größe von g x unter abs (g a) + 1 liegt, dass die Änderung von g klein ist, und den Fehler von g. Die mittleren zwei kommen daher, dass g stetig ist (der_cont und cont_near). Gleiche die vier d mit exists_lt_three und exists_lt_both an, schließe die drei Stücke eins nach dem anderen mit den Karten aus den früheren Levels ein und sammle sie. Es ist lang, aber jeden Schritt hast du schon gemacht.",
+        "Gib zuerst hg an der_cont und behalte das Ergebnis. Öffne die drei Definitionen und zweimal intro. Nutze mul_half_pos zweimal für die Hälfte und das Viertel von e. Gib h3 und die Zahl g a an scale_pos und wende hf auf diese positive Zahl an. Gib h und zero_lt_one an cont_near. Gib h4 und die Zahl m an scale_pos und gib das mit h an cont_near. Gib h4 und die Zahl f a an scale_pos und wende hg darauf an. Viermal obtain, viermal cases, gib hc, hd, hp an exists_lt_three, dann hr, hq an exists_lt_both, dann use t, constructor, exact ht, zweimal intro. Trenne h15, um zu bekommen, dass x in allen vier Bereichen liegt, und wende h9, h10, h11, h12 an. Mach h17 mit abs_lt_add_of_sub zu abs (g x) < abs (g a) + 1. Schließe das erste Stück ein, indem du h15 und h17 an abs_mul_le_of_bound gibst, das zweite mit h4, h18 und der Zahl x - a an abs_mul_mul_le, das dritte mit h4, h21, h16 an abs_smul_le zusammen mit abs_nonneg von x - a. Gib die drei an abs_add_le_three, forme das Ziel mit zweimal hs und mul_der_split um, und sie stimmen überein.",
+        "have h := der_cont hg, rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, have h3 := mul_half_pos h2, have h4 := mul_half_pos h3, have h5 := scale_pos h3 (g a), apply hf at h5, have h6 := zero_lt_one, have h7 := cont_near h h6, have h8 := scale_pos h4 m, have h9 := cont_near h h8, have h10 := scale_pos h4 (f a), apply hg at h10, obtain h5, obtain h7, obtain h9, obtain h10, cases hc, cases hd, cases hp, cases hq, have h13 := exists_lt_three hc hd hp, obtain h13, cases hr, have h14 := exists_lt_both hr hq, obtain h14, cases ht, use t, constructor, exact ht, intro, intro, apply h14 at h15, cases h15, apply h13 at h15, cases h15, cases h17, apply h9 at h15, apply h10 at h17, apply h11 at h18, apply h12 at h16, apply abs_lt_add_of_sub at h17, have h19 := abs_mul_le_of_bound h15 h17, have h20 := abs_mul_mul_le h4 h18 (x - a), have h21 := abs_nonneg (x - a), have h22 := abs_smul_le h4 h21 h16, have h23 := abs_add_le_three h19 h20 h22, rw [hs], rw [hs], rw [mul_der_split], exact h23"
+      ]
+    },
+    "der.c1": {
+      "name": "Herausforderung: ein Polynom mit Karten ableiten",
+      "teaches": "Verkette Karten, um die Ableitung von x * x + c zu bekommen. Die Definition muss nicht geöffnet werden",
+      "hints": [
+        "g ist die Quadratfunktion, u gibt immer c zurück, und s ist ihre Summe. Du musst die Definition nicht öffnen. Verkette drei Ableitungskarten.",
+        "Gib hg und a an der_sq, hu und a an der_const, dann die beiden Ergebnisse und hs an der_add: Das ist das Ziel.",
+        "have h := der_sq hg a, have h2 := der_const hu a, have h3 := der_add h h2 hs, exact h3"
+      ]
+    },
+    "der.c2": {
+      "name": "Herausforderung: das Quadrat mit der Produktregel",
+      "teaches": "Sieh x * x als x mal x und hol dir die Ableitung mit der Karte der Produktregel",
+      "hints": [
+        "g gibt seine Eingabe zurück, und f multipliziert sie mit sich selbst. Gib dieselbe Ableitung zweimal an die Karte der Produktregel. Die Antwort kommt in der Form 1 * g a + g a * 1 heraus.",
+        "Gib hg und a an der_id, dann diese Annahme zweimal und hf an der_mul: Das ist das Ziel.",
+        "have h := der_id hg a, have h2 := der_mul h h hf, exact h2"
+      ]
+    },
+    "der.c3": {
+      "name": "Herausforderung: die Ableitung der dritten Potenz",
+      "teaches": "Sieh x * x * x als das Quadrat mal x und nutze die Karte der Produktregel zweimal",
+      "hints": [
+        "g gibt seine Eingabe zurück, u multipliziert g mit sich selbst, und f multipliziert u mit g. Nutze die Karte der Produktregel zweimal: zuerst für u, dann für f.",
+        "Gib hg und a an der_id. Gib diese Annahme zweimal und hu an der_mul für die Ableitung von u, dann gib sie, die Ableitung von g und hf noch einmal an der_mul: Das ist das Ziel.",
+        "have h := der_id hg a, have h2 := der_mul h h hu, have h3 := der_mul h2 h hf, exact h3"
+      ]
     }
   },
   "cards": {
@@ -9492,6 +9684,63 @@
     },
     "Rng.lim_comp": {
       "about": "Wenn der Grenzwert von f gleich b ist und g bei b stetig ist, ist der Grenzwert von g (f x) gleich g b. Ein Grenzwert geht in eine stetige Funktion hinein. Gib have den Grenzwert, die Stetigkeit und s x = g (f x)."
+    },
+    "Rng.der_def": {
+      "about": "Definition: Der f a m sagt, dass die Ableitung von f bei a gleich m ist. Für jedes x nahe bei a ist der Unterschied zwischen f x - f a und m * (x - a) höchstens e * abs (x - a). Öffne sie mit rw."
+    },
+    "Rng.der_const": {
+      "about": "Eine Funktion, die immer c zurückgibt, hat überall Ableitung 0. Gib have f x = c und die Stelle a."
+    },
+    "Rng.der_id": {
+      "about": "Die Funktion, die ihre Eingabe zurückgibt, hat überall Ableitung 1. Gib have f x = x und die Stelle a."
+    },
+    "Rng.der_linear": {
+      "about": "Die lineare Funktion k * x + c hat überall Ableitung k. Gib have f x = k * x + c und die Stelle a."
+    },
+    "Rng.abs_add_le_halves": {
+      "about": "Sind abs a und abs b beide höchstens e * half * t, dann ist abs (a + b) ≤ e * t. Sammelt zwei Fehler, die je eine Hälfte bekommen haben."
+    },
+    "Rng.der_add": {
+      "about": "Ableitung einer Summe: Ist die Ableitung von f gleich m und die von g gleich n, dann ist die Ableitung von f + g gleich m + n. Gib have die beiden Ableitungen und s x = f x + g x."
+    },
+    "Rng.sq_sub_sq_sub": {
+      "about": "Zieh die Tangente von einer Differenz von Quadraten ab, und der quadrierte Abstand bleibt. Macht aus x * x - a * a - (a + a) * (x - a) das Produkt (x - a) * (x - a)."
+    },
+    "Rng.der_sq": {
+      "about": "Die Ableitung der Quadratfunktion x * x bei a ist a + a. Gib have f x = x * x und die Stelle a."
+    },
+    "Rng.scale_pos": {
+      "about": "Eine positive Zahl geteilt durch abs k + 1 bleibt positiv. Gib have 0 < e und die Zahl k, um 0 < e * (abs k + 1)⁻¹ zu bekommen."
+    },
+    "Rng.scale_le": {
+      "about": "Teile durch abs k + 1, multipliziere mit abs k, und du liegst nicht über dem Anfang. Gib have 0 < e, 0 ≤ t und die Zahl k, um abs k * (e * (abs k + 1)⁻¹ * t) ≤ e * t zu bekommen."
+    },
+    "Rng.abs_smul_le": {
+      "about": "Ist abs u ≤ e * (abs k + 1)⁻¹ * t, dann ist abs (k * u) ≤ e * t. Gib have 0 < e, 0 ≤ t und diese Ungleichung."
+    },
+    "Rng.der_smul": {
+      "about": "Ableitung eines Vielfachen: Ist die Ableitung von f gleich m, dann ist die Ableitung von k * f gleich k * m. Gib have die Ableitung und g x = k * f x."
+    },
+    "Rng.abs_le_add_of_sub": {
+      "about": "Ist abs (a - b) ≤ c, dann ist abs a ≤ c + abs b. Wende sie auf eine Annahme an, um sie so zu ändern."
+    },
+    "Rng.der_cont": {
+      "about": "Eine Funktion mit Ableitung bei a ist bei a stetig. Gib have die Ableitung, um Cont f a zu bekommen."
+    },
+    "Rng.abs_add_le_three": {
+      "about": "Ist abs a ≤ e * half * t, und sind abs b und abs c höchstens e * half * half * t, dann ist abs (a + b + c) ≤ e * t. Sammelt eine Hälfte und zwei Viertel."
+    },
+    "Rng.mul_der_split": {
+      "about": "Zerlegt den Fehler eines Produkts in drei Stücke. Macht aus x * y - a * b - (m * b + a * n) * t die Summe (x - a - m * t) * y + m * t * (y - b) + a * (y - b - n * t)."
+    },
+    "Rng.abs_mul_le_of_bound": {
+      "about": "Ist abs u ≤ e * b⁻¹ * t und abs y < b, dann ist abs (u * y) ≤ e * t. Multipliziert einen Fehler mit einer beschränkten Zahl."
+    },
+    "Rng.abs_mul_mul_le": {
+      "about": "Ist abs d < e * (abs m + 1)⁻¹, dann ist abs (m * t * d) ≤ e * abs t. Gib have 0 < e, diese Ungleichung und die Zahl t."
+    },
+    "Rng.der_mul": {
+      "about": "Die Produktregel: Ist die Ableitung von f gleich m und die von g gleich n, dann ist die Ableitung von f * g gleich m * g a + f a * n. Gib have die beiden Ableitungen und s x = f x * g x."
     }
   }
 }

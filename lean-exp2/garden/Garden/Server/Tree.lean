@@ -83,9 +83,18 @@ partial def exprTree (e : Expr) (path : Array Nat := #[]) : MetaM Json := do
     | .const c _ =>
       if c == ``Exists && args.size == 2 then
         if let .lam n d b bi := args[1]! then
-          return ← withLocalDecl n bi d fun x => do
+          -- The body may speak of a letter of the board with the binder's own name
+          -- (`∃ e, … y < e * k` where the second `e` is the board's). Lean prints the binder as `e_1` then.
+          -- Name it the same way here, or the parts would show the board's letter as `e✝`.
+          let used ← (collectFVars {} b).fvarIds.mapM (·.getUserName)
+          let mut name := n
+          let mut i := 1
+          while used.contains name do
+            name := n.appendIndexAfter i
+            i := i + 1
+          return ← withLocalDecl name bi d fun x => do
             let body ← exprTree (b.instantiate1 x) (path.push 0)
-            return mk [("op", Json.str "∃"), ("args", Json.arr #[body]), ("binder", Json.str (toString n))]
+            return mk [("op", Json.str "∃"), ("args", Json.arr #[body]), ("binder", Json.str (toString name))]
       let info ← getFunInfoNArgs f args.size
       let mut explicit : Array Expr := #[]
       for i in [0:args.size] do

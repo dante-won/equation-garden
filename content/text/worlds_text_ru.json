@@ -160,6 +160,9 @@
     },
     "cont": {
       "name": "Непрерывность"
+    },
+    "der": {
+      "name": "Производная"
     }
   },
   "stages": {
@@ -8055,6 +8058,195 @@
         "Раскрой цель и hf картой lim_def и дважды примени intro. Дай hg и h карте cont_near, потом obtain и cases. Примени hf к hc, потом obtain, cases, use d, constructor, exact hd, три intro. Дай обе гипотезы в h3 и примени h2: abs (g (f x) - g b) < e. Перепиши цель с помощью hs, и они совпадут.",
         "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := cont_near hg h, obtain h2, cases hc, apply hf at hc, obtain hc, cases hd, use d, constructor, exact hd, intro, intro, intro, have h6 := h3 h4 h5, apply h2 at h6, rw [hs], exact h6"
       ]
+    },
+    "der.1": {
+      "name": "Производная в точке",
+      "teaches": "Новое слово Der f a m и карта определения der_def: производная f в точке a равна m. У постоянной функции производная 0",
+      "hints": [
+        "Новый мир. Der f a m говорит, что производная f в точке a равна m. Смысл записан в карте определения der_def: рядом с a разность между f x - f a и m * (x - a) не больше e * abs (x - a). Раздели обе части на abs (x - a), и получится, что наклон (f x - f a) / (x - a) ближе чем на e к m. Покажи, что у функции, которая всегда возвращает c, производная равна 0. В качестве d подойдёт любое положительное число.",
+        "Раскрой картой der_def, два intro, use 1, constructor, exact zero_lt_one, два intro. Замени f x и f a на c с помощью hf, а затем сделай левую часть равной 0 картами sub_self, zero_mul, sub_zero_right, abs_zero. Для оставшегося 0 ≤ e * abs (x - a) измени h картой le_of_lt и дай его карте mul_nonneg вместе с abs_nonneg от x - a.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [sub_self], rw [zero_mul], rw [sub_zero_right], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.2": {
+      "name": "Практика: функция, возвращающая свой вход",
+      "teaches": "У функции с f x = x производная везде равна 1",
+      "hints": [
+        "У функции, которая возвращает то число, которое берёт, наклон равен 1. Вычти 1 * (x - a) из x - a, и останется 0. Тот же путь, что на прошлом этапе.",
+        "Раскрой картой der_def, два intro, use 1, constructor, exact zero_lt_one, два intro. Дважды перепиши с помощью hf и сделай левую часть равной 0 картами one_mul, sub_self, abs_zero. Остальное закрой как на прошлом этапе картами le_of_lt, abs_nonneg, mul_nonneg.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [one_mul], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.3": {
+      "name": "Практика: линейная функция",
+      "teaches": "У функции с f x = k * x + c производная везде равна k",
+      "hints": [
+        "Наклон линейной функции — это число k, на которое умножен x. Вычти k * a + c из k * x + c: c исчезнет и останется k * (x - a).",
+        "Раскрой картой der_def, два intro, use 1, constructor, exact zero_lt_one, два intro. Дважды перепиши с помощью hf, убери c картой add_sub_add_right и примени mul_sub в обратную сторону, чтобы собрать k * (x - a). Получи 0 картами sub_self и abs_zero и закрой как на прошлом этапе.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [add_sub_add_right], rw [← mul_sub], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.4": {
+      "name": "Собрать две половины",
+      "teaches": "Если abs a и abs b оба не больше e * half * t, то abs (a + b) ≤ e * t. Неравенство для производной суммы",
+      "hints": [
+        "Определение производной говорит, что ошибка не больше e * abs (x - a). Чтобы сложить две ошибки, передай каждой половину e и собери их. Раздели неравенством треугольника, сложи два неравенства и соедини две половины.",
+        "Подставь a, b в abs_add и дай h1 и h2 карте add_le_add. Собери её правую часть картой add_mul в обратную сторону и сократи до e * t картой half_add_half. Соедини оба картой le_trans, и это цель.",
+        "have h3 := abs_add a b, have h4 := add_le_add h1 h2, rw [← add_mul] at h4, rw [half_add_half] at h4, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "der.5": {
+      "name": "Производная суммы",
+      "teaches": "Если производная f равна m, а производная g равна n, то производная f + g равна m + n",
+      "hints": [
+        "Тот же путь, что у предела суммы. Передай половину e в f и в g, получи два d и согласуй их картой exists_lt_both. Собери две ошибки картой с прошлого этапа. Дважды примени add_sub_add_comm, чтобы превратить цель в ошибку f плюс ошибку g.",
+        "Раскрой три определения и два intro. Примени mul_half_pos к h, затем дай have hf и h, а также hg и h. Два obtain, два cases, exists_lt_both, obtain, cases, use p, constructor, exact hp, два intro. Примени h4 к h5, раздели через cases и примени h2 и h3: это два неравенства для ошибок. Дай оба карте abs_add_le_halves. Цель примет тот же вид после hs дважды, add_mul и add_sub_add_comm дважды.",
+        "rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, apply mul_half_pos at h, have h2 := hf h, have h3 := hg h, obtain h2, obtain h3, cases hc, cases hd, have h4 := exists_lt_both hc hd, obtain h4, cases hp, use p, constructor, exact hp, intro, intro, apply h4 at h5, cases h5, apply h2 at h5, apply h3 at h6, have h7 := abs_add_le_halves h5 h6, rw [hs], rw [hs], rw [add_mul], rw [add_sub_add_comm], rw [add_sub_add_comm], exact h7"
+      ]
+    },
+    "der.6": {
+      "name": "Практика: квадрат минус касательная",
+      "teaches": "x * x - a * a - (a + a) * (x - a) = (x - a) * (x - a). Вычти касательную из квадрата, и останется квадрат расстояния",
+      "hints": [
+        "Равенство для следующего этапа. Вычти (a + a) * (x - a) из разности x * x и a * a, и останется только (x - a) * (x - a). Начни с карты mul_sub_mul из мира «Предел произведения».",
+        "Раздели на (x - a) * x + a * (x - a) картой mul_sub_mul и раскрой заднюю часть картой add_mul. Замени (x - a) * x на x * (x - a) картой mul_comm и убери a * (x - a) картой add_sub_add_right. Примени sub_mul в обратную сторону, и обе части совпадут.",
+        "rw [mul_sub_mul], rw [add_mul], rw [mul_comm (x - a) x], rw [add_sub_add_right], rw [← sub_mul], rfl"
+      ]
+    },
+    "der.7": {
+      "name": "Производная квадрата",
+      "teaches": "Если f x = x * x, производная в точке a равна a + a. Верни полученное e в качестве d",
+      "hints": [
+        "Наклон функции квадрата в точке a равен a + a, то есть 2a. По равенству с прошлого этапа ошибка становится (x - a) * (x - a). Чтобы она была не больше e * abs (x - a), достаточно, чтобы abs (x - a) было не больше e. Поэтому в качестве d ответь e.",
+        "Раскрой картой der_def, два intro, use e, constructor, exact h, два intro. Преврати левую часть цели в abs (x - a) * abs (x - a) с помощью hf дважды, sq_sub_sq_sub и abs_mul. Измени h2 картой le_of_lt и дай его карте mul_le_mul_left вместе с abs_nonneg от x - a. Переверни e * abs (x - a) в цели картой mul_comm, и они совпадут.",
+        "rw [der_def], intro, intro, use e, constructor, exact h, intro, intro, rw [hf], rw [hf], rw [sq_sub_sq_sub], rw [abs_mul], apply le_of_lt at h2, have h3 := abs_nonneg (x - a), have h4 := mul_le_mul_left h3 h2, rw [mul_comm e (abs (x - a))], exact h4"
+      ]
+    },
+    "der.8": {
+      "name": "Практика: после деления всё ещё положительно",
+      "teaches": "Если 0 < e, то 0 < e * (abs k + 1)⁻¹. Положительное число, делённое на abs k + 1, остаётся положительным",
+      "hints": [
+        "Как в мире «Предел произведения», ты часто будешь передавать e, делённое на abs k + 1. Сделай карту о том, что это число положительно. abs k + 1 положительно, значит и обратное к нему положительно, а произведение положительных положительно.",
+        "Подставь k в abs_add_one_pos и примени inv_pos. Дай h и это карте mul_pos, и это цель.",
+        "have h2 := abs_add_one_pos k, apply inv_pos at h2, have h3 := mul_pos h h2, exact h3"
+      ]
+    },
+    "der.9": {
+      "name": "Умножение обратно не превышает",
+      "teaches": "abs k * (e * (abs k + 1)⁻¹ * t) ≤ e * t. Раздели на abs k + 1, умножь на abs k, и выйдет не больше исходного",
+      "hints": [
+        "Ты будешь передавать e, делённое на abs k + 1. Когда позже умножится abs k, результат не должен превысить e * t. Умножь то, что abs k не больше abs k + 1, на число e * (abs k + 1)⁻¹ * t, которое равно 0 или больше, и сократи правую часть до e * t.",
+        "Дай h и число k карте scale_pos, чтобы получить 0 < e * (abs k + 1)⁻¹, измени его картой le_of_lt и дай вместе с ht карте mul_nonneg. Подставь abs k в lt_add_one и измени картой le_of_lt. Дай оба карте mul_le_mul_left. Переверни левую часть картой mul_comm, а справа подведи abs k + 1 к обратному картами mul_assoc, mul_comm и mul_assoc в обратную сторону. Сократи равенством из inv_mul_cancel_right, которой дай abs_add_one_pos от k и e.",
+        "have h2 := scale_pos h k, apply le_of_lt at h2, have h3 := mul_nonneg h2 ht, have h4 := lt_add_one (abs k), apply le_of_lt at h4, have h5 := mul_le_mul_left h3 h4, rw [mul_comm (e * (abs k + 1)⁻¹ * t) (abs k)] at h5, rw [mul_assoc (e * (abs k + 1)⁻¹) t (abs k + 1)] at h5, rw [mul_comm t (abs k + 1)] at h5, rw [← mul_assoc (e * (abs k + 1)⁻¹) (abs k + 1) t] at h5, have h6 := abs_add_one_pos k, have h7 := inv_mul_cancel_right h6 e, rw [h7] at h5, exact h5"
+      ]
+    },
+    "der.10": {
+      "name": "Практика: ошибка кратного",
+      "teaches": "Если abs u ≤ e * (abs k + 1)⁻¹ * t, то abs (k * u) ≤ e * t",
+      "hints": [
+        "Сразу используй карту с прошлого этапа. abs (k * u) равно abs k * abs u; умножь неравенство для abs u на abs k и соедини с прошлой картой.",
+        "Раздели цель картой abs_mul. Дай abs_nonneg от k и hu карте mul_le_mul_left, и дай h, ht и число k карте scale_le. Соедини оба картой le_trans, и это цель.",
+        "rw [abs_mul], have h2 := abs_nonneg k, have h3 := mul_le_mul_left h2 hu, have h4 := scale_le h ht k, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "der.11": {
+      "name": "Производная кратного",
+      "teaches": "Если производная f равна m, производная k * f равна k * m. Передай e, делённое на abs k + 1",
+      "hints": [
+        "Наклон функции, умноженной на k, в k раз больше. Передай в f число e, делённое на abs k + 1. Дай полученное неравенство для ошибки карте с прошлого этапа, и оно станет неравенством для ошибки, умноженной на k. В конце внеси k внутрь и примени hg в обратную сторону, чтобы записать через g.",
+        "Раскрой определения и два intro. Дай h и число k карте scale_pos и примени hf к этому положительному числу. obtain, cases, use c, constructor, exact hc, два intro. Примени h2 к h3: это неравенство для ошибки. Подставь x - a в abs_nonneg и дай h, h4, h3 карте abs_smul_le. mul_sub дважды, mul_assoc в обратную сторону, hg в обратную сторону дважды, и это совпадёт с целью.",
+        "rw [der_def], rw [der_def] at hf, intro, intro, have h2 := scale_pos h k, apply hf at h2, obtain h2, cases hc, use c, constructor, exact hc, intro, intro, apply h2 at h3, have h4 := abs_nonneg (x - a), have h5 := abs_smul_le h h4 h3, rw [mul_sub] at h5, rw [mul_sub] at h5, rw [← mul_assoc] at h5, rw [← hg] at h5, rw [← hg] at h5, exact h5"
+      ]
+    },
+    "der.12": {
+      "name": "Практика: перенести вычтенное",
+      "teaches": "Если abs (a - b) ≤ c, то abs a ≤ c + abs b",
+      "hints": [
+        "Посмотри на a как на (a - b) + b и подставь в неравенство треугольника. Похоже на abs_lt_add_of_sub из мира «Пределы», но на этот раз с «меньше или равно».",
+        "Подставь a - b и b в abs_add и сократи левую часть до abs a картой sub_add_cancel. Дай h и abs b карте add_le_add_right и соедини оба картой le_trans: это цель.",
+        "have h2 := abs_add (a - b) b, rw [sub_add_cancel] at h2, have h3 := add_le_add_right h (abs b), have h4 := le_trans h2 h3, exact h4"
+      ]
+    },
+    "der.13": {
+      "name": "Есть производная — значит непрерывна",
+      "teaches": "Если у f есть производная в точке a, она непрерывна в a. Передай 1 в качестве e",
+      "hints": [
+        "Функция, у которой в точке есть производная, непрерывна в этой точке. Передай 1 в качестве e в определение, и величина f x - f a будет не больше abs (x - a) + abs m * abs (x - a). Значит, достаточно, чтобы abs (x - a) было меньше e, делённого на abs m + 1. Согласуй два d картой exists_lt_both.",
+        "Раскрой цель картами cont_def и lim_def, а hf картой der_def. Два intro. Примени hf к zero_lt_one, потом obtain, cases. Дай h и число m карте scale_pos, чтобы получить 0 < e * (abs m + 1)⁻¹, потом exists_lt_both, obtain, cases, use d, constructor, exact hd, три intro. Примени h4 к h6, cases, примени h2 и приведи в порядок картами one_mul, abs_le_add_of_sub, abs_mul. Дай abs_add_one_pos от m и h7 карте mul_lt_mul_left, сократи правую часть до e картой mul_comm и равенством из inv_mul_cancel_right, а левую согласуй картами add_mul, one_mul, add_comm. Соедини картой lt_of_le_of_lt, и это цель.",
+        "rw [cont_def], rw [lim_def], rw [der_def] at hf, intro, intro, have h2 := zero_lt_one, apply hf at h2, obtain h2, cases hc, have h3 := scale_pos h m, have h4 := exists_lt_both hc h3, obtain h4, cases hd, use d, constructor, exact hd, intro, intro, intro, apply h4 at h6, cases h6, apply h2 at h6, rw [one_mul] at h6, apply abs_le_add_of_sub at h6, rw [abs_mul] at h6, have h8 := abs_add_one_pos m, have h9 := mul_lt_mul_left h8 h7, rw [mul_comm (abs m + 1) (e * (abs m + 1)⁻¹)] at h9, have h10 := inv_mul_cancel_right h8 e, rw [h10] at h9, rw [add_mul] at h9, rw [one_mul] at h9, rw [add_comm] at h9, have h11 := lt_of_le_of_lt h6 h9, exact h11"
+      ]
+    },
+    "der.14": {
+      "name": "Практика: собрать три",
+      "teaches": "Собери одну половину и две четверти: abs (a + b + c) ≤ e * t",
+      "hints": [
+        "Теперь цель — производная произведения. Ошибка делится на три куска, поэтому ты передаёшь одну половину e и две четверти e. Сначала собери два последних, а потом это с первым. Дважды используй карту половин.",
+        "Сгруппируй в a + (b + c) картой add_assoc. Дай h2 и h3 карте abs_add_le_halves, а затем дай h1 и этот результат снова карте abs_add_le_halves: это цель.",
+        "rw [add_assoc], have h4 := abs_add_le_halves h2 h3, have h5 := abs_add_le_halves h1 h4, exact h5"
+      ]
+    },
+    "der.15": {
+      "name": "Ошибка произведения в трёх кусках",
+      "teaches": "Раздели x * y - a * b - (m * b + a * n) * t на (x - a - m * t) * y + m * t * (y - b) + a * (y - b - n * t)",
+      "hints": [
+        "Ключ к производной произведения. Раздели ошибку f x * g x на три куска: ошибку f, умноженную на g x, m * t, умноженное на изменение g, и f a, умноженное на ошибку g. Раскрой правую часть и покажи, что она равна левой. m * t * y в середине исчезает.",
+        "Раскрой правую часть картами sub_mul и mul_sub и убери m * t * y картой sub_add_sub. Раскрой последний кусок картой mul_sub и примени add_sub_add_comm в обратную сторону, чтобы собрать вычитаемое. Раскрой левую часть картами mul_sub_mul и add_mul. Отличается только порядок множителей; согласуй его картами mul_assoc и mul_comm.",
+        "rw [sub_mul], rw [mul_sub], rw [sub_add_sub], rw [mul_sub], rw [← add_sub_add_comm], rw [mul_sub_mul], rw [add_mul], rw [← mul_assoc], rw [mul_assoc m t b], rw [mul_comm t b], rw [← mul_assoc], rfl"
+      ]
+    },
+    "der.16": {
+      "name": "Ошибка, умноженная на ограниченное число",
+      "teaches": "Если abs u ≤ e * b⁻¹ * t и abs y < b, то abs (u * y) ≤ e * t. Ограничивает первый кусок",
+      "hints": [
+        "Первый кусок — это ошибка f, умноженная на g x. Если величина g x меньше b, возьми ошибку как e, делённое на b. abs y равно 0 или больше, поэтому b положительно. Перемножь два неравенства и сведи b⁻¹ и b вместе.",
+        "Раздели картой abs_mul. Подставь y в abs_nonneg и соедини с hy картой lt_of_le_of_lt, чтобы получить 0 < b. Измени hy картой le_of_lt и дай его карте mul_le_mul вместе с abs_nonneg от u и с 0 < b, изменённым картой le_of_lt. Подведи b к обратному справа картами mul_assoc, mul_comm и mul_assoc в обратную сторону и сократи равенством из inv_mul_cancel_right.",
+        "rw [abs_mul], have h := abs_nonneg y, have h2 := lt_of_le_of_lt h hy, apply le_of_lt at hy, have h3 := abs_nonneg u, have h4 := le_of_lt h2, have h5 := mul_le_mul hu hy h3 h4, rw [mul_assoc (e * b⁻¹) t b] at h5, rw [mul_comm t b] at h5, rw [← mul_assoc] at h5, have h6 := inv_mul_cancel_right h2 e, rw [h6] at h5, exact h5"
+      ]
+    },
+    "der.17": {
+      "name": "Практика: умножить на малое изменение",
+      "teaches": "Если abs d < e * (abs m + 1)⁻¹, то abs (m * t * d) ≤ e * abs t. Ограничивает второй кусок",
+      "hints": [
+        "Второй кусок — это m * t, умноженное на изменение d функции g. Достаточно, чтобы d было меньше e, делённого на abs m + 1. Сначала ограничь величину t * d и дай её карте ошибки кратного.",
+        "Сгруппируй в m * (t * d) картой mul_assoc. Измени hd картой le_of_lt и дай его карте mul_le_mul_left вместе с abs_nonneg от t. Примени abs_mul в обратную сторону, чтобы собрать левую часть в abs (t * d), а правую переверни картой mul_comm. Дай h, h2, h3 карте abs_smul_le, и это цель.",
+        "rw [mul_assoc], apply le_of_lt at hd, have h2 := abs_nonneg t, have h3 := mul_le_mul_left h2 hd, rw [← abs_mul] at h3, rw [mul_comm (abs t) (e * (abs m + 1)⁻¹)] at h3, have h4 := abs_smul_le h h2 h3, exact h4"
+      ]
+    },
+    "der.18": {
+      "name": "Босс: производная произведения",
+      "teaches": "Если производная f равна m, а производная g равна n, то производная f * g равна m * g a + f a * n. Получи четыре d и согласуй их",
+      "hints": [
+        "Цель этого мира. Нужны четыре вещи: ошибка f (передай половину e, делённую на abs (g a) + 1; scale_pos говорит, что это число положительно), то, что величина g x меньше abs (g a) + 1, то, что изменение g мало, и ошибка g. Две средние следуют из непрерывности g (der_cont и cont_near). Согласуй четыре d картами exists_lt_three и exists_lt_both, ограничь три куска по одному картами с прошлых этапов и собери их. Это длинно, но каждый шаг ты уже делал.",
+        "Сначала дай hg карте der_cont и сохрани результат. Раскрой три определения и два intro. Дважды используй mul_half_pos, чтобы получить половину и четверть e. Дай h3 и число g a карте scale_pos и примени hf к этому положительному числу. Дай h и zero_lt_one карте cont_near. Дай h4 и число m карте scale_pos и дай это вместе с h карте cont_near. Дай h4 и число f a карте scale_pos и примени к нему hg. Четыре obtain, четыре cases, дай hc, hd, hp карте exists_lt_three, потом hr, hq карте exists_lt_both, потом use t, constructor, exact ht, два intro. Раздели h15, чтобы получить, что x внутри всех четырёх запасов, и примени h9, h10, h11, h12. Преврати h17 в abs (g x) < abs (g a) + 1 картой abs_lt_add_of_sub. Ограничь первый кусок, дав h15 и h17 карте abs_mul_le_of_bound, второй, дав h4, h18 и число x - a карте abs_mul_mul_le, и третий, дав h4, h21, h16 карте abs_smul_le вместе с abs_nonneg от x - a. Дай все три карте abs_add_le_three, преврати цель с помощью hs дважды и mul_der_split, и они совпадут.",
+        "have h := der_cont hg, rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, have h3 := mul_half_pos h2, have h4 := mul_half_pos h3, have h5 := scale_pos h3 (g a), apply hf at h5, have h6 := zero_lt_one, have h7 := cont_near h h6, have h8 := scale_pos h4 m, have h9 := cont_near h h8, have h10 := scale_pos h4 (f a), apply hg at h10, obtain h5, obtain h7, obtain h9, obtain h10, cases hc, cases hd, cases hp, cases hq, have h13 := exists_lt_three hc hd hp, obtain h13, cases hr, have h14 := exists_lt_both hr hq, obtain h14, cases ht, use t, constructor, exact ht, intro, intro, apply h14 at h15, cases h15, apply h13 at h15, cases h15, cases h17, apply h9 at h15, apply h10 at h17, apply h11 at h18, apply h12 at h16, apply abs_lt_add_of_sub at h17, have h19 := abs_mul_le_of_bound h15 h17, have h20 := abs_mul_mul_le h4 h18 (x - a), have h21 := abs_nonneg (x - a), have h22 := abs_smul_le h4 h21 h16, have h23 := abs_add_le_three h19 h20 h22, rw [hs], rw [hs], rw [mul_der_split], exact h23"
+      ]
+    },
+    "der.c1": {
+      "name": "Испытание: продифференцировать многочлен картами",
+      "teaches": "Соедини карты, чтобы получить производную x * x + c. Определение раскрывать не нужно",
+      "hints": [
+        "g — функция квадрата, u всегда возвращает c, а s — их сумма. Определение раскрывать не нужно. Соедини три карты производных.",
+        "Дай hg и a карте der_sq, hu и a карте der_const, а затем два результата и hs карте der_add: это цель.",
+        "have h := der_sq hg a, have h2 := der_const hu a, have h3 := der_add h h2 hs, exact h3"
+      ]
+    },
+    "der.c2": {
+      "name": "Испытание: квадрат через производную произведения",
+      "teaches": "Посмотри на x * x как на x, умноженное на x, и получи производную картой произведения",
+      "hints": [
+        "g возвращает число, которое берёт, а f умножает его на себя. Дай одну и ту же производную дважды карте произведения. Ответ выйдет в виде 1 * g a + g a * 1.",
+        "Дай hg и a карте der_id, затем дай эту гипотезу дважды и hf карте der_mul: это цель.",
+        "have h := der_id hg a, have h2 := der_mul h h hf, exact h2"
+      ]
+    },
+    "der.c3": {
+      "name": "Испытание: производная куба",
+      "teaches": "Посмотри на x * x * x как на квадрат, умноженный на x, и дважды используй карту произведения",
+      "hints": [
+        "g возвращает число, которое берёт, u умножает g на себя, а f умножает u на g. Используй карту произведения дважды: сначала для u, потом для f.",
+        "Дай hg и a карте der_id. Дай эту гипотезу дважды и hu карте der_mul, чтобы получить производную u, затем дай её, производную g и hf снова карте der_mul: это цель.",
+        "have h := der_id hg a, have h2 := der_mul h h hu, have h3 := der_mul h2 h hf, exact h3"
+      ]
     }
   },
   "cards": {
@@ -9492,6 +9684,63 @@
     },
     "Rng.lim_comp": {
       "about": "Если предел f равен b, а g непрерывна в b, предел g (f x) равен g b. Предел входит внутрь непрерывной функции. Дай have предел, непрерывность и s x = g (f x)."
+    },
+    "Rng.der_def": {
+      "about": "Определение: Der f a m говорит, что производная f в точке a равна m. Для каждого x рядом с a разность между f x - f a и m * (x - a) не больше e * abs (x - a). Раскрывай через rw."
+    },
+    "Rng.der_const": {
+      "about": "У функции, которая всегда возвращает c, производная везде равна 0. Дай have f x = c и точку a."
+    },
+    "Rng.der_id": {
+      "about": "У функции, возвращающей свой вход, производная везде равна 1. Дай have f x = x и точку a."
+    },
+    "Rng.der_linear": {
+      "about": "У линейной функции k * x + c производная везде равна k. Дай have f x = k * x + c и точку a."
+    },
+    "Rng.abs_add_le_halves": {
+      "about": "Если abs a и abs b оба не больше e * half * t, то abs (a + b) ≤ e * t. Собирает две ошибки, получившие по половине."
+    },
+    "Rng.der_add": {
+      "about": "Производная суммы: если производная f равна m, а производная g равна n, то производная f + g равна m + n. Дай have две производные и s x = f x + g x."
+    },
+    "Rng.sq_sub_sq_sub": {
+      "about": "Вычти касательную из разности квадратов, и останется квадрат расстояния. Меняет x * x - a * a - (a + a) * (x - a) на (x - a) * (x - a)."
+    },
+    "Rng.der_sq": {
+      "about": "Производная функции квадрата x * x в точке a равна a + a. Дай have f x = x * x и точку a."
+    },
+    "Rng.scale_pos": {
+      "about": "Положительное число, делённое на abs k + 1, остаётся положительным. Дай have 0 < e и число k, чтобы получить 0 < e * (abs k + 1)⁻¹."
+    },
+    "Rng.scale_le": {
+      "about": "Раздели на abs k + 1, умножь на abs k, и выйдет не больше исходного. Дай have 0 < e, 0 ≤ t и число k, чтобы получить abs k * (e * (abs k + 1)⁻¹ * t) ≤ e * t."
+    },
+    "Rng.abs_smul_le": {
+      "about": "Если abs u ≤ e * (abs k + 1)⁻¹ * t, то abs (k * u) ≤ e * t. Дай have 0 < e, 0 ≤ t и это неравенство."
+    },
+    "Rng.der_smul": {
+      "about": "Производная кратного: если производная f равна m, производная k * f равна k * m. Дай have производную и g x = k * f x."
+    },
+    "Rng.abs_le_add_of_sub": {
+      "about": "Если abs (a - b) ≤ c, то abs a ≤ c + abs b. Примени её к гипотезе, чтобы так её изменить."
+    },
+    "Rng.der_cont": {
+      "about": "Функция с производной в точке a непрерывна в a. Дай have производную, чтобы получить Cont f a."
+    },
+    "Rng.abs_add_le_three": {
+      "about": "Если abs a ≤ e * half * t, а abs b и abs c не больше e * half * half * t, то abs (a + b + c) ≤ e * t. Собирает одну половину и две четверти."
+    },
+    "Rng.mul_der_split": {
+      "about": "Делит ошибку произведения на три куска. Меняет x * y - a * b - (m * b + a * n) * t на (x - a - m * t) * y + m * t * (y - b) + a * (y - b - n * t)."
+    },
+    "Rng.abs_mul_le_of_bound": {
+      "about": "Если abs u ≤ e * b⁻¹ * t и abs y < b, то abs (u * y) ≤ e * t. Умножает ошибку на ограниченное число."
+    },
+    "Rng.abs_mul_mul_le": {
+      "about": "Если abs d < e * (abs m + 1)⁻¹, то abs (m * t * d) ≤ e * abs t. Дай have 0 < e, это неравенство и число t."
+    },
+    "Rng.der_mul": {
+      "about": "Производная произведения: если производная f равна m, а производная g равна n, то производная f * g равна m * g a + f a * n. Дай have две производные и s x = f x * g x."
     }
   }
 }

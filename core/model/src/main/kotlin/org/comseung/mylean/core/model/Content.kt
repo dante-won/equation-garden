@@ -392,7 +392,7 @@ enum class CardOp(val id: String, val label: String) {
          * `worlds.json` 을 거치지 않는 카드(가짜 인벤토리)에 쓴다.
          */
         fun ofStatement(statement: String): CardOp = when {
-            "Lim " in statement || "Cont " in statement -> LIM
+            "Lim " in statement || "Cont " in statement || "Der " in statement -> LIM
             '∣' in statement -> DVD
             '≤' in statement -> LE
             '^' in statement -> POW

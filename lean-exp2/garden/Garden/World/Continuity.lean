@@ -513,6 +513,7 @@ Stage "cont.14" "보스: 연속인 함수의 합성" boss par: 23
   hints: "g (f x)는 x를 f에 넣고 나온 수를 다시 g에 넣은 것입니다. 거꾸로 따라가세요. 받은 e를 g에 건네면 범위 c가 나옵니다. 그 c를 f에 e 대신 건네면 범위 d가 나옵니다. x가 a에서 d 안쪽이면 f x는 f a에서 c 안쪽이고, 그러면 g (f x)는 g (f a)에서 e 안쪽입니다. f x가 f a와 같을 수도 있으니 g 쪽에는 cont_near를 씁니다."
          "목표와 hf를 cont_def와 lim_def로 풀고 intro 둘. cont_near에 hg와 h를 넣고 obtain, cases. hf를 hc에 대고 obtain, cases, use d, constructor, exact hd, intro 셋. h3에 가정 둘을 넣으면 abs (f x - f a) < c이고, h2를 대면 abs (g (f x) - g (f a)) < e입니다. 목표를 hs로 두 번 바꾸면 같습니다."
          "rw [cont_def], rw [lim_def], rw [cont_def] at hf, rw [lim_def] at hf, intro, intro, have h2 := cont_near hg h, obtain h2, cases hc, apply hf at hc, obtain hc, cases hd, use d, constructor, exact hd, intro, intro, intro, have h6 := h3 h4 h5, apply h2 at h6, rw [hs], rw [hs], exact h6"
+  unlocks: ["der"]
   theorem cont_comp (f g s : R → R) (a : R) (hf : Cont f a) (hg : Cont g (f a)) (hs : ∀ x, s x = g (f x)) : Cont s a := by
     rw [cont_def]
     rw [lim_def]

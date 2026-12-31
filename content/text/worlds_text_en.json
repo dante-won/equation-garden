@@ -160,6 +160,9 @@
     },
     "cont": {
       "name": "Continuity"
+    },
+    "der": {
+      "name": "The Derivative"
     }
   },
   "stages": {
@@ -8055,6 +8058,195 @@
         "Open the goal and hf with lim_def and use intro twice. Give hg and h to cont_near, then obtain and cases. Apply hf to hc, then obtain, cases, use d, constructor, exact hd, three intro. Give the two hypotheses to h3 and apply h2: abs (g (f x) - g b) < e. Rewrite the goal with hs and they match.",
         "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := cont_near hg h, obtain h2, cases hc, apply hf at hc, obtain hc, cases hd, use d, constructor, exact hd, intro, intro, intro, have h6 := h3 h4 h5, apply h2 at h6, rw [hs], exact h6"
       ]
+    },
+    "der.1": {
+      "name": "The derivative at a point",
+      "teaches": "The new word Der f a m and the definition card der_def: the derivative of f at a is m. A constant function has derivative 0",
+      "hints": [
+        "A new world. Der f a m says that the derivative of f at a is m. Its meaning is on the definition card der_def: near a, the difference between f x - f a and m * (x - a) is at most e * abs (x - a). Divide both sides by abs (x - a) and it says the slope (f x - f a) / (x - a) is within e of m. Show that a function that always returns c has derivative 0. Any positive number works as d.",
+        "Open with der_def, intro twice, use 1, constructor, exact zero_lt_one, intro twice. Turn f x and f a into c with hf, then make the left side 0 with sub_self, zero_mul, sub_zero_right, abs_zero. For the remaining 0 ≤ e * abs (x - a), change h with le_of_lt and give it to mul_nonneg together with abs_nonneg of x - a.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [sub_self], rw [zero_mul], rw [sub_zero_right], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.2": {
+      "name": "Practice: the function that returns its input",
+      "teaches": "A function with f x = x has derivative 1 everywhere",
+      "hints": [
+        "The function that returns the number it takes has slope 1. Subtract 1 * (x - a) from x - a and you get 0. Same path as the last stage.",
+        "Open with der_def, intro twice, use 1, constructor, exact zero_lt_one, intro twice. Rewrite with hf twice, then make the left side 0 with one_mul, sub_self, abs_zero. Close the rest with le_of_lt, abs_nonneg, mul_nonneg as in the last stage.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [one_mul], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.3": {
+      "name": "Practice: a linear function",
+      "teaches": "A function with f x = k * x + c has derivative k everywhere",
+      "hints": [
+        "The slope of a linear function is the number k multiplied onto x. Subtract k * a + c from k * x + c: c disappears and k * (x - a) is left.",
+        "Open with der_def, intro twice, use 1, constructor, exact zero_lt_one, intro twice. Rewrite with hf twice, remove c with add_sub_add_right, then use mul_sub backwards to group it as k * (x - a). Make 0 with sub_self and abs_zero and close as in the last stage.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [add_sub_add_right], rw [← mul_sub], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.4": {
+      "name": "Collecting two halves",
+      "teaches": "If abs a and abs b are both at most e * half * t, then abs (a + b) ≤ e * t. The inequality for the derivative of a sum",
+      "hints": [
+        "The definition of the derivative says the error is at most e * abs (x - a). To add two errors, pass half of e to each and collect them. Split with the triangle inequality, add the two inequalities, and join the two halves.",
+        "Put a, b into abs_add, and give h1 and h2 to add_le_add. Group its right side with add_mul backwards and shorten it to e * t with half_add_half. Chain the two with le_trans and that is the goal.",
+        "have h3 := abs_add a b, have h4 := add_le_add h1 h2, rw [← add_mul] at h4, rw [half_add_half] at h4, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "der.5": {
+      "name": "The derivative of a sum",
+      "teaches": "If the derivative of f is m and the derivative of g is n, the derivative of f + g is m + n",
+      "hints": [
+        "Same path as the limit of a sum. Pass half of e to f and to g, get two d's and match them with exists_lt_both. Collect the two errors with the card from the last stage. Use add_sub_add_comm twice to turn the goal into the error of f plus the error of g.",
+        "Open the three definitions and intro twice. Apply mul_half_pos to h, then give hf and h, and hg and h, to have. Two obtains, two cases, exists_lt_both, obtain, cases, use p, constructor, exact hp, intro twice. Apply h4 to h5, split with cases, then apply h2 and h3 to get the two error inequalities. Give both to abs_add_le_halves. The goal takes the same shape with hs twice, add_mul, and add_sub_add_comm twice.",
+        "rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, apply mul_half_pos at h, have h2 := hf h, have h3 := hg h, obtain h2, obtain h3, cases hc, cases hd, have h4 := exists_lt_both hc hd, obtain h4, cases hp, use p, constructor, exact hp, intro, intro, apply h4 at h5, cases h5, apply h2 at h5, apply h3 at h6, have h7 := abs_add_le_halves h5 h6, rw [hs], rw [hs], rw [add_mul], rw [add_sub_add_comm], rw [add_sub_add_comm], exact h7"
+      ]
+    },
+    "der.6": {
+      "name": "Practice: a square minus its tangent",
+      "teaches": "x * x - a * a - (a + a) * (x - a) = (x - a) * (x - a). Take the tangent line away from the square and the squared distance is left",
+      "hints": [
+        "An identity for the next stage. Take (a + a) * (x - a) away from the difference of x * x and a * a and only (x - a) * (x - a) is left. Start with the card mul_sub_mul from Limit of a Product.",
+        "Split into (x - a) * x + a * (x - a) with mul_sub_mul and expand the back with add_mul. Turn (x - a) * x into x * (x - a) with mul_comm and remove a * (x - a) with add_sub_add_right. Use sub_mul backwards and both sides are the same.",
+        "rw [mul_sub_mul], rw [add_mul], rw [mul_comm (x - a) x], rw [add_sub_add_right], rw [← sub_mul], rfl"
+      ]
+    },
+    "der.7": {
+      "name": "The derivative of the square",
+      "teaches": "If f x = x * x, the derivative at a is a + a. Give back the e you received as d",
+      "hints": [
+        "The slope of the square function at a is a + a, that is 2a. By the identity from the last stage the error becomes (x - a) * (x - a). For that to be at most e * abs (x - a), it is enough that abs (x - a) is at most e. So answer d with e.",
+        "Open with der_def, intro twice, use e, constructor, exact h, intro twice. Turn the left side of the goal into abs (x - a) * abs (x - a) with hf twice, sq_sub_sq_sub and abs_mul. Change h2 with le_of_lt and give it to mul_le_mul_left with abs_nonneg of x - a. Flip e * abs (x - a) in the goal with mul_comm and they match.",
+        "rw [der_def], intro, intro, use e, constructor, exact h, intro, intro, rw [hf], rw [hf], rw [sq_sub_sq_sub], rw [abs_mul], apply le_of_lt at h2, have h3 := abs_nonneg (x - a), have h4 := mul_le_mul_left h3 h2, rw [mul_comm e (abs (x - a))], exact h4"
+      ]
+    },
+    "der.8": {
+      "name": "Practice: still positive after dividing",
+      "teaches": "If 0 < e then 0 < e * (abs k + 1)⁻¹. A positive number divided by abs k + 1 is still positive",
+      "hints": [
+        "As in Limit of a Product, you will often pass on e divided by abs k + 1. Make one card that says this number is positive. abs k + 1 is positive, so its inverse is positive, and a product of positives is positive.",
+        "Put k into abs_add_one_pos and apply inv_pos. Give h and that to mul_pos and that is the goal.",
+        "have h2 := abs_add_one_pos k, apply inv_pos at h2, have h3 := mul_pos h h2, exact h3"
+      ]
+    },
+    "der.9": {
+      "name": "Multiplying back does not overshoot",
+      "teaches": "abs k * (e * (abs k + 1)⁻¹ * t) ≤ e * t. Divide by abs k + 1, multiply by abs k, and you are not above where you started",
+      "hints": [
+        "You will pass on e divided by abs k + 1. When abs k is multiplied in later, the result must not exceed e * t. Multiply the fact that abs k is at most abs k + 1 by the number e * (abs k + 1)⁻¹ * t, which is 0 or more, and shorten the right side to e * t.",
+        "Give h and the number k to scale_pos to get 0 < e * (abs k + 1)⁻¹, change it with le_of_lt and give it with ht to mul_nonneg. Put abs k into lt_add_one and change it with le_of_lt. Give both to mul_le_mul_left. Flip the left side with mul_comm, and on the right bring abs k + 1 next to the inverse with mul_assoc, mul_comm and mul_assoc backwards. Shorten it with the equation from inv_mul_cancel_right given abs_add_one_pos of k and e.",
+        "have h2 := scale_pos h k, apply le_of_lt at h2, have h3 := mul_nonneg h2 ht, have h4 := lt_add_one (abs k), apply le_of_lt at h4, have h5 := mul_le_mul_left h3 h4, rw [mul_comm (e * (abs k + 1)⁻¹ * t) (abs k)] at h5, rw [mul_assoc (e * (abs k + 1)⁻¹) t (abs k + 1)] at h5, rw [mul_comm t (abs k + 1)] at h5, rw [← mul_assoc (e * (abs k + 1)⁻¹) (abs k + 1) t] at h5, have h6 := abs_add_one_pos k, have h7 := inv_mul_cancel_right h6 e, rw [h7] at h5, exact h5"
+      ]
+    },
+    "der.10": {
+      "name": "Practice: the error of a multiple",
+      "teaches": "If abs u ≤ e * (abs k + 1)⁻¹ * t then abs (k * u) ≤ e * t",
+      "hints": [
+        "Use the card from the last stage right away. abs (k * u) is abs k * abs u; multiply the inequality for abs u by abs k and chain it with the last card.",
+        "Split the goal with abs_mul. Give abs_nonneg of k and hu to mul_le_mul_left, and give h, ht and the number k to scale_le. Chain the two with le_trans and that is the goal.",
+        "rw [abs_mul], have h2 := abs_nonneg k, have h3 := mul_le_mul_left h2 hu, have h4 := scale_le h ht k, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "der.11": {
+      "name": "The derivative of a constant multiple",
+      "teaches": "If the derivative of f is m, the derivative of k * f is k * m. Pass on e divided by abs k + 1",
+      "hints": [
+        "The slope of k times a function is k times the slope. Pass e divided by abs k + 1 to f. Give the error inequality you get to the card from the last stage and it becomes the inequality for the error times k. At the end move k inside and use hg backwards to write it in terms of g.",
+        "Open the definitions and intro twice. Give h and the number k to scale_pos and apply hf to that positive number. obtain, cases, use c, constructor, exact hc, intro twice. Apply h2 to h3 to get the error inequality. Put x - a into abs_nonneg and give h, h4, h3 to abs_smul_le. mul_sub twice, mul_assoc backwards, hg backwards twice, and it matches the goal.",
+        "rw [der_def], rw [der_def] at hf, intro, intro, have h2 := scale_pos h k, apply hf at h2, obtain h2, cases hc, use c, constructor, exact hc, intro, intro, apply h2 at h3, have h4 := abs_nonneg (x - a), have h5 := abs_smul_le h h4 h3, rw [mul_sub] at h5, rw [mul_sub] at h5, rw [← mul_assoc] at h5, rw [← hg] at h5, rw [← hg] at h5, exact h5"
+      ]
+    },
+    "der.12": {
+      "name": "Practice: moving what was subtracted",
+      "teaches": "If abs (a - b) ≤ c then abs a ≤ c + abs b",
+      "hints": [
+        "Look at a as (a - b) + b and put it into the triangle inequality. It resembles abs_lt_add_of_sub from Limits, but this time with less than or equal.",
+        "Put a - b and b into abs_add and shorten the left side to abs a with sub_add_cancel. Give h and abs b to add_le_add_right and chain the two with le_trans: that is the goal.",
+        "have h2 := abs_add (a - b) b, rw [sub_add_cancel] at h2, have h3 := add_le_add_right h (abs b), have h4 := le_trans h2 h3, exact h4"
+      ]
+    },
+    "der.13": {
+      "name": "A derivative means continuous",
+      "teaches": "If f has a derivative at a, it is continuous at a. Pass 1 as e",
+      "hints": [
+        "A function with a derivative at a point is continuous there. Pass 1 as e into the definition and the size of f x - f a is at most abs (x - a) + abs m * abs (x - a). So it is enough that abs (x - a) is less than e divided by abs m + 1. Match the two d's with exists_lt_both.",
+        "Open the goal with cont_def and lim_def and open hf with der_def. intro twice. Apply hf to zero_lt_one, then obtain, cases. Give h and the number m to scale_pos to get 0 < e * (abs m + 1)⁻¹, then exists_lt_both, obtain, cases, use d, constructor, exact hd, three intros. Apply h4 to h6, cases, apply h2, then tidy with one_mul, abs_le_add_of_sub, abs_mul. Give abs_add_one_pos of m and h7 to mul_lt_mul_left, shorten the right side to e with mul_comm and the equation from inv_mul_cancel_right, then match the left side with add_mul, one_mul, add_comm. Chain with lt_of_le_of_lt and that is the goal.",
+        "rw [cont_def], rw [lim_def], rw [der_def] at hf, intro, intro, have h2 := zero_lt_one, apply hf at h2, obtain h2, cases hc, have h3 := scale_pos h m, have h4 := exists_lt_both hc h3, obtain h4, cases hd, use d, constructor, exact hd, intro, intro, intro, apply h4 at h6, cases h6, apply h2 at h6, rw [one_mul] at h6, apply abs_le_add_of_sub at h6, rw [abs_mul] at h6, have h8 := abs_add_one_pos m, have h9 := mul_lt_mul_left h8 h7, rw [mul_comm (abs m + 1) (e * (abs m + 1)⁻¹)] at h9, have h10 := inv_mul_cancel_right h8 e, rw [h10] at h9, rw [add_mul] at h9, rw [one_mul] at h9, rw [add_comm] at h9, have h11 := lt_of_le_of_lt h6 h9, exact h11"
+      ]
+    },
+    "der.14": {
+      "name": "Practice: collecting three",
+      "teaches": "Collect one half and two quarters: abs (a + b + c) ≤ e * t",
+      "hints": [
+        "The goal is now the product rule. The error splits into three pieces, so pass on one half of e and two quarters of e. Collect the last two first, then collect that with the first. Use the halves card twice.",
+        "Group as a + (b + c) with add_assoc. Give h2 and h3 to abs_add_le_halves, then give h1 and that result to abs_add_le_halves again: that is the goal.",
+        "rw [add_assoc], have h4 := abs_add_le_halves h2 h3, have h5 := abs_add_le_halves h1 h4, exact h5"
+      ]
+    },
+    "der.15": {
+      "name": "The error of a product in three pieces",
+      "teaches": "Split x * y - a * b - (m * b + a * n) * t into (x - a - m * t) * y + m * t * (y - b) + a * (y - b - n * t)",
+      "hints": [
+        "The key to the product rule. Split the error of f x * g x into three pieces: the error of f times g x, m * t times the change in g, and f a times the error of g. Expand the right side and show it equals the left. The m * t * y in the middle disappears.",
+        "Expand the right side with sub_mul and mul_sub, and remove m * t * y with sub_add_sub. Expand the last piece with mul_sub and use add_sub_add_comm backwards to gather what is subtracted. Expand the left side with mul_sub_mul and add_mul. Only the order of the factors still differs, so match it with mul_assoc and mul_comm.",
+        "rw [sub_mul], rw [mul_sub], rw [sub_add_sub], rw [mul_sub], rw [← add_sub_add_comm], rw [mul_sub_mul], rw [add_mul], rw [← mul_assoc], rw [mul_assoc m t b], rw [mul_comm t b], rw [← mul_assoc], rfl"
+      ]
+    },
+    "der.16": {
+      "name": "An error times a bounded number",
+      "teaches": "If abs u ≤ e * b⁻¹ * t and abs y < b then abs (u * y) ≤ e * t. Bounds the first piece",
+      "hints": [
+        "The first piece is the error of f times g x. If the size of g x is below b, take the error as e divided by b. abs y is 0 or more, so b is positive. Multiply the two inequalities and bring b⁻¹ and b together.",
+        "Split with abs_mul. Put y into abs_nonneg and chain it with hy by lt_of_le_of_lt to get 0 < b. Change hy with le_of_lt, and give it to mul_le_mul with abs_nonneg of u and with 0 < b changed by le_of_lt. Bring b next to the inverse on the right with mul_assoc, mul_comm and mul_assoc backwards, and shorten with the equation from inv_mul_cancel_right.",
+        "rw [abs_mul], have h := abs_nonneg y, have h2 := lt_of_le_of_lt h hy, apply le_of_lt at hy, have h3 := abs_nonneg u, have h4 := le_of_lt h2, have h5 := mul_le_mul hu hy h3 h4, rw [mul_assoc (e * b⁻¹) t b] at h5, rw [mul_comm t b] at h5, rw [← mul_assoc] at h5, have h6 := inv_mul_cancel_right h2 e, rw [h6] at h5, exact h5"
+      ]
+    },
+    "der.17": {
+      "name": "Practice: times a small change",
+      "teaches": "If abs d < e * (abs m + 1)⁻¹ then abs (m * t * d) ≤ e * abs t. Bounds the second piece",
+      "hints": [
+        "The second piece is m * t times the change d in g. It is enough that d is smaller than e divided by abs m + 1. Bound the size of t * d first and give it to the card for the error of a multiple.",
+        "Group as m * (t * d) with mul_assoc. Change hd with le_of_lt and give it to mul_le_mul_left with abs_nonneg of t. Use abs_mul backwards to group the left side as abs (t * d), and flip the right side with mul_comm. Give h, h2, h3 to abs_smul_le and that is the goal.",
+        "rw [mul_assoc], apply le_of_lt at hd, have h2 := abs_nonneg t, have h3 := mul_le_mul_left h2 hd, rw [← abs_mul] at h3, rw [mul_comm (abs t) (e * (abs m + 1)⁻¹)] at h3, have h4 := abs_smul_le h h2 h3, exact h4"
+      ]
+    },
+    "der.18": {
+      "name": "Boss: the product rule",
+      "teaches": "If the derivative of f is m and the derivative of g is n, the derivative of f * g is m * g a + f a * n. Get four d's and match them",
+      "hints": [
+        "The goal of this world. You need four things: the error of f (pass on half of e divided by abs (g a) + 1; scale_pos says that number is positive), that the size of g x is below abs (g a) + 1, that the change in g is small, and the error of g. The middle two come from g being continuous (der_cont and cont_near). Match the four d's with exists_lt_three and exists_lt_both, bound the three pieces one by one with the cards from the earlier stages, and collect them. It is long, but you have done every step before.",
+        "First give hg to der_cont and keep the result. Open the three definitions and intro twice. Use mul_half_pos twice to make half of e and a quarter of e. Give h3 and the number g a to scale_pos and apply hf to that positive number. Give h and zero_lt_one to cont_near. Give h4 and the number m to scale_pos and give that with h to cont_near. Give h4 and the number f a to scale_pos and apply hg to it. Four obtains, four cases, give hc, hd, hp to exists_lt_three, then hr, hq to exists_lt_both, then use t, constructor, exact ht, intro twice. Split h15 to get that x is inside all four ranges and apply h9, h10, h11, h12. Turn h17 into abs (g x) < abs (g a) + 1 with abs_lt_add_of_sub. Bound the first piece by giving h15 and h17 to abs_mul_le_of_bound, the second by giving h4, h18 and the number x - a to abs_mul_mul_le, and the third by giving h4, h21, h16 to abs_smul_le together with abs_nonneg of x - a. Give the three to abs_add_le_three, turn the goal with hs twice and mul_der_split, and they match.",
+        "have h := der_cont hg, rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, have h3 := mul_half_pos h2, have h4 := mul_half_pos h3, have h5 := scale_pos h3 (g a), apply hf at h5, have h6 := zero_lt_one, have h7 := cont_near h h6, have h8 := scale_pos h4 m, have h9 := cont_near h h8, have h10 := scale_pos h4 (f a), apply hg at h10, obtain h5, obtain h7, obtain h9, obtain h10, cases hc, cases hd, cases hp, cases hq, have h13 := exists_lt_three hc hd hp, obtain h13, cases hr, have h14 := exists_lt_both hr hq, obtain h14, cases ht, use t, constructor, exact ht, intro, intro, apply h14 at h15, cases h15, apply h13 at h15, cases h15, cases h17, apply h9 at h15, apply h10 at h17, apply h11 at h18, apply h12 at h16, apply abs_lt_add_of_sub at h17, have h19 := abs_mul_le_of_bound h15 h17, have h20 := abs_mul_mul_le h4 h18 (x - a), have h21 := abs_nonneg (x - a), have h22 := abs_smul_le h4 h21 h16, have h23 := abs_add_le_three h19 h20 h22, rw [hs], rw [hs], rw [mul_der_split], exact h23"
+      ]
+    },
+    "der.c1": {
+      "name": "Challenge: differentiate a polynomial with cards",
+      "teaches": "Chain cards to get the derivative of x * x + c. No need to open the definition",
+      "hints": [
+        "g is the square function, u always returns c, and s is their sum. You do not need to open the definition. Chain three derivative cards.",
+        "Give hg and a to der_sq, hu and a to der_const, then the two results and hs to der_add: that is the goal.",
+        "have h := der_sq hg a, have h2 := der_const hu a, have h3 := der_add h h2 hs, exact h3"
+      ]
+    },
+    "der.c2": {
+      "name": "Challenge: the square by the product rule",
+      "teaches": "See x * x as x times x and get its derivative with the product rule card",
+      "hints": [
+        "g returns the number it takes and f multiplies it by itself. Give the same derivative twice to the product rule card. The answer comes out in the shape 1 * g a + g a * 1.",
+        "Give hg and a to der_id, then give that hypothesis twice and hf to der_mul: that is the goal.",
+        "have h := der_id hg a, have h2 := der_mul h h hf, exact h2"
+      ]
+    },
+    "der.c3": {
+      "name": "Challenge: the derivative of the cube",
+      "teaches": "See x * x * x as the square times x and use the product rule card twice",
+      "hints": [
+        "g returns the number it takes, u multiplies g by itself, and f multiplies u by g. Use the product rule card twice: first for u, then for f.",
+        "Give hg and a to der_id. Give that hypothesis twice and hu to der_mul to get the derivative of u, then give it, the derivative of g, and hf to der_mul again: that is the goal.",
+        "have h := der_id hg a, have h2 := der_mul h h hu, have h3 := der_mul h2 h hf, exact h3"
+      ]
     }
   },
   "cards": {
@@ -9492,6 +9684,63 @@
     },
     "Rng.lim_comp": {
       "about": "If the limit of f is b and g is continuous at b, the limit of g (f x) is g b. A limit goes inside a continuous function. Give have the limit, the continuity and s x = g (f x)."
+    },
+    "Rng.der_def": {
+      "about": "Definition: Der f a m says that the derivative of f at a is m. For every x near a, the difference between f x - f a and m * (x - a) is at most e * abs (x - a). Open it with rw."
+    },
+    "Rng.der_const": {
+      "about": "A function that always returns c has derivative 0 everywhere. Give f x = c and the point a to have."
+    },
+    "Rng.der_id": {
+      "about": "The function that returns its input has derivative 1 everywhere. Give f x = x and the point a to have."
+    },
+    "Rng.der_linear": {
+      "about": "The linear function k * x + c has derivative k everywhere. Give f x = k * x + c and the point a to have."
+    },
+    "Rng.abs_add_le_halves": {
+      "about": "If abs a and abs b are both at most e * half * t, then abs (a + b) ≤ e * t. Collects two errors that each took a half."
+    },
+    "Rng.der_add": {
+      "about": "Derivative of a sum: if the derivative of f is m and the derivative of g is n, the derivative of f + g is m + n. Give the two derivatives and s x = f x + g x to have."
+    },
+    "Rng.sq_sub_sq_sub": {
+      "about": "Take the tangent line away from a difference of squares and the squared distance is left. Turns x * x - a * a - (a + a) * (x - a) into (x - a) * (x - a)."
+    },
+    "Rng.der_sq": {
+      "about": "The derivative of the square function x * x at a is a + a. Give f x = x * x and the point a to have."
+    },
+    "Rng.scale_pos": {
+      "about": "A positive number divided by abs k + 1 is still positive. Give 0 < e and the number k to have to get 0 < e * (abs k + 1)⁻¹."
+    },
+    "Rng.scale_le": {
+      "about": "Divide by abs k + 1, multiply by abs k, and you are not above where you started. Give 0 < e, 0 ≤ t and the number k to have to get abs k * (e * (abs k + 1)⁻¹ * t) ≤ e * t."
+    },
+    "Rng.abs_smul_le": {
+      "about": "If abs u ≤ e * (abs k + 1)⁻¹ * t then abs (k * u) ≤ e * t. Give 0 < e, 0 ≤ t and that inequality to have."
+    },
+    "Rng.der_smul": {
+      "about": "Derivative of a constant multiple: if the derivative of f is m, the derivative of k * f is k * m. Give the derivative and g x = k * f x to have."
+    },
+    "Rng.abs_le_add_of_sub": {
+      "about": "If abs (a - b) ≤ c then abs a ≤ c + abs b. Apply it to a hypothesis to change it that way."
+    },
+    "Rng.der_cont": {
+      "about": "A function with a derivative at a is continuous at a. Give the derivative to have to get Cont f a."
+    },
+    "Rng.abs_add_le_three": {
+      "about": "If abs a ≤ e * half * t, and abs b and abs c are at most e * half * half * t, then abs (a + b + c) ≤ e * t. Collects one half and two quarters."
+    },
+    "Rng.mul_der_split": {
+      "about": "Splits the error of a product into three pieces. Turns x * y - a * b - (m * b + a * n) * t into (x - a - m * t) * y + m * t * (y - b) + a * (y - b - n * t)."
+    },
+    "Rng.abs_mul_le_of_bound": {
+      "about": "If abs u ≤ e * b⁻¹ * t and abs y < b then abs (u * y) ≤ e * t. Multiplies an error by a bounded number."
+    },
+    "Rng.abs_mul_mul_le": {
+      "about": "If abs d < e * (abs m + 1)⁻¹ then abs (m * t * d) ≤ e * abs t. Give 0 < e, that inequality and the number t to have."
+    },
+    "Rng.der_mul": {
+      "about": "The product rule: if the derivative of f is m and the derivative of g is n, the derivative of f * g is m * g a + f a * n. Give the two derivatives and s x = f x * g x to have."
     }
   }
 }

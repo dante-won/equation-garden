@@ -160,6 +160,9 @@
     },
     "cont": {
       "name": "连续"
+    },
+    "der": {
+      "name": "导数的定义"
     }
   },
   "stages": {
@@ -8055,6 +8058,195 @@
         "用 lim_def 展开目标和 hf，用两次 intro。把 hg 和 h 交给 cont_near，然后 obtain 和 cases。把 hf 用在 hc 上，然后 obtain，cases，use d，constructor，exact hd，三次 intro。把两个假设交给 h3 并用上 h2：abs (g (f x) - g b) < e。用 hs 改写目标，两者就一样了。",
         "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := cont_near hg h, obtain h2, cases hc, apply hf at hc, obtain hc, cases hd, use d, constructor, exact hd, intro, intro, intro, have h6 := h3 h4 h5, apply h2 at h6, rw [hs], exact h6"
       ]
+    },
+    "der.1": {
+      "name": "导数",
+      "teaches": "新词 Der f a m 和定义卡 der_def：f 在 a 处的导数是 m。常数函数的导数是 0",
+      "hints": [
+        "新的世界。Der f a m 表示 f 在 a 处的导数是 m。它的意思写在定义卡 der_def 上：在 a 附近，f x - f a 与 m * (x - a) 的差不超过 e * abs (x - a)。两边除以 abs (x - a)，就是说斜率 (f x - f a) / (x - a) 离 m 不到 e。证明总是给出 c 的函数导数是 0。d 取任何正数都可以。",
+        "用 der_def 展开，intro 两次，use 1，constructor，exact zero_lt_one，intro 两次。用 hf 把 f x 和 f a 改成 c，再用 sub_self、zero_mul、sub_zero_right、abs_zero 把左边变成 0。剩下的 0 ≤ e * abs (x - a)：用 le_of_lt 改写 h，和把 x - a 放进 abs_nonneg 得到的一起交给 mul_nonneg。",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [sub_self], rw [zero_mul], rw [sub_zero_right], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.2": {
+      "name": "练习：原样给出输入的函数",
+      "teaches": "f x = x 的函数处处导数是 1",
+      "hints": [
+        "原样给出输入的函数斜率是 1。从 x - a 里减去 1 * (x - a) 就是 0。和上一关是同一条路。",
+        "用 der_def 展开，intro 两次，use 1，constructor，exact zero_lt_one，intro 两次。用 hf 改写两次，再用 one_mul、sub_self、abs_zero 把左边变成 0。剩下的像上一关那样用 le_of_lt、abs_nonneg、mul_nonneg 关闭。",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [one_mul], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.3": {
+      "name": "练习：一次函数",
+      "teaches": "f x = k * x + c 的函数处处导数是 k",
+      "hints": [
+        "一次函数的斜率就是乘在 x 上的数 k。从 k * x + c 里减去 k * a + c，c 消失，剩下 k * (x - a)。",
+        "用 der_def 展开，intro 两次，use 1，constructor，exact zero_lt_one，intro 两次。用 hf 改写两次，用 add_sub_add_right 消去 c，再反着用 mul_sub 合成 k * (x - a)。用 sub_self 和 abs_zero 得到 0，然后像上一关那样关闭。",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [add_sub_add_right], rw [← mul_sub], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.4": {
+      "name": "把两半合起来",
+      "teaches": "如果 abs a 和 abs b 都不超过 e * half * t，那么 abs (a + b) ≤ e * t。和的导数要用的不等式",
+      "hints": [
+        "导数的定义说误差不超过 e * abs (x - a)。要把两个误差相加，就各交给 e 的一半，再合起来。用三角不等式分开，把两个不等式相加，再把两半合并。",
+        "把 a、b 放进 abs_add，把 h1 和 h2 交给 add_le_add。反着用 add_mul 把它的右边合起来，再用 half_add_half 缩成 e * t。用 le_trans 把两者接起来，就是目标。",
+        "have h3 := abs_add a b, have h4 := add_le_add h1 h2, rw [← add_mul] at h4, rw [half_add_half] at h4, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "der.5": {
+      "name": "和的导数",
+      "teaches": "如果 f 的导数是 m，g 的导数是 n，那么 f + g 的导数是 m + n",
+      "hints": [
+        "和和的极限是同一条路。把 e 的一半交给 f 和 g，得到两个 d，用 exists_lt_both 对齐。两个误差用上一关的卡合起来。目标里的式子用两次 add_sub_add_comm 改成 f 的误差加 g 的误差。",
+        "展开三个定义，intro 两次。对 h 用 mul_half_pos，然后把 hf 和 h、hg 和 h 交给 have。两次 obtain，两次 cases，exists_lt_both，obtain，cases，use p，constructor，exact hp，intro 两次。把 h4 用到 h5 上，用 cases 分开，再用上 h2 和 h3，就得到两个误差的不等式。把两者交给 abs_add_le_halves。目标用两次 hs、add_mul、两次 add_sub_add_comm 变成同样的形状。",
+        "rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, apply mul_half_pos at h, have h2 := hf h, have h3 := hg h, obtain h2, obtain h3, cases hc, cases hd, have h4 := exists_lt_both hc hd, obtain h4, cases hp, use p, constructor, exact hp, intro, intro, apply h4 at h5, cases h5, apply h2 at h5, apply h3 at h6, have h7 := abs_add_le_halves h5 h6, rw [hs], rw [hs], rw [add_mul], rw [add_sub_add_comm], rw [add_sub_add_comm], exact h7"
+      ]
+    },
+    "der.6": {
+      "name": "练习：平方差减去切线",
+      "teaches": "x * x - a * a - (a + a) * (x - a) = (x - a) * (x - a)。平方函数减去切线，剩下距离的平方",
+      "hints": [
+        "下一关要用的等式。从 x * x 与 a * a 的差里减去 (a + a) * (x - a)，只剩 (x - a) * (x - a)。从“乘积的极限”世界的卡 mul_sub_mul 开始。",
+        "用 mul_sub_mul 分成 (x - a) * x + a * (x - a)，用 add_mul 展开后面。用 mul_comm 把 (x - a) * x 改成 x * (x - a)，用 add_sub_add_right 消去 a * (x - a)。反着用 sub_mul，两边就一样了。",
+        "rw [mul_sub_mul], rw [add_mul], rw [mul_comm (x - a) x], rw [add_sub_add_right], rw [← sub_mul], rfl"
+      ]
+    },
+    "der.7": {
+      "name": "平方函数的导数",
+      "teaches": "如果 f x = x * x，在 a 处的导数是 a + a。把拿到的 e 原样作为 d 给出",
+      "hints": [
+        "平方函数在 a 处的斜率是 a + a，也就是 2a。由上一关的等式，误差变成 (x - a) * (x - a)。要让它不超过 e * abs (x - a)，只要 abs (x - a) 不超过 e。所以 d 就给 e。",
+        "用 der_def 展开，intro 两次，use e，constructor，exact h，intro 两次。用两次 hf、sq_sub_sq_sub 和 abs_mul 把目标左边变成 abs (x - a) * abs (x - a)。用 le_of_lt 改写 h2，和把 x - a 放进 abs_nonneg 得到的一起交给 mul_le_mul_left。用 mul_comm 把目标里的 e * abs (x - a) 翻过来，两者就一样了。",
+        "rw [der_def], intro, intro, use e, constructor, exact h, intro, intro, rw [hf], rw [hf], rw [sq_sub_sq_sub], rw [abs_mul], apply le_of_lt at h2, have h3 := abs_nonneg (x - a), have h4 := mul_le_mul_left h3 h2, rw [mul_comm e (abs (x - a))], exact h4"
+      ]
+    },
+    "der.8": {
+      "name": "练习：除了以后还是正的",
+      "teaches": "如果 0 < e，那么 0 < e * (abs k + 1)⁻¹。正数除以 abs k + 1 还是正数",
+      "hints": [
+        "和“乘积的极限”里一样，经常要把 e 除以 abs k + 1 再交出去。把“这个数是正的”做成一张卡。abs k + 1 是正的，所以它的倒数也是正的，正数乘正数是正数。",
+        "把 k 放进 abs_add_one_pos，再用上 inv_pos。把 h 和它交给 mul_pos，就是目标。",
+        "have h2 := abs_add_one_pos k, apply inv_pos at h2, have h3 := mul_pos h h2, exact h3"
+      ]
+    },
+    "der.9": {
+      "name": "除掉多少再乘回来也不会超过",
+      "teaches": "abs k * (e * (abs k + 1)⁻¹ * t) ≤ e * t。除以 abs k + 1 之后再乘 abs k，不会比原来大",
+      "hints": [
+        "你会把 e 除以 abs k + 1 再交出去。之后乘上 abs k 时不能超过 e * t。把“abs k 不超过 abs k + 1”乘上不小于 0 的数 e * (abs k + 1)⁻¹ * t，再把右边缩成 e * t。",
+        "把 h 和数 k 交给 scale_pos 得到 0 < e * (abs k + 1)⁻¹，用 le_of_lt 改写，再和 ht 一起交给 mul_nonneg。把 abs k 放进 lt_add_one，用 le_of_lt 改写。把两者交给 mul_le_mul_left。左边用 mul_comm 翻过来，右边用 mul_assoc、mul_comm、反着的 mul_assoc 把 abs k + 1 挪到倒数旁边。把 k 放进 abs_add_one_pos 得到的和 e 交给 inv_mul_cancel_right，用得到的等式缩短。",
+        "have h2 := scale_pos h k, apply le_of_lt at h2, have h3 := mul_nonneg h2 ht, have h4 := lt_add_one (abs k), apply le_of_lt at h4, have h5 := mul_le_mul_left h3 h4, rw [mul_comm (e * (abs k + 1)⁻¹ * t) (abs k)] at h5, rw [mul_assoc (e * (abs k + 1)⁻¹) t (abs k + 1)] at h5, rw [mul_comm t (abs k + 1)] at h5, rw [← mul_assoc (e * (abs k + 1)⁻¹) (abs k + 1) t] at h5, have h6 := abs_add_one_pos k, have h7 := inv_mul_cancel_right h6 e, rw [h7] at h5, exact h5"
+      ]
+    },
+    "der.10": {
+      "name": "练习：常数倍的误差",
+      "teaches": "如果 abs u ≤ e * (abs k + 1)⁻¹ * t，那么 abs (k * u) ≤ e * t",
+      "hints": [
+        "马上用上一关的卡。abs (k * u) 是 abs k * abs u；把 abs u 的不等式乘上 abs k，再和上一张卡接起来。",
+        "用 abs_mul 拆开目标。把 k 放进 abs_nonneg 得到的和 hu 交给 mul_le_mul_left，再把 h、ht 和数 k 交给 scale_le。用 le_trans 把两者接起来，就是目标。",
+        "rw [abs_mul], have h2 := abs_nonneg k, have h3 := mul_le_mul_left h2 hu, have h4 := scale_le h ht k, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "der.11": {
+      "name": "常数倍的导数",
+      "teaches": "如果 f 的导数是 m，k * f 的导数是 k * m。把 e 除以 abs k + 1 交出去",
+      "hints": [
+        "k 倍的函数斜率也是 k 倍。把 e 除以 abs k + 1 交给 f。把得到的误差不等式交给上一关的卡，就变成乘了 k 的误差的不等式。最后把 k 乘进去，反着用 hg 改成 g 的式子。",
+        "展开定义，intro 两次。把 h 和数 k 交给 scale_pos，对得到的正数用 hf。obtain，cases，use c，constructor，exact hc，intro 两次。把 h2 用到 h3 上就是误差的不等式。把 x - a 放进 abs_nonneg，把 h、h4、h3 交给 abs_smul_le。两次 mul_sub、反着的 mul_assoc、两次反着的 hg，就和目标一样了。",
+        "rw [der_def], rw [der_def] at hf, intro, intro, have h2 := scale_pos h k, apply hf at h2, obtain h2, cases hc, use c, constructor, exact hc, intro, intro, apply h2 at h3, have h4 := abs_nonneg (x - a), have h5 := abs_smul_le h h4 h3, rw [mul_sub] at h5, rw [mul_sub] at h5, rw [← mul_assoc] at h5, rw [← hg] at h5, rw [← hg] at h5, exact h5"
+      ]
+    },
+    "der.12": {
+      "name": "练习：把减掉的挪过去",
+      "teaches": "如果 abs (a - b) ≤ c，那么 abs a ≤ c + abs b",
+      "hints": [
+        "把 a 看成 (a - b) + b，放进三角不等式。它和“极限”世界的 abs_lt_add_of_sub 很像，不过这次是小于等于。",
+        "把 a - b 和 b 放进 abs_add，用 sub_add_cancel 把左边缩成 abs a。把 h 和 abs b 交给 add_le_add_right，再用 le_trans 把两者接起来，就是目标。",
+        "have h2 := abs_add (a - b) b, rw [sub_add_cancel] at h2, have h3 := add_le_add_right h (abs b), have h4 := le_trans h2 h3, exact h4"
+      ]
+    },
+    "der.13": {
+      "name": "可导就连续",
+      "teaches": "如果 f 在 a 处有导数，它就在 a 处连续。把 1 当作 e 交出去",
+      "hints": [
+        "有导数的点一定连续。把 1 当作 e 交给定义，f x - f a 的大小就不超过 abs (x - a) + abs m * abs (x - a)。所以只要 abs (x - a) 小于 e 除以 abs m + 1 就够了。两个 d 用 exists_lt_both 对齐。",
+        "用 cont_def、lim_def 展开目标，用 der_def 展开 hf。intro 两次。把 hf 用到 zero_lt_one 上，obtain，cases。把 h 和数 m 交给 scale_pos 得到 0 < e * (abs m + 1)⁻¹，然后 exists_lt_both，obtain，cases，use d，constructor，exact hd，intro 三次。把 h4 用到 h6 上，cases，用上 h2，再用 one_mul、abs_le_add_of_sub、abs_mul 整理。把 m 放进 abs_add_one_pos 得到的和 h7 交给 mul_lt_mul_left，右边用 mul_comm 和 inv_mul_cancel_right 的等式缩成 e，左边用 add_mul、one_mul、add_comm 对齐。用 lt_of_le_of_lt 接起来，就是目标。",
+        "rw [cont_def], rw [lim_def], rw [der_def] at hf, intro, intro, have h2 := zero_lt_one, apply hf at h2, obtain h2, cases hc, have h3 := scale_pos h m, have h4 := exists_lt_both hc h3, obtain h4, cases hd, use d, constructor, exact hd, intro, intro, intro, apply h4 at h6, cases h6, apply h2 at h6, rw [one_mul] at h6, apply abs_le_add_of_sub at h6, rw [abs_mul] at h6, have h8 := abs_add_one_pos m, have h9 := mul_lt_mul_left h8 h7, rw [mul_comm (abs m + 1) (e * (abs m + 1)⁻¹)] at h9, have h10 := inv_mul_cancel_right h8 e, rw [h10] at h9, rw [add_mul] at h9, rw [one_mul] at h9, rw [add_comm] at h9, have h11 := lt_of_le_of_lt h6 h9, exact h11"
+      ]
+    },
+    "der.14": {
+      "name": "练习：把三个合起来",
+      "teaches": "一个一半和两个四分之一合起来：abs (a + b + c) ≤ e * t",
+      "hints": [
+        "现在的目标是乘积的导数。误差分成三块，所以交出去的是 e 的一个一半和两个四分之一。先把后两个合起来，再和前一个合起来。把合两半的卡用两次。",
+        "用 add_assoc 合成 a + (b + c)。把 h2 和 h3 交给 abs_add_le_halves，再把 h1 和那个结果交给 abs_add_le_halves，就是目标。",
+        "rw [add_assoc], have h4 := abs_add_le_halves h2 h3, have h5 := abs_add_le_halves h1 h4, exact h5"
+      ]
+    },
+    "der.15": {
+      "name": "把乘积的误差分成三块",
+      "teaches": "把 x * y - a * b - (m * b + a * n) * t 分成 (x - a - m * t) * y + m * t * (y - b) + a * (y - b - n * t)",
+      "hints": [
+        "乘积的导数的关键。把 f x * g x 的误差分成三块：f 的误差乘 g x，m * t 乘 g 的变化，f a 乘 g 的误差。把右边展开，证明它和左边相等。中间的 m * t * y 会消失。",
+        "用 sub_mul、mul_sub 展开右边，用 sub_add_sub 消去 m * t * y。用 mul_sub 展开最后一块，反着用 add_sub_add_comm 把要减的合在一起。左边用 mul_sub_mul 和 add_mul 展开。剩下的差别只是相乘的顺序，用 mul_assoc 和 mul_comm 对齐。",
+        "rw [sub_mul], rw [mul_sub], rw [sub_add_sub], rw [mul_sub], rw [← add_sub_add_comm], rw [mul_sub_mul], rw [add_mul], rw [← mul_assoc], rw [mul_assoc m t b], rw [mul_comm t b], rw [← mul_assoc], rfl"
+      ]
+    },
+    "der.16": {
+      "name": "误差乘上被关住的数",
+      "teaches": "如果 abs u ≤ e * b⁻¹ * t 且 abs y < b，那么 abs (u * y) ≤ e * t。关住第一块",
+      "hints": [
+        "第一块是 f 的误差乘 g x。如果 g x 的大小小于 b，那么把误差取成 e 除以 b 就行。abs y 不小于 0，所以 b 是正的。把两个不等式相乘，让 b⁻¹ 和 b 碰到一起。",
+        "用 abs_mul 拆开。把 y 放进 abs_nonneg，和 hy 用 lt_of_le_of_lt 接起来得到 0 < b。用 le_of_lt 改写 hy，和把 u 放进 abs_nonneg 得到的、以及用 le_of_lt 改写过的 0 < b 一起交给 mul_le_mul。右边用 mul_assoc、mul_comm、反着的 mul_assoc 把 b 挪到倒数旁边，再用 inv_mul_cancel_right 的等式缩短。",
+        "rw [abs_mul], have h := abs_nonneg y, have h2 := lt_of_le_of_lt h hy, apply le_of_lt at hy, have h3 := abs_nonneg u, have h4 := le_of_lt h2, have h5 := mul_le_mul hu hy h3 h4, rw [mul_assoc (e * b⁻¹) t b] at h5, rw [mul_comm t b] at h5, rw [← mul_assoc] at h5, have h6 := inv_mul_cancel_right h2 e, rw [h6] at h5, exact h5"
+      ]
+    },
+    "der.17": {
+      "name": "练习：乘上小的变化",
+      "teaches": "如果 abs d < e * (abs m + 1)⁻¹，那么 abs (m * t * d) ≤ e * abs t。关住第二块",
+      "hints": [
+        "第二块是 m * t 乘 g 的变化 d。只要 d 小于 e 除以 abs m + 1 就够了。先关住 t * d 的大小，再交给常数倍误差的卡。",
+        "用 mul_assoc 合成 m * (t * d)。用 le_of_lt 改写 hd，和把 t 放进 abs_nonneg 得到的一起交给 mul_le_mul_left。反着用 abs_mul 把左边合成 abs (t * d)，右边用 mul_comm 翻过来。把 h、h2、h3 交给 abs_smul_le，就是目标。",
+        "rw [mul_assoc], apply le_of_lt at hd, have h2 := abs_nonneg t, have h3 := mul_le_mul_left h2 hd, rw [← abs_mul] at h3, rw [mul_comm (abs t) (e * (abs m + 1)⁻¹)] at h3, have h4 := abs_smul_le h h2 h3, exact h4"
+      ]
+    },
+    "der.18": {
+      "name": "首领：乘积的导数",
+      "teaches": "如果 f 的导数是 m，g 的导数是 n，那么 f * g 的导数是 m * g a + f a * n。得到四个 d 并对齐",
+      "hints": [
+        "这个世界的目标。需要四样东西：f 的误差（把 e 的一半除以 abs (g a) + 1 交出去，scale_pos 说明这个数是正的）、g x 的大小小于 abs (g a) + 1、g 的变化很小、g 的误差。中间两样来自 g 的连续（der_cont 和 cont_near）。四个 d 用 exists_lt_three 和 exists_lt_both 对齐，三块用前面几关的卡一块一块关住，再合起来。很长，但每一步你都做过。",
+        "先把 hg 交给 der_cont 留着。展开三个定义，intro 两次。用两次 mul_half_pos 得到 e 的一半和四分之一。把 h3 和数 g a 交给 scale_pos，对得到的正数用 hf。把 h 和 zero_lt_one 交给 cont_near。把 h4 和数 m 交给 scale_pos，把得到的正数和 h 交给 cont_near。把 h4 和数 f a 交给 scale_pos，对得到的正数用 hg。四次 obtain，四次 cases，把 hc、hd、hp 交给 exists_lt_three，再把 hr、hq 交给 exists_lt_both，然后 use t，constructor，exact ht，intro 两次。拆开 h15，得到 x 在四个范围之内，再用上 h9、h10、h11、h12。用 abs_lt_add_of_sub 把 h17 改成 abs (g x) < abs (g a) + 1。第一块：把 h15 和 h17 交给 abs_mul_le_of_bound；第二块：把 h4、h18 和数 x - a 交给 abs_mul_mul_le；第三块：把 x - a 放进 abs_nonneg，再把 h4、h21、h16 交给 abs_smul_le。把三者交给 abs_add_le_three，用两次 hs 和 mul_der_split 改写目标，两者就一样了。",
+        "have h := der_cont hg, rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, have h3 := mul_half_pos h2, have h4 := mul_half_pos h3, have h5 := scale_pos h3 (g a), apply hf at h5, have h6 := zero_lt_one, have h7 := cont_near h h6, have h8 := scale_pos h4 m, have h9 := cont_near h h8, have h10 := scale_pos h4 (f a), apply hg at h10, obtain h5, obtain h7, obtain h9, obtain h10, cases hc, cases hd, cases hp, cases hq, have h13 := exists_lt_three hc hd hp, obtain h13, cases hr, have h14 := exists_lt_both hr hq, obtain h14, cases ht, use t, constructor, exact ht, intro, intro, apply h14 at h15, cases h15, apply h13 at h15, cases h15, cases h17, apply h9 at h15, apply h10 at h17, apply h11 at h18, apply h12 at h16, apply abs_lt_add_of_sub at h17, have h19 := abs_mul_le_of_bound h15 h17, have h20 := abs_mul_mul_le h4 h18 (x - a), have h21 := abs_nonneg (x - a), have h22 := abs_smul_le h4 h21 h16, have h23 := abs_add_le_three h19 h20 h22, rw [hs], rw [hs], rw [mul_der_split], exact h23"
+      ]
+    },
+    "der.c1": {
+      "name": "挑战：用卡给多项式求导",
+      "teaches": "把卡接起来，求 x * x + c 的导数。不必展开定义",
+      "hints": [
+        "g 是平方函数，u 总是给出 c，s 是两者的和。不需要展开定义。把三张导数卡接起来。",
+        "把 hg 和 a 交给 der_sq，把 hu 和 a 交给 der_const，再把两个结果和 hs 交给 der_add，就是目标。",
+        "have h := der_sq hg a, have h2 := der_const hu a, have h3 := der_add h h2 hs, exact h3"
+      ]
+    },
+    "der.c2": {
+      "name": "挑战：用乘积的导数求平方的导数",
+      "teaches": "把 x * x 看成 x 乘 x，用乘积的导数卡求导数",
+      "hints": [
+        "g 原样给出输入，f 把它自己乘自己。把同一个导数交给乘积的导数卡两次。答案的形状是 1 * g a + g a * 1。",
+        "把 hg 和 a 交给 der_id，再把那个假设两次和 hf 交给 der_mul，就是目标。",
+        "have h := der_id hg a, have h2 := der_mul h h hf, exact h2"
+      ]
+    },
+    "der.c3": {
+      "name": "挑战：立方的导数",
+      "teaches": "把 x * x * x 看成平方乘 x，把乘积的导数卡用两次",
+      "hints": [
+        "g 原样给出输入，u 是 g 乘 g，f 是 u 乘 g。把乘积的导数卡用两次：先 u，再 f。",
+        "把 hg 和 a 交给 der_id。把那个假设两次和 hu 交给 der_mul 得到 u 的导数，再把它、g 的导数和 hf 交给 der_mul，就是目标。",
+        "have h := der_id hg a, have h2 := der_mul h h hu, have h3 := der_mul h2 h hf, exact h3"
+      ]
     }
   },
   "cards": {
@@ -9492,6 +9684,63 @@
     },
     "Rng.lim_comp": {
       "about": "如果 f 的极限是 b 且 g 在 b 处连续，g (f x) 的极限是 g b。极限可以放进连续函数里面。把极限、连续和 s x = g (f x) 交给 have。"
+    },
+    "Rng.der_def": {
+      "about": "定义：Der f a m 表示 f 在 a 处的导数是 m。对 a 附近的每个 x，f x - f a 与 m * (x - a) 的差不超过 e * abs (x - a)。用 rw 展开。"
+    },
+    "Rng.der_const": {
+      "about": "总是给出 c 的函数处处导数是 0。把 f x = c 和点 a 交给 have。"
+    },
+    "Rng.der_id": {
+      "about": "原样给出输入的函数处处导数是 1。把 f x = x 和点 a 交给 have。"
+    },
+    "Rng.der_linear": {
+      "about": "一次函数 k * x + c 处处导数是 k。把 f x = k * x + c 和点 a 交给 have。"
+    },
+    "Rng.abs_add_le_halves": {
+      "about": "如果 abs a 和 abs b 都不超过 e * half * t，那么 abs (a + b) ≤ e * t。把各拿了一半的两个误差合起来。"
+    },
+    "Rng.der_add": {
+      "about": "和的导数：如果 f 的导数是 m，g 的导数是 n，那么 f + g 的导数是 m + n。把两个导数和 s x = f x + g x 交给 have。"
+    },
+    "Rng.sq_sub_sq_sub": {
+      "about": "平方差减去切线，剩下距离的平方。把 x * x - a * a - (a + a) * (x - a) 改成 (x - a) * (x - a)。"
+    },
+    "Rng.der_sq": {
+      "about": "平方函数 x * x 在 a 处的导数是 a + a。把 f x = x * x 和点 a 交给 have。"
+    },
+    "Rng.scale_pos": {
+      "about": "正数除以 abs k + 1 还是正数。把 0 < e 和数 k 交给 have，得到 0 < e * (abs k + 1)⁻¹。"
+    },
+    "Rng.scale_le": {
+      "about": "除以 abs k + 1 之后再乘 abs k，不会比原来大。把 0 < e、0 ≤ t 和数 k 交给 have，得到 abs k * (e * (abs k + 1)⁻¹ * t) ≤ e * t。"
+    },
+    "Rng.abs_smul_le": {
+      "about": "如果 abs u ≤ e * (abs k + 1)⁻¹ * t，那么 abs (k * u) ≤ e * t。把 0 < e、0 ≤ t 和那个不等式交给 have。"
+    },
+    "Rng.der_smul": {
+      "about": "常数倍的导数：如果 f 的导数是 m，k * f 的导数是 k * m。把导数和 g x = k * f x 交给 have。"
+    },
+    "Rng.abs_le_add_of_sub": {
+      "about": "如果 abs (a - b) ≤ c，那么 abs a ≤ c + abs b。用到假设上，它就变成这样。"
+    },
+    "Rng.der_cont": {
+      "about": "在 a 处有导数，就在 a 处连续。把导数交给 have，得到 Cont f a。"
+    },
+    "Rng.abs_add_le_three": {
+      "about": "如果 abs a ≤ e * half * t，且 abs b 和 abs c 都不超过 e * half * half * t，那么 abs (a + b + c) ≤ e * t。把一个一半和两个四分之一合起来。"
+    },
+    "Rng.mul_der_split": {
+      "about": "把乘积的误差分成三块。把 x * y - a * b - (m * b + a * n) * t 改成 (x - a - m * t) * y + m * t * (y - b) + a * (y - b - n * t)。"
+    },
+    "Rng.abs_mul_le_of_bound": {
+      "about": "如果 abs u ≤ e * b⁻¹ * t 且 abs y < b，那么 abs (u * y) ≤ e * t。把误差乘上被关住的数。"
+    },
+    "Rng.abs_mul_mul_le": {
+      "about": "如果 abs d < e * (abs m + 1)⁻¹，那么 abs (m * t * d) ≤ e * abs t。把 0 < e、那个不等式和数 t 交给 have。"
+    },
+    "Rng.der_mul": {
+      "about": "乘积的导数：如果 f 的导数是 m，g 的导数是 n，那么 f * g 的导数是 m * g a + f a * n。把两个导数和 s x = f x * g x 交给 have。"
     }
   }
 }

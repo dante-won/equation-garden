@@ -351,7 +351,7 @@ def cardOp (statement : String) : String :=
   let has (sign : String) : Bool := (statement.splitOn sign).length > 1
   let map : Bool := statement.startsWith "f " || has " f " || has "(f "
   -- A card about a limit is a limit card whatever else is in it.
-  if has "Lim " || has "Cont " then "lim"
+  if has "Lim " || has "Cont " || has "Der " then "lim"
   else if has "∣" then "dvd"
   else if has "≤" then "le"
   else if has "^" then "pow"

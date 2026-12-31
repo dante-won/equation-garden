@@ -150,7 +150,7 @@ Mathlib 는 쓰지 않는다. 같은 날 둘째 묶음으로 "극한"(`limit`, 1
 
 ## 7. 지도
 
-정원 지도의 여덟째 나무다. 등불은 일곱이다. 첫 묶음의 셋이 한 줄로 서고 그 위로 극한의 둘, 곱의 극한과 연속이 이어진다(`TreeLayout.REAL_PLANNED`). 잎은 청록(`REAL_FOLIAGE`)이다.
+정원 지도의 여덟째 나무다. 등불은 여덟이다. 첫 묶음의 셋이 한 줄로 서고 그 위로 극한의 둘, 곱의 극한과 연속, 미분의 정의가 이어진다(`TreeLayout.REAL_PLANNED`). 잎은 청록(`REAL_FOLIAGE`)이다.
 
 ## 8. 극한 묶음 (2026-12-30)
 
@@ -307,12 +307,75 @@ def Cont (f : R → R) (a : R) : Prop := Lim f a (f a)
 | 서버 | `Cont` 는 카드 없이도 판에 나올 수 있는 말이다 |
 | 테스트 | `have` 의 둘째 수 칸이 앞에 붙는 칩으로 시작하면(`abs_abs_sub_le (f x) (f a)`, cont.12) 그 칸을 먼저 누른다. 누르지 않으면 앞 칸의 값을 감싼다. 앱은 원래 칸을 눌러 고를 수 있고, 이렇게 눌러야 하는 판은 cont.12 하나다 |
 
-## 10. 다음에 이을 것
+## 10. 미분의 정의 묶음 (2026-12-31)
+
+넷째 묶음은 월드 하나다: "미분의 정의"(`der`, 본줄기 18판과 도전 3판). 연속의 보스(cont.14)를 깨면 열린다.
+새 규칙 카드는 없다. 받는 것은 정의 카드 `der_def` 하나이고 나머지 18장은 판에서 증명해 얻는다.
+
+### 미분계수의 정의
+
+```lean
+def Der (f : R → R) (a m : R) : Prop :=
+  ∀ e, 0 < e → ∃ d, 0 < d ∧ ∀ x, abs (x - a) < d → abs (f x - f a - m * (x - a)) ≤ e * abs (x - a)
+```
+
+`Der f a m` 은 `a` 에서 `f` 의 미분계수가 `m` 이라는 말이다. 나눗셈과 람다 없이 적었다.
+`x ≠ a` 인 곳에서 양변을 `abs (x - a)` 로 나누면 `abs ((f x - f a) / (x - a) - m) ≤ e` 이므로 "차의 몫의 극한이 `m`"이라는 교과서의 정의와 같은 말이다.
+`x = a` 에서는 양변이 0 이라 조건 `x ≠ a` 를 적지 않아도 된다. 처음 계획에는 `a + h` 로 적었으나, 극한과 같은 모양(`x` 가 `a` 근처)이 되도록 `x` 로 적었다.
+`Lim`, `Cont` 와 같이 정의 카드 `der_def` 를 `rw` 에 올려야 풀리고 `irreducible` 로 닫아 두었다.
+
+### 곱의 미분을 얻는 길
+
+곱의 오차를 세 조각으로 나눈다(`mul_der_split`, der.15): `f` 의 오차에 `g x` 를 곱한 것, `m * (x - a)` 에 `g` 의 변화를 곱한 것, `f a` 에 `g` 의 오차를 곱한 것.
+첫째 조각에는 `e` 의 반을, 둘째와 셋째에는 반의 반을 건넨다. 조각마다 가두는 카드(der.10, der.16, der.17)를 먼저 얻고 `abs_add_le_three`(der.14)로 모은다.
+가운데 둘에 필요한 "`g` 는 `a` 에서 연속"은 `der_cont`(der.13)가 준다. `g x` 의 크기와 `g` 의 변화는 연속 월드의 `cont_near` 로 얻는다.
+보스(der.18)는 `d` 를 넷 얻어 `exists_lt_three` 와 `exists_lt_both` 로 맞춘다. 60수로 이 나무에서 가장 길다. 걸음마다 앞 판에서 해 본 것이다.
+`e` 를 `abs k + 1` 로 나눈 수가 양수라는 것을 카드 하나(`scale_pos`, der.8)로 만들어, 긴 판에서 가정이 덜 쌓이게 했다.
+팁은 둘이다: 미분계수라는 말(der.1), 곱의 미분의 길(der.14).
+
+### 미분의 정의 (본줄기 18, 도전 3)
+
+| 판 | 이름 | 정리 | 문장 | 기준 |
+| --- | --- | --- | --- | --- |
+| 1 | 미분계수 | `der_const` | `∀ (f : R → R) (a c : R), (∀ (x : R), f x = c) → Der f a 0` | 18 |
+| 2 | 연습: 그대로 내놓는 함수 | `der_id` | `∀ (f : R → R) (a : R), (∀ (x : R), f x = x) → Der f a 1` | 17 |
+| 3 | 연습: 일차함수 | `der_linear` | `∀ (f : R → R) (a k c : R), (∀ (x : R), f x = k * x + c) → Der f a k` | 18 |
+| 4 | 반씩 모으기 | `abs_add_le_halves` | `∀ (a b e t : R), abs a ≤ e * half * t → abs b ≤ e * half * t → abs (a + b) ≤ e * t` | 6 |
+| 5 | 합의 미분 | `der_add` | `∀ (f g s : R → R) (a m n : R), Der f a m → Der g a n → (∀ (x : R), s x = f x + g x) → Der s a (m + n)` | 31 |
+| 6 | 연습: 제곱의 차에서 접선 빼기 | `sq_sub_sq_sub` | `∀ (x a : R), x * x - a * a - (a + a) * (x - a) = (x - a) * (x - a)` | 6 |
+| 7 | 제곱 함수의 미분 | `der_sq` | `∀ (f : R → R) (a : R), (∀ (x : R), f x = x * x) → Der f a (a + a)` | 17 |
+| 8 | 연습: 나눠도 양수 | `scale_pos` | `∀ (k e : R), 0 < e → 0 < e * (abs k + 1)⁻¹` | 4 |
+| 9 | 나눈 만큼 곱해도 넘지 않는다 | `scale_le` | `∀ (k e t : R), 0 < e → 0 ≤ t → abs k * (e * (abs k + 1)⁻¹ * t) ≤ e * t` | 14 |
+| 10 | 연습: 상수배의 오차 | `abs_smul_le` | `∀ (k u e t : R), 0 < e → 0 ≤ t → abs u ≤ e * (abs k + 1)⁻¹ * t → abs (k * u) ≤ e * t` | 6 |
+| 11 | 상수배의 미분 | `der_smul` | `∀ (f g : R → R) (a k m : R), Der f a m → (∀ (x : R), g x = k * f x) → Der g a (k * m)` | 22 |
+| 12 | 연습: 뺀 것을 옮기기 | `abs_le_add_of_sub` | `∀ (a b c : R), abs (a - b) ≤ c → abs a ≤ c + abs b` | 5 |
+| 13 | 미분할 수 있으면 연속이다 | `der_cont` | `∀ (f : R → R) (a m : R), Der f a m → Cont f a` | 35 |
+| 14 | 연습: 셋을 모으기 | `abs_add_le_three` | `∀ (a b c e t : R), abs a ≤ e * half * t → abs b ≤ e * half * half * t → abs c ≤ e * half * half * t → abs (a + b + c) ≤ e * t` | 4 |
+| 15 | 곱의 오차를 세 조각으로 | `mul_der_split` | `∀ (x y a b m n t : R), x * y - a * b - (m * b + a * n) * t = (x - a - m * t) * y + m * t * (y - b) + a * (y - b - n * t)` | 12 |
+| 16 | 갇힌 수를 곱한 오차 | `abs_mul_le_of_bound` | `∀ (u y e b t : R), abs u ≤ e * b⁻¹ * t → abs y < b → abs (u * y) ≤ e * t` | 13 |
+| 17 | 연습: 작은 변화를 곱한 것 | `abs_mul_mul_le` | `∀ (m t d e : R), 0 < e → abs d < e * (abs m + 1)⁻¹ → abs (m * t * d) ≤ e * abs t` | 8 |
+| 18 | 보스: 곱의 미분 | `der_mul` | `∀ (f g s : R → R) (a m n : R), Der f a m → Der g a n → (∀ (x : R), s x = f x * g x) → Der s a (m * g a + f a * n)` | 54 |
+| c1 | 도전: 카드로 다항식 미분하기 | `der_poly` | `∀ (g u s : R → R) (a c : R), (∀ (x : R), g x = x * x) → (∀ (x : R), u x = c) → (∀ (x : R), s x = g x + u x) → Der s a (a + a + 0)` | 4 |
+| c2 | 도전: 곱의 미분으로 제곱 미분하기 | `der_sq_cards` | `∀ (f g : R → R) (a : R), (∀ (x : R), g x = x) → (∀ (x : R), f x = g x * g x) → Der f a (1 * g a + g a * 1)` | 3 |
+| c3 | 도전: 세제곱의 미분 | `der_cube` | `∀ (f g u : R → R) (a : R), (∀ (x : R), g x = x) → (∀ (x : R), u x = g x * g x) → (∀ (x : R), f x = u x * g x) → Der f a ((1 * g a + g a * 1) * g a + u a * 1)` | 4 |
+
+발상이 필요한 판은 받은 `e` 를 그대로 `d` 로 내는 der.7, `e` 로 1 을 건네는 der.13, 오차를 세 조각으로 나누는 der.15 다.
+도전 판은 정의를 풀지 않고 카드만 이어 다항식의 미분계수를 구한다. 답은 `1 * g a + g a * 1` 처럼 카드가 내놓는 모양 그대로다.
+
+### 앱에 고친 것
+
+| 곳 | 내용 |
+| --- | --- |
+| 상태 크기 한도 | 식 글자 수 한도를 1200 에서 1800 으로 올렸다(`StateSize.MAX_TEXT`). 보스 der.18 은 가정이 마흔 남짓 쌓여 목표 하나가 1552 자다. `0` 을 두 배로 불리는 바꿔 쓰기는 9번째(2569자)에서 막힌다 |
+| 손패의 묶음 | 문장에 `Der` 가 있는 카드도 `lim` 묶음에 든다 |
+| 서버 | `Der` 는 카드 없이도 판에 나올 수 있는 말이다 |
+
+## 11. 다음에 이을 것
 
 | 묶음 | 내용 |
 | --- | --- |
-| 미분의 정의 | 미분을 극한으로 정의하고 합, 곱, `D X = 1` 을 보상 카드로 얻는다. 나눗셈과 람다 없이 `∀ e, 0 < e → ∃ d, 0 < d ∧ ∀ h, h ≠ 0 → abs h < d → abs (f (a + h) - f a - m * h) ≤ e * abs h` 로 적는다. 연쇄 법칙에는 `lim_comp` 와 `cont_near` 를 쓴다. 미적분 나무의 임시 규칙 카드 여섯을 정리로 바꾼다 |
+| 미적분 나무 다시 짜기 | 도함수를 이름과 가정으로 적는다: `g` 가 `f` 의 도함수라는 것은 `∀ x, Der f x (g x)` 가 말한다. 미적분 나무의 임시 규칙 카드 가운데 `D_add`, `D_mul`, `D_X` 는 이 묶음의 `der_add`, `der_mul`, `der_id` 로 바뀐다. 판을 이 말로 다시 적는다 |
+| 연쇄 법칙 | 합성한 함수의 미분. `lim_comp` 와 `cont_near` 를 쓴다 |
 | 삼각함수와 지수 | 덧셈정리에서 배각과 반각을 증명한다. `sin`, `cos`, `exp` 의 미분은 기본 극한 하나씩만 받아 증명한다 |
 
-판 밖의 Lean 으로 곱의 미분까지 같은 순서의 공리로 풀리는 것을 미리 확인했다.
 미적분 나무는 이 일이 끝날 때까지 지금 모습으로 스토어에 내지 않는다.

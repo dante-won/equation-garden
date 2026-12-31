@@ -160,6 +160,9 @@
     },
     "cont": {
       "name": "Continuidade"
+    },
+    "der": {
+      "name": "A derivada"
     }
   },
   "stages": {
@@ -8055,6 +8058,195 @@
         "Abra o objetivo e hf com lim_def e use intro duas vezes. Dê hg e h a cont_near, depois obtain e cases. Aplique hf a hc, depois obtain, cases, use d, constructor, exact hd, três intro. Dê as duas hipóteses a h3 e aplique h2: abs (g (f x) - g b) < e. Reescreva o objetivo com hs e eles coincidem.",
         "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := cont_near hg h, obtain h2, cases hc, apply hf at hc, obtain hc, cases hd, use d, constructor, exact hd, intro, intro, intro, have h6 := h3 h4 h5, apply h2 at h6, rw [hs], exact h6"
       ]
+    },
+    "der.1": {
+      "name": "A derivada em um ponto",
+      "teaches": "A nova palavra Der f a m e a carta de definição der_def: a derivada de f em a é m. Uma função constante tem derivada 0",
+      "hints": [
+        "Um mundo novo. Der f a m diz que a derivada de f em a é m. O significado está na carta de definição der_def: perto de a, a diferença entre f x - f a e m * (x - a) é no máximo e * abs (x - a). Divida os dois lados por abs (x - a) e isso diz que a inclinação (f x - f a) / (x - a) está a menos de e de m. Mostre que uma função que sempre devolve c tem derivada 0. Qualquer número positivo serve como d.",
+        "Abra com der_def, intro duas vezes, use 1, constructor, exact zero_lt_one, intro duas vezes. Troque f x e f a por c com hf e deixe o lado esquerdo igual a 0 com sub_self, zero_mul, sub_zero_right, abs_zero. Para o 0 ≤ e * abs (x - a) que sobra, mude h com le_of_lt e dê-o a mul_nonneg junto com abs_nonneg de x - a.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [sub_self], rw [zero_mul], rw [sub_zero_right], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.2": {
+      "name": "Prática: a função que devolve a entrada",
+      "teaches": "Uma função com f x = x tem derivada 1 em todo lugar",
+      "hints": [
+        "A função que devolve o número que recebe tem inclinação 1. Tire 1 * (x - a) de x - a e sobra 0. O mesmo caminho da fase anterior.",
+        "Abra com der_def, intro duas vezes, use 1, constructor, exact zero_lt_one, intro duas vezes. Reescreva com hf duas vezes e deixe o lado esquerdo igual a 0 com one_mul, sub_self, abs_zero. Feche o resto como na fase anterior com le_of_lt, abs_nonneg, mul_nonneg.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [one_mul], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.3": {
+      "name": "Prática: uma função linear",
+      "teaches": "Uma função com f x = k * x + c tem derivada k em todo lugar",
+      "hints": [
+        "A inclinação de uma função linear é o número k que multiplica x. Tire k * a + c de k * x + c: c some e sobra k * (x - a).",
+        "Abra com der_def, intro duas vezes, use 1, constructor, exact zero_lt_one, intro duas vezes. Reescreva com hf duas vezes, remova c com add_sub_add_right e use mul_sub ao contrário para agrupar como k * (x - a). Obtenha 0 com sub_self e abs_zero e feche como na fase anterior.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [add_sub_add_right], rw [← mul_sub], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.4": {
+      "name": "Juntar duas metades",
+      "teaches": "Se abs a e abs b são ambos no máximo e * half * t, então abs (a + b) ≤ e * t. A desigualdade para a derivada de uma soma",
+      "hints": [
+        "A definição da derivada diz que o erro é no máximo e * abs (x - a). Para somar dois erros, passe metade de e a cada um e junte-os. Separe com a desigualdade triangular, some as duas desigualdades e una as duas metades.",
+        "Coloque a, b em abs_add, e dê h1 e h2 a add_le_add. Agrupe o lado direito dele com add_mul ao contrário e reduza-o a e * t com half_add_half. Encadeie os dois com le_trans e esse é o objetivo.",
+        "have h3 := abs_add a b, have h4 := add_le_add h1 h2, rw [← add_mul] at h4, rw [half_add_half] at h4, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "der.5": {
+      "name": "A derivada de uma soma",
+      "teaches": "Se a derivada de f é m e a de g é n, a derivada de f + g é m + n",
+      "hints": [
+        "O mesmo caminho do limite de uma soma. Passe metade de e a f e a g, obtenha dois d e ajuste-os com exists_lt_both. Junte os dois erros com a carta da fase anterior. Use add_sub_add_comm duas vezes para transformar o objetivo no erro de f mais o erro de g.",
+        "Abra as três definições e intro duas vezes. Aplique mul_half_pos a h, e então dê hf e h, e hg e h, a have. Dois obtain, dois cases, exists_lt_both, obtain, cases, use p, constructor, exact hp, intro duas vezes. Aplique h4 a h5, separe com cases e aplique h2 e h3: são as duas desigualdades de erro. Dê as duas a abs_add_le_halves. O objetivo fica com a mesma forma com hs duas vezes, add_mul e add_sub_add_comm duas vezes.",
+        "rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, apply mul_half_pos at h, have h2 := hf h, have h3 := hg h, obtain h2, obtain h3, cases hc, cases hd, have h4 := exists_lt_both hc hd, obtain h4, cases hp, use p, constructor, exact hp, intro, intro, apply h4 at h5, cases h5, apply h2 at h5, apply h3 at h6, have h7 := abs_add_le_halves h5 h6, rw [hs], rw [hs], rw [add_mul], rw [add_sub_add_comm], rw [add_sub_add_comm], exact h7"
+      ]
+    },
+    "der.6": {
+      "name": "Prática: um quadrado menos a tangente",
+      "teaches": "x * x - a * a - (a + a) * (x - a) = (x - a) * (x - a). Tire a tangente do quadrado e sobra a distância ao quadrado",
+      "hints": [
+        "Uma identidade para a próxima fase. Tire (a + a) * (x - a) da diferença de x * x e a * a e sobra apenas (x - a) * (x - a). Comece com a carta mul_sub_mul de Limite de um produto.",
+        "Separe em (x - a) * x + a * (x - a) com mul_sub_mul e expanda a parte de trás com add_mul. Troque (x - a) * x por x * (x - a) com mul_comm e remova a * (x - a) com add_sub_add_right. Use sub_mul ao contrário e os dois lados ficam iguais.",
+        "rw [mul_sub_mul], rw [add_mul], rw [mul_comm (x - a) x], rw [add_sub_add_right], rw [← sub_mul], rfl"
+      ]
+    },
+    "der.7": {
+      "name": "A derivada do quadrado",
+      "teaches": "Se f x = x * x, a derivada em a é a + a. Devolva como d o e que você recebeu",
+      "hints": [
+        "A inclinação da função quadrado em a é a + a, isto é, 2a. Com a identidade da fase anterior o erro vira (x - a) * (x - a). Para que seja no máximo e * abs (x - a), basta que abs (x - a) seja no máximo e. Então responda e como d.",
+        "Abra com der_def, intro duas vezes, use e, constructor, exact h, intro duas vezes. Transforme o lado esquerdo do objetivo em abs (x - a) * abs (x - a) com hf duas vezes, sq_sub_sq_sub e abs_mul. Mude h2 com le_of_lt e dê-o a mul_le_mul_left com abs_nonneg de x - a. Vire e * abs (x - a) no objetivo com mul_comm e eles coincidem.",
+        "rw [der_def], intro, intro, use e, constructor, exact h, intro, intro, rw [hf], rw [hf], rw [sq_sub_sq_sub], rw [abs_mul], apply le_of_lt at h2, have h3 := abs_nonneg (x - a), have h4 := mul_le_mul_left h3 h2, rw [mul_comm e (abs (x - a))], exact h4"
+      ]
+    },
+    "der.8": {
+      "name": "Prática: ainda positivo depois de dividir",
+      "teaches": "Se 0 < e então 0 < e * (abs k + 1)⁻¹. Um número positivo dividido por abs k + 1 continua positivo",
+      "hints": [
+        "Como em Limite de um produto, muitas vezes você vai passar e dividido por abs k + 1. Faça uma carta que diz que esse número é positivo. abs k + 1 é positivo, então seu inverso também é, e um produto de positivos é positivo.",
+        "Coloque k em abs_add_one_pos e aplique inv_pos. Dê h e isso a mul_pos e esse é o objetivo.",
+        "have h2 := abs_add_one_pos k, apply inv_pos at h2, have h3 := mul_pos h h2, exact h3"
+      ]
+    },
+    "der.9": {
+      "name": "Multiplicar de volta não ultrapassa",
+      "teaches": "abs k * (e * (abs k + 1)⁻¹ * t) ≤ e * t. Divida por abs k + 1, multiplique por abs k, e você não fica acima do começo",
+      "hints": [
+        "Você vai passar e dividido por abs k + 1. Quando abs k for multiplicado depois, o resultado não pode passar de e * t. Multiplique o fato de que abs k é no máximo abs k + 1 pelo número e * (abs k + 1)⁻¹ * t, que é 0 ou mais, e reduza o lado direito a e * t.",
+        "Dê h e o número k a scale_pos para obter 0 < e * (abs k + 1)⁻¹, mude-o com le_of_lt e dê-o com ht a mul_nonneg. Coloque abs k em lt_add_one e mude-o com le_of_lt. Dê os dois a mul_le_mul_left. Vire o lado esquerdo com mul_comm, e no direito leve abs k + 1 para junto do inverso com mul_assoc, mul_comm e mul_assoc ao contrário. Reduza com a igualdade de inv_mul_cancel_right dando a ela abs_add_one_pos de k e e.",
+        "have h2 := scale_pos h k, apply le_of_lt at h2, have h3 := mul_nonneg h2 ht, have h4 := lt_add_one (abs k), apply le_of_lt at h4, have h5 := mul_le_mul_left h3 h4, rw [mul_comm (e * (abs k + 1)⁻¹ * t) (abs k)] at h5, rw [mul_assoc (e * (abs k + 1)⁻¹) t (abs k + 1)] at h5, rw [mul_comm t (abs k + 1)] at h5, rw [← mul_assoc (e * (abs k + 1)⁻¹) (abs k + 1) t] at h5, have h6 := abs_add_one_pos k, have h7 := inv_mul_cancel_right h6 e, rw [h7] at h5, exact h5"
+      ]
+    },
+    "der.10": {
+      "name": "Prática: o erro de um múltiplo",
+      "teaches": "Se abs u ≤ e * (abs k + 1)⁻¹ * t então abs (k * u) ≤ e * t",
+      "hints": [
+        "Use logo a carta da fase anterior. abs (k * u) é abs k * abs u; multiplique a desigualdade de abs u por abs k e encadeie com a carta anterior.",
+        "Separe o objetivo com abs_mul. Dê abs_nonneg de k e hu a mul_le_mul_left, e dê h, ht e o número k a scale_le. Encadeie os dois com le_trans e esse é o objetivo.",
+        "rw [abs_mul], have h2 := abs_nonneg k, have h3 := mul_le_mul_left h2 hu, have h4 := scale_le h ht k, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "der.11": {
+      "name": "A derivada de um múltiplo",
+      "teaches": "Se a derivada de f é m, a derivada de k * f é k * m. Passe e dividido por abs k + 1",
+      "hints": [
+        "A inclinação de k vezes uma função é k vezes a inclinação. Passe a f e dividido por abs k + 1. Dê a desigualdade de erro obtida à carta da fase anterior e ela vira a desigualdade do erro vezes k. No fim leve k para dentro e use hg ao contrário para escrever com g.",
+        "Abra as definições e intro duas vezes. Dê h e o número k a scale_pos e aplique hf a esse número positivo. obtain, cases, use c, constructor, exact hc, intro duas vezes. Aplique h2 a h3: é a desigualdade de erro. Coloque x - a em abs_nonneg e dê h, h4, h3 a abs_smul_le. mul_sub duas vezes, mul_assoc ao contrário, hg ao contrário duas vezes, e coincide com o objetivo.",
+        "rw [der_def], rw [der_def] at hf, intro, intro, have h2 := scale_pos h k, apply hf at h2, obtain h2, cases hc, use c, constructor, exact hc, intro, intro, apply h2 at h3, have h4 := abs_nonneg (x - a), have h5 := abs_smul_le h h4 h3, rw [mul_sub] at h5, rw [mul_sub] at h5, rw [← mul_assoc] at h5, rw [← hg] at h5, rw [← hg] at h5, exact h5"
+      ]
+    },
+    "der.12": {
+      "name": "Prática: mover o que foi subtraído",
+      "teaches": "Se abs (a - b) ≤ c então abs a ≤ c + abs b",
+      "hints": [
+        "Veja a como (a - b) + b e coloque na desigualdade triangular. Parece com abs_lt_add_of_sub de Limites, mas desta vez com menor ou igual.",
+        "Coloque a - b e b em abs_add e reduza o lado esquerdo a abs a com sub_add_cancel. Dê h e abs b a add_le_add_right e encadeie os dois com le_trans: esse é o objetivo.",
+        "have h2 := abs_add (a - b) b, rw [sub_add_cancel] at h2, have h3 := add_le_add_right h (abs b), have h4 := le_trans h2 h3, exact h4"
+      ]
+    },
+    "der.13": {
+      "name": "Derivável então contínua",
+      "teaches": "Se f tem derivada em a, ela é contínua em a. Passe 1 como e",
+      "hints": [
+        "Uma função com derivada em um ponto é contínua ali. Passe 1 como e para a definição e o tamanho de f x - f a é no máximo abs (x - a) + abs m * abs (x - a). Então basta que abs (x - a) seja menor que e dividido por abs m + 1. Ajuste os dois d com exists_lt_both.",
+        "Abra o objetivo com cont_def e lim_def e abra hf com der_def. intro duas vezes. Aplique hf a zero_lt_one, depois obtain, cases. Dê h e o número m a scale_pos para obter 0 < e * (abs m + 1)⁻¹, depois exists_lt_both, obtain, cases, use d, constructor, exact hd, três intro. Aplique h4 a h6, cases, aplique h2 e arrume com one_mul, abs_le_add_of_sub, abs_mul. Dê abs_add_one_pos de m e h7 a mul_lt_mul_left, reduza o lado direito a e com mul_comm e a igualdade de inv_mul_cancel_right, e ajuste o lado esquerdo com add_mul, one_mul, add_comm. Encadeie com lt_of_le_of_lt e esse é o objetivo.",
+        "rw [cont_def], rw [lim_def], rw [der_def] at hf, intro, intro, have h2 := zero_lt_one, apply hf at h2, obtain h2, cases hc, have h3 := scale_pos h m, have h4 := exists_lt_both hc h3, obtain h4, cases hd, use d, constructor, exact hd, intro, intro, intro, apply h4 at h6, cases h6, apply h2 at h6, rw [one_mul] at h6, apply abs_le_add_of_sub at h6, rw [abs_mul] at h6, have h8 := abs_add_one_pos m, have h9 := mul_lt_mul_left h8 h7, rw [mul_comm (abs m + 1) (e * (abs m + 1)⁻¹)] at h9, have h10 := inv_mul_cancel_right h8 e, rw [h10] at h9, rw [add_mul] at h9, rw [one_mul] at h9, rw [add_comm] at h9, have h11 := lt_of_le_of_lt h6 h9, exact h11"
+      ]
+    },
+    "der.14": {
+      "name": "Prática: juntar três",
+      "teaches": "Junte uma metade e dois quartos: abs (a + b + c) ≤ e * t",
+      "hints": [
+        "O objetivo agora é a derivada de um produto. O erro se divide em três pedaços, então você passa uma metade de e e dois quartos de e. Junte primeiro os dois últimos e depois isso com o primeiro. Use duas vezes a carta das metades.",
+        "Agrupe como a + (b + c) com add_assoc. Dê h2 e h3 a abs_add_le_halves, e depois dê h1 e esse resultado de novo a abs_add_le_halves: esse é o objetivo.",
+        "rw [add_assoc], have h4 := abs_add_le_halves h2 h3, have h5 := abs_add_le_halves h1 h4, exact h5"
+      ]
+    },
+    "der.15": {
+      "name": "O erro de um produto em três pedaços",
+      "teaches": "Divida x * y - a * b - (m * b + a * n) * t em (x - a - m * t) * y + m * t * (y - b) + a * (y - b - n * t)",
+      "hints": [
+        "A chave da derivada de um produto. Divida o erro de f x * g x em três pedaços: o erro de f vezes g x, m * t vezes a variação de g, e f a vezes o erro de g. Expanda o lado direito e mostre que é igual ao esquerdo. O m * t * y do meio some.",
+        "Expanda o lado direito com sub_mul e mul_sub, e remova m * t * y com sub_add_sub. Expanda o último pedaço com mul_sub e use add_sub_add_comm ao contrário para reunir o que é subtraído. Expanda o lado esquerdo com mul_sub_mul e add_mul. Só a ordem dos fatores ainda difere; ajuste com mul_assoc e mul_comm.",
+        "rw [sub_mul], rw [mul_sub], rw [sub_add_sub], rw [mul_sub], rw [← add_sub_add_comm], rw [mul_sub_mul], rw [add_mul], rw [← mul_assoc], rw [mul_assoc m t b], rw [mul_comm t b], rw [← mul_assoc], rfl"
+      ]
+    },
+    "der.16": {
+      "name": "Um erro vezes um número limitado",
+      "teaches": "Se abs u ≤ e * b⁻¹ * t e abs y < b então abs (u * y) ≤ e * t. Limita o primeiro pedaço",
+      "hints": [
+        "O primeiro pedaço é o erro de f vezes g x. Se o tamanho de g x fica abaixo de b, tome o erro como e dividido por b. abs y é 0 ou mais, então b é positivo. Multiplique as duas desigualdades e faça b⁻¹ e b se encontrarem.",
+        "Separe com abs_mul. Coloque y em abs_nonneg e encadeie com hy por lt_of_le_of_lt para obter 0 < b. Mude hy com le_of_lt, e dê-o a mul_le_mul com abs_nonneg de u e com 0 < b mudado por le_of_lt. Leve b para junto do inverso à direita com mul_assoc, mul_comm e mul_assoc ao contrário, e reduza com a igualdade de inv_mul_cancel_right.",
+        "rw [abs_mul], have h := abs_nonneg y, have h2 := lt_of_le_of_lt h hy, apply le_of_lt at hy, have h3 := abs_nonneg u, have h4 := le_of_lt h2, have h5 := mul_le_mul hu hy h3 h4, rw [mul_assoc (e * b⁻¹) t b] at h5, rw [mul_comm t b] at h5, rw [← mul_assoc] at h5, have h6 := inv_mul_cancel_right h2 e, rw [h6] at h5, exact h5"
+      ]
+    },
+    "der.17": {
+      "name": "Prática: vezes uma variação pequena",
+      "teaches": "Se abs d < e * (abs m + 1)⁻¹ então abs (m * t * d) ≤ e * abs t. Limita o segundo pedaço",
+      "hints": [
+        "O segundo pedaço é m * t vezes a variação d de g. Basta que d seja menor que e dividido por abs m + 1. Limite primeiro o tamanho de t * d e dê-o à carta do erro de um múltiplo.",
+        "Agrupe como m * (t * d) com mul_assoc. Mude hd com le_of_lt e dê-o a mul_le_mul_left com abs_nonneg de t. Use abs_mul ao contrário para agrupar o lado esquerdo como abs (t * d), e vire o direito com mul_comm. Dê h, h2, h3 a abs_smul_le e esse é o objetivo.",
+        "rw [mul_assoc], apply le_of_lt at hd, have h2 := abs_nonneg t, have h3 := mul_le_mul_left h2 hd, rw [← abs_mul] at h3, rw [mul_comm (abs t) (e * (abs m + 1)⁻¹)] at h3, have h4 := abs_smul_le h h2 h3, exact h4"
+      ]
+    },
+    "der.18": {
+      "name": "Chefe: a derivada de um produto",
+      "teaches": "Se a derivada de f é m e a de g é n, a derivada de f * g é m * g a + f a * n. Obtenha quatro d e ajuste-os",
+      "hints": [
+        "O objetivo deste mundo. Você precisa de quatro coisas: o erro de f (passe metade de e dividida por abs (g a) + 1; scale_pos diz que esse número é positivo), que o tamanho de g x fique abaixo de abs (g a) + 1, que a variação de g seja pequena, e o erro de g. As duas do meio vêm de g ser contínua (der_cont e cont_near). Ajuste os quatro d com exists_lt_three e exists_lt_both, limite os três pedaços um por um com as cartas das fases anteriores e junte-os. É longo, mas você já fez cada passo.",
+        "Primeiro dê hg a der_cont e guarde o resultado. Abra as três definições e intro duas vezes. Use mul_half_pos duas vezes para fazer a metade e o quarto de e. Dê h3 e o número g a a scale_pos e aplique hf a esse número positivo. Dê h e zero_lt_one a cont_near. Dê h4 e o número m a scale_pos e dê isso com h a cont_near. Dê h4 e o número f a a scale_pos e aplique hg a ele. Quatro obtain, quatro cases, dê hc, hd, hp a exists_lt_three, depois hr, hq a exists_lt_both, depois use t, constructor, exact ht, intro duas vezes. Separe h15 para obter que x está dentro dos quatro intervalos e aplique h9, h10, h11, h12. Transforme h17 em abs (g x) < abs (g a) + 1 com abs_lt_add_of_sub. Limite o primeiro pedaço dando h15 e h17 a abs_mul_le_of_bound, o segundo dando h4, h18 e o número x - a a abs_mul_mul_le, e o terceiro dando h4, h21, h16 a abs_smul_le junto com abs_nonneg de x - a. Dê os três a abs_add_le_three, troque o objetivo com hs duas vezes e mul_der_split, e eles coincidem.",
+        "have h := der_cont hg, rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, have h3 := mul_half_pos h2, have h4 := mul_half_pos h3, have h5 := scale_pos h3 (g a), apply hf at h5, have h6 := zero_lt_one, have h7 := cont_near h h6, have h8 := scale_pos h4 m, have h9 := cont_near h h8, have h10 := scale_pos h4 (f a), apply hg at h10, obtain h5, obtain h7, obtain h9, obtain h10, cases hc, cases hd, cases hp, cases hq, have h13 := exists_lt_three hc hd hp, obtain h13, cases hr, have h14 := exists_lt_both hr hq, obtain h14, cases ht, use t, constructor, exact ht, intro, intro, apply h14 at h15, cases h15, apply h13 at h15, cases h15, cases h17, apply h9 at h15, apply h10 at h17, apply h11 at h18, apply h12 at h16, apply abs_lt_add_of_sub at h17, have h19 := abs_mul_le_of_bound h15 h17, have h20 := abs_mul_mul_le h4 h18 (x - a), have h21 := abs_nonneg (x - a), have h22 := abs_smul_le h4 h21 h16, have h23 := abs_add_le_three h19 h20 h22, rw [hs], rw [hs], rw [mul_der_split], exact h23"
+      ]
+    },
+    "der.c1": {
+      "name": "Desafio: derivar um polinômio com cartas",
+      "teaches": "Encadeie cartas para obter a derivada de x * x + c. Não é preciso abrir a definição",
+      "hints": [
+        "g é a função quadrado, u sempre devolve c, e s é a soma delas. Você não precisa abrir a definição. Encadeie três cartas de derivada.",
+        "Dê hg e a a der_sq, hu e a a der_const, e depois os dois resultados e hs a der_add: esse é o objetivo.",
+        "have h := der_sq hg a, have h2 := der_const hu a, have h3 := der_add h h2 hs, exact h3"
+      ]
+    },
+    "der.c2": {
+      "name": "Desafio: o quadrado pela derivada de um produto",
+      "teaches": "Veja x * x como x vezes x e obtenha a derivada com a carta do produto",
+      "hints": [
+        "g devolve o número que recebe e f o multiplica por ele mesmo. Dê a mesma derivada duas vezes à carta do produto. A resposta sai na forma 1 * g a + g a * 1.",
+        "Dê hg e a a der_id, e depois dê essa hipótese duas vezes e hf a der_mul: esse é o objetivo.",
+        "have h := der_id hg a, have h2 := der_mul h h hf, exact h2"
+      ]
+    },
+    "der.c3": {
+      "name": "Desafio: a derivada do cubo",
+      "teaches": "Veja x * x * x como o quadrado vezes x e use duas vezes a carta do produto",
+      "hints": [
+        "g devolve o número que recebe, u multiplica g por ela mesma, e f multiplica u por g. Use duas vezes a carta do produto: primeiro para u, depois para f.",
+        "Dê hg e a a der_id. Dê essa hipótese duas vezes e hu a der_mul para obter a derivada de u, e depois dê-a, a derivada de g e hf de novo a der_mul: esse é o objetivo.",
+        "have h := der_id hg a, have h2 := der_mul h h hu, have h3 := der_mul h2 h hf, exact h3"
+      ]
     }
   },
   "cards": {
@@ -9492,6 +9684,63 @@
     },
     "Rng.lim_comp": {
       "about": "Se o limite de f é b e g é contínua em b, o limite de g (f x) é g b. Um limite entra em uma função contínua. Dê a have o limite, a continuidade e s x = g (f x)."
+    },
+    "Rng.der_def": {
+      "about": "Definição: Der f a m diz que a derivada de f em a é m. Para todo x perto de a, a diferença entre f x - f a e m * (x - a) é no máximo e * abs (x - a). Abra com rw."
+    },
+    "Rng.der_const": {
+      "about": "Uma função que sempre devolve c tem derivada 0 em todo lugar. Dê a have f x = c e o ponto a."
+    },
+    "Rng.der_id": {
+      "about": "A função que devolve a entrada tem derivada 1 em todo lugar. Dê a have f x = x e o ponto a."
+    },
+    "Rng.der_linear": {
+      "about": "A função linear k * x + c tem derivada k em todo lugar. Dê a have f x = k * x + c e o ponto a."
+    },
+    "Rng.abs_add_le_halves": {
+      "about": "Se abs a e abs b são ambos no máximo e * half * t, então abs (a + b) ≤ e * t. Junta dois erros que receberam uma metade cada."
+    },
+    "Rng.der_add": {
+      "about": "Derivada de uma soma: se a derivada de f é m e a de g é n, a derivada de f + g é m + n. Dê a have as duas derivadas e s x = f x + g x."
+    },
+    "Rng.sq_sub_sq_sub": {
+      "about": "Tire a tangente de uma diferença de quadrados e sobra a distância ao quadrado. Troca x * x - a * a - (a + a) * (x - a) por (x - a) * (x - a)."
+    },
+    "Rng.der_sq": {
+      "about": "A derivada da função quadrado x * x em a é a + a. Dê a have f x = x * x e o ponto a."
+    },
+    "Rng.scale_pos": {
+      "about": "Um número positivo dividido por abs k + 1 continua positivo. Dê a have 0 < e e o número k para obter 0 < e * (abs k + 1)⁻¹."
+    },
+    "Rng.scale_le": {
+      "about": "Divida por abs k + 1, multiplique por abs k, e você não fica acima do começo. Dê a have 0 < e, 0 ≤ t e o número k para obter abs k * (e * (abs k + 1)⁻¹ * t) ≤ e * t."
+    },
+    "Rng.abs_smul_le": {
+      "about": "Se abs u ≤ e * (abs k + 1)⁻¹ * t então abs (k * u) ≤ e * t. Dê a have 0 < e, 0 ≤ t e essa desigualdade."
+    },
+    "Rng.der_smul": {
+      "about": "Derivada de um múltiplo: se a derivada de f é m, a derivada de k * f é k * m. Dê a have a derivada e g x = k * f x."
+    },
+    "Rng.abs_le_add_of_sub": {
+      "about": "Se abs (a - b) ≤ c então abs a ≤ c + abs b. Aplique a uma hipótese para mudá-la assim."
+    },
+    "Rng.der_cont": {
+      "about": "Uma função com derivada em a é contínua em a. Dê a derivada a have para obter Cont f a."
+    },
+    "Rng.abs_add_le_three": {
+      "about": "Se abs a ≤ e * half * t, e abs b e abs c são no máximo e * half * half * t, então abs (a + b + c) ≤ e * t. Junta uma metade e dois quartos."
+    },
+    "Rng.mul_der_split": {
+      "about": "Divide o erro de um produto em três pedaços. Troca x * y - a * b - (m * b + a * n) * t por (x - a - m * t) * y + m * t * (y - b) + a * (y - b - n * t)."
+    },
+    "Rng.abs_mul_le_of_bound": {
+      "about": "Se abs u ≤ e * b⁻¹ * t e abs y < b então abs (u * y) ≤ e * t. Multiplica um erro por um número limitado."
+    },
+    "Rng.abs_mul_mul_le": {
+      "about": "Se abs d < e * (abs m + 1)⁻¹ então abs (m * t * d) ≤ e * abs t. Dê a have 0 < e, essa desigualdade e o número t."
+    },
+    "Rng.der_mul": {
+      "about": "Derivada de um produto: se a derivada de f é m e a de g é n, a derivada de f * g é m * g a + f a * n. Dê a have as duas derivadas e s x = f x * g x."
     }
   }
 }

@@ -38,6 +38,7 @@ public import Garden.World.Prob
 public import Garden.World.Real
 public import Garden.World.Limit
 public import Garden.World.Continuity
+public import Garden.World.Derivative
 
 /-!
 # Garden.Content
@@ -77,7 +78,7 @@ def worlds : List WorldData :=
     List.cons World.event <| List.cons World.chance <| List.cons World.cond <| List.cons World.expect <|
     List.cons World.less <| List.cons World.posit <| List.cons World.abs <|
     List.cons World.limit <| List.cons World.limlaw <|
-    List.cons World.limmul <| List.cons World.cont List.nil
+    List.cons World.limmul <| List.cons World.cont <| List.cons World.der List.nil
 
 /-- The trees of the garden, in the order the map shows them. Every world names one of
 them in `tree`. A tree opens when one of its worlds does. -/

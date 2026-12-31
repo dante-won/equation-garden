@@ -160,6 +160,9 @@
     },
     "cont": {
       "name": "Continuité"
+    },
+    "der": {
+      "name": "La dérivée"
     }
   },
   "stages": {
@@ -8055,6 +8058,195 @@
         "Ouvre le but et hf avec lim_def et utilise intro deux fois. Donne hg et h à cont_near, puis obtain et cases. Applique hf à hc, puis obtain, cases, use d, constructor, exact hd, trois intro. Donne les deux hypothèses à h3 et applique h2 : abs (g (f x) - g b) < e. Réécris le but avec hs et ils coïncident.",
         "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := cont_near hg h, obtain h2, cases hc, apply hf at hc, obtain hc, cases hd, use d, constructor, exact hd, intro, intro, intro, have h6 := h3 h4 h5, apply h2 at h6, rw [hs], exact h6"
       ]
+    },
+    "der.1": {
+      "name": "La dérivée en un point",
+      "teaches": "Le nouveau mot Der f a m et la carte de définition der_def : la dérivée de f en a est m. Une fonction constante a pour dérivée 0",
+      "hints": [
+        "Un nouveau monde. Der f a m dit que la dérivée de f en a est m. Son sens est sur la carte de définition der_def : près de a, l'écart entre f x - f a et m * (x - a) est au plus e * abs (x - a). Divise les deux côtés par abs (x - a) et cela dit que la pente (f x - f a) / (x - a) est à moins de e de m. Montre qu'une fonction qui rend toujours c a pour dérivée 0. N'importe quel nombre positif convient pour d.",
+        "Ouvre avec der_def, intro deux fois, use 1, constructor, exact zero_lt_one, intro deux fois. Change f x et f a en c avec hf, puis rends le côté gauche égal à 0 avec sub_self, zero_mul, sub_zero_right, abs_zero. Pour le 0 ≤ e * abs (x - a) qui reste, change h avec le_of_lt et donne-le à mul_nonneg avec abs_nonneg de x - a.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [sub_self], rw [zero_mul], rw [sub_zero_right], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.2": {
+      "name": "Exercice : la fonction qui rend son entrée",
+      "teaches": "Une fonction avec f x = x a pour dérivée 1 partout",
+      "hints": [
+        "La fonction qui rend le nombre qu'elle reçoit a une pente de 1. Retire 1 * (x - a) de x - a et il reste 0. Même chemin qu'au niveau précédent.",
+        "Ouvre avec der_def, intro deux fois, use 1, constructor, exact zero_lt_one, intro deux fois. Réécris deux fois avec hf, puis rends le côté gauche égal à 0 avec one_mul, sub_self, abs_zero. Ferme le reste comme au niveau précédent avec le_of_lt, abs_nonneg, mul_nonneg.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [one_mul], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.3": {
+      "name": "Exercice : une fonction affine",
+      "teaches": "Une fonction avec f x = k * x + c a pour dérivée k partout",
+      "hints": [
+        "La pente d'une fonction affine est le nombre k qui multiplie x. Retire k * a + c de k * x + c : c disparaît et il reste k * (x - a).",
+        "Ouvre avec der_def, intro deux fois, use 1, constructor, exact zero_lt_one, intro deux fois. Réécris deux fois avec hf, enlève c avec add_sub_add_right, puis utilise mul_sub à l'envers pour regrouper en k * (x - a). Obtiens 0 avec sub_self et abs_zero et ferme comme au niveau précédent.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hf], rw [hf], rw [add_sub_add_right], rw [← mul_sub], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "der.4": {
+      "name": "Rassembler deux moitiés",
+      "teaches": "Si abs a et abs b sont tous deux au plus e * half * t, alors abs (a + b) ≤ e * t. L'inégalité pour la dérivée d'une somme",
+      "hints": [
+        "La définition de la dérivée dit que l'erreur est au plus e * abs (x - a). Pour additionner deux erreurs, donne la moitié de e à chacune et rassemble-les. Sépare avec l'inégalité triangulaire, additionne les deux inégalités, puis réunis les deux moitiés.",
+        "Mets a, b dans abs_add, et donne h1 et h2 à add_le_add. Regroupe son côté droit avec add_mul à l'envers et réduis-le à e * t avec half_add_half. Enchaîne les deux avec le_trans et c'est le but.",
+        "have h3 := abs_add a b, have h4 := add_le_add h1 h2, rw [← add_mul] at h4, rw [half_add_half] at h4, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "der.5": {
+      "name": "La dérivée d'une somme",
+      "teaches": "Si la dérivée de f est m et celle de g est n, la dérivée de f + g est m + n",
+      "hints": [
+        "Même chemin que pour la limite d'une somme. Donne la moitié de e à f et à g, obtiens deux d et accorde-les avec exists_lt_both. Rassemble les deux erreurs avec la carte du niveau précédent. Utilise add_sub_add_comm deux fois pour changer le but en l'erreur de f plus l'erreur de g.",
+        "Ouvre les trois définitions et intro deux fois. Applique mul_half_pos à h, puis donne hf et h, et hg et h, à have. Deux obtain, deux cases, exists_lt_both, obtain, cases, use p, constructor, exact hp, intro deux fois. Applique h4 à h5, sépare avec cases, puis applique h2 et h3 : ce sont les deux inégalités d'erreur. Donne les deux à abs_add_le_halves. Le but prend la même forme avec hs deux fois, add_mul, et add_sub_add_comm deux fois.",
+        "rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, apply mul_half_pos at h, have h2 := hf h, have h3 := hg h, obtain h2, obtain h3, cases hc, cases hd, have h4 := exists_lt_both hc hd, obtain h4, cases hp, use p, constructor, exact hp, intro, intro, apply h4 at h5, cases h5, apply h2 at h5, apply h3 at h6, have h7 := abs_add_le_halves h5 h6, rw [hs], rw [hs], rw [add_mul], rw [add_sub_add_comm], rw [add_sub_add_comm], exact h7"
+      ]
+    },
+    "der.6": {
+      "name": "Exercice : un carré moins sa tangente",
+      "teaches": "x * x - a * a - (a + a) * (x - a) = (x - a) * (x - a). Retire la tangente du carré et il reste la distance au carré",
+      "hints": [
+        "Une identité pour le niveau suivant. Retire (a + a) * (x - a) de la différence de x * x et a * a et il ne reste que (x - a) * (x - a). Commence avec la carte mul_sub_mul de Limite d'un produit.",
+        "Sépare en (x - a) * x + a * (x - a) avec mul_sub_mul et développe l'arrière avec add_mul. Change (x - a) * x en x * (x - a) avec mul_comm et enlève a * (x - a) avec add_sub_add_right. Utilise sub_mul à l'envers et les deux côtés sont pareils.",
+        "rw [mul_sub_mul], rw [add_mul], rw [mul_comm (x - a) x], rw [add_sub_add_right], rw [← sub_mul], rfl"
+      ]
+    },
+    "der.7": {
+      "name": "La dérivée du carré",
+      "teaches": "Si f x = x * x, la dérivée en a est a + a. Rends comme d le e que tu as reçu",
+      "hints": [
+        "La pente de la fonction carré en a est a + a, c'est-à-dire 2a. Avec l'identité du niveau précédent l'erreur devient (x - a) * (x - a). Pour qu'elle soit au plus e * abs (x - a), il suffit que abs (x - a) soit au plus e. Réponds donc e pour d.",
+        "Ouvre avec der_def, intro deux fois, use e, constructor, exact h, intro deux fois. Change le côté gauche du but en abs (x - a) * abs (x - a) avec hf deux fois, sq_sub_sq_sub et abs_mul. Change h2 avec le_of_lt et donne-le à mul_le_mul_left avec abs_nonneg de x - a. Retourne e * abs (x - a) dans le but avec mul_comm et ils coïncident.",
+        "rw [der_def], intro, intro, use e, constructor, exact h, intro, intro, rw [hf], rw [hf], rw [sq_sub_sq_sub], rw [abs_mul], apply le_of_lt at h2, have h3 := abs_nonneg (x - a), have h4 := mul_le_mul_left h3 h2, rw [mul_comm e (abs (x - a))], exact h4"
+      ]
+    },
+    "der.8": {
+      "name": "Exercice : encore positif après division",
+      "teaches": "Si 0 < e alors 0 < e * (abs k + 1)⁻¹. Un nombre positif divisé par abs k + 1 reste positif",
+      "hints": [
+        "Comme dans Limite d'un produit, tu vas souvent transmettre e divisé par abs k + 1. Fais une carte qui dit que ce nombre est positif. abs k + 1 est positif, donc son inverse aussi, et un produit de positifs est positif.",
+        "Mets k dans abs_add_one_pos et applique inv_pos. Donne h et cela à mul_pos et c'est le but.",
+        "have h2 := abs_add_one_pos k, apply inv_pos at h2, have h3 := mul_pos h h2, exact h3"
+      ]
+    },
+    "der.9": {
+      "name": "Remultiplier ne dépasse pas",
+      "teaches": "abs k * (e * (abs k + 1)⁻¹ * t) ≤ e * t. Divise par abs k + 1, multiplie par abs k, et tu ne dépasses pas le départ",
+      "hints": [
+        "Tu vas transmettre e divisé par abs k + 1. Quand abs k sera multiplié plus tard, le résultat ne doit pas dépasser e * t. Multiplie le fait que abs k est au plus abs k + 1 par le nombre e * (abs k + 1)⁻¹ * t, qui vaut 0 ou plus, et réduis le côté droit à e * t.",
+        "Donne h et le nombre k à scale_pos pour obtenir 0 < e * (abs k + 1)⁻¹, change-le avec le_of_lt et donne-le avec ht à mul_nonneg. Mets abs k dans lt_add_one et change-le avec le_of_lt. Donne les deux à mul_le_mul_left. Retourne le côté gauche avec mul_comm, et à droite amène abs k + 1 à côté de l'inverse avec mul_assoc, mul_comm et mul_assoc à l'envers. Réduis avec l'égalité de inv_mul_cancel_right à qui tu donnes abs_add_one_pos de k et e.",
+        "have h2 := scale_pos h k, apply le_of_lt at h2, have h3 := mul_nonneg h2 ht, have h4 := lt_add_one (abs k), apply le_of_lt at h4, have h5 := mul_le_mul_left h3 h4, rw [mul_comm (e * (abs k + 1)⁻¹ * t) (abs k)] at h5, rw [mul_assoc (e * (abs k + 1)⁻¹) t (abs k + 1)] at h5, rw [mul_comm t (abs k + 1)] at h5, rw [← mul_assoc (e * (abs k + 1)⁻¹) (abs k + 1) t] at h5, have h6 := abs_add_one_pos k, have h7 := inv_mul_cancel_right h6 e, rw [h7] at h5, exact h5"
+      ]
+    },
+    "der.10": {
+      "name": "Exercice : l'erreur d'un multiple",
+      "teaches": "Si abs u ≤ e * (abs k + 1)⁻¹ * t alors abs (k * u) ≤ e * t",
+      "hints": [
+        "Utilise tout de suite la carte du niveau précédent. abs (k * u) vaut abs k * abs u ; multiplie l'inégalité sur abs u par abs k et enchaîne avec la carte précédente.",
+        "Sépare le but avec abs_mul. Donne abs_nonneg de k et hu à mul_le_mul_left, et donne h, ht et le nombre k à scale_le. Enchaîne les deux avec le_trans et c'est le but.",
+        "rw [abs_mul], have h2 := abs_nonneg k, have h3 := mul_le_mul_left h2 hu, have h4 := scale_le h ht k, have h5 := le_trans h3 h4, exact h5"
+      ]
+    },
+    "der.11": {
+      "name": "La dérivée d'un multiple",
+      "teaches": "Si la dérivée de f est m, la dérivée de k * f est k * m. Transmets e divisé par abs k + 1",
+      "hints": [
+        "La pente de k fois une fonction est k fois la pente. Transmets à f e divisé par abs k + 1. Donne l'inégalité d'erreur obtenue à la carte du niveau précédent et elle devient l'inégalité de l'erreur fois k. À la fin fais entrer k et utilise hg à l'envers pour l'écrire avec g.",
+        "Ouvre les définitions et intro deux fois. Donne h et le nombre k à scale_pos et applique hf à ce nombre positif. obtain, cases, use c, constructor, exact hc, intro deux fois. Applique h2 à h3 : c'est l'inégalité d'erreur. Mets x - a dans abs_nonneg et donne h, h4, h3 à abs_smul_le. mul_sub deux fois, mul_assoc à l'envers, hg à l'envers deux fois, et cela coïncide avec le but.",
+        "rw [der_def], rw [der_def] at hf, intro, intro, have h2 := scale_pos h k, apply hf at h2, obtain h2, cases hc, use c, constructor, exact hc, intro, intro, apply h2 at h3, have h4 := abs_nonneg (x - a), have h5 := abs_smul_le h h4 h3, rw [mul_sub] at h5, rw [mul_sub] at h5, rw [← mul_assoc] at h5, rw [← hg] at h5, rw [← hg] at h5, exact h5"
+      ]
+    },
+    "der.12": {
+      "name": "Exercice : déplacer ce qui est soustrait",
+      "teaches": "Si abs (a - b) ≤ c alors abs a ≤ c + abs b",
+      "hints": [
+        "Vois a comme (a - b) + b et mets-le dans l'inégalité triangulaire. Cela ressemble à abs_lt_add_of_sub de Limites, mais cette fois avec inférieur ou égal.",
+        "Mets a - b et b dans abs_add et réduis le côté gauche à abs a avec sub_add_cancel. Donne h et abs b à add_le_add_right et enchaîne les deux avec le_trans : c'est le but.",
+        "have h2 := abs_add (a - b) b, rw [sub_add_cancel] at h2, have h3 := add_le_add_right h (abs b), have h4 := le_trans h2 h3, exact h4"
+      ]
+    },
+    "der.13": {
+      "name": "Dérivable donc continue",
+      "teaches": "Si f a une dérivée en a, elle est continue en a. Transmets 1 comme e",
+      "hints": [
+        "Une fonction qui a une dérivée en un point y est continue. Transmets 1 comme e dans la définition et la taille de f x - f a est au plus abs (x - a) + abs m * abs (x - a). Il suffit donc que abs (x - a) soit plus petit que e divisé par abs m + 1. Accorde les deux d avec exists_lt_both.",
+        "Ouvre le but avec cont_def et lim_def et ouvre hf avec der_def. intro deux fois. Applique hf à zero_lt_one, puis obtain, cases. Donne h et le nombre m à scale_pos pour obtenir 0 < e * (abs m + 1)⁻¹, puis exists_lt_both, obtain, cases, use d, constructor, exact hd, trois intro. Applique h4 à h6, cases, applique h2, puis arrange avec one_mul, abs_le_add_of_sub, abs_mul. Donne abs_add_one_pos de m et h7 à mul_lt_mul_left, réduis le côté droit à e avec mul_comm et l'égalité de inv_mul_cancel_right, puis accorde le côté gauche avec add_mul, one_mul, add_comm. Enchaîne avec lt_of_le_of_lt et c'est le but.",
+        "rw [cont_def], rw [lim_def], rw [der_def] at hf, intro, intro, have h2 := zero_lt_one, apply hf at h2, obtain h2, cases hc, have h3 := scale_pos h m, have h4 := exists_lt_both hc h3, obtain h4, cases hd, use d, constructor, exact hd, intro, intro, intro, apply h4 at h6, cases h6, apply h2 at h6, rw [one_mul] at h6, apply abs_le_add_of_sub at h6, rw [abs_mul] at h6, have h8 := abs_add_one_pos m, have h9 := mul_lt_mul_left h8 h7, rw [mul_comm (abs m + 1) (e * (abs m + 1)⁻¹)] at h9, have h10 := inv_mul_cancel_right h8 e, rw [h10] at h9, rw [add_mul] at h9, rw [one_mul] at h9, rw [add_comm] at h9, have h11 := lt_of_le_of_lt h6 h9, exact h11"
+      ]
+    },
+    "der.14": {
+      "name": "Exercice : en rassembler trois",
+      "teaches": "Rassemble une moitié et deux quarts : abs (a + b + c) ≤ e * t",
+      "hints": [
+        "Le but est maintenant la dérivée d'un produit. L'erreur se coupe en trois morceaux, donc tu transmets une moitié de e et deux quarts de e. Rassemble d'abord les deux derniers, puis cela avec le premier. Utilise deux fois la carte des moitiés.",
+        "Regroupe en a + (b + c) avec add_assoc. Donne h2 et h3 à abs_add_le_halves, puis donne h1 et ce résultat de nouveau à abs_add_le_halves : c'est le but.",
+        "rw [add_assoc], have h4 := abs_add_le_halves h2 h3, have h5 := abs_add_le_halves h1 h4, exact h5"
+      ]
+    },
+    "der.15": {
+      "name": "L'erreur d'un produit en trois morceaux",
+      "teaches": "Coupe x * y - a * b - (m * b + a * n) * t en (x - a - m * t) * y + m * t * (y - b) + a * (y - b - n * t)",
+      "hints": [
+        "La clé de la dérivée d'un produit. Coupe l'erreur de f x * g x en trois morceaux : l'erreur de f fois g x, m * t fois la variation de g, et f a fois l'erreur de g. Développe le côté droit et montre qu'il est égal au gauche. Le m * t * y du milieu disparaît.",
+        "Développe le côté droit avec sub_mul et mul_sub, et enlève m * t * y avec sub_add_sub. Développe le dernier morceau avec mul_sub et utilise add_sub_add_comm à l'envers pour réunir ce qui est soustrait. Développe le côté gauche avec mul_sub_mul et add_mul. Seul l'ordre des facteurs diffère encore ; accorde-le avec mul_assoc et mul_comm.",
+        "rw [sub_mul], rw [mul_sub], rw [sub_add_sub], rw [mul_sub], rw [← add_sub_add_comm], rw [mul_sub_mul], rw [add_mul], rw [← mul_assoc], rw [mul_assoc m t b], rw [mul_comm t b], rw [← mul_assoc], rfl"
+      ]
+    },
+    "der.16": {
+      "name": "Une erreur fois un nombre borné",
+      "teaches": "Si abs u ≤ e * b⁻¹ * t et abs y < b alors abs (u * y) ≤ e * t. Borne le premier morceau",
+      "hints": [
+        "Le premier morceau est l'erreur de f fois g x. Si la taille de g x est sous b, prends l'erreur comme e divisé par b. abs y vaut 0 ou plus, donc b est positif. Multiplie les deux inégalités et fais se rencontrer b⁻¹ et b.",
+        "Sépare avec abs_mul. Mets y dans abs_nonneg et enchaîne avec hy par lt_of_le_of_lt pour obtenir 0 < b. Change hy avec le_of_lt, et donne-le à mul_le_mul avec abs_nonneg de u et avec 0 < b changé par le_of_lt. Amène b à côté de l'inverse à droite avec mul_assoc, mul_comm et mul_assoc à l'envers, et réduis avec l'égalité de inv_mul_cancel_right.",
+        "rw [abs_mul], have h := abs_nonneg y, have h2 := lt_of_le_of_lt h hy, apply le_of_lt at hy, have h3 := abs_nonneg u, have h4 := le_of_lt h2, have h5 := mul_le_mul hu hy h3 h4, rw [mul_assoc (e * b⁻¹) t b] at h5, rw [mul_comm t b] at h5, rw [← mul_assoc] at h5, have h6 := inv_mul_cancel_right h2 e, rw [h6] at h5, exact h5"
+      ]
+    },
+    "der.17": {
+      "name": "Exercice : fois une petite variation",
+      "teaches": "Si abs d < e * (abs m + 1)⁻¹ alors abs (m * t * d) ≤ e * abs t. Borne le deuxième morceau",
+      "hints": [
+        "Le deuxième morceau est m * t fois la variation d de g. Il suffit que d soit plus petit que e divisé par abs m + 1. Borne d'abord la taille de t * d et donne-la à la carte de l'erreur d'un multiple.",
+        "Regroupe en m * (t * d) avec mul_assoc. Change hd avec le_of_lt et donne-le à mul_le_mul_left avec abs_nonneg de t. Utilise abs_mul à l'envers pour regrouper le côté gauche en abs (t * d), et retourne le côté droit avec mul_comm. Donne h, h2, h3 à abs_smul_le et c'est le but.",
+        "rw [mul_assoc], apply le_of_lt at hd, have h2 := abs_nonneg t, have h3 := mul_le_mul_left h2 hd, rw [← abs_mul] at h3, rw [mul_comm (abs t) (e * (abs m + 1)⁻¹)] at h3, have h4 := abs_smul_le h h2 h3, exact h4"
+      ]
+    },
+    "der.18": {
+      "name": "Boss : la dérivée d'un produit",
+      "teaches": "Si la dérivée de f est m et celle de g est n, la dérivée de f * g est m * g a + f a * n. Obtiens quatre d et accorde-les",
+      "hints": [
+        "Le but de ce monde. Il faut quatre choses : l'erreur de f (transmets la moitié de e divisée par abs (g a) + 1 ; scale_pos dit que ce nombre est positif), que la taille de g x soit sous abs (g a) + 1, que la variation de g soit petite, et l'erreur de g. Les deux du milieu viennent de la continuité de g (der_cont et cont_near). Accorde les quatre d avec exists_lt_three et exists_lt_both, borne les trois morceaux un par un avec les cartes des niveaux précédents, puis rassemble-les. C'est long, mais tu as déjà fait chaque pas.",
+        "Donne d'abord hg à der_cont et garde le résultat. Ouvre les trois définitions et intro deux fois. Utilise mul_half_pos deux fois pour faire la moitié et le quart de e. Donne h3 et le nombre g a à scale_pos et applique hf à ce nombre positif. Donne h et zero_lt_one à cont_near. Donne h4 et le nombre m à scale_pos et donne cela avec h à cont_near. Donne h4 et le nombre f a à scale_pos et applique-lui hg. Quatre obtain, quatre cases, donne hc, hd, hp à exists_lt_three, puis hr, hq à exists_lt_both, puis use t, constructor, exact ht, intro deux fois. Sépare h15 pour obtenir que x est dans les quatre intervalles et applique h9, h10, h11, h12. Change h17 en abs (g x) < abs (g a) + 1 avec abs_lt_add_of_sub. Borne le premier morceau en donnant h15 et h17 à abs_mul_le_of_bound, le deuxième en donnant h4, h18 et le nombre x - a à abs_mul_mul_le, et le troisième en donnant h4, h21, h16 à abs_smul_le avec abs_nonneg de x - a. Donne les trois à abs_add_le_three, change le but avec hs deux fois et mul_der_split, et ils coïncident.",
+        "have h := der_cont hg, rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, have h3 := mul_half_pos h2, have h4 := mul_half_pos h3, have h5 := scale_pos h3 (g a), apply hf at h5, have h6 := zero_lt_one, have h7 := cont_near h h6, have h8 := scale_pos h4 m, have h9 := cont_near h h8, have h10 := scale_pos h4 (f a), apply hg at h10, obtain h5, obtain h7, obtain h9, obtain h10, cases hc, cases hd, cases hp, cases hq, have h13 := exists_lt_three hc hd hp, obtain h13, cases hr, have h14 := exists_lt_both hr hq, obtain h14, cases ht, use t, constructor, exact ht, intro, intro, apply h14 at h15, cases h15, apply h13 at h15, cases h15, cases h17, apply h9 at h15, apply h10 at h17, apply h11 at h18, apply h12 at h16, apply abs_lt_add_of_sub at h17, have h19 := abs_mul_le_of_bound h15 h17, have h20 := abs_mul_mul_le h4 h18 (x - a), have h21 := abs_nonneg (x - a), have h22 := abs_smul_le h4 h21 h16, have h23 := abs_add_le_three h19 h20 h22, rw [hs], rw [hs], rw [mul_der_split], exact h23"
+      ]
+    },
+    "der.c1": {
+      "name": "Défi : dériver un polynôme avec des cartes",
+      "teaches": "Enchaîne des cartes pour obtenir la dérivée de x * x + c. Pas besoin d'ouvrir la définition",
+      "hints": [
+        "g est la fonction carré, u rend toujours c, et s est leur somme. Tu n'as pas besoin d'ouvrir la définition. Enchaîne trois cartes de dérivée.",
+        "Donne hg et a à der_sq, hu et a à der_const, puis les deux résultats et hs à der_add : c'est le but.",
+        "have h := der_sq hg a, have h2 := der_const hu a, have h3 := der_add h h2 hs, exact h3"
+      ]
+    },
+    "der.c2": {
+      "name": "Défi : le carré par la dérivée d'un produit",
+      "teaches": "Vois x * x comme x fois x et obtiens sa dérivée avec la carte du produit",
+      "hints": [
+        "g rend le nombre qu'elle reçoit et f le multiplie par lui-même. Donne deux fois la même dérivée à la carte du produit. La réponse sort sous la forme 1 * g a + g a * 1.",
+        "Donne hg et a à der_id, puis donne cette hypothèse deux fois et hf à der_mul : c'est le but.",
+        "have h := der_id hg a, have h2 := der_mul h h hf, exact h2"
+      ]
+    },
+    "der.c3": {
+      "name": "Défi : la dérivée du cube",
+      "teaches": "Vois x * x * x comme le carré fois x et utilise deux fois la carte du produit",
+      "hints": [
+        "g rend le nombre qu'elle reçoit, u multiplie g par elle-même, et f multiplie u par g. Utilise deux fois la carte du produit : d'abord pour u, puis pour f.",
+        "Donne hg et a à der_id. Donne cette hypothèse deux fois et hu à der_mul pour obtenir la dérivée de u, puis donne-la, la dérivée de g et hf de nouveau à der_mul : c'est le but.",
+        "have h := der_id hg a, have h2 := der_mul h h hu, have h3 := der_mul h2 h hf, exact h3"
+      ]
     }
   },
   "cards": {
@@ -9492,6 +9684,63 @@
     },
     "Rng.lim_comp": {
       "about": "Si la limite de f est b et que g est continue en b, la limite de g (f x) est g b. Une limite entre dans une fonction continue. Donne à have la limite, la continuité et s x = g (f x)."
+    },
+    "Rng.der_def": {
+      "about": "Définition : Der f a m dit que la dérivée de f en a est m. Pour tout x près de a, l'écart entre f x - f a et m * (x - a) est au plus e * abs (x - a). Ouvre-la avec rw."
+    },
+    "Rng.der_const": {
+      "about": "Une fonction qui rend toujours c a pour dérivée 0 partout. Donne à have f x = c et le point a."
+    },
+    "Rng.der_id": {
+      "about": "La fonction qui rend son entrée a pour dérivée 1 partout. Donne à have f x = x et le point a."
+    },
+    "Rng.der_linear": {
+      "about": "La fonction affine k * x + c a pour dérivée k partout. Donne à have f x = k * x + c et le point a."
+    },
+    "Rng.abs_add_le_halves": {
+      "about": "Si abs a et abs b sont tous deux au plus e * half * t, alors abs (a + b) ≤ e * t. Rassemble deux erreurs qui ont reçu chacune une moitié."
+    },
+    "Rng.der_add": {
+      "about": "Dérivée d'une somme : si la dérivée de f est m et celle de g est n, la dérivée de f + g est m + n. Donne à have les deux dérivées et s x = f x + g x."
+    },
+    "Rng.sq_sub_sq_sub": {
+      "about": "Retire la tangente d'une différence de carrés et il reste la distance au carré. Change x * x - a * a - (a + a) * (x - a) en (x - a) * (x - a)."
+    },
+    "Rng.der_sq": {
+      "about": "La dérivée de la fonction carré x * x en a est a + a. Donne à have f x = x * x et le point a."
+    },
+    "Rng.scale_pos": {
+      "about": "Un nombre positif divisé par abs k + 1 reste positif. Donne à have 0 < e et le nombre k pour obtenir 0 < e * (abs k + 1)⁻¹."
+    },
+    "Rng.scale_le": {
+      "about": "Divise par abs k + 1, multiplie par abs k, et tu ne dépasses pas le départ. Donne à have 0 < e, 0 ≤ t et le nombre k pour obtenir abs k * (e * (abs k + 1)⁻¹ * t) ≤ e * t."
+    },
+    "Rng.abs_smul_le": {
+      "about": "Si abs u ≤ e * (abs k + 1)⁻¹ * t alors abs (k * u) ≤ e * t. Donne à have 0 < e, 0 ≤ t et cette inégalité."
+    },
+    "Rng.der_smul": {
+      "about": "Dérivée d'un multiple : si la dérivée de f est m, la dérivée de k * f est k * m. Donne à have la dérivée et g x = k * f x."
+    },
+    "Rng.abs_le_add_of_sub": {
+      "about": "Si abs (a - b) ≤ c alors abs a ≤ c + abs b. Applique-la à une hypothèse pour la changer ainsi."
+    },
+    "Rng.der_cont": {
+      "about": "Une fonction qui a une dérivée en a est continue en a. Donne la dérivée à have pour obtenir Cont f a."
+    },
+    "Rng.abs_add_le_three": {
+      "about": "Si abs a ≤ e * half * t, et si abs b et abs c sont au plus e * half * half * t, alors abs (a + b + c) ≤ e * t. Rassemble une moitié et deux quarts."
+    },
+    "Rng.mul_der_split": {
+      "about": "Coupe l'erreur d'un produit en trois morceaux. Change x * y - a * b - (m * b + a * n) * t en (x - a - m * t) * y + m * t * (y - b) + a * (y - b - n * t)."
+    },
+    "Rng.abs_mul_le_of_bound": {
+      "about": "Si abs u ≤ e * b⁻¹ * t et abs y < b alors abs (u * y) ≤ e * t. Multiplie une erreur par un nombre borné."
+    },
+    "Rng.abs_mul_mul_le": {
+      "about": "Si abs d < e * (abs m + 1)⁻¹ alors abs (m * t * d) ≤ e * abs t. Donne à have 0 < e, cette inégalité et le nombre t."
+    },
+    "Rng.der_mul": {
+      "about": "Dérivée d'un produit : si la dérivée de f est m et celle de g est n, la dérivée de f * g est m * g a + f a * n. Donne à have les deux dérivées et s x = f x * g x."
     }
   }
 }

@@ -1,6 +1,6 @@
 # export-content report
 
-contentVersion `0797e583d1eb1647`, Lean 4.33.0
+contentVersion `2b8e7ece0fc7fb53`, Lean 4.33.0
 
 | stage | name | par | moves in the model proof | cards the proof uses |
 | --- | --- | --- | --- | --- |
@@ -881,6 +881,27 @@ contentVersion `0797e583d1eb1647`, Lean 4.33.0
 | cont.c1 | 도전: 제곱 함수는 연속 | 3 | 3 | cont_mul, cont_id |
 | cont.c2 | 도전: 다항식은 연속 | 5 | 5 | cont_add, cont_mul, cont_id, cont_const |
 | cont.c3 | 도전: 극한을 안으로 | 20 | 20 | lim_def, cont_near |
+| der.1 | 미분계수 | 18 | 18 | der_def, zero_lt_one, sub_self, zero_mul, sub_zero_right, abs_zero, mul_nonneg, le_of_lt, abs_nonneg |
+| der.2 | 연습: 그대로 내놓는 함수 | 17 | 17 | der_def, zero_lt_one, one_mul, sub_self, abs_zero, mul_nonneg, le_of_lt, abs_nonneg |
+| der.3 | 연습: 일차함수 | 18 | 18 | der_def, zero_lt_one, add_sub_add_right, mul_sub, sub_self, abs_zero, mul_nonneg, le_of_lt, abs_nonneg |
+| der.4 | 반씩 모으기 | 6 | 6 | le_trans, abs_add, half_add_half, add_mul, add_le_add |
+| der.5 | 합의 미분 | 31 | 31 | der_def, mul_half_pos, exists_lt_both, add_mul, add_sub_add_comm, abs_add_le_halves |
+| der.6 | 연습: 제곱의 차에서 접선 빼기 | 6 | 6 | mul_sub_mul, add_mul, mul_comm, add_sub_add_right, sub_mul |
+| der.7 | 제곱 함수의 미분 | 17 | 17 | der_def, sq_sub_sq_sub, abs_mul, mul_comm, mul_le_mul_left, abs_nonneg, le_of_lt |
+| der.8 | 연습: 나눠도 양수 | 4 | 4 | mul_pos, inv_pos, abs_add_one_pos |
+| der.9 | 나눈 만큼 곱해도 넘지 않는다 | 14 | 14 | inv_mul_cancel_right, abs_add_one_pos, mul_assoc, mul_comm, mul_le_mul_left, mul_nonneg, le_of_lt, scale_pos, lt_add_one |
+| der.10 | 연습: 상수배의 오차 | 6 | 6 | abs_mul, le_trans, mul_le_mul_left, abs_nonneg, scale_le |
+| der.11 | 상수배의 미분 | 22 | 22 | der_def, scale_pos, mul_assoc, mul_sub, abs_smul_le, abs_nonneg |
+| der.12 | 연습: 뺀 것을 옮기기 | 5 | 5 | le_trans, sub_add_cancel, abs_add, add_le_add_right |
+| der.13 | 미분할 수 있으면 연속이다 | 35 | 35 | cont_def, lim_def, der_def, zero_lt_one, exists_lt_both, scale_pos, lt_of_le_of_lt, abs_mul, abs_le_add_of_sub, one_mul, add_comm, add_mul, inv_mul_cancel_right, abs_add_one_pos, mul_comm, mul_lt_mul_left |
+| der.14 | 연습: 셋을 모으기 | 4 | 4 | add_assoc, abs_add_le_halves |
+| der.15 | 곱의 오차를 세 조각으로 | 12 | 12 | sub_mul, mul_sub, sub_add_sub, add_sub_add_comm, mul_sub_mul, add_mul, mul_assoc, mul_comm |
+| der.16 | 갇힌 수를 곱한 오차 | 13 | 13 | abs_mul, inv_mul_cancel_right, lt_of_le_of_lt, abs_nonneg, mul_assoc, mul_comm, mul_le_mul, le_of_lt |
+| der.17 | 연습: 작은 변화를 곱한 것 | 8 | 8 | mul_assoc, abs_smul_le, abs_nonneg, mul_comm, abs_mul, mul_le_mul_left, le_of_lt |
+| der.18 | 보스: 곱의 미분 | 54 | 54 | der_def, scale_pos, mul_half_pos, cont_near, der_cont, zero_lt_one, exists_lt_three, exists_lt_both, mul_der_split, abs_add_le_three, abs_mul_le_of_bound, abs_lt_add_of_sub, abs_mul_mul_le, abs_smul_le, abs_nonneg |
+| der.c1 | 도전: 카드로 다항식 미분하기 | 4 | 4 | der_add, der_sq, der_const |
+| der.c2 | 도전: 곱의 미분으로 제곱 미분하기 | 3 | 3 | der_mul, der_id |
+| der.c3 | 도전: 세제곱의 미분 | 4 | 4 | der_mul, der_id |
 
 Game `rfl` guards (each must fail):
 
