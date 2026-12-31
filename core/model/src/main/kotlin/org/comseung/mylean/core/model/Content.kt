@@ -381,7 +381,7 @@ enum class CardOp(val id: String, val label: String) {
     LOGIC("logic", "succ"),
     LE("le", "le"),
     DVD("dvd", "dvd"),
-    /** 극한(`Lim f a L`)이 든 카드. 실수 나무의 것이다. */
+    /** 극한(`Lim f a L`)이나 연속(`Cont f a`)이 든 카드. 실수 나무의 것이다. */
     LIM("lim", "lim");
 
     companion object {
@@ -392,7 +392,7 @@ enum class CardOp(val id: String, val label: String) {
          * `worlds.json` 을 거치지 않는 카드(가짜 인벤토리)에 쓴다.
          */
         fun ofStatement(statement: String): CardOp = when {
-            "Lim " in statement -> LIM
+            "Lim " in statement || "Cont " in statement -> LIM
             '∣' in statement -> DVD
             '≤' in statement -> LE
             '^' in statement -> POW

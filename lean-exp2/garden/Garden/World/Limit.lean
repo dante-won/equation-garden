@@ -518,6 +518,7 @@ Stage "limlaw.12" "보스: 극한은 하나뿐" boss par: 24
   hints: "f의 a에서의 극한이 L이기도 하고 M이기도 하다면 L = M입니다. 앞의 카드들을 모을 차례입니다. L과 M의 거리가 모든 양수 e보다 작음을 보이면 됩니다. e의 반을 두 극한에 넘겨 d 둘을 얻고, 둘 다의 안쪽에 있는 a가 아닌 점 하나를 잡으세요. 그 점에서 f의 값은 L에도 M에도 e의 반 안쪽입니다."
          "apply에 eq_of_abs_sub_lt를 올리고 두 정의를 풀고 intro 둘. mul_half_pos를 h에 대고, h1에 h를 넣고, h2는 h에 댑니다. obtain 둘, cases 둘. exists_lt_both에 hc와 hd를 넣고 obtain, cases로 p를 얻습니다. exists_near에 a와 hp를 넣고 obtain, cases로 q를 얻습니다. h5를 h6에 대고 cases로 나눕니다. h3과 h4에 가정들을 넣어 두 거리를 얻고 abs_sub_lt에 넣으면 목표가 나옵니다."
          "apply eq_of_abs_sub_lt, rw [lim_def] at h1, rw [lim_def] at h2, intro, intro, apply mul_half_pos at h, have h3 := h1 h, apply h2 at h, obtain h3, obtain h, cases hc, cases hd, have h5 := exists_lt_both hc hd, obtain h5, cases hp, have h6 := exists_near hp a, obtain h6, cases hq, apply h5 at h6, cases h6, have h8 := h3 hq h6, have h9 := h4 hq h7, have h10 := abs_sub_lt h8 h9, exact h10"
+  unlocks: ["limmul"]
   theorem lim_unique (f : R → R) (a L M : R) (h1 : Lim f a L) (h2 : Lim f a M) : L = M := by
     apply eq_of_abs_sub_lt
     rw [lim_def] at h1

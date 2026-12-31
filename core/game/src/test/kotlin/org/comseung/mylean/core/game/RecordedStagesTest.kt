@@ -140,6 +140,7 @@ class RecordedStagesTest {
                 selectTactic("have")
                 putCard(all.first { it.name == command.head })
                 assertNotNull("$stageId: have 의 칩이 없음", state.value.chips)
+                var num = 0
                 for (arg in command.args) {
                     val hyp = all.firstOrNull { it.kind == HandCardKind.HYP && it.name == arg }
                     if (hyp != null) {
@@ -150,8 +151,12 @@ class RecordedStagesTest {
                     val chips = state.value.chips!!
                     // 실수 나무의 `-a` 는 부호도 되는 `-` 칩을 빈칸에서 누르고 a 를 누른다.
                     val signed = chips.ops.any { it.isSign }
-                    for (token in arg.replace("(", " ").replace(")", " ").replace("⁻¹", " ⁻¹").replace("ᶜ", " ᶜ")
-                        .let { if (signed) it.replace("-", " - ") else it }.split(' ').filter { it.isNotEmpty() }) {
+                    val tokens = arg.replace("(", " ").replace(")", " ").replace("⁻¹", " ⁻¹").replace("ᶜ", " ᶜ")
+                        .let { if (signed) it.replace("-", " - ") else it }.split(' ').filter { it.isNotEmpty() }
+                    // 둘째 칸부터 앞에 붙는 칩(`f`)으로 시작하면 그 칸을 먼저 누른다. 누르지 않으면 앞 칸의 값을 감싼다(`f (f x)`).
+                    if (num > 0 && chips.ops.any { it.text == tokens.first() }) focusHaveNum(num)
+                    num++
+                    for (token in tokens) {
                         val op = chips.ops.firstOrNull { it.text == token }
                         if (op != null) {
                             useOp(op)

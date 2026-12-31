@@ -154,6 +154,12 @@
     },
     "limlaw": {
       "name": "极限的法则"
+    },
+    "limmul": {
+      "name": "乘积的极限"
+    },
+    "cont": {
+      "name": "连续"
     }
   },
   "stages": {
@@ -7770,6 +7776,285 @@
         "展开三个定义，两次intro。把h交给hf，把hs作用于h。两次obtain、两次cases、exists_lt_both、obtain、cases、use p、constructor、exact hp、三次intro。把h5作用于h6并用cases分开，把假设交给h3和h4得到两个距离。作用abs_lt_of。上半部分：把x交给h2，用add_le_add_right加上-L，再反向用两次sub_def，得到g x - L ≤ s x - L。用le_abs_self (s x - L)、le_trans和lt_of_le_of_lt接起来。下半部分：把x交给h1，用同样的方法得到f x - L ≤ g x - L，作用neg_le_neg，再与neg_le_abs (f x - L)接起来结束。",
         "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hs, intro, intro, have h3 := hf h, apply hs at h, obtain h3, obtain h, cases hc, cases hd, have h5 := exists_lt_both hc hd, obtain h5, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h5 at h6, cases h6, have h8 := h3 h h6, have h9 := h4 h h7, apply abs_lt_of, have h10 := h2 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, have h12 := le_abs_self (s x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h9, exact h14, have h10 := h1 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, apply neg_le_neg at h11, have h12 := neg_le_abs (f x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h8, exact h14"
       ]
+    },
+    "limmul.1": {
+      "name": "绝对值加 1 是正数",
+      "teaches": "0 < abs a + 1。任何数的绝对值加 1 都是正数。造出可以用来除的数的窍门",
+      "hints": [
+        "新世界。目标是乘积的极限：如果 f 的极限是 L，g 的极限是 M，那么 f * g 的极限是 L * M。途中要把 e 除以某个数再交出去，而要除，这个数必须是正数。abs a 可能是 0，但 abs a + 1 总是正数。先证明这一点。",
+        "把 a 放进 abs_nonneg 得到 0 ≤ abs a，把 abs a 放进 lt_add_one 得到 abs a < abs a + 1。用 lt_of_le_of_lt 把两者接起来就是目标。",
+        "have h := abs_nonneg a, have h2 := lt_add_one (abs a), have h3 := lt_of_le_of_lt h h2, exact h3"
+      ]
+    },
+    "limmul.2": {
+      "name": "两个乘积的差",
+      "teaches": "a * b - c * d = (a - c) * b + c * (b - d)。把乘积的差拆成两个每次只改一边的差",
+      "hints": [
+        "要处理 f x * g x 与 L * M 的差，每次只改一边。先把 a 改成 c，再把 b 改成 d。展开右边，看中间的 c * b 消失。",
+        "用 sub_mul 展开 (a - c) * b，用 mul_sub 展开 c * (b - d)。右边变成 a * b - c * b + (c * b - c * d)，sub_add_sub 消去中间，得到 a * b - c * d。",
+        "rw [sub_mul], rw [mul_sub], rw [sub_add_sub], rfl"
+      ]
+    },
+    "limmul.3": {
+      "name": "限制乘积的绝对值",
+      "teaches": "如果 abs a < c 且 abs b < d，那么 abs (a * b) < c * d。把两个被限制的大小相乘",
+      "hints": [
+        "如果两个数的大小分别小于 c 和 d，它们乘积的大小就小于 c * d。乘积的绝对值是绝对值的乘积，而绝对值不小于 0，所以可以用在极限的法则里得到的卡片 mul_lt_mul_of_nonneg。",
+        "用 abs_mul 把目标变成 abs a * abs b < c * d。把 a 和 b 放进 abs_nonneg 得到两个不小于 0 的事实，再把四个依次交给 mul_lt_mul_of_nonneg，就是目标。",
+        "rw [abs_mul], have h3 := abs_nonneg a, have h4 := abs_nonneg b, have h5 := mul_lt_mul_of_nonneg h3 h1 h4 h2, exact h5"
+      ]
+    },
+    "limmul.4": {
+      "name": "两个趋于 0 的函数的乘积",
+      "teaches": "如果 f 和 g 的极限都是 0，f * g 的极限也是 0。把 e 交给 f，把 1 交给 g",
+      "hints": [
+        "两个都趋于 0，乘积也趋于 0。不需要把 e 分成两半。把 e 原样交给 f，把 1 交给 g，乘积的大小就小于 e * 1。会得到两个 d，用 exists_lt_both 对齐。",
+        "展开三个定义，用两次 intro。把 hf 用在 h 上，取出 zero_lt_one 并把 hg 用在它上面。两次 obtain，两次 cases，exists_lt_both，obtain，cases，use p，constructor，exact hp，三次 intro。把 h3 用在 h5 上并用 cases 分开，再把假设交给 h 和 h2 得到两个距离。都用 sub_zero_right 缩短后交给 abs_mul_lt：abs (f x * g x) < e * 1。用 mul_one 缩短，再用 sub_zero_right 和 hs 改写目标，两者就一样了。",
+        "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hg, intro, intro, apply hf at h, have h2 := zero_lt_one, apply hg at h2, obtain h, obtain h2, cases hc, cases hd, have h3 := exists_lt_both hc hd, obtain h3, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h3 at h5, cases h5, have h7 := h h4 h5, have h8 := h2 h4 h6, rw [sub_zero_right] at h7, rw [sub_zero_right] at h8, have h9 := abs_mul_lt h7 h8, rw [mul_one] at h9, rw [sub_zero_right], rw [hs], exact h9"
+      ]
+    },
+    "limmul.5": {
+      "name": "练习：先除后乘",
+      "teaches": "如果 0 < b，那么 a * b⁻¹ * b = a。除以 b 再乘 b 就回到原来",
+      "hints": [
+        "把 e 除以正数 b 交出去之后，还要再乘 b 回到 e。这就是那时要用的卡片。把 b⁻¹ 和 b 凑在一起变成 1。",
+        "用 mul_assoc 结合成 a * (b⁻¹ * b)，用 mul_comm 换成 b * b⁻¹。把 h 交给 mul_inv_of_pos 得到 b * b⁻¹ = 1，用它改写，再用 mul_one 缩短。",
+        "rw [mul_assoc], rw [mul_comm b⁻¹ b], have h2 := mul_inv_of_pos h, rw [h2], rw [mul_one], rfl"
+      ]
+    },
+    "limmul.6": {
+      "name": "比三个都小的正数",
+      "teaches": "给定三个正数，存在一个不大于其中任何一个的正数。用两次 exists_lt_both",
+      "hints": [
+        "乘积的极限会给出三个 d。要同时在三者之内，需要一个不大于任何一个的正数。把针对两个数的卡片 exists_lt_both 用两次就行。先把 b 和 c 合起来，再把得到的数和 a 合起来。",
+        "把 hb 和 hc 交给 exists_lt_both，obtain 和 cases 给出 d。再把 ha 和 hd 交给 exists_lt_both，obtain 和 cases 给出 e。use e，constructor，exact he，两次 intro。把 h2 用在 h3 上并用 cases 分开：y < a 和 y < d。用 constructor 分开，前一部分用 h3 关闭，后一部分把 h 用在 h4 上。",
+        "have h := exists_lt_both hb hc, obtain h, cases hd, have h2 := exists_lt_both ha hd, obtain h2, cases he, use e, constructor, exact he, intro, intro, apply h2 at h3, cases h3, constructor, exact h3, apply h at h4, exact h4"
+      ]
+    },
+    "limmul.7": {
+      "name": "把极限移到 0",
+      "teaches": "如果 f 的极限是 L，f - L 的极限是 0。原样交出同一个 d",
+      "hints": [
+        "f x 接近 L，和 f x - L 接近 0 是同一个意思。如果 g 给出 f x - L，g 的极限就是 0。把收到的 e 原样交出去，把收到的 d 原样交回来。",
+        "展开定义，两次 intro，把 hf 用在 h 上，然后 obtain，cases，use c，constructor，exact hc，三次 intro。用 sub_zero_right 和 hg 把目标变成 abs (f x - L) < e，把 h2 和 h3 交给 h 正好得到它。",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, rw [sub_zero_right], rw [hg], have h4 := h h2 h3, exact h4"
+      ]
+    },
+    "limmul.8": {
+      "name": "练习：加了之后变大，就是正数",
+      "teaches": "如果 a < a + b，那么 0 < b",
+      "hints": [
+        "如果给 a 加上 b 之后变大了，b 就是正数。下一关要用这张卡片。先用大小世界的 sub_pos 得到差是正数。",
+        "把 h 交给 sub_pos：0 < a + b - a。用 add_comm 换成 b + a - a，再用 add_sub_cancel 缩短：0 < b。",
+        "have h2 := sub_pos h, rw [add_comm] at h2, rw [add_sub_cancel] at h2, exact h2"
+      ]
+    },
+    "limmul.9": {
+      "name": "极限为正，附近也为正",
+      "teaches": "如果 f 的极限 L 是正数，那么在 a 附近 f x 也是正数。把 L 本身当作 e 交出去",
+      "hints": [
+        "极限是正数，a 附近的函数值也是正数。这次 e 由你来选。交出 L 本身。如果 f x 与 L 的距离小于 L，它就不可能掉到 0 以下。",
+        "展开 hf，把 hf 放到 have 上并交给 hL，然后 obtain，cases，use c，constructor，exact hc，三次 intro。把两个假设交给 h：abs (f x - L) < L。把 f x - L 放进 neg_le_abs 并用 lt_of_le_of_lt 接起来：-(f x - L) < L，neg_sub 把它变成 L - f x < L。用 add_lt_add_right 加上 f x 并用 sub_add_cancel 缩短：L < L + f x。用上 pos_of_lt_add 就是目标。",
+        "rw [lim_def] at hf, have h := hf hL, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := h h2 h3, have h5 := neg_le_abs (f x - L), have h6 := lt_of_le_of_lt h5 h4, rw [neg_sub] at h6, have h7 := add_lt_add_right h6 (f x), rw [sub_add_cancel] at h7, apply pos_of_lt_add at h7, exact h7"
+      ]
+    },
+    "limmul.10": {
+      "name": "乘以任何数",
+      "teaches": "如果 f 的极限是 L，k * f 的极限是 k * L。k 不必是正数。把 e 除以 abs k + 1 交出去",
+      "hints": [
+        "极限世界的首领只处理了正的 k。现在 k 可以是任何数。不能除以 k，但可以除以 abs k + 1。把 e 除以 abs k + 1 交给 f。abs k 小于 abs k + 1，所以乘积小于 e。",
+        "展开定义，用两次 intro。把 k 放进 abs_add_one_pos，用 inv_pos 和 mul_pos 造出 0 < e * (abs k + 1)⁻¹，并把 hf 用在它上面。obtain，cases，use c，constructor，exact hc，三次 intro。把两个假设交给 h4 得到距离，再和把 abs k 放进 lt_add_one 得到的结果一起交给 abs_mul_lt。用 mul_comm 交换顺序，再用把 h2 和 e 交给 inv_mul_cancel_right 得到的等式把右边缩短成 e。用 hg 和反向的 mul_sub 把目标变成同样的形状。",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := abs_add_one_pos k, have h3 := inv_pos h2, have h4 := mul_pos h h3, apply hf at h4, obtain h4, cases hc, use c, constructor, exact hc, intro, intro, intro, have h7 := h4 h5 h6, have h8 := lt_add_one (abs k), have h9 := abs_mul_lt h8 h7, rw [mul_comm (abs k + 1) (e * (abs k + 1)⁻¹)] at h9, have h10 := inv_mul_cancel_right h2 e, rw [h10] at h9, rw [hg], rw [← mul_sub], exact h9"
+      ]
+    },
+    "limmul.11": {
+      "name": "限制乘积的差",
+      "teaches": "如果 x 在 L 附近，y 在 M 附近，且 y 的大小小于 B，那么 x * y 在 L * M 附近。先准备好首领要用的不等式",
+      "hints": [
+        "这是首领要用的不等式。把 x * y - L * M 拆成 (x - L) * y + L * (y - M)。前一部分小于 p * B；因为 abs L 小于 abs L + 1，后一部分小于 (abs L + 1) * q。用这个世界得到的两张卡片就够了。",
+        "用 mul_sub_mul 拆开目标。把 h1 和 h2 交给 abs_mul_lt，再把 abs L 放进 lt_add_one 得到的结果和 h3 交给 abs_mul_lt。用 mul_comm 把后者换成 q * (abs L + 1)。把两者交给 abs_add_lt 就是目标。",
+        "rw [mul_sub_mul], have h4 := abs_mul_lt h1 h2, have h5 := lt_add_one (abs L), have h6 := abs_mul_lt h5 h3, rw [mul_comm (abs L + 1) q] at h6, have h7 := abs_add_lt h4 h6, exact h7"
+      ]
+    },
+    "limmul.12": {
+      "name": "首领：乘积的极限",
+      "teaches": "如果 f 的极限是 L，g 的极限是 M，f * g 的极限是 L * M。求出三个 d 并用 exists_lt_three 对齐",
+      "hints": [
+        "这个世界的目标。需要三样东西：g 的大小小于 abs M + 1（lim_bound）；f x 与 L 的距离小于「e 的一半除以 abs M + 1」；g x 与 M 的距离小于「e 的一半除以 abs L + 1」。这样上一关的卡片就把差限制在两个 e 的一半之和以内。很长，但每一步你都做过。",
+        "先把 hg 交给 lim_bound 并留着结果。展开三个定义，两次 intro，用上 mul_half_pos。把 M 放进 abs_add_one_pos，用 inv_pos 和 mul_pos 造出正数，并把 hf 用在它上面。对 L 同样处理并用上 hg。三次 obtain，三次 cases，把 hd、hc、hp 交给 exists_lt_three，然后 obtain，cases，use q，constructor，exact hq，三次 intro。把 h11 用在 h12 上并用两次 cases：x 在三个范围之内。把假设交给 h9、h8、h10 得到三个事实，再交给 abs_mul_sub_lt。用把 h3 和 e * half、h6 和 e * half 交给 inv_mul_cancel_right 得到的两个等式，把右边缩短成 e * half + e * half，再用 half_add_half 得到 e。用 hs 改写目标，两者就一样了。",
+        "have h := lim_bound hg, rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hg, intro, intro, apply mul_half_pos at h2, have h3 := abs_add_one_pos M, have h4 := inv_pos h3, have h5 := mul_pos h2 h4, apply hf at h5, have h6 := abs_add_one_pos L, have h7 := inv_pos h6, have h8 := mul_pos h2 h7, apply hg at h8, obtain h, obtain h5, obtain h8, cases hc, cases hd, cases hp, have h11 := exists_lt_three hd hc hp, obtain h11, cases hq, use q, constructor, exact hq, intro, intro, intro, apply h11 at h12, cases h12, cases h13, have h15 := h9 h h12, have h16 := h8 h h13, have h17 := h10 h h14, have h18 := abs_mul_sub_lt h15 h16 h17, have h19 := inv_mul_cancel_right h3 (e * half), rw [h19] at h18, have h20 := inv_mul_cancel_right h6 (e * half), rw [h20] at h18, rw [half_add_half] at h18, rw [hs], exact h18"
+      ]
+    },
+    "limmul.c1": {
+      "name": "挑战：平方函数的极限",
+      "teaches": "把卡片连起来求 x * x 的极限。不需要展开定义",
+      "hints": [
+        "g 原样给出收到的数，f 把它自乘。f 在 a 处的极限是 a * a。不需要展开定义：两张极限卡片就够了。",
+        "把 lim_id 放到 have 上并交给 hg 和 a：Lim g a a。把 lim_mul 放到 have 上，把那个假设交两次，再交 hf，目标就出来了。",
+        "have h := lim_id hg a, have h2 := lim_mul h h hf, exact h2"
+      ]
+    },
+    "limmul.c2": {
+      "name": "挑战：乘以趋于 0 的函数",
+      "teaches": "如果 f 的极限是 0 而 g 有极限，f * g 的极限是 0。一张乘积卡片就结束",
+      "hints": [
+        "在极限的法则世界里，g 的大小必须处处小于 M。现在只要 g 有极限就行。用乘积的极限卡片，再缩短 0 * M。",
+        "把 lim_mul 放到 have 上并交给 hf、hg、hs：Lim s a (0 * M)。用 zero_mul 把 0 * M 缩短成 0 就是目标。",
+        "have h := lim_mul hf hg hs, rw [zero_mul] at h, exact h"
+      ]
+    },
+    "cont.1": {
+      "name": "连续",
+      "teaches": "新词 Cont f a 和定义卡 cont_def：f 在 a 处的极限等于函数值 f a。常数函数是连续的",
+      "hints": [
+        "新世界。Cont f a 表示 f 在 a 处连续。含义写在定义卡 cont_def 上：f 在 a 处的极限正好是该点的值 f a。极限不看 a 处的值，而连续要求这个值也要对上。证明总是给出 c 的函数是连续的。",
+        "用 cont_def 展开：Lim f a (f a)。用 hf 把 f a 换成 c：Lim f a c。把 lim_const 放到 apply 上，剩下的就是 hf。",
+        "rw [cont_def], rw [hf], apply lim_const, exact hf"
+      ]
+    },
+    "cont.2": {
+      "name": "练习：原样给出输入的函数",
+      "teaches": "f x = x 的函数处处连续",
+      "hints": [
+        "原样给出收到的数的函数也是连续的。和上一关同一条路：展开定义，改写函数值，再用极限卡片。",
+        "用 cont_def 展开，用 hf 把 f a 换成 a：Lim f a a。把 lim_id 放到 apply 上，用 hf 关闭。",
+        "rw [cont_def], rw [hf], apply lim_id, exact hf"
+      ]
+    },
+    "cont.3": {
+      "name": "两个连续函数的和",
+      "teaches": "如果 f 和 g 在 a 处连续，f + g 也在 a 处连续。直接从和的极限卡片得出",
+      "hints": [
+        "两个连续函数相加仍然连续。连续说的是极限等于函数值，所以展开定义并用和的极限卡片即可。最后把 s a 换成 f a + g a 来对齐形状。",
+        "用 cont_def 展开目标、hf 和 hg。把 hf、hg、hs 交给 lim_add：Lim s a (f a + g a)。用 hs 改写目标里的 s a，两者就一样了。",
+        "rw [cont_def], rw [cont_def] at hf, rw [cont_def] at hg, have h := lim_add hf hg hs, rw [hs], exact h"
+      ]
+    },
+    "cont.4": {
+      "name": "练习：两个连续函数的积",
+      "teaches": "如果 f 和 g 在 a 处连续，f * g 也在 a 处连续",
+      "hints": [
+        "乘积也一样。走和上一关同样的路，用乘积的极限卡片。",
+        "用 cont_def 展开目标、hf 和 hg。把 hf、hg、hs 交给 lim_mul，用 hs 改写目标里的 s a，两者就一样了。",
+        "rw [cont_def], rw [cont_def] at hf, rw [cont_def] at hg, have h := lim_mul hf hg hs, rw [hs], exact h"
+      ]
+    },
+    "cont.5": {
+      "name": "连续则极限就是函数值",
+      "teaches": "如果 f 在 a 处连续且极限是 L，那么 L = f a。极限是唯一的",
+      "hints": [
+        "要求连续函数的极限，只要把数代进去。即使有人说极限是 L，极限也是唯一的，所以 L 只能是 f a。",
+        "用 cont_def 展开 hf，把 hL 和 hf 交给 lim_unique：L = f a。",
+        "rw [cont_def] at hf, have h := lim_unique hL hf, exact h"
+      ]
+    },
+    "cont.6": {
+      "name": "练习：小就不相等",
+      "teaches": "如果 a < b，那么 a ≠ b",
+      "hints": [
+        "在大小世界里你证明了 a < b 时 b ≠ a。另一个方向也需要。先接受相等，再造出矛盾。",
+        "用 intro 接受 a = b。用它改写 h 得到 b < b，再用上 lt_irrefl：False。",
+        "intro, rw [h2] at h, apply lt_irrefl at h, exact h"
+      ]
+    },
+    "cont.7": {
+      "name": "相等或不相等",
+      "teaches": "两个数要么相等要么不相等。由序的公理 lt_trichotomy 得出",
+      "hints": [
+        "两个数要么相等要么不相等。看起来理所当然，但这也要从序的公理里取出。lt_trichotomy 给出的三种情况中，两种是不相等，一种是相等。",
+        "把 a 和 b 放进 lt_trichotomy 并用 cases 分开。a < b 时选 right 并用上 ne_of_lt。再用 cases 分开：a = b 时选 left，b < a 时选 right 并用上 ne_of_gt。",
+        "have h := lt_trichotomy a b, cases h, right, apply ne_of_lt, exact h, cases h, left, exact h, right, apply ne_of_gt, exact h"
+      ]
+    },
+    "cont.8": {
+      "name": "把 a 本身也算进来",
+      "teaches": "连续时不需要 x ≠ a 这个条件。x = a 时距离是 0",
+      "hints": [
+        "极限的定义只看不等于 a 的 x。连续时可以把 a 本身也放进来，因为 x 是 a 时 f x 与 f a 的距离是 0。用上一关的卡片分成 x = a 和不是的两种情况。",
+        "用 cont_def 和 lim_def 展开 hf，把 hf 放到 have 上并交给 he，然后 obtain，cases，use c，constructor，exact hc，两次 intro。把 x 和 a 放进 eq_or_ne 并用 cases 分开。x = a 时用它改写，用 sub_self 和 abs_zero 缩短，再用 he 关闭。x ≠ a 时把 h3 和 h2 交给 h，目标就出来了。",
+        "rw [cont_def] at hf, rw [lim_def] at hf, have h := hf he, obtain h, cases hc, use c, constructor, exact hc, intro, intro, have h3 := eq_or_ne x a, cases h3, rw [h3], rw [sub_self], rw [abs_zero], exact he, have h4 := h h3 h2, exact h4"
+      ]
+    },
+    "cont.9": {
+      "name": "练习：把加上的数移过去",
+      "teaches": "如果 a ≤ b + c，那么 a - c ≤ b",
+      "hints": [
+        "把右边加上的 c 移到左边就成了减法。下一关要用这张卡片。给两边都加上 -c。",
+        "把 h 和 -c 交给 add_le_add_right：a + -c ≤ b + c + -c。用 add_neg_cancel_right 把右边缩短成 b，再反向使用 sub_def 把左边变成 a - c。",
+        "have h2 := add_le_add_right h (-c), rw [add_neg_cancel_right] at h2, rw [← sub_def] at h2, exact h2"
+      ]
+    },
+    "cont.10": {
+      "name": "绝对值的差",
+      "teaches": "abs a - abs b ≤ abs (a - b)。大小的差不超过距离",
+      "hints": [
+        "两个数大小的差不超过它们之间的距离。把 a 看作 (a - b) + b，放进三角不等式。",
+        "把 a - b 和 b 放进 abs_add，用 sub_add_cancel 把左边缩短成 abs a：abs a ≤ abs (a - b) + abs b。用上 sub_le_of_le_add 就是目标。",
+        "have h := abs_add (a - b) b, rw [sub_add_cancel] at h, apply sub_le_of_le_add at h, exact h"
+      ]
+    },
+    "cont.11": {
+      "name": "练习：从两边",
+      "teaches": "abs (abs a - abs b) ≤ abs (a - b)。把上一关两个方向都用上，套上绝对值",
+      "hints": [
+        "上一关的不等式把 a 和 b 交换后也成立。于是 abs a - abs b 和它的相反数都不超过距离，所以绝对值世界的 abs_le_of 可以套上绝对值。",
+        "把 a、b 放进 abs_sub_abs_le，再把 b、a 放进去。在第二个里反向使用 neg_sub，把 abs b - abs a 变成 -(abs a - abs b)，把 b - a 变成 -(a - b)，再用 abs_neg 去掉符号。把两者交给 abs_le_of 就是目标。",
+        "have h := abs_sub_abs_le a b, have h2 := abs_sub_abs_le b a, rw [← neg_sub (abs a) (abs b)] at h2, rw [← neg_sub a b] at h2, rw [abs_neg] at h2, have h3 := abs_le_of h h2, exact h3"
+      ]
+    },
+    "cont.12": {
+      "name": "套上绝对值的函数",
+      "teaches": "如果 f 在 a 处连续，给出 abs (f x) 的函数也在 a 处连续",
+      "hints": [
+        "如果 g 给出 f x 的绝对值，那么 f 连续的地方 g 也连续，因为 abs (f x) 与 abs (f a) 的距离不超过 f x 与 f a 的距离。把收到的 e 原样交出去。",
+        "展开所有定义，两次 intro，把 hf 用在 h 上，然后 obtain，cases，use c，constructor，exact hc，三次 intro。把两个假设交给 h：abs (f x - f a) < e。用 hg 改写目标两次，再把 f x 和 f a 放进 abs_abs_sub_le 得到的结果用 lt_of_le_of_lt 接上：就是目标。",
+        "rw [cont_def], rw [cont_def] at hf, rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := h h2 h3, rw [hg], rw [hg], have h5 := abs_abs_sub_le (f x) (f a), have h6 := lt_of_le_of_lt h5 h4, exact h6"
+      ]
+    },
+    "cont.13": {
+      "name": "练习：正数在附近也是正数",
+      "teaches": "如果 f 在 a 处连续且 f a 是正数，那么在 a 附近 f x 也是正数",
+      "hints": [
+        "连续函数在值为正的点附近也为正。在乘积的极限世界得到的卡片 lim_pos 就是现成的答案。",
+        "用 cont_def 展开 hf，把 hf 和 hp 交给 lim_pos：就是目标。",
+        "rw [cont_def] at hf, have h := lim_pos hf hp, exact h"
+      ]
+    },
+    "cont.14": {
+      "name": "首领：连续函数的复合",
+      "teaches": "如果 f 在 a 处连续，g 在 f a 处连续，那么给出 g (f x) 的函数也在 a 处连续",
+      "hints": [
+        "g (f x) 是把 x 放进 f，再把结果放进 g。倒着走。把收到的 e 交给 g，得到范围 c。把这个 c 当作 e 交给 f，得到范围 d。如果 x 与 a 的距离小于 d，那么 f x 与 f a 的距离小于 c，于是 g (f x) 与 g (f a) 的距离小于 e。f x 可能等于 f a，所以在 g 这边用 cont_near。",
+        "用 cont_def 和 lim_def 展开目标和 hf，用两次 intro。把 hg 和 h 交给 cont_near，然后 obtain 和 cases。把 hf 用在 hc 上，然后 obtain，cases，use d，constructor，exact hd，三次 intro。把两个假设交给 h3：abs (f x - f a) < c，再用上 h2：abs (g (f x) - g (f a)) < e。用 hs 改写目标两次，两者就一样了。",
+        "rw [cont_def], rw [lim_def], rw [cont_def] at hf, rw [lim_def] at hf, intro, intro, have h2 := cont_near hg h, obtain h2, cases hc, apply hf at hc, obtain hc, cases hd, use d, constructor, exact hd, intro, intro, intro, have h6 := h3 h4 h5, apply h2 at h6, rw [hs], rw [hs], exact h6"
+      ]
+    },
+    "cont.c1": {
+      "name": "挑战：平方函数是连续的",
+      "teaches": "把卡片连起来证明 x * x 连续",
+      "hints": [
+        "g 原样给出收到的数，f 把它自乘。不需要展开定义：两张连续卡片就够了。",
+        "把 cont_id 放到 have 上并交给 hg 和 a。把 cont_mul 放到 have 上，把那个假设交两次，再交 hf，目标就出来了。",
+        "have h := cont_id hg a, have h2 := cont_mul h h hf, exact h2"
+      ]
+    },
+    "cont.c2": {
+      "name": "挑战：多项式是连续的",
+      "teaches": "把卡片连起来证明 x * x + c 连续",
+      "hints": [
+        "g 原样给出输入，u 总是给出 c，f 把 g 自乘，s 把 f 和 u 相加。所以 s 是 x * x + c。把连续卡片一张接一张连起来。",
+        "依次把 hg 和 a 交给 cont_id，把那个假设两次和 hf 交给 cont_mul，把 hu 和 a 交给 cont_const，把两个结果和 hs 交给 cont_add：目标就出来了。",
+        "have h := cont_id hg a, have h2 := cont_mul h h hf, have h3 := cont_const hu a, have h4 := cont_add h2 h3 hs, exact h4"
+      ]
+    },
+    "cont.c3": {
+      "name": "挑战：把极限放进去",
+      "teaches": "如果 f 的极限是 b 且 g 在 b 处连续，g (f x) 的极限是 g b。极限可以放进连续函数里面",
+      "hints": [
+        "如果 g 连续，极限就可以移到 g 里面。和首领同一条路：把收到的 e 交给 g 得到 c，再把 c 交给 f 得到 d。",
+        "用 lim_def 展开目标和 hf，用两次 intro。把 hg 和 h 交给 cont_near，然后 obtain 和 cases。把 hf 用在 hc 上，然后 obtain，cases，use d，constructor，exact hd，三次 intro。把两个假设交给 h3 并用上 h2：abs (g (f x) - g b) < e。用 hs 改写目标，两者就一样了。",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := cont_near hg h, obtain h2, cases hc, apply hf at hc, obtain hc, cases hd, use d, constructor, exact hd, intro, intro, intro, have h6 := h3 h4 h5, apply h2 at h6, rw [hs], exact h6"
+      ]
     }
   },
   "cards": {
@@ -9123,6 +9408,90 @@
     },
     "Rng.lim_squeeze": {
       "about": "夹逼定理：若f ≤ g ≤ s且f与s的极限都是L，则g的极限也是L。给have两个极限和两个不等式。"
+    },
+    "Rng.abs_add_one_pos": {
+      "about": "任何数的绝对值加 1 都是正数。放到 have 上并交给一个数，得到 0 < abs a + 1。需要一个用来除的正数时使用。"
+    },
+    "Rng.mul_sub_mul": {
+      "about": "把乘积的差拆成两个每次只改一边的差。把 a * b - c * d 变成 (a - c) * b + c * (b - d)。"
+    },
+    "Rng.abs_mul_lt": {
+      "about": "如果 abs a < c 且 abs b < d，那么 abs (a * b) < c * d。把两个被限制的大小相乘。"
+    },
+    "Rng.lim_zero_mul_zero": {
+      "about": "极限都是 0 的两个函数的乘积，极限是 0。把两个极限和 s x = f x * g x 交给 have。"
+    },
+    "Rng.inv_mul_cancel_right": {
+      "about": "除以正数 b 再乘 b 就回到原来。把 0 < b 和数 a 交给 have，得到 a * b⁻¹ * b = a。"
+    },
+    "Rng.exists_lt_three": {
+      "about": "给定三个正数，存在一个不大于其中任何一个的正数 e。比 e 小的数比三个都小。需要同时满足三个条件时使用。"
+    },
+    "Rng.lim_sub_const": {
+      "about": "如果 f 的极限是 L，f - L 的极限是 0。把极限和 g x = f x - L 交给 have。"
+    },
+    "Rng.pos_of_lt_add": {
+      "about": "如果给 a 加上 b 之后变大了，b 就是正数。交给它假设 a < a + b，得到 0 < b。"
+    },
+    "Rng.lim_pos": {
+      "about": "极限是正数时，该点附近的函数值也是正数。把极限和 0 < L 交给 have，得到存在这样的 d 的假设。"
+    },
+    "Rng.lim_mul_const": {
+      "about": "如果 f 的极限是 L，对任何数 k，k 乘 f 的极限是 k * L。k 不必是正数。把极限和 g x = k * f x 交给 have。"
+    },
+    "Rng.abs_mul_sub_lt": {
+      "about": "如果 x 与 L 的距离小于 p，y 与 M 的距离小于 q，且 y 的大小小于 B，那么 x * y 与 L * M 的距离小于 p * B + q * (abs L + 1)。乘积的极限里用到的不等式。"
+    },
+    "Rng.lim_mul": {
+      "about": "乘积的极限：如果 f 的极限是 L，g 的极限是 M，f * g 的极限是 L * M。把两个极限和 s x = f x * g x 交给 have。"
+    },
+    "Rng.lim_zero_mul_near": {
+      "about": "极限为 0 的函数乘以有极限的函数，极限是 0。把两个极限和 s x = f x * g x 交给 have。"
+    },
+    "Rng.cont_def": {
+      "about": "定义：Cont f a 表示 f 在 a 处连续。f 在 a 处的极限等于该点的值 f a。用 rw 展开。"
+    },
+    "Rng.cont_const": {
+      "about": "总是给出 c 的函数处处连续。把 f x = c 和点 a 交给 have。"
+    },
+    "Rng.cont_id": {
+      "about": "原样给出输入的函数处处连续。把 f x = x 和点 a 交给 have。"
+    },
+    "Rng.cont_add": {
+      "about": "在 a 处连续的两个函数的和在 a 处连续。把两个连续和 s x = f x + g x 交给 have。"
+    },
+    "Rng.cont_mul": {
+      "about": "在 a 处连续的两个函数的积在 a 处连续。把两个连续和 s x = f x * g x 交给 have。"
+    },
+    "Rng.ne_of_lt": {
+      "about": "较小的数和较大的数不相等。交给它假设 a < b，得到 a ≠ b。"
+    },
+    "Rng.eq_or_ne": {
+      "about": "两个数要么相等要么不相等。放到 have 上并交给两个数，再用 cases 分开。"
+    },
+    "Rng.cont_near": {
+      "about": "连续时可以把 a 本身也算进来。把连续和 0 < e 交给 have，得到这样的假设：存在 d，使得与 a 的距离小于 d 的每个 x 都满足 f x 与 f a 的距离小于 e。"
+    },
+    "Rng.sub_le_of_le_add": {
+      "about": "把右边加上的数移到左边就成了减法。交给它假设 a ≤ b + c，得到 a - c ≤ b。"
+    },
+    "Rng.abs_sub_abs_le": {
+      "about": "大小的差不超过距离。放到 have 上并交给两个数，得到 abs a - abs b ≤ abs (a - b)。"
+    },
+    "Rng.abs_abs_sub_le": {
+      "about": "绝对值之间的距离不超过原来的距离。放到 have 上并交给两个数，得到 abs (abs a - abs b) ≤ abs (a - b)。"
+    },
+    "Rng.cont_abs": {
+      "about": "如果 f 在 a 处连续，给出 abs (f x) 的函数也在 a 处连续。把连续和 g x = abs (f x) 交给 have。"
+    },
+    "Rng.cont_pos": {
+      "about": "连续函数在值为正的点附近也为正。把连续和 0 < f a 交给 have，得到存在这样的 d 的假设。"
+    },
+    "Rng.cont_comp": {
+      "about": "复合：如果 f 在 a 处连续，g 在 f a 处连续，那么给出 g (f x) 的函数也在 a 处连续。把两个连续和 s x = g (f x) 交给 have。"
+    },
+    "Rng.lim_comp": {
+      "about": "如果 f 的极限是 b 且 g 在 b 处连续，g (f x) 的极限是 g b。极限可以放进连续函数里面。把极限、连续和 s x = g (f x) 交给 have。"
     }
   }
 }

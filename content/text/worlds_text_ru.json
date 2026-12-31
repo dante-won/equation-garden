@@ -154,6 +154,12 @@
     },
     "limlaw": {
       "name": "Законы пределов"
+    },
+    "limmul": {
+      "name": "Предел произведения"
+    },
+    "cont": {
+      "name": "Непрерывность"
     }
   },
   "stages": {
@@ -7770,6 +7776,285 @@
         "Раскрой три определения и дважды примени intro. Дай h в hf и примени hs к h. Два obtain, два cases, exists_lt_both, obtain, cases, use p, constructor, exact hp, три intro. Примени h5 к h6, раздели через cases и дай гипотезы в h3 и h4, чтобы получить два расстояния. Примени abs_lt_of. Для верхней части дай x в h2, прибавь -L картой add_le_add_right и дважды примени sub_def в обратную сторону: g x - L ≤ s x - L. Соедини с le_abs_self (s x - L) картами le_trans и lt_of_le_of_lt. Для нижней части дай x в h1, так же получи f x - L ≤ g x - L, примени neg_le_neg и соедини с neg_le_abs (f x - L), чтобы закрыть.",
         "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hs, intro, intro, have h3 := hf h, apply hs at h, obtain h3, obtain h, cases hc, cases hd, have h5 := exists_lt_both hc hd, obtain h5, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h5 at h6, cases h6, have h8 := h3 h h6, have h9 := h4 h h7, apply abs_lt_of, have h10 := h2 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, have h12 := le_abs_self (s x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h9, exact h14, have h10 := h1 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, apply neg_le_neg at h11, have h12 := neg_le_abs (f x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h8, exact h14"
       ]
+    },
+    "limmul.1": {
+      "name": "Модуль плюс 1 положителен",
+      "teaches": "0 < abs a + 1. Любой модуль плюс 1 положителен. Приём, чтобы получить число, на которое можно делить",
+      "hints": [
+        "Новый мир. Цель — предел произведения: если предел f равен L, а предел g равен M, то предел f * g равен L * M. По дороге надо делить e на некоторое число, прежде чем передать его дальше, а чтобы делить, это число должно быть положительным. abs a может быть 0, но abs a + 1 всегда положительно. Сначала покажи это.",
+        "Подставь a в abs_nonneg, чтобы получить 0 ≤ abs a, и abs a в lt_add_one, чтобы получить abs a < abs a + 1. Соедини их картой lt_of_le_of_lt, и это цель.",
+        "have h := abs_nonneg a, have h2 := lt_add_one (abs a), have h3 := lt_of_le_of_lt h h2, exact h3"
+      ]
+    },
+    "limmul.2": {
+      "name": "Разность двух произведений",
+      "teaches": "a * b - c * d = (a - c) * b + c * (b - d). Раздели разность произведений на две разности, меняя по одной стороне",
+      "hints": [
+        "Чтобы работать с разностью f x * g x и L * M, меняй за раз только одну сторону. Сначала замени a на c, потом b на d. Раскрой правую часть и посмотри, как c * b в середине исчезает.",
+        "Раскрой (a - c) * b картой sub_mul и c * (b - d) картой mul_sub. Правая часть станет a * b - c * b + (c * b - c * d), а sub_add_sub уберёт середину и оставит a * b - c * d.",
+        "rw [sub_mul], rw [mul_sub], rw [sub_add_sub], rfl"
+      ]
+    },
+    "limmul.3": {
+      "name": "Ограничить модуль произведения",
+      "teaches": "Если abs a < c и abs b < d, то abs (a * b) < c * d. Перемножить две ограниченные величины",
+      "hints": [
+        "Если величины двух чисел меньше c и d, величина их произведения меньше c * d. Модуль произведения равен произведению модулей, а модули равны 0 или больше, поэтому подходит карта mul_lt_mul_of_nonneg из мира «Законы пределов».",
+        "Преврати цель в abs a * abs b < c * d картой abs_mul. Подставь a и b в abs_nonneg, чтобы получить два факта, что они равны 0 или больше, и дай все четыре карте mul_lt_mul_of_nonneg по порядку. Это цель.",
+        "rw [abs_mul], have h3 := abs_nonneg a, have h4 := abs_nonneg b, have h5 := mul_lt_mul_of_nonneg h3 h1 h4 h2, exact h5"
+      ]
+    },
+    "limmul.4": {
+      "name": "Произведение двух функций, стремящихся к 0",
+      "teaches": "Если пределы f и g оба равны 0, предел f * g равен 0. Передай e в f и 1 в g",
+      "hints": [
+        "Если обе стремятся к 0, произведение тоже. Делить e пополам не нужно. Передай e как есть в f и 1 в g, и величина произведения будет меньше e * 1. Получатся два d, согласуй их картой exists_lt_both.",
+        "Раскрой три определения и дважды примени intro. Примени hf к h, достань zero_lt_one и примени к нему hg. Два obtain, два cases, exists_lt_both, obtain, cases, use p, constructor, exact hp, три intro. Примени h3 к h5, раздели через cases и дай гипотезы в h и h2, чтобы получить два расстояния. Сократи оба картой sub_zero_right и дай их карте abs_mul_lt: abs (f x * g x) < e * 1. Сократи картой mul_one, преврати цель картами sub_zero_right и hs, и они совпадут.",
+        "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hg, intro, intro, apply hf at h, have h2 := zero_lt_one, apply hg at h2, obtain h, obtain h2, cases hc, cases hd, have h3 := exists_lt_both hc hd, obtain h3, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h3 at h5, cases h5, have h7 := h h4 h5, have h8 := h2 h4 h6, rw [sub_zero_right] at h7, rw [sub_zero_right] at h8, have h9 := abs_mul_lt h7 h8, rw [mul_one] at h9, rw [sub_zero_right], rw [hs], exact h9"
+      ]
+    },
+    "limmul.5": {
+      "name": "Практика: разделить, потом умножить",
+      "teaches": "Если 0 < b, то a * b⁻¹ * b = a. Деление на b и умножение на b возвращает исходное",
+      "hints": [
+        "После того как ты передал e, делённое на положительное b, надо снова умножить на b, чтобы вернуться к e. Эта карта для этого. Сведи b⁻¹ и b вместе, чтобы получить 1.",
+        "Перегруппируй в a * (b⁻¹ * b) картой mul_assoc и поменяй на b * b⁻¹ картой mul_comm. Дай h карте mul_inv_of_pos, чтобы получить b * b⁻¹ = 1, перепиши с её помощью и сократи картой mul_one.",
+        "rw [mul_assoc], rw [mul_comm b⁻¹ b], have h2 := mul_inv_of_pos h, rw [h2], rw [mul_one], rfl"
+      ]
+    },
+    "limmul.6": {
+      "name": "Положительное число меньше трёх",
+      "teaches": "Для трёх положительных чисел есть положительное число, которое не больше ни одного из них. Примени exists_lt_both дважды",
+      "hints": [
+        "Предел произведения даёт три d. Чтобы быть внутри всех трёх, нужно положительное число, которое не больше ни одного из них. Примени карту для двух чисел, exists_lt_both, дважды. Сначала свяжи b и c, потом результат с a.",
+        "Дай hb и hc карте exists_lt_both, потом obtain и cases дают d. Снова дай ha и hd карте exists_lt_both, потом obtain и cases дают e. use e, constructor, exact he, два intro. Примени h2 к h3 и раздели через cases: y < a и y < d. Раздели через constructor, закрой первую часть гипотезой h3, а для второй примени h к h4.",
+        "have h := exists_lt_both hb hc, obtain h, cases hd, have h2 := exists_lt_both ha hd, obtain h2, cases he, use e, constructor, exact he, intro, intro, apply h2 at h3, cases h3, constructor, exact h3, apply h at h4, exact h4"
+      ]
+    },
+    "limmul.7": {
+      "name": "Перенести предел в 0",
+      "teaches": "Если предел f равен L, предел f - L равен 0. Верни то же самое d",
+      "hints": [
+        "То, что f x приближается к L, значит то же самое, что f x - L приближается к 0. Если g возвращает f x - L, предел g равен 0. Передай полученное e как есть и верни полученное d как есть.",
+        "Раскрой определения, два intro, примени hf к h, потом obtain, cases, use c, constructor, exact hc, три intro. Преврати цель в abs (f x - L) < e картами sub_zero_right и hg, и если дать h2 и h3 в h, получится именно это.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, rw [sub_zero_right], rw [hg], have h4 := h h2 h3, exact h4"
+      ]
+    },
+    "limmul.8": {
+      "name": "Практика: если от прибавления стало больше, оно положительно",
+      "teaches": "Если a < a + b, то 0 < b",
+      "hints": [
+        "Если от прибавления b к a стало больше, b положительно. Эта карта понадобится на следующем этапе. Начни с sub_pos из мира «Сравнение», чтобы получить, что разность положительна.",
+        "Дай h карте sub_pos: 0 < a + b - a. Поменяй на b + a - a картой add_comm и сократи картой add_sub_cancel: 0 < b.",
+        "have h2 := sub_pos h, rw [add_comm] at h2, rw [add_sub_cancel] at h2, exact h2"
+      ]
+    },
+    "limmul.9": {
+      "name": "Положительный предел значит положительно рядом",
+      "teaches": "Если предел L функции f положителен, то f x положительно рядом с a. Передай само L в качестве e",
+      "hints": [
+        "Если предел положителен, значения рядом с a тоже положительны. На этот раз e выбираешь ты. Передай само L. Если f x ближе чем на L к L, оно не может опуститься ниже 0.",
+        "Раскрой hf, положи hf в have с hL, потом obtain, cases, use c, constructor, exact hc, три intro. Дай обе гипотезы в h: abs (f x - L) < L. Подставь f x - L в neg_le_abs и соедини картой lt_of_le_of_lt: -(f x - L) < L, а neg_sub превратит это в L - f x < L. Прибавь f x картой add_lt_add_right и сократи картой sub_add_cancel: L < L + f x. Примени pos_of_lt_add, и это цель.",
+        "rw [lim_def] at hf, have h := hf hL, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := h h2 h3, have h5 := neg_le_abs (f x - L), have h6 := lt_of_le_of_lt h5 h4, rw [neg_sub] at h6, have h7 := add_lt_add_right h6 (f x), rw [sub_add_cancel] at h7, apply pos_of_lt_add at h7, exact h7"
+      ]
+    },
+    "limmul.10": {
+      "name": "Умножение на любое число",
+      "teaches": "Если предел f равен L, предел k * f равен k * L. k не обязано быть положительным. Передай e, делённое на abs k + 1",
+      "hints": [
+        "Босс мира «Пределы» разбирал только положительное k. Теперь k может быть любым числом. На k делить нельзя, но на abs k + 1 можно. Передай в f число e, делённое на abs k + 1. abs k меньше abs k + 1, поэтому произведение выйдет меньше e.",
+        "Раскрой определения и дважды примени intro. Подставь k в abs_add_one_pos, получи 0 < e * (abs k + 1)⁻¹ картами inv_pos и mul_pos и примени к нему hf. obtain, cases, use c, constructor, exact hc, три intro. Дай обе гипотезы в h4, чтобы получить расстояние, и дай его карте abs_mul_lt вместе с lt_add_one от abs k. Поменяй порядок картой mul_comm и с помощью равенства из inv_mul_cancel_right с h2 и e сократи правую часть до e. Приведи цель к тому же виду картой hg и картой mul_sub в обратную сторону.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := abs_add_one_pos k, have h3 := inv_pos h2, have h4 := mul_pos h h3, apply hf at h4, obtain h4, cases hc, use c, constructor, exact hc, intro, intro, intro, have h7 := h4 h5 h6, have h8 := lt_add_one (abs k), have h9 := abs_mul_lt h8 h7, rw [mul_comm (abs k + 1) (e * (abs k + 1)⁻¹)] at h9, have h10 := inv_mul_cancel_right h2 e, rw [h10] at h9, rw [hg], rw [← mul_sub], exact h9"
+      ]
+    },
+    "limmul.11": {
+      "name": "Ограничить разность произведений",
+      "teaches": "Если x рядом с L, y рядом с M и величина y меньше B, то x * y рядом с L * M. Заранее готовим неравенство для босса",
+      "hints": [
+        "Это неравенство, которым воспользуется босс. Раздели x * y - L * M на (x - L) * y + L * (y - M). Первая часть меньше p * B, а так как abs L меньше abs L + 1, вторая меньше (abs L + 1) * q. Хватит двух карт из этого мира.",
+        "Раздели цель картой mul_sub_mul. Дай h1 и h2 карте abs_mul_lt, потом дай lt_add_one от abs L и h3 снова карте abs_mul_lt. Поменяй второе на q * (abs L + 1) картой mul_comm. Дай оба карте abs_add_lt, и это цель.",
+        "rw [mul_sub_mul], have h4 := abs_mul_lt h1 h2, have h5 := lt_add_one (abs L), have h6 := abs_mul_lt h5 h3, rw [mul_comm (abs L + 1) q] at h6, have h7 := abs_add_lt h4 h6, exact h7"
+      ]
+    },
+    "limmul.12": {
+      "name": "Босс: предел произведения",
+      "teaches": "Если предел f равен L, а предел g равен M, предел f * g равен L * M. Получи три d и согласуй их картой exists_lt_three",
+      "hints": [
+        "Цель этого мира. Нужны три вещи: величина g меньше abs M + 1 (lim_bound), f x ближе к L, чем половина e, делённая на abs M + 1, и g x ближе к M, чем половина e, делённая на abs L + 1. Тогда карта с прошлого этапа ограничит разность суммой двух половин e. Это длинно, но каждый шаг ты уже делал.",
+        "Сначала дай hg карте lim_bound и сохрани результат. Раскрой три определения, два intro, примени mul_half_pos. Подставь M в abs_add_one_pos, получи положительное число картами inv_pos и mul_pos и примени к нему hf. Сделай то же с L и примени hg. Три obtain, три cases, дай hd, hc, hp карте exists_lt_three, потом obtain, cases, use q, constructor, exact hq, три intro. Примени h11 к h12 и дважды используй cases: x внутри трёх запасов. Дай гипотезы в h9, h8 и h10, чтобы получить три факта, и дай их карте abs_mul_sub_lt. С помощью двух равенств из inv_mul_cancel_right с h3 и e * half и с h6 и e * half сократи правую часть до e * half + e * half и получи e картой half_add_half. Преврати цель картой hs, и они совпадут.",
+        "have h := lim_bound hg, rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hg, intro, intro, apply mul_half_pos at h2, have h3 := abs_add_one_pos M, have h4 := inv_pos h3, have h5 := mul_pos h2 h4, apply hf at h5, have h6 := abs_add_one_pos L, have h7 := inv_pos h6, have h8 := mul_pos h2 h7, apply hg at h8, obtain h, obtain h5, obtain h8, cases hc, cases hd, cases hp, have h11 := exists_lt_three hd hc hp, obtain h11, cases hq, use q, constructor, exact hq, intro, intro, intro, apply h11 at h12, cases h12, cases h13, have h15 := h9 h h12, have h16 := h8 h h13, have h17 := h10 h h14, have h18 := abs_mul_sub_lt h15 h16 h17, have h19 := inv_mul_cancel_right h3 (e * half), rw [h19] at h18, have h20 := inv_mul_cancel_right h6 (e * half), rw [h20] at h18, rw [half_add_half] at h18, rw [hs], exact h18"
+      ]
+    },
+    "limmul.c1": {
+      "name": "Испытание: предел функции квадрата",
+      "teaches": "Соедини карты, чтобы получить предел x * x. Определение раскрывать не нужно",
+      "hints": [
+        "g возвращает число, которое берёт, а f умножает его на себя. Предел f в точке a равен a * a. Определение раскрывать не нужно: хватит двух карт пределов.",
+        "Положи lim_id в have с hg и a: Lim g a a. Положи lim_mul в have с этой гипотезой дважды и потом hf, и цель получена.",
+        "have h := lim_id hg a, have h2 := lim_mul h h hf, exact h2"
+      ]
+    },
+    "limmul.c2": {
+      "name": "Испытание: умножить функцию, стремящуюся к 0",
+      "teaches": "Если предел f равен 0, а у g есть предел, предел f * g равен 0. Одна карта произведения всё решает",
+      "hints": [
+        "В мире «Законы пределов» величина g должна была быть меньше M везде. Теперь достаточно, чтобы у g был предел. Используй карту произведения и сократи 0 * M.",
+        "Положи lim_mul в have с hf, hg и hs: Lim s a (0 * M). Сократи 0 * M до 0 картой zero_mul, и это цель.",
+        "have h := lim_mul hf hg hs, rw [zero_mul] at h, exact h"
+      ]
+    },
+    "cont.1": {
+      "name": "Непрерывность",
+      "teaches": "Новое слово Cont f a и карта определения cont_def: предел f в точке a равен значению f a. Постоянная функция непрерывна",
+      "hints": [
+        "Новый мир. Cont f a говорит, что f непрерывна в точке a. Смысл записан в карте определения cont_def: предел f в точке a равен значению f a в этой самой точке. Предел никогда не смотрел на значение в a, а для непрерывности это значение тоже должно совпасть. Покажи, что функция, которая всегда возвращает c, непрерывна.",
+        "Раскрой картой cont_def: Lim f a (f a). Замени f a на c с помощью hf: Lim f a c. Положи lim_const в apply, и останется hf.",
+        "rw [cont_def], rw [hf], apply lim_const, exact hf"
+      ]
+    },
+    "cont.2": {
+      "name": "Практика: функция, возвращающая свой вход",
+      "teaches": "Функция с f x = x непрерывна везде",
+      "hints": [
+        "Функция, которая возвращает то число, которое берёт, тоже непрерывна. Тот же путь, что на прошлом этапе: раскрой определение, замени значение и используй карту предела.",
+        "Раскрой картой cont_def и замени f a на a с помощью hf: Lim f a a. Положи lim_id в apply и закрой гипотезой hf.",
+        "rw [cont_def], rw [hf], apply lim_id, exact hf"
+      ]
+    },
+    "cont.3": {
+      "name": "Сумма двух непрерывных функций",
+      "teaches": "Если f и g непрерывны в a, то и f + g тоже. Это сразу следует из карты предела суммы",
+      "hints": [
+        "Сложение двух непрерывных функций сохраняет непрерывность. Непрерывность говорит, что предел равен значению, поэтому раскрой определения и используй карту предела суммы. В конце замени s a на f a + g a, чтобы совпала форма.",
+        "Раскрой цель, hf и hg картой cont_def. Дай hf, hg и hs карте lim_add: Lim s a (f a + g a). Замени s a в цели с помощью hs, и они совпадут.",
+        "rw [cont_def], rw [cont_def] at hf, rw [cont_def] at hg, have h := lim_add hf hg hs, rw [hs], exact h"
+      ]
+    },
+    "cont.4": {
+      "name": "Практика: произведение двух непрерывных функций",
+      "teaches": "Если f и g непрерывны в a, то и f * g тоже",
+      "hints": [
+        "С произведениями то же самое. Иди тем же путём, что на прошлом этапе, с картой предела произведения.",
+        "Раскрой цель, hf и hg картой cont_def. Дай hf, hg и hs карте lim_mul, замени s a в цели с помощью hs, и они совпадут.",
+        "rw [cont_def], rw [cont_def] at hf, rw [cont_def] at hg, have h := lim_mul hf hg hs, rw [hs], exact h"
+      ]
+    },
+    "cont.5": {
+      "name": "Если непрерывна, предел равен значению",
+      "teaches": "Если f непрерывна в a и её предел равен L, то L = f a. Предел единственен",
+      "hints": [
+        "Чтобы найти предел непрерывной функции, достаточно подставить число. Даже если сказано, что предел равен L, предел единственен, так что L может быть только f a.",
+        "Раскрой hf картой cont_def и дай hL и hf карте lim_unique: L = f a.",
+        "rw [cont_def] at hf, have h := lim_unique hL hf, exact h"
+      ]
+    },
+    "cont.6": {
+      "name": "Практика: меньше значит не равно",
+      "teaches": "Если a < b, то a ≠ b",
+      "hints": [
+        "В мире «Сравнение» ты показал, что из a < b следует b ≠ a. Нужно и другое направление. Прими равенство и получи противоречие.",
+        "Прими a = b через intro. Перепиши h с его помощью, чтобы получить b < b, и примени lt_irrefl: False.",
+        "intro, rw [h2] at h, apply lt_irrefl at h, exact h"
+      ]
+    },
+    "cont.7": {
+      "name": "Равны или различны",
+      "teaches": "Два числа равны или различны. Это следует из аксиомы порядка lt_trichotomy",
+      "hints": [
+        "Два числа равны или различны. Выглядит очевидно, но и это достаётся из аксиомы порядка. Из трёх случаев, которые даёт lt_trichotomy, два говорят «различны» и один «равны».",
+        "Подставь a и b в lt_trichotomy и раздели через cases. Когда a < b, выбери right и примени ne_of_lt. Раздели через cases ещё раз: когда a = b, выбери left, а когда b < a, выбери right и примени ne_of_gt.",
+        "have h := lt_trichotomy a b, cases h, right, apply ne_of_lt, exact h, cases h, left, exact h, right, apply ne_of_gt, exact h"
+      ]
+    },
+    "cont.8": {
+      "name": "Включить само a",
+      "teaches": "При непрерывности условие x ≠ a не нужно. Когда x = a, расстояние равно 0",
+      "hints": [
+        "Определение предела смотрело только на x, отличные от a. При непрерывности можно подставить и само a, потому что когда x равно a, расстояние между f x и f a равно 0. Используй карту с прошлого этапа, чтобы разделить на случай x = a и остальной.",
+        "Раскрой hf картами cont_def и lim_def, положи hf в have с he, потом obtain, cases, use c, constructor, exact hc, два intro. Подставь x и a в eq_or_ne и раздели через cases. Когда x = a, перепиши с его помощью, сократи картами sub_self и abs_zero и закрой гипотезой he. Когда x ≠ a, дай h3 и h2 в h, и цель получена.",
+        "rw [cont_def] at hf, rw [lim_def] at hf, have h := hf he, obtain h, cases hc, use c, constructor, exact hc, intro, intro, have h3 := eq_or_ne x a, cases h3, rw [h3], rw [sub_self], rw [abs_zero], exact he, have h4 := h h3 h2, exact h4"
+      ]
+    },
+    "cont.9": {
+      "name": "Практика: перенести прибавленное число",
+      "teaches": "Если a ≤ b + c, то a - c ≤ b",
+      "hints": [
+        "Если перенести c, прибавленное справа, налево, оно станет вычитанием. Эта карта понадобится на следующем этапе. Прибавь -c к обеим сторонам.",
+        "Дай h и -c карте add_le_add_right: a + -c ≤ b + c + -c. Сократи правую часть до b картой add_neg_cancel_right и примени sub_def в обратную сторону, чтобы слева получилось a - c.",
+        "have h2 := add_le_add_right h (-c), rw [add_neg_cancel_right] at h2, rw [← sub_def] at h2, exact h2"
+      ]
+    },
+    "cont.10": {
+      "name": "Разность модулей",
+      "teaches": "abs a - abs b ≤ abs (a - b). Разность величин не больше расстояния",
+      "hints": [
+        "Разность величин двух чисел не больше расстояния между ними. Посмотри на a как на (a - b) + b и подставь в неравенство треугольника.",
+        "Подставь a - b и b в abs_add и сократи левую часть до abs a картой sub_add_cancel: abs a ≤ abs (a - b) + abs b. Примени sub_le_of_le_add, и это цель.",
+        "have h := abs_add (a - b) b, rw [sub_add_cancel] at h, apply sub_le_of_le_add at h, exact h"
+      ]
+    },
+    "cont.11": {
+      "name": "Практика: с обеих сторон",
+      "teaches": "abs (abs a - abs b) ≤ abs (a - b). Примени прошлый этап в обе стороны, чтобы надеть модуль",
+      "hints": [
+        "Неравенство прошлого этапа верно и с переставленными a и b. Тогда abs a - abs b и противоположное ему оба не больше расстояния, и abs_le_of из мира «Модуль» надевает модуль.",
+        "Подставь a, b в abs_sub_abs_le, а потом b, a. Во втором примени neg_sub в обратную сторону, чтобы заменить abs b - abs a на -(abs a - abs b), а b - a на -(a - b), и убери знак картой abs_neg. Дай оба карте abs_le_of, и это цель.",
+        "have h := abs_sub_abs_le a b, have h2 := abs_sub_abs_le b a, rw [← neg_sub (abs a) (abs b)] at h2, rw [← neg_sub a b] at h2, rw [abs_neg] at h2, have h3 := abs_le_of h h2, exact h3"
+      ]
+    },
+    "cont.12": {
+      "name": "Функция под модулем",
+      "teaches": "Если f непрерывна в a, функция, возвращающая abs (f x), тоже непрерывна в a",
+      "hints": [
+        "Если g возвращает модуль f x, то g непрерывна там же, где f, потому что расстояние между abs (f x) и abs (f a) не больше расстояния между f x и f a. Передай полученное e как есть.",
+        "Раскрой все определения, два intro, примени hf к h, потом obtain, cases, use c, constructor, exact hc, три intro. Дай обе гипотезы в h: abs (f x - f a) < e. Дважды перепиши цель с помощью hg и соедини abs_abs_sub_le от f x и f a с ним картой lt_of_le_of_lt: это цель.",
+        "rw [cont_def], rw [cont_def] at hf, rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := h h2 h3, rw [hg], rw [hg], have h5 := abs_abs_sub_le (f x) (f a), have h6 := lt_of_le_of_lt h5 h4, exact h6"
+      ]
+    },
+    "cont.13": {
+      "name": "Практика: положительное остаётся положительным рядом",
+      "teaches": "Если f непрерывна в a и f a положительно, то f x положительно рядом с a",
+      "hints": [
+        "Непрерывная функция остаётся положительной рядом с точкой, где её значение положительно. Карта lim_pos из мира «Предел произведения» и есть готовый ответ.",
+        "Раскрой hf картой cont_def и дай hf и hp карте lim_pos: это цель.",
+        "rw [cont_def] at hf, have h := lim_pos hf hp, exact h"
+      ]
+    },
+    "cont.14": {
+      "name": "Босс: композиция непрерывных функций",
+      "teaches": "Если f непрерывна в a, а g непрерывна в f a, функция, возвращающая g (f x), непрерывна в a",
+      "hints": [
+        "g (f x) подставляет x в f, а потом результат в g. Иди в обратном порядке. Передай полученное e в g и получишь запас c. Передай это c в f вместо e и получишь запас d. Если x ближе чем на d к a, то f x ближе чем на c к f a, и тогда g (f x) ближе чем на e к g (f a). f x может быть равно f a, поэтому со стороны g используй cont_near.",
+        "Раскрой цель и hf картами cont_def и lim_def и дважды примени intro. Дай hg и h карте cont_near, потом obtain и cases. Примени hf к hc, потом obtain, cases, use d, constructor, exact hd, три intro. Дай обе гипотезы в h3: abs (f x - f a) < c, и примени h2: abs (g (f x) - g (f a)) < e. Дважды перепиши цель с помощью hs, и они совпадут.",
+        "rw [cont_def], rw [lim_def], rw [cont_def] at hf, rw [lim_def] at hf, intro, intro, have h2 := cont_near hg h, obtain h2, cases hc, apply hf at hc, obtain hc, cases hd, use d, constructor, exact hd, intro, intro, intro, have h6 := h3 h4 h5, apply h2 at h6, rw [hs], rw [hs], exact h6"
+      ]
+    },
+    "cont.c1": {
+      "name": "Испытание: функция квадрата непрерывна",
+      "teaches": "Соедини карты, чтобы показать, что x * x непрерывна",
+      "hints": [
+        "g возвращает число, которое берёт, а f умножает его на себя. Определение раскрывать не нужно: хватит двух карт непрерывности.",
+        "Положи cont_id в have с hg и a. Положи cont_mul в have с этой гипотезой дважды и потом hf, и цель получена.",
+        "have h := cont_id hg a, have h2 := cont_mul h h hf, exact h2"
+      ]
+    },
+    "cont.c2": {
+      "name": "Испытание: многочлен непрерывен",
+      "teaches": "Соедини карты, чтобы показать, что x * x + c непрерывна",
+      "hints": [
+        "g возвращает свой вход, u всегда возвращает c, f умножает g на себя, а s складывает f и u. Значит, s равно x * x + c. Соединяй карты непрерывности одну за другой.",
+        "Дай hg и a карте cont_id, эту гипотезу дважды и hf карте cont_mul, hu и a карте cont_const, а два результата и hs карте cont_add, в таком порядке: цель получена.",
+        "have h := cont_id hg a, have h2 := cont_mul h h hf, have h3 := cont_const hu a, have h4 := cont_add h2 h3 hs, exact h4"
+      ]
+    },
+    "cont.c3": {
+      "name": "Испытание: внести предел внутрь",
+      "teaches": "Если предел f равен b, а g непрерывна в b, предел g (f x) равен g b. Предел входит внутрь непрерывной функции",
+      "hints": [
+        "Если g непрерывна, предел можно внести внутрь g. Тот же путь, что у босса: передай полученное e в g, чтобы получить c, и передай это c в f, чтобы получить d.",
+        "Раскрой цель и hf картой lim_def и дважды примени intro. Дай hg и h карте cont_near, потом obtain и cases. Примени hf к hc, потом obtain, cases, use d, constructor, exact hd, три intro. Дай обе гипотезы в h3 и примени h2: abs (g (f x) - g b) < e. Перепиши цель с помощью hs, и они совпадут.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := cont_near hg h, obtain h2, cases hc, apply hf at hc, obtain hc, cases hd, use d, constructor, exact hd, intro, intro, intro, have h6 := h3 h4 h5, apply h2 at h6, rw [hs], exact h6"
+      ]
     }
   },
   "cards": {
@@ -9123,6 +9408,90 @@
     },
     "Rng.lim_squeeze": {
       "about": "Теорема о двух милиционерах: если f ≤ g ≤ s и пределы f и s оба равны L, предел g тоже равен L. Дай have оба предела и оба неравенства."
+    },
+    "Rng.abs_add_one_pos": {
+      "about": "Любой модуль плюс 1 положителен. Положи её в have с числом, чтобы получить 0 < abs a + 1. Используй, когда нужно положительное число, на которое можно делить."
+    },
+    "Rng.mul_sub_mul": {
+      "about": "Делит разность произведений на две разности, меняя по одной стороне. Меняет a * b - c * d на (a - c) * b + c * (b - d)."
+    },
+    "Rng.abs_mul_lt": {
+      "about": "Если abs a < c и abs b < d, то abs (a * b) < c * d. Перемножает две ограниченные величины."
+    },
+    "Rng.lim_zero_mul_zero": {
+      "about": "Произведение двух функций, пределы которых оба равны 0, имеет предел 0. Дай have оба предела и s x = f x * g x."
+    },
+    "Rng.inv_mul_cancel_right": {
+      "about": "Деление на положительное b и умножение на b возвращает исходное. Дай have 0 < b и число a, чтобы получить a * b⁻¹ * b = a."
+    },
+    "Rng.exists_lt_three": {
+      "about": "Для трёх положительных чисел есть положительное e, которое не больше ни одного из них. Всё, что меньше e, меньше всех трёх. Используй, чтобы выполнить три условия сразу."
+    },
+    "Rng.lim_sub_const": {
+      "about": "Если предел f равен L, предел f - L равен 0. Дай have предел и g x = f x - L."
+    },
+    "Rng.pos_of_lt_add": {
+      "about": "Если от прибавления b к a стало больше, b положительно. Дай ей гипотезу a < a + b и получишь 0 < b."
+    },
+    "Rng.lim_pos": {
+      "about": "Если предел положителен, значения рядом с точкой тоже положительны. Дай have предел и 0 < L, чтобы получить гипотезу, что такое d существует."
+    },
+    "Rng.lim_mul_const": {
+      "about": "Если предел f равен L, предел f, умноженной на k, равен k * L для любого числа k. k не обязано быть положительным. Дай have предел и g x = k * f x."
+    },
+    "Rng.abs_mul_sub_lt": {
+      "about": "Если x ближе чем на p к L, y ближе чем на q к M и величина y меньше B, то x * y ближе чем на p * B + q * (abs L + 1) к L * M. Неравенство для предела произведения."
+    },
+    "Rng.lim_mul": {
+      "about": "Предел произведения: если предел f равен L, а предел g равен M, предел f * g равен L * M. Дай have оба предела и s x = f x * g x."
+    },
+    "Rng.lim_zero_mul_near": {
+      "about": "Функция с пределом 0, умноженная на функцию, у которой есть предел, имеет предел 0. Дай have оба предела и s x = f x * g x."
+    },
+    "Rng.cont_def": {
+      "about": "Определение: Cont f a говорит, что f непрерывна в точке a. Предел f в точке a равен значению f a в этой точке. Раскрывай через rw."
+    },
+    "Rng.cont_const": {
+      "about": "Функция, которая всегда возвращает c, непрерывна везде. Дай have f x = c и точку a."
+    },
+    "Rng.cont_id": {
+      "about": "Функция, возвращающая свой вход, непрерывна везде. Дай have f x = x и точку a."
+    },
+    "Rng.cont_add": {
+      "about": "Сумма двух функций, непрерывных в a, непрерывна в a. Дай have обе непрерывности и s x = f x + g x."
+    },
+    "Rng.cont_mul": {
+      "about": "Произведение двух функций, непрерывных в a, непрерывно в a. Дай have обе непрерывности и s x = f x * g x."
+    },
+    "Rng.ne_of_lt": {
+      "about": "Меньшее и большее числа различны. Дай ей гипотезу a < b и получишь a ≠ b."
+    },
+    "Rng.eq_or_ne": {
+      "about": "Два числа равны или различны. Положи её в have с двумя числами и раздели через cases."
+    },
+    "Rng.cont_near": {
+      "about": "При непрерывности можно включить и само a. Дай have непрерывность и 0 < e, чтобы получить гипотезу, что есть d такое, что f x ближе чем на e к f a для каждого x, которое ближе чем на d к a."
+    },
+    "Rng.sub_le_of_le_add": {
+      "about": "Если перенести число, прибавленное справа, налево, оно станет вычитанием. Дай ей гипотезу a ≤ b + c и получишь a - c ≤ b."
+    },
+    "Rng.abs_sub_abs_le": {
+      "about": "Разность величин не больше расстояния. Положи её в have с двумя числами, чтобы получить abs a - abs b ≤ abs (a - b)."
+    },
+    "Rng.abs_abs_sub_le": {
+      "about": "Расстояние между модулями не больше исходного расстояния. Положи её в have с двумя числами, чтобы получить abs (abs a - abs b) ≤ abs (a - b)."
+    },
+    "Rng.cont_abs": {
+      "about": "Если f непрерывна в a, функция, возвращающая abs (f x), тоже непрерывна в a. Дай have непрерывность и g x = abs (f x)."
+    },
+    "Rng.cont_pos": {
+      "about": "Непрерывная функция остаётся положительной рядом с точкой, где её значение положительно. Дай have непрерывность и 0 < f a, чтобы получить гипотезу, что такое d существует."
+    },
+    "Rng.cont_comp": {
+      "about": "Композиция: если f непрерывна в a, а g непрерывна в f a, функция, возвращающая g (f x), непрерывна в a. Дай have обе непрерывности и s x = g (f x)."
+    },
+    "Rng.lim_comp": {
+      "about": "Если предел f равен b, а g непрерывна в b, предел g (f x) равен g b. Предел входит внутрь непрерывной функции. Дай have предел, непрерывность и s x = g (f x)."
     }
   }
 }

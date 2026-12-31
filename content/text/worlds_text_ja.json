@@ -154,6 +154,12 @@
     },
     "limlaw": {
       "name": "極限の法則"
+    },
+    "limmul": {
+      "name": "積の極限"
+    },
+    "cont": {
+      "name": "連続"
     }
   },
   "stages": {
@@ -7770,6 +7776,285 @@
         "定義を3つ開き、introを2回。hfにhを入れ、hsはhに当てます。obtain2回、cases2回、exists_lt_both、obtain、cases、use p、constructor、exact hp、intro3回。h5をh6に当ててcasesで分け、h3とh4に仮定を入れて2つの距離を得ます。abs_lt_ofを当てます。上側は、h2にxを入れ、add_le_add_rightで-Lを足してから、sub_defを逆向きに2回使ってg x - L ≤ s x - Lにします。le_abs_self (s x - L)とle_trans、lt_of_le_of_ltでつなぎます。下側は、h1にxを入れ、同じやり方でf x - L ≤ g x - Lを作ってからneg_le_negを当て、neg_le_abs (f x - L)とつないで閉じます。",
         "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hs, intro, intro, have h3 := hf h, apply hs at h, obtain h3, obtain h, cases hc, cases hd, have h5 := exists_lt_both hc hd, obtain h5, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h5 at h6, cases h6, have h8 := h3 h h6, have h9 := h4 h h7, apply abs_lt_of, have h10 := h2 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, have h12 := le_abs_self (s x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h9, exact h14, have h10 := h1 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, apply neg_le_neg at h11, have h12 := neg_le_abs (f x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h8, exact h14"
       ]
+    },
+    "limmul.1": {
+      "name": "絶対値に 1 を足すと正",
+      "teaches": "0 < abs a + 1。どんな数でも絶対値に 1 を足せば正。割れる数を作るこつ",
+      "hints": [
+        "新しいワールドです。目標は積の極限です。f の極限が L で g の極限が M なら、f * g の極限は L * M です。途中で e をある数で割って渡す必要があり、割るにはその数が正でなければなりません。abs a は 0 かもしれませんが、abs a + 1 はいつも正です。まずそれを示しましょう。",
+        "abs_nonneg に a を入れて 0 ≤ abs a を取り出し、lt_add_one に abs a を入れて abs a < abs a + 1 を取り出します。2 つを lt_of_le_of_lt でつなげば目標です。",
+        "have h := abs_nonneg a, have h2 := lt_add_one (abs a), have h3 := lt_of_le_of_lt h h2, exact h3"
+      ]
+    },
+    "limmul.2": {
+      "name": "積どうしの差",
+      "teaches": "a * b - c * d = (a - c) * b + c * (b - d)。積どうしの差を、片側ずつ変えた差 2 つに分ける",
+      "hints": [
+        "f x * g x と L * M の差を扱うには、一度に片側だけを変えます。まず a を c に変え、次に b を d に変えます。右辺を展開して、真ん中の c * b が消えるのを確かめましょう。",
+        "sub_mul で (a - c) * b を展開し、mul_sub で c * (b - d) を展開します。右辺は a * b - c * b + (c * b - c * d) になり、sub_add_sub が真ん中を消して a * b - c * d にします。",
+        "rw [sub_mul], rw [mul_sub], rw [sub_add_sub], rfl"
+      ]
+    },
+    "limmul.3": {
+      "name": "積の絶対値を抑える",
+      "teaches": "abs a < c かつ abs b < d なら abs (a * b) < c * d。大きさを抑えた 2 つを掛ける",
+      "hints": [
+        "2 つの数の大きさがそれぞれ c, d より小さければ、積の大きさは c * d より小さくなります。積の絶対値は絶対値の積で、絶対値は 0 以上なので、極限の法則で手に入れたカード mul_lt_mul_of_nonneg が使えます。",
+        "abs_mul で目標を abs a * abs b < c * d に変えます。abs_nonneg に a と b を入れて 0 以上であることを 2 つ取り出し、mul_lt_mul_of_nonneg に 4 つを順に入れれば目標です。",
+        "rw [abs_mul], have h3 := abs_nonneg a, have h4 := abs_nonneg b, have h5 := mul_lt_mul_of_nonneg h3 h1 h4 h2, exact h5"
+      ]
+    },
+    "limmul.4": {
+      "name": "0 に近づく 2 つの積",
+      "teaches": "f と g の極限がどちらも 0 なら f * g の極限も 0。f には e を、g には 1 を渡す",
+      "hints": [
+        "どちらも 0 に近づけば、積も 0 に近づきます。e を半分にする必要はありません。f には e をそのまま、g には 1 を渡せば、積の大きさは e * 1 より小さくなります。d が 2 つ出るので exists_lt_both で合わせます。",
+        "定義を 3 つ開いて intro を 2 回します。hf を h に当て、zero_lt_one を取り出して hg を当てます。obtain 2 回、cases 2 回、exists_lt_both、obtain、cases、use p、constructor、exact hp、intro 3 回。h3 を h5 に当てて cases で分け、h と h2 に仮定を入れて距離を 2 つ得ます。どちらも sub_zero_right で短くして abs_mul_lt に入れると abs (f x * g x) < e * 1 です。mul_one で短くし、目標も sub_zero_right と hs で変えれば同じになります。",
+        "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hg, intro, intro, apply hf at h, have h2 := zero_lt_one, apply hg at h2, obtain h, obtain h2, cases hc, cases hd, have h3 := exists_lt_both hc hd, obtain h3, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h3 at h5, cases h5, have h7 := h h4 h5, have h8 := h2 h4 h6, rw [sub_zero_right] at h7, rw [sub_zero_right] at h8, have h9 := abs_mul_lt h7 h8, rw [mul_one] at h9, rw [sub_zero_right], rw [hs], exact h9"
+      ]
+    },
+    "limmul.5": {
+      "name": "練習: 割ってから掛ける",
+      "teaches": "0 < b なら a * b⁻¹ * b = a。b で割ったものに b を掛ければ元どおり",
+      "hints": [
+        "e を正の数 b で割って渡したあとは、もう一度 b を掛けて e に戻らなければなりません。そのときに使うカードです。b⁻¹ と b をくっつけて 1 にしましょう。",
+        "mul_assoc で a * (b⁻¹ * b) にまとめ、mul_comm で b * b⁻¹ に変えます。mul_inv_of_pos に h を入れて b * b⁻¹ = 1 を得て、それで書き換え、mul_one で短くします。",
+        "rw [mul_assoc], rw [mul_comm b⁻¹ b], have h2 := mul_inv_of_pos h, rw [h2], rw [mul_one], rfl"
+      ]
+    },
+    "limmul.6": {
+      "name": "3 つより小さい正の数",
+      "teaches": "正の数が 3 つあれば、どれよりも大きくない正の数がある。exists_lt_both を 2 回使う",
+      "hints": [
+        "積の極限では d が 3 つ出ます。3 つすべての内側にいるには、どれよりも大きくない正の数が必要です。2 つ用のカード exists_lt_both を 2 回使えばできます。まず b と c をまとめ、出てきた数を a とまとめましょう。",
+        "exists_lt_both に hb と hc を入れ、obtain、cases で d を得ます。もう一度 exists_lt_both に ha と hd を入れ、obtain、cases で e を得ます。use e、constructor、exact he、intro 2 回。h2 を h3 に当てて cases で分けると y < a と y < d です。constructor で分け、前は h3 で閉じ、後ろは h を h4 に当てれば出ます。",
+        "have h := exists_lt_both hb hc, obtain h, cases hd, have h2 := exists_lt_both ha hd, obtain h2, cases he, use e, constructor, exact he, intro, intro, apply h2 at h3, cases h3, constructor, exact h3, apply h at h4, exact h4"
+      ]
+    },
+    "limmul.7": {
+      "name": "極限を 0 に移す",
+      "teaches": "f の極限が L なら f - L の極限は 0。同じ d をそのまま出す",
+      "hints": [
+        "f x が L に近づくということは、f x - L が 0 に近づくということと同じです。g が f x - L を出す関数なら、g の極限は 0 です。受け取った e をそのまま渡し、受け取った d をそのまま出しましょう。",
+        "定義を開いて intro 2 回、hf を h に当て、obtain、cases、use c、constructor、exact hc、intro 3 回。sub_zero_right と hg で目標を abs (f x - L) < e に変え、h に h2 と h3 を入れればそれです。",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, rw [sub_zero_right], rw [hg], have h4 := h h2 h3, exact h4"
+      ]
+    },
+    "limmul.8": {
+      "name": "練習: 足して大きくなったなら正",
+      "teaches": "a < a + b なら 0 < b",
+      "hints": [
+        "a に b を足して大きくなったなら、b は正です。次のステージで使うカードです。大小ワールドの sub_pos で、差が正であることから始めましょう。",
+        "sub_pos に h を入れると 0 < a + b - a です。add_comm で b + a - a に変え、add_sub_cancel で短くすれば 0 < b です。",
+        "have h2 := sub_pos h, rw [add_comm] at h2, rw [add_sub_cancel] at h2, exact h2"
+      ]
+    },
+    "limmul.9": {
+      "name": "極限が正なら近くでも正",
+      "teaches": "f の極限 L が正なら、a の近くで f x も正。e として L 自身を渡す",
+      "hints": [
+        "極限が正なら、a の近くの関数の値も正です。今回は e を自分で選びます。L 自身を渡しましょう。f x が L から L の内側にあれば、0 より下には行けません。",
+        "hf を開き、have に hf と hL を入れてから obtain、cases、use c、constructor、exact hc、intro 3 回。h に仮定を 2 つ入れると abs (f x - L) < L です。neg_le_abs に f x - L を入れて lt_of_le_of_lt でつなぐと -(f x - L) < L になり、neg_sub で L - f x < L になります。add_lt_add_right で f x を足し、sub_add_cancel で短くすると L < L + f x です。pos_of_lt_add を当てれば目標です。",
+        "rw [lim_def] at hf, have h := hf hL, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := h h2 h3, have h5 := neg_le_abs (f x - L), have h6 := lt_of_le_of_lt h5 h4, rw [neg_sub] at h6, have h7 := add_lt_add_right h6 (f x), rw [sub_add_cancel] at h7, apply pos_of_lt_add at h7, exact h7"
+      ]
+    },
+    "limmul.10": {
+      "name": "どんな数を掛けても",
+      "teaches": "f の極限が L なら k * f の極限は k * L。k は正でなくてよい。e を abs k + 1 で割って渡す",
+      "hints": [
+        "極限ワールドのボスは正の k だけを扱いました。今度は k がどんな数でもかまいません。k では割れませんが、abs k + 1 でなら割れます。e を abs k + 1 で割って f に渡しましょう。abs k は abs k + 1 より小さいので、積は e より小さくなります。",
+        "定義を開いて intro 2 回。abs_add_one_pos に k を入れ、inv_pos と mul_pos で 0 < e * (abs k + 1)⁻¹ を作って hf を当てます。obtain、cases、use c、constructor、exact hc、intro 3 回。h4 に仮定を 2 つ入れて距離を得て、lt_add_one に abs k を入れたものと一緒に abs_mul_lt に入れます。mul_comm で順番を変え、inv_mul_cancel_right に h2 と e を入れて得た等式で右辺を e に短くします。目標は hg と mul_sub の逆向きで同じ形にします。",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := abs_add_one_pos k, have h3 := inv_pos h2, have h4 := mul_pos h h3, apply hf at h4, obtain h4, cases hc, use c, constructor, exact hc, intro, intro, intro, have h7 := h4 h5 h6, have h8 := lt_add_one (abs k), have h9 := abs_mul_lt h8 h7, rw [mul_comm (abs k + 1) (e * (abs k + 1)⁻¹)] at h9, have h10 := inv_mul_cancel_right h2 e, rw [h10] at h9, rw [hg], rw [← mul_sub], exact h9"
+      ]
+    },
+    "limmul.11": {
+      "name": "積の差を抑える",
+      "teaches": "x が L の近く、y が M の近くで、y の大きさが B より小さければ、x * y は L * M の近く。ボスで使う不等式を先に作る",
+      "hints": [
+        "ボスで使う不等式です。x * y - L * M を (x - L) * y + L * (y - M) に分けます。前の部分は p * B より小さく、後ろの部分は abs L が abs L + 1 より小さいので (abs L + 1) * q より小さくなります。このワールドで手に入れたカード 2 枚で足ります。",
+        "mul_sub_mul で目標を分けます。abs_mul_lt に h1 と h2 を入れ、lt_add_one に abs L を入れたものと h3 をもう一度 abs_mul_lt に入れます。後のものは mul_comm で q * (abs L + 1) に変えます。2 つを abs_add_lt に入れれば目標です。",
+        "rw [mul_sub_mul], have h4 := abs_mul_lt h1 h2, have h5 := lt_add_one (abs L), have h6 := abs_mul_lt h5 h3, rw [mul_comm (abs L + 1) q] at h6, have h7 := abs_add_lt h4 h6, exact h7"
+      ]
+    },
+    "limmul.12": {
+      "name": "ボス: 積の極限",
+      "teaches": "f の極限が L で g の極限が M なら f * g の極限は L * M。d を 3 つ求めて exists_lt_three で合わせる",
+      "hints": [
+        "このワールドの目標です。必要なものは 3 つです。g の大きさが abs M + 1 より小さいこと (lim_bound)、f x が L から「e の半分を abs M + 1 で割ったもの」の内側にあること、g x が M から「e の半分を abs L + 1 で割ったもの」の内側にあること。そうすれば前のステージのカードが、差を e の半分 2 つの和より小さく抑えます。長いですが、一歩一歩はどれもやったことがあるものです。",
+        "まず lim_bound に hg を入れておきます。定義を 3 つ開いて intro 2 回、mul_half_pos を当てます。abs_add_one_pos に M を入れ、inv_pos と mul_pos で正の数を作って hf を当てます。L でも同じようにして hg を当てます。obtain 3 回、cases 3 回、exists_lt_three に hd, hc, hp を入れて obtain、cases、use q、constructor、exact hq、intro 3 回。h11 を h12 に当てて cases を 2 回すると、x は 3 つの範囲の中です。h9, h8, h10 に仮定を入れて事実を 3 つ得て、abs_mul_sub_lt に入れます。inv_mul_cancel_right に h3 と e * half、h6 と e * half を入れて得た等式 2 つで右辺を e * half + e * half に短くし、half_add_half で e にします。目標を hs で変えれば同じです。",
+        "have h := lim_bound hg, rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hg, intro, intro, apply mul_half_pos at h2, have h3 := abs_add_one_pos M, have h4 := inv_pos h3, have h5 := mul_pos h2 h4, apply hf at h5, have h6 := abs_add_one_pos L, have h7 := inv_pos h6, have h8 := mul_pos h2 h7, apply hg at h8, obtain h, obtain h5, obtain h8, cases hc, cases hd, cases hp, have h11 := exists_lt_three hd hc hp, obtain h11, cases hq, use q, constructor, exact hq, intro, intro, intro, apply h11 at h12, cases h12, cases h13, have h15 := h9 h h12, have h16 := h8 h h13, have h17 := h10 h h14, have h18 := abs_mul_sub_lt h15 h16 h17, have h19 := inv_mul_cancel_right h3 (e * half), rw [h19] at h18, have h20 := inv_mul_cancel_right h6 (e * half), rw [h20] at h18, rw [half_add_half] at h18, rw [hs], exact h18"
+      ]
+    },
+    "limmul.c1": {
+      "name": "挑戦: 2 乗の関数の極限",
+      "teaches": "カードをつないで x * x の極限を求める。定義を開く必要はない",
+      "hints": [
+        "g は受け取った数をそのまま出し、f はそれを 2 回掛けます。f の a での極限は a * a です。定義を開かなくてもかまいません。極限カード 2 枚で足ります。",
+        "have に lim_id をのせて hg と a を入れると Lim g a a です。have に lim_mul をのせて、その仮定を 2 回、そして hf を入れれば目標です。",
+        "have h := lim_id hg a, have h2 := lim_mul h h hf, exact h2"
+      ]
+    },
+    "limmul.c2": {
+      "name": "挑戦: 0 に近づく関数に掛ける",
+      "teaches": "f の極限が 0 で g に極限があれば f * g の極限は 0。積の極限カード 1 枚で終わる",
+      "hints": [
+        "極限の法則ワールドでは、g の大きさがどこでも M より小さくなければなりませんでした。今は g に極限がありさえすれば十分です。積の極限カードを使って 0 * M を短くしましょう。",
+        "have に lim_mul をのせて hf, hg, hs を入れると Lim s a (0 * M) です。zero_mul で 0 * M を 0 に短くすれば目標です。",
+        "have h := lim_mul hf hg hs, rw [zero_mul] at h, exact h"
+      ]
+    },
+    "cont.1": {
+      "name": "連続",
+      "teaches": "新しい言葉 Cont f a と定義カード cont_def: f の a での極限が関数の値 f a と等しい。定数関数は連続",
+      "hints": [
+        "新しいワールドです。Cont f a は f が a で連続だという意味です。意味は定義カード cont_def にあります。f の a での極限が、ちょうどその場所の値 f a だということです。極限は a での値を見ませんでしたが、連続はその値まで合っていなければなりません。いつも c を出す関数が連続であることを示しましょう。",
+        "cont_def で開くと Lim f a (f a) です。hf で f a を c に変えると Lim f a c になり、apply に lim_const をのせれば残るのは hf です。",
+        "rw [cont_def], rw [hf], apply lim_const, exact hf"
+      ]
+    },
+    "cont.2": {
+      "name": "練習: そのまま出す関数",
+      "teaches": "f x = x の関数はどこでも連続",
+      "hints": [
+        "受け取った数をそのまま出す関数も連続です。前のステージと同じ道です。定義を開き、関数の値を変えてから極限カードを使いましょう。",
+        "cont_def で開き、hf で f a を a に変えると Lim f a a です。apply に lim_id をのせて hf で閉じます。",
+        "rw [cont_def], rw [hf], apply lim_id, exact hf"
+      ]
+    },
+    "cont.3": {
+      "name": "連続な 2 つの和",
+      "teaches": "f と g が a で連続なら f + g も a で連続。和の極限カードからすぐ出る",
+      "hints": [
+        "連続な関数を 2 つ足しても連続です。連続は極限が関数の値だということなので、定義を開いて和の極限カードを使えばできます。最後に s a を f a + g a に変えて形を合わせましょう。",
+        "目標と hf, hg を cont_def で開きます。lim_add に hf, hg, hs を入れると Lim s a (f a + g a) です。目標の s a を hs で変えれば同じです。",
+        "rw [cont_def], rw [cont_def] at hf, rw [cont_def] at hg, have h := lim_add hf hg hs, rw [hs], exact h"
+      ]
+    },
+    "cont.4": {
+      "name": "練習: 連続な 2 つの積",
+      "teaches": "f と g が a で連続なら f * g も a で連続",
+      "hints": [
+        "積も同じです。前のステージと同じ道で、積の極限カードを使いましょう。",
+        "目標と hf, hg を cont_def で開きます。lim_mul に hf, hg, hs を入れ、目標の s a を hs で変えれば同じです。",
+        "rw [cont_def], rw [cont_def] at hf, rw [cont_def] at hg, have h := lim_mul hf hg hs, rw [hs], exact h"
+      ]
+    },
+    "cont.5": {
+      "name": "連続なら極限は関数の値",
+      "teaches": "f が a で連続で極限が L なら L = f a。極限はひとつだけ",
+      "hints": [
+        "連続な関数の極限を求めるには、数を入れてみるだけで足ります。極限が L だと言われても、極限はひとつだけなので、L は f a でしかありえません。",
+        "hf を cont_def で開き、lim_unique に hL と hf を入れれば L = f a です。",
+        "rw [cont_def] at hf, have h := lim_unique hL hf, exact h"
+      ]
+    },
+    "cont.6": {
+      "name": "練習: 小さければ異なる",
+      "teaches": "a < b なら a ≠ b",
+      "hints": [
+        "大小ワールドで、a < b なら b ≠ a であることを示しました。逆向きも必要です。等しいと受け取っておいて矛盾を作りましょう。",
+        "intro で a = b を受け取ります。それで h を書き換えると b < b になり、lt_irrefl を当てれば False です。",
+        "intro, rw [h2] at h, apply lt_irrefl at h, exact h"
+      ]
+    },
+    "cont.7": {
+      "name": "等しいか異なるか",
+      "teaches": "2 つの数は等しいか異なる。順序の公理 lt_trichotomy から出る",
+      "hints": [
+        "2 つの数は等しいか異なるかです。当たり前に見えますが、これも順序の公理から取り出します。lt_trichotomy がくれる 3 つの場合のうち、2 つは異なる側で、1 つは等しい側です。",
+        "lt_trichotomy に a と b を入れて cases で分けます。a < b なら right を選んで ne_of_lt を当てます。もう一度 cases で分け、a = b なら left、b < a なら right を選んで ne_of_gt を当てます。",
+        "have h := lt_trichotomy a b, cases h, right, apply ne_of_lt, exact h, cases h, left, exact h, right, apply ne_of_gt, exact h"
+      ]
+    },
+    "cont.8": {
+      "name": "a 自身も入れる",
+      "teaches": "連続なら x ≠ a という条件はいらない。x = a なら距離は 0",
+      "hints": [
+        "極限の定義は a でない x だけを見ました。連続なら a 自身を入れてもかまいません。x が a なら f x と f a の距離が 0 だからです。前のステージのカードで、x = a の場合とそうでない場合に分けましょう。",
+        "hf を cont_def と lim_def で開き、have に hf と he を入れてから obtain、cases、use c、constructor、exact hc、intro 2 回。eq_or_ne に x と a を入れて cases で分けます。x = a ならそれで書き換え、sub_self と abs_zero で短くして he で閉じます。x ≠ a なら h に h3 と h2 を入れれば目標です。",
+        "rw [cont_def] at hf, rw [lim_def] at hf, have h := hf he, obtain h, cases hc, use c, constructor, exact hc, intro, intro, have h3 := eq_or_ne x a, cases h3, rw [h3], rw [sub_self], rw [abs_zero], exact he, have h4 := h h3 h2, exact h4"
+      ]
+    },
+    "cont.9": {
+      "name": "練習: 足したものを移す",
+      "teaches": "a ≤ b + c なら a - c ≤ b",
+      "hints": [
+        "右側に足されている c を左側に移すと引き算になります。次のステージで使うカードです。両側に -c を足しましょう。",
+        "add_le_add_right に h と -c を入れると a + -c ≤ b + c + -c です。add_neg_cancel_right で右辺を b に短くし、sub_def を逆向きに使って左辺を a - c にします。",
+        "have h2 := add_le_add_right h (-c), rw [add_neg_cancel_right] at h2, rw [← sub_def] at h2, exact h2"
+      ]
+    },
+    "cont.10": {
+      "name": "絶対値の差",
+      "teaches": "abs a - abs b ≤ abs (a - b)。大きさの差は距離より大きくない",
+      "hints": [
+        "2 つの数の大きさの差は、2 つの数の距離より大きくありません。a を (a - b) + b と見て三角不等式に入れましょう。",
+        "abs_add に a - b と b を入れ、sub_add_cancel で左辺を abs a に短くすると abs a ≤ abs (a - b) + abs b です。sub_le_of_le_add を当てれば目標です。",
+        "have h := abs_add (a - b) b, rw [sub_add_cancel] at h, apply sub_le_of_le_add at h, exact h"
+      ]
+    },
+    "cont.11": {
+      "name": "練習: 両側から",
+      "teaches": "abs (abs a - abs b) ≤ abs (a - b)。前のステージを両向きに使って絶対値をかぶせる",
+      "hints": [
+        "前のステージの不等式は a と b を入れ替えても成り立ちます。すると abs a - abs b もその反数も距離以下なので、絶対値ワールドの abs_le_of で絶対値をかぶせられます。",
+        "abs_sub_abs_le に a, b を入れ、もう一度 b, a を入れます。2 つ目で neg_sub を逆向きに使って abs b - abs a を -(abs a - abs b) に、b - a を -(a - b) に変え、abs_neg で符号を消します。2 つを abs_le_of に入れれば目標です。",
+        "have h := abs_sub_abs_le a b, have h2 := abs_sub_abs_le b a, rw [← neg_sub (abs a) (abs b)] at h2, rw [← neg_sub a b] at h2, rw [abs_neg] at h2, have h3 := abs_le_of h h2, exact h3"
+      ]
+    },
+    "cont.12": {
+      "name": "絶対値をかぶせた関数",
+      "teaches": "f が a で連続なら、abs (f x) を出す関数も a で連続",
+      "hints": [
+        "g が f x の絶対値を出す関数なら、f が連続なところで g も連続です。abs (f x) と abs (f a) の距離は、f x と f a の距離より大きくないからです。受け取った e をそのまま渡しましょう。",
+        "定義をすべて開いて intro 2 回、hf を h に当て、obtain、cases、use c、constructor、exact hc、intro 3 回。h に仮定を 2 つ入れて abs (f x - f a) < e を得ます。目標を hg で 2 回書き換え、abs_abs_sub_le に f x と f a を入れたものと lt_of_le_of_lt でつなげば目標です。",
+        "rw [cont_def], rw [cont_def] at hf, rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := h h2 h3, rw [hg], rw [hg], have h5 := abs_abs_sub_le (f x) (f a), have h6 := lt_of_le_of_lt h5 h4, exact h6"
+      ]
+    },
+    "cont.13": {
+      "name": "練習: 正の数は近くでも正",
+      "teaches": "f が a で連続で f a が正なら、a の近くで f x も正",
+      "hints": [
+        "連続な関数は、値が正のところの近くでも正です。積の極限ワールドで手に入れたカード lim_pos がそのまま答えです。",
+        "hf を cont_def で開き、lim_pos に hf と hp を入れれば目標です。",
+        "rw [cont_def] at hf, have h := lim_pos hf hp, exact h"
+      ]
+    },
+    "cont.14": {
+      "name": "ボス: 連続な関数の合成",
+      "teaches": "f が a で連続で g が f a で連続なら、g (f x) を出す関数も a で連続",
+      "hints": [
+        "g (f x) は x を f に入れ、出てきた数をさらに g に入れたものです。逆向きにたどりましょう。受け取った e を g に渡すと範囲 c が出ます。その c を e の代わりに f に渡すと範囲 d が出ます。x が a から d の内側なら f x は f a から c の内側で、すると g (f x) は g (f a) から e の内側です。f x が f a と等しいこともあるので、g の側には cont_near を使います。",
+        "目標と hf を cont_def と lim_def で開いて intro 2 回。cont_near に hg と h を入れて obtain、cases。hf を hc に当てて obtain、cases、use d、constructor、exact hd、intro 3 回。h3 に仮定を 2 つ入れると abs (f x - f a) < c で、h2 を当てると abs (g (f x) - g (f a)) < e です。目標を hs で 2 回書き換えれば同じです。",
+        "rw [cont_def], rw [lim_def], rw [cont_def] at hf, rw [lim_def] at hf, intro, intro, have h2 := cont_near hg h, obtain h2, cases hc, apply hf at hc, obtain hc, cases hd, use d, constructor, exact hd, intro, intro, intro, have h6 := h3 h4 h5, apply h2 at h6, rw [hs], rw [hs], exact h6"
+      ]
+    },
+    "cont.c1": {
+      "name": "挑戦: 2 乗の関数は連続",
+      "teaches": "カードをつないで x * x が連続であることを示す",
+      "hints": [
+        "g は受け取った数をそのまま出し、f はそれを 2 回掛けます。定義を開かなくてもかまいません。連続カード 2 枚で足ります。",
+        "have に cont_id をのせて hg と a を入れます。have に cont_mul をのせて、その仮定を 2 回、そして hf を入れれば目標です。",
+        "have h := cont_id hg a, have h2 := cont_mul h h hf, exact h2"
+      ]
+    },
+    "cont.c2": {
+      "name": "挑戦: 多項式は連続",
+      "teaches": "カードをつないで x * x + c が連続であることを示す",
+      "hints": [
+        "g は受け取った数をそのまま、u はいつも c を、f は g を 2 回掛けたものを、s は f と u の和を出します。s は x * x + c です。連続カードを順につなぎましょう。",
+        "cont_id に hg と a、cont_mul にその仮定 2 つと hf、cont_const に hu と a、cont_add に 2 つと hs を順に入れれば目標です。",
+        "have h := cont_id hg a, have h2 := cont_mul h h hf, have h3 := cont_const hu a, have h4 := cont_add h2 h3 hs, exact h4"
+      ]
+    },
+    "cont.c3": {
+      "name": "挑戦: 極限を中へ",
+      "teaches": "f の極限が b で g が b で連続なら、g (f x) の極限は g b。極限を連続な関数の中に入れる",
+      "hints": [
+        "g が連続なら、極限を g の中に入れられます。ボスと同じ道です。受け取った e を g に渡して c を得て、その c を f に渡して d を得ましょう。",
+        "目標と hf を lim_def で開いて intro 2 回。cont_near に hg と h を入れて obtain、cases。hf を hc に当てて obtain、cases、use d、constructor、exact hd、intro 3 回。h3 に仮定を 2 つ入れて h2 を当てると abs (g (f x) - g b) < e です。目標を hs で書き換えれば同じです。",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := cont_near hg h, obtain h2, cases hc, apply hf at hc, obtain hc, cases hd, use d, constructor, exact hd, intro, intro, intro, have h6 := h3 h4 h5, apply h2 at h6, rw [hs], exact h6"
+      ]
     }
   },
   "cards": {
@@ -9123,6 +9408,90 @@
     },
     "Rng.lim_squeeze": {
       "about": "はさみうちの定理: f ≤ g ≤ sで、fとsの極限がどちらもLなら、gの極限もLです。haveに極限2つと不等式2つを入れます。"
+    },
+    "Rng.abs_add_one_pos": {
+      "about": "どんな数でも絶対値に 1 を足せば正です。have にのせて数を入れると 0 < abs a + 1 ができます。割るための正の数が必要なときに使います。"
+    },
+    "Rng.mul_sub_mul": {
+      "about": "積どうしの差を、片側ずつ変えた差 2 つに分けます。a * b - c * d を (a - c) * b + c * (b - d) に変えます。"
+    },
+    "Rng.abs_mul_lt": {
+      "about": "abs a < c かつ abs b < d なら abs (a * b) < c * d です。大きさを抑えた 2 つを掛けます。"
+    },
+    "Rng.lim_zero_mul_zero": {
+      "about": "極限がどちらも 0 の 2 つの関数の積は、極限が 0 です。have に極限 2 つと s x = f x * g x を入れます。"
+    },
+    "Rng.inv_mul_cancel_right": {
+      "about": "正の数 b で割ったものに b を掛ければ元どおりです。have に 0 < b と数 a を入れると a * b⁻¹ * b = a ができます。"
+    },
+    "Rng.exists_lt_three": {
+      "about": "正の数が 3 つあれば、どれよりも大きくない正の数 e があります。e より小さい数は 3 つすべてより小さくなります。3 つの条件を一度に満たすときに使います。"
+    },
+    "Rng.lim_sub_const": {
+      "about": "f の極限が L なら f - L の極限は 0 です。have に極限と g x = f x - L を入れます。"
+    },
+    "Rng.pos_of_lt_add": {
+      "about": "a に b を足して大きくなったなら b は正です。仮定 a < a + b を入れると 0 < b が出ます。"
+    },
+    "Rng.lim_pos": {
+      "about": "極限が正なら、その点の近くで関数の値も正です。have に極限と 0 < L を入れると、そのような d があるという仮定が出ます。"
+    },
+    "Rng.lim_mul_const": {
+      "about": "f の極限が L なら、どんな数 k を掛けた関数の極限も k * L です。k は正でなくてかまいません。have に極限と g x = k * f x を入れます。"
+    },
+    "Rng.abs_mul_sub_lt": {
+      "about": "x が L から p の内側、y が M から q の内側で、y の大きさが B より小さければ、x * y は L * M から p * B + q * (abs L + 1) の内側です。積の極限で使う不等式です。"
+    },
+    "Rng.lim_mul": {
+      "about": "積の極限: f の極限が L で g の極限が M なら f * g の極限は L * M です。have に極限 2 つと s x = f x * g x を入れます。"
+    },
+    "Rng.lim_zero_mul_near": {
+      "about": "極限が 0 の関数に、極限のある関数を掛けると極限は 0 です。have に極限 2 つと s x = f x * g x を入れます。"
+    },
+    "Rng.cont_def": {
+      "about": "定義: Cont f a は f が a で連続だという意味です。f の a での極限が、その場所の値 f a と等しいということです。rw で開いて使います。"
+    },
+    "Rng.cont_const": {
+      "about": "いつも c を出す関数はどこでも連続です。have に f x = c と点 a を入れます。"
+    },
+    "Rng.cont_id": {
+      "about": "受け取った数をそのまま出す関数はどこでも連続です。have に f x = x と点 a を入れます。"
+    },
+    "Rng.cont_add": {
+      "about": "a で連続な 2 つの関数の和は a で連続です。have に連続 2 つと s x = f x + g x を入れます。"
+    },
+    "Rng.cont_mul": {
+      "about": "a で連続な 2 つの関数の積は a で連続です。have に連続 2 つと s x = f x * g x を入れます。"
+    },
+    "Rng.ne_of_lt": {
+      "about": "小さい数と大きい数は異なります。仮定 a < b を入れると a ≠ b が出ます。"
+    },
+    "Rng.eq_or_ne": {
+      "about": "2 つの数は等しいか異なるかです。have にのせて数を 2 つ入れ、cases で分けて使います。"
+    },
+    "Rng.cont_near": {
+      "about": "連続なら a 自身も入れてかまいません。have に連続と 0 < e を入れると、a から d の内側のすべての x で f x が f a から e の内側になる d があるという仮定が出ます。"
+    },
+    "Rng.sub_le_of_le_add": {
+      "about": "右側に足されている数を左側に移すと引き算になります。仮定 a ≤ b + c を入れると a - c ≤ b が出ます。"
+    },
+    "Rng.abs_sub_abs_le": {
+      "about": "大きさの差は距離より大きくありません。have にのせて数を 2 つ入れると abs a - abs b ≤ abs (a - b) ができます。"
+    },
+    "Rng.abs_abs_sub_le": {
+      "about": "絶対値どうしの距離は、もとの距離より大きくありません。have にのせて数を 2 つ入れると abs (abs a - abs b) ≤ abs (a - b) ができます。"
+    },
+    "Rng.cont_abs": {
+      "about": "f が a で連続なら、abs (f x) を出す関数も a で連続です。have に連続と g x = abs (f x) を入れます。"
+    },
+    "Rng.cont_pos": {
+      "about": "連続な関数は、値が正のところの近くでも正です。have に連続と 0 < f a を入れると、そのような d があるという仮定が出ます。"
+    },
+    "Rng.cont_comp": {
+      "about": "合成: f が a で連続で g が f a で連続なら、g (f x) を出す関数も a で連続です。have に連続 2 つと s x = g (f x) を入れます。"
+    },
+    "Rng.lim_comp": {
+      "about": "f の極限が b で g が b で連続なら、g (f x) の極限は g b です。極限を連続な関数の中に入れます。have に極限、連続、s x = g (f x) を入れます。"
     }
   }
 }

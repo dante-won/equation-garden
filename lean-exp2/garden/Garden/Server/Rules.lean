@@ -77,7 +77,7 @@ def baseConstants : List Name := [
   ``LT.lt, ``Rng.instLT, ``Rng.le, ``Rng.instLE, ``Rng.abs, ``Rng.half,
   ``Garden.RingData.lt, ``Garden.RingData.abs,
   -- the limit of the real number tree: a definition, opened by the card `lim_def`
-  ``Rng.Lim,
+  ``Rng.Lim, ``Rng.Cont,
   -- the sets of the logic tree: what `∈`, `∩`, `∪`, `\`, `⊆` and `ᶜ` are made of
   ``Sets.Set, ``Sets.U, ``Sets.Set.Mem, ``Sets.instMembershipSet, ``Sets.Set.inter, ``Sets.instInterSet,
   ``Sets.Set.union, ``Sets.instUnionSet, ``Sets.Set.diff, ``Sets.instSDiffSet, ``Sets.Set.Subset,

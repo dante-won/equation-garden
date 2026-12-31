@@ -150,7 +150,7 @@ Mathlib 는 쓰지 않는다. 같은 날 둘째 묶음으로 "극한"(`limit`, 1
 
 ## 7. 지도
 
-정원 지도의 여덟째 나무다. 등불은 다섯이다. 첫 묶음의 셋이 한 줄로 서고 그 위로 극한의 둘이 이어진다(`TreeLayout.REAL_PLANNED`). 잎은 청록(`REAL_FOLIAGE`)이다.
+정원 지도의 여덟째 나무다. 등불은 일곱이다. 첫 묶음의 셋이 한 줄로 서고 그 위로 극한의 둘, 곱의 극한과 연속이 이어진다(`TreeLayout.REAL_PLANNED`). 잎은 청록(`REAL_FOLIAGE`)이다.
 
 ## 8. 극한 묶음 (2026-12-30)
 
@@ -225,13 +225,94 @@ def Lim (f : R → R) (a L : R) : Prop :=
 | 식의 나무 | 함수 글자를 수에 쓴 식(`f x`)을 연산 마디로 보낸다. 자리 고르기가 그 안의 수를 집을 수 있다 |
 | 서버 | `Lim` 은 카드 없이도 판에 나올 수 있는 말이다 |
 
-## 9. 다음에 이을 것
+## 9. 곱의 극한과 연속 묶음 (2026-12-31)
+
+셋째 묶음은 월드 둘이다: "곱의 극한"(`limmul`, 14판)과 "연속"(`cont`, 17판). "곱의 극한"은 극한의 법칙의 보스(limlaw.12)를 깨면 열리고 "연속"은 곱의 극한의 보스(limmul.12)를 깨면 열린다.
+새 규칙 카드는 없다. 받는 것은 정의 카드 `cont_def` 하나이고 나머지 27장은 판에서 증명해 얻는다.
+
+### 곱의 극한을 얻는 길
+
+`f x * g x - L * M` 을 `(f x - L) * g x + L * (g x - M)` 으로 나눈다(limmul.2). 앞쪽은 `g x` 의 크기가 갇혀 있어야 작아지므로 극한 월드의 `lim_bound` 로 `abs M + 1` 에 가둔다.
+`e` 를 나눠 건넬 수는 양수여야 하는데 `L` 이나 `M` 은 0 일 수 있다. 그래서 `abs M + 1` 과 `abs L + 1` 로 나눈다(limmul.1 이 이 수가 양수임을 준다).
+보스(limmul.12)는 `d` 를 셋 얻고 `exists_lt_three`(limmul.6)로 맞춘다. 부등식 계산은 앞 판의 카드 `abs_mul_sub_lt`(limmul.11)에 모아 두어 보스에서는 한 번에 쓴다.
+보스는 44수로 이 나무에서 가장 길다. 걸음마다 앞 판에서 해 본 것이고, 발상은 limmul.1 과 limmul.11 에서 먼저 익힌다.
+
+### 연속의 정의
+
+```lean
+def Cont (f : R → R) (a : R) : Prop := Lim f a (f a)
+```
+
+한 점에서의 연속이다. 정의 카드 `cont_def` 를 `rw` 에 올리면 `Lim f a (f a)` 로 풀린다. `Lim` 과 같이 `irreducible` 로 닫아 두었다.
+연속이면 `x ≠ a` 라는 조건 없이 쓸 수 있다는 것(`cont_near`, cont.8)이 합성의 열쇠다. 안쪽 함수의 값 `f x` 가 `f a` 와 같을 수 있기 때문이다.
+"같거나 다르다"(`eq_or_ne`, cont.7)는 공리로 받지 않고 순서의 공리 `lt_trichotomy` 에서 꺼낸다.
+
+### 함수의 합성
+
+합성도 람다 없이 이름과 가정으로 적는다: `s` 가 `f` 다음에 `g` 를 한 함수라는 것은 `hs : ∀ x, s x = g (f x)` 가 말한다.
+칠판은 `g (f x)` 를 그대로 보여 준다. 합성이 처음 나오는 보스(cont.14)에서 팁 `compose` 가 뜬다.
+팁은 셋이다: 곱의 극한의 길(limmul.1), 연속이라는 말(cont.1), 합성 읽는 법(cont.14).
+
+### 곱의 극한 (본줄기 12, 도전 2)
+
+| 판 | 이름 | 정리 | 문장 | 기준 |
+| --- | --- | --- | --- | --- |
+| 1 | 절댓값에 1을 더하면 양수 | `abs_add_one_pos` | `∀ (a : R), 0 < abs a + 1` | 4 |
+| 2 | 곱끼리의 차 | `mul_sub_mul` | `∀ (a b c d : R), a * b - c * d = (a - c) * b + c * (b - d)` | 4 |
+| 3 | 곱의 절댓값 가두기 | `abs_mul_lt` | `∀ (a b c d : R), abs a < c → abs b < d → abs (a * b) < c * d` | 5 |
+| 4 | 0으로 가는 둘의 곱 | `lim_zero_mul_zero` | `∀ (f g s : R → R) (a : R), Lim f a 0 → Lim g a 0 → (∀ (x : R), s x = f x * g x) → Lim s a 0` | 32 |
+| 5 | 연습: 나눴다가 곱하기 | `inv_mul_cancel_right` | `∀ (a b : R), 0 < b → a * b⁻¹ * b = a` | 6 |
+| 6 | 셋보다 작은 양수 | `exists_lt_three` | `∀ (a b c : R), 0 < a → 0 < b → 0 < c → ∃ e, 0 < e ∧ ∀ (y : R), y < e → y < a ∧ y < b ∧ y < c` | 17 |
+| 7 | 극한을 0으로 옮기기 | `lim_sub_const` | `∀ (f g : R → R) (a L : R), Lim f a L → (∀ (x : R), g x = f x - L) → Lim g a 0` | 17 |
+| 8 | 연습: 더해서 커졌으면 양수 | `pos_of_lt_add` | `∀ (a b : R), a < a + b → 0 < b` | 4 |
+| 9 | 극한이 양수이면 근처에서도 양수 | `lim_pos` | `∀ (f : R → R) (a L : R), Lim f a L → 0 < L → ∃ d, 0 < d ∧ ∀ (x : R), x ≠ a → abs (x - a) < d → 0 < f x` | 18 |
+| 10 | 어떤 수를 곱해도 | `lim_mul_const` | `∀ (f g : R → R) (a k L : R), Lim f a L → (∀ (x : R), g x = k * f x) → Lim g a (k * L)` | 25 |
+| 11 | 곱의 차 가두기 | `abs_mul_sub_lt` | `∀ (x y L M p q B : R), abs (x - L) < p → abs y < B → abs (y - M) < q → abs (x * y - L * M) < p * B + q * (abs L + 1)` | 7 |
+| 12 | 보스: 곱의 극한 | `lim_mul` | `∀ (f g s : R → R) (a L M : R), Lim f a L → Lim g a M → (∀ (x : R), s x = f x * g x) → Lim s a (L * M)` | 44 |
+| c1 | 도전: 제곱 함수의 극한 | `lim_sq` | `∀ (f g : R → R) (a : R), (∀ (x : R), g x = x) → (∀ (x : R), f x = g x * g x) → Lim f a (a * a)` | 3 |
+| c2 | 도전: 0으로 가는 함수에 곱하기 | `lim_zero_mul_near` | `∀ (f g s : R → R) (a M : R), Lim f a 0 → Lim g a M → (∀ (x : R), s x = f x * g x) → Lim s a 0` | 3 |
+
+### 연속 (본줄기 14, 도전 3)
+
+| 판 | 이름 | 정리 | 문장 | 기준 |
+| --- | --- | --- | --- | --- |
+| 1 | 연속 | `cont_const` | `∀ (f : R → R) (a c : R), (∀ (x : R), f x = c) → Cont f a` | 4 |
+| 2 | 연습: 그대로 내놓는 함수 | `cont_id` | `∀ (f : R → R) (a : R), (∀ (x : R), f x = x) → Cont f a` | 4 |
+| 3 | 연속인 둘의 합 | `cont_add` | `∀ (f g s : R → R) (a : R), Cont f a → Cont g a → (∀ (x : R), s x = f x + g x) → Cont s a` | 6 |
+| 4 | 연습: 연속인 둘의 곱 | `cont_mul` | `∀ (f g s : R → R) (a : R), Cont f a → Cont g a → (∀ (x : R), s x = f x * g x) → Cont s a` | 6 |
+| 5 | 연속이면 극한은 함숫값 | `lim_eq_of_cont` | `∀ (f : R → R) (a L : R), Cont f a → Lim f a L → L = f a` | 3 |
+| 6 | 연습: 작으면 다르다 | `ne_of_lt` | `∀ (a b : R), a < b → a ≠ b` | 4 |
+| 7 | 같거나 다르거나 | `eq_or_ne` | `∀ (a b : R), a = b ∨ a ≠ b` | 11 |
+| 8 | a 자신까지 넣기 | `cont_near` | `∀ (f : R → R) (a e : R), Cont f a → 0 < e → ∃ d, 0 < d ∧ ∀ (x : R), abs (x - a) < d → abs (f x - f a) < e` | 18 |
+| 9 | 연습: 더한 것을 넘기기 | `sub_le_of_le_add` | `∀ (a b c : R), a ≤ b + c → a - c ≤ b` | 4 |
+| 10 | 절댓값의 차 | `abs_sub_abs_le` | `∀ (a b : R), abs a - abs b ≤ abs (a - b)` | 4 |
+| 11 | 연습: 양쪽에서 | `abs_abs_sub_le` | `∀ (a b : R), abs (abs a - abs b) ≤ abs (a - b)` | 7 |
+| 12 | 절댓값을 씌운 함수 | `cont_abs` | `∀ (f g : R → R) (a : R), Cont f a → (∀ (x : R), g x = abs (f x)) → Cont g a` | 21 |
+| 13 | 연습: 양수는 근처에서도 양수 | `cont_pos` | `∀ (f : R → R) (a : R), Cont f a → 0 < f a → ∃ d, 0 < d ∧ ∀ (x : R), x ≠ a → abs (x - a) < d → 0 < f x` | 3 |
+| 14 | 보스: 연속인 함수의 합성 | `cont_comp` | `∀ (f g s : R → R) (a : R), Cont f a → Cont g (f a) → (∀ (x : R), s x = g (f x)) → Cont s a` | 23 |
+| c1 | 도전: 제곱 함수는 연속 | `cont_sq` | `∀ (f g : R → R) (a : R), (∀ (x : R), g x = x) → (∀ (x : R), f x = g x * g x) → Cont f a` | 3 |
+| c2 | 도전: 다항식은 연속 | `cont_poly` | `∀ (f g u s : R → R) (a c : R), (∀ (x : R), g x = x) → (∀ (x : R), u x = c) → (∀ (x : R), f x = g x * g x) → (∀ (x : R), s x = f x + u x) → Cont s a` | 5 |
+| c3 | 도전: 극한을 안으로 | `lim_comp` | `∀ (f g s : R → R) (a b : R), Lim f a b → Cont g b → (∀ (x : R), s x = g (f x)) → Lim s a (g b)` | 20 |
+
+발상이 필요한 판은 절댓값에 1을 더해 나눌 수를 만드는 limmul.1, `L` 자신을 `e` 로 넣는 limmul.9, 바깥 함수부터 거꾸로 건네는 cont.14 다.
+도전 판 `lim_comp`(cont.c3)는 극한을 연속인 함수 안으로 넣는 정리이고, 다음 묶음에서 미분의 연쇄 법칙에 쓴다.
+
+### 앱에 고친 것
+
+| 곳 | 내용 |
+| --- | --- |
+| 상태 크기 한도 | 식 글자 수 한도(1200)를 목표들의 합이 아니라 목표 하나마다 센다(`StateSize`). 보스 limmul.12 는 가정이 열둘 남짓인 채로 `constructor` 가 목표를 둘로 가르는데, 합으로 세면 1283 자라서 막혔다. 목표 하나는 668 자다. 화면에는 목표를 하나씩 보이므로 하나의 크기가 기준이다 |
+| 손패의 묶음 | 문장에 `Cont` 가 있는 카드도 `lim` 묶음에 든다 |
+| 값 칩 | 함수 글자에 `u` 를 더했다 |
+| 서버 | `Cont` 는 카드 없이도 판에 나올 수 있는 말이다 |
+| 테스트 | `have` 의 둘째 수 칸이 앞에 붙는 칩으로 시작하면(`abs_abs_sub_le (f x) (f a)`, cont.12) 그 칸을 먼저 누른다. 누르지 않으면 앞 칸의 값을 감싼다. 앱은 원래 칸을 눌러 고를 수 있고, 이렇게 눌러야 하는 판은 cont.12 하나다 |
+
+## 10. 다음에 이을 것
 
 | 묶음 | 내용 |
 | --- | --- |
-| 곱의 극한과 연속 | 곱의 극한(`lim_bound` 와 `lim_zero_mul` 을 쓴다). 한 점에서의 연속을 극한으로 적고, 합과 곱이 연속임을 얻는다 |
-| 미분의 정의 | 미분을 극한으로 정의하고 합, 곱, `D X = 1` 을 보상 카드로 얻는다. 나눗셈과 람다 없이 `∀ e, 0 < e → ∃ d, 0 < d ∧ ∀ h, h ≠ 0 → abs h < d → abs (f (a + h) - f a - m * h) ≤ e * abs h` 로 적는다. 미적분 나무의 임시 규칙 카드 여섯을 정리로 바꾼다 |
+| 미분의 정의 | 미분을 극한으로 정의하고 합, 곱, `D X = 1` 을 보상 카드로 얻는다. 나눗셈과 람다 없이 `∀ e, 0 < e → ∃ d, 0 < d ∧ ∀ h, h ≠ 0 → abs h < d → abs (f (a + h) - f a - m * h) ≤ e * abs h` 로 적는다. 연쇄 법칙에는 `lim_comp` 와 `cont_near` 를 쓴다. 미적분 나무의 임시 규칙 카드 여섯을 정리로 바꾼다 |
 | 삼각함수와 지수 | 덧셈정리에서 배각과 반각을 증명한다. `sin`, `cos`, `exp` 의 미분은 기본 극한 하나씩만 받아 증명한다 |
 
-판 밖의 Lean 으로 곱의 극한과 곱의 미분까지 같은 순서의 공리로 풀리는 것을 미리 확인했다.
+판 밖의 Lean 으로 곱의 미분까지 같은 순서의 공리로 풀리는 것을 미리 확인했다.
 미적분 나무는 이 일이 끝날 때까지 지금 모습으로 스토어에 내지 않는다.

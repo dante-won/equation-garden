@@ -20,7 +20,8 @@ import org.comseung.mylean.engine.api.ProofState
  *   그런데 식 트리는 줄지 않아 응답은 64번째 44KB(0.19초), 256번째 400KB(1.1초), 392번째 830KB(5초)로 커지고,
  *   처음부터 되살리는 시간은 64수에 4.6초, 128수에 27초다. 글자 수로는 잡히지 않으므로 트리의 깊이([MAX_DEPTH])로 막는다: 38번째(0.1초, 되살리기 1.6초).
  *
- * 모범 풀이를 녹화한 것(`protocol/recordings/stages`, `protocol/golden/recorded`)에서 가장 큰 상태는 목표 3개, 글자 165자, 트리 깊이 7이다. 한도는 그보다 넉넉히 크다.
+ * 글자 수는 목표 하나의 것(목표와 그 가정들)이다. 바꿔 쓰기로 불어나는 것은 한 목표의 식이고, 목표가 여럿이어도 응답은 [MAX_GOALS] 배를 넘지 않는다.
+ * 모범 풀이를 녹화한 것(`protocol/recordings/stages`, `protocol/golden/recorded`)에서 가장 큰 목표는 곱의 극한 보스(`limmul.12`)의 668자다. 한도는 그 두 배쯤이다.
  */
 internal object StateSize {
     const val MAX_GOALS = 16
@@ -29,9 +30,9 @@ internal object StateSize {
 
     fun tooBig(state: ProofState): Boolean {
         if (state.goals.size > MAX_GOALS) return true
-        var text = 0
         for (goal in state.goals) {
-            text += goal.target.length
+            // 글자는 목표마다 따로 센다. 극한의 판은 긴 가정 여럿을 든 채 목표가 둘로 갈라져서, 합으로 세면 모범 풀이가 걸린다.
+            var text = goal.target.length
             for (hyp in goal.hyps) text += hyp.name.length + hyp.type.length
             if (text > MAX_TEXT) return true
             if (deeper(goal.tree, MAX_DEPTH) || goal.hyps.any { deeper(it.tree, MAX_DEPTH) }) return true

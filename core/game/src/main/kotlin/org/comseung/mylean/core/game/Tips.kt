@@ -92,6 +92,10 @@ object Tips {
         Concept("limprove", stages = setOf("limit.2")),
         Concept("limuse", stages = setOf("limit.7")),
         Concept("limlaw", world = "limlaw"),
+        // 곱의 극한과 연속. 합성 g (f x) 는 연속의 보스에서 처음 나온다.
+        Concept("limmul", world = "limmul"),
+        Concept("continuous", world = "cont"),
+        Concept("compose", stages = setOf("cont.14")),
     )
 
     /**

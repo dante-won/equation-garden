@@ -154,6 +154,12 @@
     },
     "limlaw": {
       "name": "Grenzwertsätze"
+    },
+    "limmul": {
+      "name": "Grenzwert eines Produkts"
+    },
+    "cont": {
+      "name": "Stetigkeit"
     }
   },
   "stages": {
@@ -7770,6 +7776,285 @@
         "Öffne die drei Definitionen und benutze zweimal intro. Gib h an hf und wende hs auf h an. Zweimal obtain, zweimal cases, exists_lt_both, obtain, cases, use p, constructor, exact hp, dreimal intro. Wende h5 auf h6 an, teile mit cases und gib die Annahmen an h3 und h4, um die zwei Abstände zu bekommen. Wende abs_lt_of an. Für den oberen Teil gib x an h2, addiere -L mit add_le_add_right und benutze sub_def zweimal rückwärts: g x - L ≤ s x - L. Verbinde mit le_abs_self (s x - L), le_trans und lt_of_le_of_lt. Für den unteren Teil gib x an h1, mach auf dieselbe Weise f x - L ≤ g x - L, wende neg_le_neg an und verbinde mit neg_le_abs (f x - L), um zu schließen.",
         "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hs, intro, intro, have h3 := hf h, apply hs at h, obtain h3, obtain h, cases hc, cases hd, have h5 := exists_lt_both hc hd, obtain h5, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h5 at h6, cases h6, have h8 := h3 h h6, have h9 := h4 h h7, apply abs_lt_of, have h10 := h2 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, have h12 := le_abs_self (s x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h9, exact h14, have h10 := h1 x, have h11 := add_le_add_right h10 (-L), rw [← sub_def] at h11, rw [← sub_def] at h11, apply neg_le_neg at h11, have h12 := neg_le_abs (f x - L), have h13 := le_trans h11 h12, have h14 := lt_of_le_of_lt h13 h8, exact h14"
       ]
+    },
+    "limmul.1": {
+      "name": "Ein Betrag plus 1 ist positiv",
+      "teaches": "0 < abs a + 1. Jeder Betrag plus 1 ist positiv. Der Trick, um eine Zahl zu bekommen, durch die man teilen kann",
+      "hints": [
+        "Eine neue Welt. Das Ziel ist der Grenzwert eines Produkts: Wenn der Grenzwert von f gleich L und der von g gleich M ist, dann ist der Grenzwert von f * g gleich L * M. Unterwegs musst du e durch eine Zahl teilen, bevor du es weitergibst, und zum Teilen muss diese Zahl positiv sein. abs a kann 0 sein, aber abs a + 1 ist immer positiv. Zeig das zuerst.",
+        "Setz a in abs_nonneg ein, um 0 ≤ abs a zu bekommen, und abs a in lt_add_one, um abs a < abs a + 1 zu bekommen. Verbinde beide mit lt_of_le_of_lt, und das ist das Ziel.",
+        "have h := abs_nonneg a, have h2 := lt_add_one (abs a), have h3 := lt_of_le_of_lt h h2, exact h3"
+      ]
+    },
+    "limmul.2": {
+      "name": "Die Differenz zweier Produkte",
+      "teaches": "a * b - c * d = (a - c) * b + c * (b - d). Zerlege eine Differenz von Produkten in zwei Differenzen, bei denen sich jeweils nur eine Seite ändert",
+      "hints": [
+        "Um die Differenz zwischen f x * g x und L * M zu behandeln, ändere immer nur eine Seite. Ändere zuerst a zu c, dann b zu d. Multipliziere die rechte Seite aus und sieh zu, wie das c * b in der Mitte verschwindet.",
+        "Multipliziere (a - c) * b mit sub_mul aus und c * (b - d) mit mul_sub. Die rechte Seite wird a * b - c * b + (c * b - c * d), und sub_add_sub entfernt die Mitte, sodass a * b - c * d bleibt.",
+        "rw [sub_mul], rw [mul_sub], rw [sub_add_sub], rfl"
+      ]
+    },
+    "limmul.3": {
+      "name": "Den Betrag eines Produkts beschränken",
+      "teaches": "Wenn abs a < c und abs b < d, dann abs (a * b) < c * d. Zwei beschränkte Größen multiplizieren",
+      "hints": [
+        "Wenn die Größen zweier Zahlen kleiner als c und d sind, ist die Größe ihres Produkts kleiner als c * d. Der Betrag eines Produkts ist das Produkt der Beträge, und Beträge sind 0 oder mehr, also passt die Karte mul_lt_mul_of_nonneg aus den Grenzwertsätzen.",
+        "Mach aus dem Ziel abs a * abs b < c * d mit abs_mul. Setz a und b in abs_nonneg ein, um die beiden Tatsachen zu bekommen, dass sie 0 oder mehr sind, und gib die vier der Reihe nach an mul_lt_mul_of_nonneg. Das ist das Ziel.",
+        "rw [abs_mul], have h3 := abs_nonneg a, have h4 := abs_nonneg b, have h5 := mul_lt_mul_of_nonneg h3 h1 h4 h2, exact h5"
+      ]
+    },
+    "limmul.4": {
+      "name": "Das Produkt zweier Funktionen, die gegen 0 gehen",
+      "teaches": "Wenn die Grenzwerte von f und g beide 0 sind, ist der Grenzwert von f * g gleich 0. Gib e an f und 1 an g",
+      "hints": [
+        "Wenn beide gegen 0 gehen, dann auch das Produkt. Du musst e nicht halbieren. Gib e unverändert an f und 1 an g, und die Größe des Produkts ist kleiner als e * 1. Du bekommst zwei d, also gleiche sie mit exists_lt_both ab.",
+        "Öffne die drei Definitionen und benutze intro zweimal. Wende hf auf h an, hol zero_lt_one heraus und wende hg darauf an. Zweimal obtain, zweimal cases, exists_lt_both, obtain, cases, use p, constructor, exact hp, dreimal intro. Wende h3 auf h5 an, teile mit cases und gib die Annahmen an h und h2, um die beiden Abstände zu bekommen. Kürze beide mit sub_zero_right und gib sie an abs_mul_lt: abs (f x * g x) < e * 1. Kürze mit mul_one, forme das Ziel mit sub_zero_right und hs um, und sie stimmen überein.",
+        "rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hg, intro, intro, apply hf at h, have h2 := zero_lt_one, apply hg at h2, obtain h, obtain h2, cases hc, cases hd, have h3 := exists_lt_both hc hd, obtain h3, cases hp, use p, constructor, exact hp, intro, intro, intro, apply h3 at h5, cases h5, have h7 := h h4 h5, have h8 := h2 h4 h6, rw [sub_zero_right] at h7, rw [sub_zero_right] at h8, have h9 := abs_mul_lt h7 h8, rw [mul_one] at h9, rw [sub_zero_right], rw [hs], exact h9"
+      ]
+    },
+    "limmul.5": {
+      "name": "Übung: teilen, dann multiplizieren",
+      "teaches": "Wenn 0 < b, dann a * b⁻¹ * b = a. Durch b teilen und mit b multiplizieren gibt das Ursprüngliche zurück",
+      "hints": [
+        "Nachdem du e geteilt durch ein positives b weitergegeben hast, musst du wieder mit b multiplizieren, um zu e zurückzukommen. Dafür ist diese Karte da. Bring b⁻¹ und b zusammen, um 1 zu machen.",
+        "Klammere mit mul_assoc zu a * (b⁻¹ * b) um und tausche mit mul_comm zu b * b⁻¹. Gib h an mul_inv_of_pos, um b * b⁻¹ = 1 zu bekommen, schreib damit um und kürze mit mul_one.",
+        "rw [mul_assoc], rw [mul_comm b⁻¹ b], have h2 := mul_inv_of_pos h, rw [h2], rw [mul_one], rfl"
+      ]
+    },
+    "limmul.6": {
+      "name": "Eine positive Zahl unter dreien",
+      "teaches": "Zu drei positiven Zahlen gibt es eine positive Zahl, die nicht größer als irgendeine von ihnen ist. Benutze exists_lt_both zweimal",
+      "hints": [
+        "Der Grenzwert eines Produkts liefert drei d. Um in allen dreien zu liegen, brauchst du eine positive Zahl, die nicht größer als irgendeine von ihnen ist. Benutze die Karte für zwei, exists_lt_both, zweimal. Binde zuerst b und c, dann das Ergebnis mit a.",
+        "Gib hb und hc an exists_lt_both, dann liefern obtain und cases d. Gib ha und hd noch einmal an exists_lt_both, dann liefern obtain und cases e. use e, constructor, exact he, zweimal intro. Wende h2 auf h3 an und teile mit cases: y < a und y < d. Teile mit constructor, schließe den ersten Teil mit h3, und wende für den zweiten h auf h4 an.",
+        "have h := exists_lt_both hb hc, obtain h, cases hd, have h2 := exists_lt_both ha hd, obtain h2, cases he, use e, constructor, exact he, intro, intro, apply h2 at h3, cases h3, constructor, exact h3, apply h at h4, exact h4"
+      ]
+    },
+    "limmul.7": {
+      "name": "Einen Grenzwert nach 0 verschieben",
+      "teaches": "Wenn der Grenzwert von f gleich L ist, ist der Grenzwert von f - L gleich 0. Gib dasselbe d zurück",
+      "hints": [
+        "Dass f x nahe an L kommt, sagt dasselbe wie dass f x - L nahe an 0 kommt. Wenn g den Wert f x - L liefert, ist der Grenzwert von g gleich 0. Gib das erhaltene e unverändert weiter und das erhaltene d unverändert zurück.",
+        "Öffne die Definitionen, zweimal intro, wende hf auf h an, dann obtain, cases, use c, constructor, exact hc, dreimal intro. Mach aus dem Ziel abs (f x - L) < e mit sub_zero_right und hg, und wenn du h2 und h3 an h gibst, kommt genau das heraus.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, rw [sub_zero_right], rw [hg], have h4 := h h2 h3, exact h4"
+      ]
+    },
+    "limmul.8": {
+      "name": "Übung: wenn Addieren es größer macht, ist es positiv",
+      "teaches": "Wenn a < a + b, dann 0 < b",
+      "hints": [
+        "Wenn das Addieren von b zu a es größer gemacht hat, ist b positiv. Du brauchst diese Karte in der nächsten Stufe. Fang mit sub_pos aus der Welt Vergleichen an, um zu bekommen, dass die Differenz positiv ist.",
+        "Gib h an sub_pos: 0 < a + b - a. Tausche mit add_comm zu b + a - a und kürze mit add_sub_cancel: 0 < b.",
+        "have h2 := sub_pos h, rw [add_comm] at h2, rw [add_sub_cancel] at h2, exact h2"
+      ]
+    },
+    "limmul.9": {
+      "name": "Ein positiver Grenzwert heißt positiv in der Nähe",
+      "teaches": "Wenn der Grenzwert L von f positiv ist, ist f x in der Nähe von a positiv. Gib L selbst als e",
+      "hints": [
+        "Wenn der Grenzwert positiv ist, sind auch die Werte in der Nähe von a positiv. Diesmal wählst du e. Gib L selbst. Wenn f x weniger als L von L entfernt ist, kann es nicht unter 0 fallen.",
+        "Öffne hf, lege hf mit hL auf have, dann obtain, cases, use c, constructor, exact hc, dreimal intro. Gib die beiden Annahmen an h: abs (f x - L) < L. Setz f x - L in neg_le_abs ein und verbinde mit lt_of_le_of_lt: -(f x - L) < L, woraus neg_sub L - f x < L macht. Addiere f x mit add_lt_add_right und kürze mit sub_add_cancel: L < L + f x. Wende pos_of_lt_add an, und das ist das Ziel.",
+        "rw [lim_def] at hf, have h := hf hL, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := h h2 h3, have h5 := neg_le_abs (f x - L), have h6 := lt_of_le_of_lt h5 h4, rw [neg_sub] at h6, have h7 := add_lt_add_right h6 (f x), rw [sub_add_cancel] at h7, apply pos_of_lt_add at h7, exact h7"
+      ]
+    },
+    "limmul.10": {
+      "name": "Mit einer beliebigen Zahl multiplizieren",
+      "teaches": "Wenn der Grenzwert von f gleich L ist, ist der Grenzwert von k * f gleich k * L. k muss nicht positiv sein. Gib e geteilt durch abs k + 1 weiter",
+      "hints": [
+        "Der Boss der Welt Grenzwerte hat nur ein positives k behandelt. Jetzt kann k eine beliebige Zahl sein. Du kannst nicht durch k teilen, aber durch abs k + 1. Gib e geteilt durch abs k + 1 an f. abs k ist kleiner als abs k + 1, also kommt das Produkt kleiner als e heraus.",
+        "Öffne die Definitionen und benutze intro zweimal. Setz k in abs_add_one_pos ein, mach 0 < e * (abs k + 1)⁻¹ mit inv_pos und mul_pos und wende hf darauf an. obtain, cases, use c, constructor, exact hc, dreimal intro. Gib die beiden Annahmen an h4, um den Abstand zu bekommen, und gib ihn zusammen mit lt_add_one von abs k an abs_mul_lt. Tausche die Reihenfolge mit mul_comm und benutze die Gleichung aus inv_mul_cancel_right mit h2 und e, um die rechte Seite zu e zu kürzen. Bring das Ziel mit hg und mul_sub rückwärts in dieselbe Form.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := abs_add_one_pos k, have h3 := inv_pos h2, have h4 := mul_pos h h3, apply hf at h4, obtain h4, cases hc, use c, constructor, exact hc, intro, intro, intro, have h7 := h4 h5 h6, have h8 := lt_add_one (abs k), have h9 := abs_mul_lt h8 h7, rw [mul_comm (abs k + 1) (e * (abs k + 1)⁻¹)] at h9, have h10 := inv_mul_cancel_right h2 e, rw [h10] at h9, rw [hg], rw [← mul_sub], exact h9"
+      ]
+    },
+    "limmul.11": {
+      "name": "Die Differenz von Produkten beschränken",
+      "teaches": "Wenn x nahe L ist, y nahe M und die Größe von y unter B liegt, dann ist x * y nahe L * M. Bereite die Ungleichung für den Boss vor",
+      "hints": [
+        "Das ist die Ungleichung, die der Boss benutzen wird. Zerlege x * y - L * M in (x - L) * y + L * (y - M). Der erste Teil ist kleiner als p * B, und weil abs L kleiner als abs L + 1 ist, ist der zweite kleiner als (abs L + 1) * q. Zwei Karten aus dieser Welt genügen.",
+        "Zerlege das Ziel mit mul_sub_mul. Gib h1 und h2 an abs_mul_lt, dann gib lt_add_one von abs L und h3 noch einmal an abs_mul_lt. Tausche das zweite mit mul_comm zu q * (abs L + 1). Gib beide an abs_add_lt, und das ist das Ziel.",
+        "rw [mul_sub_mul], have h4 := abs_mul_lt h1 h2, have h5 := lt_add_one (abs L), have h6 := abs_mul_lt h5 h3, rw [mul_comm (abs L + 1) q] at h6, have h7 := abs_add_lt h4 h6, exact h7"
+      ]
+    },
+    "limmul.12": {
+      "name": "Boss: der Grenzwert eines Produkts",
+      "teaches": "Wenn der Grenzwert von f gleich L und der von g gleich M ist, ist der Grenzwert von f * g gleich L * M. Hol drei d und gleiche sie mit exists_lt_three ab",
+      "hints": [
+        "Das Ziel dieser Welt. Du brauchst drei Dinge: Die Größe von g liegt unter abs M + 1 (lim_bound), f x ist weniger als die Hälfte von e geteilt durch abs M + 1 von L entfernt, und g x ist weniger als die Hälfte von e geteilt durch abs L + 1 von M entfernt. Dann beschränkt die Karte der vorigen Stufe die Differenz durch die Summe zweier Hälften von e. Es ist lang, aber jeden einzelnen Schritt hast du schon gemacht.",
+        "Gib zuerst hg an lim_bound und behalte das Ergebnis. Öffne die drei Definitionen, zweimal intro, wende mul_half_pos an. Setz M in abs_add_one_pos ein, mach mit inv_pos und mul_pos eine positive Zahl und wende hf darauf an. Mach dasselbe mit L und wende hg an. Dreimal obtain, dreimal cases, gib hd, hc, hp an exists_lt_three, dann obtain, cases, use q, constructor, exact hq, dreimal intro. Wende h11 auf h12 an und benutze cases zweimal: x liegt in den drei Bereichen. Gib die Annahmen an h9, h8 und h10, um drei Tatsachen zu bekommen, und gib sie an abs_mul_sub_lt. Benutze die beiden Gleichungen aus inv_mul_cancel_right mit h3 und e * half sowie mit h6 und e * half, um die rechte Seite zu e * half + e * half zu kürzen, und mach mit half_add_half daraus e. Forme das Ziel mit hs um, und sie stimmen überein.",
+        "have h := lim_bound hg, rw [lim_def], rw [lim_def] at hf, rw [lim_def] at hg, intro, intro, apply mul_half_pos at h2, have h3 := abs_add_one_pos M, have h4 := inv_pos h3, have h5 := mul_pos h2 h4, apply hf at h5, have h6 := abs_add_one_pos L, have h7 := inv_pos h6, have h8 := mul_pos h2 h7, apply hg at h8, obtain h, obtain h5, obtain h8, cases hc, cases hd, cases hp, have h11 := exists_lt_three hd hc hp, obtain h11, cases hq, use q, constructor, exact hq, intro, intro, intro, apply h11 at h12, cases h12, cases h13, have h15 := h9 h h12, have h16 := h8 h h13, have h17 := h10 h h14, have h18 := abs_mul_sub_lt h15 h16 h17, have h19 := inv_mul_cancel_right h3 (e * half), rw [h19] at h18, have h20 := inv_mul_cancel_right h6 (e * half), rw [h20] at h18, rw [half_add_half] at h18, rw [hs], exact h18"
+      ]
+    },
+    "limmul.c1": {
+      "name": "Herausforderung: der Grenzwert der Quadratfunktion",
+      "teaches": "Verkette Karten, um den Grenzwert von x * x zu bekommen. Die Definition muss nicht geöffnet werden",
+      "hints": [
+        "g gibt die Zahl zurück, die es bekommt, und f multipliziert sie mit sich selbst. Der Grenzwert von f bei a ist a * a. Du musst die Definition nicht öffnen: Zwei Grenzwertkarten genügen.",
+        "Lege lim_id mit hg und a auf have: Lim g a a. Lege lim_mul mit dieser Annahme zweimal und dann hf auf have, und das Ziel kommt heraus.",
+        "have h := lim_id hg a, have h2 := lim_mul h h hf, exact h2"
+      ]
+    },
+    "limmul.c2": {
+      "name": "Herausforderung: eine Funktion multiplizieren, die gegen 0 geht",
+      "teaches": "Wenn der Grenzwert von f gleich 0 ist und g einen Grenzwert hat, ist der Grenzwert von f * g gleich 0. Eine Produktkarte erledigt es",
+      "hints": [
+        "In den Grenzwertsätzen musste die Größe von g überall unter M liegen. Jetzt muss g nur einen Grenzwert haben. Benutze die Produktkarte und kürze 0 * M.",
+        "Lege lim_mul mit hf, hg und hs auf have: Lim s a (0 * M). Kürze 0 * M mit zero_mul zu 0, und das ist das Ziel.",
+        "have h := lim_mul hf hg hs, rw [zero_mul] at h, exact h"
+      ]
+    },
+    "cont.1": {
+      "name": "Stetigkeit",
+      "teaches": "Das neue Wort Cont f a und die Definitionskarte cont_def: Der Grenzwert von f bei a ist gleich dem Wert f a. Eine konstante Funktion ist stetig",
+      "hints": [
+        "Eine neue Welt. Cont f a sagt, dass f an der Stelle a stetig ist. Die Bedeutung steht auf der Definitionskarte cont_def: Der Grenzwert von f bei a ist der Wert f a an genau dieser Stelle. Ein Grenzwert hat den Wert bei a nie angesehen, aber für Stetigkeit muss auch dieser Wert passen. Zeig, dass eine Funktion, die immer c liefert, stetig ist.",
+        "Öffne mit cont_def: Lim f a (f a). Mach mit hf aus f a ein c: Lim f a c. Lege lim_const auf apply, und übrig bleibt hf.",
+        "rw [cont_def], rw [hf], apply lim_const, exact hf"
+      ]
+    },
+    "cont.2": {
+      "name": "Übung: die Funktion, die ihre Eingabe zurückgibt",
+      "teaches": "Eine Funktion mit f x = x ist überall stetig",
+      "hints": [
+        "Auch die Funktion, die die Zahl zurückgibt, die sie bekommt, ist stetig. Derselbe Weg wie in der vorigen Stufe: Öffne die Definition, ändere den Wert und benutze die Grenzwertkarte.",
+        "Öffne mit cont_def und mach mit hf aus f a ein a: Lim f a a. Lege lim_id auf apply und schließe mit hf.",
+        "rw [cont_def], rw [hf], apply lim_id, exact hf"
+      ]
+    },
+    "cont.3": {
+      "name": "Die Summe zweier stetiger Funktionen",
+      "teaches": "Wenn f und g bei a stetig sind, dann auch f + g. Es folgt direkt aus der Karte für den Grenzwert einer Summe",
+      "hints": [
+        "Zwei stetige Funktionen zu addieren erhält die Stetigkeit. Stetigkeit sagt, dass der Grenzwert der Wert ist, also öffne die Definitionen und benutze die Karte für den Grenzwert einer Summe. Mach am Ende aus s a ein f a + g a, damit die Form passt.",
+        "Öffne das Ziel, hf und hg mit cont_def. Gib hf, hg und hs an lim_add: Lim s a (f a + g a). Forme das s a im Ziel mit hs um, und sie stimmen überein.",
+        "rw [cont_def], rw [cont_def] at hf, rw [cont_def] at hg, have h := lim_add hf hg hs, rw [hs], exact h"
+      ]
+    },
+    "cont.4": {
+      "name": "Übung: das Produkt zweier stetiger Funktionen",
+      "teaches": "Wenn f und g bei a stetig sind, dann auch f * g",
+      "hints": [
+        "Dasselbe gilt für Produkte. Geh denselben Weg wie in der vorigen Stufe mit der Karte für den Grenzwert eines Produkts.",
+        "Öffne das Ziel, hf und hg mit cont_def. Gib hf, hg und hs an lim_mul, forme das s a im Ziel mit hs um, und sie stimmen überein.",
+        "rw [cont_def], rw [cont_def] at hf, rw [cont_def] at hg, have h := lim_mul hf hg hs, rw [hs], exact h"
+      ]
+    },
+    "cont.5": {
+      "name": "Wenn stetig, ist der Grenzwert der Wert",
+      "teaches": "Wenn f bei a stetig ist und der Grenzwert L ist, dann L = f a. Der Grenzwert ist eindeutig",
+      "hints": [
+        "Um den Grenzwert einer stetigen Funktion zu finden, setz einfach die Zahl ein. Selbst wenn jemand sagt, der Grenzwert sei L: Der Grenzwert ist eindeutig, also kann L nur f a sein.",
+        "Öffne hf mit cont_def und gib hL und hf an lim_unique: L = f a.",
+        "rw [cont_def] at hf, have h := lim_unique hL hf, exact h"
+      ]
+    },
+    "cont.6": {
+      "name": "Übung: kleiner heißt verschieden",
+      "teaches": "Wenn a < b, dann a ≠ b",
+      "hints": [
+        "In der Welt Vergleichen hast du gezeigt, dass aus a < b folgt b ≠ a. Die andere Richtung wird auch gebraucht. Nimm die Gleichheit an und mach einen Widerspruch.",
+        "Nimm a = b mit intro an. Schreib h damit um, um b < b zu bekommen, und wende lt_irrefl an: False.",
+        "intro, rw [h2] at h, apply lt_irrefl at h, exact h"
+      ]
+    },
+    "cont.7": {
+      "name": "Gleich oder verschieden",
+      "teaches": "Zwei Zahlen sind gleich oder verschieden. Es folgt aus dem Ordnungsaxiom lt_trichotomy",
+      "hints": [
+        "Zwei Zahlen sind gleich oder verschieden. Es sieht selbstverständlich aus, aber auch das wird aus dem Ordnungsaxiom geholt. Von den drei Zweigen, die lt_trichotomy liefert, sagen zwei verschieden und einer gleich.",
+        "Setz a und b in lt_trichotomy ein und teile mit cases. Wenn a < b, wähle right und wende ne_of_lt an. Teile noch einmal mit cases: Wenn a = b, wähle left, und wenn b < a, wähle right und wende ne_of_gt an.",
+        "have h := lt_trichotomy a b, cases h, right, apply ne_of_lt, exact h, cases h, left, exact h, right, apply ne_of_gt, exact h"
+      ]
+    },
+    "cont.8": {
+      "name": "a selbst einschließen",
+      "teaches": "Bei Stetigkeit ist die Bedingung x ≠ a nicht nötig. Wenn x = a, ist der Abstand 0",
+      "hints": [
+        "Die Definition eines Grenzwerts hat nur x ungleich a angesehen. Bei Stetigkeit kannst du a selbst einsetzen, denn wenn x gleich a ist, ist der Abstand zwischen f x und f a gleich 0. Benutze die Karte der vorigen Stufe, um in den Zweig x = a und den anderen zu teilen.",
+        "Öffne hf mit cont_def und lim_def, lege hf mit he auf have, dann obtain, cases, use c, constructor, exact hc, zweimal intro. Setz x und a in eq_or_ne ein und teile mit cases. Wenn x = a, schreib damit um, kürze mit sub_self und abs_zero und schließe mit he. Wenn x ≠ a, gib h3 und h2 an h, und das Ziel kommt heraus.",
+        "rw [cont_def] at hf, rw [lim_def] at hf, have h := hf he, obtain h, cases hc, use c, constructor, exact hc, intro, intro, have h3 := eq_or_ne x a, cases h3, rw [h3], rw [sub_self], rw [abs_zero], exact he, have h4 := h h3 h2, exact h4"
+      ]
+    },
+    "cont.9": {
+      "name": "Übung: eine addierte Zahl hinüberbringen",
+      "teaches": "Wenn a ≤ b + c, dann a - c ≤ b",
+      "hints": [
+        "Bringt man das rechts addierte c nach links, wird es eine Subtraktion. Du brauchst diese Karte in der nächsten Stufe. Addiere -c auf beiden Seiten.",
+        "Gib h und -c an add_le_add_right: a + -c ≤ b + c + -c. Kürze die rechte Seite mit add_neg_cancel_right zu b und benutze sub_def rückwärts, um aus der linken Seite a - c zu machen.",
+        "have h2 := add_le_add_right h (-c), rw [add_neg_cancel_right] at h2, rw [← sub_def] at h2, exact h2"
+      ]
+    },
+    "cont.10": {
+      "name": "Die Differenz der Beträge",
+      "teaches": "abs a - abs b ≤ abs (a - b). Der Größenunterschied ist nicht größer als der Abstand",
+      "hints": [
+        "Der Unterschied zwischen den Größen zweier Zahlen ist nicht größer als ihr Abstand. Sieh a als (a - b) + b und setz es in die Dreiecksungleichung ein.",
+        "Setz a - b und b in abs_add ein und kürze die linke Seite mit sub_add_cancel zu abs a: abs a ≤ abs (a - b) + abs b. Wende sub_le_of_le_add an, und das ist das Ziel.",
+        "have h := abs_add (a - b) b, rw [sub_add_cancel] at h, apply sub_le_of_le_add at h, exact h"
+      ]
+    },
+    "cont.11": {
+      "name": "Übung: von beiden Seiten",
+      "teaches": "abs (abs a - abs b) ≤ abs (a - b). Benutze die vorige Stufe in beide Richtungen, um den Betrag darüberzusetzen",
+      "hints": [
+        "Die Ungleichung der vorigen Stufe gilt auch mit vertauschten a und b. Dann sind abs a - abs b und sein Gegenteil beide höchstens der Abstand, also setzt abs_le_of aus der Welt Betrag den Betrag darüber.",
+        "Setz a, b in abs_sub_abs_le ein und dann b, a. Benutze im zweiten neg_sub rückwärts, um aus abs b - abs a ein -(abs a - abs b) und aus b - a ein -(a - b) zu machen, und entferne das Vorzeichen mit abs_neg. Gib die beiden an abs_le_of, und das ist das Ziel.",
+        "have h := abs_sub_abs_le a b, have h2 := abs_sub_abs_le b a, rw [← neg_sub (abs a) (abs b)] at h2, rw [← neg_sub a b] at h2, rw [abs_neg] at h2, have h3 := abs_le_of h h2, exact h3"
+      ]
+    },
+    "cont.12": {
+      "name": "Eine Funktion mit Betrag darüber",
+      "teaches": "Wenn f bei a stetig ist, ist auch die Funktion, die abs (f x) liefert, bei a stetig",
+      "hints": [
+        "Wenn g den Betrag von f x liefert, ist g überall dort stetig, wo f es ist, denn der Abstand zwischen abs (f x) und abs (f a) ist nicht größer als der Abstand zwischen f x und f a. Gib das erhaltene e unverändert weiter.",
+        "Öffne alle Definitionen, zweimal intro, wende hf auf h an, dann obtain, cases, use c, constructor, exact hc, dreimal intro. Gib die beiden Annahmen an h: abs (f x - f a) < e. Schreib das Ziel zweimal mit hg um und verbinde abs_abs_sub_le von f x und f a damit über lt_of_le_of_lt: Das ist das Ziel.",
+        "rw [cont_def], rw [cont_def] at hf, rw [lim_def], rw [lim_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, intro, have h4 := h h2 h3, rw [hg], rw [hg], have h5 := abs_abs_sub_le (f x) (f a), have h6 := lt_of_le_of_lt h5 h4, exact h6"
+      ]
+    },
+    "cont.13": {
+      "name": "Übung: positiv bleibt in der Nähe positiv",
+      "teaches": "Wenn f bei a stetig ist und f a positiv ist, ist f x in der Nähe von a positiv",
+      "hints": [
+        "Eine stetige Funktion bleibt in der Nähe einer Stelle positiv, an der ihr Wert positiv ist. Die Karte lim_pos aus Grenzwert eines Produkts ist schon die Antwort.",
+        "Öffne hf mit cont_def und gib hf und hp an lim_pos: Das ist das Ziel.",
+        "rw [cont_def] at hf, have h := lim_pos hf hp, exact h"
+      ]
+    },
+    "cont.14": {
+      "name": "Boss: stetige Funktionen verketten",
+      "teaches": "Wenn f bei a stetig ist und g bei f a stetig ist, ist die Funktion, die g (f x) liefert, bei a stetig",
+      "hints": [
+        "g (f x) setzt x in f ein und dann das Ergebnis in g. Geh es rückwärts durch. Gib das erhaltene e an g, und du bekommst einen Bereich c. Gib dieses c anstelle von e an f, und du bekommst einen Bereich d. Wenn x weniger als d von a entfernt ist, ist f x weniger als c von f a entfernt, und dann ist g (f x) weniger als e von g (f a) entfernt. f x kann gleich f a sein, also benutze auf der Seite von g cont_near.",
+        "Öffne das Ziel und hf mit cont_def und lim_def und benutze intro zweimal. Gib hg und h an cont_near, dann obtain und cases. Wende hf auf hc an, dann obtain, cases, use d, constructor, exact hd, dreimal intro. Gib die beiden Annahmen an h3: abs (f x - f a) < c, und wende h2 an: abs (g (f x) - g (f a)) < e. Schreib das Ziel zweimal mit hs um, und sie stimmen überein.",
+        "rw [cont_def], rw [lim_def], rw [cont_def] at hf, rw [lim_def] at hf, intro, intro, have h2 := cont_near hg h, obtain h2, cases hc, apply hf at hc, obtain hc, cases hd, use d, constructor, exact hd, intro, intro, intro, have h6 := h3 h4 h5, apply h2 at h6, rw [hs], rw [hs], exact h6"
+      ]
+    },
+    "cont.c1": {
+      "name": "Herausforderung: die Quadratfunktion ist stetig",
+      "teaches": "Verkette Karten, um zu zeigen, dass x * x stetig ist",
+      "hints": [
+        "g gibt die Zahl zurück, die es bekommt, und f multipliziert sie mit sich selbst. Du musst die Definition nicht öffnen: Zwei Stetigkeitskarten genügen.",
+        "Lege cont_id mit hg und a auf have. Lege cont_mul mit dieser Annahme zweimal und dann hf auf have, und das Ziel kommt heraus.",
+        "have h := cont_id hg a, have h2 := cont_mul h h hf, exact h2"
+      ]
+    },
+    "cont.c2": {
+      "name": "Herausforderung: ein Polynom ist stetig",
+      "teaches": "Verkette Karten, um zu zeigen, dass x * x + c stetig ist",
+      "hints": [
+        "g gibt seine Eingabe zurück, u liefert immer c, f multipliziert g mit sich selbst, und s addiert f und u. Also ist s gleich x * x + c. Verkette die Stetigkeitskarten eine nach der anderen.",
+        "Gib hg und a an cont_id, diese Annahme zweimal und hf an cont_mul, hu und a an cont_const und die beiden Ergebnisse und hs an cont_add, in dieser Reihenfolge: Das Ziel kommt heraus.",
+        "have h := cont_id hg a, have h2 := cont_mul h h hf, have h3 := cont_const hu a, have h4 := cont_add h2 h3 hs, exact h4"
+      ]
+    },
+    "cont.c3": {
+      "name": "Herausforderung: einen Grenzwert hineinziehen",
+      "teaches": "Wenn der Grenzwert von f gleich b ist und g bei b stetig ist, ist der Grenzwert von g (f x) gleich g b. Ein Grenzwert geht in eine stetige Funktion hinein",
+      "hints": [
+        "Wenn g stetig ist, kann ein Grenzwert in g hineingezogen werden. Derselbe Weg wie beim Boss: Gib das erhaltene e an g, um c zu bekommen, und gib dieses c an f, um d zu bekommen.",
+        "Öffne das Ziel und hf mit lim_def und benutze intro zweimal. Gib hg und h an cont_near, dann obtain und cases. Wende hf auf hc an, dann obtain, cases, use d, constructor, exact hd, dreimal intro. Gib die beiden Annahmen an h3 und wende h2 an: abs (g (f x) - g b) < e. Schreib das Ziel mit hs um, und sie stimmen überein.",
+        "rw [lim_def], rw [lim_def] at hf, intro, intro, have h2 := cont_near hg h, obtain h2, cases hc, apply hf at hc, obtain hc, cases hd, use d, constructor, exact hd, intro, intro, intro, have h6 := h3 h4 h5, apply h2 at h6, rw [hs], exact h6"
+      ]
     }
   },
   "cards": {
@@ -9123,6 +9408,90 @@
     },
     "Rng.lim_squeeze": {
       "about": "Einschnürungssatz: Ist f ≤ g ≤ s und sind die Grenzwerte von f und s beide L, so ist auch der Grenzwert von g gleich L. Gib have die zwei Grenzwerte und die zwei Ungleichungen."
+    },
+    "Rng.abs_add_one_pos": {
+      "about": "Jeder Betrag plus 1 ist positiv. Lege sie mit einer Zahl auf have, um 0 < abs a + 1 zu bekommen. Benutze sie, wenn du eine positive Zahl zum Teilen brauchst."
+    },
+    "Rng.mul_sub_mul": {
+      "about": "Zerlegt eine Differenz von Produkten in zwei Differenzen, bei denen sich jeweils nur eine Seite ändert. Macht aus a * b - c * d ein (a - c) * b + c * (b - d)."
+    },
+    "Rng.abs_mul_lt": {
+      "about": "Wenn abs a < c und abs b < d, dann abs (a * b) < c * d. Multipliziert zwei beschränkte Größen."
+    },
+    "Rng.lim_zero_mul_zero": {
+      "about": "Das Produkt zweier Funktionen, deren Grenzwerte beide 0 sind, hat den Grenzwert 0. Gib have die beiden Grenzwerte und s x = f x * g x."
+    },
+    "Rng.inv_mul_cancel_right": {
+      "about": "Durch ein positives b teilen und mit b multiplizieren gibt das Ursprüngliche zurück. Gib have 0 < b und eine Zahl a, um a * b⁻¹ * b = a zu bekommen."
+    },
+    "Rng.exists_lt_three": {
+      "about": "Zu drei positiven Zahlen gibt es ein positives e, das nicht größer als irgendeine von ihnen ist. Alles, was kleiner als e ist, ist kleiner als alle drei. Benutze sie, um drei Bedingungen auf einmal zu erfüllen."
+    },
+    "Rng.lim_sub_const": {
+      "about": "Wenn der Grenzwert von f gleich L ist, ist der Grenzwert von f - L gleich 0. Gib have den Grenzwert und g x = f x - L."
+    },
+    "Rng.pos_of_lt_add": {
+      "about": "Wenn das Addieren von b zu a es größer gemacht hat, ist b positiv. Gib ihr die Annahme a < a + b, und du bekommst 0 < b."
+    },
+    "Rng.lim_pos": {
+      "about": "Wenn der Grenzwert positiv ist, sind auch die Werte in der Nähe der Stelle positiv. Gib have den Grenzwert und 0 < L, um eine Annahme zu bekommen, dass es ein solches d gibt."
+    },
+    "Rng.lim_mul_const": {
+      "about": "Wenn der Grenzwert von f gleich L ist, ist der Grenzwert von k mal f gleich k * L, für jede Zahl k. k muss nicht positiv sein. Gib have den Grenzwert und g x = k * f x."
+    },
+    "Rng.abs_mul_sub_lt": {
+      "about": "Wenn x weniger als p von L entfernt ist, y weniger als q von M und die Größe von y unter B liegt, dann ist x * y weniger als p * B + q * (abs L + 1) von L * M entfernt. Die Ungleichung für den Grenzwert eines Produkts."
+    },
+    "Rng.lim_mul": {
+      "about": "Grenzwert eines Produkts: Wenn der Grenzwert von f gleich L und der von g gleich M ist, ist der Grenzwert von f * g gleich L * M. Gib have die beiden Grenzwerte und s x = f x * g x."
+    },
+    "Rng.lim_zero_mul_near": {
+      "about": "Eine Funktion mit Grenzwert 0 mal eine Funktion, die einen Grenzwert hat, hat den Grenzwert 0. Gib have die beiden Grenzwerte und s x = f x * g x."
+    },
+    "Rng.cont_def": {
+      "about": "Definition: Cont f a sagt, dass f an der Stelle a stetig ist. Der Grenzwert von f bei a ist gleich dem Wert f a an dieser Stelle. Öffne sie mit rw."
+    },
+    "Rng.cont_const": {
+      "about": "Eine Funktion, die immer c liefert, ist überall stetig. Gib have f x = c und die Stelle a."
+    },
+    "Rng.cont_id": {
+      "about": "Die Funktion, die ihre Eingabe zurückgibt, ist überall stetig. Gib have f x = x und die Stelle a."
+    },
+    "Rng.cont_add": {
+      "about": "Die Summe zweier bei a stetiger Funktionen ist bei a stetig. Gib have die beiden Stetigkeiten und s x = f x + g x."
+    },
+    "Rng.cont_mul": {
+      "about": "Das Produkt zweier bei a stetiger Funktionen ist bei a stetig. Gib have die beiden Stetigkeiten und s x = f x * g x."
+    },
+    "Rng.ne_of_lt": {
+      "about": "Eine kleinere und eine größere Zahl sind verschieden. Gib ihr die Annahme a < b, und du bekommst a ≠ b."
+    },
+    "Rng.eq_or_ne": {
+      "about": "Zwei Zahlen sind gleich oder verschieden. Lege sie mit zwei Zahlen auf have und teile mit cases."
+    },
+    "Rng.cont_near": {
+      "about": "Bei Stetigkeit kannst du a selbst einschließen. Gib have die Stetigkeit und 0 < e, um eine Annahme zu bekommen, dass es ein d gibt, sodass f x für jedes x, das weniger als d von a entfernt ist, weniger als e von f a entfernt ist."
+    },
+    "Rng.sub_le_of_le_add": {
+      "about": "Bringt man eine rechts addierte Zahl nach links, wird sie eine Subtraktion. Gib ihr die Annahme a ≤ b + c, und du bekommst a - c ≤ b."
+    },
+    "Rng.abs_sub_abs_le": {
+      "about": "Der Größenunterschied ist nicht größer als der Abstand. Lege sie mit zwei Zahlen auf have, um abs a - abs b ≤ abs (a - b) zu bekommen."
+    },
+    "Rng.abs_abs_sub_le": {
+      "about": "Der Abstand zwischen Beträgen ist nicht größer als der ursprüngliche Abstand. Lege sie mit zwei Zahlen auf have, um abs (abs a - abs b) ≤ abs (a - b) zu bekommen."
+    },
+    "Rng.cont_abs": {
+      "about": "Wenn f bei a stetig ist, ist auch die Funktion, die abs (f x) liefert, bei a stetig. Gib have die Stetigkeit und g x = abs (f x)."
+    },
+    "Rng.cont_pos": {
+      "about": "Eine stetige Funktion bleibt in der Nähe einer Stelle positiv, an der ihr Wert positiv ist. Gib have die Stetigkeit und 0 < f a, um eine Annahme zu bekommen, dass es ein solches d gibt."
+    },
+    "Rng.cont_comp": {
+      "about": "Verkettung: Wenn f bei a stetig ist und g bei f a stetig ist, ist die Funktion, die g (f x) liefert, bei a stetig. Gib have die beiden Stetigkeiten und s x = g (f x)."
+    },
+    "Rng.lim_comp": {
+      "about": "Wenn der Grenzwert von f gleich b ist und g bei b stetig ist, ist der Grenzwert von g (f x) gleich g b. Ein Grenzwert geht in eine stetige Funktion hinein. Gib have den Grenzwert, die Stetigkeit und s x = g (f x)."
     }
   }
 }

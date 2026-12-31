@@ -326,13 +326,21 @@ class StagePlayDeviceTest {
                 tapCard(command.head)
                 val letters = state.value.goals.first().hyps.map { it.name }
                 val premises = state.value.goals.first().hyps.filter { !isDeclaredType(it.type, letters) }.map { it.name }.toSet()
+                var num = 0
                 for (arg in command.args) {
                     // 변수(`a : MyNat`, `a : G`)도 가정 목록에 있다. 그것은 수라서 칩으로 넣는다.
                     if (arg in premises) {
                         tapCard(arg)
                     } else {
                         // `(succ n)`, `(a - k)` 처럼 만든 수는 use 와 같이 칩을 차례로 누른다: succ, n 그리고 a, -, k.
-                        for (token in chipTokens(arg)) {
+                        val tokens = chipTokens(arg)
+                        // 둘째 칸부터 앞에 붙는 칩(`f`)으로 시작하면 그 칸을 먼저 누른다. 누르지 않으면 앞 칸의 값을 감싼다(`f (f x)`).
+                        if (num > 0 && state.value.chips?.ops?.any { it.text == tokens.first() } == true) {
+                            rule.onNodeWithTag(ProofTags.haveNum(num)).reach().performClick()
+                            rule.waitForIdle()
+                        }
+                        num++
+                        for (token in tokens) {
                             if (rule.onAllNodesWithTag(ProofTags.useChip(token)).fetchSemanticsNodes().isEmpty()) throw AssertionError("have 의 칩에 $token 이 없음")
                             rule.onNodeWithTag(ProofTags.useChip(token)).reach().performClick()
                             rule.waitForIdle()
