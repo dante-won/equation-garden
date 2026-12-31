@@ -1,0 +1,7 @@
+- Cinco árvores novas: primos, álgebra linear, cálculo, probabilidade, números reais
+- 24 mundos novos e 423 fases novas (941 no total)
+- Mundos novos "Corpos" (Álgebra) e "Funções" (Lógica)
+- Reais: prove limites, continuidade e derivadas a partir das definições.
+- Cálculo: prove a regra do produto, a regra da cadeia e as derivadas do seno e do cosseno.
+- Paisagem e tablets: o quadro e as cartas lado a lado.
+- Deslize as abas de objetivo para ver os objetivos que faltam.

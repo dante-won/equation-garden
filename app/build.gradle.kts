@@ -35,8 +35,8 @@ android {
         applicationId = "org.comseung.mylean"
         minSdk = 29
         targetSdk = 37
-        versionCode = 23
-        versionName = "1.26"
+        versionCode = 24
+        versionName = "1.27"
 
         // 계측 테스트는 한국어 문구로 기대값을 적었다. 이 러너가 기기 언어와 상관없이 한국어로 돌게 한다.
         testInstrumentationRunner = "org.comseung.mylean.KoreanTestRunner"

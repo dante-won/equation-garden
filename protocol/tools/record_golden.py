@@ -505,7 +505,8 @@ SCENARIOS = {
         # `k` came out of the induction and `ih` speaks about it: refused, and not in the `all` list
         run(4, "induction k"),
         {"cmd": "applicableCards", "stateId": 4, "goal": 0, "all": True},
-        # state 5. `ih` speaks about `a` too, but the level opened with `a`: allowed
+        # state 5. `ih` speaks about `a` too, but the level opened with `a`: allowed.
+        # The older `k` and the induction hypothesis the old `ih` hides come back as `k2`, `ih2`.
         run(4, "induction a"),
         # the `k` that `induction a` brought in is refused again, in both cases
         run(5, "induction k"),

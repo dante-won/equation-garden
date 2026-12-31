@@ -1,0 +1,7 @@
+- Cinco árboles nuevos: primos, álgebra lineal, cálculo, probabilidad, números reales
+- 24 mundos nuevos y 423 niveles nuevos (941 en total)
+- Mundos nuevos «Cuerpos» (Álgebra) y «Funciones» (Lógica)
+- Reales: demuestra límites, continuidad y derivadas desde sus definiciones.
+- Cálculo: regla del producto, regla de la cadena, derivadas del seno y el coseno.
+- Horizontal y tabletas: la pizarra y las cartas, lado a lado.
+- Desliza las pestañas de objetivo para ver los objetivos que quedan.

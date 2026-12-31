@@ -519,10 +519,14 @@ def repeatedInduction? (opening : Array FVarId) (input : String) (stx : Syntax) 
       let some x := lctx.findFromUserName? n | continue
       if opening.contains x.fvarId then continue
       for ld in lctx do
-        if ld.isImplementationDetail || ld.userName.eraseMacroScopes != `ih then continue
+        -- `ih`, or an older one that got a number (`ih2`, see `renameHidden`).
+        let isIh := match ld.userName.eraseMacroScopes with
+          | .str .anonymous s => s == "ih" || (s.startsWith "ih" && (s.drop 2).toNat?.isSome)
+          | _ => false
+        if ld.isImplementationDetail || !isIh then continue
         if (← instantiateMVars ld.type).containsFVar x.fvarId then
           return some { kind := "other", pos := posOf input ref, name := some "induction"
-                        message := s!"`{n}` 에는 이미 귀납법을 쓰는 중입니다. 가정 `ih` 를 쓰세요" }
+                        message := s!"`{n}` 에는 이미 귀납법을 쓰는 중입니다. 가정 `{ld.userName.eraseMacroScopes}` 를 쓰세요" }
     return none
 
 /-! ## After the tactic ran -/

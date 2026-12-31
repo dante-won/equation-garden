@@ -1,0 +1,7 @@
+- Lima pohon baru: Bilangan Prima, Aljabar Linear, Kalkulus, Peluang, Bilangan Real
+- 24 dunia baru dan 423 tahap baru (total 941)
+- Dunia baru "Lapangan" (Aljabar) dan "Fungsi" (Logika)
+- Bilangan Real: buktikan limit, kekontinuan, dan turunan dari definisinya.
+- Kalkulus: buktikan aturan hasil kali, aturan rantai, serta turunan sinus dan kosinus.
+- Lanskap dan tablet: papan tulis dan kartu berdampingan.
+- Geser tab tujuan di papan tulis untuk melihat tujuan yang tersisa.
