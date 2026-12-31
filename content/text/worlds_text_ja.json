@@ -123,10 +123,10 @@
       "name": "線形写像"
     },
     "deriv": {
-      "name": "微分"
+      "name": "微分の計算"
     },
     "wave": {
-      "name": "指数関数と三角関数"
+      "name": "波と成長"
     },
     "chance": {
       "name": "確率の足し算"
@@ -5899,384 +5899,6 @@
         "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
       ]
     },
-    "deriv.1": {
-      "name": "足したものを微分すると",
-      "teaches": "新しい記号 D（微分）とルールカード D_add：足したものの微分は、微分したものの和",
-      "hints": [
-        "新しい木に来ました。この木では環の文字を x の関数として読みます。p、q、r は関数で、0 と 1 はいつもその値の関数（定数関数）です。足し算と掛け算のカードは環で使っていたものそのままです。新しくできたのは D ひとつです。D p は p を微分した関数、つまり p が変わる速さです。極限は使わず、D が従うルールだけで計算します。最初のルールは D_add です。足したものを微分すると、別々に微分して足したものと同じです。",
-        "p + q + r は (p + q) + r です。D_add を一度使うと D (p + q) + D r になり、もう一度使うと D (p + q) も分かれます。",
-        "rw [D_add], rw [D_add], rfl"
-      ]
-    },
-    "deriv.2": {
-      "name": "0 の微分",
-      "teaches": "いつも 0 の関数を微分すると 0。「0 か」を「自分を足してもそのままか」に替えて解く",
-      "hints": [
-        "いつも 0 の関数は変わらないので、微分すると 0 です。ルールにはなく、D_add から出てくる定理です。環のワールドで a * 0 = 0 を示したときのカード eq_zero_of_add_self を思い出してください。",
-        "apply に eq_zero_of_add_self を置くと、ゴールが D 0 + D 0 = D 0 になります。D_add を逆向きに使って D (0 + 0) にまとめ、add_zero で縮めます。",
-        "apply eq_zero_of_add_self, rw [← D_add], rw [add_zero], rfl"
-      ]
-    },
-    "deriv.3": {
-      "name": "反対の数の微分",
-      "teaches": "符号を変えた関数の微分は、微分の符号を変えたもの",
-      "hints": [
-        "反対の数であることを示すには、足して 0 になることを示せばよいのです。環のカード eq_neg_of_add_eq_zero がその仕事をします。",
-        "apply に eq_neg_of_add_eq_zero を置くと、ゴールが D p + D (-p) = 0 になります。D_add を逆向きに使って D (p + -p) にまとめ、add_neg と今作った D_zero で閉じます。",
-        "apply eq_neg_of_add_eq_zero, rw [← D_add], rw [add_neg], rw [D_zero], rfl"
-      ]
-    },
-    "deriv.4": {
-      "name": "引いたものを微分すると",
-      "teaches": "引いたものの微分は、微分したものの差",
-      "hints": [
-        "引き算は開いて扱い、また閉じます。p - q は p + -q の省略です（sub_def）。",
-        "sub_def で D (p + -q) を作り、D_add で分けます。D_neg が D (-q) を -D q に変えたら、sub_def を逆向きに使って引き算にまとめます。",
-        "rw [sub_def], rw [D_add], rw [D_neg], rw [← sub_def], rfl"
-      ]
-    },
-    "deriv.5": {
-      "name": "x² の微分",
-      "teaches": "関数 X と積のルール D_mul：前を微分して後ろを掛け、前に後ろの微分を掛けて足す",
-      "hints": [
-        "X は「x を入れると x が出る」関数です。X の微分は 1 です（D_X）。そして微分でいちばん大事なルールが出てきます。積のルール D_mul です。D (p * q) = D p * q + p * D q。積を微分するときは、ひとつずつ交互に微分して足します。この二つで x² の微分が 2x であることを示してください。2x は X + X と書きました。",
-        "D_mul で D X * X + X * D X を作り、D_X で D X を 1 に変えます。one_mul と mul_one で 1 を消すと X + X です。",
-        "rw [D_mul], rw [D_X], rw [one_mul], rw [mul_one], rfl"
-      ]
-    },
-    "deriv.6": {
-      "name": "練習: x² + x の微分",
-      "teaches": "作ったカードで多項式を微分する",
-      "hints": [
-        "x² + x を微分すると 2x + 1 です。今作ったカード D_X_sq を使ってみてください。",
-        "D_add で分け、D_X_sq と D_X でひとつずつ変えます。",
-        "rw [D_add], rw [D_X_sq], rw [D_X], rfl"
-      ]
-    },
-    "deriv.7": {
-      "name": "1 の微分",
-      "teaches": "いつも 1 の関数の微分も 0。今度は積のルールから出てくる",
-      "hints": [
-        "いつも 1 の関数も変わらないので、微分すると 0 のはずです。でもこれもルールカードにありません。1 は掛け算の数なので、積のルールから引き出します。鍵は 1 = 1 * 1 です。1 * 1 を積のルールで微分すると D 1 が二度出てきます。",
-        "apply に eq_zero_of_add_self を置くと、ゴールは D 1 + D 1 = D 1 です。mul_one を逆向きに使って三番目の 1 だけを 1 * 1 に変え（nth_rw 3）、D_mul で開くと右辺が D 1 * 1 + 1 * D 1 になります。mul_one と one_mul で 1 を消すと両辺が同じです。",
-        "apply eq_zero_of_add_self, nth_rw 3 [← mul_one 1], rw [D_mul], rw [mul_one], rw [one_mul], rfl"
-      ]
-    },
-    "deriv.8": {
-      "name": "練習: 定数を掛けた関数",
-      "teaches": "微分が 0 の関数（定数）は微分の外に出る",
-      "hints": [
-        "微分すると 0 になる関数を定数と呼びます。仮定 h は c が定数だと言っています。定数を掛けた関数を微分すると、定数はそのまま外に残ります。",
-        "D_mul で D c * p + c * D p を作り、h で D c を 0 に変えます。zero_mul と zero_add で前の部分を消します。",
-        "rw [D_mul], rw [h], rw [zero_mul], rw [zero_add], rfl"
-      ]
-    },
-    "deriv.9": {
-      "name": "2 倍の微分",
-      "teaches": "1 + 1 も定数。2 倍した関数の微分は、微分の 2 倍",
-      "hints": [
-        "1 + 1 はいつも 2 の関数です。1 の微分が 0 なので、1 + 1 の微分も 0 です。",
-        "D_mul で開くと D (1 + 1) * p + (1 + 1) * D p です。D_add と D_one で D (1 + 1) を 0 + 0 にして add_zero で縮め、zero_mul と zero_add で前の部分を消します。",
-        "rw [D_mul], rw [D_add], rw [D_one], rw [add_zero], rw [zero_mul], rw [zero_add], rfl"
-      ]
-    },
-    "deriv.10": {
-      "name": "2 乗の微分",
-      "teaches": "p² の微分は 2 · p · p'。連鎖律の最初の姿",
-      "hints": [
-        "x² の微分は 2x でした。X の場所にどんな関数 p が来たらどうなるでしょうか。2p ではなく、2p に p の微分がもう一度掛かります。中に入っている関数の微分がついてくること、これが連鎖律の最初の姿です。",
-        "D_mul で D p * p + p * D p を作ります。mul_comm (D p) p で前の部分を p * D p に裏返すと、同じものが二つです。右辺は add_mul で 1 * (p * D p) + 1 * (p * D p) に分け、one_mul で 1 を消すと同じ式です。",
-        "rw [D_mul], rw [mul_comm (D p) p], rw [add_mul], rw [one_mul], rfl"
-      ]
-    },
-    "deriv.11": {
-      "name": "練習: x を掛けた関数",
-      "teaches": "x を掛けた関数の微分",
-      "hints": [
-        "x · p を微分します。積のルールを使うと X が微分されて 1 になります。",
-        "D_mul で D X * p + X * D p を作り、D_X と one_mul で前の部分を p に縮めます。",
-        "rw [D_mul], rw [D_X], rw [one_mul], rfl"
-      ]
-    },
-    "deriv.12": {
-      "name": "微分して掛ける、掛けて微分する",
-      "teaches": "「x を掛けて微分」と「微分して x を掛ける」は違う。その差はいつも元の関数",
-      "hints": [
-        "関数に x を掛けてから微分したものと、微分してから x を掛けたものは同じではありません。順番を変えると結果が変わります。驚くことに、二つの差はいつも元の関数 p です。量子力学で位置と運動量が入れ替えられないと言うときに使う、まさにその式です。",
-        "今作った D_X_mul で D (X * p) を p + X * D p に変えると p + X * D p - X * D p です。環のカード add_sub_cancel が足して引いたものを消します。",
-        "rw [D_X_mul], rw [add_sub_cancel], rfl"
-      ]
-    },
-    "deriv.13": {
-      "name": "三つの積",
-      "teaches": "三つを掛けたものの微分：ひとつずつ交互に微分する",
-      "hints": [
-        "三つを掛けたものも同じルールです。ひとつずつ交互に微分した三つを足します。",
-        "p * q * r は (p * q) * r です。D_mul を二度使うと (D p * q + p * D q) * r + p * q * D r になり、add_mul で前の部分を分けます。",
-        "rw [D_mul], rw [D_mul], rw [add_mul], rfl"
-      ]
-    },
-    "deriv.14": {
-      "name": "x³ の微分",
-      "teaches": "x³ の微分は 3x²。指数が前に降りてくる",
-      "hints": [
-        "x³ を微分すると 3x² です。x³ を x² · x と見て積のルールを使うと、x² の微分がまた使えます。両辺を X * X を三つ足した形に広げて合わせます。",
-        "D_mul、D_X_sq、D_X、mul_one を順に使うと、左辺が (X + X) * X + X * X です。add_mul を一度使うと左辺が X * X + X * X + X * X に広がります。あと二度使うと右辺が 1 * (X * X) を三つ足したものに分かれ、one_mul で 1 を消すと同じ形です。",
-        "rw [D_mul], rw [D_X_sq], rw [D_X], rw [mul_one], rw [add_mul], rw [add_mul], rw [add_mul], rw [one_mul], rfl"
-      ]
-    },
-    "deriv.15": {
-      "name": "掛けて 1 になる二つの関数",
-      "teaches": "積のルールを逆に読む。積が定数なら、交互に微分した和は 0",
-      "hints": [
-        "環には割り算がないので 1/p と書けません。代わりに「p に掛けて 1 になる q」を仮定に置きます。ゴールの左辺は積のルールの右辺とまったく同じ形です。ルールを逆に読んでみてください。",
-        "D_mul を逆向きに使うと左辺が D (p * q) にまとまります。h で p * q を 1 に変え、D_one で閉じます。",
-        "rw [← D_mul], rw [h], rw [D_one], rfl"
-      ]
-    },
-    "deriv.16": {
-      "name": "練習: 逆数の微分",
-      "teaches": "今作ったカードをゴールに当てる",
-      "hints": [
-        "同じ事実を反対の数で書いたものです。1/p の微分にマイナスの符号がつく理由がここにあります。",
-        "apply に eq_neg_of_add_eq_zero を置くと、ゴールは p * D q + D p * q = 0 です。add_comm で順番を裏返すと D_of_inv の形なので apply で当て、残った p * q = 1 は h で閉じます。",
-        "apply eq_neg_of_add_eq_zero, rw [add_comm], apply D_of_inv, exact h"
-      ]
-    },
-    "deriv.17": {
-      "name": "ボス: 2 回微分した積",
-      "teaches": "積を 2 回微分すると真ん中の項が二度出てくる。(a + b)² = a² + 2ab + b² と同じ形",
-      "hints": [
-        "積を 2 回微分します。一度微分すると項が二つで、それぞれをまた積のルールで微分すると四つです。その中に D p * D q が二度出てきます。(a + b)² を開くと ab が二度出てくるのと同じ理由です。ライプニッツのルールと呼ばれます。",
-        "D_mul、D_add、D_mul、D_mul を順に使うと、左辺が D (D p) * q + D p * D q + (D p * D q + p * D (D q)) です。右辺の (1 + 1) * (D p * D q) は add_mul と one_mul で D p * D q を二つ足したものに広げます。残りは括弧だけです。add_assoc を三度使うと両辺の括弧がすべて後ろに集まります。",
-        "rw [D_mul], rw [D_add], rw [D_mul], rw [D_mul], rw [add_mul], rw [one_mul], rw [add_assoc], rw [add_assoc], rw [add_assoc], rfl"
-      ]
-    },
-    "deriv.c1": {
-      "name": "挑戦: 定数どうしを掛けると",
-      "teaches": "定数どうしを掛けたものも定数",
-      "hints": [
-        "微分が 0 の関数を二つ掛けても、微分は 0 です。",
-        "D_mul で開き、h1、h2 で微分を 0 に変えます。zero_mul、mul_zero、add_zero で整理します。",
-        "rw [D_mul], rw [h1], rw [h2], rw [zero_mul], rw [mul_zero], rw [add_zero], rfl"
-      ]
-    },
-    "deriv.c2": {
-      "name": "挑戦: 部分積分",
-      "teaches": "微分して p · q' になる関数を探す。部分積分の式",
-      "hints": [
-        "積分は微分を逆にたどることです。「微分すると p * D q になる関数」を見つけたいのです。D p * q の積分 r を知っていれば（仮定 h）、答えは p * q - r です。部分積分と呼ばれる方法です。",
-        "D_sub と D_mul で開くと D p * q + p * D q - D r です。h で D r を D p * q に変え、add_comm で前の和を裏返すと add_sub_cancel が閉じます。",
-        "rw [D_sub], rw [D_mul], rw [h], rw [add_comm], rw [add_sub_cancel], rfl"
-      ]
-    },
-    "deriv.c3": {
-      "name": "挑戦: 2 乗して x になる関数",
-      "teaches": "√x の微分。式を知らなくても微分はわかる",
-      "hints": [
-        "2 乗して x になる関数 p があるとします。√x です。p がどんな形か知らなくても、p の微分が何かはわかります。2 · p · p' = 1、つまり p' = 1/(2√x) です。ゴールの左辺をどこで見たか思い出してください。",
-        "左辺は D_sq の右辺と同じです。D_sq を逆向きに使うと D (p * p) になり、h で p * p を X に変えてから D_X で閉じます。",
-        "rw [← D_sq], rw [h], rw [D_X], rfl"
-      ]
-    },
-    "deriv.c4": {
-      "name": "挑戦: 3 乗の微分",
-      "teaches": "p³ の微分は 3 · p² · p'",
-      "hints": [
-        "p³ を微分すると 3p² に p の微分が掛かります。p³ を p² · p と見て、積のルールと D_sq を使います。そのあとは積の順番と括弧を合わせる作業です。右辺の 1 + 1 + 1 を (1 + 1) と 1 に分けると、左辺と比べやすくなります。",
-        "D_mul と D_sq で左辺を (1 + 1) * (p * D p) * p + p * p * D p にします。add_mul で右辺を (1 + 1) * (p * p * D p) + 1 * (p * p * D p) に分け、one_mul で 1 を消します。mul_assoc を二度使い、mul_comm (D p) p で順番を合わせてから、mul_assoc を逆向きに使って p * (p * D p) の括弧を合わせます。",
-        "rw [D_mul], rw [D_sq], rw [add_mul (1 + 1) 1 (p * p * D p)], rw [one_mul], rw [mul_assoc], rw [mul_assoc], rw [mul_comm (D p) p], rw [← mul_assoc p p (D p)], rfl"
-      ]
-    },
-    "wave.1": {
-      "name": "サインとコサイン",
-      "teaches": "新しい関数 sin、cos とルールカード D_sin、D_cos：サインを微分するとコサイン、コサインを微分するとマイナスサイン",
-      "hints": [
-        "新しい関数が二つ来ました。sin と cos は波のように上下する関数です。円の上を回る点の高さが sin、横の位置が cos です。ここでは形ではなくルール二つだけを知っています。sin を微分すると cos（D_sin）、cos を微分すると -sin です（D_cos）。",
-        "D_add で分け、D_sin、D_cos で変えると cos + -sin です。sub_def を逆向きに使って引き算にまとめます。",
-        "rw [D_add], rw [D_sin], rw [D_cos], rw [← sub_def], rfl"
-      ]
-    },
-    "wave.2": {
-      "name": "2 回微分したサイン",
-      "teaches": "サインを 2 回微分すると、符号だけ変わった自分自身",
-      "hints": [
-        "sin を 2 回微分すると -sin です。2 回微分すると符号だけ変わって戻ってくること、これが揺れるもの（ばね、振り子、音）の式です。",
-        "D_sin で内側を cos に変え、D_cos でもう一度微分します。",
-        "rw [D_sin], rw [D_cos], rfl"
-      ]
-    },
-    "wave.3": {
-      "name": "練習: 2 回微分したコサイン",
-      "teaches": "コサインも同じ",
-      "hints": [
-        "cos も 2 回微分すると -cos です。今度は途中に反対の数の微分がはさまっています。",
-        "D_cos で D (-sin) を作り、微分のワールドで作った D_neg で -D sin に変えてから D_sin を使います。",
-        "rw [D_cos], rw [D_neg], rw [D_sin], rfl"
-      ]
-    },
-    "wave.4": {
-      "name": "サイン掛けるコサイン",
-      "teaches": "積のルールを三角関数に使う",
-      "hints": [
-        "sin · cos を微分します。積のルールで開くと cos² - sin² が出てきます。",
-        "D_mul、D_sin、D_cos で cos * cos + sin * -sin を作ります。環のカード mul_neg で符号を外に出し、sub_def を逆向きに使って引き算にまとめます。",
-        "rw [D_mul], rw [D_sin], rw [D_cos], rw [mul_neg], rw [← sub_def], rfl"
-      ]
-    },
-    "wave.5": {
-      "name": "サインの 2 乗",
-      "teaches": "2 乗の微分カード D_sq を使う",
-      "hints": [
-        "sin² の微分です。微分のワールドで作った D_sq はまさにこういうときのカードです。",
-        "D_sq で (1 + 1) * (sin * D sin) を作り、D_sin で変えます。",
-        "rw [D_sq], rw [D_sin], rfl"
-      ]
-    },
-    "wave.6": {
-      "name": "練習: コサインの 2 乗",
-      "teaches": "符号を外に出す",
-      "hints": [
-        "cos² の微分にはマイナスの符号がつきます。",
-        "D_sq と D_cos で (1 + 1) * (cos * -sin) を作り、mul_neg を二度使って符号をいちばん外に出します。",
-        "rw [D_sq], rw [D_cos], rw [mul_neg], rw [mul_neg], rfl"
-      ]
-    },
-    "wave.7": {
-      "name": "sin² + cos² は変わらない",
-      "teaches": "sin² + cos² の微分は 0。円の上を回る点は中心からいつも同じ距離にある",
-      "hints": [
-        "sin² + cos² = 1 という式を聞いたことがあるでしょう。円の上を回る点は中心からいつも同じ距離にあるという意味です。ここではその値が 1 かどうかは言えませんが、変わらないことは証明できます。微分が 0 です。",
-        "D_add で分け、D_sin_sq と D_cos_sq で変えると (1 + 1) * (sin * cos) + -((1 + 1) * (cos * sin)) です。mul_comm cos sin で順番を合わせると add_neg が閉じます。",
-        "rw [D_add], rw [D_sin_sq], rw [D_cos_sq], rw [mul_comm cos sin], rw [add_neg], rfl"
-      ]
-    },
-    "wave.8": {
-      "name": "指数関数",
-      "teaches": "新しい関数 exp とルールカード D_exp：微分しても自分自身の関数",
-      "hints": [
-        "exp は指数関数 eˣ です。ルールはひとつ。微分しても自分自身です（D_exp）。大きいほど速く増えるもの、複利や細菌の数がこういう関数です。exp の 2 乗を微分すると 2 乗の 2 倍になります。",
-        "D_sq で (1 + 1) * (exp * D exp) を作り、D_exp で変えます。",
-        "rw [D_sq], rw [D_exp], rfl"
-      ]
-    },
-    "wave.9": {
-      "name": "x 掛ける指数関数",
-      "teaches": "積のルールと D_exp",
-      "hints": [
-        "x · eˣ を微分すると (1 + x) · eˣ です。",
-        "D_mul、D_X、D_exp で 1 * exp + X * exp を作ります。右辺を add_mul で分けると同じ式です。",
-        "rw [D_mul], rw [D_X], rw [D_exp], rw [add_mul], rfl"
-      ]
-    },
-    "wave.10": {
-      "name": "練習: 指数関数掛けるサイン",
-      "teaches": "三つのルールを一緒に使う",
-      "hints": [
-        "eˣ · sin x はだんだん大きく揺れる関数です。",
-        "D_mul、D_exp、D_sin で exp * sin + exp * cos を作ります。右辺を mul_add で分けると同じ式です。",
-        "rw [D_mul], rw [D_exp], rw [D_sin], rw [mul_add], rfl"
-      ]
-    },
-    "wave.11": {
-      "name": "微分してもそのままの関数たち",
-      "teaches": "微分方程式 D p = p。解を二つ足しても解",
-      "hints": [
-        "ここからは関数の形ではなく「微分するとどうなるか」だけを仮定に置きます。こういう式を微分方程式と呼びます。D p = p は「微分してもそのまま」という式で、exp がその解です。解を二つ足したものも解であることを示してください。",
-        "D_add で分け、h1、h2 で変えます。",
-        "rw [D_add], rw [h1], rw [h2], rfl"
-      ]
-    },
-    "wave.12": {
-      "name": "練習: 解の定数倍",
-      "teaches": "解に定数を掛けても解",
-      "hints": [
-        "解に定数を掛けたものも解です。だから D p = p の解はひとつではなく、c · eˣ の形でとてもたくさんあります。",
-        "D_mul で開き、hc で D c を 0 に変えます。zero_mul と zero_add で前の部分を消し、h で D p を p に変えます。",
-        "rw [D_mul], rw [hc], rw [zero_mul], rw [zero_add], rw [h], rfl"
-      ]
-    },
-    "wave.13": {
-      "name": "増える関数掛ける減る関数",
-      "teaches": "eˣ · e⁻ˣ は定数",
-      "hints": [
-        "p は微分してもそのままの関数（eˣ のように増える関数）、q は微分すると符号が変わる関数（e⁻ˣ のように減る関数）です。二つを掛けると、増える分だけ減るので変わりません。",
-        "D_mul で開き、h1、h2 で変えると p * q + p * -q です。mul_neg で符号を出すと add_neg が閉じます。",
-        "rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [add_neg], rfl"
-      ]
-    },
-    "wave.14": {
-      "name": "サインとコサインに似た組",
-      "teaches": "微分すると互いになる組は、2 乗の和が変わらない",
-      "hints": [
-        "7 番で sin² + cos² が変わらないことを示しました。そのとき使ったのは「sin を微分すると cos、cos を微分すると -sin」だけでした。だから同じ関係にある組なら何でも、2 乗の和は変わりません。ばねでは、これがエネルギーが保存されるという意味です。",
-        "D_add で分け、D_sq を二度使います。h1、h2 で微分を変えると (1 + 1) * (p * q) + (1 + 1) * (q * -p) です。mul_neg 二回で符号を出し、mul_comm q p で順番を合わせると add_neg が閉じます。",
-        "rw [D_add], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_neg], rw [mul_neg], rw [mul_comm q p], rw [add_neg], rfl"
-      ]
-    },
-    "wave.15": {
-      "name": "練習: 減る関数を 2 回微分すると",
-      "teaches": "仮定を二度使う",
-      "hints": [
-        "微分すると符号が変わる関数は、2 回微分すると元に戻ります。",
-        "h で内側を -q に変え、D_neg で -D q を作ります。h をもう一度使うと - -q で、neg_neg が消します。",
-        "rw [h], rw [D_neg], rw [h], rw [neg_neg], rfl"
-      ]
-    },
-    "wave.16": {
-      "name": "揺れの式",
-      "teaches": "2 回微分すると符号が変わる関数たち。二つ足してもそうなる",
-      "hints": [
-        "D (D p) = -p は揺れの式です。sin と cos が解でした（2 番、3 番）。解を二つ足したものも解です。二つの波が重なっても波である理由です。",
-        "D_add を二度使って D (D p) + D (D q) に分け、h1、h2 で変えます。右辺は環のカード neg_add_distrib で -p + -q に広げます。",
-        "rw [D_add], rw [D_add], rw [h1], rw [h2], rw [neg_add_distrib], rfl"
-      ]
-    },
-    "wave.17": {
-      "name": "ボス: 二つの波が守るもの",
-      "teaches": "揺れの式の二つの解 p、q について、p · q' - p' · q は変わらない",
-      "hints": [
-        "揺れの式の解が二つあります。どんな形かはわかりません。それでも p * D q - D p * q という量は変わりません。p が cos で q が sin なら、この量はまさに cos² + sin² です。ロンスキアンと呼ばれ、二つの解が本当に違う解かどうかを見分けるのに使います。",
-        "D_sub で分け、D_mul を二度使うと D p * D q + p * D (D q) - (D (D p) * q + D p * D q) です。h1、h2 で 2 回微分したものを変え、mul_neg と neg_mul で符号を出すと D p * D q + -(p * q) - (-(p * q) + D p * D q) です。add_comm で前の和を裏返すと同じものを引く形なので、sub_self が閉じます。",
-        "rw [D_sub], rw [D_mul], rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [neg_mul], rw [add_comm], rw [sub_self], rfl"
-      ]
-    },
-    "wave.c1": {
-      "name": "挑戦: x sin x + cos x",
-      "teaches": "x cos x の積分を確かめる",
-      "hints": [
-        "x · sin x + cos x を微分すると sin が消えて x · cos x だけが残ります。逆に読むと、x · cos x の積分を見つけたことになります。",
-        "D_add で分け、D_X_mul、D_sin、D_cos で変えると sin + X * cos + -sin です。add_comm で -sin を前に送ると、環のカード neg_add_cancel_left が sin を消します。",
-        "rw [D_add], rw [D_X_mul], rw [D_sin], rw [D_cos], rw [add_comm], rw [neg_add_cancel_left], rfl"
-      ]
-    },
-    "wave.c2": {
-      "name": "挑戦: x eˣ の積分",
-      "teaches": "微分して x · eˣ になる関数",
-      "hints": [
-        "微分して x · eˣ になる関数は x · eˣ - eˣ です。部分積分で見つける答えですが、ここでは微分して合っているか確かめます。",
-        "D_sub で分け、D_X_mul と D_exp で変えると exp + X * exp - exp です。add_comm で前の和を裏返すと add_sub_cancel が閉じます。",
-        "rw [D_sub], rw [D_X_mul], rw [D_exp], rw [add_comm], rw [add_sub_cancel], rfl"
-      ]
-    },
-    "wave.c3": {
-      "name": "挑戦: 互いになる組",
-      "teaches": "微分すると符号なしで互いになる組は、2 乗の差が変わらない",
-      "hints": [
-        "今度の組には符号がありません。微分するとただ互いになります。双曲線関数 cosh、sinh がこういう組です。このときは 2 乗の和ではなく 2 乗の差が変わりません。",
-        "D_sub で分け、D_sq を二度使います。h1、h2 で変えると (1 + 1) * (p * q) - (1 + 1) * (q * p) です。mul_comm q p で順番を合わせると sub_self が閉じます。",
-        "rw [D_sub], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_comm q p], rw [sub_self], rfl"
-      ]
-    },
-    "wave.c4": {
-      "name": "挑戦: 指数関数の逆数",
-      "teaches": "eˣ に掛けて 1 になる関数は、微分すると符号が変わる。e⁻ˣ の微分",
-      "hints": [
-        "exp に掛けて 1 になる関数 q があります。e⁻ˣ です。この関数の微分が -q であることを示してください。わかっているのは exp * q = 1 ひとつだけです。微分のワールドの D_of_inv に仮定 h を入れると、D q の入った式がひとつ手に入ります。そこから D q だけを残すには exp を消さなければなりませんが、割り算がないので q を掛けて消します。",
-        "have h2 := D_of_inv h で D exp * q + exp * D q = 0 を得ます。D_exp と h で 1 + exp * D q = 0 に縮め、eq_neg_of_add_eq_zero を当てると h2 が exp * D q = -1 です。ゴールの D q を one_mul を逆向きに使って 1 * D q と書き、h を逆向きに使って 1 を exp * q に変えます。mul_comm exp q と mul_assoc で q * (exp * D q) を作ると、h2 が q * -1 に変え、mul_neg と mul_one で -q になります。",
-        "have h2 := D_of_inv h, rw [D_exp] at h2, rw [h] at h2, apply eq_neg_of_add_eq_zero at h2, rw [← one_mul (D q)], rw [← h], rw [mul_comm exp q], rw [mul_assoc], rw [h2], rw [mul_neg], rw [mul_one], rfl"
-      ]
-    },
     "chance.1": {
       "name": "重ならない二つの事象",
       "teaches": "確率 P。ルールカード P_add：重ならない二つの事象は確率を足す",
@@ -8247,6 +7869,411 @@
         "der_id に hg と a を入れます。その仮定 2 つと hu を der_mul に入れて u の微分を得て、それと g の微分、hf をもう一度 der_mul に入れれば目標です。",
         "have h := der_id hg a, have h2 := der_mul h h hu, have h3 := der_mul h2 h hf, exact h3"
       ]
+    },
+    "deriv.1": {
+      "name": "x² + x の微分",
+      "teaches": "受け取った微分のカードで微分係数を計算する。have で部分ごとに微分係数を得て、和の微分で集める",
+      "hints": [
+        "新しい木です。実数の木で微分係数 Der f a m を定義し、和、定数倍、積の微分を証明しました。これからはそのカードで計算します。定義を開き直すことはほとんどありません。関数 g は x * x、u は x、s は 2 つの和です。a での s の微分係数が a + a + 1 であることを示しましょう。have にカードと仮定を入れて部分ごとに微分係数を得て、集めます。",
+        "have に der_sq と hg、点 a を入れると Der g a (a + a) ができます。der_id と hu、点 a で Der u a 1 を得ます。2 つと hs を der_add に入れれば目標です。",
+        "have h := der_sq hg a, have h2 := der_id hu a, have h3 := der_add h h2 hs, exact h3"
+      ]
+    },
+    "deriv.2": {
+      "name": "練習: 2x と書く",
+      "teaches": "微分係数の式を整える。目標の (1 + 1) * a を展開すると a + a",
+      "hints": [
+        "x * x の微分係数は a + a として受け取りました。よく書く形は 2a、ここでは (1 + 1) * a です。目標の側を展開して、受け取ったものと同じにしましょう。",
+        "der_sq に hs と点 a を入れます。目標の (1 + 1) * a を add_mul で分け、one_mul で 1 を消すと a + a です。",
+        "have h := der_sq hs a, rw [add_mul], rw [one_mul], exact h"
+      ]
+    },
+    "deriv.3": {
+      "name": "符号を変えた関数",
+      "teaches": "g x = -f x なら g の微分係数は -m。定義に戻って示す",
+      "hints": [
+        "符号を変えた関数の傾きは符号が変わります。このカードはまだないので定義で示します。受け取った e をそのまま f に渡します。誤差の式は符号が違うだけで、絶対値は符号を見ません。",
+        "定義 2 つを開き、intro 2 回。h に hf を当て、obtain、cases、use c、constructor、exact hc、intro 2 回。h2 に h を当てると f の誤差の不等式です。目標は hg 2 回で変え、neg_mul で符号を出し、neg_sub_neg を 2 回使って符号を 1 つにまとめます。abs_neg で消すと h2 と同じです。",
+        "rw [der_def], rw [der_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, apply h at h2, rw [hg], rw [hg], rw [neg_mul], rw [neg_sub_neg], rw [neg_sub_neg], rw [abs_neg], exact h2"
+      ]
+    },
+    "deriv.4": {
+      "name": "練習: -x² の微分",
+      "teaches": "新しいカード der_neg を計算に使う",
+      "hints": [
+        "いま作ったカードを使ってみましょう。g は x * x、s は -g です。",
+        "der_sq に hg と点 a を入れ、それと hs を der_neg に入れれば目標です。",
+        "have h := der_sq hg a, have h2 := der_neg h hs, exact h2"
+      ]
+    },
+    "deriv.5": {
+      "name": "練習: 引き算 4 つを組みかえる",
+      "teaches": "a - b - (c - d) = a - c - (b - d)。差の微分に使う等式",
+      "hints": [
+        "差の微分を示すには、引き算 4 つを組みかえる必要があります。足し算では add_sub_add_comm がその仕事をしました。引き算を足し算と符号に開いてそのカードを使い、また束ねましょう。",
+        "sub_def で a - b と c - d を開きます(場所を選びます)。add_sub_add_comm で組みかえ、neg_sub_neg で符号 2 つを 1 つにまとめ、sub_def を逆向きに使って引き算に戻します。",
+        "rw [sub_def a b], rw [sub_def c d], rw [add_sub_add_comm], rw [neg_sub_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "deriv.6": {
+      "name": "練習: 半分ずつ集める、引き算",
+      "teaches": "abs a と abs b がどちらも e * half * t 以下なら abs (a - b) ≤ e * t",
+      "hints": [
+        "誤差 2 つを足して集めるカード abs_add_le_halves はあります。引くときも同じです。b の符号を変えても絶対値は同じなので、h2 を -b の不等式に変えてそのカードに入れましょう。",
+        "h2 に abs_neg を逆向きに使って abs (-b) に変えます。h1 と h2 を abs_add_le_halves に入れ、得たものの a + -b を sub_def の逆向きで a - b に束ねます。",
+        "rw [← abs_neg] at h2, have h3 := abs_add_le_halves h1 h2, rw [← sub_def] at h3, exact h3"
+      ]
+    },
+    "deriv.7": {
+      "name": "差の微分",
+      "teaches": "f の微分係数が m で g の微分係数が n なら、f - g の微分係数は m - n",
+      "hints": [
+        "和の微分と同じ道です。e の半分を f と g に渡し、d 2 つを exists_lt_both で合わせます。誤差 2 つは前のステージのカードで集めます。目標の式は、引き算 4 つを組みかえるカードを 2 回使って、f の誤差から g の誤差を引いた形にします。",
+        "定義 3 つを開き、intro 2 回。h に mul_half_pos を当て、have に hf と h、hg と h を入れます。obtain 2 回、cases 2 回、exists_lt_both、obtain、cases、use p、constructor、exact hp、intro 2 回。h5 に h4 を当てて cases、h2 と h3 を当てると誤差 2 つの不等式です。2 つを abs_sub_le_halves に入れます。目標は hs 2 回、sub_mul、sub_sub_sub_comm 2 回で同じ形になります。最初の sub_sub_sub_comm は f x - g x - (f a - g a) の場所を選びます。",
+        "rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, apply mul_half_pos at h, have h2 := hf h, have h3 := hg h, obtain h2, obtain h3, cases hc, cases hd, have h4 := exists_lt_both hc hd, obtain h4, cases hp, use p, constructor, exact hp, intro, intro, apply h4 at h5, cases h5, apply h2 at h5, apply h3 at h6, have h7 := abs_sub_le_halves h5 h6, rw [hs], rw [hs], rw [sub_mul], rw [sub_sub_sub_comm (f x) (g x) (f a) (g a)], rw [sub_sub_sub_comm], exact h7"
+      ]
+    },
+    "deriv.8": {
+      "name": "練習: x² - x の微分",
+      "teaches": "新しいカード der_sub を計算に使う",
+      "hints": [
+        "g は x * x、u は x、s は g - u です。最初のステージと同じ道で der_sub を使います。",
+        "der_sq と der_id で微分係数 2 つを得て、2 つと hs を der_sub に入れます。",
+        "have h := der_sq hg a, have h2 := der_id hu a, have h3 := der_sub h h2 hs, exact h3"
+      ]
+    },
+    "deriv.9": {
+      "name": "定数を足しても傾きは同じ",
+      "teaches": "f に定数関数を足した関数の微分係数は f のものと同じ",
+      "hints": [
+        "グラフを上下に動かしても傾きは変わりません。u はいつも c を出す関数で、s は f + u です。定数関数の微分係数は 0 というカードと和の微分を使いましょう。",
+        "der_const に hu と点 a を入れて Der u a 0 を得ます。hf とそれ、hs を der_add に入れると Der s a (m + 0) です。add_zero で整えます。",
+        "have h := der_const hu a, have h2 := der_add hf h hs, rw [add_zero] at h2, exact h2"
+      ]
+    },
+    "deriv.10": {
+      "name": "x を掛けた関数",
+      "teaches": "s x = x * f x なら微分係数は f a + a * m。積の微分に x の微分 1 を入れる",
+      "hints": [
+        "g は x をそのまま出す関数で、s は g * f です。積の微分 der_mul は、前の微分係数に後ろの値を掛け、前の値に後ろの微分係数を掛けて足します。g の微分係数は 1、a での値は a です。",
+        "der_id に hg と点 a を入れ、それと hf、hs を der_mul に入れると Der s a (1 * f a + g a * m) です。one_mul で 1 を消し、hg で g a を a に変えます。",
+        "have h := der_id hg a, have h2 := der_mul h hf hs, rw [one_mul] at h2, rw [hg] at h2, exact h2"
+      ]
+    },
+    "deriv.11": {
+      "name": "2 乗した関数",
+      "teaches": "s x = f x * f x なら微分係数は (1 + 1) * (f a * m)。中の関数の微分係数 m が掛かる",
+      "hints": [
+        "関数を 2 乗すると傾きは 2 f(a) m です。中にある f の傾き m がもう一度掛かります。連鎖律の最初の姿です。積の微分に f を 2 回入れましょう。",
+        "der_mul に hf、hf、hs を入れると Der s a (m * f a + f a * m) です。mul_comm で m * f a を f a * m に返します(場所を選びます)。目標の (1 + 1) * (f a * m) は add_mul と one_mul で展開すると同じです。",
+        "have h := der_mul hf hf hs, rw [mul_comm m (f a)] at h, rw [add_mul], rw [one_mul], exact h"
+      ]
+    },
+    "deriv.12": {
+      "name": "練習: x⁴ の微分",
+      "teaches": "2 乗した関数のカードを x * x に使う",
+      "hints": [
+        "g は x * x で、s は g * g、つまり x⁴ です。前のステージのカード der_fsq に g の微分係数を入れましょう。",
+        "der_sq に hg と点 a を入れ、それと hs を der_fsq に入れます。残った g a を hg で a * a に変えれば目標です。",
+        "have h := der_sq hg a, have h2 := der_fsq h hs, rw [hg] at h2, exact h2"
+      ]
+    },
+    "deriv.13": {
+      "name": "3 つの積",
+      "teaches": "3 つの関数の積の微分係数は、1 つずつ順に微分した 3 つの和",
+      "hints": [
+        "3 つを掛けた関数は、2 つを先に掛けた u に 3 つ目の w を掛けたものです。積の微分を 2 回使いましょう。1 つずつ順に微分したもの 3 つが足されます。",
+        "der_mul に hf、hg、hu を入れて u の微分係数を得て、それと hw、hs を der_mul に入れます。add_mul で展開し、hu で u a を f a * g a に変えれば目標です。",
+        "have h := der_mul hf hg hu, have h2 := der_mul h hw hs, rw [add_mul] at h2, rw [hu] at h2, exact h2"
+      ]
+    },
+    "deriv.14": {
+      "name": "練習: x³ の微分",
+      "teaches": "積の微分を 2 回使って、x³ の微分係数が (1 + 1 + 1) * (a * a) であることを示す",
+      "hints": [
+        "g は x、u は g * g、s は u * g です。積の微分を 2 回使って式を整えると 3a² です。得たものと目標を両側から展開して、a * a 3 つの和にそろえましょう。",
+        "der_id で g の微分係数 1 を得て、der_mul を 2 回使います。得たものの中で hu、hg で関数の値を a に変え、one_mul、mul_one 2 回、add_mul で a * a + a * a + a * a を作ります。目標は add_mul 2 回と one_mul で同じ形になります。",
+        "have h := der_id hg a, have h2 := der_mul h h hu, have h3 := der_mul h2 h hs, rw [hu] at h3, rw [hg] at h3, rw [one_mul] at h3, rw [mul_one] at h3, rw [mul_one] at h3, rw [add_mul] at h3, rw [add_mul], rw [add_mul], rw [one_mul], exact h3"
+      ]
+    },
+    "deriv.15": {
+      "name": "導関数",
+      "teaches": "u が f の導関数であることは、すべての x で Der f x (u x) という仮定が言う。点 a を入れてその点の微分係数を取り出す",
+      "hints": [
+        "ここまでは 1 点 a での微分係数を扱いました。すべての点で微分係数を出す関数が導関数です。u が f の導関数であることは、仮定 hf: ∀ x, Der f x (u x) が言います。have に hf と点 a を入れると、その点の微分係数 Der f a (u a) が出ます。積 f * g の a での微分係数を求めましょう。",
+        "have に hf と a、hg と a を入れて微分係数 2 つを取り出します。2 つと hs を der_mul に入れれば目標です。",
+        "have h := hf a, have h2 := hg a, have h3 := der_mul h h2 hs, exact h3"
+      ]
+    },
+    "deriv.16": {
+      "name": "2 回微分した積",
+      "teaches": "積を 2 回微分すると真ん中の項が 2 倍になる。導関数の導関数を仮定で書く",
+      "hints": [
+        "u は f の導関数、v は u の導関数です。w は g の導関数、z は w の導関数です。積 f * g の導関数は u * g + f * w で、それが s です(p と q の和)。s をもう一度微分しましょう。u * w が 2 回出て 2 倍になります。",
+        "hu と a、hg と a で微分係数を取り出し、hp と der_mul に入れます。hf と a、hw と a も取り出し、hq と der_mul に入れます。2 つと hs を der_add に入れます。add_assoc を逆向きに使ってかっこを外し、v a * g a を前に置いた add_assoc で u a * w a 2 つを束ねます。目標の (1 + 1) * (u a * w a) は add_mul と one_mul で展開します。",
+        "have h := hu a, have h2 := hg a, have h3 := der_mul h h2 hp, have h4 := hf a, have h5 := hw a, have h6 := der_mul h4 h5 hq, have h7 := der_add h3 h6 hs, rw [← add_assoc] at h7, rw [add_assoc (v a * g a) (u a * w a) (u a * w a)] at h7, rw [add_mul], rw [one_mul], exact h7"
+      ]
+    },
+    "deriv.17": {
+      "name": "練習: 半分はもっと小さい",
+      "teaches": "0 < a なら a * half < a",
+      "hints": [
+        "ボスの準備です。正の数の半分はその数より小さいです。a * half は正なので、a * half にそれを足すと大きくなり、半分 2 つを足すと a です。",
+        "mul_half_pos に h を入れて 0 < a * half を得ます。それと数 a * half を add_lt_add_left に入れ、add_zero、half_add_half で整えれば目標です。",
+        "have h2 := mul_half_pos h, have h3 := add_lt_add_left h2 (a * half), rw [add_zero] at h3, rw [half_add_half] at h3, exact h3"
+      ]
+    },
+    "deriv.18": {
+      "name": "正の数は消せる",
+      "teaches": "0 < c で a * c ≤ b * c なら a ≤ b。両辺に掛かった正の数を消す",
+      "hints": [
+        "両辺に同じ正の数が掛かっていれば消せます。c の逆数も正なので、両辺に掛けても不等号はそのままです。掛けたあと c⁻¹ * c を 1 に縮めましょう。",
+        "inv_pos に hc を入れ、le_of_lt で 0 ≤ c⁻¹ を作ります。h の両辺を mul_comm で c * a、c * b に返し(場所を選びます)、mul_le_mul_left に入れます。mul_assoc を逆向きに 2 回使って c⁻¹ * c を束ねます。ne_of_gt に hc を入れ、inv_mul を当てると c⁻¹ * c = 1 です。それで書きかえ、one_mul 2 回で消します。",
+        "have h2 := inv_pos hc, apply le_of_lt at h2, rw [mul_comm a c] at h, rw [mul_comm b c] at h, have h3 := mul_le_mul_left h2 h, rw [← mul_assoc] at h3, rw [← mul_assoc] at h3, apply ne_of_gt at hc, apply inv_mul at hc, rw [hc] at h3, rw [one_mul] at h3, rw [one_mul] at h3, exact h3"
+      ]
+    },
+    "deriv.19": {
+      "name": "練習: 同じものから引いた 2 つ",
+      "teaches": "a - b - (a - c) = c - b",
+      "hints": [
+        "同じ a から引いた 2 つを互いに引くと a が消えます。引き算 4 つを組みかえるカードで a どうしを集めましょう。",
+        "sub_sub_sub_comm で a - a - (b - c) を作り、sub_self で 0 に縮めます。sub_def と zero_add で -(b - c) だけを残し、neg_sub で返します。",
+        "rw [sub_sub_sub_comm], rw [sub_self], rw [sub_def], rw [zero_add], rw [neg_sub], rfl"
+      ]
+    },
+    "deriv.20": {
+      "name": "ボス: 微分係数は 1 つだけ",
+      "teaches": "f の a での微分係数が m でもあり n でもあるなら m = n。a から少し離れた点を 1 つ入れる",
+      "hints": [
+        "1 つの点で傾きが 2 つあることはありません。どんな正の数 e よりも abs (m - n) が小さいことを示せば十分です(eq_of_abs_sub_lt)。e の半分の半分を 2 つの定義に渡して d を 2 つ得て、合わせた p を求めます。そして点 p * half + a を入れます。a から p * half だけ離れた点です。2 つの誤差の差では f が消え、(m - n) * (p * half) だけが残ります。正の数 p * half を消すと abs (m - n) ≤ e * half です。",
+        "apply eq_of_abs_sub_lt、intro 2 回。mul_half_pos を 2 回使って 0 < e * half * half を作り、定義 2 つに渡します。obtain 2 回、cases 2 回、exists_lt_both、obtain、cases。hp から 0 < p * half と p * half < p を作り、後のものに h6 を当てて cases で分けます。le_of_lt と abs_of_nonneg で abs (p * half) = p * half を得ます。have に add_sub_cancel と数 p * half、a を入れて p * half + a - a = p * half を得ます。h8 を 2 つの等式で逆向きに書きかえて abs (p * half + a - a) < c にし、h4 を当ててから、同じ 2 つの等式で整えます。h9 と h5 も同じです。2 つを abs_sub_le_halves に入れ、sub_sub_sub_cancel、sub_mul の逆向き、abs_mul、その等式で abs (m - n) * (p * half) ≤ e * half * (p * half) を作ります。le_of_mul_le_mul_right で消し、mul_half_lt、lt_of_le_of_lt で閉じます。",
+        "apply eq_of_abs_sub_lt, intro, intro, have h2 := mul_half_pos h, have h3 := mul_half_pos h2, rw [der_def] at hf, rw [der_def] at hg, have h4 := hf h3, have h5 := hg h3, obtain h4, obtain h5, cases hc, cases hd, have h6 := exists_lt_both hc hd, obtain h6, cases hp, have h7 := mul_half_pos hp, have h8 := mul_half_lt hp, apply h6 at h8, cases h8, have h10 := le_of_lt h7, apply abs_of_nonneg at h10, have h11 := add_sub_cancel (p * half) a, rw [← h10] at h8, rw [← h11] at h8, apply h4 at h8, rw [h11] at h8, rw [h10] at h8, rw [← h10] at h9, rw [← h11] at h9, apply h5 at h9, rw [h11] at h9, rw [h10] at h9, have h12 := abs_sub_le_halves h9 h8, rw [sub_sub_sub_cancel] at h12, rw [← sub_mul] at h12, rw [abs_mul] at h12, rw [h10] at h12, have h13 := le_of_mul_le_mul_right h7 h12, have h14 := mul_half_lt h, have h15 := lt_of_le_of_lt h13 h14, exact h15"
+      ]
+    },
+    "deriv.c1": {
+      "name": "挑戦: 傾き 0 の 2 つの積",
+      "teaches": "微分係数が 0 の 2 つの関数の積は微分係数が 0",
+      "hints": [
+        "2 つの関数はどちらも a で傾きが 0 です。積の傾きも 0 であることを示しましょう。",
+        "der_mul に hf、hg、hs を入れ、zero_mul、mul_zero、add_zero で縮めます。",
+        "have h := der_mul hf hg hs, rw [zero_mul] at h, rw [mul_zero] at h, rw [add_zero] at h, exact h"
+      ]
+    },
+    "deriv.c2": {
+      "name": "挑戦: 部分積分",
+      "teaches": "w の微分係数が m * g a なら、f * g - w の微分係数は f a * n",
+      "hints": [
+        "部分積分の骨組みです。f * g を微分すると 2 つの項が出ます。そのうち 1 つを微分係数にもつ w を引くと、もう 1 つだけが残ります。",
+        "der_mul で u の微分係数を得て、hw、hs と一緒に der_sub に入れます。add_comm で順番を変え、add_sub_cancel で消します。",
+        "have h := der_mul hf hg hu, have h2 := der_sub h hw hs, rw [add_comm] at h2, rw [add_sub_cancel] at h2, exact h2"
+      ]
+    },
+    "deriv.c3": {
+      "name": "挑戦: 2 乗して x になる関数",
+      "teaches": "f x * f x = x なら (1 + 1) * (f a * m) = 1。同じ関数の微分係数 2 つは等しい",
+      "hints": [
+        "f は平方根のような関数です。2 乗すると x になります。s を 2 通りに微分しましょう。2 乗した関数と見ると (1 + 1) * (f a * m) で、x そのままの関数と見ると 1 です。微分係数は 1 つだけです。",
+        "der_fsq に hf と hs を入れ、der_id に hx と点 a を入れます。2 つを der_unique に入れれば目標です。",
+        "have h := der_fsq hf hs, have h2 := der_id hx a, have h3 := der_unique h h2, exact h3"
+      ]
+    },
+    "deriv.c4": {
+      "name": "挑戦: 3 乗した関数",
+      "teaches": "s x = f x * f x * f x なら微分係数は (1 + 1 + 1) * (f a * f a * m)",
+      "hints": [
+        "u は f の 2 乗、s は u * f です。2 乗した関数のカードと積の微分を使い、2 つの項を f a * f a * m の倍数にそろえましょう。",
+        "der_fsq で u の微分係数を得て、hf、hs と一緒に der_mul に入れます。hu で u a を開き、mul_assoc と mul_comm で最初の項を (1 + 1) * (f a * f a * m) にします。目標は add_mul と one_mul で展開すると同じです。",
+        "have h := der_fsq hf hu, have h2 := der_mul h hf hs, rw [hu] at h2, rw [mul_assoc (1 + 1) (f a * m) (f a)] at h2, rw [mul_assoc (f a) m (f a)] at h2, rw [mul_comm m (f a)] at h2, rw [← mul_assoc (f a) (f a) m] at h2, rw [add_mul], rw [one_mul], exact h2"
+      ]
+    },
+    "wave.1": {
+      "name": "微分すると互いになる組",
+      "teaches": "s の導関数が c で、c の導関数が -s である組。サインとコサインがこういう組",
+      "hints": [
+        "新しいワールドです。関数 s と c は組です。s を微分すると c になり、c を微分すると -s になります。サインとコサインがまさにこういう組です。ここではサインが何であるかは問いません。こういう組だという仮定だけから何が出てくるかを見ます。s + c の微分係数を求めましょう。",
+        "hs と a、hc と a で微分係数を取り出し、hw と一緒に der_add に入れます。c a + -s a を sub_def の逆向きで c a - s a に束ねます。",
+        "have h := hs a, have h2 := hc a, have h3 := der_add h h2 hw, rw [← sub_def] at h3, exact h3"
+      ]
+    },
+    "wave.2": {
+      "name": "帰り道",
+      "teaches": "-c の導関数は s。微分して s になる関数を見つけた",
+      "hints": [
+        "c を微分すると -s です。すると -c を微分すると s です。微分して s になる関数を見つけたことになり、これが積分の種です。",
+        "hc と a で微分係数を取り出し、hw と一緒に der_neg に入れます。neg_neg で符号 2 つを消します。",
+        "have h := hc a, have h2 := der_neg h hw, rw [neg_neg] at h2, exact h2"
+      ]
+    },
+    "wave.3": {
+      "name": "練習: s - c の微分",
+      "teaches": "差の微分を組に使う",
+      "hints": [
+        "s - c を微分しましょう。引くものの微分係数が -s a なので、符号が 2 つ重なります。",
+        "微分係数 2 つを取り出して der_sub に入れます。sub_def で開き、neg_neg で符号 2 つを消すと c a + s a です。",
+        "have h := hs a, have h2 := hc a, have h3 := der_sub h h2 hw, rw [sub_def] at h3, rw [neg_neg] at h3, exact h3"
+      ]
+    },
+    "wave.4": {
+      "name": "s 掛ける c",
+      "teaches": "組の積の微分係数は c a * c a - s a * s a",
+      "hints": [
+        "積の微分を組に使います。前を微分すると c がもう 1 つ掛かり、後ろを微分すると -s が掛かります。",
+        "微分係数 2 つを取り出して der_mul に入れます。mul_neg で符号を出し、sub_def の逆向きで引き算に束ねます。",
+        "have h := hs a, have h2 := hc a, have h3 := der_mul h h2 hw, rw [mul_neg] at h3, rw [← sub_def] at h3, exact h3"
+      ]
+    },
+    "wave.5": {
+      "name": "s の 2 乗",
+      "teaches": "s * s の微分係数は (1 + 1) * (s a * c a)",
+      "hints": [
+        "2 乗した関数のカードを s に使います。中の s の微分係数 c a が掛かります。",
+        "hs と a で微分係数を取り出し、hw と一緒に der_fsq に入れます。",
+        "have h := hs a, have h2 := der_fsq h hw, exact h2"
+      ]
+    },
+    "wave.6": {
+      "name": "練習: c の 2 乗",
+      "teaches": "c * c の微分係数は -((1 + 1) * (c a * s a))",
+      "hints": [
+        "c の 2 乗も同じ道です。c の微分係数が -s a なので符号がつきます。符号をいちばん前に出しましょう。",
+        "hc と a で微分係数を取り出して der_fsq に入れ、mul_neg を 2 回使います。",
+        "have h := hc a, have h2 := der_fsq h hw, rw [mul_neg] at h2, rw [mul_neg] at h2, exact h2"
+      ]
+    },
+    "wave.7": {
+      "name": "s² + c² は変わらない",
+      "teaches": "組の 2 乗の和は微分係数が 0。サインとコサインの 2 乗の和がいつも同じである理由",
+      "hints": [
+        "s の 2 乗と c の 2 乗を足した関数は、どこでも傾きが 0 です。サインの 2 乗とコサインの 2 乗を足すといつも 1 であることにつながる事実です。前の 2 つのステージを足すと、2 つの項が打ち消し合います。",
+        "s と c の微分係数を取り出して der_fsq に入れ、2 つを der_add に入れます。mul_neg 2 回で符号を出し、mul_comm で c a * s a を s a * c a に返すと、add_neg で 0 になります。",
+        "have h := hs a, have h2 := der_fsq h hp, have h3 := hc a, have h4 := der_fsq h3 hq, have h5 := der_add h2 h4 hw, rw [mul_neg] at h5, rw [mul_neg] at h5, rw [mul_comm (c a) (s a)] at h5, rw [add_neg] at h5, exact h5"
+      ]
+    },
+    "wave.8": {
+      "name": "微分しても変わらない関数",
+      "teaches": "e の導関数は e 自身。指数関数がこういう関数。e * e の微分係数は (1 + 1) * (e a * e a)",
+      "hints": [
+        "関数 e は微分しても自分自身です。指数関数がまさにこういう関数です。成長の速さがいまの大きさと同じです。e の 2 乗を微分しましょう。",
+        "he と a で微分係数を取り出し、hw と一緒に der_fsq に入れます。",
+        "have h := he a, have h2 := der_fsq h hw, exact h2"
+      ]
+    },
+    "wave.9": {
+      "name": "x 掛ける e",
+      "teaches": "x * e x の微分係数は (1 + a) * e a",
+      "hints": [
+        "x を掛けた関数のカード der_id_mul を e に使います。e a + a * e a を e a でくくった形が目標です。目標の側を展開しましょう。",
+        "he と a で微分係数を取り出し、hg、hw と一緒に der_id_mul に入れます。目標の (1 + a) * e a を add_mul と one_mul で展開すると同じです。",
+        "have h := he a, have h2 := der_id_mul h hg hw, rw [add_mul], rw [one_mul], exact h2"
+      ]
+    },
+    "wave.10": {
+      "name": "練習: e 掛ける s",
+      "teaches": "e * s の微分係数は e a * (s a + c a)",
+      "hints": [
+        "成長する関数に揺れる関数を掛けました。積の微分を使い、e a でくくりましょう。",
+        "微分係数 2 つを取り出して der_mul に入れ、mul_add を逆向きに使ってくくります。",
+        "have h := he a, have h2 := hs a, have h3 := der_mul h h2 hw, rw [← mul_add] at h3, exact h3"
+      ]
+    },
+    "wave.11": {
+      "name": "変わらない関数 2 つの和",
+      "teaches": "微分しても変わらない 2 つの関数の和も、微分しても変わらない",
+      "hints": [
+        "f と g はどちらも微分しても自分自身です。和 s もそうか見てみましょう。微分方程式「導関数が自分自身」の解 2 つを足しても解だ、ということです。",
+        "微分係数 2 つを取り出して der_add に入れると Der s a (f a + g a) です。hs を逆向きに使って f a + g a を s a に束ねます。",
+        "have h := hf a, have h2 := hg a, have h3 := der_add h h2 hs, rw [← hs] at h3, exact h3"
+      ]
+    },
+    "wave.12": {
+      "name": "練習: 解の定数倍",
+      "teaches": "微分しても変わらない関数の定数倍も、微分しても変わらない",
+      "hints": [
+        "解に定数を掛けても解です。定数倍の微分 der_smul を使いましょう。",
+        "hf と a で微分係数を取り出し、hg と一緒に der_smul に入れます。hg を逆向きに使って k * f a を g a に束ねます。",
+        "have h := hf a, have h2 := der_smul h hg, rw [← hg] at h2, exact h2"
+      ]
+    },
+    "wave.13": {
+      "name": "成長する関数掛ける縮む関数",
+      "teaches": "導関数が自分自身の関数と、自分の反対の関数を掛けると微分係数は 0",
+      "hints": [
+        "f は微分すると自分自身、g は微分すると自分の反対です。一方は成長し、一方は縮みます。掛けると傾きは 0 です。指数関数とその逆数の積がいつも 1 であることにつながります。",
+        "微分係数 2 つを取り出して der_mul に入れます。mul_neg で符号を出すと、add_neg で 0 になります。",
+        "have h := hf a, have h2 := hg a, have h3 := der_mul h h2 hw, rw [mul_neg] at h3, rw [add_neg] at h3, exact h3"
+      ]
+    },
+    "wave.14": {
+      "name": "掛けて 1 になる 2 つの関数",
+      "teaches": "f x * g x がいつも 1 なら m * g a + f a * n = 0。微分係数は 1 つだけというカードを使う",
+      "hints": [
+        "w は f * g で、いつも 1 です。w を 2 通りに微分しましょう。積と見ると m * g a + f a * n で、定数関数と見ると 0 です。微分係数は 1 つだけなので 2 つは等しいです。",
+        "der_mul に hf、hg、hw を入れ、der_const に h1 と点 a を入れます。2 つを der_unique に入れれば目標です。",
+        "have h2 := der_mul hf hg hw, have h3 := der_const h1 a, have h4 := der_unique h2 h3, exact h4"
+      ]
+    },
+    "wave.15": {
+      "name": "練習: 縮む関数の反対",
+      "teaches": "導関数が自分の反対である関数 g で、-g の導関数は g",
+      "hints": [
+        "g を微分すると -g です。n は -g です。n を微分すると g に戻ります。g を 2 回微分すると g だということです。",
+        "hg と a で微分係数を取り出し、hn と一緒に der_neg に入れてから neg_neg で整えます。",
+        "have h := hg a, have h2 := der_neg h hn, rw [neg_neg] at h2, exact h2"
+      ]
+    },
+    "wave.16": {
+      "name": "揺れの式",
+      "teaches": "2 回微分すると符号が変わる関数 2 つを足してもそうなる。目標が 2 つある",
+      "hints": [
+        "f を微分すると u、u を微分すると -f です。f は 2 回微分すると符号が変わる関数です。揺れるものが従う式です。g と v も同じです。和 s と w もそういう組であることを示しましょう。目標は「かつ」で結ばれた 2 つです。",
+        "constructor で分けます。最初の目標は intro のあと hf と x、hg と x で微分係数を取り出して der_add に入れ、hw を逆向きに使って束ねます。2 つ目の目標は hu と x、hv と x を der_add に入れ、neg_add_distrib を逆向きに使って符号を外に出してから hs を逆向きに使います。",
+        "constructor, intro, have h := hf x, have h2 := hg x, have h3 := der_add h h2 hs, rw [← hw] at h3, exact h3, intro, have h := hu x, have h2 := hv x, have h3 := der_add h h2 hw, rw [← neg_add_distrib] at h3, rw [← hs] at h3, exact h3"
+      ]
+    },
+    "wave.17": {
+      "name": "ボス: 2 つの波が守るもの",
+      "teaches": "2 回微分すると符号が変わる 2 つの関数 f、g で、f * v - u * g の微分係数は 0",
+      "hints": [
+        "f と g は同じ揺れの式に従います。u と v はその導関数です。f * v - u * g はどこでも傾きが 0 です。2 つの波が一緒に守る量です。積 2 つを微分して引くと、4 つの項が 2 つずつ消えます。",
+        "hf と a、hv と a を hp と der_mul に入れ、hu と a、hg と a を hq と der_mul に入れます。2 つと hw を der_sub に入れます。mul_neg と neg_mul で符号を出し、u a * v a を前に置いた add_comm で順番を合わせると、sub_self で 0 になります。",
+        "have h := hf a, have h2 := hv a, have h3 := der_mul h h2 hp, have h4 := hu a, have h5 := hg a, have h6 := der_mul h4 h5 hq, have h7 := der_sub h3 h6 hw, rw [mul_neg] at h7, rw [neg_mul] at h7, rw [add_comm (u a * v a) (-(f a * g a))] at h7, rw [sub_self] at h7, exact h7"
+      ]
+    },
+    "wave.c1": {
+      "name": "挑戦: x s + c",
+      "teaches": "x * s x + c x の微分係数は a * c a",
+      "hints": [
+        "x に s を掛けて c を足した関数です。微分すると s a が 1 回出て、1 回消えます。",
+        "hs と a で微分係数を取り出し、hg、hp と der_id_mul に入れます。hc と a も取り出し、hw と der_add に入れます。s a を前に置いた add_comm で順番を変えると、add_neg_cancel_right で消えます。",
+        "have h := hs a, have h2 := der_id_mul h hg hp, have h3 := hc a, have h4 := der_add h2 h3 hw, rw [add_comm (s a) (a * c a)] at h4, rw [add_neg_cancel_right] at h4, exact h4"
+      ]
+    },
+    "wave.c2": {
+      "name": "挑戦: x e - e",
+      "teaches": "x * e x - e x の微分係数は a * e a。微分して x * e になる関数",
+      "hints": [
+        "微分して x * e になる関数を探す問題です。x * e から e を引けばよいです。確かめましょう。",
+        "he と a で微分係数を取り出し、hg、hp と der_id_mul に入れます。それと e の微分係数、hw を der_sub に入れます。add_comm で順番を変え、add_sub_cancel で消します。",
+        "have h := he a, have h2 := der_id_mul h hg hp, have h3 := der_sub h2 h hw, rw [add_comm] at h3, rw [add_sub_cancel] at h3, exact h3"
+      ]
+    },
+    "wave.c3": {
+      "name": "挑戦: 互いになる組",
+      "teaches": "f の導関数が g、g の導関数が f なら、f² - g² の微分係数は 0",
+      "hints": [
+        "今度の組は符号なしで互いになります。双曲線関数がこういう組です。2 乗の差が変わらないことを示しましょう。",
+        "微分係数を取り出して der_fsq に入れ、2 つを der_sub に入れます。mul_comm で g a * f a を f a * g a に返すと、sub_self で 0 になります。",
+        "have h := hf a, have h2 := der_fsq h hp, have h3 := hg a, have h4 := der_fsq h3 hq, have h5 := der_sub h2 h4 hw, rw [mul_comm (g a) (f a)] at h5, rw [sub_self] at h5, exact h5"
+      ]
+    },
+    "wave.c4": {
+      "name": "挑戦: e の逆数",
+      "teaches": "e x * q x がいつも 1 なら q の微分係数は -q a。e の逆数は縮む関数",
+      "hints": [
+        "q は e に掛けて 1 になる関数、つまり e の逆数です。q を微分すると -q になることを示しましょう。積がいつも 1 であることから e a * q a + e a * n = 0 を得ます。e a は 0 でないので消せます。",
+        "he と a で微分係数を取り出し、hq、hw と der_mul に入れ、der_const に h1 と a を入れて、2 つを der_unique に入れます。mul_add を逆向きに使って e a * (q a + n) = 0 にくくります。h1 に a を入れて hw で開くと e a * q a = 1 で、ne_zero_of_mul_eq_one で e a ≠ 0 を得ます。eq_zero_of_mul_eq_zero で q a + n = 0 を得て、eq_neg_of_add_eq_zero を当てます。",
+        "have h2 := he a, have h3 := der_mul h2 hq hw, have h4 := der_const h1 a, have h5 := der_unique h3 h4, rw [← mul_add] at h5, have h6 := h1 a, rw [hw] at h6, apply ne_zero_of_mul_eq_one at h6, have h7 := eq_zero_of_mul_eq_zero h6 h5, apply eq_neg_of_add_eq_zero at h7, exact h7"
+      ]
     }
   },
   "cards": {
@@ -9106,63 +9133,6 @@
     "Rng.g_zero": {
       "about": "g は零ベクトルを零ベクトルへ送ります。"
     },
-    "Rng.D_add": {
-      "about": "微分のルール：足したものを微分すると、別々に微分して足したものと同じです。"
-    },
-    "Rng.D_zero": {
-      "about": "いつも 0 の関数を微分すると 0 です。"
-    },
-    "Rng.D_neg": {
-      "about": "符号を変えた関数の微分は、微分の符号を変えたものです。"
-    },
-    "Rng.D_sub": {
-      "about": "引いたものを微分すると、別々に微分して引いたものと同じです。"
-    },
-    "Rng.D_mul": {
-      "about": "微分のルール（積のルール）：積を微分するには、前を微分して後ろを掛けたものと、前に後ろの微分を掛けたものを足します。逆向きに使うと、その形の和を積の微分にまとめます。"
-    },
-    "Rng.D_X": {
-      "about": "微分のルール：関数 X（x を入れると x が出る関数）の微分は 1 です。"
-    },
-    "Rng.D_X_sq": {
-      "about": "x² の微分は 2x です。2x は X + X と書きます。"
-    },
-    "Rng.D_one": {
-      "about": "いつも 1 の関数を微分すると 0 です。"
-    },
-    "Rng.D_two_mul": {
-      "about": "2 倍した関数の微分は、微分の 2 倍です。"
-    },
-    "Rng.D_sq": {
-      "about": "2 乗の微分：p² を微分すると、2 · p に p の微分が掛かります。中に入っている関数の微分がついてきます。逆向きに使うと、その形を 2 乗の微分にまとめます。"
-    },
-    "Rng.D_X_mul": {
-      "about": "x を掛けた関数の微分です。"
-    },
-    "Rng.D_of_inv": {
-      "about": "掛けて 1 になる二つの関数は、交互に微分した和が 0 です。ゴールがその形のとき apply で当てると「積は 1 か」に変わります。have に仮定 p * q = 1 を入れて式を取り出すこともできます。"
-    },
-    "Rng.D_sin": {
-      "about": "微分のルール：sin を微分すると cos です。"
-    },
-    "Rng.D_cos": {
-      "about": "微分のルール：cos を微分すると -sin です。"
-    },
-    "Rng.D_D_sin": {
-      "about": "sin を 2 回微分すると -sin です。"
-    },
-    "Rng.D_D_cos": {
-      "about": "cos を 2 回微分すると -cos です。"
-    },
-    "Rng.D_sin_sq": {
-      "about": "sin² の微分です。"
-    },
-    "Rng.D_cos_sq": {
-      "about": "cos² の微分です。マイナスの符号がつきます。"
-    },
-    "Rng.D_exp": {
-      "about": "微分のルール：exp（指数関数 eˣ）は微分しても自分自身です。"
-    },
     "Rng.P_add": {
       "about": "確率のルール：同時に起こらない二つの事象は確率を足します。apply でゴール P (A ∪ B) = P A + P B に当てると「重ならないか」が残り、仮定 A ∩ B = ∅ に当てるとその仮定が確率の式に変わります。"
     },
@@ -9741,6 +9711,39 @@
     },
     "Rng.der_mul": {
       "about": "積の微分: f の微分係数が m で g の微分係数が n なら、f * g の微分係数は m * g a + f a * n です。have に微分 2 つと s x = f x * g x を入れます。"
+    },
+    "Rng.der_neg": {
+      "about": "符号を変えた関数の微分: f の微分係数が m なら、-f の微分係数は -m です。have に微分と g x = -f x を入れます。"
+    },
+    "Rng.sub_sub_sub_comm": {
+      "about": "引き算 4 つを組みかえます。a - b - (c - d) を a - c - (b - d) に変えます。"
+    },
+    "Rng.abs_sub_le_halves": {
+      "about": "abs a と abs b がどちらも e * half * t 以下なら abs (a - b) ≤ e * t です。半分ずつ受け取った誤差 2 つを引いて集めます。"
+    },
+    "Rng.der_sub": {
+      "about": "差の微分: f の微分係数が m で g の微分係数が n なら、f - g の微分係数は m - n です。have に微分 2 つと s x = f x - g x を入れます。"
+    },
+    "Rng.der_add_const": {
+      "about": "定数関数を足しても微分係数は同じです。have に微分、u x = c、s x = f x + u x を入れます。"
+    },
+    "Rng.der_id_mul": {
+      "about": "x を掛けた関数の微分: x * f x の微分係数は f a + a * m です。have に微分、g x = x、s x = g x * f x を入れます。"
+    },
+    "Rng.der_fsq": {
+      "about": "2 乗した関数の微分: f x * f x の微分係数は (1 + 1) * (f a * m) です。have に微分と s x = f x * f x を入れます。"
+    },
+    "Rng.mul_half_lt": {
+      "about": "正の数の半分はその数より小さいです。have に 0 < a を入れると a * half < a ができます。"
+    },
+    "Rng.le_of_mul_le_mul_right": {
+      "about": "両辺に掛かった正の数を消します。have に 0 < c と a * c ≤ b * c を入れると a ≤ b ができます。"
+    },
+    "Rng.sub_sub_sub_cancel": {
+      "about": "同じものから引いた 2 つを互いに引くと、それが消えます。a - b - (a - c) を c - b に変えます。"
+    },
+    "Rng.der_unique": {
+      "about": "微分係数は 1 つだけです。同じ関数の同じ点での微分係数 2 つを have に入れると、2 つが等しいという等式ができます。"
     }
   }
 }

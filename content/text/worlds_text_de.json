@@ -123,10 +123,10 @@
       "name": "Lineare Abbildungen"
     },
     "deriv": {
-      "name": "Ableitungen"
+      "name": "Ableitungen berechnen"
     },
     "wave": {
-      "name": "Exponential- und Winkelfunktionen"
+      "name": "Wellen und Wachstum"
     },
     "chance": {
       "name": "Wahrscheinlichkeiten addieren"
@@ -5899,384 +5899,6 @@
         "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
       ]
     },
-    "deriv.1": {
-      "name": "Eine Summe ableiten",
-      "teaches": "Ein neues Zeichen D (die Ableitung) und die Regelkarte D_add: Die Ableitung einer Summe ist die Summe der Ableitungen",
-      "hints": [
-        "Du bist bei einem neuen Baum angekommen. Hier werden die Buchstaben des Rings als Funktionen von x gelesen. p, q und r sind Funktionen, und 0 und 1 sind die Funktionen, die immer diesen Wert haben (konstante Funktionen). Die Karten fürs Addieren und Multiplizieren sind die aus dem Ring. Neu ist nur D. D p ist die Ableitung von p: wie schnell sich p ändert. Grenzwerte kommen nicht vor. Du rechnest nur mit den Regeln, denen D gehorcht. Die erste Regel ist D_add: Eine Summe abzuleiten ergibt dasselbe, wie jeden Teil abzuleiten und zu addieren.",
-        "p + q + r ist (p + q) + r. Benutze D_add einmal und du bekommst D (p + q) + D r. Benutze es noch einmal, und auch D (p + q) teilt sich auf.",
-        "rw [D_add], rw [D_add], rfl"
-      ]
-    },
-    "deriv.2": {
-      "name": "Die Ableitung von 0",
-      "teaches": "Die Ableitung der Funktion, die immer 0 ist, ist 0. Tausche \"ist es 0?\" gegen \"bleibt es gleich, wenn man es zu sich selbst addiert?\"",
-      "hints": [
-        "Die Funktion, die immer 0 ist, ändert sich nie, also ist ihre Ableitung 0. Das ist keine Regel. Es ist ein Satz, der aus D_add folgt. Erinnere dich an die Karte eq_zero_of_add_self, mit der du in der Ringwelt a * 0 = 0 gezeigt hast.",
-        "Lege eq_zero_of_add_self auf apply, und das Ziel wird D 0 + D 0 = D 0. Benutze D_add rückwärts, um es zu D (0 + 0) zusammenzuklappen, und verkleinere es mit add_zero.",
-        "apply eq_zero_of_add_self, rw [← D_add], rw [add_zero], rfl"
-      ]
-    },
-    "deriv.3": {
-      "name": "Die Ableitung der Gegenzahl",
-      "teaches": "Die Ableitung einer Funktion mit umgedrehtem Vorzeichen ist die Ableitung mit umgedrehtem Vorzeichen",
-      "hints": [
-        "Um zu zeigen, dass etwas die Gegenzahl ist, zeige, dass die Summe 0 ist. Die Ringkarte eq_neg_of_add_eq_zero erledigt das.",
-        "Lege eq_neg_of_add_eq_zero auf apply, und das Ziel wird D p + D (-p) = 0. Benutze D_add rückwärts, um es zu D (p + -p) zusammenzuklappen, und schließe mit add_neg und dem eben gebauten D_zero.",
-        "apply eq_neg_of_add_eq_zero, rw [← D_add], rw [add_neg], rw [D_zero], rfl"
-      ]
-    },
-    "deriv.4": {
-      "name": "Eine Differenz ableiten",
-      "teaches": "Die Ableitung einer Differenz ist die Differenz der Ableitungen",
-      "hints": [
-        "Klappe die Subtraktion auf, erledige die Arbeit und klappe sie wieder zu. p - q ist kurz für p + -q (sub_def).",
-        "Mache mit sub_def daraus D (p + -q) und teile es mit D_add auf. Wenn D_neg aus D (-q) das -D q gemacht hat, benutze sub_def rückwärts, um es zu einer Subtraktion zusammenzuklappen.",
-        "rw [sub_def], rw [D_add], rw [D_neg], rw [← sub_def], rfl"
-      ]
-    },
-    "deriv.5": {
-      "name": "Die Ableitung von x²",
-      "teaches": "Die Funktion X und die Produktregel D_mul: erster Faktor abgeleitet mal zweiter, plus erster mal zweiter abgeleitet",
-      "hints": [
-        "X ist die Funktion, die x zurückgibt. Die Ableitung von X ist 1 (D_X). Und hier kommt die wichtigste Regel des Ableitens, die Produktregel D_mul: D (p * q) = D p * q + p * D q. Um ein Produkt abzuleiten, leite einen Faktor nach dem anderen ab und addiere. Zeige mit diesen beiden, dass die Ableitung von x² gleich 2x ist. 2x ist als X + X geschrieben.",
-        "Mache mit D_mul daraus D X * X + X * D X und mit D_X aus D X eine 1. Entferne die Einsen mit one_mul und mul_one, und es bleibt X + X.",
-        "rw [D_mul], rw [D_X], rw [one_mul], rw [mul_one], rfl"
-      ]
-    },
-    "deriv.6": {
-      "name": "Übung: Die Ableitung von x² + x",
-      "teaches": "Leite ein Polynom mit deinen Karten ab",
-      "hints": [
-        "Die Ableitung von x² + x ist 2x + 1. Benutze die Karte D_X_sq, die du eben gebaut hast.",
-        "Teile mit D_add auf und schreibe die Teile mit D_X_sq und D_X um.",
-        "rw [D_add], rw [D_X_sq], rw [D_X], rfl"
-      ]
-    },
-    "deriv.7": {
-      "name": "Die Ableitung von 1",
-      "teaches": "Auch die Ableitung der Funktion, die immer 1 ist, ist 0. Diesmal kommt es aus der Produktregel",
-      "hints": [
-        "Auch die Funktion, die immer 1 ist, ändert sich nie, also sollte ihre Ableitung 0 sein. Das steht aber auf keiner Regelkarte. Die 1 gehört zur Multiplikation, also muss es aus der Produktregel kommen. Der Schlüssel ist 1 = 1 * 1. Leite 1 * 1 mit der Produktregel ab, und D 1 taucht zweimal auf.",
-        "Lege eq_zero_of_add_self auf apply, und das Ziel ist D 1 + D 1 = D 1. Benutze mul_one rückwärts, um nur die dritte 1 in 1 * 1 zu verwandeln (nth_rw 3), öffne es mit D_mul, und die rechte Seite ist D 1 * 1 + 1 * D 1. Entferne die Einsen mit mul_one und one_mul, und beide Seiten sind gleich.",
-        "apply eq_zero_of_add_self, nth_rw 3 [← mul_one 1], rw [D_mul], rw [mul_one], rw [one_mul], rfl"
-      ]
-    },
-    "deriv.8": {
-      "name": "Übung: Eine Konstante mal eine Funktion",
-      "teaches": "Eine Funktion mit Ableitung 0 (eine Konstante) kommt aus der Ableitung heraus",
-      "hints": [
-        "Eine Funktion, deren Ableitung 0 ist, heißt Konstante. Die Annahme h sagt, dass c eine Konstante ist. Leitet man eine Konstante mal eine Funktion ab, bleibt die Konstante draußen stehen.",
-        "Mache mit D_mul daraus D c * p + c * D p und mit h aus D c eine 0. Entferne den vorderen Teil mit zero_mul und zero_add.",
-        "rw [D_mul], rw [h], rw [zero_mul], rw [zero_add], rfl"
-      ]
-    },
-    "deriv.9": {
-      "name": "Die Ableitung des Doppelten",
-      "teaches": "Auch 1 + 1 ist eine Konstante. Die Ableitung des Doppelten einer Funktion ist das Doppelte der Ableitung",
-      "hints": [
-        "1 + 1 ist die Funktion, die immer 2 ist. Die Ableitung von 1 ist 0, also ist auch die von 1 + 1 gleich 0.",
-        "Öffne mit D_mul und du bekommst D (1 + 1) * p + (1 + 1) * D p. Mache mit D_add und D_one aus D (1 + 1) das 0 + 0, verkleinere es mit add_zero und entferne den vorderen Teil mit zero_mul und zero_add.",
-        "rw [D_mul], rw [D_add], rw [D_one], rw [add_zero], rw [zero_mul], rw [zero_add], rfl"
-      ]
-    },
-    "deriv.10": {
-      "name": "Die Ableitung eines Quadrats",
-      "teaches": "Die Ableitung von p² ist 2 · p · p'. Ein erster Blick auf die Kettenregel",
-      "hints": [
-        "Die Ableitung von x² war 2x. Was passiert, wenn statt X irgendeine Funktion p dasteht? Es ist nicht 2p. 2p wird noch einmal mit der Ableitung von p multipliziert. Die Ableitung der inneren Funktion kommt mit. Das ist ein erster Blick auf die Kettenregel.",
-        "Mache mit D_mul daraus D p * p + p * D p. Drehe den vorderen Teil mit mul_comm (D p) p zu p * D p um, und dasselbe steht zweimal da. Teile die rechte Seite mit add_mul in 1 * (p * D p) + 1 * (p * D p) auf, entferne die Einsen mit one_mul, und die Seiten sind gleich.",
-        "rw [D_mul], rw [mul_comm (D p) p], rw [add_mul], rw [one_mul], rfl"
-      ]
-    },
-    "deriv.11": {
-      "name": "Übung: x mal eine Funktion",
-      "teaches": "Die Ableitung von x mal einer Funktion",
-      "hints": [
-        "Leite x · p ab. Mit der Produktregel wird X abgeleitet und zu 1.",
-        "Mache mit D_mul daraus D X * p + X * D p und verkleinere den vorderen Teil mit D_X und one_mul zu p.",
-        "rw [D_mul], rw [D_X], rw [one_mul], rfl"
-      ]
-    },
-    "deriv.12": {
-      "name": "Ableiten und multiplizieren, multiplizieren und ableiten",
-      "teaches": "\"Mit x multiplizieren, dann ableiten\" und \"ableiten, dann mit x multiplizieren\" sind verschieden. Der Unterschied ist immer die Funktion vom Anfang",
-      "hints": [
-        "Eine Funktion mit x zu multiplizieren und dann abzuleiten ist nicht dasselbe, wie sie abzuleiten und dann mit x zu multiplizieren. Die Reihenfolge ändert das Ergebnis. Überraschenderweise ist der Unterschied der beiden immer die ursprüngliche Funktion p. Es ist genau die Gleichung, mit der die Quantenmechanik sagt, dass sich Ort und Impuls nicht vertauschen lassen.",
-        "Mache mit dem eben gebauten D_X_mul aus D (X * p) das p + X * D p, und du hast p + X * D p - X * D p. Die Ringkarte add_sub_cancel entfernt, was addiert und wieder subtrahiert wurde.",
-        "rw [D_X_mul], rw [add_sub_cancel], rfl"
-      ]
-    },
-    "deriv.13": {
-      "name": "Ein Produkt aus dreien",
-      "teaches": "Die Ableitung eines Produkts aus dreien: einen nach dem anderen ableiten",
-      "hints": [
-        "Ein Produkt aus dreien folgt derselben Regel. Leite einen Faktor nach dem anderen ab und addiere die drei Ergebnisse.",
-        "p * q * r ist (p * q) * r. Benutze D_mul zweimal und du bekommst (D p * q + p * D q) * r + p * q * D r, dann teile den vorderen Teil mit add_mul auf.",
-        "rw [D_mul], rw [D_mul], rw [add_mul], rfl"
-      ]
-    },
-    "deriv.14": {
-      "name": "Die Ableitung von x³",
-      "teaches": "Die Ableitung von x³ ist 3x². Der Exponent kommt nach vorn",
-      "hints": [
-        "Die Ableitung von x³ ist 3x². Lies x³ als x² · x, und die Produktregel bringt die Ableitung von x² zurück. Breite beide Seiten zu dreimal X * X aus, dann passen sie.",
-        "Benutze der Reihe nach D_mul, D_X_sq, D_X und mul_one, und die linke Seite ist (X + X) * X + X * X. Benutze add_mul einmal, und die linke Seite wird zu X * X + X * X + X * X. Benutze es noch zweimal, und die rechte Seite teilt sich in dreimal 1 * (X * X) auf. Entferne die Einsen mit one_mul, und die Formen sind gleich.",
-        "rw [D_mul], rw [D_X_sq], rw [D_X], rw [mul_one], rw [add_mul], rw [add_mul], rw [add_mul], rw [one_mul], rfl"
-      ]
-    },
-    "deriv.15": {
-      "name": "Zwei Funktionen, deren Produkt 1 ist",
-      "teaches": "Lies die Produktregel rückwärts. Ist ein Produkt konstant, dann ist die Summe der abwechselnden Ableitungen 0",
-      "hints": [
-        "Ein Ring hat keine Division, also lässt sich 1/p nicht schreiben. Stattdessen gibt eine Annahme ein q, dessen Produkt mit p gleich 1 ist. Die linke Seite des Ziels sieht genau aus wie die rechte Seite der Produktregel. Lies die Regel rückwärts.",
-        "Benutze D_mul rückwärts, und die linke Seite klappt zu D (p * q) zusammen. Mache mit h aus p * q eine 1 und schließe mit D_one.",
-        "rw [← D_mul], rw [h], rw [D_one], rfl"
-      ]
-    },
-    "deriv.16": {
-      "name": "Übung: Die Ableitung eines Kehrwerts",
-      "teaches": "Lege die eben gebaute Karte auf das Ziel",
-      "hints": [
-        "Das ist dieselbe Tatsache, mit einer Gegenzahl geschrieben. Deshalb trägt die Ableitung von 1/p ein Minuszeichen.",
-        "Lege eq_neg_of_add_eq_zero auf apply, und das Ziel ist p * D q + D p * q = 0. Drehe die Reihenfolge mit add_comm um, dann hat es die Form von D_of_inv. Lege das auf apply und schließe das übrige p * q = 1 mit h.",
-        "apply eq_neg_of_add_eq_zero, rw [add_comm], apply D_of_inv, exact h"
-      ]
-    },
-    "deriv.17": {
-      "name": "Boss: Ein Produkt, zweimal abgeleitet",
-      "teaches": "Leite ein Produkt zweimal ab, und der mittlere Term taucht zweimal auf. Dieselbe Form wie (a + b)² = a² + 2ab + b²",
-      "hints": [
-        "Leite ein Produkt zweimal ab. Eine Ableitung ergibt zwei Terme, und jeden noch einmal mit der Produktregel abzuleiten ergibt vier. Darunter taucht D p * D q zweimal auf, aus demselben Grund, aus dem ab beim Ausmultiplizieren von (a + b)² zweimal auftaucht. Man nennt das die Leibniz-Regel.",
-        "Benutze der Reihe nach D_mul, D_add, D_mul und D_mul, und die linke Seite ist D (D p) * q + D p * D q + (D p * D q + p * D (D q)). Breite rechts (1 + 1) * (D p * D q) mit add_mul und one_mul zu zweimal D p * D q aus. Übrig sind nur Klammern. Benutze add_assoc dreimal, und die Klammern auf beiden Seiten sammeln sich hinten.",
-        "rw [D_mul], rw [D_add], rw [D_mul], rw [D_mul], rw [add_mul], rw [one_mul], rw [add_assoc], rw [add_assoc], rw [add_assoc], rfl"
-      ]
-    },
-    "deriv.c1": {
-      "name": "Herausforderung: Ein Produkt von Konstanten",
-      "teaches": "Ein Produkt von Konstanten ist eine Konstante",
-      "hints": [
-        "Multipliziere zwei Funktionen mit Ableitung 0, und die Ableitung ist immer noch 0.",
-        "Öffne mit D_mul und mache mit h1 und h2 aus den Ableitungen 0. Räume mit zero_mul, mul_zero und add_zero auf.",
-        "rw [D_mul], rw [h1], rw [h2], rw [zero_mul], rw [mul_zero], rw [add_zero], rfl"
-      ]
-    },
-    "deriv.c2": {
-      "name": "Herausforderung: Partielle Integration",
-      "teaches": "Finde eine Funktion, deren Ableitung p · q' ist. Die Formel der partiellen Integration",
-      "hints": [
-        "Integrieren ist rückwärts ableiten. Du suchst eine Funktion, deren Ableitung p * D q ist. Kennst du ein Integral r von D p * q (Annahme h), dann ist die Antwort p * q - r. Das Verfahren heißt partielle Integration.",
-        "Öffne mit D_sub und D_mul und du bekommst D p * q + p * D q - D r. Mache mit h aus D r das D p * q, drehe die Summe vorn mit add_comm um, und add_sub_cancel schließt es.",
-        "rw [D_sub], rw [D_mul], rw [h], rw [add_comm], rw [add_sub_cancel], rfl"
-      ]
-    },
-    "deriv.c3": {
-      "name": "Herausforderung: Eine Funktion, deren Quadrat x ist",
-      "teaches": "Die Ableitung von √x. Man kann die Ableitung kennen, ohne die Formel zu kennen",
-      "hints": [
-        "Angenommen, das Quadrat einer Funktion p ist x. Das ist √x. Ohne zu wissen, wie p aussieht, kannst du sagen, was ihre Ableitung ist: 2 · p · p' = 1, also p' = 1/(2√x). Überlege, wo du die linke Seite des Ziels schon gesehen hast.",
-        "Die linke Seite ist die rechte Seite von D_sq. Benutze D_sq rückwärts für D (p * p), mache mit h aus p * p ein X und schließe mit D_X.",
-        "rw [← D_sq], rw [h], rw [D_X], rfl"
-      ]
-    },
-    "deriv.c4": {
-      "name": "Herausforderung: Die Ableitung einer dritten Potenz",
-      "teaches": "Die Ableitung von p³ ist 3 · p² · p'",
-      "hints": [
-        "Leite p³ ab, und es kommt 3p² mal die Ableitung von p heraus. Lies p³ als p² · p und benutze die Produktregel und D_sq. Danach geht es darum, Reihenfolge und Klammern der Produkte anzugleichen. Teile 1 + 1 + 1 rechts in (1 + 1) und 1 auf, dann lässt es sich leichter mit links vergleichen.",
-        "Mache mit D_mul und D_sq aus der linken Seite (1 + 1) * (p * D p) * p + p * p * D p. Teile die rechte Seite mit add_mul in (1 + 1) * (p * p * D p) + 1 * (p * p * D p) auf und entferne die 1 mit one_mul. Benutze mul_assoc zweimal, gleiche die Reihenfolge mit mul_comm (D p) p an und benutze mul_assoc rückwärts auf p * (p * D p), um die Klammern anzugleichen.",
-        "rw [D_mul], rw [D_sq], rw [add_mul (1 + 1) 1 (p * p * D p)], rw [one_mul], rw [mul_assoc], rw [mul_assoc], rw [mul_comm (D p) p], rw [← mul_assoc p p (D p)], rfl"
-      ]
-    },
-    "wave.1": {
-      "name": "Sinus und Kosinus",
-      "teaches": "Neue Funktionen sin und cos und die Regelkarten D_sin und D_cos: Die Ableitung des Sinus ist der Kosinus, die des Kosinus ist minus Sinus",
-      "hints": [
-        "Zwei neue Funktionen sind dazugekommen. sin und cos gehen wie Wellen auf und ab. Für einen Punkt, der einen Kreis umläuft, ist sin seine Höhe und cos seine Lage in der Breite. Hier kennst du nur zwei Regeln, nicht ihr Aussehen. Die Ableitung von sin ist cos (D_sin), und die Ableitung von cos ist -sin (D_cos).",
-        "Teile mit D_add auf und schreibe mit D_sin und D_cos um, das ergibt cos + -sin. Benutze sub_def rückwärts, um es zu einer Subtraktion zusammenzuklappen.",
-        "rw [D_add], rw [D_sin], rw [D_cos], rw [← sub_def], rfl"
-      ]
-    },
-    "wave.2": {
-      "name": "Der Sinus, zweimal abgeleitet",
-      "teaches": "Leite den Sinus zweimal ab, und er kommt nur mit umgedrehtem Vorzeichen zurück",
-      "hints": [
-        "Leite sin zweimal ab, und es kommt -sin heraus. Nach zwei Ableitungen nur mit umgedrehtem Vorzeichen zurückzukommen ist die Gleichung der Dinge, die schwingen: Federn, Pendel, Schall.",
-        "Mache mit D_sin aus dem Inneren cos und leite mit D_cos noch einmal ab.",
-        "rw [D_sin], rw [D_cos], rfl"
-      ]
-    },
-    "wave.3": {
-      "name": "Übung: Der Kosinus, zweimal abgeleitet",
-      "teaches": "Für den Kosinus gilt dasselbe",
-      "hints": [
-        "Auch cos ist zweimal abgeleitet -cos. Diesmal steht die Ableitung einer Gegenzahl dazwischen.",
-        "Mache mit D_cos daraus D (-sin), mit dem D_neg aus der Ableitungswelt -D sin und benutze dann D_sin.",
-        "rw [D_cos], rw [D_neg], rw [D_sin], rfl"
-      ]
-    },
-    "wave.4": {
-      "name": "Sinus mal Kosinus",
-      "teaches": "Benutze die Produktregel bei Winkelfunktionen",
-      "hints": [
-        "Leite sin · cos ab. Die Produktregel ergibt cos² - sin².",
-        "Mache mit D_mul, D_sin und D_cos daraus cos * cos + sin * -sin. Hole das Vorzeichen mit der Ringkarte mul_neg heraus und benutze sub_def rückwärts, um es zu einer Subtraktion zusammenzuklappen.",
-        "rw [D_mul], rw [D_sin], rw [D_cos], rw [mul_neg], rw [← sub_def], rfl"
-      ]
-    },
-    "wave.5": {
-      "name": "Das Quadrat des Sinus",
-      "teaches": "Benutze die Quadratkarte D_sq",
-      "hints": [
-        "Das ist die Ableitung von sin². Das D_sq aus der Ableitungswelt ist genau die Karte dafür.",
-        "Mache mit D_sq daraus (1 + 1) * (sin * D sin) und schreibe es mit D_sin um.",
-        "rw [D_sq], rw [D_sin], rfl"
-      ]
-    },
-    "wave.6": {
-      "name": "Übung: Das Quadrat des Kosinus",
-      "teaches": "Hole das Vorzeichen nach außen",
-      "hints": [
-        "Die Ableitung von cos² trägt ein Minuszeichen.",
-        "Mache mit D_sq und D_cos daraus (1 + 1) * (cos * -sin) und benutze mul_neg zweimal, um das Vorzeichen ganz nach außen zu holen.",
-        "rw [D_sq], rw [D_cos], rw [mul_neg], rw [mul_neg], rfl"
-      ]
-    },
-    "wave.7": {
-      "name": "sin² + cos² ändert sich nicht",
-      "teaches": "Die Ableitung von sin² + cos² ist 0. Ein Punkt, der einen Kreis umläuft, bleibt gleich weit vom Mittelpunkt",
-      "hints": [
-        "Vielleicht kennst du die Gleichung sin² + cos² = 1. Sie sagt, dass ein Punkt, der einen Kreis umläuft, immer gleich weit vom Mittelpunkt ist. Hier kannst du nicht sagen, dass der Wert 1 ist, aber du kannst beweisen, dass er sich nicht ändert: Die Ableitung ist 0.",
-        "Teile mit D_add auf und schreibe mit D_sin_sq und D_cos_sq um, das ergibt (1 + 1) * (sin * cos) + -((1 + 1) * (cos * sin)). Gleiche die Reihenfolge mit mul_comm cos sin an, und add_neg schließt es.",
-        "rw [D_add], rw [D_sin_sq], rw [D_cos_sq], rw [mul_comm cos sin], rw [add_neg], rfl"
-      ]
-    },
-    "wave.8": {
-      "name": "Die Exponentialfunktion",
-      "teaches": "Eine neue Funktion exp und die Regelkarte D_exp: eine Funktion, die ihre eigene Ableitung ist",
-      "hints": [
-        "exp ist die Exponentialfunktion eˣ. Sie hat eine einzige Regel: Ihre Ableitung ist sie selbst (D_exp). Je größer sie ist, desto schneller wächst sie, wie Zinseszins oder eine Zahl von Bakterien. Leite das Quadrat von exp ab, und es kommt das Doppelte des Quadrats heraus.",
-        "Mache mit D_sq daraus (1 + 1) * (exp * D exp) und schreibe es mit D_exp um.",
-        "rw [D_sq], rw [D_exp], rfl"
-      ]
-    },
-    "wave.9": {
-      "name": "x mal die Exponentialfunktion",
-      "teaches": "Die Produktregel und D_exp",
-      "hints": [
-        "Die Ableitung von x · eˣ ist (1 + x) · eˣ.",
-        "Mache mit D_mul, D_X und D_exp daraus 1 * exp + X * exp. Teile die rechte Seite mit add_mul auf, und es ist derselbe Ausdruck.",
-        "rw [D_mul], rw [D_X], rw [D_exp], rw [add_mul], rfl"
-      ]
-    },
-    "wave.10": {
-      "name": "Übung: Die Exponentialfunktion mal Sinus",
-      "teaches": "Benutze drei Regeln zusammen",
-      "hints": [
-        "eˣ · sin x ist eine Funktion, die immer weiter ausschwingt.",
-        "Mache mit D_mul, D_exp und D_sin daraus exp * sin + exp * cos. Teile die rechte Seite mit mul_add auf, und es ist derselbe Ausdruck.",
-        "rw [D_mul], rw [D_exp], rw [D_sin], rw [mul_add], rfl"
-      ]
-    },
-    "wave.11": {
-      "name": "Funktionen, die ihre eigene Ableitung sind",
-      "teaches": "Die Differentialgleichung D p = p. Die Summe zweier Lösungen ist eine Lösung",
-      "hints": [
-        "Von hier an sagt eine Annahme nur, was die Ableitung tut, nicht wie die Funktion aussieht. Eine solche Gleichung heißt Differentialgleichung. D p = p sagt \"die Ableitung ist die Funktion selbst\", und exp ist eine Lösung. Zeige, dass auch die Summe zweier Lösungen eine Lösung ist.",
-        "Teile mit D_add auf und schreibe mit h1 und h2 um.",
-        "rw [D_add], rw [h1], rw [h2], rfl"
-      ]
-    },
-    "wave.12": {
-      "name": "Übung: Eine Konstante mal eine Lösung",
-      "teaches": "Eine Konstante mal eine Lösung ist eine Lösung",
-      "hints": [
-        "Auch eine Lösung mal eine Konstante ist eine Lösung. Deshalb hat D p = p nicht eine Lösung, sondern sehr viele, von der Form c · eˣ.",
-        "Öffne mit D_mul und mache mit hc aus D c eine 0. Entferne den vorderen Teil mit zero_mul und zero_add und mache mit h aus D p ein p.",
-        "rw [D_mul], rw [hc], rw [zero_mul], rw [zero_add], rw [h], rfl"
-      ]
-    },
-    "wave.13": {
-      "name": "Eine wachsende mal eine fallende Funktion",
-      "teaches": "eˣ · e⁻ˣ ist konstant",
-      "hints": [
-        "p ist eine Funktion, die ihre eigene Ableitung ist (sie wächst wie eˣ), und q ist eine Funktion, deren Ableitung ihre Gegenzahl ist (sie fällt wie e⁻ˣ). Multipliziere sie, und das Fallen gleicht das Wachsen aus, also ändert sich das Produkt nicht.",
-        "Öffne mit D_mul und schreibe mit h1 und h2 um, das ergibt p * q + p * -q. Hole das Vorzeichen mit mul_neg heraus, und add_neg schließt es.",
-        "rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [add_neg], rfl"
-      ]
-    },
-    "wave.14": {
-      "name": "Ein Paar wie Sinus und Kosinus",
-      "teaches": "Bei einem Paar, dessen Ableitungen jeweils der andere sind, ändert sich die Summe der Quadrate nicht",
-      "hints": [
-        "In Level 7 hast du gezeigt, dass sich sin² + cos² nicht ändert. Gebraucht wurde nur \"die Ableitung von sin ist cos, die von cos ist -sin\". Also ändert sich bei jedem Paar mit derselben Beziehung die Summe der Quadrate nicht. Bei einer Feder heißt das: Die Energie bleibt erhalten.",
-        "Teile mit D_add auf und benutze D_sq zweimal. Schreibe die Ableitungen mit h1 und h2 um, das ergibt (1 + 1) * (p * q) + (1 + 1) * (q * -p). Hole das Vorzeichen mit zweimal mul_neg heraus, gleiche die Reihenfolge mit mul_comm q p an, und add_neg schließt es.",
-        "rw [D_add], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_neg], rw [mul_neg], rw [mul_comm q p], rw [add_neg], rfl"
-      ]
-    },
-    "wave.15": {
-      "name": "Übung: Eine fallende Funktion, zweimal abgeleitet",
-      "teaches": "Benutze die Annahme zweimal",
-      "hints": [
-        "Eine Funktion, deren Ableitung ihre Gegenzahl ist, ist nach zwei Ableitungen wieder sie selbst.",
-        "Mache mit h aus dem Inneren -q und mit D_neg daraus -D q. Benutze h noch einmal für - -q, und neg_neg entfernt die Vorzeichen.",
-        "rw [h], rw [D_neg], rw [h], rw [neg_neg], rfl"
-      ]
-    },
-    "wave.16": {
-      "name": "Die Gleichung des Schwingens",
-      "teaches": "Funktionen, deren zweite Ableitung ihre Gegenzahl ist. Die Summe von zweien ist auch eine",
-      "hints": [
-        "D (D p) = -p ist die Gleichung des Schwingens. sin und cos waren Lösungen (Level 2 und 3). Auch die Summe zweier Lösungen ist eine Lösung. Deshalb ergeben zwei Wellen übereinander wieder eine Welle.",
-        "Benutze D_add zweimal, um in D (D p) + D (D q) aufzuteilen, und schreibe mit h1 und h2 um. Breite die rechte Seite mit der Ringkarte neg_add_distrib zu -p + -q aus.",
-        "rw [D_add], rw [D_add], rw [h1], rw [h2], rw [neg_add_distrib], rfl"
-      ]
-    },
-    "wave.17": {
-      "name": "Boss: Was zwei Wellen bewahren",
-      "teaches": "Für zwei Lösungen p, q der Gleichung des Schwingens ändert sich p · q' - p' · q nicht",
-      "hints": [
-        "Hier sind zwei Lösungen der Gleichung des Schwingens. Du weißt nicht, wie sie aussehen. Trotzdem ändert sich die Größe p * D q - D p * q nicht. Ist p gleich cos und q gleich sin, dann ist diese Größe genau cos² + sin². Sie heißt Wronski-Determinante, und mit ihr erkennt man, ob zwei Lösungen wirklich verschieden sind.",
-        "Teile mit D_sub auf und benutze D_mul zweimal, das ergibt D p * D q + p * D (D q) - (D (D p) * q + D p * D q). Schreibe die zweiten Ableitungen mit h1 und h2 um, hole die Vorzeichen mit mul_neg und neg_mul heraus, und du hast D p * D q + -(p * q) - (-(p * q) + D p * D q). Drehe die Summe vorn mit add_comm um, dann ziehst du etwas von sich selbst ab, und sub_self schließt es.",
-        "rw [D_sub], rw [D_mul], rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [neg_mul], rw [add_comm], rw [sub_self], rfl"
-      ]
-    },
-    "wave.c1": {
-      "name": "Herausforderung: x sin x + cos x",
-      "teaches": "Prüfe ein Integral von x cos x",
-      "hints": [
-        "Leite x · sin x + cos x ab, und sin verschwindet, übrig bleibt nur x · cos x. Rückwärts gelesen hast du ein Integral von x · cos x gefunden.",
-        "Teile mit D_add auf und schreibe mit D_X_mul, D_sin und D_cos um, das ergibt sin + X * cos + -sin. Schicke -sin mit add_comm nach vorn, und die Ringkarte neg_add_cancel_left entfernt sin.",
-        "rw [D_add], rw [D_X_mul], rw [D_sin], rw [D_cos], rw [add_comm], rw [neg_add_cancel_left], rfl"
-      ]
-    },
-    "wave.c2": {
-      "name": "Herausforderung: Ein Integral von x eˣ",
-      "teaches": "Eine Funktion, deren Ableitung x · eˣ ist",
-      "hints": [
-        "Die Funktion, deren Ableitung x · eˣ ist, heißt x · eˣ - eˣ. Die partielle Integration findet diese Antwort. Hier prüfst du sie durch Ableiten.",
-        "Teile mit D_sub auf und schreibe mit D_X_mul und D_exp um, das ergibt exp + X * exp - exp. Drehe die Summe vorn mit add_comm um, und add_sub_cancel schließt es.",
-        "rw [D_sub], rw [D_X_mul], rw [D_exp], rw [add_comm], rw [add_sub_cancel], rfl"
-      ]
-    },
-    "wave.c3": {
-      "name": "Herausforderung: Ein Paar, das zum jeweils anderen wird",
-      "teaches": "Bei einem Paar, dessen Ableitungen ohne Vorzeichen der jeweils andere sind, ändert sich die Differenz der Quadrate nicht",
-      "hints": [
-        "Dieses Paar hat kein Minuszeichen. Die Ableitung des einen ist einfach der andere. Die Hyperbelfunktionen cosh und sinh sind ein solches Paar. Jetzt ändert sich die Differenz der Quadrate nicht, nicht die Summe.",
-        "Teile mit D_sub auf und benutze D_sq zweimal. Schreibe mit h1 und h2 um, das ergibt (1 + 1) * (p * q) - (1 + 1) * (q * p). Gleiche die Reihenfolge mit mul_comm q p an, und sub_self schließt es.",
-        "rw [D_sub], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_comm q p], rw [sub_self], rfl"
-      ]
-    },
-    "wave.c4": {
-      "name": "Herausforderung: Der Kehrwert der Exponentialfunktion",
-      "teaches": "Eine Funktion, deren Produkt mit eˣ gleich 1 ist, hat ihre Gegenzahl als Ableitung. Die Ableitung von e⁻ˣ",
-      "hints": [
-        "Hier ist eine Funktion q, deren Produkt mit exp gleich 1 ist. Das ist e⁻ˣ. Zeige, dass ihre Ableitung -q ist. Du weißt nur exp * q = 1. Gib die Annahme h in D_of_inv aus der Ableitungswelt, und du bekommst eine Gleichung, in der D q vorkommt. Um nur D q übrig zu lassen, muss exp weg, und weil es keine Division gibt, wird es durch Multiplizieren mit q entfernt.",
-        "Hole mit have h2 := D_of_inv h die Gleichung D exp * q + exp * D q = 0. Verkleinere sie mit D_exp und h zu 1 + exp * D q = 0, wende eq_neg_of_add_eq_zero darauf an, und h2 ist exp * D q = -1. Benutze one_mul rückwärts, um das D q im Ziel als 1 * D q zu schreiben, und benutze h rückwärts, um die 1 in exp * q zu verwandeln. Mache mit mul_comm exp q und mul_assoc daraus q * (exp * D q), dann macht h2 daraus q * -1, und mul_neg und mul_one machen daraus -q.",
-        "have h2 := D_of_inv h, rw [D_exp] at h2, rw [h] at h2, apply eq_neg_of_add_eq_zero at h2, rw [← one_mul (D q)], rw [← h], rw [mul_comm exp q], rw [mul_assoc], rw [h2], rw [mul_neg], rw [mul_one], rfl"
-      ]
-    },
     "chance.1": {
       "name": "Zwei Ereignisse, die sich nicht überlappen",
       "teaches": "Die Wahrscheinlichkeit P. Regelkarte P_add: Überlappen sich zwei Ereignisse nicht, addieren sich ihre Wahrscheinlichkeiten",
@@ -8247,6 +7869,411 @@
         "Gib hg und a an der_id. Gib diese Annahme zweimal und hu an der_mul für die Ableitung von u, dann gib sie, die Ableitung von g und hf noch einmal an der_mul: Das ist das Ziel.",
         "have h := der_id hg a, have h2 := der_mul h h hu, have h3 := der_mul h2 h hf, exact h3"
       ]
+    },
+    "deriv.1": {
+      "name": "Die Ableitung von x² + x",
+      "teaches": "Mit den erhaltenen Ableitungskarten rechnen. Mit have die Ableitung jedes Teils holen und mit der Summenregel zusammenfügen",
+      "hints": [
+        "Ein neuer Baum. Im Baum der reellen Zahlen hast du die Ableitung Der f a m definiert und die Regeln für Summe, Vielfaches und Produkt bewiesen. Jetzt rechnest du mit diesen Karten. Die Definition musst du kaum noch öffnen. Die Funktion g ist x * x, u ist x, und s ist die Summe der beiden. Zeige, dass die Ableitung von s bei a gleich a + a + 1 ist. Gib have eine Karte und Annahmen, um die Ableitung jedes Teils zu bekommen, und füge sie zusammen.",
+        "Gib have der_sq, hg und die Stelle a, und du bekommst Der g a (a + a). Mit der_id, hu und der Stelle a bekommst du Der u a 1. Gib beide und hs an der_add, und das ist das Ziel.",
+        "have h := der_sq hg a, have h2 := der_id hu a, have h3 := der_add h h2 hs, exact h3"
+      ]
+    },
+    "deriv.2": {
+      "name": "Übung: als 2x schreiben",
+      "teaches": "Den Ausdruck der Ableitung ordnen. Ausmultipliziert ist (1 + 1) * a im Ziel gleich a + a",
+      "hints": [
+        "Die Ableitung von x * x hast du als a + a bekommen. Üblich ist die Form 2a, hier (1 + 1) * a. Multipliziere die Seite des Ziels aus, damit sie zu dem passt, was du hast.",
+        "Gib der_sq hs und die Stelle a. Teile (1 + 1) * a im Ziel mit add_mul und entferne die 1 mit one_mul, dann steht dort a + a.",
+        "have h := der_sq hs a, rw [add_mul], rw [one_mul], exact h"
+      ]
+    },
+    "deriv.3": {
+      "name": "Eine Funktion mit umgekehrtem Vorzeichen",
+      "teaches": "Ist g x = -f x, dann ist die Ableitung von g gleich -m. Zurück zur Definition",
+      "hints": [
+        "Kehrt man das Vorzeichen einer Funktion um, kehrt sich auch die Steigung um. Diese Karte gibt es noch nicht, also zeige es mit der Definition. Gib das erhaltene e unverändert an f weiter. Die Fehlerausdrücke unterscheiden sich nur im Vorzeichen, und der Betrag sieht das Vorzeichen nicht.",
+        "Öffne die zwei Definitionen, zweimal intro. Wende hf auf h an, dann obtain, cases, use c, constructor, exact hc, zweimal intro. Wende h auf h2 an und du hast die Ungleichung für den Fehler von f. Ändere das Ziel zweimal mit hg, zieh das Vorzeichen mit neg_mul heraus und fasse die Vorzeichen mit zweimal neg_sub_neg zu einem zusammen. Entferne es mit abs_neg, dann ist es h2.",
+        "rw [der_def], rw [der_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, apply h at h2, rw [hg], rw [hg], rw [neg_mul], rw [neg_sub_neg], rw [neg_sub_neg], rw [abs_neg], exact h2"
+      ]
+    },
+    "deriv.4": {
+      "name": "Übung: die Ableitung von -x²",
+      "teaches": "Die neue Karte der_neg in einer Rechnung benutzen",
+      "hints": [
+        "Probiere die Karte aus, die du gerade gemacht hast. g ist x * x und s ist -g.",
+        "Gib der_sq hg und die Stelle a, dann gib das und hs an der_neg. Das ist das Ziel.",
+        "have h := der_sq hg a, have h2 := der_neg h hs, exact h2"
+      ]
+    },
+    "deriv.5": {
+      "name": "Übung: vier Differenzen umordnen",
+      "teaches": "a - b - (c - d) = a - c - (b - d). Die Gleichung für die Ableitung einer Differenz",
+      "hints": [
+        "Um die Ableitung einer Differenz zu zeigen, musst du vier Differenzen umordnen. Bei der Addition hat das add_sub_add_comm erledigt. Öffne die Subtraktionen zu Addition und Vorzeichen, benutze diese Karte und fasse wieder zusammen.",
+        "Öffne a - b und c - d mit sub_def (du wählst die Stelle). Ordne mit add_sub_add_comm um, fasse die zwei Vorzeichen mit neg_sub_neg zu einem zusammen und benutze sub_def rückwärts, um wieder Subtraktionen zu bekommen.",
+        "rw [sub_def a b], rw [sub_def c d], rw [add_sub_add_comm], rw [neg_sub_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "deriv.6": {
+      "name": "Übung: Hälften zusammenfügen, mit Minus",
+      "teaches": "Sind abs a und abs b beide höchstens e * half * t, dann ist abs (a - b) ≤ e * t",
+      "hints": [
+        "Die Karte abs_add_le_halves, die zwei Fehler durch Addieren zusammenfügt, hast du schon. Beim Subtrahieren ist es dasselbe. Der Betrag von b ändert sich nicht, wenn man das Vorzeichen umkehrt. Mach also aus h2 eine Ungleichung über -b und gib sie an diese Karte.",
+        "Benutze abs_neg rückwärts auf h2, um abs (-b) zu bekommen. Gib h1 und h2 an abs_add_le_halves und fasse a + -b im Ergebnis mit sub_def rückwärts zu a - b zusammen.",
+        "rw [← abs_neg] at h2, have h3 := abs_add_le_halves h1 h2, rw [← sub_def] at h3, exact h3"
+      ]
+    },
+    "deriv.7": {
+      "name": "Die Ableitung einer Differenz",
+      "teaches": "Ist die Ableitung von f gleich m und die von g gleich n, dann ist die Ableitung von f - g gleich m - n",
+      "hints": [
+        "Derselbe Weg wie bei der Summe. Gib die Hälfte von e an f und an g und bringe die zwei d mit exists_lt_both zusammen. Die zwei Fehler fügst du mit der Karte aus der vorigen Stufe zusammen. Den Ausdruck im Ziel bringst du mit zweimal der Karte zum Umordnen von vier Differenzen in die Form Fehler von f minus Fehler von g.",
+        "Öffne die drei Definitionen, zweimal intro. Wende mul_half_pos auf h an und gib have hf mit h und hg mit h. Zweimal obtain, zweimal cases, exists_lt_both, obtain, cases, use p, constructor, exact hp, zweimal intro. Wende h4 auf h5 an, cases, dann h2 und h3, und du hast die Ungleichungen für beide Fehler. Gib beide an abs_sub_le_halves. Das Ziel bekommt mit zweimal hs, sub_mul und zweimal sub_sub_sub_comm dieselbe Form. Beim ersten sub_sub_sub_comm wählst du die Stelle f x - g x - (f a - g a).",
+        "rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, apply mul_half_pos at h, have h2 := hf h, have h3 := hg h, obtain h2, obtain h3, cases hc, cases hd, have h4 := exists_lt_both hc hd, obtain h4, cases hp, use p, constructor, exact hp, intro, intro, apply h4 at h5, cases h5, apply h2 at h5, apply h3 at h6, have h7 := abs_sub_le_halves h5 h6, rw [hs], rw [hs], rw [sub_mul], rw [sub_sub_sub_comm (f x) (g x) (f a) (g a)], rw [sub_sub_sub_comm], exact h7"
+      ]
+    },
+    "deriv.8": {
+      "name": "Übung: die Ableitung von x² - x",
+      "teaches": "Die neue Karte der_sub in einer Rechnung benutzen",
+      "hints": [
+        "g ist x * x, u ist x und s ist g - u. Derselbe Weg wie in der ersten Stufe, mit der_sub.",
+        "Hol die zwei Ableitungen mit der_sq und der_id und gib beide und hs an der_sub.",
+        "have h := der_sq hg a, have h2 := der_id hu a, have h3 := der_sub h h2 hs, exact h3"
+      ]
+    },
+    "deriv.9": {
+      "name": "Eine Konstante ändert die Steigung nicht",
+      "teaches": "Die Ableitung von f plus einer konstanten Funktion ist die von f",
+      "hints": [
+        "Schiebt man einen Graphen nach oben oder unten, bleibt die Steigung gleich. u ist die Funktion, die immer c liefert, und s ist f + u. Benutze die Karte, dass die Ableitung einer konstanten Funktion 0 ist, und die Summenregel.",
+        "Gib der_const hu und die Stelle a, um Der u a 0 zu bekommen. Gib hf, das und hs an der_add für Der s a (m + 0). Ordne mit add_zero.",
+        "have h := der_const hu a, have h2 := der_add hf h hs, rw [add_zero] at h2, exact h2"
+      ]
+    },
+    "deriv.10": {
+      "name": "Eine Funktion mal x",
+      "teaches": "Ist s x = x * f x, dann ist die Ableitung f a + a * m. Die Ableitung 1 von x in die Produktregel einsetzen",
+      "hints": [
+        "g ist die Funktion, die x unverändert liefert, und s ist g * f. Die Produktregel der_mul nimmt die Ableitung der ersten mal den Wert der zweiten plus den Wert der ersten mal die Ableitung der zweiten. Die Ableitung von g ist 1 und der Wert bei a ist a.",
+        "Gib der_id hg und die Stelle a, dann gib das, hf und hs an der_mul für Der s a (1 * f a + g a * m). Entferne die 1 mit one_mul und mach g a mit hg zu a.",
+        "have h := der_id hg a, have h2 := der_mul h hf hs, rw [one_mul] at h2, rw [hg] at h2, exact h2"
+      ]
+    },
+    "deriv.11": {
+      "name": "Eine quadrierte Funktion",
+      "teaches": "Ist s x = f x * f x, dann ist die Ableitung (1 + 1) * (f a * m). Die Ableitung m der inneren Funktion wird dazumultipliziert",
+      "hints": [
+        "Quadriert man eine Funktion, ist die Steigung 2 f(a) m. Die Steigung m des inneren f wird noch einmal dazumultipliziert. Das ist die erste Gestalt der Kettenregel. Gib f zweimal an die Produktregel.",
+        "Gib hf, hf und hs an der_mul für Der s a (m * f a + f a * m). Dreh m * f a mit mul_comm zu f a * m um (du wählst die Stelle). Multipliziere (1 + 1) * (f a * m) im Ziel mit add_mul und one_mul aus, dann ist beides gleich.",
+        "have h := der_mul hf hf hs, rw [mul_comm m (f a)] at h, rw [add_mul], rw [one_mul], exact h"
+      ]
+    },
+    "deriv.12": {
+      "name": "Übung: die Ableitung von x⁴",
+      "teaches": "Die Karte für quadrierte Funktionen auf x * x anwenden",
+      "hints": [
+        "g ist x * x und s ist g * g, also x⁴. Gib die Ableitung von g an die Karte der_fsq aus der vorigen Stufe.",
+        "Gib der_sq hg und die Stelle a, dann gib das und hs an der_fsq. Mach das übrige g a mit hg zu a * a, und das ist das Ziel.",
+        "have h := der_sq hg a, have h2 := der_fsq h hs, rw [hg] at h2, exact h2"
+      ]
+    },
+    "deriv.13": {
+      "name": "Ein Produkt aus dreien",
+      "teaches": "Die Ableitung eines Produkts von drei Funktionen ist die Summe von drei Termen, in denen jeweils eine abgeleitet ist",
+      "hints": [
+        "Drei Funktionen multipliziert sind das Produkt u der ersten beiden mal die dritte w. Benutze die Produktregel zweimal. Es werden drei Terme addiert, in denen jeweils eine Funktion abgeleitet ist.",
+        "Gib hf, hg und hu an der_mul für die Ableitung von u, dann gib das, hw und hs an der_mul. Multipliziere mit add_mul aus und mach u a mit hu zu f a * g a, und das ist das Ziel.",
+        "have h := der_mul hf hg hu, have h2 := der_mul h hw hs, rw [add_mul] at h2, rw [hu] at h2, exact h2"
+      ]
+    },
+    "deriv.14": {
+      "name": "Übung: die Ableitung von x³",
+      "teaches": "Mit zweimal Produktregel zeigen, dass die Ableitung von x³ gleich (1 + 1 + 1) * (a * a) ist",
+      "hints": [
+        "g ist x, u ist g * g und s ist u * g. Zweimal Produktregel und Ordnen ergibt 3a². Multipliziere dein Ergebnis und das Ziel von beiden Seiten aus, bis beide die Summe von drei a * a sind.",
+        "Hol die Ableitung 1 von g mit der_id und benutze der_mul zweimal. Mach im Ergebnis die Funktionswerte mit hu und hg zu a und bilde mit one_mul, zweimal mul_one und add_mul den Ausdruck a * a + a * a + a * a. Das Ziel bekommt mit zweimal add_mul und one_mul dieselbe Form.",
+        "have h := der_id hg a, have h2 := der_mul h h hu, have h3 := der_mul h2 h hs, rw [hu] at h3, rw [hg] at h3, rw [one_mul] at h3, rw [mul_one] at h3, rw [mul_one] at h3, rw [add_mul] at h3, rw [add_mul], rw [add_mul], rw [one_mul], exact h3"
+      ]
+    },
+    "deriv.15": {
+      "name": "Die Ableitungsfunktion",
+      "teaches": "Dass u die Ableitungsfunktion von f ist, sagt die Annahme, dass Der f x (u x) für jedes x gilt. Setze eine Stelle a ein, um die Ableitung dort zu holen",
+      "hints": [
+        "Bisher ging es um die Ableitung an einer Stelle a. Die Funktion, die an jeder Stelle die Ableitung liefert, ist die Ableitungsfunktion. Dass u die Ableitungsfunktion von f ist, sagt die Annahme hf: ∀ x, Der f x (u x). Gib have hf und die Stelle a, und die Ableitung dort, Der f a (u a), kommt heraus. Bestimme die Ableitung des Produkts f * g bei a.",
+        "Gib have hf mit a und hg mit a, um die zwei Ableitungen zu holen. Gib beide und hs an der_mul, und das ist das Ziel.",
+        "have h := hf a, have h2 := hg a, have h3 := der_mul h h2 hs, exact h3"
+      ]
+    },
+    "deriv.16": {
+      "name": "Ein Produkt zweimal ableiten",
+      "teaches": "Leitet man ein Produkt zweimal ab, verdoppelt sich der mittlere Term. Die Ableitung einer Ableitungsfunktion als Annahme schreiben",
+      "hints": [
+        "u ist die Ableitungsfunktion von f und v die von u. w ist die Ableitungsfunktion von g und z die von w. Die Ableitungsfunktion des Produkts f * g ist u * g + f * w, und das ist s (die Summe von p und q). Leite s noch einmal ab. u * w kommt zweimal vor und verdoppelt sich.",
+        "Hol die Ableitungen mit hu und a sowie hg und a und gib sie mit hp an der_mul. Hol auch hf mit a und hw mit a und gib sie mit hq an der_mul. Gib beide und hs an der_add. Benutze add_assoc rückwärts, um die Klammern zu entfernen, dann add_assoc mit v a * g a vorn, um die zwei u a * w a zusammenzufassen. Multipliziere (1 + 1) * (u a * w a) im Ziel mit add_mul und one_mul aus.",
+        "have h := hu a, have h2 := hg a, have h3 := der_mul h h2 hp, have h4 := hf a, have h5 := hw a, have h6 := der_mul h4 h5 hq, have h7 := der_add h3 h6 hs, rw [← add_assoc] at h7, rw [add_assoc (v a * g a) (u a * w a) (u a * w a)] at h7, rw [add_mul], rw [one_mul], exact h7"
+      ]
+    },
+    "deriv.17": {
+      "name": "Übung: die Hälfte ist kleiner",
+      "teaches": "Ist 0 < a, dann ist a * half < a",
+      "hints": [
+        "Vorbereitung für den Boss. Die Hälfte einer positiven Zahl ist kleiner als die Zahl. a * half ist positiv, also wird a * half größer, wenn man es dazuaddiert, und zwei Hälften ergeben a.",
+        "Gib mul_half_pos h für 0 < a * half. Gib das und die Zahl a * half an add_lt_add_left, ordne mit add_zero und half_add_half, und das ist das Ziel.",
+        "have h2 := mul_half_pos h, have h3 := add_lt_add_left h2 (a * half), rw [add_zero] at h3, rw [half_add_half] at h3, exact h3"
+      ]
+    },
+    "deriv.18": {
+      "name": "Eine positive Zahl kürzen",
+      "teaches": "Ist 0 < c und a * c ≤ b * c, dann ist a ≤ b. Eine positive Zahl kürzen, mit der beide Seiten multipliziert sind",
+      "hints": [
+        "Sind beide Seiten mit derselben positiven Zahl multipliziert, kannst du sie kürzen. Der Kehrwert von c ist auch positiv, also bleibt die Ungleichung beim Multiplizieren mit ihm erhalten. Danach wird c⁻¹ * c zu 1.",
+        "Gib inv_pos hc und mach daraus mit le_of_lt 0 ≤ c⁻¹. Dreh beide Seiten von h mit mul_comm zu c * a und c * b um (du wählst die Stelle) und gib es an mul_le_mul_left. Benutze mul_assoc zweimal rückwärts, um c⁻¹ * c zusammenzufassen. Gib ne_of_gt hc und wende inv_mul an für c⁻¹ * c = 1. Schreib damit um und entferne die 1 mit zweimal one_mul.",
+        "have h2 := inv_pos hc, apply le_of_lt at h2, rw [mul_comm a c] at h, rw [mul_comm b c] at h, have h3 := mul_le_mul_left h2 h, rw [← mul_assoc] at h3, rw [← mul_assoc] at h3, apply ne_of_gt at hc, apply inv_mul at hc, rw [hc] at h3, rw [one_mul] at h3, rw [one_mul] at h3, exact h3"
+      ]
+    },
+    "deriv.19": {
+      "name": "Übung: zwei Differenzen von derselben Zahl",
+      "teaches": "a - b - (a - c) = c - b",
+      "hints": [
+        "Zieht man zwei Differenzen voneinander ab, die vom selben a ausgehen, verschwindet a. Bring die beiden a mit der Karte zum Umordnen von vier Differenzen zusammen.",
+        "Mach mit sub_sub_sub_comm a - a - (b - c) und daraus mit sub_self 0. Lass mit sub_def und zero_add nur -(b - c) übrig und dreh es mit neg_sub um.",
+        "rw [sub_sub_sub_comm], rw [sub_self], rw [sub_def], rw [zero_add], rw [neg_sub], rfl"
+      ]
+    },
+    "deriv.20": {
+      "name": "Boss: Es gibt nur eine Ableitung",
+      "teaches": "Ist die Ableitung von f bei a sowohl m als auch n, dann ist m = n. Setze eine Stelle ein, die ein Stück von a entfernt ist",
+      "hints": [
+        "An einer Stelle gibt es keine zwei Steigungen. Es genügt zu zeigen, dass abs (m - n) kleiner als jede positive Zahl e ist (eq_of_abs_sub_lt). Gib die Hälfte der Hälfte von e an beide Definitionen, hol zwei d und ein p, das für beide passt. Dann setze die Stelle p * half + a ein. Sie ist p * half von a entfernt. In der Differenz der zwei Fehler verschwindet f, und nur (m - n) * (p * half) bleibt. Kürze die positive Zahl p * half, und es bleibt abs (m - n) ≤ e * half.",
+        "apply eq_of_abs_sub_lt, zweimal intro. Benutze mul_half_pos zweimal für 0 < e * half * half und gib es an beide Definitionen. Zweimal obtain, zweimal cases, exists_lt_both, obtain, cases. Mach aus hp 0 < p * half und p * half < p, wende h6 auf das zweite an und teile mit cases. Hol mit le_of_lt und abs_of_nonneg abs (p * half) = p * half. Gib have add_sub_cancel und die Zahlen p * half und a für p * half + a - a = p * half. Schreib h8 mit den zwei Gleichungen rückwärts zu abs (p * half + a - a) < c um, wende h4 darauf an und ordne mit denselben zwei Gleichungen. Dasselbe mit h9 und h5. Gib beide an abs_sub_le_halves und mach mit sub_sub_sub_cancel, sub_mul rückwärts, abs_mul und der Gleichung abs (m - n) * (p * half) ≤ e * half * (p * half). Kürze mit le_of_mul_le_mul_right und schließe mit mul_half_lt und lt_of_le_of_lt.",
+        "apply eq_of_abs_sub_lt, intro, intro, have h2 := mul_half_pos h, have h3 := mul_half_pos h2, rw [der_def] at hf, rw [der_def] at hg, have h4 := hf h3, have h5 := hg h3, obtain h4, obtain h5, cases hc, cases hd, have h6 := exists_lt_both hc hd, obtain h6, cases hp, have h7 := mul_half_pos hp, have h8 := mul_half_lt hp, apply h6 at h8, cases h8, have h10 := le_of_lt h7, apply abs_of_nonneg at h10, have h11 := add_sub_cancel (p * half) a, rw [← h10] at h8, rw [← h11] at h8, apply h4 at h8, rw [h11] at h8, rw [h10] at h8, rw [← h10] at h9, rw [← h11] at h9, apply h5 at h9, rw [h11] at h9, rw [h10] at h9, have h12 := abs_sub_le_halves h9 h8, rw [sub_sub_sub_cancel] at h12, rw [← sub_mul] at h12, rw [abs_mul] at h12, rw [h10] at h12, have h13 := le_of_mul_le_mul_right h7 h12, have h14 := mul_half_lt h, have h15 := lt_of_le_of_lt h13 h14, exact h15"
+      ]
+    },
+    "deriv.c1": {
+      "name": "Herausforderung: Produkt mit zweimal Steigung 0",
+      "teaches": "Das Produkt zweier Funktionen mit Ableitung 0 hat Ableitung 0",
+      "hints": [
+        "Beide Funktionen haben bei a die Steigung 0. Zeige, dass auch das Produkt die Steigung 0 hat.",
+        "Gib hf, hg und hs an der_mul und kürze mit zero_mul, mul_zero und add_zero.",
+        "have h := der_mul hf hg hs, rw [zero_mul] at h, rw [mul_zero] at h, rw [add_zero] at h, exact h"
+      ]
+    },
+    "deriv.c2": {
+      "name": "Herausforderung: partielle Integration",
+      "teaches": "Ist die Ableitung von w gleich m * g a, dann ist die Ableitung von f * g - w gleich f a * n",
+      "hints": [
+        "Das Gerüst der partiellen Integration. Leitet man f * g ab, entstehen zwei Terme. Zieht man ein w ab, dessen Ableitung einer davon ist, bleibt nur der andere.",
+        "Hol die Ableitung von u mit der_mul und gib sie mit hw und hs an der_sub. Ändere die Reihenfolge mit add_comm und kürze mit add_sub_cancel.",
+        "have h := der_mul hf hg hu, have h2 := der_sub h hw hs, rw [add_comm] at h2, rw [add_sub_cancel] at h2, exact h2"
+      ]
+    },
+    "deriv.c3": {
+      "name": "Herausforderung: eine Funktion, deren Quadrat x ist",
+      "teaches": "Ist f x * f x = x, dann ist (1 + 1) * (f a * m) = 1. Zwei Ableitungen derselben Funktion sind gleich",
+      "hints": [
+        "f ist eine Funktion wie die Quadratwurzel. Quadriert ergibt sie x. Leite s auf zwei Arten ab. Als quadrierte Funktion ergibt sich (1 + 1) * (f a * m), als die Funktion x selbst ergibt sich 1. Es gibt nur eine Ableitung.",
+        "Gib der_fsq hf und hs und gib der_id hx und die Stelle a. Gib beide an der_unique, und das ist das Ziel.",
+        "have h := der_fsq hf hs, have h2 := der_id hx a, have h3 := der_unique h h2, exact h3"
+      ]
+    },
+    "deriv.c4": {
+      "name": "Herausforderung: eine Funktion hoch drei",
+      "teaches": "Ist s x = f x * f x * f x, dann ist die Ableitung (1 + 1 + 1) * (f a * f a * m)",
+      "hints": [
+        "u ist das Quadrat von f und s ist u * f. Benutze die Karte für quadrierte Funktionen und die Produktregel und bring beide Terme auf Vielfache von f a * f a * m.",
+        "Hol die Ableitung von u mit der_fsq und gib sie mit hf und hs an der_mul. Öffne u a mit hu und mach den ersten Term mit mul_assoc und mul_comm zu (1 + 1) * (f a * f a * m). Multipliziere das Ziel mit add_mul und one_mul aus, dann ist beides gleich.",
+        "have h := der_fsq hf hu, have h2 := der_mul h hf hs, rw [hu] at h2, rw [mul_assoc (1 + 1) (f a * m) (f a)] at h2, rw [mul_assoc (f a) m (f a)] at h2, rw [mul_comm m (f a)] at h2, rw [← mul_assoc (f a) (f a) m] at h2, rw [add_mul], rw [one_mul], exact h2"
+      ]
+    },
+    "wave.1": {
+      "name": "Ein Paar, das beim Ableiten ineinander übergeht",
+      "teaches": "Ein Paar, bei dem die Ableitungsfunktion von s gleich c und die von c gleich -s ist. Sinus und Kosinus sind so ein Paar",
+      "hints": [
+        "Eine neue Welt. Die Funktionen s und c sind ein Paar. Leitet man s ab, entsteht c, und leitet man c ab, entsteht -s. Sinus und Kosinus sind genau so ein Paar. Hier fragen wir nicht, was der Sinus ist. Wir sehen nur, was aus der Annahme folgt, dass es so ein Paar ist. Bestimme die Ableitung von s + c.",
+        "Hol die Ableitungen mit hs und a sowie hc und a und gib sie mit hw an der_add. Fasse c a + -s a mit sub_def rückwärts zu c a - s a zusammen.",
+        "have h := hs a, have h2 := hc a, have h3 := der_add h h2 hw, rw [← sub_def] at h3, exact h3"
+      ]
+    },
+    "wave.2": {
+      "name": "Der Weg zurück",
+      "teaches": "Die Ableitungsfunktion von -c ist s. Eine Funktion gefunden, deren Ableitung s ist",
+      "hints": [
+        "Die Ableitung von c ist -s. Dann ist die Ableitung von -c gleich s. Damit hast du eine Funktion gefunden, deren Ableitung s ist. Das ist der Keim der Integration.",
+        "Hol die Ableitung mit hc und a und gib sie mit hw an der_neg. Entferne die zwei Vorzeichen mit neg_neg.",
+        "have h := hc a, have h2 := der_neg h hw, rw [neg_neg] at h2, exact h2"
+      ]
+    },
+    "wave.3": {
+      "name": "Übung: die Ableitung von s - c",
+      "teaches": "Die Ableitung einer Differenz auf das Paar anwenden",
+      "hints": [
+        "Leite s - c ab. Die Ableitung des Abgezogenen ist -s a, also treffen zwei Vorzeichen aufeinander.",
+        "Hol die zwei Ableitungen und gib sie an der_sub. Öffne mit sub_def und entferne die zwei Vorzeichen mit neg_neg, dann steht dort c a + s a.",
+        "have h := hs a, have h2 := hc a, have h3 := der_sub h h2 hw, rw [sub_def] at h3, rw [neg_neg] at h3, exact h3"
+      ]
+    },
+    "wave.4": {
+      "name": "s mal c",
+      "teaches": "Die Ableitung des Produkts des Paars ist c a * c a - s a * s a",
+      "hints": [
+        "Wende die Produktregel auf das Paar an. Leitet man die erste ab, kommt noch ein c dazu, leitet man die zweite ab, kommt -s dazu.",
+        "Hol die zwei Ableitungen und gib sie an der_mul. Zieh das Vorzeichen mit mul_neg heraus und fasse mit sub_def rückwärts zu einer Subtraktion zusammen.",
+        "have h := hs a, have h2 := hc a, have h3 := der_mul h h2 hw, rw [mul_neg] at h3, rw [← sub_def] at h3, exact h3"
+      ]
+    },
+    "wave.5": {
+      "name": "s zum Quadrat",
+      "teaches": "Die Ableitung von s * s ist (1 + 1) * (s a * c a)",
+      "hints": [
+        "Wende die Karte für quadrierte Funktionen auf s an. Die Ableitung c a des inneren s wird dazumultipliziert.",
+        "Hol die Ableitung mit hs und a und gib sie mit hw an der_fsq.",
+        "have h := hs a, have h2 := der_fsq h hw, exact h2"
+      ]
+    },
+    "wave.6": {
+      "name": "Übung: c zum Quadrat",
+      "teaches": "Die Ableitung von c * c ist -((1 + 1) * (c a * s a))",
+      "hints": [
+        "Für das Quadrat von c derselbe Weg. Die Ableitung von c ist -s a, also kommt ein Vorzeichen dazu. Zieh es ganz nach vorn.",
+        "Hol die Ableitung mit hc und a, gib sie an der_fsq und benutze mul_neg zweimal.",
+        "have h := hc a, have h2 := der_fsq h hw, rw [mul_neg] at h2, rw [mul_neg] at h2, exact h2"
+      ]
+    },
+    "wave.7": {
+      "name": "s² + c² ändert sich nicht",
+      "teaches": "Die Summe der Quadrate des Paars hat Ableitung 0. Deshalb ist die Summe der Quadrate von Sinus und Kosinus immer gleich",
+      "hints": [
+        "Die Funktion aus dem Quadrat von s plus dem Quadrat von c hat überall Steigung 0. Das gehört zu der Tatsache, dass Sinus zum Quadrat plus Kosinus zum Quadrat immer 1 ist. Addiert man die zwei vorigen Stufen, heben sich die zwei Terme auf.",
+        "Hol die Ableitungen von s und c, gib sie an der_fsq und gib beide an der_add. Zieh die Vorzeichen mit zweimal mul_neg heraus, dreh c a * s a mit mul_comm zu s a * c a um, und mit add_neg wird es 0.",
+        "have h := hs a, have h2 := der_fsq h hp, have h3 := hc a, have h4 := der_fsq h3 hq, have h5 := der_add h2 h4 hw, rw [mul_neg] at h5, rw [mul_neg] at h5, rw [mul_comm (c a) (s a)] at h5, rw [add_neg] at h5, exact h5"
+      ]
+    },
+    "wave.8": {
+      "name": "Eine Funktion, die beim Ableiten gleich bleibt",
+      "teaches": "Die Ableitungsfunktion von e ist e selbst. Die Exponentialfunktion ist so eine Funktion. Die Ableitung von e * e ist (1 + 1) * (e a * e a)",
+      "hints": [
+        "Die Funktion e ist ihre eigene Ableitung. Die Exponentialfunktion ist genau so eine Funktion. Sie wächst so schnell, wie sie gerade groß ist. Leite das Quadrat von e ab.",
+        "Hol die Ableitung mit he und a und gib sie mit hw an der_fsq.",
+        "have h := he a, have h2 := der_fsq h hw, exact h2"
+      ]
+    },
+    "wave.9": {
+      "name": "x mal e",
+      "teaches": "Die Ableitung von x * e x ist (1 + a) * e a",
+      "hints": [
+        "Wende die Karte der_id_mul für eine Funktion mal x auf e an. Das Ziel ist e a + a * e a mit ausgeklammertem e a. Multipliziere die Seite des Ziels aus.",
+        "Hol die Ableitung mit he und a und gib sie mit hg und hw an der_id_mul. Multipliziere (1 + a) * e a im Ziel mit add_mul und one_mul aus, dann ist beides gleich.",
+        "have h := he a, have h2 := der_id_mul h hg hw, rw [add_mul], rw [one_mul], exact h2"
+      ]
+    },
+    "wave.10": {
+      "name": "Übung: e mal s",
+      "teaches": "Die Ableitung von e * s ist e a * (s a + c a)",
+      "hints": [
+        "Eine wachsende Funktion mal eine schwingende. Benutze die Produktregel und klammere e a aus.",
+        "Hol die zwei Ableitungen, gib sie an der_mul und klammere mit mul_add rückwärts aus.",
+        "have h := he a, have h2 := hs a, have h3 := der_mul h h2 hw, rw [← mul_add] at h3, exact h3"
+      ]
+    },
+    "wave.11": {
+      "name": "Die Summe zweier gleichbleibender Funktionen",
+      "teaches": "Die Summe zweier Funktionen, die beim Ableiten gleich bleiben, bleibt beim Ableiten auch gleich",
+      "hints": [
+        "f und g sind beide ihre eigene Ableitung. Sieh nach, ob das auch für die Summe s gilt. Das heißt: Addiert man zwei Lösungen der Differentialgleichung „die Ableitungsfunktion ist die Funktion selbst“, ist das wieder eine Lösung.",
+        "Hol die zwei Ableitungen und gib sie an der_add für Der s a (f a + g a). Benutze hs rückwärts, um f a + g a zu s a zusammenzufassen.",
+        "have h := hf a, have h2 := hg a, have h3 := der_add h h2 hs, rw [← hs] at h3, exact h3"
+      ]
+    },
+    "wave.12": {
+      "name": "Übung: ein Vielfaches einer Lösung",
+      "teaches": "Ein Vielfaches einer Funktion, die beim Ableiten gleich bleibt, bleibt beim Ableiten auch gleich",
+      "hints": [
+        "Eine Lösung mal eine Konstante ist wieder eine Lösung. Benutze die Karte der_smul für Vielfache.",
+        "Hol die Ableitung mit hf und a und gib sie mit hg an der_smul. Benutze hg rückwärts, um k * f a zu g a zusammenzufassen.",
+        "have h := hf a, have h2 := der_smul h hg, rw [← hg] at h2, exact h2"
+      ]
+    },
+    "wave.13": {
+      "name": "Wachsend mal schrumpfend",
+      "teaches": "Eine Funktion, die ihre eigene Ableitung ist, mal eine, deren Ableitung ihr Negatives ist, hat Ableitung 0",
+      "hints": [
+        "Die Ableitung von f ist f selbst, die von g ist das Negative von g. Eine wächst, eine schrumpft. Multipliziert ist die Steigung 0. Das gehört dazu, dass die Exponentialfunktion mal ihr Kehrwert immer 1 ist.",
+        "Hol die zwei Ableitungen und gib sie an der_mul. Zieh das Vorzeichen mit mul_neg heraus, und mit add_neg wird es 0.",
+        "have h := hf a, have h2 := hg a, have h3 := der_mul h h2 hw, rw [mul_neg] at h3, rw [add_neg] at h3, exact h3"
+      ]
+    },
+    "wave.14": {
+      "name": "Zwei Funktionen mit Produkt 1",
+      "teaches": "Ist f x * g x immer 1, dann ist m * g a + f a * n = 0. Benutze die Karte, dass es nur eine Ableitung gibt",
+      "hints": [
+        "w ist f * g und immer 1. Leite w auf zwei Arten ab. Als Produkt ergibt sich m * g a + f a * n, als konstante Funktion 0. Es gibt nur eine Ableitung, also sind beide gleich.",
+        "Gib hf, hg und hw an der_mul und gib der_const h1 und die Stelle a. Gib beide an der_unique, und das ist das Ziel.",
+        "have h2 := der_mul hf hg hw, have h3 := der_const h1 a, have h4 := der_unique h2 h3, exact h4"
+      ]
+    },
+    "wave.15": {
+      "name": "Übung: das Negative einer schrumpfenden Funktion",
+      "teaches": "Für g, dessen Ableitungsfunktion sein Negatives ist, ist die Ableitungsfunktion von -g gleich g",
+      "hints": [
+        "Die Ableitung von g ist -g. n ist -g. Die Ableitung von n führt zurück zu g. Das heißt: g zweimal abgeleitet ist g.",
+        "Hol die Ableitung mit hg und a, gib sie mit hn an der_neg und ordne mit neg_neg.",
+        "have h := hg a, have h2 := der_neg h hn, rw [neg_neg] at h2, exact h2"
+      ]
+    },
+    "wave.16": {
+      "name": "Die Gleichung der Schwingung",
+      "teaches": "Die Summe zweier Funktionen, die bei zweimal Ableiten das Vorzeichen wechseln, tut das auch. Es gibt zwei Ziele",
+      "hints": [
+        "Die Ableitung von f ist u, die von u ist -f. f wechselt bei zweimal Ableiten das Vorzeichen. Das ist die Gleichung, der schwingende Dinge folgen. Für g und v gilt dasselbe. Zeige, dass auch die Summen s und w so ein Paar sind. Das Ziel sind zwei Aussagen, verbunden mit „und“.",
+        "Teile mit constructor. Im ersten Ziel nach intro hol die Ableitungen mit hf und x sowie hg und x, gib sie an der_add und fasse mit hw rückwärts zusammen. Im zweiten Ziel gib hu mit x und hv mit x an der_add, zieh das Vorzeichen mit neg_add_distrib rückwärts nach außen und benutze dann hs rückwärts.",
+        "constructor, intro, have h := hf x, have h2 := hg x, have h3 := der_add h h2 hs, rw [← hw] at h3, exact h3, intro, have h := hu x, have h2 := hv x, have h3 := der_add h h2 hw, rw [← neg_add_distrib] at h3, rw [← hs] at h3, exact h3"
+      ]
+    },
+    "wave.17": {
+      "name": "Boss: was zwei Wellen bewahren",
+      "teaches": "Für zwei Funktionen f und g, die bei zweimal Ableiten das Vorzeichen wechseln, hat f * v - u * g Ableitung 0",
+      "hints": [
+        "f und g folgen derselben Schwingungsgleichung. u und v sind ihre Ableitungsfunktionen. f * v - u * g hat überall Steigung 0. Das ist die Größe, die zwei Wellen gemeinsam bewahren. Leitet man die zwei Produkte ab und zieht sie ab, heben sich die vier Terme paarweise auf.",
+        "Gib hf mit a und hv mit a zusammen mit hp an der_mul und hu mit a und hg mit a zusammen mit hq an der_mul. Gib beide und hw an der_sub. Zieh die Vorzeichen mit mul_neg und neg_mul heraus, gleiche die Reihenfolge mit add_comm an, wobei u a * v a vorn steht, und mit sub_self wird es 0.",
+        "have h := hf a, have h2 := hv a, have h3 := der_mul h h2 hp, have h4 := hu a, have h5 := hg a, have h6 := der_mul h4 h5 hq, have h7 := der_sub h3 h6 hw, rw [mul_neg] at h7, rw [neg_mul] at h7, rw [add_comm (u a * v a) (-(f a * g a))] at h7, rw [sub_self] at h7, exact h7"
+      ]
+    },
+    "wave.c1": {
+      "name": "Herausforderung: x s + c",
+      "teaches": "Die Ableitung von x * s x + c x ist a * c a",
+      "hints": [
+        "Die Funktion x mal s plus c. Beim Ableiten kommt s a einmal vor und wird einmal gekürzt.",
+        "Hol die Ableitung mit hs und a und gib sie mit hg und hp an der_id_mul. Hol auch hc mit a und gib es mit hw an der_add. Ändere die Reihenfolge mit add_comm, wobei s a vorn steht, und kürze mit add_neg_cancel_right.",
+        "have h := hs a, have h2 := der_id_mul h hg hp, have h3 := hc a, have h4 := der_add h2 h3 hw, rw [add_comm (s a) (a * c a)] at h4, rw [add_neg_cancel_right] at h4, exact h4"
+      ]
+    },
+    "wave.c2": {
+      "name": "Herausforderung: x e - e",
+      "teaches": "Die Ableitung von x * e x - e x ist a * e a. Eine Funktion, deren Ableitung x * e ist",
+      "hints": [
+        "Gesucht ist eine Funktion, deren Ableitung x * e ist. Zieh e von x * e ab. Prüfe es nach.",
+        "Hol die Ableitung mit he und a und gib sie mit hg und hp an der_id_mul. Gib das, die Ableitung von e und hw an der_sub. Ändere die Reihenfolge mit add_comm und kürze mit add_sub_cancel.",
+        "have h := he a, have h2 := der_id_mul h hg hp, have h3 := der_sub h2 h hw, rw [add_comm] at h3, rw [add_sub_cancel] at h3, exact h3"
+      ]
+    },
+    "wave.c3": {
+      "name": "Herausforderung: ein Paar, das ineinander übergeht",
+      "teaches": "Ist die Ableitungsfunktion von f gleich g und die von g gleich f, dann hat f² - g² Ableitung 0",
+      "hints": [
+        "Dieses Paar geht ohne Vorzeichen ineinander über. Die Hyperbelfunktionen sind so ein Paar. Zeige, dass sich die Differenz der Quadrate nicht ändert.",
+        "Hol die Ableitungen, gib sie an der_fsq und gib beide an der_sub. Dreh g a * f a mit mul_comm zu f a * g a um, und mit sub_self wird es 0.",
+        "have h := hf a, have h2 := der_fsq h hp, have h3 := hg a, have h4 := der_fsq h3 hq, have h5 := der_sub h2 h4 hw, rw [mul_comm (g a) (f a)] at h5, rw [sub_self] at h5, exact h5"
+      ]
+    },
+    "wave.c4": {
+      "name": "Herausforderung: der Kehrwert von e",
+      "teaches": "Ist e x * q x immer 1, dann ist die Ableitung von q gleich -q a. Der Kehrwert von e ist eine schrumpfende Funktion",
+      "hints": [
+        "q ist die Funktion, die mit e multipliziert 1 ergibt, also der Kehrwert von e. Zeige, dass die Ableitung von q gleich -q ist. Weil das Produkt immer 1 ist, bekommst du e a * q a + e a * n = 0. e a ist nicht 0 und lässt sich kürzen.",
+        "Hol die Ableitung mit he und a und gib sie mit hq und hw an der_mul, gib der_const h1 und a und gib beide an der_unique. Klammere mit mul_add rückwärts zu e a * (q a + n) = 0 aus. Gib h1 die Stelle a und öffne mit hw für e a * q a = 1, dann hol mit ne_zero_of_mul_eq_one e a ≠ 0. Hol mit eq_zero_of_mul_eq_zero q a + n = 0 und wende eq_neg_of_add_eq_zero an.",
+        "have h2 := he a, have h3 := der_mul h2 hq hw, have h4 := der_const h1 a, have h5 := der_unique h3 h4, rw [← mul_add] at h5, have h6 := h1 a, rw [hw] at h6, apply ne_zero_of_mul_eq_one at h6, have h7 := eq_zero_of_mul_eq_zero h6 h5, apply eq_neg_of_add_eq_zero at h7, exact h7"
+      ]
     }
   },
   "cards": {
@@ -9106,63 +9133,6 @@
     "Rng.g_zero": {
       "about": "g schickt den Nullvektor auf den Nullvektor."
     },
-    "Rng.D_add": {
-      "about": "Ableitungsregel: Die Ableitung einer Summe ist die Summe der Ableitungen."
-    },
-    "Rng.D_zero": {
-      "about": "Die Ableitung der Funktion, die immer 0 ist, ist 0."
-    },
-    "Rng.D_neg": {
-      "about": "Die Ableitung einer Funktion mit umgedrehtem Vorzeichen ist die Ableitung mit umgedrehtem Vorzeichen."
-    },
-    "Rng.D_sub": {
-      "about": "Die Ableitung einer Differenz ist die Differenz der Ableitungen."
-    },
-    "Rng.D_mul": {
-      "about": "Ableitungsregel (Produktregel): Um ein Produkt abzuleiten, leite den ersten Faktor ab und multipliziere mit dem zweiten, multipliziere dann den ersten mit der Ableitung des zweiten und addiere. Rückwärts benutzt klappt sie eine Summe dieser Form zur Ableitung eines Produkts zusammen."
-    },
-    "Rng.D_X": {
-      "about": "Ableitungsregel: Die Ableitung der Funktion X (die x zurückgibt) ist 1."
-    },
-    "Rng.D_X_sq": {
-      "about": "Die Ableitung von x² ist 2x. 2x wird als X + X geschrieben."
-    },
-    "Rng.D_one": {
-      "about": "Die Ableitung der Funktion, die immer 1 ist, ist 0."
-    },
-    "Rng.D_two_mul": {
-      "about": "Die Ableitung des Doppelten einer Funktion ist das Doppelte der Ableitung."
-    },
-    "Rng.D_sq": {
-      "about": "Ableitung eines Quadrats: Leitet man p² ab, kommt 2 · p mal die Ableitung von p heraus. Die Ableitung der inneren Funktion kommt mit. Rückwärts benutzt klappt sie diese Form zur Ableitung eines Quadrats zusammen."
-    },
-    "Rng.D_X_mul": {
-      "about": "Die Ableitung von x mal einer Funktion."
-    },
-    "Rng.D_of_inv": {
-      "about": "Für zwei Funktionen, deren Produkt 1 ist, ist die Summe der beiden abwechselnden Ableitungen 0. Hat das Ziel diese Form, macht apply daraus \"ist das Produkt 1?\". Du kannst auch die Annahme p * q = 1 in have geben, um die Gleichung herauszuholen."
-    },
-    "Rng.D_sin": {
-      "about": "Ableitungsregel: Die Ableitung von sin ist cos."
-    },
-    "Rng.D_cos": {
-      "about": "Ableitungsregel: Die Ableitung von cos ist -sin."
-    },
-    "Rng.D_D_sin": {
-      "about": "sin zweimal abgeleitet ergibt -sin."
-    },
-    "Rng.D_D_cos": {
-      "about": "cos zweimal abgeleitet ergibt -cos."
-    },
-    "Rng.D_sin_sq": {
-      "about": "Die Ableitung von sin²."
-    },
-    "Rng.D_cos_sq": {
-      "about": "Die Ableitung von cos². Sie trägt ein Minuszeichen."
-    },
-    "Rng.D_exp": {
-      "about": "Ableitungsregel: exp (die Exponentialfunktion eˣ) ist ihre eigene Ableitung."
-    },
     "Rng.P_add": {
       "about": "Wahrscheinlichkeitsregel: Können zwei Ereignisse nicht zugleich eintreten, addieren sich ihre Wahrscheinlichkeiten. Mit apply auf dem Ziel P (A ∪ B) = P A + P B bleibt „überlappen sie nicht?“; auf der Annahme A ∩ B = ∅ wird diese Annahme zur Gleichung der Wahrscheinlichkeiten."
     },
@@ -9741,6 +9711,39 @@
     },
     "Rng.der_mul": {
       "about": "Die Produktregel: Ist die Ableitung von f gleich m und die von g gleich n, dann ist die Ableitung von f * g gleich m * g a + f a * n. Gib have die beiden Ableitungen und s x = f x * g x."
+    },
+    "Rng.der_neg": {
+      "about": "Ableitung mit umgekehrtem Vorzeichen: Ist die Ableitung von f gleich m, dann ist die Ableitung von -f gleich -m. Gib have die Ableitung und g x = -f x."
+    },
+    "Rng.sub_sub_sub_comm": {
+      "about": "Ordnet vier Differenzen um. Macht aus a - b - (c - d) den Ausdruck a - c - (b - d)."
+    },
+    "Rng.abs_sub_le_halves": {
+      "about": "Sind abs a und abs b beide höchstens e * half * t, dann ist abs (a - b) ≤ e * t. Fügt zwei Fehler, die je die Hälfte bekommen haben, durch Subtrahieren zusammen."
+    },
+    "Rng.der_sub": {
+      "about": "Ableitung einer Differenz: Ist die Ableitung von f gleich m und die von g gleich n, dann ist die Ableitung von f - g gleich m - n. Gib have die beiden Ableitungen und s x = f x - g x."
+    },
+    "Rng.der_add_const": {
+      "about": "Eine konstante Funktion dazuaddieren ändert die Ableitung nicht. Gib have die Ableitung, u x = c und s x = f x + u x."
+    },
+    "Rng.der_id_mul": {
+      "about": "Ableitung einer Funktion mal x: Die Ableitung von x * f x ist f a + a * m. Gib have die Ableitung, g x = x und s x = g x * f x."
+    },
+    "Rng.der_fsq": {
+      "about": "Ableitung einer quadrierten Funktion: Die Ableitung von f x * f x ist (1 + 1) * (f a * m). Gib have die Ableitung und s x = f x * f x."
+    },
+    "Rng.mul_half_lt": {
+      "about": "Die Hälfte einer positiven Zahl ist kleiner als die Zahl. Gib have 0 < a, und du bekommst a * half < a."
+    },
+    "Rng.le_of_mul_le_mul_right": {
+      "about": "Kürzt eine positive Zahl, mit der beide Seiten multipliziert sind. Gib have 0 < c und a * c ≤ b * c, und du bekommst a ≤ b."
+    },
+    "Rng.sub_sub_sub_cancel": {
+      "about": "Zieht man zwei Differenzen voneinander ab, die von derselben Zahl ausgehen, verschwindet diese Zahl. Macht aus a - b - (a - c) den Ausdruck c - b."
+    },
+    "Rng.der_unique": {
+      "about": "Es gibt nur eine Ableitung. Gib have zwei Ableitungen derselben Funktion an derselben Stelle, und du bekommst die Gleichung, dass sie gleich sind."
     }
   }
 }

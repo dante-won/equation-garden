@@ -494,8 +494,8 @@ object TreeLayout {
     const val CALCULUS: TreeId = "calculus"
 
     /**
-     * 미적분 나무. 줄기를 따라 아래에서 위로 건다: 미분, 그 위에 지수와 삼각함수.
-     * 첫 월드는 대수 나무의 "펴고 묶기" 보스가 연다.
+     * 미적분 나무. 줄기를 따라 아래에서 위로 건다: 미분 계산, 그 위에 물결과 자람.
+     * 첫 월드는 실수 나무의 "미분의 정의" 보스(곱의 미분)가 연다.
      */
     val CALCULUS_PLANNED: List<Slot> get() = listOf(
         Slot("deriv", GameText["world.deriv"], 170f, 452f, emptyList()),

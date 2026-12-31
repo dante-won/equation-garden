@@ -65,7 +65,6 @@ def baseConstants : List Name := [
   ``Garden.RingData.zero, ``Garden.RingData.mul, ``Garden.RingData.one, ``Garden.RingData.inv,
   -- the vectors of the linear algebra tree and its two linear maps
   ``Rng.V, ``Rng.vecModel, ``Rng.instAddV, ``Rng.instNegV, ``Rng.instSubV, ``Rng.instOfNatZeroV, ``Rng.instHMulV,
-  ``Rng.D, ``Rng.X, ``Rng.sin, ``Rng.cos, ``Rng.exp,
   ``Rng.vsub, ``Rng.f, ``Rng.g, ``Garden.VecData, ``Garden.VecData.carrier, ``Garden.VecData.add,
   ``Garden.VecData.neg, ``Garden.VecData.zero, ``Garden.VecData.smul, ``Garden.VecData.f, ``Garden.VecData.g,
   -- the probability tree: events, their probabilities, and the expected value
