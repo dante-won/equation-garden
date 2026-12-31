@@ -527,7 +527,11 @@ def stepTactic (stx : Syntax) (goals : List MVarId) : TermElabM (List MVarId) :=
       let bare := match casesBareName? stx with
         | some x => x
         | none => Syntax.missing
-      unless ← Garden.evalCasesOr? bare <||> Garden.evalCasesAnd? bare do Tactic.evalTactic stx
+      unless ← Garden.evalCasesOr? bare <||> Garden.evalCasesAnd? bare do
+        Garden.withHiddenRenamed [`d] (Tactic.evalTactic stx)
+    -- An older `k` or `ih` that the new ones hide gets a name of its own (`k2`, `ih2`).
+    else if kind == ``Lean.Parser.Tactic.induction then
+      Garden.withHiddenRenamed [`k, `ih] (Tactic.evalTactic stx)
     else if kind == ``Lean.Parser.Tactic.constructor then Garden.evalConstructor
     -- `left`, `right` also on a goal that says "or" as a set statement (`x ∈ A ∪ B`).
     else if kind == ``Lean.Parser.Tactic.left then Garden.evalSide true

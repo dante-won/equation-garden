@@ -1,0 +1,7 @@
+- Fünf neue Bäume: Primzahlen, Lineare Algebra, Analysis, Wahrscheinlichkeit, Reelle Zahlen
+- 24 neue Welten und 423 neue Level (insgesamt 941)
+- Neue Welten „Körper“ (Algebra) und „Funktionen“ (Logik)
+- Reelle Zahlen: Grenzwerte, Stetigkeit und Ableitungen aus der Definition beweisen.
+- Analysis: Produktregel, Kettenregel, Ableitungen von Sinus und Kosinus beweisen.
+- Querformat und Tablets: Tafel und Karten nebeneinander.
+- Wische über die Ziel-Tabs der Tafel, um die übrigen Ziele zu sehen.

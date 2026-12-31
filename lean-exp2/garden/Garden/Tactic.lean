@@ -659,6 +659,61 @@ macro_rules
 macro_rules
   | `(tactic| right) => `(tactic| garden_right)
 
+/-- After `induction` or `cases` brought in a new `k`, `ih` or `d`, an older line of the
+same name is still on the board, but nothing can say its name any more: Lean shows it as
+`k✝`, and the app cannot send that. Give every such line a name of its own (`k2` and
+`ih2`, then `k3` and `ih3`), so that the player can pick it.
+
+The new lines keep the plain names. Proofs written before this rule never mention the
+older lines (they could not), so they run as before. In the branch for `0` nothing is
+hidden and nothing is renamed. -/
+meta def renameHidden (goal : MVarId) (bases : List Name) : MetaM MVarId := do
+  let mut goal := goal
+  -- Lines to rename, oldest first: a line is hidden when a later line has the same name.
+  let lctx := (← goal.getDecl).lctx
+  let visible := lctx.foldl (init := #[]) fun acc d => if d.isImplementationDetail then acc else acc.push d
+  let mut hidden : Array (FVarId × Name) := #[]
+  for i in [0:visible.size] do
+    let d := visible[i]!
+    let base := d.userName.eraseMacroScopes
+    unless bases.contains base do continue
+    let later := (visible.extract (i + 1) visible.size).any fun e => e.userName.eraseMacroScopes == base
+    if later || d.userName.hasMacroScopes then hidden := hidden.push (d.fvarId, base)
+  if hidden.isEmpty then return goal
+  -- One number for all of them, so that `k2` and `ih2` belong together.
+  let taken (n : Name) : Bool := visible.any fun d => d.userName == n
+  let mut n := 2
+  while bases.any (fun b => taken (Name.mkSimple s!"{b}{n}")) do n := n + 1
+  let mut used : List Name := []
+  for (fvar, base) in hidden do
+    let mut m := n
+    while used.contains (Name.mkSimple s!"{base}{m}") || taken (Name.mkSimple s!"{base}{m}") do m := m + 1
+    let name := Name.mkSimple s!"{base}{m}"
+    used := name :: used
+    goal ← goal.rename fvar name
+  return goal
+
+/-- Runs `tac` on the main goal and names the lines it hid in the goals it left. -/
+meta def withHiddenRenamed (bases : List Name) (tac : TacticM Unit) : TacticM Unit := do
+  let before ← getGoals
+  tac
+  let after ← getGoals
+  setGoals (← after.mapM fun g => if before.contains g then pure g else renameHidden g bases)
+
+syntax (name := gardenInduction) "garden_induction " ident : tactic
+
+/-- The game's `induction n` (see `Garden.Game`), with the older `k` and `ih` renamed. -/
+@[tactic Garden.gardenInduction] meta def evalGardenInduction : Tactic := fun stx => do
+  let x : Ident := ⟨stx[1]⟩
+  let k := mkIdent `k
+  let ih := mkIdent `ih
+  withHiddenRenamed [`k, `ih] do
+    evalTactic (← `(tactic| induction $x:ident with | zero => ?_ | succ $k $ih => ?_))
+
+/- Newer than the rule in `Garden.Game`, so `induction n` goes through here. -/
+macro_rules
+  | `(tactic| induction $x:ident) => `(tactic| garden_induction $x)
+
 syntax (name := gardenCases) "garden_cases " ident : tactic
 
 /-- Only for the world files: `cases x`, the game's way, for a hypothesis or a number. -/
@@ -667,7 +722,8 @@ syntax (name := gardenCases) "garden_cases " ident : tactic
   unless ← evalCasesOr? x <||> evalCasesAnd? x do
     let x : Ident := ⟨x⟩
     let d := mkIdent `d
-    evalTactic (← `(tactic| cases $x:ident with | zero => ?_ | succ $d => ?_))
+    withHiddenRenamed [`d] do
+      evalTactic (← `(tactic| cases $x:ident with | zero => ?_ | succ $d => ?_))
 
 /- Newer than the rule in `Garden.Game`, so in a world file `cases h` goes through here. -/
 macro_rules

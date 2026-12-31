@@ -1,0 +1,7 @@
+- Cinq nouveaux arbres : nombres premiers, algèbre linéaire, calcul, probabilités, réels
+- 24 nouveaux mondes et 423 nouveaux niveaux (941 au total)
+- Nouveaux mondes « Corps » (Algèbre) et « Fonctions » (Logique)
+- Réels : prouvez limites, continuité et dérivées depuis leurs définitions.
+- Calcul : règle du produit, règle de la chaîne, dérivées du sinus et du cosinus.
+- Paysage et tablettes : le tableau et les cartes côte à côte.
+- Faites glisser les onglets de but pour voir les buts restants.

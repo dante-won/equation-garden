@@ -1,0 +1,7 @@
+- Five new trees: Primes, Linear Algebra, Calculus, Probability, Real Numbers
+- 24 new worlds and 423 new levels (941 total)
+- New worlds "Fields" (Algebra tree) and "Functions" (Logic tree)
+- Real Numbers tree: prove limits, continuity and derivatives from their definitions.
+- Calculus tree: prove the product rule, the chain rule and the derivatives of sine and cosine.
+- Landscape and tablets: the board and the cards side by side.
+- Swipe the goal tabs on the board to see the remaining goals.
