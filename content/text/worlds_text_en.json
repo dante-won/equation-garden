@@ -169,6 +169,12 @@
     },
     "link": {
       "name": "Linking Chains"
+    },
+    "angle": {
+      "name": "Addition Formulas"
+    },
+    "trig": {
+      "name": "Derivatives of Sine and Cosine"
     }
   },
   "stages": {
@@ -8451,6 +8457,195 @@
         "Get Der f a (-1) with der_id and der_neg. Give the point f a to he and collect with der_comp. Tidy with mul_neg and mul_one, then use hq backwards to group e (f a) into q a.",
         "have h := der_id hv a, have h2 := der_neg h hf, have h3 := he (f a), have h4 := der_comp h2 h3 hq, rw [mul_neg] at h4, rw [mul_one] at h4, rw [← hq] at h4, exact h4"
       ]
+    },
+    "angle.1": {
+      "name": "The addition formula for cosine",
+      "teaches": "Take an addition formula as a hypothesis and use it. Adding the same angle twice gives c (a + a) = c a * c a - s a * s a",
+      "hints": [
+        "A new world. s and c are functions like sine and cosine. What they are is said by hypotheses. hc is the addition formula for cosine. It holds for any x and y, so using it with rw opens c (a + a) right away.",
+        "rw with hc opens c (a + a) into c a * c a - s a * s a. Both sides are the same, so finish with rfl.",
+        "rw [hc], rfl"
+      ]
+    },
+    "angle.2": {
+      "name": "Practice: the double angle for sine",
+      "teaches": "Putting the same angle into the addition formula for sine gives s (a + a) = (1 + 1) * (s a * c a)",
+      "hints": [
+        "hs is the addition formula for sine. Adding the same angle twice makes the two terms equal, so you get twice one of them. 2 is written 1 + 1.",
+        "Open s (a + a) with hs. Turn c a * s a into s a * c a with mul_comm, and you have a sum of two equal things. Open the (1 + 1) * in the goal with add_mul and one_mul and the sides match.",
+        "rw [hs], rw [mul_comm (c a) (s a)], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "angle.3": {
+      "name": "The double angle for cosine, in sines",
+      "teaches": "Use s x * s x + c x * c x = 1 to show c (a + a) = 1 - (1 + 1) * (s a * s a)",
+      "hints": [
+        "The new hypothesis hp says that the square of sine plus the square of cosine is 1. Use it to remove c a * c a from the double-angle formula so only sines are left. c a * c a equals 1 - s a * s a. Make that equation as a hypothesis and use it backwards on the goal.",
+        "Open with hc. Give add_sub_cancel and the numbers c a * c a and s a * s a to have. Give a to hp, swap the order of the result with add_comm, and use it there to get 1 - s a * s a = c a * c a. Use that backwards to change c a * c a in the goal. Open the right side with add_mul and one_mul, then bring it to the shape of the left with sub_def, neg_add_distrib, add_assoc backwards, and sub_def backwards twice.",
+        "rw [hc], have h := add_sub_cancel (c a * c a) (s a * s a), have h2 := hp a, rw [add_comm] at h2, rw [h2] at h, rw [← h], rw [add_mul], rw [one_mul], rw [sub_def 1 (s a * s a + s a * s a)], rw [neg_add_distrib], rw [← add_assoc], rw [← sub_def], rw [← sub_def], rfl"
+      ]
+    },
+    "angle.4": {
+      "name": "Practice: the double angle for cosine, in cosines",
+      "teaches": "By the same path, show c (a + a) = (1 + 1) * (c a * c a) - 1",
+      "hints": [
+        "This time remove s a * s a so only cosines are left. s a * s a equals 1 - c a * c a.",
+        "Open with hc. Give s a * s a and c a * c a to add_sub_cancel and use hp a there to get 1 - c a * c a = s a * s a. Use it backwards to change s a * s a in the goal. Open the bracket of the subtraction with sub_def and neg_sub, and open the right side with add_mul and one_mul. Turn the two remaining subtractions into additions with sub_def and use add_assoc backwards, and the sides match.",
+        "rw [hc], have h := add_sub_cancel (s a * s a) (c a * c a), have h2 := hp a, rw [h2] at h, rw [← h], rw [sub_def (c a * c a) (1 - c a * c a)], rw [neg_sub], rw [add_mul], rw [one_mul], rw [sub_def (c a * c a) 1], rw [sub_def], rw [← add_assoc], rfl"
+      ]
+    },
+    "angle.5": {
+      "name": "The half-angle formula",
+      "teaches": "Read backwards, the double-angle formula says (1 + 1) * (s a * s a) = 1 - c (a + a)",
+      "hints": [
+        "You get the double-angle formula you just proved as hypothesis hd. Solving it for the square of the sine gives the half-angle formula. If you know the cosine of the angle a + a, you know the square of the sine of the angle a.",
+        "Open c (a + a) with hd. You get the shape 1 - (1 - …). Open the bracket with sub_def and neg_sub, swap the order with add_comm, and remove the 1 with sub_add_cancel.",
+        "rw [hd], rw [sub_def 1 (1 - (1 + 1) * (s a * s a))], rw [neg_sub], rw [add_comm 1 ((1 + 1) * (s a * s a) - 1)], rw [sub_add_cancel], rfl"
+      ]
+    },
+    "angle.6": {
+      "name": "The difference formula",
+      "teaches": "Use s (-x) = -s x and c (-x) = c x to show s (a - b) = s a * c b - c a * s b",
+      "hints": [
+        "Subtracting is adding a negative. Sine changes sign when you put in -x (ho), and cosine stays the same (he). Put -b into the addition formula and tidy with these two.",
+        "Turn a - b into a + -b with sub_def and open with hs. Turn c (-b) into c b with he and s (-b) into -s b with ho. Bring the sign outside with mul_neg and use sub_def backwards to group into a subtraction.",
+        "rw [sub_def], rw [hs], rw [he], rw [ho], rw [mul_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "angle.7": {
+      "name": "Practice: the difference for cosine",
+      "teaches": "By the same path, show c (a - b) = c a * c b + s a * s b",
+      "hints": [
+        "Put -b into the addition formula for cosine. A negative after a subtraction makes an addition.",
+        "Up to sub_def, hc, he, ho, mul_neg it is the same as the last stage. Turn the remaining subtraction into an addition with sub_def and remove the two signs with neg_neg.",
+        "rw [sub_def], rw [hc], rw [he], rw [ho], rw [mul_neg], rw [sub_def], rw [neg_neg], rfl"
+      ]
+    },
+    "angle.8": {
+      "name": "Adding the sum and the difference",
+      "teaches": "s (a + b) + s (a - b) = (1 + 1) * (s a * c b). The formula that turns a product into a sum",
+      "hints": [
+        "Add the sum formula hs and the difference formula hm: c a * s b cancels and s a * c b is left twice.",
+        "Open with hs and hm. Turn the subtraction into an addition with sub_def, and swap the last two by writing s a * c b and -(c a * s b) in add_comm. Use add_assoc backwards to move the bracket, and add_neg_cancel_right cancels. Open the right side with add_mul and one_mul.",
+        "rw [hs], rw [hm], rw [sub_def], rw [add_comm (s a * c b) (-(c a * s b))], rw [← add_assoc], rw [add_neg_cancel_right], rw [add_mul], rw [one_mul], rfl"
+      ]
+    },
+    "angle.9": {
+      "name": "Boss: the square of the sum",
+      "teaches": "(s a + c a) * (s a + c a) = 1 + s (a + a)",
+      "hints": [
+        "Squaring the sum of sine and cosine gives two squares and two products. The two squares add up to 1, and the two products are the sine of the double angle. Open the right side first to get four terms, then open the left side and match the order.",
+        "Open s (a + a) with hs. Use the hypothesis from giving a to hp backwards to turn 1 into the sum of squares. Open the left side with add_mul and mul_add twice. Swap by writing c a * s a and c a * c a in add_comm, then write the numbers in add_assoc and add_comm to swap the two middle terms.",
+        "rw [hs], have h := hp a, rw [← h], rw [add_mul], rw [mul_add], rw [mul_add], rw [add_comm (c a * s a) (c a * c a)], rw [add_assoc (s a * s a) (s a * c a) (c a * c a + c a * s a)], rw [← add_assoc (s a * c a) (c a * c a) (c a * s a)], rw [add_comm (s a * c a) (c a * c a)], rw [add_assoc (c a * c a) (s a * c a) (c a * s a)], rw [← add_assoc (s a * s a) (c a * c a) (s a * c a + c a * s a)], rfl"
+      ]
+    },
+    "angle.c1": {
+      "name": "Challenge: sum times difference",
+      "teaches": "c (a + a) = (c a + s a) * (c a - s a)",
+      "hints": [
+        "The cosine of the double angle is a difference of squares. A difference of squares groups into a sum times a difference.",
+        "Open with hc, and open the right side of the goal with add_mul_sub.",
+        "rw [hc], rw [add_mul_sub], rfl"
+      ]
+    },
+    "angle.c2": {
+      "name": "Challenge: sine of the sum times sine of the difference",
+      "teaches": "s (a + b) * s (a - b) = s a * s a * (c b * c b) - c a * c a * (s b * s b)",
+      "hints": [
+        "Multiplying the sum formula and the difference formula gives a sum times a difference. Open it into a difference of squares and split each square of a product into a product of squares.",
+        "Open with hs and hm. Make the difference of squares with add_mul_sub and use mul_mul_self twice.",
+        "rw [hs], rw [hm], rw [add_mul_sub], rw [mul_mul_self], rw [mul_mul_self], rfl"
+      ]
+    },
+    "trig.1": {
+      "name": "x minus a constant",
+      "teaches": "The function v x = x - c has derivative 1 everywhere. Show it from the definition",
+      "hints": [
+        "A new world. The goal is the derivatives of sine, cosine and the exponential. If you know one derivative at 0, the addition formula tells you the derivative at every point. For that you need the function x - c that moves the point. First show from the definition that its derivative is 1. The error is 0, so the range can be 1.",
+        "Open with der_def, intro twice, use 1, constructor, exact zero_lt_one, intro twice. Open v x and v a with hv. Write the numbers in sub_def to turn the two subtractions into additions, and add_sub_add_right removes c. one_mul, sub_self and abs_zero make the left side 0. Show the right side is at least 0 with le_of_lt, abs_nonneg and mul_nonneg.",
+        "rw [der_def], intro, intro, use 1, constructor, exact zero_lt_one, intro, intro, rw [hv], rw [hv], rw [sub_def x c], rw [sub_def a c], rw [add_sub_add_right], rw [one_mul], rw [sub_self], rw [abs_zero], apply le_of_lt at h, have h3 := abs_nonneg (x - a), have h4 := mul_nonneg h h3, exact h4"
+      ]
+    },
+    "trig.2": {
+      "name": "Practice: a function moved sideways",
+      "teaches": "If g has derivative function u, the derivative of f x = g (x - c) is u (a - c)",
+      "hints": [
+        "f is the graph of g moved sideways by c. The slope moves with it. Use the card you just got and the chain rule.",
+        "Give hv and a to der_sub_const. Give the point v a to hg. Give both with hf to der_comp, remove the 1 with mul_one, and open v a with hv.",
+        "have h := der_sub_const hv a, have h2 := hg (v a), have h3 := der_comp h h2 hf, rw [mul_one] at h3, rw [hv] at h3, exact h3"
+      ]
+    },
+    "trig.3": {
+      "name": "Moving from 0 to a",
+      "teaches": "If f x = u (x - a) and the derivative of u at 0 is m, the derivative of f at a is m",
+      "hints": [
+        "You know the derivative of u at 0, and f is u moved by a. Then f has the same derivative at a. To put hu into the chain rule you must write its 0 as v a. v a is a - a, that is, 0.",
+        "Give hv and a to der_sub_const. Give hv and a to have to get v a = a - a, and make v a = 0 with sub_self. Use it backwards to change the 0 in hu into v a. Collect with der_comp and tidy with mul_one.",
+        "have h := der_sub_const hv a, have h2 := hv a, rw [sub_self] at h2, rw [← h2] at hu, have h3 := der_comp h hu hf, rw [mul_one] at h3, exact h3"
+      ]
+    },
+    "trig.4": {
+      "name": "The derivative of the exponential",
+      "teaches": "If e x = e a * e (x - a) and the derivative at 0 is 1, the derivative of e at a is e a",
+      "hints": [
+        "e is a function like the exponential. The exponential turns a sum into a product. So e x is e a times e (x - a). Here that is written with the name w x = e (x - a). From the single fact that the slope at 0 is 1, you get the slope at every point.",
+        "Give hd, hv, hw to der_shift and you get Der w a 1. Give that and he to der_smul and tidy with mul_one.",
+        "have h := der_shift hd hv hw, have h2 := der_smul h he, rw [mul_one] at h2, exact h2"
+      ]
+    },
+    "trig.5": {
+      "name": "Practice: an exponential with rate k",
+      "teaches": "If the derivative at 0 is k, the derivative at a is k * e a",
+      "hints": [
+        "A function whose slope at 0 is k instead of 1. A function such as 2ˣ is like this. At every point the slope is k times the value there.",
+        "Up to der_shift and der_smul it is the same as the last stage. Swap the order with mul_comm and it matches the goal.",
+        "have h := der_shift hd hv hw, have h2 := der_smul h he, rw [mul_comm] at h2, exact h2"
+      ]
+    },
+    "trig.6": {
+      "name": "The derivative of sine",
+      "teaches": "From the addition formula and the two derivatives at 0, show that the derivative of s at a is c a",
+      "hints": [
+        "The addition formula for sine says s x = s a * c (x - a) + c a * s (x - a). Here each piece has a name. p is s a * c, q is c a * s, u is their sum, and s x = u (x - a). At 0 the slope of s is 1 and the slope of c is 0. Find the derivative of u at 0 and move it to a.",
+        "Give hc with hp, and hs with hq, to der_smul to get the derivatives of p and q. Get the derivative of u with der_add and give it with hv and hf to der_shift. Tidy with mul_zero, zero_add and mul_one, and it is c a.",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_add h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [zero_add] at h4, rw [mul_one] at h4, exact h4"
+      ]
+    },
+    "trig.7": {
+      "name": "Practice: the derivative of cosine",
+      "teaches": "By the same path, show that the derivative of c at a is -s a",
+      "hints": [
+        "The addition formula for cosine is c x = c a * c (x - a) - s a * s (x - a). This time the two pieces are subtracted.",
+        "Up to der_smul twice, der_sub and der_shift it is the same as the last stage. Tidy with mul_zero and mul_one and 0 - s a is left. Turn it into -s a with sub_def and zero_add.",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_sub h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [mul_one] at h4, rw [sub_def] at h4, rw [zero_add] at h4, exact h4"
+      ]
+    },
+    "trig.8": {
+      "name": "Boss: one basic limit is enough",
+      "teaches": "From the half-angle formula and the derivative of s at 0, show that the derivative of c at 0 is 0",
+      "hints": [
+        "The last two stages were given two slopes at 0. In fact one is enough. The half-angle formula says c x = 1 - 2 s(half of x)². Each piece has a name. i is x itself, v is half of it, p is s (v x), q is the square of p, r is twice that, u is 1, and c x = u x - r x. The value of p at 0 is s 0, that is 0, so the slope of the square is 0.",
+        "Get Der v 0 (half * 1) with der_id and der_smul. Give 0 to hv, make v 0 = 0 with hi and mul_zero, and use it backwards to change the 0 in hs into v 0. Get the derivative of p with der_comp and of q with der_fsq. Turn the p 0 inside it into 0 with hp, the hypothesis you just made, and hz, and make it 0 with zero_mul and mul_zero. Collect with der_smul, der_const and der_sub, and tidy with mul_zero and sub_self.",
+        "have h := der_id hi 0, have h2 := der_smul h hv, have h3 := hv 0, rw [hi] at h3, rw [mul_zero] at h3, rw [← h3] at hs, have h4 := der_comp h2 hs hp, have h5 := der_fsq h4 hq, rw [hp] at h5, rw [h3] at h5, rw [hz] at h5, rw [zero_mul] at h5, rw [mul_zero] at h5, have h6 := der_smul h5 hr, have h7 := der_const hu 0, have h8 := der_sub h7 h6 hc, rw [mul_zero] at h8, rw [sub_self] at h8, exact h8"
+      ]
+    },
+    "trig.c1": {
+      "name": "Challenge: a pair with only plus",
+      "teaches": "For a pair with c x = c a * c (x - a) + s a * s (x - a), the derivative of c is s a",
+      "hints": [
+        "A pair like cosine and sine, but the sign in the addition formula is plus. The hyperbolic functions are like this. For this pair, differentiating c gives s with no sign.",
+        "The same path as the derivative of sine: der_smul twice, der_add, der_shift, then mul_zero, zero_add, mul_one.",
+        "have h := der_smul hc hp, have h2 := der_smul hs hq, have h3 := der_add h h2 hu, have h4 := der_shift h3 hv hf, rw [mul_zero] at h4, rw [zero_add] at h4, rw [mul_one] at h4, exact h4"
+      ]
+    },
+    "trig.c2": {
+      "name": "Challenge: the derivative of the double angle",
+      "teaches": "If s has derivative function c, the derivative of w x = s (x + x) is (1 + 1) * c (a + a)",
+      "hints": [
+        "The sine of twice the angle. The derivative of the inside x + x is 1 + 1, so by the chain rule you multiply the derivative of the outside by that.",
+        "Give hv and a to der_id, and give that twice with hd to der_add to get Der d a (1 + 1). Give the point d a to hs and collect with der_comp. Open d a into a + a with hd and hv, and swap the order with mul_comm.",
+        "have h := der_id hv a, have h2 := der_add h h hd, have h3 := hs (d a), have h4 := der_comp h2 h3 hw, rw [hd] at h4, rw [hv] at h4, rw [mul_comm] at h4, exact h4"
+      ]
     }
   },
   "cards": {
@@ -9936,6 +10131,12 @@
     },
     "Rng.der_congr": {
       "about": "Functions with the same value everywhere have the same derivative. Give the derivative and g x = f x to have and you get Der g a m."
+    },
+    "Rng.der_sub_const": {
+      "about": "The function x - c, x minus a constant, has derivative 1 everywhere. Give v x = x - c and the point a to have."
+    },
+    "Rng.der_shift": {
+      "about": "Moves a derivative at 0 to a. If the derivative of u at 0 is m and f x = u (x - a), the derivative of f at a is m. Give the derivative, v x = x - a and f x = u (v x) to have."
     }
   }
 }

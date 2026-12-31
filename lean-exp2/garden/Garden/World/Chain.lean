@@ -300,6 +300,7 @@ Stage "link.8" "보스: 좌우가 같은 함수" boss par: 11
   hints: "좌우로 뒤집어도 같은 함수를 짝함수라고 합니다. x * x가 그렇습니다. 그런 함수는 a에서의 기울기와 -a에서의 기울기가 부호만 다릅니다. s는 g (-x)이고 he가 g와 s가 같다고 말합니다. s를 -a에서 미분하고 그 결과를 g로 옮기세요. 연쇄 법칙에 넣으려면 hg의 a를 f (-a)로 적어야 합니다."
          "der_id에 hv와 점 -a를 넣고 der_neg로 Der f (-a) (-1)을 얻습니다. have에 hf와 -a를 넣어 f (-a) = -v (-a)를 얻고 hv, neg_neg로 f (-a) = a로 만듭니다. 그것을 거꾸로 써서 hg의 a를 f (-a)로 바꿉니다. der_comp로 모으고 der_congr로 g에 옮긴 뒤 mul_neg, mul_one으로 다듬습니다."
          "have h := der_id hv (-a), have h2 := der_neg h hf, have h3 := hf (-a), rw [hv] at h3, rw [neg_neg] at h3, rw [← h3] at hg, have h4 := der_comp h2 hg hs, have h5 := der_congr h4 he, rw [mul_neg] at h5, rw [mul_one] at h5, exact h5"
+  unlocks: ["angle"]
   no_card
   theorem der_even (v f g s : R → R) (a m : R) (hg : Der g a m) (hv : ∀ x, v x = x) (hf : ∀ x, f x = -v x) (hs : ∀ x, s x = g (f x)) (he : ∀ x, g x = s x) : Der g (-a) (-m) := by
     have h := der_id hv (-a)

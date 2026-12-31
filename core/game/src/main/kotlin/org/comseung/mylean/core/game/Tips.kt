@@ -104,6 +104,10 @@ object Tips {
         Concept("chainrule", world = "chain"),
         Concept("inverse", stages = setOf("link.6")),
         Concept("even", stages = setOf("link.8")),
+        // 삼각함수 묶음: 사인과 코사인이 "덧셈정리를 만족하는 함수"라는 가정으로만 나온다는 것과, 미분을 0 에서 옮겨 오는 길을 알려 준다.
+        Concept("addition", world = "angle"),
+        Concept("halfangle", stages = setOf("angle.5")),
+        Concept("trigder", world = "trig"),
     )
 
     /**
