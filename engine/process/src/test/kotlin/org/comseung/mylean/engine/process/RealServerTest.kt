@@ -57,9 +57,13 @@ class RealServerTest {
         assertTrue("golden 녹화가 없음", files.any { it.parentFile.name == "recorded" })
         val connector = connector()
         val diffs = ArrayList<GoldenCheck.Diff>()
-        for (file in files) {
+        // golden 은 세션마다 새 서버에, 판 녹화는 서버 하나에 이어서 보낸다(GoldenCheck.Shared).
+        val (stages, golden) = files.partition { it.parentFile.name == "stages" }
+        for (file in golden) {
             diffs += GoldenCheck.replay(file.nameWithoutExtension, file.readText(), connector.connect(), worlds.contentVersion)
         }
+        val shared = GoldenCheck.Shared(connector.connect(), worlds.contentVersion)
+        for (file in stages) diffs += shared.replay(file.nameWithoutExtension, file.readText())
         connector.close()
         assertTrue(diffs.joinToString("\n"), diffs.isEmpty())
     }

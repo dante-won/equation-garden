@@ -15,17 +15,11 @@
 {"error":{"kind":"rewrite_no_match","message":"Invalid rewrite argument: The pattern to be substituted is a metavariable (`?b`) in this equality\n  ?b = ?a","pos":4},"id":6,"ok":false,"us":0}
 {"cmd":"runTactic","id":7,"stateId":0,"tactic":"exact h"}
 {"error":{"kind":"mismatch","message":"Type mismatch\n  h\nhas type\n  a + b = b + 2\nbut is expected to have type\n  a = 2\n\nNote: The following definitions were not unfolded because their definition is not exposed:\n  MyNat.add ↦ 3","pos":0},"id":7,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":8,"stateId":0}
-{"cards":["MyNat.two_eq_succ_one"],"id":8,"moves":["apply succ_inj","rw [two_eq_succ_one] at h","rw [add_comm] at h"],"ok":true,"us":0}
-{"cmd":"runTactic","id":9,"stateId":0,"tactic":"rw [add_comm b 2] at h"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"b","var":"b"}],"op":"+","path":[0],"str":"a + b"},{"args":[{"lit":"2","path":[1,0],"str":"2"},{"path":[1,1],"str":"b","var":"b"}],"op":"+","path":[1],"str":"2 + b"}],"op":"=","path":[],"str":"a + b = 2 + b"},"type":"a + b = 2 + b"}],"target":"a = 2","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"2","path":[1],"str":"2"}],"op":"=","path":[],"str":"a = 2"}}],"id":9,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":10,"stateId":1}
-{"cards":["MyNat.two_eq_succ_one"],"id":10,"moves":["apply succ_inj","apply add_right_cancel at h","rw [two_eq_succ_one] at h","rw [add_comm] at h"],"ok":true,"us":0}
-{"cmd":"runTactic","id":11,"stateId":1,"tactic":"apply add_right_cancel at h"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"h","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"2","path":[1],"str":"2"}],"op":"=","path":[],"str":"a = 2"},"type":"a = 2"}],"target":"a = 2","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"2","path":[1],"str":"2"}],"op":"=","path":[],"str":"a = 2"}}],"id":11,"ok":true,"stateId":2,"us":0}
-{"cmd":"applicableCards","goal":0,"id":12,"stateId":2}
-{"cards":["MyNat.two_eq_succ_one"],"id":12,"moves":["exact h","apply h","apply succ_inj","rw [two_eq_succ_one] at h"],"ok":true,"us":0}
-{"cmd":"runTactic","id":13,"stateId":2,"tactic":"exact h"}
-{"done":true,"goals":[],"id":13,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["MyNat","Eq","HAdd.hAdd","instHAdd","MyNat.instAdd","OfNat.ofNat","MyNat.instOfNat","MyNat.add_right_cancel","Eq.mp","congrArg","MyNat.add_comm"]}
-{"cmd":"release","id":14}
-{"id":14,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":8,"stateId":0,"tactic":"rw [add_comm b 2] at h"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"b","var":"b"}],"op":"+","path":[0],"str":"a + b"},{"args":[{"lit":"2","path":[1,0],"str":"2"},{"path":[1,1],"str":"b","var":"b"}],"op":"+","path":[1],"str":"2 + b"}],"op":"=","path":[],"str":"a + b = 2 + b"},"type":"a + b = 2 + b"}],"target":"a = 2","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"2","path":[1],"str":"2"}],"op":"=","path":[],"str":"a = 2"}}],"id":8,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":9,"stateId":1,"tactic":"apply add_right_cancel at h"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"h","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"2","path":[1],"str":"2"}],"op":"=","path":[],"str":"a = 2"},"type":"a = 2"}],"target":"a = 2","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"2","path":[1],"str":"2"}],"op":"=","path":[],"str":"a = 2"}}],"id":9,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":10,"stateId":2,"tactic":"exact h"}
+{"done":true,"goals":[],"id":10,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["MyNat","Eq","HAdd.hAdd","instHAdd","MyNat.instAdd","OfNat.ofNat","MyNat.instOfNat","MyNat.add_right_cancel","Eq.mp","congrArg","MyNat.add_comm"]}
+{"cmd":"release","id":11}
+{"id":11,"ok":true,"states":0,"us":0}

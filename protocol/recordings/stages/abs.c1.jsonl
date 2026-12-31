@@ -17,13 +17,9 @@
 {"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `induction` 를 쓸 수 없습니다","name":"induction","pos":0},"id":7,"ok":false,"us":0}
 {"cmd":"runTactic","id":8,"stateId":0,"tactic":"exact a"}
 {"error":{"kind":"mismatch","message":"Type mismatch\n  a\nhas type\n  Rng.R\nof sort `Type` but is expected to have type\n  Rng.abs (Rng.abs a) = Rng.abs a\nof sort `Prop`","pos":0},"id":8,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":9,"stateId":0}
-{"cards":["Rng.abs_of_nonneg","Rng.abs_of_neg","Rng.abs_of_nonpos"],"id":9,"moves":["apply neg_inj","apply eq_of_sub_eq_zero","apply le_antisymm","apply abs_of_nonneg"],"ok":true,"us":0}
-{"cmd":"runTactic","id":10,"stateId":0,"tactic":"apply abs_of_nonneg"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["0","1","half"],"ops":[{"kind":"infix","text":"+"},{"kind":"sign","text":"-"},{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"},{"kind":"prefix","text":"abs"}],"vars":["a"]},"hyps":[{"name":"a","type":"R"}],"set":[{"count":1,"hyp":"hc","line":"set c := abs a","name":"c","str":"abs a","top":false}],"target":"0 ≤ abs a","tree":{"args":[{"lit":"0","path":[0],"str":"0"},{"args":[{"path":[1,0],"str":"a","var":"a"}],"op":"abs","path":[1],"str":"abs a"}],"op":"≤","path":[],"str":"0 ≤ abs a"}}],"id":10,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":11,"stateId":1}
-{"cards":["Rng.le_def","Rng.abs_of_nonneg","Rng.abs_of_neg","Rng.abs_of_nonpos"],"id":11,"moves":["apply le_of_lt","apply abs_nonneg"],"ok":true,"us":0}
-{"cmd":"runTactic","id":12,"stateId":1,"tactic":"apply abs_nonneg"}
-{"done":true,"goals":[],"id":12,"ok":true,"proofOk":true,"stateId":2,"us":0,"uses":["Rng.R","Rng.abs_of_nonneg","Rng.abs","Rng.abs_nonneg"]}
-{"cmd":"release","id":13}
-{"id":13,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":9,"stateId":0,"tactic":"apply abs_of_nonneg"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["0","1","half"],"ops":[{"kind":"infix","text":"+"},{"kind":"sign","text":"-"},{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"},{"kind":"prefix","text":"abs"}],"vars":["a"]},"hyps":[{"name":"a","type":"R"}],"set":[{"count":1,"hyp":"hc","line":"set c := abs a","name":"c","str":"abs a","top":false}],"target":"0 ≤ abs a","tree":{"args":[{"lit":"0","path":[0],"str":"0"},{"args":[{"path":[1,0],"str":"a","var":"a"}],"op":"abs","path":[1],"str":"abs a"}],"op":"≤","path":[],"str":"0 ≤ abs a"}}],"id":9,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":10,"stateId":1,"tactic":"apply abs_nonneg"}
+{"done":true,"goals":[],"id":10,"ok":true,"proofOk":true,"stateId":2,"us":0,"uses":["Rng.R","Rng.abs_of_nonneg","Rng.abs","Rng.abs_nonneg"]}
+{"cmd":"release","id":11}
+{"id":11,"ok":true,"states":0,"us":0}

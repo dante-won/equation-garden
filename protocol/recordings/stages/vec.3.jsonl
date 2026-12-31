@@ -17,17 +17,11 @@
 {"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `induction` 를 쓸 수 없습니다","name":"induction","pos":0},"id":7,"ok":false,"us":0}
 {"cmd":"runTactic","id":8,"stateId":0,"tactic":"exact v"}
 {"error":{"kind":"mismatch","message":"Type mismatch\n  v\nhas type\n  Rng.V\nof sort `Type` but is expected to have type\n  v - v = 0\nof sort `Prop`","pos":0},"id":8,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":9,"stateId":0}
-{"cards":["Rng.vsub_def"],"id":9,"ok":true,"us":0}
-{"cmd":"runTactic","id":10,"stateId":0,"tactic":"rw [vsub_def]"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["0","1"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"-"},{"kind":"infix","text":"*"}],"vars":["v"]},"hyps":[{"name":"v","type":"V"}],"set":[{"count":1,"hyp":"hc","line":"set c := v + -v","name":"c","str":"v + -v","top":false},{"count":1,"hyp":"hc","line":"set c := -v","name":"c","str":"-v","top":false}],"target":"v + -v = 0","tree":{"args":[{"args":[{"path":[0,0],"str":"v","var":"v"},{"args":[{"path":[0,1,0],"str":"v","var":"v"}],"op":"-","path":[0,1],"str":"-v"}],"op":"+","path":[0],"str":"v + -v"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"v + -v = 0"}}],"id":10,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":11,"stateId":1}
-{"cards":["Rng.vadd_comm","Rng.vadd_neg"],"id":11,"moves":["apply vadd_neg"],"ok":true,"us":0}
-{"cmd":"runTactic","id":12,"stateId":1,"tactic":"rw [vadd_neg]"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["0","1"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"-"},{"kind":"infix","text":"*"}],"vars":["v"]},"hyps":[{"name":"v","type":"V"}],"set":[],"target":"0 = 0","tree":{"args":[{"lit":"0","path":[0],"str":"0"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"0 = 0"}}],"id":12,"ok":true,"stateId":2,"us":0}
-{"cmd":"applicableCards","goal":0,"id":13,"stateId":2}
-{"cards":[],"id":13,"ok":true,"us":0}
-{"cmd":"runTactic","id":14,"stateId":2,"tactic":"rfl"}
-{"done":true,"goals":[],"id":14,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["Rng.V","Eq.mpr","Eq","HSub.hSub","instHSub","Rng.instSubV","OfNat.ofNat","Rng.instOfNatZeroV","HAdd.hAdd","instHAdd","Rng.instAddV","Neg.neg","Rng.instNegV","id","congrArg","Rng.vsub_def","Rng.vadd_neg","Eq.refl"]}
-{"cmd":"release","id":15}
-{"id":15,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":9,"stateId":0,"tactic":"rw [vsub_def]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["0","1"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"-"},{"kind":"infix","text":"*"}],"vars":["v"]},"hyps":[{"name":"v","type":"V"}],"set":[{"count":1,"hyp":"hc","line":"set c := v + -v","name":"c","str":"v + -v","top":false},{"count":1,"hyp":"hc","line":"set c := -v","name":"c","str":"-v","top":false}],"target":"v + -v = 0","tree":{"args":[{"args":[{"path":[0,0],"str":"v","var":"v"},{"args":[{"path":[0,1,0],"str":"v","var":"v"}],"op":"-","path":[0,1],"str":"-v"}],"op":"+","path":[0],"str":"v + -v"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"v + -v = 0"}}],"id":9,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":10,"stateId":1,"tactic":"rw [vadd_neg]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["0","1"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"-"},{"kind":"infix","text":"*"}],"vars":["v"]},"hyps":[{"name":"v","type":"V"}],"set":[],"target":"0 = 0","tree":{"args":[{"lit":"0","path":[0],"str":"0"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"0 = 0"}}],"id":10,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":11,"stateId":2,"tactic":"rfl"}
+{"done":true,"goals":[],"id":11,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["Rng.V","Eq.mpr","Eq","HSub.hSub","instHSub","Rng.instSubV","OfNat.ofNat","Rng.instOfNatZeroV","HAdd.hAdd","instHAdd","Rng.instAddV","Neg.neg","Rng.instNegV","id","congrArg","Rng.vsub_def","Rng.vadd_neg","Eq.refl"]}
+{"cmd":"release","id":12}
+{"id":12,"ok":true,"states":0,"us":0}

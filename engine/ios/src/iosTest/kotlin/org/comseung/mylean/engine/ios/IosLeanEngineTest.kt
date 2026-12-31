@@ -40,7 +40,7 @@ class IosLeanEngineTest {
 
     private val worlds: Worlds by lazy { Worlds.decode(readText(env("GARDEN_WORLDS"))) }
 
-    /** golden 세션 전부와 판 녹화를 다시 보내 한 글자까지 견준다. 세션마다 새로 연결한다. */
+    /** golden 세션 전부와 판 녹화를 다시 보내 한 글자까지 견준다. golden 은 세션마다 새로 연결하고 판 녹화는 한 연결에 이어서 보낸다. */
     @Test
     fun replaysRecordedSessions() = runBlocking {
         val protocol = env("GARDEN_PROTOCOL")
@@ -53,11 +53,19 @@ class IosLeanEngineTest {
         }
         var exchanges = 0
         val problems = ArrayList<String>()
-        for (name in golden + stages) {
+        for (name in golden) {
             val text = readText("$protocol/$name")
             exchanges += text.lines().count { it.isNotBlank() } / 2
             val link = connector.connect()
             val diffs = GoldenCheck.replay(name, text, link, worlds.contentVersion)
+            if (diffs.isNotEmpty()) problems.add(diffs.first().toString())
+        }
+        // 판 녹화는 서버 하나에 이어서 보낸다(GoldenCheck.Shared).
+        val shared = GoldenCheck.Shared(connector.connect(), worlds.contentVersion)
+        for (name in stages) {
+            val text = readText("$protocol/$name")
+            exchanges += text.lines().count { it.isNotBlank() } / 2
+            val diffs = shared.replay(name, text)
             if (diffs.isNotEmpty()) problems.add(diffs.first().toString())
         }
         println("GARDEN_IOS_REPLAY sessions=${golden.size + stages.size} exchanges=$exchanges problems=${problems.size}")

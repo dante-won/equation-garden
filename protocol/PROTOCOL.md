@@ -310,7 +310,7 @@ Kotlin 쪽 정의는 `engine/api` 의 `Wire.kt`(DTO), `GardenProtocol.kt`(읽고
 | `recorded/08-use` | 「값 제시」: `witness` 가 붙은 목표, 미리보기(`preview`), `value_invalid` 가 되는 값들, `exists`·`refine`·`exact` 로 돌아가기, 수를 묻지 않는 목표의 `use`, `use` 가 없는 판 |
 | `worlds.sample.json` | `worlds.json` 의 예 ([WORLDS.md](WORLDS.md)) |
 
-`golden/` 밖에 스테이지별 녹화본이 하나 더 있습니다. `recordings/stages/<스테이지 id>.jsonl` 은 `worlds.json` 의 스테이지마다 한 세션씩이고, 같은 줄 형식입니다. 그 스테이지의 `cards`, `tactics` 와 `tidy: []` 로 열어, 상태마다 첫 목표의 `applicableCards` 를 묻고 모범 풀이(`solution`)를 한 줄씩 두고, 첫 상태에서는 틀린 수 몇 개도 둡니다. `use` 로 시작하는 줄 앞에는 같은 줄의 미리보기도 녹화합니다(카드 길이 값을 완성했을 때 묻는 것). 가짜 엔진(`ScriptedEngine`)에 넣어 Lean 없이 스테이지를 끝까지 풀어 보는 재료입니다. 
+`golden/` 밖에 스테이지별 녹화본이 하나 더 있습니다. `recordings/stages/<스테이지 id>.jsonl` 은 `worlds.json` 의 스테이지마다 한 세션씩이고, 같은 줄 형식입니다. 그 스테이지의 `cards`, `tactics` 와 `tidy: []` 로 열어 모범 풀이(`solution`)를 한 줄씩 두고, 첫 상태에서는 틀린 수 몇 개도 둡니다. 앱이 묻지 않는 `applicableCards` 는 여기에 없습니다(`golden/` 의 세션들이 그 요청을 고정합니다). 녹화와 대조는 서버 하나에 판들을 이어서 보내며 하고, 서버가 이어서 세는 `stateId` 는 파일에 판마다 0부터로 적습니다. `use` 로 시작하는 줄 앞에는 같은 줄의 미리보기도 녹화합니다(카드 길이 값을 완성했을 때 묻는 것). 가짜 엔진(`ScriptedEngine`)에 넣어 Lean 없이 스테이지를 끝까지 풀어 보는 재료입니다. 
 
 다시 녹화하거나 서버가 같은 줄을 내는지 확인하는 방법:
 

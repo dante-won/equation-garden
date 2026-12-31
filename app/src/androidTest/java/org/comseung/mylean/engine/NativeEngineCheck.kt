@@ -36,16 +36,27 @@ class NativeEngineCheck(private val context: Context, private val worlds: Worlds
 
     // ───────────── 1. golden ─────────────
 
-    /** [sessions] 는 (이름, 파일 내용). 세션마다 새 서버를 띄워 처음부터 보낸다. */
+    /**
+     * [sessions] 는 (이름, 파일 내용). golden(`recorded/…`)은 세션마다 새 서버를 띄워 처음부터 보내고,
+     * 판 녹화(`stages/…`)는 서버 하나에 이어서 보낸다([GoldenCheck.Shared]). 이어서 보내다 서버가 죽으면 새로 띄워 그 판부터 잇는다.
+     */
     suspend fun goldens(sessions: List<Pair<String, String>>): JSONObject {
         val problems = JSONArray()
         var lines = 0
         val t0 = System.nanoTime()
+        var shared: GoldenCheck.Shared? = null
         for ((name, text) in sessions) {
             lines += text.lines().count { it.isNotBlank() }
             val diffs = try {
-                GoldenCheck.replay(name, text, connector.connect(), worlds.contentVersion)
+                if (name.startsWith("stages/")) {
+                    val server = shared ?: GoldenCheck.Shared(connector.connect(), worlds.contentVersion).also { shared = it }
+                    server.replay(name, text)
+                } else {
+                    shared = null
+                    GoldenCheck.replay(name, text, connector.connect(), worlds.contentVersion)
+                }
             } catch (e: Exception) {
+                shared = null
                 problems.put("$name: $e")
                 continue
             }
@@ -92,7 +103,6 @@ class NativeEngineCheck(private val context: Context, private val worlds: Worlds
         engine.start(worlds.contentVersion)
         val tactic = ArrayList<Double>()
         val open = ArrayList<Double>()
-        val cards = ArrayList<Double>()
         var firstTacticMs = -1.0
         repeat(rounds) {
             for (stage in worlds.stages) {
@@ -107,9 +117,6 @@ class NativeEngineCheck(private val context: Context, private val worlds: Worlds
                 open += ms(t)
                 val issued = arrayListOf(state.id)
                 for (line in stage.solution) {
-                    t = System.nanoTime()
-                    engine.applicableCards(state.id)
-                    cards += ms(t)
                     t = System.nanoTime()
                     val r = engine.runTactic(state.id, line)
                     val took = ms(t)
@@ -143,7 +150,6 @@ class NativeEngineCheck(private val context: Context, private val worlds: Worlds
             .put("tacticMedianMs", round(median(tactic))).put("tacticP90Ms", round(percentile(tactic, 0.9)))
             .put("tacticMaxMs", round(tactic.max()))
             .put("openLevelMedianMs", round(median(open)))
-            .put("applicableCardsMedianMs", round(median(cards)))
             .put("leanRssKb", after.childRssKb).put("leanPeakRssKb", after.childPeakRssKb)
             .put("serviceRssKb", after.serviceRssKb).put("servicePeakRssKb", after.servicePeakRssKb)
             .put("problems", problems)

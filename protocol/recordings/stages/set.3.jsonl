@@ -15,13 +15,9 @@
 {"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `induction` 를 쓸 수 없습니다","name":"induction","pos":0},"id":6,"ok":false,"us":0}
 {"cmd":"runTactic","id":7,"stateId":0,"tactic":"exact A"}
 {"error":{"kind":"mismatch","message":"Type mismatch\n  A\nhas type\n  Sets.Set Sets.U\nof sort `Type` but is expected to have type\n  x ∈ A ∪ B\nof sort `Prop`","pos":0},"id":7,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":8,"stateId":0}
-{"cards":[],"id":8,"moves":["left","right"],"ok":true,"us":0}
-{"cmd":"runTactic","id":9,"stateId":0,"tactic":"right"}
-{"done":false,"goals":[{"case":"","chips":{"nums":[],"ops":[],"vars":[]},"hyps":[{"name":"A","type":"Set U"},{"name":"B","type":"Set U"},{"name":"x","type":"U"},{"name":"h","tree":{"args":[{"path":[0],"str":"x","var":"x"},{"path":[1],"str":"B","var":"B"}],"op":"∈","path":[],"str":"x ∈ B"},"type":"x ∈ B"}],"target":"x ∈ B","tree":{"args":[{"path":[0],"str":"x","var":"x"},{"path":[1],"str":"B","var":"B"}],"op":"∈","path":[],"str":"x ∈ B"}}],"id":9,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":10,"stateId":1}
-{"cards":[],"id":10,"moves":["exact h","apply h"],"ok":true,"us":0}
-{"cmd":"runTactic","id":11,"stateId":1,"tactic":"exact h"}
-{"done":true,"goals":[],"id":11,"ok":true,"proofOk":true,"stateId":2,"us":0,"uses":["Sets.Set","Sets.U","Membership.mem","Sets.instMembershipSet","id","Union.union","Sets.instUnionSet","Or.inr"]}
-{"cmd":"release","id":12}
-{"id":12,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":8,"stateId":0,"tactic":"right"}
+{"done":false,"goals":[{"case":"","chips":{"nums":[],"ops":[],"vars":[]},"hyps":[{"name":"A","type":"Set U"},{"name":"B","type":"Set U"},{"name":"x","type":"U"},{"name":"h","tree":{"args":[{"path":[0],"str":"x","var":"x"},{"path":[1],"str":"B","var":"B"}],"op":"∈","path":[],"str":"x ∈ B"},"type":"x ∈ B"}],"target":"x ∈ B","tree":{"args":[{"path":[0],"str":"x","var":"x"},{"path":[1],"str":"B","var":"B"}],"op":"∈","path":[],"str":"x ∈ B"}}],"id":8,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":9,"stateId":1,"tactic":"exact h"}
+{"done":true,"goals":[],"id":9,"ok":true,"proofOk":true,"stateId":2,"us":0,"uses":["Sets.Set","Sets.U","Membership.mem","Sets.instMembershipSet","id","Union.union","Sets.instUnionSet","Or.inr"]}
+{"cmd":"release","id":10}
+{"id":10,"ok":true,"states":0,"us":0}

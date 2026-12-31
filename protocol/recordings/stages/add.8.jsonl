@@ -13,21 +13,13 @@
 {"error":{"kind":"card_not_owned","message":"`add_left_comm` 카드를 아직 가지고 있지 않습니다","name":"MyNat.add_left_comm","pos":4},"id":5,"ok":false,"us":0}
 {"cmd":"runTactic","id":6,"stateId":0,"tactic":"rw [← add_right_comm]"}
 {"error":{"kind":"rewrite_no_match","message":"Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a + ?c + ?b\nin the target expression\n  a + (b + c) = b + (a + c)\n\na b c : MyNat\n⊢ a + (b + c) = b + (a + c)","pos":4},"id":6,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":7,"stateId":0}
-{"cards":["MyNat.add_comm"],"id":7,"ok":true,"us":0}
-{"cmd":"runTactic","id":8,"stateId":0,"tactic":"rw [← add_assoc]"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"a + b + c = b + (a + c)","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"a","var":"a"},{"path":[0,0,1],"str":"b","var":"b"}],"op":"+","path":[0,0],"str":"a + b"},{"path":[0,1],"str":"c","var":"c"}],"op":"+","path":[0],"str":"a + b + c"},{"args":[{"path":[1,0],"str":"b","var":"b"},{"args":[{"path":[1,1,0],"str":"a","var":"a"},{"path":[1,1,1],"str":"c","var":"c"}],"op":"+","path":[1,1],"str":"a + c"}],"op":"+","path":[1],"str":"b + (a + c)"}],"op":"=","path":[],"str":"a + b + c = b + (a + c)"}}],"id":8,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":9,"stateId":1}
-{"cards":["MyNat.add_comm","MyNat.add_assoc","MyNat.add_right_comm"],"id":9,"ok":true,"us":0}
-{"cmd":"runTactic","id":10,"stateId":1,"tactic":"rw [add_comm a b]"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"b + a + c = b + (a + c)","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"b","var":"b"},{"path":[0,0,1],"str":"a","var":"a"}],"op":"+","path":[0,0],"str":"b + a"},{"path":[0,1],"str":"c","var":"c"}],"op":"+","path":[0],"str":"b + a + c"},{"args":[{"path":[1,0],"str":"b","var":"b"},{"args":[{"path":[1,1,0],"str":"a","var":"a"},{"path":[1,1,1],"str":"c","var":"c"}],"op":"+","path":[1,1],"str":"a + c"}],"op":"+","path":[1],"str":"b + (a + c)"}],"op":"=","path":[],"str":"b + a + c = b + (a + c)"}}],"id":10,"ok":true,"stateId":2,"us":0}
-{"cmd":"applicableCards","goal":0,"id":11,"stateId":2}
-{"cards":["MyNat.add_comm","MyNat.add_assoc","MyNat.add_right_comm"],"id":11,"ok":true,"us":0}
-{"cmd":"runTactic","id":12,"stateId":2,"tactic":"rw [add_assoc]"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"b + (a + c) = b + (a + c)","tree":{"args":[{"args":[{"path":[0,0],"str":"b","var":"b"},{"args":[{"path":[0,1,0],"str":"a","var":"a"},{"path":[0,1,1],"str":"c","var":"c"}],"op":"+","path":[0,1],"str":"a + c"}],"op":"+","path":[0],"str":"b + (a + c)"},{"args":[{"path":[1,0],"str":"b","var":"b"},{"args":[{"path":[1,1,0],"str":"a","var":"a"},{"path":[1,1,1],"str":"c","var":"c"}],"op":"+","path":[1,1],"str":"a + c"}],"op":"+","path":[1],"str":"b + (a + c)"}],"op":"=","path":[],"str":"b + (a + c) = b + (a + c)"}}],"id":12,"ok":true,"stateId":3,"us":0}
-{"cmd":"applicableCards","goal":0,"id":13,"stateId":3}
-{"cards":["MyNat.add_comm"],"id":13,"ok":true,"us":0}
-{"cmd":"runTactic","id":14,"stateId":3,"tactic":"rfl"}
-{"done":true,"goals":[],"id":14,"ok":true,"proofOk":true,"stateId":4,"us":0,"uses":["MyNat","Eq.mpr","Eq","HAdd.hAdd","instHAdd","MyNat.instAdd","id","congrArg","Eq.symm","MyNat.add_assoc","MyNat.add_comm","Eq.refl"]}
-{"cmd":"release","id":15}
-{"id":15,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":7,"stateId":0,"tactic":"rw [← add_assoc]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"a + b + c = b + (a + c)","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"a","var":"a"},{"path":[0,0,1],"str":"b","var":"b"}],"op":"+","path":[0,0],"str":"a + b"},{"path":[0,1],"str":"c","var":"c"}],"op":"+","path":[0],"str":"a + b + c"},{"args":[{"path":[1,0],"str":"b","var":"b"},{"args":[{"path":[1,1,0],"str":"a","var":"a"},{"path":[1,1,1],"str":"c","var":"c"}],"op":"+","path":[1,1],"str":"a + c"}],"op":"+","path":[1],"str":"b + (a + c)"}],"op":"=","path":[],"str":"a + b + c = b + (a + c)"}}],"id":7,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":8,"stateId":1,"tactic":"rw [add_comm a b]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"b + a + c = b + (a + c)","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"b","var":"b"},{"path":[0,0,1],"str":"a","var":"a"}],"op":"+","path":[0,0],"str":"b + a"},{"path":[0,1],"str":"c","var":"c"}],"op":"+","path":[0],"str":"b + a + c"},{"args":[{"path":[1,0],"str":"b","var":"b"},{"args":[{"path":[1,1,0],"str":"a","var":"a"},{"path":[1,1,1],"str":"c","var":"c"}],"op":"+","path":[1,1],"str":"a + c"}],"op":"+","path":[1],"str":"b + (a + c)"}],"op":"=","path":[],"str":"b + a + c = b + (a + c)"}}],"id":8,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":9,"stateId":2,"tactic":"rw [add_assoc]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"b + (a + c) = b + (a + c)","tree":{"args":[{"args":[{"path":[0,0],"str":"b","var":"b"},{"args":[{"path":[0,1,0],"str":"a","var":"a"},{"path":[0,1,1],"str":"c","var":"c"}],"op":"+","path":[0,1],"str":"a + c"}],"op":"+","path":[0],"str":"b + (a + c)"},{"args":[{"path":[1,0],"str":"b","var":"b"},{"args":[{"path":[1,1,0],"str":"a","var":"a"},{"path":[1,1,1],"str":"c","var":"c"}],"op":"+","path":[1,1],"str":"a + c"}],"op":"+","path":[1],"str":"b + (a + c)"}],"op":"=","path":[],"str":"b + (a + c) = b + (a + c)"}}],"id":9,"ok":true,"stateId":3,"us":0}
+{"cmd":"runTactic","id":10,"stateId":3,"tactic":"rfl"}
+{"done":true,"goals":[],"id":10,"ok":true,"proofOk":true,"stateId":4,"us":0,"uses":["MyNat","Eq.mpr","Eq","HAdd.hAdd","instHAdd","MyNat.instAdd","id","congrArg","Eq.symm","MyNat.add_assoc","MyNat.add_comm","Eq.refl"]}
+{"cmd":"release","id":11}
+{"id":11,"ok":true,"states":0,"us":0}

@@ -13,21 +13,13 @@
 {"error":{"kind":"unknown_name","message":"Unknown identifier `one_eq_succ_zero`","name":"one_eq_succ_zero","pos":4},"id":5,"ok":false,"us":0}
 {"cmd":"runTactic","id":6,"stateId":0,"tactic":"rw [← eq_one_of_mul_self]"}
 {"error":{"kind":"value_needed","message":"이 카드를 어느 수에 쓸지 정해지지 않았습니다. 카드에 수를 적어 주세요 (예: rw [← mul_zero a])"},"id":6,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":7,"stateId":0}
-{"cards":[],"id":7,"moves":["apply inv_inj","apply eq_one_of_mul_self"],"ok":true,"us":0}
-{"cmd":"runTactic","id":8,"stateId":0,"tactic":"apply eq_one_of_mul_self"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":[]},"hyps":[],"set":[{"count":3,"hyp":"hc","line":"set c := f 1","name":"c","str":"f 1","top":true},{"count":1,"hyp":"hc","line":"set c := f 1 * f 1","name":"c","str":"f 1 * f 1","top":false}],"target":"f 1 * f 1 = f 1","tree":{"args":[{"args":[{"args":[{"lit":"1","path":[0,0,0],"str":"1"}],"op":"f","path":[0,0],"str":"f 1"},{"args":[{"lit":"1","path":[0,1,0],"str":"1"}],"op":"f","path":[0,1],"str":"f 1"}],"op":"*","path":[0],"str":"f 1 * f 1"},{"args":[{"lit":"1","path":[1,0],"str":"1"}],"op":"f","path":[1],"str":"f 1"}],"op":"=","path":[],"str":"f 1 * f 1 = f 1"}}],"id":8,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":9,"stateId":1}
-{"cards":["Grp.mul_eq_one_comm"],"id":9,"moves":["apply inv_inj"],"ok":true,"us":0}
-{"cmd":"runTactic","id":10,"stateId":1,"tactic":"rw [← map_mul]"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":[]},"hyps":[],"set":[{"count":1,"hyp":"hc","line":"set c := f (1 * 1)","name":"c","str":"f (1 * 1)","top":false},{"count":1,"hyp":"hc","line":"set c := 1 * 1","name":"c","str":"1 * 1","top":false},{"count":1,"hyp":"hc","line":"set c := f 1","name":"c","str":"f 1","top":false}],"target":"f (1 * 1) = f 1","tree":{"args":[{"args":[{"args":[{"lit":"1","path":[0,0,0],"str":"1"},{"lit":"1","path":[0,0,1],"str":"1"}],"op":"*","path":[0,0],"str":"1 * 1"}],"op":"f","path":[0],"str":"f (1 * 1)"},{"args":[{"lit":"1","path":[1,0],"str":"1"}],"op":"f","path":[1],"str":"f 1"}],"op":"=","path":[],"str":"f (1 * 1) = f 1"}}],"id":10,"ok":true,"stateId":2,"us":0}
-{"cmd":"applicableCards","goal":0,"id":11,"stateId":2}
-{"cards":["Grp.mul_one","Grp.one_mul","Grp.mul_eq_one_comm","Grp.map_mul"],"id":11,"moves":["apply inv_inj"],"ok":true,"us":0}
-{"cmd":"runTactic","id":12,"stateId":2,"tactic":"rw [one_mul]"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":[]},"hyps":[],"set":[{"count":2,"hyp":"hc","line":"set c := f 1","name":"c","str":"f 1","top":true}],"target":"f 1 = f 1","tree":{"args":[{"args":[{"lit":"1","path":[0,0],"str":"1"}],"op":"f","path":[0],"str":"f 1"},{"args":[{"lit":"1","path":[1,0],"str":"1"}],"op":"f","path":[1],"str":"f 1"}],"op":"=","path":[],"str":"f 1 = f 1"}}],"id":12,"ok":true,"stateId":3,"us":0}
-{"cmd":"applicableCards","goal":0,"id":13,"stateId":3}
-{"cards":[],"id":13,"moves":["apply inv_inj"],"ok":true,"us":0}
-{"cmd":"runTactic","id":14,"stateId":3,"tactic":"rfl"}
-{"done":true,"goals":[],"id":14,"ok":true,"proofOk":true,"stateId":4,"us":0,"uses":["Grp.eq_one_of_mul_self","Grp.f","OfNat.ofNat","Grp.G","Grp.instOfNatOne","Eq.mpr","Eq","HMul.hMul","instHMul","Grp.instMul","id","congrArg","Eq.symm","Grp.map_mul","Grp.one_mul","Eq.refl"]}
-{"cmd":"release","id":15}
-{"id":15,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":7,"stateId":0,"tactic":"apply eq_one_of_mul_self"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":[]},"hyps":[],"set":[{"count":3,"hyp":"hc","line":"set c := f 1","name":"c","str":"f 1","top":true},{"count":1,"hyp":"hc","line":"set c := f 1 * f 1","name":"c","str":"f 1 * f 1","top":false}],"target":"f 1 * f 1 = f 1","tree":{"args":[{"args":[{"args":[{"lit":"1","path":[0,0,0],"str":"1"}],"op":"f","path":[0,0],"str":"f 1"},{"args":[{"lit":"1","path":[0,1,0],"str":"1"}],"op":"f","path":[0,1],"str":"f 1"}],"op":"*","path":[0],"str":"f 1 * f 1"},{"args":[{"lit":"1","path":[1,0],"str":"1"}],"op":"f","path":[1],"str":"f 1"}],"op":"=","path":[],"str":"f 1 * f 1 = f 1"}}],"id":7,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":8,"stateId":1,"tactic":"rw [← map_mul]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":[]},"hyps":[],"set":[{"count":1,"hyp":"hc","line":"set c := f (1 * 1)","name":"c","str":"f (1 * 1)","top":false},{"count":1,"hyp":"hc","line":"set c := 1 * 1","name":"c","str":"1 * 1","top":false},{"count":1,"hyp":"hc","line":"set c := f 1","name":"c","str":"f 1","top":false}],"target":"f (1 * 1) = f 1","tree":{"args":[{"args":[{"args":[{"lit":"1","path":[0,0,0],"str":"1"},{"lit":"1","path":[0,0,1],"str":"1"}],"op":"*","path":[0,0],"str":"1 * 1"}],"op":"f","path":[0],"str":"f (1 * 1)"},{"args":[{"lit":"1","path":[1,0],"str":"1"}],"op":"f","path":[1],"str":"f 1"}],"op":"=","path":[],"str":"f (1 * 1) = f 1"}}],"id":8,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":9,"stateId":2,"tactic":"rw [one_mul]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":[]},"hyps":[],"set":[{"count":2,"hyp":"hc","line":"set c := f 1","name":"c","str":"f 1","top":true}],"target":"f 1 = f 1","tree":{"args":[{"args":[{"lit":"1","path":[0,0],"str":"1"}],"op":"f","path":[0],"str":"f 1"},{"args":[{"lit":"1","path":[1,0],"str":"1"}],"op":"f","path":[1],"str":"f 1"}],"op":"=","path":[],"str":"f 1 = f 1"}}],"id":9,"ok":true,"stateId":3,"us":0}
+{"cmd":"runTactic","id":10,"stateId":3,"tactic":"rfl"}
+{"done":true,"goals":[],"id":10,"ok":true,"proofOk":true,"stateId":4,"us":0,"uses":["Grp.eq_one_of_mul_self","Grp.f","OfNat.ofNat","Grp.G","Grp.instOfNatOne","Eq.mpr","Eq","HMul.hMul","instHMul","Grp.instMul","id","congrArg","Eq.symm","Grp.map_mul","Grp.one_mul","Eq.refl"]}
+{"cmd":"release","id":11}
+{"id":11,"ok":true,"states":0,"us":0}

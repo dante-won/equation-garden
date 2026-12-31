@@ -21,15 +21,11 @@
 {"error":{"kind":"other","message":"failed to synthesize instance of type class\n  OfNat Sets.U 1\nnumerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is\n  Sets.U\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.","pos":4},"id":9,"ok":false,"us":0}
 {"cmd":"runTactic","id":10,"stateId":0,"tactic":"use 1"}
 {"error":{"kind":"other","message":"failed to synthesize instance of type class\n  OfNat Sets.U 1\nnumerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is\n  Sets.U\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.","pos":4},"id":10,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":11,"stateId":0}
-{"cards":[],"id":11,"ok":true,"us":0}
-{"cmd":"runTactic","id":12,"preview":true,"stateId":0,"tactic":"use a"}
-{"done":false,"goals":[{"case":"","chips":{"nums":[],"ops":[{"kind":"prefix","text":"f"},{"kind":"prefix","text":"g"}],"vars":["a","b"]},"hyps":[{"name":"a","type":"U"},{"name":"b","type":"U"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"}],"op":"f","path":[0],"str":"f a"},{"path":[1],"str":"b","var":"b"}],"op":"=","path":[],"str":"f a = b"},"type":"f a = b"}],"target":"f a = b","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"}],"op":"f","path":[0],"str":"f a"},{"path":[1],"str":"b","var":"b"}],"op":"=","path":[],"str":"f a = b"}}],"id":12,"ok":true,"us":0}
-{"cmd":"runTactic","id":13,"stateId":0,"tactic":"use a"}
-{"done":false,"goals":[{"case":"","chips":{"nums":[],"ops":[{"kind":"prefix","text":"f"},{"kind":"prefix","text":"g"}],"vars":["a","b"]},"hyps":[{"name":"a","type":"U"},{"name":"b","type":"U"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"}],"op":"f","path":[0],"str":"f a"},{"path":[1],"str":"b","var":"b"}],"op":"=","path":[],"str":"f a = b"},"type":"f a = b"}],"target":"f a = b","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"}],"op":"f","path":[0],"str":"f a"},{"path":[1],"str":"b","var":"b"}],"op":"=","path":[],"str":"f a = b"}}],"id":13,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":14,"stateId":1}
-{"cards":[],"id":14,"moves":["exact h","apply h"],"ok":true,"us":0}
-{"cmd":"runTactic","id":15,"stateId":1,"tactic":"exact h"}
-{"done":true,"goals":[],"id":15,"ok":true,"proofOk":true,"stateId":2,"us":0,"uses":["Sets.U","Eq","Sets.f","Exists.intro"]}
-{"cmd":"release","id":16}
-{"id":16,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":11,"preview":true,"stateId":0,"tactic":"use a"}
+{"done":false,"goals":[{"case":"","chips":{"nums":[],"ops":[{"kind":"prefix","text":"f"},{"kind":"prefix","text":"g"}],"vars":["a","b"]},"hyps":[{"name":"a","type":"U"},{"name":"b","type":"U"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"}],"op":"f","path":[0],"str":"f a"},{"path":[1],"str":"b","var":"b"}],"op":"=","path":[],"str":"f a = b"},"type":"f a = b"}],"target":"f a = b","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"}],"op":"f","path":[0],"str":"f a"},{"path":[1],"str":"b","var":"b"}],"op":"=","path":[],"str":"f a = b"}}],"id":11,"ok":true,"us":0}
+{"cmd":"runTactic","id":12,"stateId":0,"tactic":"use a"}
+{"done":false,"goals":[{"case":"","chips":{"nums":[],"ops":[{"kind":"prefix","text":"f"},{"kind":"prefix","text":"g"}],"vars":["a","b"]},"hyps":[{"name":"a","type":"U"},{"name":"b","type":"U"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"}],"op":"f","path":[0],"str":"f a"},{"path":[1],"str":"b","var":"b"}],"op":"=","path":[],"str":"f a = b"},"type":"f a = b"}],"target":"f a = b","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"}],"op":"f","path":[0],"str":"f a"},{"path":[1],"str":"b","var":"b"}],"op":"=","path":[],"str":"f a = b"}}],"id":12,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":13,"stateId":1,"tactic":"exact h"}
+{"done":true,"goals":[],"id":13,"ok":true,"proofOk":true,"stateId":2,"us":0,"uses":["Sets.U","Eq","Sets.f","Exists.intro"]}
+{"cmd":"release","id":14}
+{"id":14,"ok":true,"states":0,"us":0}

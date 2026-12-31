@@ -7,11 +7,18 @@ Two sets of files are written under <protocol dir>:
 
   golden/recorded/*.jsonl      the sessions that pin down protocol v1 (SCENARIOS below)
   recordings/stages/*.jsonl    one session per stage of worlds.json: the model
-                               solution played under the stage's rules, with
-                               applicableCards for every state, a preview before
-                               every `use` and `have`, and a few wrong moves
+                               solution played under the stage's rules, with a
+                               preview before every `use` and `have`, and a few
+                               wrong moves
 
-Each session starts a fresh server, so stateIds start at 0 in every file.
+A golden session starts a fresh server. The stage sessions share one server, the way
+the app keeps one server for every stage it opens: starting it takes ten seconds, and
+a stage's moves take a fraction of one. The server goes on counting its stateIds from
+one session to the next, so they are written counted from 0 in every file, as a fresh
+server would hand them out. (Until 2026-12-31 every stage had a server of its own and
+asked `applicableCards` for every state. The app stopped asking that, and those two
+made up nearly all of the hour the check took. `applicableCards` is still pinned down
+by the golden sessions.)
 A file holds the server's first line (the ready event) and then request and
 response lines in turn, exactly as they went over stdin/stdout, with two
 changes that make the files stable: object keys are sorted and the timing
@@ -651,7 +658,6 @@ def stage_session(stage, cards_by_id, order):
         steps.append({"cmd": "runTactic", "_state": 0, "tactic": probe, "preview": True})
         steps.append({"cmd": "runTactic", "_state": 0, "tactic": probe})
     for n, line in enumerate(stage["solution"]):
-        steps.append({"cmd": "applicableCards", "_state": n, "goal": 0})
         if line.startswith("use ") or line.startswith("have "):
             # the card asks what the goal would become before the value is applied
             steps.append({"cmd": "runTactic", "_state": n, "tactic": line, "preview": True})
@@ -694,27 +700,69 @@ def fill(obj, version):
     return version if obj == CV else obj
 
 
-def play(argv, steps, version):
-    p = subprocess.Popen(argv + ["--ir", "sig"], stdin=subprocess.PIPE,
-                         stdout=subprocess.PIPE, text=True, encoding="utf-8")
-    lines = [stable(p.stdout.readline(), version)]
+class Server:
+    """A running server, and how far it has counted its stateIds."""
+
+    def __init__(self, argv):
+        self.p = subprocess.Popen(argv + ["--ir", "sig"], stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, text=True, encoding="utf-8")
+        self.ready = self.p.stdout.readline()
+        self.next = 0
+
+    def ask(self, req):
+        self.p.stdin.write(req + "\n")
+        self.p.stdin.flush()
+        line = self.p.stdout.readline()
+        if not line:
+            raise EOFError("the server stopped answering")
+        return line
+
+    def close(self):
+        try:
+            self.p.stdin.close()
+            self.p.wait(5)
+        except Exception:
+            self.p.kill()
+
+
+def shifted(line, by):
+    """The line with its stateId counted from the start of the session."""
+    if by == 0 or '"stateId"' not in line:
+        return line
+    obj = json.loads(line)
+    if isinstance(obj.get("stateId"), int):
+        obj["stateId"] -= by
+    return canon(obj)
+
+
+def play(argv, steps, version, server=None):
+    """Plays one session. Without `server` on a fresh one; with it on a server that
+    played other sessions before, with the stateIds written as a fresh one counts them."""
+    own = server is None
+    if own:
+        server = Server(argv)
+    base = server.next
+    lines = [stable(server.ready, version)]
     saved = {}
-    for i, step in enumerate(steps):
-        step = fill(step, version)
-        if "_state" in step:
-            step["stateId"] = saved[step["_state"]]
-        req = canon({"id": i, **{k: v for k, v in step.items() if not k.startswith("_")}})
-        p.stdin.write(req + "\n")
-        p.stdin.flush()
-        lines.append(req.replace(version, CV))
-        lines.append(stable(p.stdout.readline(), version))
-        if "_save" in step:
-            resp = json.loads(lines[-1])
-            if not resp.get("ok"):
-                sys.exit("a step that has to succeed failed:\n  " + req + "\n  " + lines[-1])
-            saved[step["_save"]] = resp["stateId"]
-    p.stdin.close()
-    p.wait(5)
+    try:
+        for i, step in enumerate(steps):
+            step = fill(step, version)
+            if "_state" in step:
+                step["stateId"] = saved[step["_state"]]
+            req = canon({"id": i, **{k: v for k, v in step.items() if not k.startswith("_")}})
+            answer = stable(server.ask(req), version)
+            resp = json.loads(answer)
+            if isinstance(resp.get("stateId"), int):
+                server.next = max(server.next, resp["stateId"] + 1)
+            lines.append(shifted(req, base).replace(version, CV))
+            lines.append(shifted(answer, base))
+            if "_save" in step:
+                if not resp.get("ok"):
+                    sys.exit("a step that has to succeed failed:\n  " + req + "\n  " + answer)
+                saved[step["_save"]] = resp["stateId"]
+    finally:
+        if own:
+            server.close()
     return lines
 
 
@@ -748,11 +796,23 @@ def main():
         sessions[os.path.join("recordings", "stages", stage["id"])] = stage_session(stage, cards_by_id, order)
 
     problems = 0
+    shared = None
     for name, steps in sessions.items():
         if only is not None and only not in name.replace(os.sep, "/"):
             continue
         path = os.path.join(protocol, name + ".jsonl")
-        lines = play(argv, steps, version)
+        if name.startswith("golden"):
+            lines = play(argv, steps, version)
+        else:
+            try:
+                shared = shared or Server(argv)
+                lines = play(argv, steps, version, shared)
+            except EOFError:
+                # The server died on this stage or on the one before. Play it alone,
+                # so that the file shows what a fresh server answers, and go on with a new one.
+                shared.close()
+                shared = None
+                lines = play(argv, steps, version)
         if check:
             try:
                 with open(path, encoding="utf-8") as f:
@@ -774,6 +834,8 @@ def main():
             with open(path, "w", encoding="utf-8") as f:
                 f.write("\n".join(lines) + "\n")
             print(name, len(steps), "exchanges")
+    if shared is not None:
+        shared.close()
     # files that no scenario produces any more
     for folder in (os.path.join("golden", "recorded"), os.path.join("recordings", "stages")) if only is None else ():
         full = os.path.join(protocol, folder)

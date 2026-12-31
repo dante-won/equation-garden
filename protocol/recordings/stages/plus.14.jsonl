@@ -17,17 +17,11 @@
 {"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `induction` 를 쓸 수 없습니다","name":"induction","pos":0},"id":7,"ok":false,"us":0}
 {"cmd":"runTactic","id":8,"stateId":0,"tactic":"exact a"}
 {"error":{"kind":"mismatch","message":"Type mismatch\n  a\nhas type\n  Rng.R\nof sort `Type` but is expected to have type\n  a + b - b = a\nof sort `Prop`","pos":0},"id":8,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":9,"stateId":0}
-{"cards":["Rng.add_comm","Rng.sub_def"],"id":9,"moves":["apply neg_inj"],"ok":true,"us":0}
-{"cmd":"runTactic","id":10,"stateId":0,"tactic":"rw [sub_def]"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["0","1"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"-"}],"vars":["a","b"]},"hyps":[{"name":"a","type":"R"},{"name":"b","type":"R"}],"set":[{"count":1,"hyp":"hc","line":"set c := a + b + -b","name":"c","str":"a + b + -b","top":false},{"count":1,"hyp":"hc","line":"set c := a + b","name":"c","str":"a + b","top":false},{"count":1,"hyp":"hc","line":"set c := -b","name":"c","str":"-b","top":false}],"target":"a + b + -b = a","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"a","var":"a"},{"path":[0,0,1],"str":"b","var":"b"}],"op":"+","path":[0,0],"str":"a + b"},{"args":[{"path":[0,1,0],"str":"b","var":"b"}],"op":"-","path":[0,1],"str":"-b"}],"op":"+","path":[0],"str":"a + b + -b"},{"path":[1],"str":"a","var":"a"}],"op":"=","path":[],"str":"a + b + -b = a"}}],"id":10,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":11,"stateId":1}
-{"cards":["Rng.add_comm","Rng.add_assoc","Rng.add_neg_cancel_right","Rng.neg_unique"],"id":11,"moves":["apply add_neg_cancel_right","apply neg_inj"],"ok":true,"us":0}
-{"cmd":"runTactic","id":12,"stateId":1,"tactic":"rw [add_neg_cancel_right]"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["0","1"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"-"}],"vars":["a","b"]},"hyps":[{"name":"a","type":"R"},{"name":"b","type":"R"}],"set":[],"target":"a = a","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"path":[1],"str":"a","var":"a"}],"op":"=","path":[],"str":"a = a"}}],"id":12,"ok":true,"stateId":2,"us":0}
-{"cmd":"applicableCards","goal":0,"id":13,"stateId":2}
-{"cards":[],"id":13,"moves":["apply neg_inj"],"ok":true,"us":0}
-{"cmd":"runTactic","id":14,"stateId":2,"tactic":"rfl"}
-{"done":true,"goals":[],"id":14,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["Rng.R","Eq.mpr","Eq","HSub.hSub","instHSub","Rng.instSub","HAdd.hAdd","instHAdd","Rng.instAdd","Neg.neg","Rng.instNeg","id","congrArg","Rng.sub_def","Rng.add_neg_cancel_right","Eq.refl"]}
-{"cmd":"release","id":15}
-{"id":15,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":9,"stateId":0,"tactic":"rw [sub_def]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["0","1"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"-"}],"vars":["a","b"]},"hyps":[{"name":"a","type":"R"},{"name":"b","type":"R"}],"set":[{"count":1,"hyp":"hc","line":"set c := a + b + -b","name":"c","str":"a + b + -b","top":false},{"count":1,"hyp":"hc","line":"set c := a + b","name":"c","str":"a + b","top":false},{"count":1,"hyp":"hc","line":"set c := -b","name":"c","str":"-b","top":false}],"target":"a + b + -b = a","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"a","var":"a"},{"path":[0,0,1],"str":"b","var":"b"}],"op":"+","path":[0,0],"str":"a + b"},{"args":[{"path":[0,1,0],"str":"b","var":"b"}],"op":"-","path":[0,1],"str":"-b"}],"op":"+","path":[0],"str":"a + b + -b"},{"path":[1],"str":"a","var":"a"}],"op":"=","path":[],"str":"a + b + -b = a"}}],"id":9,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":10,"stateId":1,"tactic":"rw [add_neg_cancel_right]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["0","1"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"-"}],"vars":["a","b"]},"hyps":[{"name":"a","type":"R"},{"name":"b","type":"R"}],"set":[],"target":"a = a","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"path":[1],"str":"a","var":"a"}],"op":"=","path":[],"str":"a = a"}}],"id":10,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":11,"stateId":2,"tactic":"rfl"}
+{"done":true,"goals":[],"id":11,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["Rng.R","Eq.mpr","Eq","HSub.hSub","instHSub","Rng.instSub","HAdd.hAdd","instHAdd","Rng.instAdd","Neg.neg","Rng.instNeg","id","congrArg","Rng.sub_def","Rng.add_neg_cancel_right","Eq.refl"]}
+{"cmd":"release","id":12}
+{"id":12,"ok":true,"states":0,"us":0}

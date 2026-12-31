@@ -13,17 +13,11 @@
 {"error":{"kind":"unknown_name","message":"Unknown identifier `one_eq_succ_zero`","name":"one_eq_succ_zero","pos":4},"id":5,"ok":false,"us":0}
 {"cmd":"runTactic","id":6,"stateId":0,"tactic":"rw [← half_def]"}
 {"error":{"kind":"rewrite_no_match","message":"Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (1 + 1)⁻¹\nin the target expression\n  0 < Rng.half\n\n⊢ 0 < Rng.half","pos":4},"id":6,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":7,"stateId":0}
-{"cards":["Rng.half_def"],"id":7,"moves":["apply lt_of_sub_pos"],"ok":true,"us":0}
-{"cmd":"runTactic","id":8,"stateId":0,"tactic":"rw [half_def]"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["0","1","half"],"ops":[{"kind":"infix","text":"+"},{"kind":"sign","text":"-"},{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":[]},"hyps":[],"set":[{"count":1,"hyp":"hc","line":"set c := (1 + 1)⁻¹","name":"c","str":"(1 + 1)⁻¹","top":false},{"count":1,"hyp":"hc","line":"set c := 1 + 1","name":"c","str":"1 + 1","top":false}],"target":"0 < (1 + 1)⁻¹","tree":{"args":[{"lit":"0","path":[0],"str":"0"},{"args":[{"args":[{"lit":"1","path":[1,0,0],"str":"1"},{"lit":"1","path":[1,0,1],"str":"1"}],"op":"+","path":[1,0],"str":"1 + 1"}],"op":"⁻¹","path":[1],"str":"(1 + 1)⁻¹"}],"op":"<","path":[],"str":"0 < (1 + 1)⁻¹"}}],"id":8,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":9,"stateId":1}
-{"cards":[],"id":9,"moves":["apply lt_of_sub_pos","apply inv_pos"],"ok":true,"us":0}
-{"cmd":"runTactic","id":10,"stateId":1,"tactic":"apply inv_pos"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["0","1","half"],"ops":[{"kind":"infix","text":"+"},{"kind":"sign","text":"-"},{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":[]},"hyps":[],"set":[{"count":1,"hyp":"hc","line":"set c := 1 + 1","name":"c","str":"1 + 1","top":false}],"target":"0 < 1 + 1","tree":{"args":[{"lit":"0","path":[0],"str":"0"},{"args":[{"lit":"1","path":[1,0],"str":"1"},{"lit":"1","path":[1,1],"str":"1"}],"op":"+","path":[1],"str":"1 + 1"}],"op":"<","path":[],"str":"0 < 1 + 1"}}],"id":10,"ok":true,"stateId":2,"us":0}
-{"cmd":"applicableCards","goal":0,"id":11,"stateId":2}
-{"cards":[],"id":11,"moves":["exact zero_lt_two","apply lt_of_sub_pos","apply zero_lt_two"],"ok":true,"us":0}
-{"cmd":"runTactic","id":12,"stateId":2,"tactic":"exact zero_lt_two"}
-{"done":true,"goals":[],"id":12,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["Eq.mpr","LT.lt","Rng.R","Rng.instLT","OfNat.ofNat","Rng.instOfNatZero","Rng.half","Inv.inv","Rng.instInv","HAdd.hAdd","instHAdd","Rng.instAdd","Rng.instOfNatOne","id","Eq","congrArg","Rng.half_def","Rng.inv_pos","Rng.zero_lt_two"]}
-{"cmd":"release","id":13}
-{"id":13,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":7,"stateId":0,"tactic":"rw [half_def]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["0","1","half"],"ops":[{"kind":"infix","text":"+"},{"kind":"sign","text":"-"},{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":[]},"hyps":[],"set":[{"count":1,"hyp":"hc","line":"set c := (1 + 1)⁻¹","name":"c","str":"(1 + 1)⁻¹","top":false},{"count":1,"hyp":"hc","line":"set c := 1 + 1","name":"c","str":"1 + 1","top":false}],"target":"0 < (1 + 1)⁻¹","tree":{"args":[{"lit":"0","path":[0],"str":"0"},{"args":[{"args":[{"lit":"1","path":[1,0,0],"str":"1"},{"lit":"1","path":[1,0,1],"str":"1"}],"op":"+","path":[1,0],"str":"1 + 1"}],"op":"⁻¹","path":[1],"str":"(1 + 1)⁻¹"}],"op":"<","path":[],"str":"0 < (1 + 1)⁻¹"}}],"id":7,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":8,"stateId":1,"tactic":"apply inv_pos"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["0","1","half"],"ops":[{"kind":"infix","text":"+"},{"kind":"sign","text":"-"},{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":[]},"hyps":[],"set":[{"count":1,"hyp":"hc","line":"set c := 1 + 1","name":"c","str":"1 + 1","top":false}],"target":"0 < 1 + 1","tree":{"args":[{"lit":"0","path":[0],"str":"0"},{"args":[{"lit":"1","path":[1,0],"str":"1"},{"lit":"1","path":[1,1],"str":"1"}],"op":"+","path":[1],"str":"1 + 1"}],"op":"<","path":[],"str":"0 < 1 + 1"}}],"id":8,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":9,"stateId":2,"tactic":"exact zero_lt_two"}
+{"done":true,"goals":[],"id":9,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["Eq.mpr","LT.lt","Rng.R","Rng.instLT","OfNat.ofNat","Rng.instOfNatZero","Rng.half","Inv.inv","Rng.instInv","HAdd.hAdd","instHAdd","Rng.instAdd","Rng.instOfNatOne","id","Eq","congrArg","Rng.half_def","Rng.inv_pos","Rng.zero_lt_two"]}
+{"cmd":"release","id":10}
+{"id":10,"ok":true,"states":0,"us":0}

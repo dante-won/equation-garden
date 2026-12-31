@@ -13,13 +13,9 @@
 {"error":{"kind":"unknown_name","message":"Unknown identifier `one_eq_succ_zero`","name":"one_eq_succ_zero","pos":4},"id":5,"ok":false,"us":0}
 {"cmd":"runTactic","id":6,"stateId":0,"tactic":"rw [← abs_one]"}
 {"error":{"kind":"rewrite_no_match","message":"Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  1\nin the target expression\n  Rng.abs 0 = 0\n\n⊢ Rng.abs 0 = 0","pos":4},"id":6,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":7,"stateId":0}
-{"cards":["Rng.abs_of_nonneg"],"id":7,"moves":["apply neg_inj","apply eq_of_sub_eq_zero","apply eq_zero_of_add_self","apply le_antisymm","apply abs_of_nonneg"],"ok":true,"us":0}
-{"cmd":"runTactic","id":8,"stateId":0,"tactic":"apply abs_of_nonneg"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["0","1","half"],"ops":[{"kind":"infix","text":"+"},{"kind":"sign","text":"-"},{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"},{"kind":"prefix","text":"abs"}],"vars":[]},"hyps":[],"set":[],"target":"0 ≤ 0","tree":{"args":[{"lit":"0","path":[0],"str":"0"},{"lit":"0","path":[1],"str":"0"}],"op":"≤","path":[],"str":"0 ≤ 0"}}],"id":8,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":9,"stateId":1}
-{"cards":["Rng.le_def"],"id":9,"moves":["apply le_of_lt","apply le_refl"],"ok":true,"us":0}
-{"cmd":"runTactic","id":10,"stateId":1,"tactic":"apply le_refl"}
-{"done":true,"goals":[],"id":10,"ok":true,"proofOk":true,"stateId":2,"us":0,"uses":["Rng.abs_of_nonneg","OfNat.ofNat","Rng.R","Rng.instOfNatZero","Rng.le_refl"]}
-{"cmd":"release","id":11}
-{"id":11,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":7,"stateId":0,"tactic":"apply abs_of_nonneg"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["0","1","half"],"ops":[{"kind":"infix","text":"+"},{"kind":"sign","text":"-"},{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"},{"kind":"prefix","text":"abs"}],"vars":[]},"hyps":[],"set":[],"target":"0 ≤ 0","tree":{"args":[{"lit":"0","path":[0],"str":"0"},{"lit":"0","path":[1],"str":"0"}],"op":"≤","path":[],"str":"0 ≤ 0"}}],"id":7,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":8,"stateId":1,"tactic":"apply le_refl"}
+{"done":true,"goals":[],"id":8,"ok":true,"proofOk":true,"stateId":2,"us":0,"uses":["Rng.abs_of_nonneg","OfNat.ofNat","Rng.R","Rng.instOfNatZero","Rng.le_refl"]}
+{"cmd":"release","id":9}
+{"id":9,"ok":true,"states":0,"us":0}

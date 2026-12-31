@@ -15,17 +15,11 @@
 {"error":{"kind":"value_needed","message":"이 카드를 어느 수에 쓸지 정해지지 않았습니다. 카드에 수를 적어 주세요 (예: rw [← mul_zero a])"},"id":6,"ok":false,"us":0}
 {"cmd":"runTactic","id":7,"stateId":0,"tactic":"exact h"}
 {"error":{"kind":"mismatch","message":"Type mismatch\n  h\nhas type\n  a + MyNat.succ b = a\nbut is expected to have type\n  0 = 1\n\nNote: The following definitions were not unfolded because their definition is not exposed:\n  MyNat.ofNat ↦ 7\n  MyNat.add ↦ 4","pos":0},"id":7,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":8,"stateId":0}
-{"cards":["MyNat.one_eq_succ_zero"],"id":8,"moves":["apply succ_inj","apply add_right_eq_self at h","rw [add_succ] at h","rw [add_comm] at h"],"ok":true,"us":0}
-{"cmd":"runTactic","id":9,"stateId":0,"tactic":"apply add_right_eq_self at h"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"b","var":"b"}],"op":"succ","path":[0],"str":"succ b"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"succ b = 0"},"type":"succ b = 0"}],"set":[{"count":1,"hyp":"hc","line":"set c := succ b","name":"c","str":"succ b","top":false}],"target":"0 = 1","tree":{"args":[{"lit":"0","path":[0],"str":"0"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"0 = 1"}}],"id":9,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":10,"stateId":1}
-{"cards":["MyNat.one_eq_succ_zero"],"id":10,"moves":["apply succ_inj","apply succ_ne_zero at h"],"ok":true,"us":0}
-{"cmd":"runTactic","id":11,"stateId":1,"tactic":"apply succ_ne_zero at h"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"h","tree":{"args":[],"op":"False","path":[],"str":"False"},"type":"False"}],"set":[],"target":"0 = 1","tree":{"args":[{"lit":"0","path":[0],"str":"0"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"0 = 1"}}],"id":11,"ok":true,"stateId":2,"us":0}
-{"cmd":"applicableCards","goal":0,"id":12,"stateId":2}
-{"cards":["MyNat.one_eq_succ_zero"],"id":12,"moves":["contradiction","apply succ_inj"],"ok":true,"us":0}
-{"cmd":"runTactic","id":13,"stateId":2,"tactic":"contradiction"}
-{"done":true,"goals":[],"id":13,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["MyNat","Eq","HAdd.hAdd","instHAdd","MyNat.instAdd","MyNat.succ","False.elim","OfNat.ofNat","MyNat.instOfNat","MyNat.succ_ne_zero","MyNat.add_right_eq_self"]}
-{"cmd":"release","id":14}
-{"id":14,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":8,"stateId":0,"tactic":"apply add_right_eq_self at h"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"b","var":"b"}],"op":"succ","path":[0],"str":"succ b"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"succ b = 0"},"type":"succ b = 0"}],"set":[{"count":1,"hyp":"hc","line":"set c := succ b","name":"c","str":"succ b","top":false}],"target":"0 = 1","tree":{"args":[{"lit":"0","path":[0],"str":"0"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"0 = 1"}}],"id":8,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":9,"stateId":1,"tactic":"apply succ_ne_zero at h"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"h","tree":{"args":[],"op":"False","path":[],"str":"False"},"type":"False"}],"set":[],"target":"0 = 1","tree":{"args":[{"lit":"0","path":[0],"str":"0"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"0 = 1"}}],"id":9,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":10,"stateId":2,"tactic":"contradiction"}
+{"done":true,"goals":[],"id":10,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["MyNat","Eq","HAdd.hAdd","instHAdd","MyNat.instAdd","MyNat.succ","False.elim","OfNat.ofNat","MyNat.instOfNat","MyNat.succ_ne_zero","MyNat.add_right_eq_self"]}
+{"cmd":"release","id":11}
+{"id":11,"ok":true,"states":0,"us":0}
