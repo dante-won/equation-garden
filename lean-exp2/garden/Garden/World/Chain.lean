@@ -270,7 +270,7 @@ Stage "link.5" "연습: 이름만 다른 함수" practice par: 3
     have h2 := der_congr h hg
     exact h2
 
-Stage "link.6" "되돌리는 함수의 기울기" theorem par: 4
+Stage "link.6" "역함수의 기울기" theorem par: 4
   teaches: "g (f x) = x이면 두 미분계수의 곱은 1이다. 역함수의 기울기는 역수다"
   hints: "g가 f를 되돌립니다. f 다음에 g를 하면 x 그대로입니다. 합성한 함수 s의 미분계수는 연쇄 법칙으로는 n * m이고, x 그대로인 함수로 보면 1입니다. 미분계수는 하나뿐이니 둘은 같습니다."
          "der_comp에 hf, hg, hs를 넣습니다. der_id에 h1과 a를 넣습니다. 둘을 der_unique에 넣으면 n * m = 1입니다."

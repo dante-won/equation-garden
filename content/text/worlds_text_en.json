@@ -5033,7 +5033,7 @@
       "name": "A function that undoes",
       "teaches": "g undoes f (g (f x) = x). Use the hypothesis hg like a rewrite card",
       "hints": [
-        "The hypothesis hg says that g brings back what f sent. It ends in an equation, so it can be used for rewriting. From f a = b, get g b = a.",
+        "The hypothesis hg says that g brings back what f sent. It ends in an equation, so it can be used for rewriting. Such a g is called a left inverse of f. From f a = b, get g b = a.",
         "Use h backwards to turn the b in the goal into f a, giving g (f a) = a. Rewrite the left side to a with hg and the proof is done.",
         "rw [← h], rw [hg], rfl"
       ]
@@ -5087,7 +5087,7 @@
       "name": "Undone from the right is surjective",
       "teaches": "If f (g y) = y, then f is surjective. The element to provide is g y",
       "hints": [
-        "This time f undoes g (f (g y) = y). Then f is surjective. The goal starts with \"for all y\", so take y with intro first, then find an element that f sends to y.",
+        "This time f undoes g (f (g y) = y). Such a g is called a right inverse of f. Then f is surjective. The goal starts with \"for all y\", so take y with intro first, then find an element that f sends to y.",
         "Take y with intro and the goal is ∃ x, f x = y. Provide g y with use and the goal becomes f (g y) = y; rewrite with hg and the proof is done.",
         "intro, use g y, rw [hg], rfl"
       ]
@@ -5138,10 +5138,10 @@
       ]
     },
     "fn.16": {
-      "name": "Boss: A function with a partner",
+      "name": "Boss: A function with an inverse",
       "teaches": "A function that can be undone from both sides is injective and surjective",
       "hints": [
-        "g undoes f (h1) and f undoes g (h2). Such an f is both injective and surjective. The goal is an \"and\", so split it in two with constructor. The first half is the work of level 8, the second that of level 13.",
+        "g undoes f (h1) and f undoes g (h2). A g that undoes f from both sides is called the inverse of f. Such an f is both injective and surjective. The goal is an \"and\", so split it in two with constructor. The first half is the work of level 8, the second that of level 13.",
         "After constructor, for the first goal use intro three times to take x, y and h: f x = f y, then put x into h1 with have and finish as in level 8. For the second goal take y with intro, provide g y with use, then rewrite with h2.",
         "constructor, intro, intro, intro, have h3 := h1 x, rw [h] at h3, rw [h1] at h3, rw [h3], rfl, intro, use g y, rw [h2], rfl"
       ]
@@ -8414,7 +8414,7 @@
       ]
     },
     "link.6": {
-      "name": "The slope of a function that undoes",
+      "name": "The slope of an inverse function",
       "teaches": "If g (f x) = x, the product of the two derivatives is 1. The slope of an inverse function is the reciprocal",
       "hints": [
         "g undoes f. Doing f and then g gives x itself. By the chain rule the derivative of the composite s is n * m, and seen as the function x itself it is 1. There is only one derivative, so the two are equal.",

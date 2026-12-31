@@ -5033,7 +5033,7 @@
       "name": "Fungsi yang mengembalikan",
       "teaches": "g mengembalikan f (g (f x) = x). Pakai hipotesis hg seperti kartu tulis ulang",
       "hints": [
-        "Hipotesis hg mengatakan bahwa g mengembalikan ke tempatnya apa yang dikirim f. Ia berakhir dengan persamaan, jadi bisa dipakai untuk menulis ulang. Dari f a = b, dapatkan g b = a.",
+        "Hipotesis hg mengatakan bahwa g mengembalikan ke tempatnya apa yang dikirim f. Ia berakhir dengan persamaan, jadi bisa dipakai untuk menulis ulang. g seperti ini disebut invers kiri dari f. Dari f a = b, dapatkan g b = a.",
         "Pakai h secara terbalik untuk mengubah b di tujuan jadi f a, sehingga jadi g (f a) = a. Tulis ulang sisi kiri jadi a dengan hg, dan selesai.",
         "rw [← h], rw [hg], rfl"
       ]
@@ -5087,7 +5087,7 @@
       "name": "Dikembalikan dari kanan berarti surjektif",
       "teaches": "Kalau f (g y) = y, maka f surjektif. Elemen yang diberikan adalah g y",
       "hints": [
-        "Kali ini f mengembalikan g (f (g y) = y). Maka f surjektif. Tujuan diawali \"untuk semua y\", jadi terima y dengan intro dulu, lalu cari elemen yang dikirim f ke y.",
+        "Kali ini f mengembalikan g (f (g y) = y). g seperti ini disebut invers kanan dari f. Maka f surjektif. Tujuan diawali \"untuk semua y\", jadi terima y dengan intro dulu, lalu cari elemen yang dikirim f ke y.",
         "Terima y dengan intro dan tujuannya ∃ x, f x = y. Berikan g y dengan use dan tujuan jadi f (g y) = y; tulis ulang dengan hg, dan selesai.",
         "intro, use g y, rw [hg], rfl"
       ]
@@ -5138,10 +5138,10 @@
       ]
     },
     "fn.16": {
-      "name": "Bos: Fungsi yang punya pasangan",
+      "name": "Bos: Fungsi yang punya invers",
       "teaches": "Fungsi yang bisa dikembalikan dari kedua sisi itu injektif dan surjektif",
       "hints": [
-        "g mengembalikan f (h1) dan f mengembalikan g (h2). f seperti ini injektif sekaligus surjektif. Tujuannya \"dan\", jadi bagi dua dengan constructor. Paruh pertama adalah pekerjaan level 8, paruh kedua pekerjaan level 13.",
+        "g mengembalikan f (h1) dan f mengembalikan g (h2). g yang mengembalikan f dari kedua sisi disebut invers dari f. f seperti ini injektif sekaligus surjektif. Tujuannya \"dan\", jadi bagi dua dengan constructor. Paruh pertama adalah pekerjaan level 8, paruh kedua pekerjaan level 13.",
         "Setelah constructor, pada tujuan pertama pakai intro tiga kali untuk menerima x, y, dan h: f x = f y, lalu masukkan x ke h1 dengan have dan selesaikan seperti level 8. Pada tujuan kedua terima y dengan intro, berikan g y dengan use, lalu tulis ulang dengan h2.",
         "constructor, intro, intro, intro, have h3 := h1 x, rw [h] at h3, rw [h1] at h3, rw [h3], rfl, intro, use g y, rw [h2], rfl"
       ]
@@ -8414,7 +8414,7 @@
       ]
     },
     "link.6": {
-      "name": "Kemiringan fungsi yang membatalkan",
+      "name": "Kemiringan fungsi invers",
       "teaches": "Kalau g (f x) = x, hasil kali kedua turunan adalah 1. Kemiringan fungsi invers adalah kebalikannya",
       "hints": [
         "g membatalkan f. Melakukan f lalu g memberi x itu sendiri. Menurut aturan rantai turunan komposisi s adalah n * m, dan dilihat sebagai fungsi x itu sendiri turunannya 1. Turunan hanya ada satu, jadi keduanya sama.",

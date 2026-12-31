@@ -5033,7 +5033,7 @@
       "name": "Eine Funktion, die rückgängig macht",
       "teaches": "g macht f rückgängig (g (f x) = x). Benutze die Annahme hg wie eine Umschreibekarte",
       "hints": [
-        "Die Annahme hg sagt, dass g zurückbringt, was f geschickt hat. Sie endet in einer Gleichung, also kannst du mit ihr umschreiben. Hole aus f a = b die Gleichung g b = a.",
+        "Die Annahme hg sagt, dass g zurückbringt, was f geschickt hat. Sie endet in einer Gleichung, also kannst du mit ihr umschreiben. So ein g heißt Linksinverse von f. Hole aus f a = b die Gleichung g b = a.",
         "Benutze h rückwärts, um das b im Ziel zu f a zu machen; das ergibt g (f a) = a. Schreibe die linke Seite mit hg zu a um, dann bist du fertig.",
         "rw [← h], rw [hg], rfl"
       ]
@@ -5087,7 +5087,7 @@
       "name": "Von rechts rückgängig heißt surjektiv",
       "teaches": "Wenn f (g y) = y gilt, ist f surjektiv. Das anzugebende Element ist g y",
       "hints": [
-        "Diesmal macht f g rückgängig (f (g y) = y). Dann ist f surjektiv. Das Ziel beginnt mit \"für alle y\", also nimm zuerst y mit intro an und finde dann ein Element, das f auf y schickt.",
+        "Diesmal macht f g rückgängig (f (g y) = y). So ein g heißt Rechtsinverse von f. Dann ist f surjektiv. Das Ziel beginnt mit \"für alle y\", also nimm zuerst y mit intro an und finde dann ein Element, das f auf y schickt.",
         "Nimm y mit intro an, dann ist das Ziel ∃ x, f x = y. Gib g y mit use an, und das Ziel wird zu f (g y) = y; schreibe mit hg um, dann bist du fertig.",
         "intro, use g y, rw [hg], rfl"
       ]
@@ -5138,10 +5138,10 @@
       ]
     },
     "fn.16": {
-      "name": "Boss: Eine Funktion mit Partner",
+      "name": "Boss: Eine Funktion mit Umkehrfunktion",
       "teaches": "Eine Funktion, die sich von beiden Seiten rückgängig machen lässt, ist injektiv und surjektiv",
       "hints": [
-        "g macht f rückgängig (h1) und f macht g rückgängig (h2). So ein f ist injektiv und surjektiv zugleich. Das Ziel ist ein \"und\", also teile es mit constructor in zwei. Die erste Hälfte ist die Arbeit von Level 8, die zweite die von Level 13.",
+        "g macht f rückgängig (h1) und f macht g rückgängig (h2). Ein g, das f von beiden Seiten rückgängig macht, heißt Umkehrfunktion von f. So ein f ist injektiv und surjektiv zugleich. Das Ziel ist ein \"und\", also teile es mit constructor in zwei. Die erste Hälfte ist die Arbeit von Level 8, die zweite die von Level 13.",
         "Nach constructor benutze beim ersten Ziel intro dreimal, um x, y und h: f x = f y anzunehmen, setze dann x mit have in h1 ein und löse es wie Level 8. Beim zweiten Ziel nimm y mit intro an, gib g y mit use an und schreibe dann mit h2 um.",
         "constructor, intro, intro, intro, have h3 := h1 x, rw [h] at h3, rw [h1] at h3, rw [h3], rfl, intro, use g y, rw [h2], rfl"
       ]
@@ -8414,7 +8414,7 @@
       ]
     },
     "link.6": {
-      "name": "Die Steigung einer Funktion, die rückgängig macht",
+      "name": "Die Steigung der Umkehrfunktion",
       "teaches": "Ist g (f x) = x, dann ist das Produkt der beiden Ableitungen 1. Die Steigung einer Umkehrfunktion ist der Kehrwert",
       "hints": [
         "g macht f rückgängig. Erst f und dann g ergibt x selbst. Nach der Kettenregel ist die Ableitung der Verkettung s gleich n * m, und als Funktion x selbst gesehen ist sie 1. Es gibt nur eine Ableitung, also sind beide gleich.",

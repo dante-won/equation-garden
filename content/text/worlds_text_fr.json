@@ -5033,7 +5033,7 @@
       "name": "Une fonction qui défait",
       "teaches": "g défait f (g (f x) = x). Utilise l'hypothèse hg comme une carte de réécriture",
       "hints": [
-        "L'hypothèse hg dit que g ramène à sa place ce que f a envoyé. Elle finit par une égalité, donc elle sert à réécrire. À partir de f a = b, obtiens g b = a.",
+        "L'hypothèse hg dit que g ramène à sa place ce que f a envoyé. Elle finit par une égalité, donc elle sert à réécrire. Une telle g s'appelle un inverse à gauche de f. À partir de f a = b, obtiens g b = a.",
         "Utilise h à l'envers pour changer le b du but en f a, ce qui donne g (f a) = a. Réécris le côté gauche en a avec hg et c'est fini.",
         "rw [← h], rw [hg], rfl"
       ]
@@ -5087,7 +5087,7 @@
       "name": "Défaite par la droite donc surjective",
       "teaches": "Si f (g y) = y, alors f est surjective. L'élément à fournir est g y",
       "hints": [
-        "Cette fois f défait g (f (g y) = y). Alors f est surjective. Le but commence par « pour tout y », donc reçois d'abord y avec intro, puis trouve un élément que f envoie sur y.",
+        "Cette fois f défait g (f (g y) = y). Une telle g s'appelle un inverse à droite de f. Alors f est surjective. Le but commence par « pour tout y », donc reçois d'abord y avec intro, puis trouve un élément que f envoie sur y.",
         "Reçois y avec intro et le but est ∃ x, f x = y. Fournis g y avec use et le but devient f (g y) = y ; réécris avec hg et c'est fini.",
         "intro, use g y, rw [hg], rfl"
       ]
@@ -5138,10 +5138,10 @@
       ]
     },
     "fn.16": {
-      "name": "Boss : Une fonction avec un partenaire",
+      "name": "Boss : Une fonction avec une réciproque",
       "teaches": "Une fonction que l'on peut défaire des deux côtés est injective et surjective",
       "hints": [
-        "g défait f (h1) et f défait g (h2). Une telle f est à la fois injective et surjective. Le but est un « et », donc coupe-le en deux avec constructor. La première moitié est le travail du niveau 8, la seconde celui du niveau 13.",
+        "g défait f (h1) et f défait g (h2). Une g qui défait f des deux côtés s'appelle la réciproque de f. Une telle f est à la fois injective et surjective. Le but est un « et », donc coupe-le en deux avec constructor. La première moitié est le travail du niveau 8, la seconde celui du niveau 13.",
         "Après constructor, pour le premier but utilise intro trois fois pour recevoir x, y et h : f x = f y, puis mets x dans h1 avec have et termine comme au niveau 8. Pour le second but, reçois y avec intro, fournis g y avec use, puis réécris avec h2.",
         "constructor, intro, intro, intro, have h3 := h1 x, rw [h] at h3, rw [h1] at h3, rw [h3], rfl, intro, use g y, rw [h2], rfl"
       ]
@@ -8414,7 +8414,7 @@
       ]
     },
     "link.6": {
-      "name": "La pente d'une fonction qui défait",
+      "name": "La pente de la fonction réciproque",
       "teaches": "Si g (f x) = x, le produit des deux dérivées est 1. La pente d'une réciproque est l'inverse",
       "hints": [
         "g défait f. Faire f puis g donne x lui-même. Par la règle de la chaîne, la dérivée de la composée s est n * m, et vue comme la fonction x elle-même, elle vaut 1. Il n'y a qu'une dérivée, donc les deux sont égales.",
