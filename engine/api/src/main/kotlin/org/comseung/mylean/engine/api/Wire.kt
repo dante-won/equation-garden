@@ -323,16 +323,21 @@ data class Witness(
     val ops: List<UseOp>,
 )
 
-/** 연산 칩 하나. [kind] 는 `infix`(두 값 사이에 놓는다), `prefix`(값 앞에 붙인다), `postfix`(값 뒤에 붙인다, `⁻¹`) 가운데 하나다. */
+/**
+ * 연산 칩 하나. [kind] 는 `infix`(두 값 사이에 놓는다), `prefix`(값 앞에 붙인다), `postfix`(값 뒤에 붙인다, `⁻¹`),
+ * `sign`(실수 나무의 `-`: 빈칸에서 누르면 부호 `-a`, 다 찬 값 뒤에서 누르면 뺄셈 `a - b`) 가운데 하나다.
+ */
 @Serializable
 data class UseOp(val text: String, val kind: String) {
     val isPrefix: Boolean get() = kind == PREFIX
     val isPostfix: Boolean get() = kind == POSTFIX
+    val isSign: Boolean get() = kind == SIGN
 
     companion object {
         const val INFIX = "infix"
         const val PREFIX = "prefix"
         const val POSTFIX = "postfix"
+        const val SIGN = "sign"
     }
 }
 

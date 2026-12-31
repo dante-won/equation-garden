@@ -186,7 +186,8 @@ object Greenhouse {
     )
 
     /**
-     * ↔ 를 처음 배우는 판(월드 "그리고"의 13번). ↔ 가 적힌 카드는 아직 없어서, 이 판을 깼으면 ↔ 칩을 낸다.
+     * ↔ 를 처음 배우는 판(월드 "그리고"의 13번). 이 판을 깼으면 ↔ 칩을 낸다. 카드에 적힌 ↔ 는 따지지 않는다:
+     * 실수 나무의 정의 카드 `le_def` 에 ↔ 가 적혀 있지만, 그 카드를 받았다고 ↔ 를 배운 것은 아니다.
      * ↔ 로 만든 내 정리는 판에서 `rw` 에도, 한쪽 화살표만 `apply` 에도 쓸 수 있다.
      */
     private const val IFF_STAGE = "and.13"
@@ -204,7 +205,7 @@ object Greenhouse {
      */
     fun chips(progress: Progress, worlds: Worlds? = null): Chips {
         val iffOpen = IFF_STAGE in progress.cleared
-        val seen = progress.cards.filter { it.source != null }.joinToString("\n") { it.card.statement } +
+        val seen = progress.cards.filter { it.source != null }.joinToString("\n") { it.card.statement }.replace("↔", " ") +
             (if (iffOpen) "\n↔" else "") + (if (Sort.ELEM in sorts(progress)) "\n∈ \\ " else "")
         val iffLocked = if (iffOpen || worlds == null) null else iffOpensAt(worlds)?.let { Chip("↔", it) }
         return Chips(

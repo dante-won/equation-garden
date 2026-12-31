@@ -869,12 +869,12 @@ class ProofSessionTest {
 
         // 설명이 가리키는 판은 모두 콘텐츠에 있고, 글은 비어 있지 않다.
         val seenAll = worlds.stages.flatMap { Tips.concepts(worlds, it, emptySet()) }
-        assertEquals(setOf("tip.group", "tip.conjugate", "tip.hom", "tip.kernel", "tip.image", "tip.commutator", "tip.ring", "tip.field", "tip.subset", "tip.function", "tip.injective", "tip.surjective", "tip.dvd", "tip.prime", "tip.factorial", "tip.vector", "tip.linmap", "tip.nullspace", "tip.eigen", "tip.derivative", "tip.trig", "tip.expfn", "tip.diffeq", "tip.probability", "tip.conditional", "tip.independent", "tip.expectation", "tip.variance"), seenAll.map { it.id }.toSet())
+        assertEquals(setOf("tip.group", "tip.conjugate", "tip.hom", "tip.kernel", "tip.image", "tip.commutator", "tip.ring", "tip.field", "tip.subset", "tip.function", "tip.injective", "tip.undo", "tip.surjective", "tip.setvalued", "tip.dvd", "tip.prime", "tip.factorial", "tip.excluded", "tip.primefactor", "tip.vector", "tip.linmap", "tip.nullspace", "tip.eigen", "tip.derivative", "tip.second", "tip.trig", "tip.expfn", "tip.diffeq", "tip.event", "tip.complement", "tip.probability", "tip.conditional", "tip.independent", "tip.expectation", "tip.variance", "tip.covariance", "tip.less", "tip.lesseq", "tip.positive", "tip.half", "tip.absolute"), seenAll.map { it.id }.toSet())
         assertTrue(seenAll.all { it.name.isNotBlank() && it.about.isNotBlank() && Tips.isTip(it) })
         val algebra = worlds.worlds.filter { it.tree == "algebra" }.map { it.id }.toSet()
         // 대수 나무 밖에는 셋뿐이다: 정수론의 ∣(월드에 드는 설명), 부분집합 목표를 여는 법(집합 7: intro 가 원소를 받는다), 함수 월드(함수, 단사, 전사). 택틱의 본보기도 함께 뜬다.
         val outside = worlds.stages.filter { it.world !in algebra && Tips.concepts(worlds, it, emptySet()).isNotEmpty() }
-        assertEquals(setOf("integer", "set", "fn", "prime", "factor", "vec", "linmap", "deriv", "wave", "chance", "cond", "expect"), outside.map { it.world }.toSet())
+        assertEquals(setOf("integer", "set", "fn", "prime", "factor", "vec", "linmap", "deriv", "wave", "event", "chance", "cond", "expect", "less", "posit", "abs"), outside.map { it.world }.toSet())
         assertEquals(listOf("set.7"), outside.filter { it.world == "set" }.map { it.id })
         assertEquals(listOf("tip.dvd"), tips("integer.1", seen = setOf("tip.dvd")))
         assertEquals(listOf("tip.dvd"), tips("integer.4"))

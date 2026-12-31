@@ -6,13 +6,13 @@ import Garden.StageCmd
 import Garden.Tactic
 
 /-!
-# 선형대수 나무: 벡터(본줄기 17, 도전 4)와 선형사상(본줄기 19, 도전 4)
+# 선형대수 나무: 벡터(본줄기 23, 도전 4)와 선형사상(본줄기 19, 도전 4)
 
 대수 나무의 "펴고 묶기" 보스가 연다. 수는 대수 나무의 환 `R` 그대로이고, 새 종류 `V`(벡터)가 더해진다.
 나무는 대수 나무와 손패를 함께 쓴다(`hand := "algebra"`): 환의 카드가 이 나무의 판에 든다.
 
 * 벡터의 더하기는 환의 더하기와 같은 규칙을 따른다. 카드 이름 앞에 `v` 를 붙였다(`vadd_comm`).
-  환에서 이미 증명해 본 것(`eq_zero_of_vadd_self` 같은 것)은 다시 시키지 않고 받는 카드로 준다.
+  규칙 카드는 공리뿐이다. 환에서 증명해 본 것(`eq_zero_of_vadd_self` 같은 것)도 여기서 다시 증명해 얻는다.
 * 수를 곱해 늘이기는 `a * v` 로 적는다(`HMul R V V`). 새 기호를 들이지 않으려는 것이다.
   영벡터도 `0` 으로 적는다. 판의 식에서는 `(0 : R) * v = 0` 처럼 종류를 적어 준다.
 * 선형사상 `f`, `g` 는 닮은 꼴 월드의 `f` 처럼 속을 볼 수 없는 함수이고, 규칙 카드 둘씩(`f_add`, `f_smul`)만 안다.
@@ -88,21 +88,6 @@ theorem f_smul (a : R) (v : V) : f (a * v) = a * f v := vecModel.f_smul a v
 theorem g_add (u v : V) : g (u + v) = g u + g v := vecModel.g_add u v
 theorem g_smul (a : R) (v : V) : g (a * v) = a * g v := vecModel.g_smul a v
 
-private theorem vadd_left_cancel (u v w : V) (h : u + v = u + w) : v = w :=
-  have e (x : V) : -u + (u + x) = x :=
-    (vadd_assoc (-u) u x).symm.trans (((vadd_comm (-u) u).trans (vadd_neg u)) ▸ ((vadd_comm 0 x).trans (vadd_zero x)))
-  (e v).symm.trans ((h ▸ rfl : -u + (u + v) = -u + (u + w)).trans (e w))
-
-theorem eq_zero_of_vadd_self (v : V) (h : v + v = v) : v = 0 :=
-  vadd_left_cancel v v 0 (h.trans (vadd_zero v).symm)
-
-theorem eq_vneg_of_vadd_eq_zero (u v : V) (h : u + v = 0) : v = -u :=
-  vadd_left_cancel u v (-u) (h.trans (vadd_neg u).symm)
-
-theorem eq_of_vsub_eq_zero (u v : V) (h : u - v = 0) : u = v :=
-  have h2 : -v + u = -v + v := (vadd_comm (-v) u).trans (h.trans ((vadd_comm (-v) v).trans (vadd_neg v)).symm)
-  vadd_left_cancel (-v) u v h2
-
 Stage "vec.1" "0을 앞에 더해도" theorem par: 3
   teaches: "새 수 벡터(u, v, w)와 더하기 규칙. 영벡터 0을 더해도 그대로다"
   cards: [vadd_comm, vadd_zero]
@@ -149,10 +134,52 @@ Stage "vec.4" "두 배" theorem par: 3
     rw [one_smul]
     rfl
 
+Stage "vec.negl" "반대 벡터를 앞에 더해도" theorem par: 3
+  teaches: "반대 벡터는 앞에 더해도 영벡터가 된다"
+  hints: "여기서 연장을 몇 개 만듭니다. 환의 \"더하기와 빼기\" 월드에서 만든 것들의 벡터판입니다. 규칙 vadd_neg는 v + -v = 0, 곧 반대 벡터를 뒤에 더한 꼴입니다. 앞에 더한 꼴도 카드로 만들어 둡니다."
+         "vadd_comm으로 -v + v를 v + -v로 뒤집으면 vadd_neg가 0으로 바꿉니다."
+         "rw [vadd_comm], rw [vadd_neg], rfl"
+  theorem vneg_vadd (v : V) : -v + v = 0 := by
+    rw [vadd_comm]
+    rw [vadd_neg]
+    rfl
+
+Stage "vec.undo" "더했다가 되돌리기" theorem par: 4
+  teaches: "u를 더한 것 앞에 -u를 더하면 원래대로 돌아온다"
+  hints: "v에 u를 더했다가 그 앞에 -u를 더하면 v로 돌아옵니다. 다음 판에서 양변의 같은 벡터를 지우는 데 쓸 카드입니다."
+         "vadd_assoc를 거꾸로 써서 괄호를 앞으로 옮기면 -u + u + v입니다. 방금 만든 vneg_vadd가 -u + u를 0으로 바꾸고, 1번의 zero_vadd가 0 + v를 v로 줄입니다."
+         "rw [← vadd_assoc], rw [vneg_vadd], rw [zero_vadd], rfl"
+  theorem vneg_vadd_cancel_left (u v : V) : -u + (u + v) = v := by
+    rw [← vadd_assoc]
+    rw [vneg_vadd]
+    rw [zero_vadd]
+    rfl
+
+Stage "vec.cancel" "앞에서 지우기" theorem par: 5
+  teaches: "양변 앞의 같은 벡터는 지울 수 있다. have로 꺼낸 가정을 다듬는다"
+  hints: "양변 앞에 같은 벡터 u가 더해져 있으면 지울 수 있습니다. 환의 \"더하기와 빼기\" 월드에서 지우개를 만들 때와 같은 요령입니다. 방금 만든 카드를 have로 가정 한 줄로 꺼내면 그 안의 u + v에 h를 쓸 수 있습니다."
+         "have에 vneg_vadd_cancel_left를 올리고 u와 v를 넣으면 h2: -u + (u + v) = v가 생깁니다. h로 h2 안의 u + v를 u + w로 바꾸고, 같은 카드로 h2의 왼쪽을 줄이면 h2는 w = v가 됩니다. 그 가정으로 목표의 w를 v로 바꾸세요."
+         "have h2 := vneg_vadd_cancel_left u v, rw [h] at h2, rw [vneg_vadd_cancel_left] at h2, rw [h2], rfl"
+  theorem vadd_left_cancel (u v w : V) (h : u + v = u + w) : v = w := by
+    have h2 := vneg_vadd_cancel_left u v
+    rw [h] at h2
+    rw [vneg_vadd_cancel_left] at h2
+    rw [h2]
+    rfl
+
+Stage "vec.self" "더해도 그대로면" theorem par: 3
+  teaches: "자기를 더해도 그대로인 벡터는 영벡터뿐이다. 다음 판의 열쇠"
+  hints: "자기 자신을 더했는데 그대로인 벡터를 찾습니다. 가정의 오른쪽 v를 v + 0으로 적으면 양변이 v로 시작하므로 방금 만든 지우개를 쓸 수 있습니다."
+         "vadd_zero를 거꾸로 써서 가정의 세 번째 v만 v + 0으로 바꿉니다. 가정이 v + v = v + 0이 되면 vadd_left_cancel을 대서 v = 0을 얻습니다."
+         "nth_rw 3 [← vadd_zero v] at h, apply vadd_left_cancel at h, exact h"
+  theorem eq_zero_of_vadd_self (v : V) (h : v + v = v) : v = 0 := by
+    nth_rw 3 [← vadd_zero v] at h
+    apply vadd_left_cancel at h
+    exact h
+
 Stage "vec.5" "0배는 영벡터" theorem par: 4
   teaches: "0배 하면 영벡터. \"영벡터인가\"를 \"자기를 더해도 그대로인가\"로 바꿔 푼다"
-  cards: [eq_zero_of_vadd_self]
-  hints: "수 0을 곱하면 영벡터가 됩니다. 등호 왼쪽의 0은 수이고 오른쪽의 0은 영벡터입니다. 이것은 규칙이 아니라 정리입니다. 받은 카드 eq_zero_of_vadd_self는 \"v + v = v이면 v = 0\"입니다. 환 월드에서 a * 0 = 0을 보일 때 쓴 것과 같은 생각이고, 증명도 같아서 그대로 받았습니다."
+  hints: "수 0을 곱하면 영벡터가 됩니다. 등호 왼쪽의 0은 수이고 오른쪽의 0은 영벡터입니다. 이것은 규칙이 아니라 정리입니다. 앞 판에서 만든 eq_zero_of_vadd_self를 목표에 대면 \"0 * v가 영벡터인가\"가 \"0 * v에 자기를 더해도 그대로인가\"로 바뀝니다. 환 월드에서 a * 0 = 0을 보일 때 쓴 것과 같은 생각입니다."
          "apply에 eq_zero_of_vadd_self를 올리면 목표가 0 * v + 0 * v = 0 * v가 됩니다. add_smul을 거꾸로 쓰면 (0 + 0) * v로 묶이고, 환의 카드 add_zero가 0 + 0을 0으로 줄입니다."
          "apply eq_zero_of_vadd_self, rw [← add_smul], rw [add_zero], rfl"
   theorem zero_smul (v : V) : (0 : R) * v = 0 := by
@@ -173,10 +200,19 @@ Stage "vec.6" "영벡터를 늘여도" theorem par: 4
     rw [vadd_zero]
     rfl
 
+Stage "vec.opp" "더해서 영벡터면 반대 벡터" theorem par: 3
+  teaches: "u에 더해서 영벡터가 되는 벡터는 -u뿐이다. (무엇) = -u 꼴의 목표에 대는 연장"
+  hints: "연장을 하나 더 만듭니다. u에 v를 더해서 영벡터이면 v는 u의 반대 벡터입니다. 가정의 0을 u + -u로 적으면 양변이 u로 시작합니다."
+         "vadd_neg를 거꾸로 써서(u를 넣습니다) 가정의 0을 u + -u로 바꾸면 h: u + v = u + -u입니다. vadd_left_cancel을 h에 대면 v = -u가 됩니다."
+         "rw [← vadd_neg u] at h, apply vadd_left_cancel at h, exact h"
+  theorem eq_vneg_of_vadd_eq_zero (u v : V) (h : u + v = 0) : v = -u := by
+    rw [← vadd_neg u] at h
+    apply vadd_left_cancel at h
+    exact h
+
 Stage "vec.7" "반대수를 곱하면" theorem par: 5
   teaches: "반대수를 곱하면 반대 벡터. \"반대 벡터인가\"를 \"더하면 영벡터인가\"로 바꿔 푼다"
-  cards: [eq_vneg_of_vadd_eq_zero]
-  hints: "-a배 한 벡터는 a배 한 벡터의 반대 벡터입니다. 받은 카드 eq_vneg_of_vadd_eq_zero는 \"u + v = 0이면 v = -u\"입니다. 반대 벡터임을 보이려면 더해서 영벡터가 됨을 보이면 됩니다."
+  hints: "-a배 한 벡터는 a배 한 벡터의 반대 벡터입니다. 앞 판에서 만든 eq_vneg_of_vadd_eq_zero는 \"u + v = 0이면 v = -u\"입니다. 반대 벡터임을 보이려면 더해서 영벡터가 됨을 보이면 됩니다."
          "apply에 eq_vneg_of_vadd_eq_zero를 올리면 목표가 a * v + -a * v = 0이 됩니다. add_smul을 거꾸로 써서 (a + -a) * v로 묶고, add_neg로 0 * v를 만든 뒤 앞에서 만든 zero_smul을 씁니다."
          "apply eq_vneg_of_vadd_eq_zero, rw [← add_smul], rw [add_neg], rw [zero_smul], rfl"
   theorem neg_smul (a : R) (v : V) : -a * v = -(a * v) := by
@@ -266,10 +302,21 @@ Stage "vec.14" "뺀 수로 늘이면" theorem par: 5
     rw [← vsub_def]
     rfl
 
+Stage "vec.same" "빼서 영벡터면 같은 벡터" theorem par: 5
+  teaches: "뺀 것이 영벡터이면 두 벡터는 같다"
+  hints: "u에서 v를 뺀 것이 영벡터이면 u와 v는 같은 벡터입니다. 빼기를 풀면 u + -v = 0입니다. -v에 더해서 영벡터가 되는 벡터로는 v도 있습니다. 둘을 나란히 놓고 -v를 지워 보세요."
+         "가정을 vsub_def로 풀고 vadd_comm으로 뒤집으면 h: -v + u = 0입니다. vneg_vadd를 거꾸로 써서(v를 넣습니다) 0을 -v + v로 바꾸면 h: -v + u = -v + v이고, vadd_left_cancel이 앞의 -v를 지웁니다."
+         "rw [vsub_def] at h, rw [vadd_comm] at h, rw [← vneg_vadd v] at h, apply vadd_left_cancel at h, exact h"
+  theorem eq_of_vsub_eq_zero (u v : V) (h : u - v = 0) : u = v := by
+    rw [vsub_def] at h
+    rw [vadd_comm] at h
+    rw [← vneg_vadd v] at h
+    apply vadd_left_cancel at h
+    exact h
+
 Stage "vec.15" "차가 0배면 같은 배" theorem par: 3
-  teaches: "받는 카드 eq_of_vsub_eq_zero: 뺀 것이 영벡터면 두 벡터는 같다"
-  cards: [eq_of_vsub_eq_zero]
-  hints: "받은 카드 eq_of_vsub_eq_zero는 \"u - v = 0이면 u = v\"입니다. 환에서 증명한 것과 같은 증명이라 그대로 받았습니다. (a - b)배가 영벡터이면 a배와 b배가 같음을 보이세요."
+  teaches: "앞 판의 카드 eq_of_vsub_eq_zero를 가정에 댄다"
+  hints: "앞 판에서 만든 eq_of_vsub_eq_zero는 \"u - v = 0이면 u = v\"입니다. (a - b)배가 영벡터이면 a배와 b배가 같음을 보이세요."
          "가정 h에 sub_smul을 쓰면 a * v - b * v = 0이 됩니다. eq_of_vsub_eq_zero를 h에 대면 a * v = b * v로 바뀝니다."
          "rw [sub_smul] at h, apply eq_of_vsub_eq_zero at h, exact h"
   no_card
@@ -661,8 +708,13 @@ def World.vec : WorldData where
     List.cons Stage.«vec.2» <|
     List.cons Stage.«vec.3» <|
     List.cons Stage.«vec.4» <|
+    List.cons Stage.«vec.negl» <|
+    List.cons Stage.«vec.undo» <|
+    List.cons Stage.«vec.cancel» <|
+    List.cons Stage.«vec.self» <|
     List.cons Stage.«vec.5» <|
     List.cons Stage.«vec.6» <|
+    List.cons Stage.«vec.opp» <|
     List.cons Stage.«vec.7» <|
     List.cons Stage.«vec.8» <|
     List.cons Stage.«vec.9» <|
@@ -671,6 +723,7 @@ def World.vec : WorldData where
     List.cons Stage.«vec.12» <|
     List.cons Stage.«vec.13» <|
     List.cons Stage.«vec.14» <|
+    List.cons Stage.«vec.same» <|
     List.cons Stage.«vec.15» <|
     List.cons Stage.«vec.16» <|
     List.cons Stage.«vec.17» <|

@@ -194,7 +194,7 @@ fun AssemblyTray(
         if (draft.tactic == TacticDraft.USE && witness != null) {
             val value = draft.value ?: UseValue()
             UseChips(
-                witness.vars, witness.nums, witness.ops, value.canAtom, value.canInfix, value.canPrefix, value.canBack,
+                witness.vars, witness.nums, witness.ops, value.canAtom, value.canInfix, value.canPrefix, value.canSign, value.canBack,
                 actions, applyEnabled = draft.toCommand() != null && !state.busy, canUndo = state.canUndo && !state.busy,
             )
         } else if (haveChips && slots != null && chips != null) {
@@ -221,7 +221,7 @@ fun AssemblyTray(
                 for (num in chips.nums) Chip(num, enabled = slots.canAtom) { actions.useAtom(num) }
                 Box(Modifier.align(Alignment.CenterVertically).size(width = 1.dp, height = 28.dp).background(GardenPalette.Line))
                 for (op in chips.ops) {
-                    Chip(op.text, enabled = if (op.isPrefix || op.isPostfix) slots.canPrefix else slots.canInfix, operation = true) { actions.useOp(op) }
+                    Chip(op.text, enabled = if (op.isPrefix || op.isPostfix) slots.canPrefix else if (op.isSign) slots.canSign else slots.canInfix, operation = true) { actions.useOp(op) }
                 }
                 Chip(
                     "⌫", enabled = slots.canBack, operation = true,
@@ -521,6 +521,7 @@ private fun UseChips(
     canAtom: Boolean,
     canInfix: Boolean,
     canPrefix: Boolean,
+    canSign: Boolean,
     canBack: Boolean,
     actions: ProofActions,
     applyEnabled: Boolean,
@@ -536,7 +537,7 @@ private fun UseChips(
     }
     ChipRow(stringResource(Res.string.tray_use_ops)) {
         for (op in ops) {
-            Chip(op.text, enabled = if (op.isPrefix || op.isPostfix) canPrefix else canInfix, operation = true) { actions.useOp(op) }
+            Chip(op.text, enabled = if (op.isPrefix || op.isPostfix) canPrefix else if (op.isSign) canSign else canInfix, operation = true) { actions.useOp(op) }
         }
         Chip(
             "⌫", enabled = canBack, operation = true,

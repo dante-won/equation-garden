@@ -738,8 +738,8 @@ class ProofSession(
 
     /** `use` 의 연산 칩을 누른다. 어떤 칩이 있고 어떻게 놓이는지는 엔진이 준 그대로다. */
     suspend fun useOp(op: UseOp) =
-        if (_state.value.having) editHave { if (op.isPrefix) it.prefix(op.text) else if (op.isPostfix) it.postfix(op.text) else it.infix(op.text) }
-        else editValue { if (op.isPrefix) it.prefix(op.text) else if (op.isPostfix) it.postfix(op.text) else it.infix(op.text) }
+        if (_state.value.having) editHave { if (op.isPrefix) it.prefix(op.text) else if (op.isPostfix) it.postfix(op.text) else if (op.isSign) it.sign(op.text) else it.infix(op.text) }
+        else editValue { if (op.isPrefix) it.prefix(op.text) else if (op.isPostfix) it.postfix(op.text) else if (op.isSign) it.sign(op.text) else it.infix(op.text) }
 
     /** `use` 의 ⌫ : 칩 하나를 누르기 전으로 돌아간다. */
     suspend fun useBack() = if (_state.value.having) editHave { it.back() } else editValue { it.back() }

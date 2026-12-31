@@ -121,7 +121,8 @@ class ExprTextTest {
                 val full = ExprText.bracketed(text) ?: continue
                 shown++
                 val without = full.text.filterIndexed { i, _ -> i !in full.added }
-                assertEquals(stage.id, ExprText.forDisplay(text), without)
+                // 묶는 말 안의 종류 이름은 화면의 말로 적힌다(`∀ (x y : G),` 는 `∀ (x y : 군의 원소),`).
+                assertEquals(stage.id, ExprText.forDisplay(org.comseung.mylean.core.model.expr.Kinds.inText(text)), without)
                 assertTrue(stage.id, full.added.all { full.text[it] == '(' || full.text[it] == ')' })
             }
         }

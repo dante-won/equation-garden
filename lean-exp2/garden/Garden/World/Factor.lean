@@ -6,9 +6,9 @@ import Garden.StageCmd
 import Garden.Tactic
 
 /-!
-# 소인수와 계승 (소수 나무의 둘째 월드. 본줄기 13스테이지, 도전 3)
+# 소인수와 계승 (소수 나무의 둘째 월드. 본줄기 16스테이지, 도전 3)
 
-약수와 소수의 보스가 연다. 규칙 카드 두 장(`fact_zero`, `fact_succ`)으로 계승을 계산하고, 받는 카드
+약수와 소수의 보스가 연다. 규칙 카드 두 장(`fact_zero`, `fact_succ`)으로 계승을 계산하고, 만든 카드
 `prime_or_composite` 로 "소수이거나, 더 작은 약수가 있거나"를 가른다.
 
 * 1~8번: 계승. 7번 "n 이하의 수는 n!을 나눈다"는 목표에 `∀ d` 를 남긴 채 귀납하는 첫 판이다.
@@ -17,8 +17,8 @@ import Garden.Tactic
   보통의 귀납법을 쓴다. 엔진의 `induction` 은 그대로다.
 * 도전 3: 소수는 끝없이 많다(유클리드). n! + 1의 소인수는 n보다 크다.
 
-`prime_or_composite` 는 증명하지 않고 주는 카드다. 약수를 하나하나 살펴보는 일(유한한 탐색)을 이 게임의 수로는
-적을 수 없어서, 집합 월드의 `subset_antisymm` 처럼 받는 카드로 둔다. Lean 쪽 증명은 배중률을 쓴다.
+받는 규칙 카드는 `divisor_or_none` 한 장이다: 더 작은 약수는 있거나 없거나(배중률을 이 한 문장에 쓴 것).
+`prime_or_composite` 는 그 카드와 "더 작은 약수가 없으면 소수"(`factor.nodiv`)로 플레이어가 만든다.
 
 쓰는 카드는 약수와 소수의 본줄기와 그 여는 조건이 보장하는 것뿐이다. `le_of_succ_le`, `le_of_succ_le_succ` 는
 카드가 아니라서(부등식의 연습 판) 쓰지 않는다.
@@ -28,21 +28,11 @@ public section
 
 namespace MyNat
 
-private theorem not_two_le_zero (h : (2 : MyNat) ≤ 0) : False :=
-  succ_ne_zero 1 (two_eq_succ_one ▸ le_zero 2 h)
-
-/-- 받는 카드: 2 이상인 수는 소수이거나, 2 이상이고 자기보다 작은 약수를 가진다. -/
-theorem prime_or_composite (n : MyNat) (h : 2 ≤ n) : Prime n ∨ ∃ d, d ∣ n ∧ 2 ≤ d ∧ succ d ≤ n :=
-  (Classical.em (∃ d, d ∣ n ∧ 2 ≤ d ∧ succ d ≤ n)).elim Or.inr fun hno =>
-    Or.inl ⟨h, fun d hd =>
-      (le_or_lt d 1).elim
-        (fun h1 => (le_one d h1).elim
-          (fun h0 => False.elim (not_two_le_zero ((eq_zero_of_zero_dvd n (h0 ▸ hd)) ▸ h)))
-          Or.inl)
-        (fun h2 => (le_of_dvd d n hd).elim
-          (fun hle => (eq_or_succ_le d n hle).elim Or.inr
-            (fun hlt => absurd ⟨d, hd, two_eq_succ_one ▸ h2, hlt⟩ hno))
-          (fun hn0 => False.elim (not_two_le_zero (hn0 ▸ h))))⟩
+/-- 규칙 카드: 2 이상이고 자기보다 작은 약수는 있거나, 하나도 없거나. 배중률을 이 한 문장에 쓴 것이다. -/
+theorem divisor_or_none (n : MyNat) :
+    (∃ d, d ∣ n ∧ 2 ≤ d ∧ succ d ≤ n) ∨ (∀ d : MyNat, d ∣ n → 2 ≤ d → succ d ≤ n → False) :=
+  (Classical.em (∃ d, d ∣ n ∧ 2 ≤ d ∧ succ d ≤ n)).elim Or.inl fun hno =>
+    Or.inr fun d h1 h2 h3 => hno ⟨d, h1, h2, h3⟩
 
 Stage "factor.1" "계승" theorem par: 5
   teaches: "계승 fact n: 1부터 n까지 곱한 수. 규칙 카드 두 장으로 계산한다"
@@ -168,10 +158,72 @@ Stage "factor.8" "연습: 2 이상이면 계승은 짝수" practice par: 4
     have h3 := dvd_fact h2 h
     exact h3
 
-Stage "factor.9" "소수이거나, 더 작은 약수가 있거나" theorem par: 5
-  teaches: "받는 카드 prime_or_composite: 2 이상인 수는 소수이거나, 2 이상이고 자기보다 작은 약수를 가진다"
-  cards: [prime_or_composite]
-  hints: "새 카드 prime_or_composite를 받았습니다. 2 이상인 수 n은 소수이거나, 2 이상이면서 n보다 작은 약수 d를 가집니다(d < n은 succ d ≤ n으로 적습니다). 약수를 하나하나 살펴보면 알 수 있는 사실이지만 이 게임의 수로는 \"하나하나 살펴보기\"를 적을 수 없어서, 증명하지 않고 받습니다."
+Stage "factor.zero" "0은 2 이상이 아니다" theorem par: 4
+  teaches: "2 ≤ 0은 모순이다. 뒤의 판들이 여러 번 쓸 작은 카드"
+  hints: "0은 2 이상이 아닙니다. 당연한 사실이지만 카드로 만들어 두면 뒤에서 \"n = 0인 갈래\"를 한 수로 닫을 수 있습니다."
+         "le_zero가 h를 2 = 0으로 바꿉니다. 2를 succ 1로 적으면 succ_ne_zero가 False를 줍니다."
+         "apply le_zero at h, rw [two_eq_succ_one] at h, apply succ_ne_zero at h, contradiction"
+  theorem not_two_le_zero (h : (2 : MyNat) ≤ 0) : False := by
+    apply le_zero at h
+    rw [two_eq_succ_one] at h
+    apply succ_ne_zero at h
+    contradiction
+
+Stage "factor.nodiv" "더 작은 약수가 없으면 소수" theorem par: 30
+  teaches: "소수임을 보이는 다른 길: 2 이상이고 자기보다 작은 약수가 없으면 소수다. 약수 d를 크기로 나눠 살핀다"
+  hints: "소수의 정의는 \"약수가 1과 자기뿐\"입니다. 이번에는 다른 모양의 가정에서 출발합니다. hno는 \"n을 나누고, 2 이상이고, n보다 작은 d는 없다\"입니다(d < n은 succ d ≤ n으로 적습니다). constructor로 나누고 약수 d를 받은 뒤, d가 1 이하인지 2 이상인지부터 갈라 보세요."
+         "constructor, exact h, intro, intro로 d와 h2 : d ∣ n을 받습니다. have h3 := le_or_lt d 1로 가릅니다. d ≤ 1이면 1을 succ 0으로 적고 le_succ_split으로 d ≤ 0과 d = succ 0을 가르는데, d ≤ 0은 le_zero로 d = 0이 되고 그러면 n = 0이어서 h가 2 ≤ 0이 되어 앞 판의 not_two_le_zero로 닫습니다. 2 ≤ d이면 le_of_dvd로 d ≤ n을 얻고 eq_or_succ_le로 d = n과 succ d ≤ n을 가릅니다. 마지막 갈래에서 hno에 h2, h3, h4를 넣으면 False입니다."
+         "constructor, exact h, intro, intro, have h3 := le_or_lt d 1, cases h3, rw [one_eq_succ_zero] at h3, apply le_succ_split at h3, cases h3, apply le_zero at h3, rw [h3] at h2, apply eq_zero_of_zero_dvd at h2, rw [h2] at h, apply not_two_le_zero at h, contradiction, rw [← one_eq_succ_zero] at h3, left, exact h3, rw [← two_eq_succ_one] at h3, have h4 := le_of_dvd h2, cases h4, apply eq_or_succ_le at h4, cases h4, right, exact h4, have h5 := hno h2 h3 h4, contradiction, rw [h4] at h, apply not_two_le_zero at h, contradiction"
+  theorem prime_of_no_divisor (n : MyNat) (h : 2 ≤ n) (hno : ∀ d : MyNat, d ∣ n → 2 ≤ d → succ d ≤ n → False) : Prime n := by
+    constructor
+    exact h
+    intro
+    intro
+    have h3 := le_or_lt d 1
+    cases h3
+    rw [one_eq_succ_zero] at h3
+    apply le_succ_split at h3
+    cases h3
+    apply le_zero at h3
+    rw [h3] at h2
+    apply eq_zero_of_zero_dvd at h2
+    rw [h2] at h
+    apply not_two_le_zero at h
+    contradiction
+    rw [← one_eq_succ_zero] at h3
+    left
+    exact h3
+    rw [← two_eq_succ_one] at h3
+    have h4 := le_of_dvd h2
+    cases h4
+    apply eq_or_succ_le at h4
+    cases h4
+    right
+    exact h4
+    have h5 := hno h2 h3 h4
+    contradiction
+    rw [h4] at h
+    apply not_two_le_zero at h
+    contradiction
+
+Stage "factor.pc" "소수이거나, 더 작은 약수가 있거나" theorem par: 7
+  teaches: "규칙 카드 divisor_or_none: 더 작은 약수는 있거나 없거나 둘 중 하나다. 없는 쪽이 앞 판에서 소수가 된다"
+  cards: [divisor_or_none]
+  hints: "규칙 카드 divisor_or_none을 받았습니다. 어떤 수 n이든, 2 이상이면서 n보다 작은 약수가 있거나 그런 수가 하나도 없습니다. \"있거나 없거나\"는 증명할 것이 없는 논리의 규칙(배중률)입니다. 이 카드로 2 이상인 수를 소수와 소수가 아닌 수로 가릅니다."
+         "have h2 := divisor_or_none n으로 꺼내고 cases로 가릅니다. 약수가 있는 갈래는 right를 고르면 h2가 목표 그대로입니다. 없는 갈래는 left를 고르고 앞 판의 prime_of_no_divisor에 h와 h2를 넣습니다."
+         "have h2 := divisor_or_none n, cases h2, right, exact h2, left, have h3 := prime_of_no_divisor h h2, exact h3"
+  theorem prime_or_composite (n : MyNat) (h : 2 ≤ n) : Prime n ∨ ∃ d, d ∣ n ∧ 2 ≤ d ∧ succ d ≤ n := by
+    have h2 := divisor_or_none n
+    cases h2
+    right
+    exact h2
+    left
+    have h3 := prime_of_no_divisor h h2
+    exact h3
+
+Stage "factor.9" "연습: 소수가 아니면" practice par: 5
+  teaches: "prime_or_composite를 꺼내 가르기: 소수가 아닌 2 이상의 수에는 더 작은 약수가 있다"
+  hints: "앞 판에서 만든 prime_or_composite를 써 봅니다. 2 이상인 수 n은 소수이거나, 2 이상이면서 n보다 작은 약수 d를 가집니다. 여기서는 n이 소수가 아니라는 가정 hn이 있으니 한쪽 갈래가 사라집니다."
          "have h2 := prime_or_composite h로 꺼내고 cases로 가릅니다. 소수인 갈래는 hn에 넣으면 False가 되어 contradiction으로 닫습니다. 다른 갈래는 목표 그대로입니다."
          "have h2 := prime_or_composite h, cases h2, apply hn at h2, contradiction, exact h2"
   no_card
@@ -334,6 +386,9 @@ def World.factor : WorldData where
     List.cons Stage.«factor.6» <|
     List.cons Stage.«factor.7» <|
     List.cons Stage.«factor.8» <|
+    List.cons Stage.«factor.zero» <|
+    List.cons Stage.«factor.nodiv» <|
+    List.cons Stage.«factor.pc» <|
     List.cons Stage.«factor.9» <|
     List.cons Stage.«factor.10» <|
     List.cons Stage.«factor.11» <|

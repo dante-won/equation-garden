@@ -222,6 +222,7 @@ data class HaveSlots(
     val canAtom: Boolean get() = atomSlot != null
     val canInfix: Boolean get() = focus?.let { nums[it].canInfix } == true
     val canPrefix: Boolean get() = focus?.let { nums[it].canPrefix } == true
+    val canSign: Boolean get() = focus?.let { nums[it].canSign } == true
     val canBack: Boolean get() = trail.isNotEmpty()
 
     /** 가정을 빈 칸에 앞에서부터 넣는다. 빈 칸이 없으면 그대로다. */
@@ -239,6 +240,8 @@ data class HaveSlots(
     fun infix(op: String): HaveSlots = focus?.let { edit(it) { v -> v.infix(op) } } ?: this
 
     fun prefix(op: String): HaveSlots = focus?.let { edit(it) { v -> v.prefix(op) } } ?: this
+
+    fun sign(op: String): HaveSlots = focus?.let { edit(it) { v -> v.sign(op) } } ?: this
 
     fun postfix(op: String): HaveSlots = focus?.let { edit(it) { v -> v.postfix(op) } } ?: this
 

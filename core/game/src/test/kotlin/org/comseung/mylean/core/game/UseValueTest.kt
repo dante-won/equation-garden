@@ -91,4 +91,25 @@ class UseValueTest {
         assertEquals("a * ☐⁻¹", empty.atom("a").infix("*").postfix("⁻¹").print())
         assertEquals("a * b⁻¹", empty.atom("a").infix("*").postfix("⁻¹").atom("b").print())
     }
+
+    /** 실수 나무의 `-` 칩: 빈칸에서는 부호, 완성된 값 뒤에서는 뺄셈이다 */
+    @Test
+    fun theMinusChipIsASignInABlank() {
+        assertEquals("-☐", empty.sign("-").print())
+        assertEquals("-a", empty.sign("-").atom("a").print())
+        assertEquals("a - ☐", empty.atom("a").sign("-").print())
+        assertEquals("a - b", empty.atom("a").sign("-").atom("b").print())
+        // `-a + -b`: -, a, +, -, b
+        assertEquals("-a + -b", empty.sign("-").atom("a").infix("+").sign("-").atom("b").print())
+        assertEquals("a * -b", empty.atom("a").infix("*").sign("-").atom("b").print())
+        // 부호가 겹치면 띄운다. `--` 는 Lean 의 주석이다.
+        assertEquals("- -a", empty.sign("-").sign("-").atom("a").print())
+        assertEquals("-a⁻¹", empty.sign("-").postfix("⁻¹").atom("a").print())
+        // 연산의 수는 부호까지 센다.
+        val full = empty.sign("-").atom("a").infix("+").sign("-").atom("b")
+        assertFalse(full.canSign)
+        assertEquals(full, full.sign("-"))
+        // ⌫ 는 부호도 한 동작으로 되돌린다.
+        assertEquals("☐", empty.sign("-").back().print())
+    }
 }

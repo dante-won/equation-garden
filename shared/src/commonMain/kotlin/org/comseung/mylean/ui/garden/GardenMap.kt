@@ -106,6 +106,12 @@ internal val PROB_FOLIAGE = Foliage(
     sunShade = 0x8870d0, sunLight = 0xb8a4f0,
 )
 
+/** 실수 나무는 청록빛 잎이다. */
+internal val REAL_FOLIAGE = Foliage(
+    shade = intArrayOf(0x14504c, 0x1b6660, 0x248078), light = intArrayOf(0x1b6660, 0x248078, 0x349c92),
+    sunShade = 0x45b0a4, sunLight = 0x86dccf,
+)
+
 /** 선형대수 나무는 푸른 잎이다. */
 internal val LINEAR_FOLIAGE = Foliage(
     shade = intArrayOf(0x1c3f66, 0x25527f, 0x30699c), light = intArrayOf(0x25527f, 0x30699c, 0x4688bd),
@@ -119,6 +125,7 @@ internal fun foliageOf(tree: TreeId): Foliage = when (tree) {
     "linear" -> LINEAR_FOLIAGE
     "calculus" -> CALCULUS_FOLIAGE
     "prob" -> PROB_FOLIAGE
+    "real" -> REAL_FOLIAGE
     else -> NAT_FOLIAGE
 }
 
