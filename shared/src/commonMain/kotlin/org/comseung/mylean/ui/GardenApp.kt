@@ -155,10 +155,11 @@ fun GardenApp() {
     val boss = remember(loadedContainer, proofStageId) {
         proofStageId != null && loadedContainer?.worlds?.stages?.any { it.id == proofStageId && it.kind == StageKind.BOSS } == true
     }
+    // 콘텐츠를 읽는 동안과 첫 화면이 정해지기 전(route 가 null)에는 소리 쪽을 건드리지 않는다. 앱을 처음 켤 때는 화면이 아직
+    // 없어서(null) 아무것도 나오지 않는다. 화면을 돌리면 Activity 가 다시 만들어져 이 둘을 잠깐 다시 거치는데, 그때 화면을
+    // 비웠다가(null) 다시 알리면 틀던 증명 곡을 내리고 다음 곡으로 넘어가 버린다. 그대로 두면 틀던 곡이 멈춘 자리에서 이어진다.
     LaunchedEffect(audio, loadedContainer == null, musicOn, soundOn, musicChoice, route, boss) {
-        if (musicOn == null || soundOn == null) {
-            audio.setScene(null)
-        } else {
+        if (musicOn != null && soundOn != null && route != null) {
             audio.soundOn = soundOn
             audio.musicOn = musicOn
             audio.choice = MusicChoice.of(musicChoice)

@@ -117,7 +117,8 @@ class Progress private constructor(
     fun restrictedHandFor(stage: Stage): List<OwnedCard> {
         val all = allCards(worlds).associateBy { it.card.id }
         // 차례도 `stage.cards` 그대로 둔다. 녹화본(가짜 엔진)이 같은 차례로 열었다.
-        return stage.cards.mapNotNull { all[it] }.filter { it.card.playable }
+        val tree = worlds.treeOf(stage)
+        return stage.cards.mapNotNull { all[it] }.filter { it.card.playable && worlds.handSees(tree, worlds.treeOf(it.group)) }
     }
 
     /** 제한 모드에서 [stage] 의 택틱: 그 판의 `tactics` 그대로다. 뒤에서 배운 택틱은 따라오지 않는다. */
@@ -151,6 +152,9 @@ class Progress private constructor(
      * (1.20 부터. 그 전에는 그 판보다 앞에서 얻은 것만 들었다). 빼는 것은 하나, 그 판이 증명하려는 바로 그 정리의 카드다:
      * 다시 풀 때 자기 자신으로 한 수에 끝나지 않게 한다.
      *
+     * 손패를 함께 쓰는 나무들 사이에서는 그 판에 없는 종류의 글자(벡터, 사건, 함수)에 대한 나무의 카드가 들지 않는다
+     * ([Worlds.handSees]). 체의 판에 벡터의 규칙이나 사건의 `inter_union` 이 보이던 것을 뺐다.
+     *
      * 판을 만들고 검사하는 기준은 그대로 `worlds.json` 의 `stage.cards` 다(본줄기를 순서대로 깼을 때 확실히 가진 카드).
      * 그 카드들은 순서대로 온 사람의 이 손패에 모두 들어 있다(테스트가 확인한다).
      *
@@ -163,15 +167,17 @@ class Progress private constructor(
         val tree = worlds.handOf(stage)
         // 한 나무에 수의 종류가 둘일 수 있다(대수 나무의 군 `G` 와 환 `R`). 판에는 제 수에 대한 카드만 든다.
         val kind = namespaceOf(stage.theorem)
+        val own = worlds.treeOf(stage)
+        fun seen(owned: OwnedCard) = worlds.handSees(own, worlds.treeOf(owned.group))
         var earned = cards.filter { owned ->
-            owned.card.playable && owned.source != null && treeOf(owned) == tree &&
+            owned.card.playable && owned.source != null && treeOf(owned) == tree && seen(owned) &&
                 namespaceOf(owned.card.id) == kind && owned.card.id != stage.theorem
         }
         if (unlockAll) {
             // 개발자 메뉴로 다 열어 둔 때에는 깨지 않은 앞 스테이지의 보상도 있어야 풀 수 있다.
             val have = earned.map { it.card.id }.toSet()
             val all = allCards(worlds).associateBy { it.card.id }
-            earned = (earned + stage.cards.filter { it !in have }.mapNotNull { all[it] }.filter { it.card.playable })
+            earned = (earned + stage.cards.filter { it !in have }.mapNotNull { all[it] }.filter { it.card.playable && seen(it) })
                 .sortedBy { it.sourceOrder }
         }
         // 내 정리는 그 글자의 종류와 같은 판에만 든다(1.15 까지는 자연수뿐이었다). 군에 대한 내 정리는 군의 판에.
