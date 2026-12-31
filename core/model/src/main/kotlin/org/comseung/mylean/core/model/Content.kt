@@ -80,11 +80,39 @@ data class Worlds(
     /** [stage] 의 손패가 쌓이는 나무. 자연수의 판인지는 이것으로 묻는다(소수 나무의 판도 자연수의 판이다). */
     fun handOf(stage: Stage): TreeId = handOf(treeOf(stage))
 
+    /**
+     * 나무마다 그 판들에 나오는 글자의 종류(`R`, `V`, `Ev`, `R → R`). 판 머리의 선언에서 모은다.
+     * 가정(`h : a = b`)은 종류가 아니라서 뺀다: 대문자로 시작하는 낱말이거나 그런 낱말을 화살표로 이은 것만 센다.
+     */
+    private val kindsByTree: Map<TreeId, Set<String>> by lazy {
+        val out = HashMap<TreeId, MutableSet<String>>()
+        for (stage in stages) {
+            val kinds = out.getOrPut(treeOf(stage)) { HashSet() }
+            for (hyp in stage.goal.hyps) if (hyp.type == SET_TYPE || KIND.matches(hyp.type)) kinds.add(hyp.type)
+        }
+        out
+    }
+
+    /**
+     * 나무 [tree] 의 판에 나무 [from] 에서 얻은 카드가 드는지. 손패를 함께 쓰는 나무들([handOf]) 사이에서 묻는다.
+     *
+     * 제 나무의 카드와, 손패를 빌려 온 나무의 카드(선형대수 판의 환 카드)는 든다. 그 밖의 나무의 카드는 그 나무의 판에 나오는
+     * 글자의 종류가 이 나무의 판에도 다 나올 때만 든다. 소수 나무의 카드는 자연수 판에 들고(둘 다 자연수뿐이다),
+     * 미적분과 실수는 서로의 카드가 든다(둘 다 수와 함수다). 벡터나 사건에 대한 카드는 환과 체의 판에 들지 않는다:
+     * 거기에는 벡터도 사건도 없어서 쓸 곳이 없고, `a * 0 = 0`(`smul_zero`) 같은 카드는 환의 카드와 모양까지 같아 헷갈린다.
+     */
+    fun handSees(tree: TreeId, from: TreeId): Boolean =
+        from == tree || from == handOf(tree) ||
+            handOf(from) == handOf(tree) && kindsByTree[tree].orEmpty().containsAll(kindsByTree[from].orEmpty())
+
     /** [tree] 의 월드, 목록 순서대로. */
     fun worldsOf(tree: TreeId): List<World> = worlds.filter { it.tree == tree }
 
     companion object {
         const val SCHEMA = 1
+
+        /** 글자의 종류로 치는 선언: `R`, `Ev`, `R → R`. */
+        private val KIND = Regex("[A-Z][A-Za-z]*( → [A-Z][A-Za-z]*)*")
 
         private val json = Json { encodeDefaults = true }
 

@@ -24,6 +24,15 @@ class ProgressTest {
 
     private fun stage(id: String): Stage = worlds.stages.first { it.id == id }
 
+    private val cardWorld: Map<String, String> = Progress.allCards(worlds).associate { it.card.id to it.group }
+
+    /**
+     * [stage] 의 `cards` 가운데 그 판의 손패에 드는 것([Worlds.handSees]). Lean 은 손패를 함께 쓰는 나무들의 카드를 목록 순서로
+     * 다 쌓아 두지만(확률 판의 `cards` 에 벡터의 카드도 있다), 앱은 그 판에 없는 종류의 글자에 대한 나무의 카드를 뺀다.
+     */
+    private fun seen(stage: Stage): List<String> =
+        stage.cards.filter { worlds.handSees(worlds.treeOf(stage), worlds.treeOf(cardWorld.getValue(it))) }
+
     private fun record(id: String, hintUsed: Boolean = false, moves: Int = stage(id).par, script: List<String> = stage(id).solution) =
         StageRecord(id, moves, hintUsed = hintUsed, script = script, contentVersion = worlds.contentVersion, clearedAt = 1_000)
 
@@ -300,10 +309,37 @@ class ProgressTest {
             val p = Progress.compute(worlds, before.map { record(it.id) })
             assertEquals("${stage.id} 가 열려 있어야 함", StageStatus.OPEN, p.statusOf(stage.id))
             val hand = p.handFor(stage).map { it.card.id }
-            assertEquals(stage.id, stage.cards, hand.filter { it in stage.cards })
+            assertEquals(stage.id, seen(stage), hand.filter { it in stage.cards })
             assertFalse(stage.id, stage.theorem in hand)
             assertTrue(stage.id, p.tacticsFor(stage).containsAll(stage.tactics))
             assertTrue(stage.world in p.unlockedWorlds)
+        }
+    }
+
+    /**
+     * 손패를 함께 쓰는 나무들 사이에서, 그 판에 없는 종류의 글자에 대한 나무의 카드는 들지 않는다.
+     * 체의 판에는 벡터의 규칙도 사건의 카드도 없다. 빌려 온 환의 카드는 벡터와 사건의 판에 그대로 든다.
+     * 소수의 카드는 자연수 판에, 미적분의 카드는 실수 판에 든다(글자의 종류가 같다). 어느 판이든 모범 풀이가 쓰는 카드는 손에 있다.
+     */
+    @Test
+    fun sharedHandsLeaveOutCardsAboutOtherKindsOfThings() {
+        val p = Progress.compute(worlds, worlds.stages.map { record(it.id) })
+        fun trees(id: String) = p.handFor(stage(id)).map { worlds.treeOf(it.group) }.toSet()
+        assertEquals(setOf("algebra"), trees("field.3"))
+        assertFalse(p.handFor(stage("field.3")).any { it.card.name == "smul_zero" || it.card.name == "inter_union" })
+        assertEquals(setOf("algebra", "linear"), trees("vec.5"))
+        assertEquals(setOf("algebra", "prob"), trees("event.5"))
+        assertEquals(setOf("algebra", "real", "calculus"), trees("less.5"))
+        assertEquals(setOf("algebra", "real", "calculus"), trees("deriv.5"))
+        assertEquals(setOf(Tree.NAT, "prime"), trees("add.5"))
+        assertEquals(setOf(Tree.NAT, "prime"), trees("prime.5"))
+
+        val names = worlds.cards.filter { it.playable }.map { it.name }.toSet()
+        for (stage in worlds.stages) {
+            val hand = p.handFor(stage).map { it.card.name }.toSet()
+            val restricted = p.restrictedHandFor(stage).map { it.card.name }.toSet()
+            val used = stage.solution.flatMap { line -> Regex("[A-Za-z_][A-Za-z_0-9']*").findAll(line).map { it.value } }.filter { it in names }
+            assertTrue(stage.id, restricted.containsAll(used) && hand.containsAll(used))
         }
     }
 
@@ -325,7 +361,7 @@ class ProgressTest {
         val p = after(*seed, *add, *sub, *mul, *pow, *forest, *cancel, *inequality, *integer, *canopy, *order, *parity, *suborder, *group, *afterGroup)
         for (stage in worlds.stages) {
             val hand = p.handFor(stage).map { it.card.id }
-            assertEquals(stage.id, stage.cards, hand.filter { it in stage.cards })
+            assertEquals(stage.id, seen(stage), hand.filter { it in stage.cards })
             assertFalse(stage.id, stage.theorem in hand)
         }
         assertFalse(p.handFor(stage("add.5")).any { it.card.name == "add_comm" })
@@ -437,7 +473,7 @@ class ProgressTest {
         for (stage in worlds.stages) assertEquals(stage.id, StageStatus.OPEN, p.statusOf(stage.id))
         assertEquals(listOf("rfl"), p.names())
         // 그래도 풀 수는 있어야 하므로 손패는 본줄기 기준 카드로 채운다.
-        for (stage in worlds.stages) assertEquals(stage.id, stage.cards, p.handFor(stage).map { it.card.id })
+        for (stage in worlds.stages) assertEquals(stage.id, seen(stage), p.handFor(stage).map { it.card.id })
     }
 
     @Test
@@ -529,7 +565,7 @@ class ProgressTest {
         )
         val playable = worlds.cards.filter { it.playable }.map { it.id }.toSet()
         for (stage in worlds.stages) {
-            assertEquals(stage.id, stage.cards.filter { it in playable }, everything.restrictedHandFor(stage).map { it.card.id })
+            assertEquals(stage.id, seen(stage).filter { it in playable }, everything.restrictedHandFor(stage).map { it.card.id })
             assertEquals(stage.id, stage.tactics, everything.restrictedTacticsFor(stage))
         }
         // 보통 모드에서는 뒤에서 얻은 카드와 내 정리가 든다. 제한 모드가 실제로 줄인다는 것을 한 판에서 본다.
