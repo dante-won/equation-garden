@@ -316,7 +316,9 @@ fun GoalPanel(
             val placesInView = remember { BringIntoViewRequester() }
             val imeVisible = WindowInsets.isImeVisible
             val drawerOpen = state.drawer != null
-            LaunchedEffect(places, imeVisible, drawerOpen) {
+            // 자리를 고르면 조립대의 줄이 길어져 두 줄이 되기도 한다(`mul_comm (abs (x - a)) (abs (x - a))`). 그만큼 칠판이 줄어
+            // 단추가 다시 가려지므로, 조립대의 글이 바뀔 때도 끌어온다. 가려진 채로는 고른 자리를 풀 수도 바꿀 수도 없다.
+            LaunchedEffect(places, imeVisible, drawerOpen, state.input) {
                 withFrameNanos { }
                 withFrameNanos { }
                 placesInView.bringIntoView()
