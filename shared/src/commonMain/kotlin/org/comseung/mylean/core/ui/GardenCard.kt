@@ -12,7 +12,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.text
@@ -28,7 +33,7 @@ import androidx.compose.ui.unit.sp
 /**
  * 카드 한 장. 맨 위 띠에 종류와 출신, 그 아래 Lean 이름과 식.
  * 띠 색([color])으로 종류를 구분한다. [dim] 이면 지금 목표에 맞지 않는 카드다(넣을 수는 있다).
- * [ruled] 는 규칙 카드(증명하지 않고 받는 정의)다. 색만으로 구분하지 않도록 테두리를 두 겹으로 그린다.
+ * [ruled] 는 규칙 카드(증명하지 않고 받는 정의)다. 색만으로 구분하지 않도록 띠 아래의 테두리를 두 겹으로 그린다.
  */
 @Composable
 fun GardenCard(
@@ -71,7 +76,26 @@ fun GardenCard(
             .clip(shape)
             .background(GardenPalette.Panel)
             .border(2.dp, color, shape)
-            .then(if (ruled) Modifier.padding(3.dp).border(1.dp, color, RoundedCornerShape(9.dp)) else Modifier),
+            // 규칙 카드의 안쪽 테두리는 내용 위에 덧그린다. 예전에는 내용을 3dp 안으로 들이고 그 둘레에 그려서, 색 띠와
+            // 바깥 테두리 사이에 바탕색이 1dp 드러났고(어두운 테마에서 눈에 띈다) 띠의 네모난 모서리가 둥근 안쪽 테두리 밖으로 나왔다.
+            // 띠는 바깥 테두리까지 닿고, 띠와 같은 색인 안쪽 테두리는 띠 위에서는 보이지 않고 그 아래에서만 두 겹으로 보인다.
+            .then(
+                if (ruled) {
+                    Modifier.drawWithContent {
+                        drawContent()
+                        val inset = 3.5.dp.toPx()
+                        drawRoundRect(
+                            color = color,
+                            topLeft = Offset(inset, inset),
+                            size = Size(size.width - inset * 2, size.height - inset * 2),
+                            cornerRadius = CornerRadius(8.5.dp.toPx()),
+                            style = Stroke(1.dp.toPx()),
+                        )
+                    }
+                } else {
+                    Modifier
+                },
+            ),
     ) {
         // 띠: 왼쪽에 종류, 오른쪽에 출신. 종류가 띠의 절반보다 긴 언어(영어의 Theorem, Hypothesis)에서는
         // 출신이 설 자리가 없어 "…" 만 남으므로 아랫줄로 내린다. 한국어처럼 종류가 짧으면 전과 같이 한 줄이다.
