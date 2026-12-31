@@ -5033,7 +5033,7 @@
       "name": "Una función que deshace",
       "teaches": "g deshace f (g (f x) = x). Usa la hipótesis hg como una carta de reescribir",
       "hints": [
-        "La hipótesis hg dice que g devuelve a su sitio lo que f envió. Termina en una igualdad, así que sirve para reescribir. A partir de f a = b, obtén g b = a.",
+        "La hipótesis hg dice que g devuelve a su sitio lo que f envió. Termina en una igualdad, así que sirve para reescribir. Una g así se llama inversa por la izquierda de f. A partir de f a = b, obtén g b = a.",
         "Usa h al revés para cambiar la b del objetivo por f a, y queda g (f a) = a. Cambia el lado izquierdo por a con hg y listo.",
         "rw [← h], rw [hg], rfl"
       ]
@@ -5087,7 +5087,7 @@
       "name": "Deshecha por la derecha es sobreyectiva",
       "teaches": "Si f (g y) = y, entonces f es sobreyectiva. El elemento que hay que dar es g y",
       "hints": [
-        "Esta vez f deshace g (f (g y) = y). Entonces f es sobreyectiva. El objetivo empieza con «para todo y», así que primero recibe y con intro y luego encuentra un elemento que f envíe a y.",
+        "Esta vez f deshace g (f (g y) = y). Una g así se llama inversa por la derecha de f. Entonces f es sobreyectiva. El objetivo empieza con «para todo y», así que primero recibe y con intro y luego encuentra un elemento que f envíe a y.",
         "Recibe y con intro y el objetivo es ∃ x, f x = y. Da g y con use y el objetivo pasa a ser f (g y) = y; reescribe con hg y listo.",
         "intro, use g y, rw [hg], rfl"
       ]
@@ -5138,10 +5138,10 @@
       ]
     },
     "fn.16": {
-      "name": "Jefe: Una función con pareja",
+      "name": "Jefe: Una función con inversa",
       "teaches": "Una función que se puede deshacer por los dos lados es inyectiva y sobreyectiva",
       "hints": [
-        "g deshace f (h1) y f deshace g (h2). Una f así es inyectiva y sobreyectiva a la vez. El objetivo es un «y», así que pártelo en dos con constructor. La primera mitad es el trabajo del nivel 8 y la segunda el del nivel 13.",
+        "g deshace f (h1) y f deshace g (h2). Una g que deshace f por los dos lados se llama la inversa de f. Una f así es inyectiva y sobreyectiva a la vez. El objetivo es un «y», así que pártelo en dos con constructor. La primera mitad es el trabajo del nivel 8 y la segunda el del nivel 13.",
         "Después de constructor, en el primer objetivo usa intro tres veces para recibir x, y y h: f x = f y, luego mete x en h1 con have y termina como en el nivel 8. En el segundo objetivo recibe y con intro, da g y con use y reescribe con h2.",
         "constructor, intro, intro, intro, have h3 := h1 x, rw [h] at h3, rw [h1] at h3, rw [h3], rfl, intro, use g y, rw [h2], rfl"
       ]
@@ -8414,7 +8414,7 @@
       ]
     },
     "link.6": {
-      "name": "La pendiente de una función que deshace",
+      "name": "La pendiente de la función inversa",
       "teaches": "Si g (f x) = x, el producto de las dos derivadas es 1. La pendiente de una inversa es el recíproco",
       "hints": [
         "g deshace f. Hacer f y luego g da el propio x. Por la regla de la cadena la derivada de la compuesta s es n * m, y vista como la propia función x es 1. Solo hay una derivada, así que las dos son iguales.",

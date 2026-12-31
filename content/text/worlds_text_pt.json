@@ -5033,7 +5033,7 @@
       "name": "Uma função que desfaz",
       "teaches": "g desfaz f (g (f x) = x). Use a hipótese hg como uma carta de reescrever",
       "hints": [
-        "A hipótese hg diz que g devolve ao lugar o que f enviou. Ela termina numa igualdade, então serve para reescrever. A partir de f a = b, obtenha g b = a.",
+        "A hipótese hg diz que g devolve ao lugar o que f enviou. Ela termina numa igualdade, então serve para reescrever. Uma g assim se chama inversa à esquerda de f. A partir de f a = b, obtenha g b = a.",
         "Use h ao contrário para transformar o b do objetivo em f a, e fica g (f a) = a. Reescreva o lado esquerdo como a com hg, e pronto.",
         "rw [← h], rw [hg], rfl"
       ]
@@ -5087,7 +5087,7 @@
       "name": "Desfeita pela direita é sobrejetora",
       "teaches": "Se f (g y) = y, então f é sobrejetora. O elemento a fornecer é g y",
       "hints": [
-        "Desta vez f desfaz g (f (g y) = y). Então f é sobrejetora. O objetivo começa com \"para todo y\", então receba y com intro primeiro e depois encontre um elemento que f envia em y.",
+        "Desta vez f desfaz g (f (g y) = y). Uma g assim se chama inversa à direita de f. Então f é sobrejetora. O objetivo começa com \"para todo y\", então receba y com intro primeiro e depois encontre um elemento que f envia em y.",
         "Receba y com intro e o objetivo é ∃ x, f x = y. Forneça g y com use e o objetivo vira f (g y) = y; reescreva com hg, e pronto.",
         "intro, use g y, rw [hg], rfl"
       ]
@@ -5138,10 +5138,10 @@
       ]
     },
     "fn.16": {
-      "name": "Chefe: Uma função com par",
+      "name": "Chefe: Uma função com inversa",
       "teaches": "Uma função que pode ser desfeita dos dois lados é injetora e sobrejetora",
       "hints": [
-        "g desfaz f (h1) e f desfaz g (h2). Uma f assim é injetora e sobrejetora ao mesmo tempo. O objetivo é um \"e\", então divida-o em dois com constructor. A primeira metade é o trabalho da fase 8, a segunda o da fase 13.",
+        "g desfaz f (h1) e f desfaz g (h2). Uma g que desfaz f dos dois lados se chama a inversa de f. Uma f assim é injetora e sobrejetora ao mesmo tempo. O objetivo é um \"e\", então divida-o em dois com constructor. A primeira metade é o trabalho da fase 8, a segunda o da fase 13.",
         "Depois de constructor, no primeiro objetivo use intro três vezes para receber x, y e h: f x = f y, depois coloque x em h1 com have e termine como na fase 8. No segundo objetivo receba y com intro, forneça g y com use e reescreva com h2.",
         "constructor, intro, intro, intro, have h3 := h1 x, rw [h] at h3, rw [h1] at h3, rw [h3], rfl, intro, use g y, rw [h2], rfl"
       ]
@@ -8414,7 +8414,7 @@
       ]
     },
     "link.6": {
-      "name": "A inclinação de uma função que desfaz",
+      "name": "A inclinação da função inversa",
       "teaches": "Se g (f x) = x, o produto das duas derivadas é 1. A inclinação de uma inversa é o recíproco",
       "hints": [
         "g desfaz f. Fazer f e depois g dá o próprio x. Pela regra da cadeia a derivada da composta s é n * m, e vista como a própria função x ela é 1. Só existe uma derivada, então as duas são iguais.",

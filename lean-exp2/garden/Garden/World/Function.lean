@@ -110,7 +110,7 @@ Stage "fn.5" "단사를 목표에 쓰기" theorem par: 4
 
 Stage "fn.6" "되돌리는 함수" theorem par: 3
   teaches: "g 가 f 를 되돌린다(g (f x) = x). 가정 hg 는 바꿔 쓰기 카드처럼 쓴다"
-  hints: "가정 hg는 f로 보낸 것을 g가 제자리로 되돌린다고 말합니다. 등식으로 끝나는 가정이므로 바꿔 쓰기에 쓸 수 있습니다. f a = b에서 g b = a를 얻으세요."
+  hints: "가정 hg는 f로 보낸 것을 g가 제자리로 되돌린다고 말합니다. 등식으로 끝나는 가정이므로 바꿔 쓰기에 쓸 수 있습니다. 이런 g를 f의 왼쪽 역함수라고 합니다. f a = b에서 g b = a를 얻으세요."
          "h를 거꾸로 써서 목표의 b를 f a로 바꾸면 g (f a) = a가 됩니다. hg로 왼쪽을 a로 바꾸면 끝납니다."
          "rw [← h], rw [hg], rfl"
   no_card
@@ -185,7 +185,7 @@ Stage "fn.obtain2" "연습: 두 번 거슬러 오르기" practice par: 7
 
 Stage "fn.10" "오른쪽에서 되돌리면 전사" theorem par: 4
   teaches: "f (g y) = y 이면 f 는 전사. 내놓을 원소는 g y"
-  hints: "이번에는 f가 g를 되돌립니다(f (g y) = y). 그러면 f는 전사입니다. 목표가 \"모든 y에 대해\"로 시작하므로 intro로 y를 먼저 받고, f로 보내면 y가 되는 원소를 찾으세요."
+  hints: "이번에는 f가 g를 되돌립니다(f (g y) = y). 이런 g를 f의 오른쪽 역함수라고 합니다. 그러면 f는 전사입니다. 목표가 \"모든 y에 대해\"로 시작하므로 intro로 y를 먼저 받고, f로 보내면 y가 되는 원소를 찾으세요."
          "intro로 y를 받으면 목표는 ∃ x, f x = y입니다. use로 g y를 내놓으면 목표가 f (g y) = y가 되고, hg로 바꾸면 끝납니다."
          "intro, use g y, rw [hg], rfl"
   no_card
@@ -272,9 +272,9 @@ Stage "fn.15" "두 번 해도 그대로" theorem par: 4
     rw [h]
     rfl
 
-Stage "fn.16" "보스: 짝이 있는 함수" boss par: 13
+Stage "fn.16" "보스: 역함수가 있는 함수" boss par: 13
   teaches: "양쪽에서 되돌릴 수 있는 함수는 단사이고 전사"
-  hints: "g가 f를 되돌리고(h1) f도 g를 되돌립니다(h2). 이런 f는 단사이면서 전사입니다. 목표가 \"그리고\"이므로 constructor로 둘로 나누세요. 앞쪽은 8번, 뒤쪽은 13번과 같은 일입니다."
+  hints: "g가 f를 되돌리고(h1) f도 g를 되돌립니다(h2). 양쪽에서 되돌리는 g를 f의 역함수라고 합니다. 이런 f는 단사이면서 전사입니다. 목표가 \"그리고\"이므로 constructor로 둘로 나누세요. 앞쪽은 8번, 뒤쪽은 13번과 같은 일입니다."
          "constructor로 나눈 다음, 첫 목표는 intro 세 번으로 x, y, h: f x = f y를 받고 have로 h1에 x를 넣어 8번처럼 풉니다. 둘째 목표는 intro로 y를 받고 use로 g y를 내놓은 다음 h2로 바꿉니다."
          "constructor, intro, intro, intro, have h3 := h1 x, rw [h] at h3, rw [h1] at h3, rw [h3], rfl, intro, use g y, rw [h2], rfl"
   no_card
