@@ -499,8 +499,9 @@ object TreeLayout {
      */
     val CALCULUS_PLANNED: List<Slot> get() = listOf(
         Slot("deriv", GameText["world.deriv"], 170f, 452f, emptyList()),
-        // 물결과 자람은 조금 올려 건다. 도전 판이 남았을 때의 셋째 줄이 미분 계산 등불에 닿지 않게.
-        Slot("wave", GameText["world.wave"], 170f, 336f, listOf("deriv")),
+        // 물결과 자람은 조금만 올려 건다. 도전 판이 남았을 때의 셋째 줄이 미분 계산 등불에 닿지 않게 하되,
+        // 이름표가 연쇄 법칙의 이름표와 같은 높이에 오지 않게 한다(영어 이름은 둘이 맞닿을 만큼 길다).
+        Slot("wave", GameText["world.wave"], 170f, 346f, listOf("deriv")),
         // 연쇄 법칙은 미분 계산에서 오른쪽으로 난 가지이고, 사슬 잇기는 그 위에 걸린다.
         // 옆 가지의 등불 셋은 세로로 110쯤씩 띄운다. 도전 판이 남으면 이름 아래에 줄이 셋이 되어 아래 등불까지 내려오기 때문이다.
         Slot("chain", GameText["world.chain"], 272f, 330f, listOf("deriv")),
