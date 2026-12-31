@@ -494,12 +494,15 @@ object TreeLayout {
     const val CALCULUS: TreeId = "calculus"
 
     /**
-     * 미적분 나무. 줄기를 따라 아래에서 위로 건다: 미분 계산, 그 위에 물결과 자람.
+     * 미적분 나무. 줄기를 따라 아래에서 위로 건다: 미분 계산, 그 위에 물결과 자람. 옆 가지에 연쇄 법칙과 사슬 잇기.
      * 첫 월드는 실수 나무의 "미분의 정의" 보스(곱의 미분)가 연다.
      */
     val CALCULUS_PLANNED: List<Slot> get() = listOf(
         Slot("deriv", GameText["world.deriv"], 170f, 452f, emptyList()),
         Slot("wave", GameText["world.wave"], 170f, 352f, listOf("deriv")),
+        // 연쇄 법칙은 미분 계산에서 오른쪽으로 난 가지이고, 사슬 잇기는 그 위에 걸린다.
+        Slot("chain", GameText["world.chain"], 262f, 300f, listOf("deriv")),
+        Slot("link", GameText["world.link"], 290f, 206f, listOf("chain")),
     )
 
     const val PROB: TreeId = "prob"

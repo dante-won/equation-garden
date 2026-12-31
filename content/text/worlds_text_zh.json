@@ -163,6 +163,12 @@
     },
     "der": {
       "name": "导数的定义"
+    },
+    "chain": {
+      "name": "链式法则"
+    },
+    "link": {
+      "name": "接上链条"
     }
   },
   "stages": {
@@ -8274,6 +8280,177 @@
         "用 he 和 a 取出导数，和 hq、hw 一起交给 der_mul，把 h1 和 a 交给 der_const，再把两者交给 der_unique。反向用 mul_add 合成 e a * (q a + n) = 0。把 a 放进 h1 并用 hw 展开，得到 e a * q a = 1，用 ne_zero_of_mul_eq_one 得到 e a ≠ 0。用 eq_zero_of_mul_eq_zero 得到 q a + n = 0，再用上 eq_neg_of_add_eq_zero。",
         "have h2 := he a, have h3 := der_mul h2 hq hw, have h4 := der_const h1 a, have h5 := der_unique h3 h4, rw [← mul_add] at h5, have h6 := h1 a, rw [hw] at h6, apply ne_zero_of_mul_eq_one at h6, have h7 := eq_zero_of_mul_eq_zero h6 h5, apply eq_neg_of_add_eq_zero at h7, exact h7"
       ]
+    },
+    "chain.1": {
+      "name": "先 f，后 g",
+      "teaches": "求复合函数的值。把 s x = g (f x) 从外往里依次展开",
+      "hints": [
+        "新的世界。目标是复合函数的导数，也就是链式法则。先熟悉复合。f 是平方的函数，g 是加 c 的函数，s 是先 f 后 g 的函数。证明 s a 等于 a * a + c。",
+        "对 rw 用 hs，s a 就展开成 g (f a)。用 hg 展开外面的 g，用 hf 展开里面的 f。两边相同后用 rfl 结束。",
+        "rw [hs], rw [hg], rw [hf], rfl"
+      ]
+    },
+    "chain.2": {
+      "name": "练习：换个顺序",
+      "teaches": "复合时换了顺序就是另一个函数。展开 w x = f (g x)",
+      "hints": [
+        "同样的 f 和 g，只把复合的顺序换了。这次先加 c 再平方。得到的式子和上一关的 a * a + c 不同。复合时顺序很重要。",
+        "用 hw 把 w a 展开成 f (g a)，再用 hf 展开外面的 f，用 hg 展开里面的 g。最后用 rfl。",
+        "rw [hw], rw [hf], rw [hg], rfl"
+      ]
+    },
+    "chain.3": {
+      "name": "练习：把误差分成两块",
+      "teaches": "证明把链式法则的误差分成两块的等式",
+      "hints": [
+        "这是证明链式法则时要用的等式。p 代表 g (f x)，q 代表 g (f a)，y 代表 f x，b 代表 f a，t 代表 x - a。左边前一块是 g 的误差，后一块是 f 的误差乘 n。两块相加，中间的 n * (y - b) 消掉，剩下复合函数的误差。",
+        "用 mul_sub 把 n * (y - b - m * t) 拆开。然后 sub_add_sub 消掉中间的部分。反向用 mul_assoc 把 n * (m * t) 合成 n * m * t，再用 rfl。",
+        "rw [mul_sub n (y - b) (m * t)], rw [sub_add_sub], rw [← mul_assoc], rfl"
+      ]
+    },
+    "chain.4": {
+      "name": "练习：把除过的误差还原",
+      "teaches": "除以 abs k + 1 后交出去的误差，乘上不超过 abs k + 1 倍的东西就还原了",
+      "hints": [
+        "交给 g 的是 e 除以 abs k + 1。这样 g 的误差不超过 e * (abs k + 1)⁻¹ * w，而 w 不超过 (abs k + 1) * t。把两者接起来，除的和乘的消掉，就不超过 e * t。",
+        "用 scale_pos 得到 0 < e * (abs k + 1)⁻¹，再用 le_of_lt 改成 0 ≤ 的形式。用 mul_le_mul_left 在 hw 的两边乘上这个数。反向用 mul_assoc 合起来，用 abs_add_one_pos 和 inv_mul_cancel_right 消掉除的和乘的。用 le_trans 和 hu 接起来。",
+        "have h := scale_pos he k, apply le_of_lt at h, have h2 := mul_le_mul_left h hw, rw [← mul_assoc] at h2, have h3 := abs_add_one_pos k, have h4 := inv_mul_cancel_right h3 e, rw [h4] at h2, have h5 := le_trans hu h2, exact h5"
+      ]
+    },
+    "chain.5": {
+      "name": "函数值只按斜率那么多移动",
+      "teaches": "如果导数是 m，那么在 a 附近 abs (f x - f a) ≤ (abs m + 1) * abs (x - a)",
+      "hints": [
+        "有导数的话，函数值的差不会超过 x 的差的若干倍。把 1 当作 e 交给定义，误差就不超过 abs (x - a)，再加上 m * (x - a) 的大小就行了。在链式法则里用它来量 f x - f a 的大小。",
+        "展开 hf 的定义，交给它 zero_lt_one。用 obtain、cases 取出范围 c，然后 use c、constructor、exact hc。intro 两次后把 h 用上，误差不超过 1 * abs (x - a)。用 one_mul 去掉 1，再用上 abs_le_add_of_sub 和 abs_mul。用 add_mul、one_mul、add_comm 把目标变成同样的形状。",
+        "rw [der_def] at hf, have h := zero_lt_one, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, apply h at h2, rw [one_mul] at h2, apply abs_le_add_of_sub at h2, rw [abs_mul] at h2, rw [add_mul], rw [one_mul], rw [add_comm], exact h2"
+      ]
+    },
+    "chain.6": {
+      "name": "练习：斜率为 0 时",
+      "teaches": "使用刚得到的卡。如果导数是 0，那么 abs (f x - f a) ≤ abs (x - a)",
+      "hints": [
+        "把导数 0 放进刚得到的卡。abs 0 + 1 是 1，所以函数值的差不会超过 x 的差。",
+        "把 der_bound 和 hf 交给 have。在得到的假设里用 abs_zero、zero_add 把 abs 0 + 1 变成 1。用 obtain、cases 取出来，然后 use c、constructor、exact hc、intro 两次。把 h 用上，用 one_mul 去掉 1，就和目标相同。",
+        "have h := der_bound hf, rw [abs_zero] at h, rw [zero_add] at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, apply h at h2, rw [one_mul] at h2, exact h2"
+      ]
+    },
+    "chain.7": {
+      "name": "首领：链式法则",
+      "teaches": "如果 f 的导数是 m，g 在 f a 处的导数是 n，那么 g (f x) 的导数是 n * m",
+      "hints": [
+        "复合函数的导数是两个导数的乘积。把误差分成两块：g 的误差，和 f 的误差乘 n。把收到的 e 的一半除以 abs m + 1 交给 g，除以 abs n + 1 交给 f。要放进 g，f x 必须在 f a 附近，所以还要用到 f 连续。f x - f a 的大小由前面得到的卡压在 abs m + 1 倍以内。三个范围用 exists_lt_three 一次对齐。",
+        "先得到 der_cont 和 der_bound，再展开三个定义。intro 两次。用 mul_half_pos 做出 e 的一半，用 scale_pos 做出除以 m 和除以 n 的正数，交给 hg 和 hf。用 g 的范围得到 cont_near。用 obtain 和 cases 取出三个范围，用 exists_lt_three 得到 r，然后 use r。接过 x，把三个条件分开，用到各个假设上。用 abs_le_of_scaled 把 g 那边、用 abs_smul_le 把 f 那边压到 e 的一半以内，再用 abs_add_le_halves 合起来。用 chain_split 合并，再用 hs 展开目标里的 s，就相同了。",
+        "have h := der_cont hf, have h2 := der_bound hf, rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, have h4 := mul_half_pos h3, have h5 := scale_pos h4 m, apply hg at h5, have h6 := scale_pos h4 n, apply hf at h6, obtain h5, cases hc, have h8 := cont_near h hc, obtain h2, obtain h6, obtain h8, cases hd, cases hp, cases hq, have h11 := exists_lt_three hd hp hq, obtain h11, cases hr, use r, constructor, exact hr, intro, intro, apply h11 at h12, cases h12, cases h13, apply h8 at h12, apply h9 at h13, apply h10 at h14, apply h7 at h14, have h15 := abs_le_of_scaled h4 h14 h12, have h16 := abs_nonneg (x - a), have h17 := abs_smul_le h4 h16 h13, have h18 := abs_add_le_halves h15 h17, rw [chain_split] at h18, rw [hs], rw [hs], exact h18"
+      ]
+    },
+    "chain.c1": {
+      "name": "挑战：把函数平方",
+      "teaches": "使用链式法则。f 的平方的导数是 (f a + f a) * m",
+      "hints": [
+        "s 是把 f 的值平方的函数。外层函数 g 是平方，所以它在 f a 处的导数可以用 der_sq 得到。把它和 hf 交给链式法则。",
+        "把 der_sq、hg 和点 f a 交给 have。写这个点时，先按 f 筹码再放进 a。然后把 hf、刚得到的假设和 hs 交给 der_comp。",
+        "have h := der_sq hg (f a), have h2 := der_comp hf h hs, exact h2"
+      ]
+    },
+    "chain.c2": {
+      "name": "挑战：三重复合",
+      "teaches": "用两次链式法则。三个函数复合，三个导数相乘",
+      "hints": [
+        "三个函数依次复合。w 是先 f 后 g，s 是先 w 后 k。先用链式法则把里面两个合起来，再把结果交给链式法则一次。",
+        "把 hf、hg、hw 交给 der_comp，得到 Der w a (n * m)。把它和 hk、hs 再交给 der_comp，就和目标相同。",
+        "have h := der_comp hf hg hw, have h2 := der_comp h hk hs, exact h2"
+      ]
+    },
+    "link.1": {
+      "name": "放进 x² 的函数",
+      "teaches": "g 的导函数是 u，把 x * x 放进 g 的函数的导数是 u (a * a) * (a + a)",
+      "hints": [
+        "链式法则已经到手，现在来用它。g 的导函数是 u。s 是把 x * x 放进 g 的函数。求出里层的导数，以及在里层的值 f a 处取的外层的导数，交给链式法则。",
+        "把 hf 和 a 交给 der_sq，得到 Der f a (a + a)。把 hg 和点 f a 交给 have，得到 Der g (f a) (u (f a))。把两者和 hs 交给 der_comp，再用 hf 展开剩下的 f a，就和目标相同。",
+        "have h := der_sq hf a, have h2 := hg (f a), have h3 := der_comp h h2 hs, rw [hf] at h3, exact h3"
+      ]
+    },
+    "link.2": {
+      "name": "练习：放进一次式的函数",
+      "teaches": "把 k * x + c 放进 g 的函数的导数是 u (k * a + c) * k",
+      "hints": [
+        "里层是一次式 k * x + c。里层的导数处处是 k，所以复合函数的导数是外层的导数乘 k。",
+        "把 hf 和 a 交给 der_linear。把点 f a 交给 hg。把两者和 hs 交给 der_comp，再用 hf 展开 f a。",
+        "have h := der_linear hf a, have h2 := hg (f a), have h3 := der_comp h h2 hs, rw [hf] at h3, exact h3"
+      ]
+    },
+    "link.3": {
+      "name": "放进 -x 的函数",
+      "teaches": "把 -x 放进 g 的函数的导数是 -u (-a)",
+      "hints": [
+        "s 是把 g 左右翻转的函数 g (-x)。里层 -x 的导数是 -1，所以翻转后斜率变号，取导数的地方也移到 -a。v 是 x 本身这个函数，f 是把它变号的函数。",
+        "把 hv 和 a 交给 der_id，再用 der_neg 得到 Der f a (-1)。把点 f a 交给 hg。用 der_comp 合起来，导数是 u (f a) * -1。用 mul_neg、mul_one 整理，再用 hf、hv 把 f a 展开成 -a。",
+        "have h := der_id hv a, have h2 := der_neg h hf, have h3 := hg (f a), have h4 := der_comp h2 h3 hs, rw [mul_neg] at h4, rw [mul_one] at h4, rw [hf] at h4, rw [hv] at h4, exact h4"
+      ]
+    },
+    "link.4": {
+      "name": "处处相同的函数",
+      "teaches": "如果对每个 x 都有 g x = f x，g 的导数和 f 的相同",
+      "hints": [
+        "值处处相同的两个函数，导数也相同。看起来理所当然，但要把导数搬到名字不同的函数上，需要一张卡。回到定义，把收到的 e 原样交给 f。",
+        "展开两个定义，intro 两次。把 hf 用到 h2 上，用 obtain、cases 取出范围 c，然后 use c、constructor、exact hc。intro 两次后把 h2 用上，得到 f 的误差。用 h 展开目标里的 g x 和 g a，就相同了。",
+        "rw [der_def], rw [der_def] at hf, intro, intro, apply hf at h2, obtain h2, cases hc, use c, constructor, exact hc, intro, intro, apply h2 at h3, rw [h], rw [h], exact h3"
+      ]
+    },
+    "link.5": {
+      "name": "练习：只是名字不同的函数",
+      "teaches": "使用刚得到的卡。把导数搬到和 f 相同的函数 g 上",
+      "hints": [
+        "g 和等于 x * x 的 f 处处相同。先求 f 的导数，再用刚得到的卡搬到 g 上。",
+        "把 hf 和 a 交给 der_sq。把那个假设和 hg 交给 der_congr，就和目标相同。",
+        "have h := der_sq hf a, have h2 := der_congr h hg, exact h2"
+      ]
+    },
+    "link.6": {
+      "name": "还原函数的斜率",
+      "teaches": "如果 g (f x) = x，两个导数的乘积是 1。反函数的斜率是倒数",
+      "hints": [
+        "g 把 f 还原。先做 f 再做 g，就是 x 本身。复合函数 s 的导数，按链式法则是 n * m，把它看成 x 本身这个函数则是 1。导数只有一个，所以两者相等。",
+        "把 hf、hg、hs 交给 der_comp。把 h1 和 a 交给 der_id。把两者交给 der_unique，就得到 n * m = 1。",
+        "have h2 := der_comp hf hg hs, have h3 := der_id h1 a, have h4 := der_unique h2 h3, exact h4"
+      ]
+    },
+    "link.7": {
+      "name": "练习：把平方还原的函数",
+      "teaches": "把平方还原的函数的导数 n 满足 n * (a + a) = 1",
+      "hints": [
+        "g 是把平方还原的函数，也就是平方根。平方的导数是 a + a，所以 g 的导数应该是它的倒数。和上一关是同一条路。",
+        "把 hf 和 a 交给 der_sq。把它和 hg、hs 交给 der_comp。把 h1 和 a 交给 der_id，再把两者交给 der_unique。",
+        "have h2 := der_sq hf a, have h3 := der_comp h2 hg hs, have h4 := der_id h1 a, have h5 := der_unique h3 h4, exact h5"
+      ]
+    },
+    "link.8": {
+      "name": "首领：左右相同的函数",
+      "teaches": "满足 g (-x) = g x 的函数，在 -a 处的导数和在 a 处的导数符号相反",
+      "hints": [
+        "左右翻转后不变的函数叫偶函数。x * x 就是。这样的函数在 a 处的斜率和在 -a 处的斜率只差一个符号。s 是 g (-x)，he 说明 g 和 s 相同。在 -a 处对 s 求导，再把结果搬到 g 上。要交给链式法则，必须把 hg 里的 a 写成 f (-a)。",
+        "把 hv 和点 -a 交给 der_id，再用 der_neg 得到 Der f (-a) (-1)。把 hf 和 -a 交给 have，得到 f (-a) = -v (-a)，再用 hv、neg_neg 变成 f (-a) = a。反向用它把 hg 里的 a 换成 f (-a)。用 der_comp 合起来，用 der_congr 搬到 g 上，再用 mul_neg、mul_one 整理。",
+        "have h := der_id hv (-a), have h2 := der_neg h hf, have h3 := hf (-a), rw [hv] at h3, rw [neg_neg] at h3, rw [← h3] at hg, have h4 := der_comp h2 hg hs, have h5 := der_congr h4 he, rw [mul_neg] at h5, rw [mul_one] at h5, exact h5"
+      ]
+    },
+    "link.c1": {
+      "name": "挑战：翻转后变号的函数",
+      "teaches": "满足 g (-x) = -g x 的函数，在 -a 处的导数和在 a 处的相同",
+      "hints": [
+        "翻转后变号的函数叫奇函数。x 本身这个函数就是。这样的函数在 a 和 -a 处的斜率相同。走和首领关一样的路，只是最后搬到 g 上时，用变号函数的导数那张卡。",
+        "和首领关一样得到 Der f (-a) (-1)，把 hg 里的 a 换成 f (-a)，用 der_comp 合起来。把那个假设和 ho 交给 der_neg，g 的导数是 -(m * -1)。用 mul_neg、mul_one、neg_neg 变成 m。",
+        "have h := der_id hv (-a), have h2 := der_neg h hf, have h3 := hf (-a), rw [hv] at h3, rw [neg_neg] at h3, rw [← h3] at hg, have h4 := der_comp h2 hg hs, have h5 := der_neg h4 ho, rw [mul_neg] at h5, rw [mul_one] at h5, rw [neg_neg] at h5, exact h5"
+      ]
+    },
+    "link.c2": {
+      "name": "挑战：越来越小的指数函数",
+      "teaches": "如果 e 是求导后不变的函数，q x = e (-x) 的导函数是 -q",
+      "hints": [
+        "e 是求导后不变的函数。q 是把 -x 放进 e 的函数。用链式法则求导得到 e (f a) * -1。整理后把 e (f a) 重新合成 q a，q 的导函数就是 -q。",
+        "用 der_id 和 der_neg 得到 Der f a (-1)。把点 f a 交给 he，用 der_comp 合起来。用 mul_neg、mul_one 整理后，反向用 hq 把 e (f a) 合成 q a。",
+        "have h := der_id hv a, have h2 := der_neg h hf, have h3 := he (f a), have h4 := der_comp h2 h3 hq, rw [mul_neg] at h4, rw [mul_one] at h4, rw [← hq] at h4, exact h4"
+      ]
     }
   },
   "cards": {
@@ -9744,6 +9921,21 @@
     },
     "Rng.der_unique": {
       "about": "导数只有一个。把同一个函数在同一点的两个导数交给 have，就得到说它们相等的等式。"
+    },
+    "Rng.chain_split": {
+      "about": "合并链式法则的误差。把 p - q - n * (y - b) + n * (y - b - m * t) 变成 p - q - n * m * t。"
+    },
+    "Rng.abs_le_of_scaled": {
+      "about": "如果 abs u ≤ e * (abs k + 1)⁻¹ * w 且 w ≤ (abs k + 1) * t，那么 abs u ≤ e * t。把 0 < e 和两个不等式交给 have。"
+    },
+    "Rng.der_bound": {
+      "about": "如果在 a 处的导数是 m，那么在 a 附近 abs (f x - f a) ≤ (abs m + 1) * abs (x - a)。把导数交给 have，就得到“存在这样的范围 d”的假设。"
+    },
+    "Rng.der_comp": {
+      "about": "链式法则：如果 f 在 a 处的导数是 m，g 在 f a 处的导数是 n，那么 g (f x) 的导数是 n * m。把两个导数和 s x = g (f x) 交给 have。"
+    },
+    "Rng.der_congr": {
+      "about": "值处处相同的函数，导数也相同。把导数和 g x = f x 交给 have，就得到 Der g a m。"
     }
   }
 }

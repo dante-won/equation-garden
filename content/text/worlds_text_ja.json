@@ -163,6 +163,12 @@
     },
     "der": {
       "name": "微分の定義"
+    },
+    "chain": {
+      "name": "連鎖律"
+    },
+    "link": {
+      "name": "鎖をつなぐ"
     }
   },
   "stages": {
@@ -8274,6 +8280,177 @@
         "he と a で微分係数を取り出し、hq、hw と der_mul に入れ、der_const に h1 と a を入れて、2 つを der_unique に入れます。mul_add を逆向きに使って e a * (q a + n) = 0 にくくります。h1 に a を入れて hw で開くと e a * q a = 1 で、ne_zero_of_mul_eq_one で e a ≠ 0 を得ます。eq_zero_of_mul_eq_zero で q a + n = 0 を得て、eq_neg_of_add_eq_zero を当てます。",
         "have h2 := he a, have h3 := der_mul h2 hq hw, have h4 := der_const h1 a, have h5 := der_unique h3 h4, rw [← mul_add] at h5, have h6 := h1 a, rw [hw] at h6, apply ne_zero_of_mul_eq_one at h6, have h7 := eq_zero_of_mul_eq_zero h6 h5, apply eq_neg_of_add_eq_zero at h7, exact h7"
       ]
+    },
+    "chain.1": {
+      "name": "まず f、次に g",
+      "teaches": "合成した関数の値を求める。s x = g (f x) を外側から順に開く",
+      "hints": [
+        "新しいワールドです。目標は合成した関数の微分、連鎖律です。まず合成に慣れましょう。f は 2 乗する関数、g は c を足す関数、s は f のあとに g をした関数です。s a が a * a + c であることを示しましょう。",
+        "rw に hs を使うと s a が g (f a) に開きます。hg で外側の g を、hf で内側の f を開きます。両辺が同じになったら rfl で終えます。",
+        "rw [hs], rw [hg], rw [hf], rfl"
+      ]
+    },
+    "chain.2": {
+      "name": "練習: 順番を変えると",
+      "teaches": "合成は順番を変えると別の関数になる。w x = f (g x) を開いてみる",
+      "hints": [
+        "同じ f と g を順番だけ変えて合成しました。今度は c を先に足してから 2 乗します。前のステージの a * a + c とは違う式が出ます。合成は順番が大事です。",
+        "hw で w a を f (g a) に開き、外側の f を hf で、内側の g を hg で開きます。最後は rfl です。",
+        "rw [hw], rw [hf], rw [hg], rfl"
+      ]
+    },
+    "chain.3": {
+      "name": "練習: 誤差を 2 つに分ける",
+      "teaches": "連鎖律の誤差を 2 つの部分に分ける等式を示す",
+      "hints": [
+        "連鎖律の証明で使う等式です。p は g (f x)、q は g (f a)、y は f x、b は f a、t は x - a の代わりです。左辺の前の部分は g の誤差、後ろの部分は f の誤差に n を掛けたものです。2 つを足すと真ん中の n * (y - b) が消えて、合成した関数の誤差が残ります。",
+        "mul_sub で n * (y - b - m * t) を分けます。すると sub_add_sub が真ん中を消します。mul_assoc を逆向きに使って n * (m * t) を n * m * t にまとめ、rfl です。",
+        "rw [mul_sub n (y - b) (m * t)], rw [sub_add_sub], rw [← mul_assoc], rfl"
+      ]
+    },
+    "chain.4": {
+      "name": "練習: 割って渡した誤差を戻す",
+      "teaches": "abs k + 1 で割って渡した誤差は、abs k + 1 倍以下のものを掛けると元に戻る",
+      "hints": [
+        "g には e を abs k + 1 で割って渡します。すると g の誤差は e * (abs k + 1)⁻¹ * w 以下で、w は (abs k + 1) * t 以下です。2 つをつなぐと割ったものと掛けたものが消えて e * t 以下になります。",
+        "scale_pos で 0 < e * (abs k + 1)⁻¹ を得て、le_of_lt で 0 ≤ の形に変えます。mul_le_mul_left で hw の両辺にその数を掛けます。mul_assoc を逆向きに使ってまとめ、abs_add_one_pos と inv_mul_cancel_right で割ったものと掛けたものを消します。le_trans で hu とつなぎます。",
+        "have h := scale_pos he k, apply le_of_lt at h, have h2 := mul_le_mul_left h hw, rw [← mul_assoc] at h2, have h3 := abs_add_one_pos k, have h4 := inv_mul_cancel_right h3 e, rw [h4] at h2, have h5 := le_trans hu h2, exact h5"
+      ]
+    },
+    "chain.5": {
+      "name": "関数の値は傾きの分しか動かない",
+      "teaches": "微分係数が m なら、a の近くで abs (f x - f a) ≤ (abs m + 1) * abs (x - a)",
+      "hints": [
+        "微分係数があれば、関数の値の差は x の差の何倍かを超えられません。定義に e の代わりに 1 を渡すと誤差は abs (x - a) 以下で、そこに m * (x - a) の大きさを足せばよいのです。連鎖律で f x - f a の大きさを測るときに使います。",
+        "hf の定義を開き、zero_lt_one を渡します。obtain、cases で範囲 c を取り出し、use c、constructor、exact hc。intro 2 回のあと h を当てると誤差は 1 * abs (x - a) 以下です。one_mul で 1 を消し、abs_le_add_of_sub、abs_mul を当てます。目標を add_mul、one_mul、add_comm で同じ形にします。",
+        "rw [der_def] at hf, have h := zero_lt_one, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, apply h at h2, rw [one_mul] at h2, apply abs_le_add_of_sub at h2, rw [abs_mul] at h2, rw [add_mul], rw [one_mul], rw [add_comm], exact h2"
+      ]
+    },
+    "chain.6": {
+      "name": "練習: 傾きが 0 のとき",
+      "teaches": "もらったばかりのカードを使う。微分係数が 0 なら abs (f x - f a) ≤ abs (x - a)",
+      "hints": [
+        "もらったばかりのカードに微分係数 0 を入れてみましょう。abs 0 + 1 は 1 なので、関数の値の差は x の差を超えられません。",
+        "have に der_bound と hf を入れます。できた仮定で abs_zero、zero_add を使って abs 0 + 1 を 1 にします。obtain、cases で取り出し、use c、constructor、exact hc、intro 2 回。h を当てて one_mul で 1 を消せば目標と同じです。",
+        "have h := der_bound hf, rw [abs_zero] at h, rw [zero_add] at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, apply h at h2, rw [one_mul] at h2, exact h2"
+      ]
+    },
+    "chain.7": {
+      "name": "ボス: 連鎖律",
+      "teaches": "f の微分係数が m で、g の f a での微分係数が n なら、g (f x) の微分係数は n * m",
+      "hints": [
+        "合成した関数の微分係数は 2 つの微分係数の積です。誤差を 2 つに分けます。g の誤差と、f の誤差に n を掛けたものです。受け取った e の半分を abs m + 1 で割って g に、abs n + 1 で割って f に渡します。g に入れるには f x が f a の近くにないといけないので、f が連続であることも使います。f x - f a の大きさは、前にもらったカードが abs m + 1 倍以下に抑えます。範囲 3 つは exists_lt_three で一度に合わせます。",
+        "まず der_cont と der_bound を得て、定義 3 つを開きます。intro 2 回。mul_half_pos で e の半分を作り、scale_pos で m と n で割った正の数を作って hg と hf に渡します。g の範囲で cont_near を得ます。obtain と cases で範囲 3 つを取り出し、exists_lt_three で r を得て use r。x を受け取り、条件 3 つを分けて仮定に当てます。abs_le_of_scaled で g の側を、abs_smul_le で f の側を e の半分以下にし、abs_add_le_halves で集めます。chain_split で合わせ、目標の s を hs で開けば同じです。",
+        "have h := der_cont hf, have h2 := der_bound hf, rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, have h4 := mul_half_pos h3, have h5 := scale_pos h4 m, apply hg at h5, have h6 := scale_pos h4 n, apply hf at h6, obtain h5, cases hc, have h8 := cont_near h hc, obtain h2, obtain h6, obtain h8, cases hd, cases hp, cases hq, have h11 := exists_lt_three hd hp hq, obtain h11, cases hr, use r, constructor, exact hr, intro, intro, apply h11 at h12, cases h12, cases h13, apply h8 at h12, apply h9 at h13, apply h10 at h14, apply h7 at h14, have h15 := abs_le_of_scaled h4 h14 h12, have h16 := abs_nonneg (x - a), have h17 := abs_smul_le h4 h16 h13, have h18 := abs_add_le_halves h15 h17, rw [chain_split] at h18, rw [hs], rw [hs], exact h18"
+      ]
+    },
+    "chain.c1": {
+      "name": "挑戦: 関数を 2 乗する",
+      "teaches": "連鎖律を使う。f を 2 乗した関数の微分係数は (f a + f a) * m",
+      "hints": [
+        "s は f の値を 2 乗した関数です。外側の関数 g は 2 乗なので、f a での微分係数を der_sq で得られます。それと hf を連鎖律に入れましょう。",
+        "have に der_sq と hg、点 f a を入れます。点を書くときは f のチップを押して a を入れます。次に der_comp に hf、いま得た仮定、hs を入れます。",
+        "have h := der_sq hg (f a), have h2 := der_comp hf h hs, exact h2"
+      ]
+    },
+    "chain.c2": {
+      "name": "挑戦: 三重の合成",
+      "teaches": "連鎖律を 2 回使う。関数 3 つを合成すると微分係数 3 つを掛ける",
+      "hints": [
+        "関数 3 つを順に合成しました。w は f のあとに g、s は w のあとに k です。内側の 2 つを先に連鎖律でまとめ、その結果をもう一度連鎖律に入れましょう。",
+        "der_comp に hf、hg、hw を入れると Der w a (n * m) ができます。それと hk、hs をもう一度 der_comp に入れれば目標と同じです。",
+        "have h := der_comp hf hg hw, have h2 := der_comp h hk hs, exact h2"
+      ]
+    },
+    "link.1": {
+      "name": "x² を入れた関数",
+      "teaches": "導関数が u の g に x * x を入れた関数の微分係数は u (a * a) * (a + a)",
+      "hints": [
+        "連鎖律をもらいました。今度は使います。g の導関数は u です。s は g に x * x を入れた関数です。内側の微分係数と、内側の値 f a で測った外側の微分係数を求めて連鎖律に入れましょう。",
+        "der_sq に hf と a を入れて Der f a (a + a) を得ます。have に hg と点 f a を入れると Der g (f a) (u (f a)) ができます。2 つと hs を der_comp に入れ、残った f a を hf で開けば目標と同じです。",
+        "have h := der_sq hf a, have h2 := hg (f a), have h3 := der_comp h h2 hs, rw [hf] at h3, exact h3"
+      ]
+    },
+    "link.2": {
+      "name": "練習: 一次式を入れた関数",
+      "teaches": "g に k * x + c を入れた関数の微分係数は u (k * a + c) * k",
+      "hints": [
+        "内側が一次式 k * x + c です。内側の微分係数はどこでも k なので、合成した関数の微分係数は外側の微分係数に k を掛けたものです。",
+        "der_linear に hf と a を入れます。hg に点 f a を入れます。2 つと hs を der_comp に入れ、hf で f a を開きます。",
+        "have h := der_linear hf a, have h2 := hg (f a), have h3 := der_comp h h2 hs, rw [hf] at h3, exact h3"
+      ]
+    },
+    "link.3": {
+      "name": "-x を入れた関数",
+      "teaches": "g に -x を入れた関数の微分係数は -u (-a)",
+      "hints": [
+        "s は g を左右に裏返した関数 g (-x) です。内側の -x の微分係数は -1 なので、裏返すと傾きの符号が変わり、測る場所も -a に移ります。v は x そのままの関数、f はその符号を変えた関数です。",
+        "der_id に hv と a を入れ、der_neg で Der f a (-1) を得ます。hg に点 f a を入れます。der_comp で集めると微分係数は u (f a) * -1 です。mul_neg、mul_one で整え、hf、hv で f a を -a に開きます。",
+        "have h := der_id hv a, have h2 := der_neg h hf, have h3 := hg (f a), have h4 := der_comp h2 h3 hs, rw [mul_neg] at h4, rw [mul_one] at h4, rw [hf] at h4, rw [hv] at h4, exact h4"
+      ]
+    },
+    "link.4": {
+      "name": "どこでも同じ関数",
+      "teaches": "すべての x で g x = f x なら、g の微分係数は f のものと同じ",
+      "hints": [
+        "値がどこでも同じ 2 つの関数は微分係数も同じです。当たり前に見えますが、名前の違う関数に微分を移すにはカードが必要です。定義に戻り、受け取った e をそのまま f に渡しましょう。",
+        "定義 2 つを開き、intro 2 回。h2 に hf を当て、obtain、cases で範囲 c を取り出し、use c、constructor、exact hc。intro 2 回のあと h2 を当てると f の誤差が出ます。目標の g x と g a を h で開けば同じです。",
+        "rw [der_def], rw [der_def] at hf, intro, intro, apply hf at h2, obtain h2, cases hc, use c, constructor, exact hc, intro, intro, apply h2 at h3, rw [h], rw [h], exact h3"
+      ]
+    },
+    "link.5": {
+      "name": "練習: 名前だけ違う関数",
+      "teaches": "もらったばかりのカードを使う。f と同じ関数 g に微分を移す",
+      "hints": [
+        "g は x * x である f とどこでも同じです。f の微分係数を求めてから、もらったばかりのカードで g に移しましょう。",
+        "der_sq に hf と a を入れます。その仮定と hg を der_congr に入れれば目標と同じです。",
+        "have h := der_sq hf a, have h2 := der_congr h hg, exact h2"
+      ]
+    },
+    "link.6": {
+      "name": "元に戻す関数の傾き",
+      "teaches": "g (f x) = x なら 2 つの微分係数の積は 1。逆関数の傾きは逆数",
+      "hints": [
+        "g が f を元に戻します。f のあとに g をすると x そのままです。合成した関数 s の微分係数は、連鎖律では n * m で、x そのままの関数として見ると 1 です。微分係数は 1 つだけなので 2 つは等しくなります。",
+        "der_comp に hf、hg、hs を入れます。der_id に h1 と a を入れます。2 つを der_unique に入れれば n * m = 1 です。",
+        "have h2 := der_comp hf hg hs, have h3 := der_id h1 a, have h4 := der_unique h2 h3, exact h4"
+      ]
+    },
+    "link.7": {
+      "name": "練習: 2 乗を元に戻す関数",
+      "teaches": "2 乗を元に戻す関数の微分係数 n は n * (a + a) = 1 を満たす",
+      "hints": [
+        "g は 2 乗を元に戻す関数、つまり平方根です。2 乗の微分係数は a + a なので、g の微分係数はその逆数のはずです。前のステージと同じ道です。",
+        "der_sq に hf と a を入れます。それと hg、hs を der_comp に入れます。der_id に h1 と a を入れ、2 つを der_unique に入れます。",
+        "have h2 := der_sq hf a, have h3 := der_comp h2 hg hs, have h4 := der_id h1 a, have h5 := der_unique h3 h4, exact h5"
+      ]
+    },
+    "link.8": {
+      "name": "ボス: 左右が同じ関数",
+      "teaches": "g (-x) = g x である関数の -a での微分係数は、a でのものと符号が逆",
+      "hints": [
+        "左右に裏返しても同じ関数を偶関数といいます。x * x がそうです。そういう関数は a での傾きと -a での傾きが符号だけ違います。s は g (-x) で、he が g と s が同じだと言っています。s を -a で微分し、その結果を g に移しましょう。連鎖律に入れるには hg の a を f (-a) と書く必要があります。",
+        "der_id に hv と点 -a を入れ、der_neg で Der f (-a) (-1) を得ます。have に hf と -a を入れて f (-a) = -v (-a) を得て、hv、neg_neg で f (-a) = a にします。それを逆向きに使って hg の a を f (-a) に変えます。der_comp で集め、der_congr で g に移し、mul_neg、mul_one で整えます。",
+        "have h := der_id hv (-a), have h2 := der_neg h hf, have h3 := hf (-a), rw [hv] at h3, rw [neg_neg] at h3, rw [← h3] at hg, have h4 := der_comp h2 hg hs, have h5 := der_congr h4 he, rw [mul_neg] at h5, rw [mul_one] at h5, exact h5"
+      ]
+    },
+    "link.c1": {
+      "name": "挑戦: 裏返すと符号が変わる関数",
+      "teaches": "g (-x) = -g x である関数の -a での微分係数は a でのものと同じ",
+      "hints": [
+        "裏返すと符号が変わる関数を奇関数といいます。x そのままの関数がそうです。そういう関数の傾きは a と -a で同じです。ボスと同じ道を進みますが、最後に g に移すときは符号を変えた関数の微分カードを使います。",
+        "ボスと同じように Der f (-a) (-1) を得て、hg の a を f (-a) に変え、der_comp で集めます。その仮定と ho を der_neg に入れると g の微分係数は -(m * -1) です。mul_neg、mul_one、neg_neg で m にします。",
+        "have h := der_id hv (-a), have h2 := der_neg h hf, have h3 := hf (-a), rw [hv] at h3, rw [neg_neg] at h3, rw [← h3] at hg, have h4 := der_comp h2 hg hs, have h5 := der_neg h4 ho, rw [mul_neg] at h5, rw [mul_one] at h5, rw [neg_neg] at h5, exact h5"
+      ]
+    },
+    "link.c2": {
+      "name": "挑戦: 減っていく指数関数",
+      "teaches": "e が微分しても変わらない関数なら、q x = e (-x) の導関数は -q",
+      "hints": [
+        "e は微分しても変わらない関数です。q は e に -x を入れた関数です。連鎖律で微分すると e (f a) * -1 が出ます。これを整えて e (f a) を q a にまとめ直すと、q の導関数は -q です。",
+        "der_id と der_neg で Der f a (-1) を得ます。he に点 f a を入れ、der_comp で集めます。mul_neg、mul_one で整えたあと、hq を逆向きに使って e (f a) を q a にまとめます。",
+        "have h := der_id hv a, have h2 := der_neg h hf, have h3 := he (f a), have h4 := der_comp h2 h3 hq, rw [mul_neg] at h4, rw [mul_one] at h4, rw [← hq] at h4, exact h4"
+      ]
     }
   },
   "cards": {
@@ -9744,6 +9921,21 @@
     },
     "Rng.der_unique": {
       "about": "微分係数は 1 つだけです。同じ関数の同じ点での微分係数 2 つを have に入れると、2 つが等しいという等式ができます。"
+    },
+    "Rng.chain_split": {
+      "about": "連鎖律の誤差を合わせます。p - q - n * (y - b) + n * (y - b - m * t) を p - q - n * m * t に変えます。"
+    },
+    "Rng.abs_le_of_scaled": {
+      "about": "abs u ≤ e * (abs k + 1)⁻¹ * w で w ≤ (abs k + 1) * t なら abs u ≤ e * t です。have に 0 < e と不等式 2 つを入れます。"
+    },
+    "Rng.der_bound": {
+      "about": "a での微分係数が m なら、a の近くで abs (f x - f a) ≤ (abs m + 1) * abs (x - a) です。have に微分を入れると、そういう範囲 d があるという仮定ができます。"
+    },
+    "Rng.der_comp": {
+      "about": "連鎖律: f の a での微分係数が m で、g の f a での微分係数が n なら、g (f x) の微分係数は n * m です。have に微分 2 つと s x = g (f x) を入れます。"
+    },
+    "Rng.der_congr": {
+      "about": "どこでも値が同じ関数は微分係数も同じです。have に微分と g x = f x を入れると Der g a m ができます。"
     }
   }
 }

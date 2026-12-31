@@ -1,6 +1,6 @@
 # export-content report
 
-contentVersion `ff64b7e5ea731d2d`, Lean 4.33.0
+contentVersion `3e689efe080c878a`, Lean 4.33.0
 
 | stage | name | par | moves in the model proof | cards the proof uses |
 | --- | --- | --- | --- | --- |
@@ -905,6 +905,25 @@ contentVersion `ff64b7e5ea731d2d`, Lean 4.33.0
 | wave.c2 | 도전: x e - e | 6 | 6 | add_sub_cancel, add_comm, der_sub, der_id_mul |
 | wave.c3 | 도전: 서로가 되는 짝 | 8 | 8 | sub_self, mul_comm, der_sub, der_fsq |
 | wave.c4 | 도전: e의 역수 | 11 | 11 | eq_neg_of_add_eq_zero, eq_zero_of_mul_eq_zero, ne_zero_of_mul_eq_one, mul_add, der_unique, der_mul, der_const |
+| chain.1 | 먼저 f, 다음에 g | 4 | 4 |  |
+| chain.2 | 연습: 순서를 바꾸면 | 4 | 4 |  |
+| chain.3 | 연습: 오차를 둘로 나누기 | 4 | 4 | mul_sub, sub_add_sub, mul_assoc |
+| chain.4 | 연습: 나눠 받은 오차 되돌리기 | 9 | 9 | le_trans, inv_mul_cancel_right, abs_add_one_pos, mul_assoc, mul_le_mul_left, le_of_lt, scale_pos |
+| chain.5 | 함숫값은 기울기만큼만 움직인다 | 18 | 18 | der_def, zero_lt_one, add_mul, one_mul, add_comm, abs_mul, abs_le_add_of_sub |
+| chain.6 | 연습: 기울기가 0일 때 | 13 | 13 | zero_add, abs_zero, der_bound, one_mul |
+| chain.7 | 보스: 연쇄 법칙 | 44 | 44 | der_def, scale_pos, mul_half_pos, der_bound, cont_near, der_cont, exists_lt_three, chain_split, abs_add_le_halves, abs_le_of_scaled, abs_smul_le, abs_nonneg |
+| chain.c1 | 도전: 함수를 제곱하기 | 3 | 3 | der_comp, der_sq |
+| chain.c2 | 도전: 세 겹의 합성 | 3 | 3 | der_comp |
+| link.1 | x²을 넣은 함수 | 5 | 5 | der_comp, der_sq |
+| link.2 | 연습: 일차식을 넣은 함수 | 5 | 5 | der_comp, der_linear |
+| link.3 | -x를 넣은 함수 | 9 | 9 | mul_one, mul_neg, der_comp, der_neg, der_id |
+| link.4 | 어디서나 같은 함수 | 16 | 16 | der_def |
+| link.5 | 연습: 이름만 다른 함수 | 3 | 3 | der_congr, der_sq |
+| link.6 | 되돌리는 함수의 기울기 | 4 | 4 | der_unique, der_comp, der_id |
+| link.7 | 연습: 제곱을 되돌리는 함수 | 5 | 5 | der_unique, der_comp, der_sq, der_id |
+| link.8 | 보스: 좌우가 같은 함수 | 11 | 11 | mul_one, mul_neg, der_congr, der_comp, der_neg, der_id, neg_neg |
+| link.c1 | 도전: 뒤집으면 부호가 바뀌는 함수 | 12 | 12 | neg_neg, mul_one, mul_neg, der_neg, der_comp, der_id |
+| link.c2 | 도전: 줄어드는 지수함수 | 8 | 8 | mul_one, mul_neg, der_comp, der_neg, der_id |
 
 Game `rfl` guards (each must fail):
 
