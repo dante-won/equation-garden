@@ -1,4 +1,7 @@
-- Tema escuro: escolha Padrão do sistema, Claro ou Escuro em "Tema" nos Ajustes.
+- Cinco árvores novas: primos, álgebra linear, cálculo, probabilidade, números reais
+- 24 mundos novos e 423 fases novas (941 no total)
+- Mundos novos "Corpos" (Álgebra) e "Funções" (Lógica)
+- Paisagem e tablets: o quadro e as cartas lado a lado.
+- Tema escuro: escolha em "Tema" nos Ajustes.
 - A música continua tocando quando você gira a tela.
-- A mão de uma fase não mostra mais cartas de outras árvores que não podem ser usadas ali (vetores, eventos).
-- O mundo Funções e a árvore de Cálculo agora usam o nome "função inversa" nas explicações.
+- A mão de uma fase não mostra mais cartas de outras árvores que não pode usar.

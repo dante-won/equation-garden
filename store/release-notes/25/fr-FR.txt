@@ -1,4 +1,7 @@
-- Thème sombre : choisissez Par défaut du système, Clair ou Sombre sous « Thème » dans les Réglages.
+- Cinq nouveaux arbres : nombres premiers, algèbre linéaire, calcul, probabilités, réels
+- 24 nouveaux mondes et 423 nouveaux niveaux (941 au total)
+- Nouveaux mondes « Corps » (Algèbre) et « Fonctions » (Logique)
+- Paysage et tablettes : le tableau et les cartes côte à côte.
+- Thème sombre : choisissez-le sous « Thème » dans les Réglages.
 - La musique continue quand vous tournez l'écran.
-- La main d'un niveau n'affiche plus les cartes d'autres arbres qui ne peuvent pas y servir (vecteurs, événements).
-- Le monde Fonctions et l'arbre Calcul utilisent maintenant le nom « fonction réciproque » dans leurs explications.
+- La main d'un niveau n'affiche plus les cartes d'autres arbres inutilisables.
