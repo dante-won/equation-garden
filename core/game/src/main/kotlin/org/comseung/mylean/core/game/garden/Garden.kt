@@ -501,8 +501,9 @@ object TreeLayout {
         Slot("deriv", GameText["world.deriv"], 170f, 452f, emptyList()),
         Slot("wave", GameText["world.wave"], 170f, 352f, listOf("deriv")),
         // 연쇄 법칙은 미분 계산에서 오른쪽으로 난 가지이고, 사슬 잇기는 그 위에 걸린다.
-        Slot("chain", GameText["world.chain"], 262f, 300f, listOf("deriv")),
-        Slot("link", GameText["world.link"], 290f, 206f, listOf("chain")),
+        // 옆 가지의 등불 셋은 세로로 110쯤씩 띄운다. 도전 판이 남으면 이름 아래에 줄이 셋이 되어 아래 등불까지 내려오기 때문이다.
+        Slot("chain", GameText["world.chain"], 262f, 330f, listOf("deriv")),
+        Slot("link", GameText["world.link"], 290f, 226f, listOf("chain")),
         // 삼각함수 묶음: 덧셈정리는 사슬 잇기 위의 가지 끝이고, 삼각함수의 미분은 거기서 우듬지로 건너간다.
         // 삼각함수의 미분은 이름이 길다(영어는 서른 글자). 이름표와 판 수 줄이 덧셈정리의 등불보다 위에서 끝나게 높이를 벌려 둔다.
         Slot("angle", GameText["world.angle"], 290f, 116f, listOf("link")),
