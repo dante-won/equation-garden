@@ -123,10 +123,10 @@
       "name": "Linear Maps"
     },
     "deriv": {
-      "name": "Derivatives"
+      "name": "Computing Derivatives"
     },
     "wave": {
-      "name": "Exponentials and Waves"
+      "name": "Waves and Growth"
     },
     "chance": {
       "name": "Adding Probabilities"
@@ -5899,384 +5899,6 @@
         "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
       ]
     },
-    "deriv.1": {
-      "name": "Differentiating a sum",
-      "teaches": "A new symbol D (the derivative) and the rule card D_add: the derivative of a sum is the sum of the derivatives",
-      "hints": [
-        "You have come to a new tree. Here the letters of the ring are read as functions of x. p, q and r are functions, and 0 and 1 are the functions that always have that value (constant functions). The cards for adding and multiplying are the ones you used in the ring. The only new thing is D. D p is the derivative of p: how fast p changes. No limits are used. You compute only with the rules D obeys. The first rule is D_add: differentiating a sum gives the same as differentiating each part and adding.",
-        "p + q + r is (p + q) + r. Use D_add once and you get D (p + q) + D r. Use it again and D (p + q) splits too.",
-        "rw [D_add], rw [D_add], rfl"
-      ]
-    },
-    "deriv.2": {
-      "name": "The derivative of 0",
-      "teaches": "The derivative of the function that is always 0 is 0. Trade \"is it 0?\" for \"does it stay the same when added to itself?\"",
-      "hints": [
-        "The function that is always 0 never changes, so its derivative is 0. This is not a rule. It is a theorem that follows from D_add. Remember the card eq_zero_of_add_self that showed a * 0 = 0 in the ring world.",
-        "Put eq_zero_of_add_self on apply and the goal becomes D 0 + D 0 = D 0. Use D_add backwards to fold it into D (0 + 0), then shrink it with add_zero.",
-        "apply eq_zero_of_add_self, rw [← D_add], rw [add_zero], rfl"
-      ]
-    },
-    "deriv.3": {
-      "name": "The derivative of the opposite",
-      "teaches": "The derivative of a function with its sign flipped is the derivative with its sign flipped",
-      "hints": [
-        "To show something is the opposite, show that the sum is 0. The ring card eq_neg_of_add_eq_zero does that.",
-        "Put eq_neg_of_add_eq_zero on apply and the goal becomes D p + D (-p) = 0. Use D_add backwards to fold it into D (p + -p), then close it with add_neg and the D_zero you just made.",
-        "apply eq_neg_of_add_eq_zero, rw [← D_add], rw [add_neg], rw [D_zero], rfl"
-      ]
-    },
-    "deriv.4": {
-      "name": "Differentiating a difference",
-      "teaches": "The derivative of a difference is the difference of the derivatives",
-      "hints": [
-        "Unfold the subtraction, do the work, then fold it back. p - q is short for p + -q (sub_def).",
-        "Make D (p + -q) with sub_def and split it with D_add. Once D_neg has changed D (-q) into -D q, use sub_def backwards to fold it into a subtraction.",
-        "rw [sub_def], rw [D_add], rw [D_neg], rw [← sub_def], rfl"
-      ]
-    },
-    "deriv.5": {
-      "name": "The derivative of x²",
-      "teaches": "The function X and the product rule D_mul: differentiate the first times the second, plus the first times the derivative of the second",
-      "hints": [
-        "X is the function that gives back x. The derivative of X is 1 (D_X). And here comes the most important rule of derivatives, the product rule D_mul: D (p * q) = D p * q + p * D q. To differentiate a product, differentiate one factor at a time and add. Use these two to show that the derivative of x² is 2x. 2x is written X + X.",
-        "Make D X * X + X * D X with D_mul, then change D X into 1 with D_X. Remove the 1s with one_mul and mul_one and you have X + X.",
-        "rw [D_mul], rw [D_X], rw [one_mul], rw [mul_one], rfl"
-      ]
-    },
-    "deriv.6": {
-      "name": "Practice: The derivative of x² + x",
-      "teaches": "Differentiate a polynomial with the cards you made",
-      "hints": [
-        "The derivative of x² + x is 2x + 1. Use the card D_X_sq you just made.",
-        "Split with D_add, then change each part with D_X_sq and D_X.",
-        "rw [D_add], rw [D_X_sq], rw [D_X], rfl"
-      ]
-    },
-    "deriv.7": {
-      "name": "The derivative of 1",
-      "teaches": "The derivative of the function that is always 1 is 0 too. This time it comes from the product rule",
-      "hints": [
-        "The function that is always 1 never changes either, so its derivative should be 0. But this is not on a rule card. 1 belongs to multiplication, so it has to come out of the product rule. The key is 1 = 1 * 1. Differentiate 1 * 1 with the product rule and D 1 shows up twice.",
-        "Put eq_zero_of_add_self on apply and the goal is D 1 + D 1 = D 1. Use mul_one backwards to turn only the third 1 into 1 * 1 (nth_rw 3), then open it with D_mul and the right side is D 1 * 1 + 1 * D 1. Remove the 1s with mul_one and one_mul and both sides are the same.",
-        "apply eq_zero_of_add_self, nth_rw 3 [← mul_one 1], rw [D_mul], rw [mul_one], rw [one_mul], rfl"
-      ]
-    },
-    "deriv.8": {
-      "name": "Practice: A constant times a function",
-      "teaches": "A function whose derivative is 0 (a constant) comes out of the derivative",
-      "hints": [
-        "A function whose derivative is 0 is called a constant. The hypothesis h says c is a constant. When you differentiate a constant times a function, the constant stays outside.",
-        "Make D c * p + c * D p with D_mul, then change D c into 0 with h. Remove the front part with zero_mul and zero_add.",
-        "rw [D_mul], rw [h], rw [zero_mul], rw [zero_add], rfl"
-      ]
-    },
-    "deriv.9": {
-      "name": "The derivative of twice a function",
-      "teaches": "1 + 1 is a constant too. The derivative of twice a function is twice the derivative",
-      "hints": [
-        "1 + 1 is the function that is always 2. The derivative of 1 is 0, so the derivative of 1 + 1 is 0 as well.",
-        "Open with D_mul and you get D (1 + 1) * p + (1 + 1) * D p. Turn D (1 + 1) into 0 + 0 with D_add and D_one, shrink it with add_zero, then remove the front part with zero_mul and zero_add.",
-        "rw [D_mul], rw [D_add], rw [D_one], rw [add_zero], rw [zero_mul], rw [zero_add], rfl"
-      ]
-    },
-    "deriv.10": {
-      "name": "The derivative of a square",
-      "teaches": "The derivative of p² is 2 · p · p'. A first look at the chain rule",
-      "hints": [
-        "The derivative of x² was 2x. What happens when some function p stands where X was? It is not 2p. 2p gets multiplied once more by the derivative of p. The derivative of the function inside comes along. This is a first look at the chain rule.",
-        "Make D p * p + p * D p with D_mul. Flip the front part to p * D p with mul_comm (D p) p and the same thing stands twice. Split the right side into 1 * (p * D p) + 1 * (p * D p) with add_mul, remove the 1s with one_mul, and the sides are the same.",
-        "rw [D_mul], rw [mul_comm (D p) p], rw [add_mul], rw [one_mul], rfl"
-      ]
-    },
-    "deriv.11": {
-      "name": "Practice: x times a function",
-      "teaches": "The derivative of x times a function",
-      "hints": [
-        "Differentiate x · p. With the product rule, X gets differentiated and becomes 1.",
-        "Make D X * p + X * D p with D_mul, then shrink the front part to p with D_X and one_mul.",
-        "rw [D_mul], rw [D_X], rw [one_mul], rfl"
-      ]
-    },
-    "deriv.12": {
-      "name": "Differentiate then multiply, multiply then differentiate",
-      "teaches": "\"Multiply by x, then differentiate\" and \"differentiate, then multiply by x\" are different. The difference is always the function you started with",
-      "hints": [
-        "Multiplying a function by x and then differentiating is not the same as differentiating and then multiplying by x. The order changes the result. Surprisingly, the difference between the two is always the original function p. This is the very equation quantum mechanics uses to say that position and momentum cannot be swapped.",
-        "Change D (X * p) into p + X * D p with the D_X_mul you just made and you have p + X * D p - X * D p. The ring card add_sub_cancel removes what was added and then subtracted.",
-        "rw [D_X_mul], rw [add_sub_cancel], rfl"
-      ]
-    },
-    "deriv.13": {
-      "name": "A product of three",
-      "teaches": "The derivative of a product of three: differentiate one at a time",
-      "hints": [
-        "A product of three follows the same rule. Differentiate one factor at a time and add the three results.",
-        "p * q * r is (p * q) * r. Use D_mul twice and you get (D p * q + p * D q) * r + p * q * D r, then split the front part with add_mul.",
-        "rw [D_mul], rw [D_mul], rw [add_mul], rfl"
-      ]
-    },
-    "deriv.14": {
-      "name": "The derivative of x³",
-      "teaches": "The derivative of x³ is 3x². The exponent comes down in front",
-      "hints": [
-        "The derivative of x³ is 3x². Read x³ as x² · x and the product rule brings back the derivative of x². Spread both sides into X * X added three times and they match.",
-        "Use D_mul, D_X_sq, D_X and mul_one in turn and the left side is (X + X) * X + X * X. Use add_mul once and the left side spreads into X * X + X * X + X * X. Use it twice more and the right side splits into 1 * (X * X) added three times. Remove the 1s with one_mul and the shapes are the same.",
-        "rw [D_mul], rw [D_X_sq], rw [D_X], rw [mul_one], rw [add_mul], rw [add_mul], rw [add_mul], rw [one_mul], rfl"
-      ]
-    },
-    "deriv.15": {
-      "name": "Two functions that multiply to 1",
-      "teaches": "Read the product rule backwards. If a product is constant, the sum of the turn-by-turn derivatives is 0",
-      "hints": [
-        "A ring has no division, so 1/p cannot be written. Instead, a hypothesis gives a q that multiplies with p to 1. The left side of the goal looks exactly like the right side of the product rule. Read the rule backwards.",
-        "Use D_mul backwards and the left side folds into D (p * q). Change p * q into 1 with h and close it with D_one.",
-        "rw [← D_mul], rw [h], rw [D_one], rfl"
-      ]
-    },
-    "deriv.16": {
-      "name": "Practice: The derivative of a reciprocal",
-      "teaches": "Put the card you just made on the goal",
-      "hints": [
-        "This is the same fact written with an opposite. It is why the derivative of 1/p carries a minus sign.",
-        "Put eq_neg_of_add_eq_zero on apply and the goal is p * D q + D p * q = 0. Flip the order with add_comm and it has the shape of D_of_inv, so put that on apply and close the remaining p * q = 1 with h.",
-        "apply eq_neg_of_add_eq_zero, rw [add_comm], apply D_of_inv, exact h"
-      ]
-    },
-    "deriv.17": {
-      "name": "Boss: A product differentiated twice",
-      "teaches": "Differentiate a product twice and the middle term appears twice. The same shape as (a + b)² = a² + 2ab + b²",
-      "hints": [
-        "Differentiate a product twice. One derivative gives two terms, and differentiating each with the product rule again gives four. Among them D p * D q appears twice, for the same reason ab appears twice when you expand (a + b)². It is called Leibniz's rule.",
-        "Use D_mul, D_add, D_mul and D_mul in turn and the left side is D (D p) * q + D p * D q + (D p * D q + p * D (D q)). On the right, spread (1 + 1) * (D p * D q) into D p * D q added twice with add_mul and one_mul. Only brackets are left. Use add_assoc three times and the brackets on both sides gather at the back.",
-        "rw [D_mul], rw [D_add], rw [D_mul], rw [D_mul], rw [add_mul], rw [one_mul], rw [add_assoc], rw [add_assoc], rw [add_assoc], rfl"
-      ]
-    },
-    "deriv.c1": {
-      "name": "Challenge: A product of constants",
-      "teaches": "A product of constants is a constant",
-      "hints": [
-        "Multiply two functions whose derivative is 0 and the derivative is still 0.",
-        "Open with D_mul and change the derivatives into 0 with h1 and h2. Tidy up with zero_mul, mul_zero and add_zero.",
-        "rw [D_mul], rw [h1], rw [h2], rw [zero_mul], rw [mul_zero], rw [add_zero], rfl"
-      ]
-    },
-    "deriv.c2": {
-      "name": "Challenge: Integration by parts",
-      "teaches": "Find a function whose derivative is p · q'. The formula of integration by parts",
-      "hints": [
-        "Integrating is differentiating backwards. You want a function whose derivative is p * D q. If you know an integral r of D p * q (hypothesis h), the answer is p * q - r. The method is called integration by parts.",
-        "Open with D_sub and D_mul and you get D p * q + p * D q - D r. Change D r into D p * q with h, flip the sum in front with add_comm, and add_sub_cancel closes it.",
-        "rw [D_sub], rw [D_mul], rw [h], rw [add_comm], rw [add_sub_cancel], rfl"
-      ]
-    },
-    "deriv.c3": {
-      "name": "Challenge: A function whose square is x",
-      "teaches": "The derivative of √x. You can know the derivative without knowing the formula",
-      "hints": [
-        "Suppose a function p squares to x. That is √x. Without knowing what p looks like, you can tell what its derivative is: 2 · p · p' = 1, that is, p' = 1/(2√x). Think about where you have seen the left side of the goal before.",
-        "The left side is the right side of D_sq. Use D_sq backwards to get D (p * p), change p * p into X with h, and close it with D_X.",
-        "rw [← D_sq], rw [h], rw [D_X], rfl"
-      ]
-    },
-    "deriv.c4": {
-      "name": "Challenge: The derivative of a cube",
-      "teaches": "The derivative of p³ is 3 · p² · p'",
-      "hints": [
-        "Differentiate p³ and you get 3p² times the derivative of p. Read p³ as p² · p and use the product rule and D_sq. After that it is a matter of matching the order and brackets of the products. Split 1 + 1 + 1 on the right into (1 + 1) and 1 to make it easier to compare with the left.",
-        "Turn the left side into (1 + 1) * (p * D p) * p + p * p * D p with D_mul and D_sq. Split the right side into (1 + 1) * (p * p * D p) + 1 * (p * p * D p) with add_mul and remove the 1 with one_mul. Use mul_assoc twice, match the order with mul_comm (D p) p, then use mul_assoc backwards on p * (p * D p) to match the brackets.",
-        "rw [D_mul], rw [D_sq], rw [add_mul (1 + 1) 1 (p * p * D p)], rw [one_mul], rw [mul_assoc], rw [mul_assoc], rw [mul_comm (D p) p], rw [← mul_assoc p p (D p)], rfl"
-      ]
-    },
-    "wave.1": {
-      "name": "Sine and cosine",
-      "teaches": "New functions sin and cos and the rule cards D_sin and D_cos: the derivative of sine is cosine, the derivative of cosine is minus sine",
-      "hints": [
-        "Two new functions have arrived. sin and cos rise and fall like waves. For a point going around a circle, sin is its height and cos is its position across. Here you know only two rules, not what they look like. The derivative of sin is cos (D_sin), and the derivative of cos is -sin (D_cos).",
-        "Split with D_add and change with D_sin and D_cos to get cos + -sin. Use sub_def backwards to fold it into a subtraction.",
-        "rw [D_add], rw [D_sin], rw [D_cos], rw [← sub_def], rfl"
-      ]
-    },
-    "wave.2": {
-      "name": "Sine differentiated twice",
-      "teaches": "Differentiate sine twice and it comes back with only its sign flipped",
-      "hints": [
-        "Differentiate sin twice and you get -sin. Coming back with only the sign flipped after two derivatives is the equation of things that swing: springs, pendulums, sound.",
-        "Change the inside into cos with D_sin, then differentiate once more with D_cos.",
-        "rw [D_sin], rw [D_cos], rfl"
-      ]
-    },
-    "wave.3": {
-      "name": "Practice: Cosine differentiated twice",
-      "teaches": "The same goes for cosine",
-      "hints": [
-        "cos differentiated twice is -cos too. This time the derivative of an opposite sits in the middle.",
-        "Make D (-sin) with D_cos, change it into -D sin with the D_neg from the derivative world, then use D_sin.",
-        "rw [D_cos], rw [D_neg], rw [D_sin], rfl"
-      ]
-    },
-    "wave.4": {
-      "name": "Sine times cosine",
-      "teaches": "Use the product rule on trigonometric functions",
-      "hints": [
-        "Differentiate sin · cos. The product rule gives cos² - sin².",
-        "Make cos * cos + sin * -sin with D_mul, D_sin and D_cos. Pull the sign out with the ring card mul_neg, then use sub_def backwards to fold it into a subtraction.",
-        "rw [D_mul], rw [D_sin], rw [D_cos], rw [mul_neg], rw [← sub_def], rfl"
-      ]
-    },
-    "wave.5": {
-      "name": "The square of sine",
-      "teaches": "Use the square card D_sq",
-      "hints": [
-        "This is the derivative of sin². The D_sq you made in the derivative world is the card for exactly this.",
-        "Make (1 + 1) * (sin * D sin) with D_sq, then change it with D_sin.",
-        "rw [D_sq], rw [D_sin], rfl"
-      ]
-    },
-    "wave.6": {
-      "name": "Practice: The square of cosine",
-      "teaches": "Pull the sign outside",
-      "hints": [
-        "The derivative of cos² carries a minus sign.",
-        "Make (1 + 1) * (cos * -sin) with D_sq and D_cos, then use mul_neg twice to pull the sign all the way out.",
-        "rw [D_sq], rw [D_cos], rw [mul_neg], rw [mul_neg], rfl"
-      ]
-    },
-    "wave.7": {
-      "name": "sin² + cos² does not change",
-      "teaches": "The derivative of sin² + cos² is 0. A point going around a circle stays at the same distance from the center",
-      "hints": [
-        "You may have heard the equation sin² + cos² = 1. It says a point going around a circle is always at the same distance from the center. Here you cannot say that the value is 1, but you can prove that it does not change: its derivative is 0.",
-        "Split with D_add and change with D_sin_sq and D_cos_sq to get (1 + 1) * (sin * cos) + -((1 + 1) * (cos * sin)). Match the order with mul_comm cos sin and add_neg closes it.",
-        "rw [D_add], rw [D_sin_sq], rw [D_cos_sq], rw [mul_comm cos sin], rw [add_neg], rfl"
-      ]
-    },
-    "wave.8": {
-      "name": "The exponential function",
-      "teaches": "A new function exp and the rule card D_exp: a function that is its own derivative",
-      "hints": [
-        "exp is the exponential function eˣ. It has one rule: its derivative is itself (D_exp). The bigger it is, the faster it grows, like compound interest or a number of bacteria. Differentiate the square of exp and you get twice the square.",
-        "Make (1 + 1) * (exp * D exp) with D_sq, then change it with D_exp.",
-        "rw [D_sq], rw [D_exp], rfl"
-      ]
-    },
-    "wave.9": {
-      "name": "x times the exponential",
-      "teaches": "The product rule and D_exp",
-      "hints": [
-        "The derivative of x · eˣ is (1 + x) · eˣ.",
-        "Make 1 * exp + X * exp with D_mul, D_X and D_exp. Split the right side with add_mul and it is the same expression.",
-        "rw [D_mul], rw [D_X], rw [D_exp], rw [add_mul], rfl"
-      ]
-    },
-    "wave.10": {
-      "name": "Practice: The exponential times sine",
-      "teaches": "Use three rules together",
-      "hints": [
-        "eˣ · sin x is a function that swings wider and wider.",
-        "Make exp * sin + exp * cos with D_mul, D_exp and D_sin. Split the right side with mul_add and it is the same expression.",
-        "rw [D_mul], rw [D_exp], rw [D_sin], rw [mul_add], rfl"
-      ]
-    },
-    "wave.11": {
-      "name": "Functions that are their own derivative",
-      "teaches": "The differential equation D p = p. The sum of two solutions is a solution",
-      "hints": [
-        "From here on, a hypothesis says only what the derivative does, not what the function looks like. Such an equation is called a differential equation. D p = p says \"the derivative is the function itself\", and exp is a solution. Show that the sum of two solutions is a solution too.",
-        "Split with D_add and change with h1 and h2.",
-        "rw [D_add], rw [h1], rw [h2], rfl"
-      ]
-    },
-    "wave.12": {
-      "name": "Practice: A constant times a solution",
-      "teaches": "A constant times a solution is a solution",
-      "hints": [
-        "A solution times a constant is a solution too. So D p = p does not have one solution but very many, of the form c · eˣ.",
-        "Open with D_mul and change D c into 0 with hc. Remove the front part with zero_mul and zero_add, then change D p into p with h.",
-        "rw [D_mul], rw [hc], rw [zero_mul], rw [zero_add], rw [h], rfl"
-      ]
-    },
-    "wave.13": {
-      "name": "A growing function times a shrinking one",
-      "teaches": "eˣ · e⁻ˣ is constant",
-      "hints": [
-        "p is a function that is its own derivative (growing like eˣ), and q is a function whose derivative is its opposite (shrinking like e⁻ˣ). Multiply them and the shrinking cancels the growing, so the product does not change.",
-        "Open with D_mul and change with h1 and h2 to get p * q + p * -q. Pull the sign out with mul_neg and add_neg closes it.",
-        "rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [add_neg], rfl"
-      ]
-    },
-    "wave.14": {
-      "name": "A pair like sine and cosine",
-      "teaches": "For a pair whose derivatives are each other, the sum of the squares does not change",
-      "hints": [
-        "In level 7 you showed that sin² + cos² does not change. All it used was \"the derivative of sin is cos, the derivative of cos is -sin\". So for any pair in the same relation, the sum of the squares does not change. For a spring this says that energy is conserved.",
-        "Split with D_add and use D_sq twice. Change the derivatives with h1 and h2 to get (1 + 1) * (p * q) + (1 + 1) * (q * -p). Pull the sign out with mul_neg twice, match the order with mul_comm q p, and add_neg closes it.",
-        "rw [D_add], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_neg], rw [mul_neg], rw [mul_comm q p], rw [add_neg], rfl"
-      ]
-    },
-    "wave.15": {
-      "name": "Practice: A shrinking function differentiated twice",
-      "teaches": "Use the hypothesis twice",
-      "hints": [
-        "A function whose derivative is its opposite comes back to itself after two derivatives.",
-        "Change the inside into -q with h and make -D q with D_neg. Use h once more to get - -q, and neg_neg removes the signs.",
-        "rw [h], rw [D_neg], rw [h], rw [neg_neg], rfl"
-      ]
-    },
-    "wave.16": {
-      "name": "The equation of swinging",
-      "teaches": "Functions whose second derivative is their opposite. The sum of two is one as well",
-      "hints": [
-        "D (D p) = -p is the equation of swinging. sin and cos were solutions (levels 2 and 3). The sum of two solutions is a solution too. That is why two waves on top of each other still make a wave.",
-        "Use D_add twice to split into D (D p) + D (D q) and change with h1 and h2. Spread the right side into -p + -q with the ring card neg_add_distrib.",
-        "rw [D_add], rw [D_add], rw [h1], rw [h2], rw [neg_add_distrib], rfl"
-      ]
-    },
-    "wave.17": {
-      "name": "Boss: What two waves keep",
-      "teaches": "For two solutions p, q of the equation of swinging, p · q' - p' · q does not change",
-      "hints": [
-        "Here are two solutions of the equation of swinging. You do not know what they look like. Even so, the quantity p * D q - D p * q does not change. When p is cos and q is sin, this quantity is exactly cos² + sin². It is called the Wronskian, and it is used to tell whether two solutions are really different.",
-        "Split with D_sub and use D_mul twice to get D p * D q + p * D (D q) - (D (D p) * q + D p * D q). Change the second derivatives with h1 and h2, pull the signs out with mul_neg and neg_mul, and you have D p * D q + -(p * q) - (-(p * q) + D p * D q). Flip the sum in front with add_comm and you are subtracting a thing from itself, so sub_self closes it.",
-        "rw [D_sub], rw [D_mul], rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [neg_mul], rw [add_comm], rw [sub_self], rfl"
-      ]
-    },
-    "wave.c1": {
-      "name": "Challenge: x sin x + cos x",
-      "teaches": "Check an integral of x cos x",
-      "hints": [
-        "Differentiate x · sin x + cos x and sin disappears, leaving only x · cos x. Read backwards, you have found an integral of x · cos x.",
-        "Split with D_add and change with D_X_mul, D_sin and D_cos to get sin + X * cos + -sin. Send -sin to the front with add_comm and the ring card neg_add_cancel_left removes sin.",
-        "rw [D_add], rw [D_X_mul], rw [D_sin], rw [D_cos], rw [add_comm], rw [neg_add_cancel_left], rfl"
-      ]
-    },
-    "wave.c2": {
-      "name": "Challenge: An integral of x eˣ",
-      "teaches": "A function whose derivative is x · eˣ",
-      "hints": [
-        "The function whose derivative is x · eˣ is x · eˣ - eˣ. Integration by parts finds this answer. Here you check it by differentiating.",
-        "Split with D_sub and change with D_X_mul and D_exp to get exp + X * exp - exp. Flip the sum in front with add_comm and add_sub_cancel closes it.",
-        "rw [D_sub], rw [D_X_mul], rw [D_exp], rw [add_comm], rw [add_sub_cancel], rfl"
-      ]
-    },
-    "wave.c3": {
-      "name": "Challenge: A pair that become each other",
-      "teaches": "For a pair whose derivatives are each other with no sign, the difference of the squares does not change",
-      "hints": [
-        "This pair has no minus sign. The derivative of each is simply the other. The hyperbolic functions cosh and sinh are such a pair. Now it is the difference of the squares, not the sum, that does not change.",
-        "Split with D_sub and use D_sq twice. Change with h1 and h2 to get (1 + 1) * (p * q) - (1 + 1) * (q * p). Match the order with mul_comm q p and sub_self closes it.",
-        "rw [D_sub], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_comm q p], rw [sub_self], rfl"
-      ]
-    },
-    "wave.c4": {
-      "name": "Challenge: The reciprocal of the exponential",
-      "teaches": "A function that multiplies with eˣ to 1 has its opposite as derivative. The derivative of e⁻ˣ",
-      "hints": [
-        "Here is a function q that multiplies with exp to 1. That is e⁻ˣ. Show that its derivative is -q. All you know is exp * q = 1. Put the hypothesis h into D_of_inv from the derivative world and you get an equation that contains D q. To leave only D q you have to get rid of exp, and since there is no division, you get rid of it by multiplying by q.",
-        "Get D exp * q + exp * D q = 0 with have h2 := D_of_inv h. Shrink it to 1 + exp * D q = 0 with D_exp and h, put eq_neg_of_add_eq_zero on it and h2 is exp * D q = -1. Use one_mul backwards to write the D q of the goal as 1 * D q, and use h backwards to change the 1 into exp * q. Make q * (exp * D q) with mul_comm exp q and mul_assoc, then h2 changes it into q * -1, and mul_neg and mul_one turn that into -q.",
-        "have h2 := D_of_inv h, rw [D_exp] at h2, rw [h] at h2, apply eq_neg_of_add_eq_zero at h2, rw [← one_mul (D q)], rw [← h], rw [mul_comm exp q], rw [mul_assoc], rw [h2], rw [mul_neg], rw [mul_one], rfl"
-      ]
-    },
     "chance.1": {
       "name": "Two events that do not overlap",
       "teaches": "The probability P. Rule card P_add: for two events that do not overlap, the probabilities add",
@@ -8247,6 +7869,411 @@
         "Give hg and a to der_id. Give that hypothesis twice and hu to der_mul to get the derivative of u, then give it, the derivative of g, and hf to der_mul again: that is the goal.",
         "have h := der_id hg a, have h2 := der_mul h h hu, have h3 := der_mul h2 h hf, exact h3"
       ]
+    },
+    "deriv.1": {
+      "name": "The derivative of x² + x",
+      "teaches": "Compute a derivative with the cards you already have. Get the derivative of each piece with have and collect them with the sum rule",
+      "hints": [
+        "A new tree. In the real number tree you defined the derivative Der f a m and proved the rules for a sum, a constant multiple and a product. Now you compute with those cards. You will hardly ever open the definition again. The function g is x * x, u is x, and s is their sum. Show that the derivative of s at a is a + a + 1. Give cards and hypotheses to have to get the derivative of each piece, then collect them.",
+        "Give der_sq, hg and the point a to have and you get Der g a (a + a). Get Der u a 1 with der_id, hu and the point a. Give both and hs to der_add and that is the goal.",
+        "have h := der_sq hg a, have h2 := der_id hu a, have h3 := der_add h h2 hs, exact h3"
+      ]
+    },
+    "deriv.2": {
+      "name": "Practice: writing it as 2x",
+      "teaches": "Tidy the expression of a derivative. Expand (1 + 1) * a in the goal and it is a + a",
+      "hints": [
+        "You received the derivative of x * x as a + a. The usual form is 2a, written here as (1 + 1) * a. Expand the goal so that it matches what you received.",
+        "Give hs and the point a to der_sq. Split (1 + 1) * a in the goal with add_mul and remove the 1 with one_mul, and it is a + a.",
+        "have h := der_sq hs a, rw [add_mul], rw [one_mul], exact h"
+      ]
+    },
+    "deriv.3": {
+      "name": "A function with its sign flipped",
+      "teaches": "If g x = -f x, the derivative of g is -m. Go back to the definition",
+      "hints": [
+        "Flip the sign of a function and its slope flips sign. There is no card for this yet, so use the definition. Pass the e you receive straight to f. The error only differs by a sign, and the absolute value does not see the sign.",
+        "Open both definitions and intro twice. Apply hf to h, then obtain, cases, use c, constructor, exact hc, intro twice. Apply h to h2 to get the error inequality of f. Rewrite the goal with hg twice, pull the sign out with neg_mul, and use neg_sub_neg twice to gather it into one sign. Remove it with abs_neg and it matches h2.",
+        "rw [der_def], rw [der_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, apply h at h2, rw [hg], rw [hg], rw [neg_mul], rw [neg_sub_neg], rw [neg_sub_neg], rw [abs_neg], exact h2"
+      ]
+    },
+    "deriv.4": {
+      "name": "Practice: the derivative of -x²",
+      "teaches": "Use the new card der_neg in a computation",
+      "hints": [
+        "Try the card you just made. g is x * x and s is -g.",
+        "Give hg and the point a to der_sq, then give that and hs to der_neg, and that is the goal.",
+        "have h := der_sq hg a, have h2 := der_neg h hs, exact h2"
+      ]
+    },
+    "deriv.5": {
+      "name": "Practice: regrouping four subtractions",
+      "teaches": "a - b - (c - d) = a - c - (b - d). An identity for the derivative of a difference",
+      "hints": [
+        "To prove the derivative of a difference you must regroup four subtractions. For addition, add_sub_add_comm did that job. Open the subtractions into addition and signs, use that card, and group them back.",
+        "Open a - b and c - d with sub_def (you have to pick the place). Regroup with add_sub_add_comm, gather the two signs into one with neg_sub_neg, and use sub_def backwards to turn it back into a subtraction.",
+        "rw [sub_def a b], rw [sub_def c d], rw [add_sub_add_comm], rw [neg_sub_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "deriv.6": {
+      "name": "Practice: collecting two halves, subtracting",
+      "teaches": "If abs a and abs b are both at most e * half * t, then abs (a - b) ≤ e * t",
+      "hints": [
+        "You have the card abs_add_le_halves, which collects two errors by adding. Subtracting works the same. Flipping the sign of b does not change its absolute value, so turn h2 into an inequality about -b and give it to that card.",
+        "Use abs_neg backwards on h2 to turn it into abs (-b). Give h1 and h2 to abs_add_le_halves, and group a + -b in the result into a - b with sub_def backwards.",
+        "rw [← abs_neg] at h2, have h3 := abs_add_le_halves h1 h2, rw [← sub_def] at h3, exact h3"
+      ]
+    },
+    "deriv.7": {
+      "name": "The derivative of a difference",
+      "teaches": "If the derivative of f is m and the derivative of g is n, the derivative of f - g is m - n",
+      "hints": [
+        "Same path as the derivative of a sum. Pass half of e to f and to g and match the two d's with exists_lt_both. Collect the two errors with the card from the last stage. Use the card that regroups four subtractions twice to turn the goal into the error of f minus the error of g.",
+        "Open the three definitions and intro twice. Apply mul_half_pos to h, then give hf and h, and hg and h, to have. Two obtains, two cases, exists_lt_both, obtain, cases, use p, constructor, exact hp, intro twice. Apply h4 to h5, cases, then apply h2 and h3 to get the two error inequalities. Give both to abs_sub_le_halves. The goal takes the same shape with hs twice, sub_mul, and sub_sub_sub_comm twice. For the first sub_sub_sub_comm pick the place f x - g x - (f a - g a).",
+        "rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, apply mul_half_pos at h, have h2 := hf h, have h3 := hg h, obtain h2, obtain h3, cases hc, cases hd, have h4 := exists_lt_both hc hd, obtain h4, cases hp, use p, constructor, exact hp, intro, intro, apply h4 at h5, cases h5, apply h2 at h5, apply h3 at h6, have h7 := abs_sub_le_halves h5 h6, rw [hs], rw [hs], rw [sub_mul], rw [sub_sub_sub_comm (f x) (g x) (f a) (g a)], rw [sub_sub_sub_comm], exact h7"
+      ]
+    },
+    "deriv.8": {
+      "name": "Practice: the derivative of x² - x",
+      "teaches": "Use the new card der_sub in a computation",
+      "hints": [
+        "g is x * x, u is x, and s is g - u. Same path as the first stage, with der_sub.",
+        "Get the two derivatives with der_sq and der_id, then give both and hs to der_sub.",
+        "have h := der_sq hg a, have h2 := der_id hu a, have h3 := der_sub h h2 hs, exact h3"
+      ]
+    },
+    "deriv.9": {
+      "name": "Adding a constant keeps the slope",
+      "teaches": "A function plus a constant function has the same derivative as the function",
+      "hints": [
+        "Moving a graph up or down does not change its slope. u is the function that always returns c, and s is f + u. Use the card that says a constant function has derivative 0, and the sum rule.",
+        "Give hu and the point a to der_const to get Der u a 0. Give hf, that, and hs to der_add and you have Der s a (m + 0). Tidy it with add_zero.",
+        "have h := der_const hu a, have h2 := der_add hf h hs, rw [add_zero] at h2, exact h2"
+      ]
+    },
+    "deriv.10": {
+      "name": "A function times x",
+      "teaches": "If s x = x * f x, the derivative is f a + a * m. Put the derivative 1 of x into the product rule",
+      "hints": [
+        "g is the function that returns x itself, and s is g * f. The product rule der_mul multiplies the derivative of the first by the value of the second, and the value of the first by the derivative of the second, and adds them. The derivative of g is 1 and its value at a is a.",
+        "Give hg and the point a to der_id, then give that, hf and hs to der_mul and you have Der s a (1 * f a + g a * m). Remove the 1 with one_mul and turn g a into a with hg.",
+        "have h := der_id hg a, have h2 := der_mul h hf hs, rw [one_mul] at h2, rw [hg] at h2, exact h2"
+      ]
+    },
+    "deriv.11": {
+      "name": "A function squared",
+      "teaches": "If s x = f x * f x, the derivative is (1 + 1) * (f a * m). The derivative m of the inner function is multiplied on",
+      "hints": [
+        "Square a function and the slope is 2 f(a) m. The slope m of the inner f is multiplied on once more. This is the first glimpse of the chain rule. Give f to the product rule twice.",
+        "Give hf, hf, hs to der_mul and you have Der s a (m * f a + f a * m). Flip m * f a into f a * m with mul_comm (pick the place). Expand (1 + 1) * (f a * m) in the goal with add_mul and one_mul and they match.",
+        "have h := der_mul hf hf hs, rw [mul_comm m (f a)] at h, rw [add_mul], rw [one_mul], exact h"
+      ]
+    },
+    "deriv.12": {
+      "name": "Practice: the derivative of x⁴",
+      "teaches": "Use the card for a squared function on x * x",
+      "hints": [
+        "g is x * x and s is g * g, that is x⁴. Give the derivative of g to the card der_fsq from the last stage.",
+        "Give hg and the point a to der_sq, then give that and hs to der_fsq. Turn the remaining g a into a * a with hg and that is the goal.",
+        "have h := der_sq hg a, have h2 := der_fsq h hs, rw [hg] at h2, exact h2"
+      ]
+    },
+    "deriv.13": {
+      "name": "A product of three",
+      "teaches": "The derivative of a product of three functions is the sum of three terms, each differentiating one of them",
+      "hints": [
+        "A product of three functions is u, the product of the first two, times the third, w. Use the product rule twice. Three terms are added, each differentiating one function in turn.",
+        "Give hf, hg, hu to der_mul to get the derivative of u, then give that, hw and hs to der_mul. Expand with add_mul and turn u a into f a * g a with hu, and that is the goal.",
+        "have h := der_mul hf hg hu, have h2 := der_mul h hw hs, rw [add_mul] at h2, rw [hu] at h2, exact h2"
+      ]
+    },
+    "deriv.14": {
+      "name": "Practice: the derivative of x³",
+      "teaches": "Use the product rule twice to show that the derivative of x³ is (1 + 1 + 1) * (a * a)",
+      "hints": [
+        "g is x, u is g * g, and s is u * g. Use the product rule twice and tidy the expression, and it is 3a². Expand both what you got and the goal into a sum of three a * a.",
+        "Get the derivative 1 of g with der_id and use der_mul twice. In the result, turn the values of the functions into a with hu and hg, then make a * a + a * a + a * a with one_mul, mul_one twice, and add_mul. The goal takes the same form with add_mul twice and one_mul.",
+        "have h := der_id hg a, have h2 := der_mul h h hu, have h3 := der_mul h2 h hs, rw [hu] at h3, rw [hg] at h3, rw [one_mul] at h3, rw [mul_one] at h3, rw [mul_one] at h3, rw [add_mul] at h3, rw [add_mul], rw [add_mul], rw [one_mul], exact h3"
+      ]
+    },
+    "deriv.15": {
+      "name": "The derivative function",
+      "teaches": "That u is the derivative function of f is said by the hypothesis Der f x (u x) for every x. Put in a point a to take out the derivative at that point",
+      "hints": [
+        "So far you worked with the derivative at one point a. The function that gives the derivative at every point is the derivative function. That u is the derivative function of f is said by the hypothesis hf: ∀ x, Der f x (u x). Give hf and the point a to have and you get the derivative at that point, Der f a (u a). Find the derivative of the product f * g at a.",
+        "Give hf and a, and hg and a, to have to take out the two derivatives. Give both and hs to der_mul and that is the goal.",
+        "have h := hf a, have h2 := hg a, have h3 := der_mul h h2 hs, exact h3"
+      ]
+    },
+    "deriv.16": {
+      "name": "A product differentiated twice",
+      "teaches": "Differentiate a product twice and the middle term is doubled. The derivative of a derivative is written as hypotheses",
+      "hints": [
+        "u is the derivative function of f, and v is that of u. w is the derivative function of g, and z is that of w. The derivative function of the product f * g is u * g + f * w, and that is s (the sum of p and q). Differentiate s once more. u * w appears twice, so it is doubled.",
+        "Take out the derivatives with hu and a, and hg and a, and give them with hp to der_mul. Also take out hf and a, and hw and a, and give them with hq to der_mul. Give both and hs to der_add. Use add_assoc backwards to open the brackets, then add_assoc with v a * g a in front to group the two u a * w a. Expand (1 + 1) * (u a * w a) in the goal with add_mul and one_mul.",
+        "have h := hu a, have h2 := hg a, have h3 := der_mul h h2 hp, have h4 := hf a, have h5 := hw a, have h6 := der_mul h4 h5 hq, have h7 := der_add h3 h6 hs, rw [← add_assoc] at h7, rw [add_assoc (v a * g a) (u a * w a) (u a * w a)] at h7, rw [add_mul], rw [one_mul], exact h7"
+      ]
+    },
+    "deriv.17": {
+      "name": "Practice: half is smaller",
+      "teaches": "If 0 < a then a * half < a",
+      "hints": [
+        "Getting ready for the boss. Half of a positive number is smaller than the number. a * half is positive, so adding it to a * half makes it bigger, and two halves add up to a.",
+        "Give h to mul_half_pos to get 0 < a * half. Give that and the number a * half to add_lt_add_left, and tidy with add_zero and half_add_half to get the goal.",
+        "have h2 := mul_half_pos h, have h3 := add_lt_add_left h2 (a * half), rw [add_zero] at h3, rw [half_add_half] at h3, exact h3"
+      ]
+    },
+    "deriv.18": {
+      "name": "A positive factor can be removed",
+      "teaches": "If 0 < c and a * c ≤ b * c, then a ≤ b. Remove a positive number multiplied on both sides",
+      "hints": [
+        "If the same positive number is multiplied on both sides, you can remove it. The inverse of c is positive too, so multiplying both sides by it keeps the inequality. After multiplying, shorten c⁻¹ * c to 1.",
+        "Give hc to inv_pos and make 0 ≤ c⁻¹ with le_of_lt. Flip both sides of h into c * a and c * b with mul_comm (pick the places) and give it to mul_le_mul_left. Use mul_assoc backwards twice to group c⁻¹ * c. Give hc to ne_of_gt and apply inv_mul to get c⁻¹ * c = 1. Rewrite with it and remove the ones with one_mul twice.",
+        "have h2 := inv_pos hc, apply le_of_lt at h2, rw [mul_comm a c] at h, rw [mul_comm b c] at h, have h3 := mul_le_mul_left h2 h, rw [← mul_assoc] at h3, rw [← mul_assoc] at h3, apply ne_of_gt at hc, apply inv_mul at hc, rw [hc] at h3, rw [one_mul] at h3, rw [one_mul] at h3, exact h3"
+      ]
+    },
+    "deriv.19": {
+      "name": "Practice: two taken from the same thing",
+      "teaches": "a - b - (a - c) = c - b",
+      "hints": [
+        "Subtract two things that were both taken from the same a, and a disappears. Bring the a's together with the card that regroups four subtractions.",
+        "Make a - a - (b - c) with sub_sub_sub_comm and shorten it to 0 with sub_self. Leave only -(b - c) with sub_def and zero_add, and flip it with neg_sub.",
+        "rw [sub_sub_sub_comm], rw [sub_self], rw [sub_def], rw [zero_add], rw [neg_sub], rfl"
+      ]
+    },
+    "deriv.20": {
+      "name": "Boss: the derivative is unique",
+      "teaches": "If the derivative of f at a is m and also n, then m = n. Put in one point a little away from a",
+      "hints": [
+        "There cannot be two slopes at one point. It is enough to show that abs (m - n) is smaller than every positive e (eq_of_abs_sub_lt). Pass a quarter of e to both definitions, get two d's, and find a p that fits both. Then put in the point p * half + a. It is the point p * half away from a. In the difference of the two errors f disappears and only (m - n) * (p * half) is left. Remove the positive p * half and you have abs (m - n) ≤ e * half.",
+        "apply eq_of_abs_sub_lt, intro twice. Use mul_half_pos twice to make 0 < e * half * half and pass it to both definitions. Two obtains, two cases, exists_lt_both, obtain, cases. From hp make 0 < p * half and p * half < p, apply h6 to the second and split with cases. Get abs (p * half) = p * half with le_of_lt and abs_of_nonneg. Give have add_sub_cancel and the numbers p * half and a to get p * half + a - a = p * half. Rewrite h8 backwards with the two equations to make abs (p * half + a - a) < c, apply h4 to it, and tidy with the same two equations. The same for h9 and h5. Give both to abs_sub_le_halves and make abs (m - n) * (p * half) ≤ e * half * (p * half) with sub_sub_sub_cancel, sub_mul backwards, abs_mul and that equation. Remove the factor with le_of_mul_le_mul_right and close with mul_half_lt and lt_of_le_of_lt.",
+        "apply eq_of_abs_sub_lt, intro, intro, have h2 := mul_half_pos h, have h3 := mul_half_pos h2, rw [der_def] at hf, rw [der_def] at hg, have h4 := hf h3, have h5 := hg h3, obtain h4, obtain h5, cases hc, cases hd, have h6 := exists_lt_both hc hd, obtain h6, cases hp, have h7 := mul_half_pos hp, have h8 := mul_half_lt hp, apply h6 at h8, cases h8, have h10 := le_of_lt h7, apply abs_of_nonneg at h10, have h11 := add_sub_cancel (p * half) a, rw [← h10] at h8, rw [← h11] at h8, apply h4 at h8, rw [h11] at h8, rw [h10] at h8, rw [← h10] at h9, rw [← h11] at h9, apply h5 at h9, rw [h11] at h9, rw [h10] at h9, have h12 := abs_sub_le_halves h9 h8, rw [sub_sub_sub_cancel] at h12, rw [← sub_mul] at h12, rw [abs_mul] at h12, rw [h10] at h12, have h13 := le_of_mul_le_mul_right h7 h12, have h14 := mul_half_lt h, have h15 := lt_of_le_of_lt h13 h14, exact h15"
+      ]
+    },
+    "deriv.c1": {
+      "name": "Challenge: a product of two with slope 0",
+      "teaches": "A product of two functions with derivative 0 has derivative 0",
+      "hints": [
+        "Both functions have slope 0 at a. Show that the product has slope 0 too.",
+        "Give hf, hg, hs to der_mul and shorten with zero_mul, mul_zero, add_zero.",
+        "have h := der_mul hf hg hs, rw [zero_mul] at h, rw [mul_zero] at h, rw [add_zero] at h, exact h"
+      ]
+    },
+    "deriv.c2": {
+      "name": "Challenge: integration by parts",
+      "teaches": "If the derivative of w is m * g a, the derivative of f * g - w is f a * n",
+      "hints": [
+        "The skeleton of integration by parts. Differentiating f * g gives two terms. Subtract a w whose derivative is one of them, and only the other is left.",
+        "Get the derivative of u with der_mul and give it with hw and hs to der_sub. Swap the order with add_comm and remove with add_sub_cancel.",
+        "have h := der_mul hf hg hu, have h2 := der_sub h hw hs, rw [add_comm] at h2, rw [add_sub_cancel] at h2, exact h2"
+      ]
+    },
+    "deriv.c3": {
+      "name": "Challenge: a function whose square is x",
+      "teaches": "If f x * f x = x, then (1 + 1) * (f a * m) = 1. Two derivatives of the same function are equal",
+      "hints": [
+        "f is a function like the square root. Squared, it is x. Differentiate s in two ways. As a squared function it gives (1 + 1) * (f a * m), and as the function that is just x it gives 1. The derivative is unique.",
+        "Give hf and hs to der_fsq, and give hx and the point a to der_id. Give both to der_unique and that is the goal.",
+        "have h := der_fsq hf hs, have h2 := der_id hx a, have h3 := der_unique h h2, exact h3"
+      ]
+    },
+    "deriv.c4": {
+      "name": "Challenge: a function cubed",
+      "teaches": "If s x = f x * f x * f x, the derivative is (1 + 1 + 1) * (f a * f a * m)",
+      "hints": [
+        "u is the square of f and s is u * f. Use the card for a squared function and the product rule, and turn both terms into multiples of f a * f a * m.",
+        "Get the derivative of u with der_fsq and give it with hf and hs to der_mul. Open u a with hu, and make the first term (1 + 1) * (f a * f a * m) with mul_assoc and mul_comm. Expand the goal with add_mul and one_mul and they match.",
+        "have h := der_fsq hf hu, have h2 := der_mul h hf hs, rw [hu] at h2, rw [mul_assoc (1 + 1) (f a * m) (f a)] at h2, rw [mul_assoc (f a) m (f a)] at h2, rw [mul_comm m (f a)] at h2, rw [← mul_assoc (f a) (f a) m] at h2, rw [add_mul], rw [one_mul], exact h2"
+      ]
+    },
+    "wave.1": {
+      "name": "A pair that turn into each other",
+      "teaches": "A pair where the derivative function of s is c and that of c is -s. Sine and cosine are such a pair",
+      "hints": [
+        "A new world. The functions s and c are a pair. Differentiate s and you get c, differentiate c and you get -s. Sine and cosine are exactly such a pair. Here we do not ask what sine is. We only see what follows from being such a pair. Find the derivative of s + c.",
+        "Take out the derivatives with hs and a, and hc and a, and give them with hw to der_add. Group c a + -s a into c a - s a with sub_def backwards.",
+        "have h := hs a, have h2 := hc a, have h3 := der_add h h2 hw, rw [← sub_def] at h3, exact h3"
+      ]
+    },
+    "wave.2": {
+      "name": "The way back",
+      "teaches": "The derivative function of -c is s. You found a function whose derivative is s",
+      "hints": [
+        "Differentiating c gives -s. So differentiating -c gives s. You have found a function whose derivative is s, and that is the seed of integration.",
+        "Take out the derivative with hc and a and give it with hw to der_neg. Remove the two signs with neg_neg.",
+        "have h := hc a, have h2 := der_neg h hw, rw [neg_neg] at h2, exact h2"
+      ]
+    },
+    "wave.3": {
+      "name": "Practice: the derivative of s - c",
+      "teaches": "Use the difference rule on the pair",
+      "hints": [
+        "Differentiate s - c. The derivative of what is subtracted is -s a, so two signs meet.",
+        "Take out the two derivatives and give them to der_sub. Open with sub_def and remove the two signs with neg_neg, and it is c a + s a.",
+        "have h := hs a, have h2 := hc a, have h3 := der_sub h h2 hw, rw [sub_def] at h3, rw [neg_neg] at h3, exact h3"
+      ]
+    },
+    "wave.4": {
+      "name": "s times c",
+      "teaches": "The derivative of the product of the pair is c a * c a - s a * s a",
+      "hints": [
+        "Use the product rule on the pair. Differentiating the first multiplies on one more c, and differentiating the second multiplies on -s.",
+        "Take out the two derivatives and give them to der_mul. Pull the sign out with mul_neg and group into a subtraction with sub_def backwards.",
+        "have h := hs a, have h2 := hc a, have h3 := der_mul h h2 hw, rw [mul_neg] at h3, rw [← sub_def] at h3, exact h3"
+      ]
+    },
+    "wave.5": {
+      "name": "s squared",
+      "teaches": "The derivative of s * s is (1 + 1) * (s a * c a)",
+      "hints": [
+        "Use the card for a squared function on s. The derivative c a of the inner s is multiplied on.",
+        "Take out the derivative with hs and a and give it with hw to der_fsq.",
+        "have h := hs a, have h2 := der_fsq h hw, exact h2"
+      ]
+    },
+    "wave.6": {
+      "name": "Practice: c squared",
+      "teaches": "The derivative of c * c is -((1 + 1) * (c a * s a))",
+      "hints": [
+        "The square of c goes the same way. The derivative of c is -s a, so there is a sign. Pull the sign out to the front.",
+        "Take out the derivative with hc and a, give it to der_fsq, and use mul_neg twice.",
+        "have h := hc a, have h2 := der_fsq h hw, rw [mul_neg] at h2, rw [mul_neg] at h2, exact h2"
+      ]
+    },
+    "wave.7": {
+      "name": "s² + c² does not change",
+      "teaches": "The sum of the squares of the pair has derivative 0. This is why the squares of sine and cosine always add up to the same number",
+      "hints": [
+        "The function that adds the square of s and the square of c has slope 0 everywhere. It goes with the fact that the squares of sine and cosine always add up to 1. Add the last two stages and the two terms cancel.",
+        "Take out the derivatives of s and c, give them to der_fsq, and give both to der_add. Pull the signs out with mul_neg twice, flip c a * s a into s a * c a with mul_comm, and add_neg makes it 0.",
+        "have h := hs a, have h2 := der_fsq h hp, have h3 := hc a, have h4 := der_fsq h3 hq, have h5 := der_add h2 h4 hw, rw [mul_neg] at h5, rw [mul_neg] at h5, rw [mul_comm (c a) (s a)] at h5, rw [add_neg] at h5, exact h5"
+      ]
+    },
+    "wave.8": {
+      "name": "A function that is its own derivative",
+      "teaches": "The derivative function of e is e itself. The exponential function is such a function. The derivative of e * e is (1 + 1) * (e a * e a)",
+      "hints": [
+        "The function e is its own derivative. The exponential function is exactly such a function. Its speed of growth equals its size. Differentiate the square of e.",
+        "Take out the derivative with he and a and give it with hw to der_fsq.",
+        "have h := he a, have h2 := der_fsq h hw, exact h2"
+      ]
+    },
+    "wave.9": {
+      "name": "x times e",
+      "teaches": "The derivative of x * e x is (1 + a) * e a",
+      "hints": [
+        "Use the card der_id_mul for a function times x on e. The goal is e a + a * e a grouped by e a. Expand the goal.",
+        "Take out the derivative with he and a and give it with hg and hw to der_id_mul. Expand (1 + a) * e a in the goal with add_mul and one_mul and they match.",
+        "have h := he a, have h2 := der_id_mul h hg hw, rw [add_mul], rw [one_mul], exact h2"
+      ]
+    },
+    "wave.10": {
+      "name": "Practice: e times s",
+      "teaches": "The derivative of e * s is e a * (s a + c a)",
+      "hints": [
+        "A growing function times a swinging one. Use the product rule and group by e a.",
+        "Take out the two derivatives, give them to der_mul, and group with mul_add backwards.",
+        "have h := he a, have h2 := hs a, have h3 := der_mul h h2 hw, rw [← mul_add] at h3, exact h3"
+      ]
+    },
+    "wave.11": {
+      "name": "The sum of two such functions",
+      "teaches": "The sum of two functions that are their own derivative is its own derivative too",
+      "hints": [
+        "f and g are both their own derivative. See whether the sum s is as well. It says that two solutions of the differential equation \"the derivative function is the function itself\" add up to a solution.",
+        "Take out the two derivatives and give them to der_add to get Der s a (f a + g a). Use hs backwards to group f a + g a into s a.",
+        "have h := hf a, have h2 := hg a, have h3 := der_add h h2 hs, rw [← hs] at h3, exact h3"
+      ]
+    },
+    "wave.12": {
+      "name": "Practice: a constant multiple of a solution",
+      "teaches": "A constant multiple of a function that is its own derivative is its own derivative too",
+      "hints": [
+        "Multiply a solution by a constant and it is still a solution. Use the constant multiple rule der_smul.",
+        "Take out the derivative with hf and a and give it with hg to der_smul. Use hg backwards to group k * f a into g a.",
+        "have h := hf a, have h2 := der_smul h hg, rw [← hg] at h2, exact h2"
+      ]
+    },
+    "wave.13": {
+      "name": "A growing function times a shrinking one",
+      "teaches": "Multiply a function whose derivative is itself by one whose derivative is its opposite and the derivative is 0",
+      "hints": [
+        "Differentiating f gives f, and differentiating g gives the opposite of g. One grows and one shrinks. Their product has slope 0. It goes with the fact that the exponential function times its inverse is always 1.",
+        "Take out the two derivatives and give them to der_mul. Pull the sign out with mul_neg and add_neg makes it 0.",
+        "have h := hf a, have h2 := hg a, have h3 := der_mul h h2 hw, rw [mul_neg] at h3, rw [add_neg] at h3, exact h3"
+      ]
+    },
+    "wave.14": {
+      "name": "Two functions whose product is 1",
+      "teaches": "If f x * g x is always 1, then m * g a + f a * n = 0. Use the card that says the derivative is unique",
+      "hints": [
+        "w is f * g and is always 1. Differentiate w in two ways. As a product it gives m * g a + f a * n, and as a constant function it gives 0. The derivative is unique, so the two are equal.",
+        "Give hf, hg, hw to der_mul, and give h1 and the point a to der_const. Give both to der_unique and that is the goal.",
+        "have h2 := der_mul hf hg hw, have h3 := der_const h1 a, have h4 := der_unique h2 h3, exact h4"
+      ]
+    },
+    "wave.15": {
+      "name": "Practice: the opposite of a shrinking function",
+      "teaches": "For a function g whose derivative function is its opposite, the derivative function of -g is g",
+      "hints": [
+        "Differentiating g gives -g. n is -g. Differentiating n brings you back to g. It says that g differentiated twice is g.",
+        "Take out the derivative with hg and a, give it with hn to der_neg, and tidy with neg_neg.",
+        "have h := hg a, have h2 := der_neg h hn, rw [neg_neg] at h2, exact h2"
+      ]
+    },
+    "wave.16": {
+      "name": "The equation of swinging",
+      "teaches": "Add two functions whose sign flips when differentiated twice and the sum does the same. There are two goals",
+      "hints": [
+        "Differentiating f gives u, and differentiating u gives -f. f is a function whose sign flips when differentiated twice. It is the equation that swinging things follow. g and v are the same. Show that the sums s and w are such a pair too. The goal is two statements joined by \"and\".",
+        "Split with constructor. For the first goal, after intro take out the derivatives with hf and x, and hg and x, give them to der_add, and group with hw backwards. For the second goal give hu and x, and hv and x, to der_add, pull the sign outside with neg_add_distrib backwards, and use hs backwards.",
+        "constructor, intro, have h := hf x, have h2 := hg x, have h3 := der_add h h2 hs, rw [← hw] at h3, exact h3, intro, have h := hu x, have h2 := hv x, have h3 := der_add h h2 hw, rw [← neg_add_distrib] at h3, rw [← hs] at h3, exact h3"
+      ]
+    },
+    "wave.17": {
+      "name": "Boss: what two waves keep",
+      "teaches": "For two functions f and g whose sign flips when differentiated twice, the derivative of f * v - u * g is 0",
+      "hints": [
+        "f and g follow the same equation of swinging. u and v are their derivative functions. f * v - u * g has slope 0 everywhere. It is a quantity the two waves keep together. Differentiate the two products and subtract, and the four terms cancel in pairs.",
+        "Give hf and a, and hv and a, with hp to der_mul, and give hu and a, and hg and a, with hq to der_mul. Give both and hw to der_sub. Pull the signs out with mul_neg and neg_mul, match the order with add_comm with u a * v a in front, and sub_self makes it 0.",
+        "have h := hf a, have h2 := hv a, have h3 := der_mul h h2 hp, have h4 := hu a, have h5 := hg a, have h6 := der_mul h4 h5 hq, have h7 := der_sub h3 h6 hw, rw [mul_neg] at h7, rw [neg_mul] at h7, rw [add_comm (u a * v a) (-(f a * g a))] at h7, rw [sub_self] at h7, exact h7"
+      ]
+    },
+    "wave.c1": {
+      "name": "Challenge: x s + c",
+      "teaches": "The derivative of x * s x + c x is a * c a",
+      "hints": [
+        "The function x times s, plus c. Differentiate it and s a appears once and is cancelled once.",
+        "Take out the derivative with hs and a and give it with hg and hp to der_id_mul. Also take out hc and a and give them with hw to der_add. Swap the order with add_comm with s a in front and add_neg_cancel_right removes it.",
+        "have h := hs a, have h2 := der_id_mul h hg hp, have h3 := hc a, have h4 := der_add h2 h3 hw, rw [add_comm (s a) (a * c a)] at h4, rw [add_neg_cancel_right] at h4, exact h4"
+      ]
+    },
+    "wave.c2": {
+      "name": "Challenge: x e - e",
+      "teaches": "The derivative of x * e x - e x is a * e a. A function whose derivative is x * e",
+      "hints": [
+        "The problem of finding a function whose derivative is x * e. Take e away from x * e. Check it.",
+        "Take out the derivative with he and a and give it with hg and hp to der_id_mul. Give that, the derivative of e, and hw to der_sub. Swap the order with add_comm and remove with add_sub_cancel.",
+        "have h := he a, have h2 := der_id_mul h hg hp, have h3 := der_sub h2 h hw, rw [add_comm] at h3, rw [add_sub_cancel] at h3, exact h3"
+      ]
+    },
+    "wave.c3": {
+      "name": "Challenge: a pair that become each other",
+      "teaches": "If the derivative function of f is g and that of g is f, the derivative of f² - g² is 0",
+      "hints": [
+        "This pair become each other with no sign. The hyperbolic functions are such a pair. Show that the difference of the squares does not change.",
+        "Take out the derivatives, give them to der_fsq, and give both to der_sub. Flip g a * f a into f a * g a with mul_comm and sub_self makes it 0.",
+        "have h := hf a, have h2 := der_fsq h hp, have h3 := hg a, have h4 := der_fsq h3 hq, have h5 := der_sub h2 h4 hw, rw [mul_comm (g a) (f a)] at h5, rw [sub_self] at h5, exact h5"
+      ]
+    },
+    "wave.c4": {
+      "name": "Challenge: the inverse of e",
+      "teaches": "If e x * q x is always 1, the derivative of q is -q a. The inverse of e is a shrinking function",
+      "hints": [
+        "q is the function that times e gives 1, the inverse of e. Show that differentiating q gives -q. From the product always being 1 you get e a * q a + e a * n = 0. e a is not 0, so it can be removed.",
+        "Take out the derivative with he and a and give it with hq and hw to der_mul, give h1 and a to der_const, and give both to der_unique. Group it into e a * (q a + n) = 0 with mul_add backwards. Put a into h1 and open with hw to get e a * q a = 1, and get e a ≠ 0 with ne_zero_of_mul_eq_one. Get q a + n = 0 with eq_zero_of_mul_eq_zero and apply eq_neg_of_add_eq_zero.",
+        "have h2 := he a, have h3 := der_mul h2 hq hw, have h4 := der_const h1 a, have h5 := der_unique h3 h4, rw [← mul_add] at h5, have h6 := h1 a, rw [hw] at h6, apply ne_zero_of_mul_eq_one at h6, have h7 := eq_zero_of_mul_eq_zero h6 h5, apply eq_neg_of_add_eq_zero at h7, exact h7"
+      ]
     }
   },
   "cards": {
@@ -9106,63 +9133,6 @@
     "Rng.g_zero": {
       "about": "g sends the zero vector to the zero vector."
     },
-    "Rng.D_add": {
-      "about": "Rule of derivatives: the derivative of a sum is the sum of the derivatives."
-    },
-    "Rng.D_zero": {
-      "about": "The derivative of the function that is always 0 is 0."
-    },
-    "Rng.D_neg": {
-      "about": "The derivative of a function with its sign flipped is the derivative with its sign flipped."
-    },
-    "Rng.D_sub": {
-      "about": "The derivative of a difference is the difference of the derivatives."
-    },
-    "Rng.D_mul": {
-      "about": "Rule of derivatives (the product rule): to differentiate a product, differentiate the first and multiply by the second, then multiply the first by the derivative of the second, and add. Used backwards, it folds a sum of that shape into the derivative of a product."
-    },
-    "Rng.D_X": {
-      "about": "Rule of derivatives: the derivative of the function X (the one that gives back x) is 1."
-    },
-    "Rng.D_X_sq": {
-      "about": "The derivative of x² is 2x. 2x is written X + X."
-    },
-    "Rng.D_one": {
-      "about": "The derivative of the function that is always 1 is 0."
-    },
-    "Rng.D_two_mul": {
-      "about": "The derivative of twice a function is twice the derivative."
-    },
-    "Rng.D_sq": {
-      "about": "Derivative of a square: differentiating p² gives 2 · p times the derivative of p. The derivative of the function inside comes along. Used backwards, it folds that shape into the derivative of a square."
-    },
-    "Rng.D_X_mul": {
-      "about": "The derivative of x times a function."
-    },
-    "Rng.D_of_inv": {
-      "about": "For two functions that multiply to 1, the sum of the two turn-by-turn derivatives is 0. When the goal has that shape, apply changes it to \"is the product 1?\". You can also put the hypothesis p * q = 1 into have to get the equation out."
-    },
-    "Rng.D_sin": {
-      "about": "Rule of derivatives: the derivative of sin is cos."
-    },
-    "Rng.D_cos": {
-      "about": "Rule of derivatives: the derivative of cos is -sin."
-    },
-    "Rng.D_D_sin": {
-      "about": "Differentiating sin twice gives -sin."
-    },
-    "Rng.D_D_cos": {
-      "about": "Differentiating cos twice gives -cos."
-    },
-    "Rng.D_sin_sq": {
-      "about": "The derivative of sin²."
-    },
-    "Rng.D_cos_sq": {
-      "about": "The derivative of cos². It carries a minus sign."
-    },
-    "Rng.D_exp": {
-      "about": "Rule of derivatives: exp (the exponential function eˣ) is its own derivative."
-    },
     "Rng.P_add": {
       "about": "Rule of probability: for two events that cannot happen together, the probabilities add. With apply on the goal P (A ∪ B) = P A + P B it leaves \"do they overlap?\", and on a hypothesis A ∩ B = ∅ it turns that hypothesis into an equation of probabilities."
     },
@@ -9741,6 +9711,39 @@
     },
     "Rng.der_mul": {
       "about": "The product rule: if the derivative of f is m and the derivative of g is n, the derivative of f * g is m * g a + f a * n. Give the two derivatives and s x = f x * g x to have."
+    },
+    "Rng.der_neg": {
+      "about": "The derivative of a function with its sign flipped: if the derivative of f is m, the derivative of -f is -m. Give the derivative and g x = -f x to have."
+    },
+    "Rng.sub_sub_sub_comm": {
+      "about": "Regroups four subtractions. Turns a - b - (c - d) into a - c - (b - d)."
+    },
+    "Rng.abs_sub_le_halves": {
+      "about": "If abs a and abs b are both at most e * half * t, then abs (a - b) ≤ e * t. Collects two errors of half size by subtracting."
+    },
+    "Rng.der_sub": {
+      "about": "The difference rule: if the derivative of f is m and the derivative of g is n, the derivative of f - g is m - n. Give the two derivatives and s x = f x - g x to have."
+    },
+    "Rng.der_add_const": {
+      "about": "Adding a constant function keeps the derivative. Give the derivative, u x = c and s x = f x + u x to have."
+    },
+    "Rng.der_id_mul": {
+      "about": "The derivative of a function times x: the derivative of x * f x is f a + a * m. Give the derivative, g x = x and s x = g x * f x to have."
+    },
+    "Rng.der_fsq": {
+      "about": "The derivative of a function squared: the derivative of f x * f x is (1 + 1) * (f a * m). Give the derivative and s x = f x * f x to have."
+    },
+    "Rng.mul_half_lt": {
+      "about": "Half of a positive number is smaller than the number. Give 0 < a to have and you get a * half < a."
+    },
+    "Rng.le_of_mul_le_mul_right": {
+      "about": "Removes a positive number multiplied on both sides. Give 0 < c and a * c ≤ b * c to have and you get a ≤ b."
+    },
+    "Rng.sub_sub_sub_cancel": {
+      "about": "Subtract two things taken from the same thing and it disappears. Turns a - b - (a - c) into c - b."
+    },
+    "Rng.der_unique": {
+      "about": "The derivative is unique. Give two derivatives of the same function at the same point to have and you get the equation that says they are equal."
     }
   }
 }

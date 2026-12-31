@@ -123,10 +123,10 @@
       "name": "线性映射"
     },
     "deriv": {
-      "name": "微分"
+      "name": "求导"
     },
     "wave": {
-      "name": "指数函数与三角函数"
+      "name": "波动与增长"
     },
     "chance": {
       "name": "概率的加法"
@@ -5899,384 +5899,6 @@
         "rw [← one_smul v], rw [← hc], rw [mul_smul], rw [sub_smul], rw [← h1], rw [← h2], rw [vsub_self], rw [smul_zero], rfl"
       ]
     },
-    "deriv.1": {
-      "name": "对和求导",
-      "teaches": "新符号 D（求导）和规则卡 D_add：和的导数是导数的和",
-      "hints": [
-        "你来到了一棵新树。在这棵树上，环的字母读作关于 x 的函数。p、q、r 是函数，0 和 1 是值始终不变的函数（常数函数）。加法和乘法的卡就是在环里用的那些。新出现的只有 D。D p 是 p 的导函数，也就是 p 变化的快慢。这里不用极限，只用 D 遵守的规则来计算。第一条规则是 D_add：对和求导，等于分别求导再相加。",
-        "p + q + r 是 (p + q) + r。用一次 D_add 得到 D (p + q) + D r，再用一次，D (p + q) 也分开了。",
-        "rw [D_add], rw [D_add], rfl"
-      ]
-    },
-    "deriv.2": {
-      "name": "0 的导数",
-      "teaches": "始终为 0 的函数求导得 0。把“是不是 0”换成“加上自己是否不变”来解",
-      "hints": [
-        "始终为 0 的函数不变化，所以求导得 0。这不是规则，而是由 D_add 得出的定理。想起在环的世界里证明 a * 0 = 0 时用的卡 eq_zero_of_add_self。",
-        "把 eq_zero_of_add_self 放到 apply 上，目标变成 D 0 + D 0 = D 0。反向使用 D_add 合成 D (0 + 0)，再用 add_zero 缩小。",
-        "apply eq_zero_of_add_self, rw [← D_add], rw [add_zero], rfl"
-      ]
-    },
-    "deriv.3": {
-      "name": "相反数的导数",
-      "teaches": "变号后的函数的导数，是导数变号",
-      "hints": [
-        "要证明是相反数，只要证明相加得 0。环的卡 eq_neg_of_add_eq_zero 做的就是这件事。",
-        "把 eq_neg_of_add_eq_zero 放到 apply 上，目标变成 D p + D (-p) = 0。反向使用 D_add 合成 D (p + -p)，再用 add_neg 和刚做好的 D_zero 关闭。",
-        "apply eq_neg_of_add_eq_zero, rw [← D_add], rw [add_neg], rw [D_zero], rfl"
-      ]
-    },
-    "deriv.4": {
-      "name": "对差求导",
-      "teaches": "差的导数是导数的差",
-      "hints": [
-        "减法先展开再做，做完再合起来。p - q 是 p + -q 的简写（sub_def）。",
-        "用 sub_def 得到 D (p + -q)，用 D_add 分开。D_neg 把 D (-q) 变成 -D q 之后，反向使用 sub_def 合成减法。",
-        "rw [sub_def], rw [D_add], rw [D_neg], rw [← sub_def], rfl"
-      ]
-    },
-    "deriv.5": {
-      "name": "x² 的导数",
-      "teaches": "函数 X 和乘积法则 D_mul：前一个求导乘以后一个，加上前一个乘以后一个的导数",
-      "hints": [
-        "X 是“放入 x 就得到 x”的函数。X 的导数是 1（D_X）。接着是求导里最重要的规则：乘积法则 D_mul。D (p * q) = D p * q + p * D q。对乘积求导时，轮流对每一个求导再相加。用这两条证明 x² 的导数是 2x。2x 写成了 X + X。",
-        "用 D_mul 得到 D X * X + X * D X，用 D_X 把 D X 变成 1。用 one_mul 和 mul_one 去掉 1，就是 X + X。",
-        "rw [D_mul], rw [D_X], rw [one_mul], rw [mul_one], rfl"
-      ]
-    },
-    "deriv.6": {
-      "name": "练习：x² + x 的导数",
-      "teaches": "用做好的卡对多项式求导",
-      "hints": [
-        "x² + x 的导数是 2x + 1。试试刚做好的卡 D_X_sq。",
-        "用 D_add 分开，再用 D_X_sq 和 D_X 逐个改写。",
-        "rw [D_add], rw [D_X_sq], rw [D_X], rfl"
-      ]
-    },
-    "deriv.7": {
-      "name": "1 的导数",
-      "teaches": "始终为 1 的函数的导数也是 0。这次它来自乘积法则",
-      "hints": [
-        "始终为 1 的函数也不变化，所以导数应该是 0。但规则卡上也没有这一条。1 是乘法的数，所以要从乘积法则里引出来。关键是 1 = 1 * 1。用乘积法则对 1 * 1 求导，D 1 会出现两次。",
-        "把 eq_zero_of_add_self 放到 apply 上，目标是 D 1 + D 1 = D 1。反向使用 mul_one，只把第三个 1 变成 1 * 1（nth_rw 3），再用 D_mul 展开，右边就是 D 1 * 1 + 1 * D 1。用 mul_one 和 one_mul 去掉 1，两边就一样了。",
-        "apply eq_zero_of_add_self, nth_rw 3 [← mul_one 1], rw [D_mul], rw [mul_one], rw [one_mul], rfl"
-      ]
-    },
-    "deriv.8": {
-      "name": "练习：常数乘以函数",
-      "teaches": "导数为 0 的函数（常数）可以提到导数外面",
-      "hints": [
-        "导数为 0 的函数叫作常数。假设 h 说 c 是常数。对常数乘以函数求导时，常数原样留在外面。",
-        "用 D_mul 得到 D c * p + c * D p，用 h 把 D c 变成 0。用 zero_mul 和 zero_add 去掉前面的部分。",
-        "rw [D_mul], rw [h], rw [zero_mul], rw [zero_add], rfl"
-      ]
-    },
-    "deriv.9": {
-      "name": "两倍的导数",
-      "teaches": "1 + 1 也是常数。两倍的函数的导数是导数的两倍",
-      "hints": [
-        "1 + 1 是始终为 2 的函数。1 的导数是 0，所以 1 + 1 的导数也是 0。",
-        "用 D_mul 展开得到 D (1 + 1) * p + (1 + 1) * D p。用 D_add 和 D_one 把 D (1 + 1) 变成 0 + 0，用 add_zero 缩小，再用 zero_mul 和 zero_add 去掉前面的部分。",
-        "rw [D_mul], rw [D_add], rw [D_one], rw [add_zero], rw [zero_mul], rw [zero_add], rfl"
-      ]
-    },
-    "deriv.10": {
-      "name": "平方的导数",
-      "teaches": "p² 的导数是 2 · p · p'。链式法则的最初样子",
-      "hints": [
-        "x² 的导数是 2x。如果 X 的位置换成任意函数 p 会怎样？不是 2p，而是 2p 再乘一次 p 的导数。里面那个函数的导数会跟着出来，这就是链式法则的最初样子。",
-        "用 D_mul 得到 D p * p + p * D p。用 mul_comm (D p) p 把前面翻成 p * D p，同一个东西就出现了两次。右边用 add_mul 分成 1 * (p * D p) + 1 * (p * D p)，用 one_mul 去掉 1，两边是同一个式子。",
-        "rw [D_mul], rw [mul_comm (D p) p], rw [add_mul], rw [one_mul], rfl"
-      ]
-    },
-    "deriv.11": {
-      "name": "练习：x 乘以函数",
-      "teaches": "x 乘以一个函数的导数",
-      "hints": [
-        "对 x · p 求导。用乘积法则，X 被求导变成 1。",
-        "用 D_mul 得到 D X * p + X * D p，用 D_X 和 one_mul 把前面缩成 p。",
-        "rw [D_mul], rw [D_X], rw [one_mul], rfl"
-      ]
-    },
-    "deriv.12": {
-      "name": "先求导再乘，先乘再求导",
-      "teaches": "“乘 x 再求导”和“求导再乘 x”不一样。它们的差总是原来的函数",
-      "hints": [
-        "把函数乘以 x 再求导，和先求导再乘以 x，并不相同。顺序一换，结果就变了。令人惊讶的是，两者的差总是原来的函数 p。量子力学里说位置和动量不能交换时，用的正是这个式子。",
-        "用刚做好的 D_X_mul 把 D (X * p) 变成 p + X * D p，得到 p + X * D p - X * D p。环的卡 add_sub_cancel 把加上又减去的部分消掉。",
-        "rw [D_X_mul], rw [add_sub_cancel], rfl"
-      ]
-    },
-    "deriv.13": {
-      "name": "三个的乘积",
-      "teaches": "三个相乘的导数：轮流对每一个求导",
-      "hints": [
-        "三个相乘也是同一条规则。轮流对每一个求导，把三个结果相加。",
-        "p * q * r 是 (p * q) * r。用两次 D_mul 得到 (D p * q + p * D q) * r + p * q * D r，再用 add_mul 把前面分开。",
-        "rw [D_mul], rw [D_mul], rw [add_mul], rfl"
-      ]
-    },
-    "deriv.14": {
-      "name": "x³ 的导数",
-      "teaches": "x³ 的导数是 3x²。指数降到了前面",
-      "hints": [
-        "x³ 求导得 3x²。把 x³ 看成 x² · x 用乘积法则，x² 的导数又用上了。把两边都展开成三个 X * X 相加的形状来对齐。",
-        "依次用 D_mul、D_X_sq、D_X、mul_one，左边是 (X + X) * X + X * X。用一次 add_mul，左边展开成 X * X + X * X + X * X。再用两次，右边分成三个 1 * (X * X) 相加，用 one_mul 去掉 1，形状就相同了。",
-        "rw [D_mul], rw [D_X_sq], rw [D_X], rw [mul_one], rw [add_mul], rw [add_mul], rw [add_mul], rw [one_mul], rfl"
-      ]
-    },
-    "deriv.15": {
-      "name": "相乘得 1 的两个函数",
-      "teaches": "倒着读乘积法则。乘积是常数时，轮流求导的和是 0",
-      "hints": [
-        "环里没有除法，所以写不出 1/p。代替它的是把“和 p 相乘得 1 的 q”作为假设。目标的左边和乘积法则的右边长得一模一样。把规则倒着读。",
-        "反向使用 D_mul，左边合成 D (p * q)。用 h 把 p * q 变成 1，再用 D_one 关闭。",
-        "rw [← D_mul], rw [h], rw [D_one], rfl"
-      ]
-    },
-    "deriv.16": {
-      "name": "练习：倒数的导数",
-      "teaches": "把刚做好的卡放到目标上",
-      "hints": [
-        "这是同一个事实用相反数写出来的样子。1/p 的导数带负号的原因就在这里。",
-        "把 eq_neg_of_add_eq_zero 放到 apply 上，目标是 p * D q + D p * q = 0。用 add_comm 翻转顺序就是 D_of_inv 的形状，用 apply 放上去，剩下的 p * q = 1 用 h 关闭。",
-        "apply eq_neg_of_add_eq_zero, rw [add_comm], apply D_of_inv, exact h"
-      ]
-    },
-    "deriv.17": {
-      "name": "首领：求导两次的乘积",
-      "teaches": "对乘积求导两次，中间的项出现两次。和 (a + b)² = a² + 2ab + b² 是同一个形状",
-      "hints": [
-        "对乘积求导两次。求一次导有两项，每一项再用乘积法则求导就有四项。其中 D p * D q 出现两次，原因和展开 (a + b)² 时 ab 出现两次一样。这叫作莱布尼茨法则。",
-        "依次用 D_mul、D_add、D_mul、D_mul，左边是 D (D p) * q + D p * D q + (D p * D q + p * D (D q))。右边的 (1 + 1) * (D p * D q) 用 add_mul 和 one_mul 展开成两个 D p * D q 相加。剩下的只有括号。用三次 add_assoc，两边的括号都移到后面。",
-        "rw [D_mul], rw [D_add], rw [D_mul], rw [D_mul], rw [add_mul], rw [one_mul], rw [add_assoc], rw [add_assoc], rw [add_assoc], rfl"
-      ]
-    },
-    "deriv.c1": {
-      "name": "挑战：常数相乘",
-      "teaches": "常数相乘还是常数",
-      "hints": [
-        "两个导数为 0 的函数相乘，导数仍是 0。",
-        "用 D_mul 展开，用 h1、h2 把导数变成 0。用 zero_mul、mul_zero、add_zero 整理。",
-        "rw [D_mul], rw [h1], rw [h2], rw [zero_mul], rw [mul_zero], rw [add_zero], rfl"
-      ]
-    },
-    "deriv.c2": {
-      "name": "挑战：分部积分",
-      "teaches": "找一个导数是 p · q' 的函数。分部积分的式子",
-      "hints": [
-        "积分就是把求导倒过来做。想找一个“求导后是 p * D q 的函数”。如果知道 D p * q 的积分 r（假设 h），答案就是 p * q - r。这个方法叫作分部积分。",
-        "用 D_sub 和 D_mul 展开得到 D p * q + p * D q - D r。用 h 把 D r 变成 D p * q，用 add_comm 翻转前面的和，add_sub_cancel 就能关闭。",
-        "rw [D_sub], rw [D_mul], rw [h], rw [add_comm], rw [add_sub_cancel], rfl"
-      ]
-    },
-    "deriv.c3": {
-      "name": "挑战：平方得 x 的函数",
-      "teaches": "√x 的导数。不知道式子也能知道导数",
-      "hints": [
-        "假设有一个函数 p，平方后是 x。它就是 √x。不知道 p 长什么样，也能知道它的导数：2 · p · p' = 1，也就是 p' = 1/(2√x)。想想目标的左边在哪里见过。",
-        "左边就是 D_sq 的右边。反向使用 D_sq 得到 D (p * p)，用 h 把 p * p 变成 X，再用 D_X 关闭。",
-        "rw [← D_sq], rw [h], rw [D_X], rfl"
-      ]
-    },
-    "deriv.c4": {
-      "name": "挑战：立方的导数",
-      "teaches": "p³ 的导数是 3 · p² · p'",
-      "hints": [
-        "对 p³ 求导，得到 3p² 乘以 p 的导数。把 p³ 看成 p² · p，用乘积法则和 D_sq。之后是对齐乘积的顺序和括号。把右边的 1 + 1 + 1 分成 (1 + 1) 和 1，更容易和左边比较。",
-        "用 D_mul 和 D_sq 把左边变成 (1 + 1) * (p * D p) * p + p * p * D p。用 add_mul 把右边分成 (1 + 1) * (p * p * D p) + 1 * (p * p * D p)，用 one_mul 去掉 1。用两次 mul_assoc，用 mul_comm (D p) p 对齐顺序，再反向使用 mul_assoc 对齐 p * (p * D p) 的括号。",
-        "rw [D_mul], rw [D_sq], rw [add_mul (1 + 1) 1 (p * p * D p)], rw [one_mul], rw [mul_assoc], rw [mul_assoc], rw [mul_comm (D p) p], rw [← mul_assoc p p (D p)], rfl"
-      ]
-    },
-    "wave.1": {
-      "name": "正弦与余弦",
-      "teaches": "新函数 sin、cos 和规则卡 D_sin、D_cos：正弦求导得余弦，余弦求导得负正弦",
-      "hints": [
-        "来了两个新函数。sin 和 cos 是像波浪一样起伏的函数。在圆上转动的点，高度是 sin，横向位置是 cos。这里不看它们的样子，只知道两条规则。sin 求导得 cos（D_sin），cos 求导得 -sin（D_cos）。",
-        "用 D_add 分开，用 D_sin、D_cos 改写，得到 cos + -sin。反向使用 sub_def 合成减法。",
-        "rw [D_add], rw [D_sin], rw [D_cos], rw [← sub_def], rfl"
-      ]
-    },
-    "wave.2": {
-      "name": "求导两次的正弦",
-      "teaches": "正弦求导两次，只是变了号的自己",
-      "hints": [
-        "sin 求导两次得 -sin。求导两次只变号地回来，这就是摆动的东西（弹簧、钟摆、声音）的式子。",
-        "用 D_sin 把里面变成 cos，再用 D_cos 求一次导。",
-        "rw [D_sin], rw [D_cos], rfl"
-      ]
-    },
-    "wave.3": {
-      "name": "练习：求导两次的余弦",
-      "teaches": "余弦也一样",
-      "hints": [
-        "cos 求导两次也是 -cos。这次中间夹着相反数的导数。",
-        "用 D_cos 得到 D (-sin)，用微分世界里做好的 D_neg 变成 -D sin，再用 D_sin。",
-        "rw [D_cos], rw [D_neg], rw [D_sin], rfl"
-      ]
-    },
-    "wave.4": {
-      "name": "正弦乘余弦",
-      "teaches": "把乘积法则用到三角函数上",
-      "hints": [
-        "对 sin · cos 求导。用乘积法则展开得到 cos² - sin²。",
-        "用 D_mul、D_sin、D_cos 得到 cos * cos + sin * -sin。用环的卡 mul_neg 把符号提到外面，再反向使用 sub_def 合成减法。",
-        "rw [D_mul], rw [D_sin], rw [D_cos], rw [mul_neg], rw [← sub_def], rfl"
-      ]
-    },
-    "wave.5": {
-      "name": "正弦的平方",
-      "teaches": "用平方的导数卡 D_sq",
-      "hints": [
-        "这是 sin² 的导数。微分世界里做好的 D_sq 正是用在这里的卡。",
-        "用 D_sq 得到 (1 + 1) * (sin * D sin)，再用 D_sin 改写。",
-        "rw [D_sq], rw [D_sin], rfl"
-      ]
-    },
-    "wave.6": {
-      "name": "练习：余弦的平方",
-      "teaches": "把符号提到外面",
-      "hints": [
-        "cos² 的导数带一个负号。",
-        "用 D_sq 和 D_cos 得到 (1 + 1) * (cos * -sin)，用两次 mul_neg 把符号提到最外面。",
-        "rw [D_sq], rw [D_cos], rw [mul_neg], rw [mul_neg], rfl"
-      ]
-    },
-    "wave.7": {
-      "name": "sin² + cos² 不变",
-      "teaches": "sin² + cos² 的导数是 0。在圆上转动的点到圆心的距离始终相同",
-      "hints": [
-        "你也许听过 sin² + cos² = 1 这个式子。它说在圆上转动的点到圆心的距离始终相同。这里说不出这个值是 1，但能证明它不变：导数是 0。",
-        "用 D_add 分开，用 D_sin_sq 和 D_cos_sq 改写，得到 (1 + 1) * (sin * cos) + -((1 + 1) * (cos * sin))。用 mul_comm cos sin 对齐顺序，add_neg 就能关闭。",
-        "rw [D_add], rw [D_sin_sq], rw [D_cos_sq], rw [mul_comm cos sin], rw [add_neg], rfl"
-      ]
-    },
-    "wave.8": {
-      "name": "指数函数",
-      "teaches": "新函数 exp 和规则卡 D_exp：导数是自己的函数",
-      "hints": [
-        "exp 是指数函数 eˣ。规则只有一条：它的导数是它自己（D_exp）。越大增长得越快，复利和细菌的数量就是这样的函数。exp 的平方求导得平方的两倍。",
-        "用 D_sq 得到 (1 + 1) * (exp * D exp)，再用 D_exp 改写。",
-        "rw [D_sq], rw [D_exp], rfl"
-      ]
-    },
-    "wave.9": {
-      "name": "x 乘指数函数",
-      "teaches": "乘积法则和 D_exp",
-      "hints": [
-        "x · eˣ 的导数是 (1 + x) · eˣ。",
-        "用 D_mul、D_X、D_exp 得到 1 * exp + X * exp。把右边用 add_mul 分开就是同一个式子。",
-        "rw [D_mul], rw [D_X], rw [D_exp], rw [add_mul], rfl"
-      ]
-    },
-    "wave.10": {
-      "name": "练习：指数函数乘正弦",
-      "teaches": "三条规则一起用",
-      "hints": [
-        "eˣ · sin x 是摆动越来越大的函数。",
-        "用 D_mul、D_exp、D_sin 得到 exp * sin + exp * cos。把右边用 mul_add 分开就是同一个式子。",
-        "rw [D_mul], rw [D_exp], rw [D_sin], rw [mul_add], rfl"
-      ]
-    },
-    "wave.11": {
-      "name": "导数是自己的函数们",
-      "teaches": "微分方程 D p = p。两个解相加还是解",
-      "hints": [
-        "从这里开始，假设只说“求导后会怎样”，不说函数长什么样。这样的式子叫作微分方程。D p = p 说“求导后不变”，exp 是它的解。证明两个解相加还是解。",
-        "用 D_add 分开，再用 h1、h2 改写。",
-        "rw [D_add], rw [h1], rw [h2], rfl"
-      ]
-    },
-    "wave.12": {
-      "name": "练习：解的常数倍",
-      "teaches": "解乘以常数还是解",
-      "hints": [
-        "解乘以常数也是解。所以 D p = p 的解不止一个，而是有很多，形如 c · eˣ。",
-        "用 D_mul 展开，用 hc 把 D c 变成 0。用 zero_mul 和 zero_add 去掉前面的部分，再用 h 把 D p 变成 p。",
-        "rw [D_mul], rw [hc], rw [zero_mul], rw [zero_add], rw [h], rfl"
-      ]
-    },
-    "wave.13": {
-      "name": "增长的函数乘衰减的函数",
-      "teaches": "eˣ · e⁻ˣ 是常数",
-      "hints": [
-        "p 是导数等于自己的函数（像 eˣ 那样增长），q 是导数等于自己相反数的函数（像 e⁻ˣ 那样衰减）。两者相乘，增长多少就衰减多少，所以不变。",
-        "用 D_mul 展开，用 h1、h2 改写，得到 p * q + p * -q。用 mul_neg 把符号提出来，add_neg 就能关闭。",
-        "rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [add_neg], rfl"
-      ]
-    },
-    "wave.14": {
-      "name": "像正弦和余弦的一对",
-      "teaches": "导数互为对方的一对，平方和不变",
-      "hints": [
-        "第 7 关证明了 sin² + cos² 不变。那时用到的只有“sin 求导得 cos，cos 求导得 -sin”。所以只要是有同样关系的一对，平方和都不变。对弹簧来说，这就是能量守恒。",
-        "用 D_add 分开，用两次 D_sq。用 h1、h2 改写导数，得到 (1 + 1) * (p * q) + (1 + 1) * (q * -p)。用两次 mul_neg 把符号提出来，用 mul_comm q p 对齐顺序，add_neg 就能关闭。",
-        "rw [D_add], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_neg], rw [mul_neg], rw [mul_comm q p], rw [add_neg], rfl"
-      ]
-    },
-    "wave.15": {
-      "name": "练习：衰减的函数求导两次",
-      "teaches": "把假设用两次",
-      "hints": [
-        "导数等于自己相反数的函数，求导两次就回到原样。",
-        "用 h 把里面变成 -q，用 D_neg 得到 -D q。再用一次 h 得到 - -q，neg_neg 把它消掉。",
-        "rw [h], rw [D_neg], rw [h], rw [neg_neg], rfl"
-      ]
-    },
-    "wave.16": {
-      "name": "摆动的式子",
-      "teaches": "求导两次变号的函数们。两个相加也是这样",
-      "hints": [
-        "D (D p) = -p 是摆动的式子。sin 和 cos 是它的解（第 2、3 关）。两个解相加还是解。这就是两个波叠在一起仍是波的原因。",
-        "用两次 D_add 分成 D (D p) + D (D q)，用 h1、h2 改写。右边用环的卡 neg_add_distrib 展开成 -p + -q。",
-        "rw [D_add], rw [D_add], rw [h1], rw [h2], rw [neg_add_distrib], rfl"
-      ]
-    },
-    "wave.17": {
-      "name": "首领：两个波守住的量",
-      "teaches": "对摆动式子的两个解 p、q，p · q' - p' · q 不变",
-      "hints": [
-        "这里有摆动式子的两个解。不知道它们长什么样。即便如此，p * D q - D p * q 这个量不变。当 p 是 cos、q 是 sin 时，这个量正是 cos² + sin²。它叫作朗斯基行列式，用来判断两个解是否真的不同。",
-        "用 D_sub 分开，用两次 D_mul 得到 D p * D q + p * D (D q) - (D (D p) * q + D p * D q)。用 h1、h2 改写二阶导数，用 mul_neg 和 neg_mul 把符号提出来，得到 D p * D q + -(p * q) - (-(p * q) + D p * D q)。用 add_comm 翻转前面的和，就成了自己减自己，sub_self 关闭。",
-        "rw [D_sub], rw [D_mul], rw [D_mul], rw [h1], rw [h2], rw [mul_neg], rw [neg_mul], rw [add_comm], rw [sub_self], rfl"
-      ]
-    },
-    "wave.c1": {
-      "name": "挑战：x sin x + cos x",
-      "teaches": "验证 x cos x 的积分",
-      "hints": [
-        "对 x · sin x + cos x 求导，sin 消失，只剩 x · cos x。倒过来读，就是找到了 x · cos x 的积分。",
-        "用 D_add 分开，用 D_X_mul、D_sin、D_cos 改写，得到 sin + X * cos + -sin。用 add_comm 把 -sin 送到前面，环的卡 neg_add_cancel_left 把 sin 消掉。",
-        "rw [D_add], rw [D_X_mul], rw [D_sin], rw [D_cos], rw [add_comm], rw [neg_add_cancel_left], rfl"
-      ]
-    },
-    "wave.c2": {
-      "name": "挑战：x eˣ 的积分",
-      "teaches": "导数是 x · eˣ 的函数",
-      "hints": [
-        "导数是 x · eˣ 的函数是 x · eˣ - eˣ。这是用分部积分找到的答案，这里通过求导来验证。",
-        "用 D_sub 分开，用 D_X_mul 和 D_exp 改写，得到 exp + X * exp - exp。用 add_comm 翻转前面的和，add_sub_cancel 就能关闭。",
-        "rw [D_sub], rw [D_X_mul], rw [D_exp], rw [add_comm], rw [add_sub_cancel], rfl"
-      ]
-    },
-    "wave.c3": {
-      "name": "挑战：互为对方的一对",
-      "teaches": "导数不带符号地互为对方的一对，平方差不变",
-      "hints": [
-        "这一对没有负号。求导后就是对方。双曲函数 cosh、sinh 就是这样的一对。这时不变的不是平方和，而是平方差。",
-        "用 D_sub 分开，用两次 D_sq。用 h1、h2 改写，得到 (1 + 1) * (p * q) - (1 + 1) * (q * p)。用 mul_comm q p 对齐顺序，sub_self 就能关闭。",
-        "rw [D_sub], rw [D_sq], rw [D_sq], rw [h1], rw [h2], rw [mul_comm q p], rw [sub_self], rfl"
-      ]
-    },
-    "wave.c4": {
-      "name": "挑战：指数函数的倒数",
-      "teaches": "和 eˣ 相乘得 1 的函数，求导后变号。e⁻ˣ 的导数",
-      "hints": [
-        "有一个函数 q，和 exp 相乘得 1。它就是 e⁻ˣ。证明它的导数是 -q。已知的只有 exp * q = 1。把假设 h 放进微分世界的 D_of_inv，就得到一个含有 D q 的式子。要只留下 D q，就得去掉 exp，而这里没有除法，所以用乘以 q 的办法去掉它。",
-        "用 have h2 := D_of_inv h 得到 D exp * q + exp * D q = 0。用 D_exp 和 h 缩成 1 + exp * D q = 0，放上 eq_neg_of_add_eq_zero，h2 就是 exp * D q = -1。反向使用 one_mul 把目标里的 D q 写成 1 * D q，再反向使用 h 把 1 变成 exp * q。用 mul_comm exp q 和 mul_assoc 得到 q * (exp * D q)，h2 把它变成 q * -1，再用 mul_neg 和 mul_one 得到 -q。",
-        "have h2 := D_of_inv h, rw [D_exp] at h2, rw [h] at h2, apply eq_neg_of_add_eq_zero at h2, rw [← one_mul (D q)], rw [← h], rw [mul_comm exp q], rw [mul_assoc], rw [h2], rw [mul_neg], rw [mul_one], rfl"
-      ]
-    },
     "chance.1": {
       "name": "两个不重叠的事件",
       "teaches": "概率 P。规则卡 P_add：两个不重叠的事件，概率相加",
@@ -8247,6 +7869,411 @@
         "把 hg 和 a 交给 der_id。把那个假设两次和 hu 交给 der_mul 得到 u 的导数，再把它、g 的导数和 hf 交给 der_mul，就是目标。",
         "have h := der_id hg a, have h2 := der_mul h h hu, have h3 := der_mul h2 h hf, exact h3"
       ]
+    },
+    "deriv.1": {
+      "name": "x² + x 的导数",
+      "teaches": "用已经得到的导数卡来计算导数。用 have 得到每一部分的导数，再用和的导数合起来",
+      "hints": [
+        "新的树。在实数树里你定义了导数 Der f a m，并证明了和、常数倍、乘积的导数。现在用这些卡来计算，几乎不用再展开定义。函数 g 是 x * x，u 是 x，s 是两者的和。证明 s 在 a 处的导数是 a + a + 1。把卡和假设交给 have 得到每一部分的导数，再合起来。",
+        "把 der_sq、hg 和点 a 交给 have，就得到 Der g a (a + a)。用 der_id、hu 和点 a 得到 Der u a 1。把两者和 hs 交给 der_add，就是目标。",
+        "have h := der_sq hg a, have h2 := der_id hu a, have h3 := der_add h h2 hs, exact h3"
+      ]
+    },
+    "deriv.2": {
+      "name": "练习：写成 2x",
+      "teaches": "整理导数的式子。把目标里的 (1 + 1) * a 展开就是 a + a",
+      "hints": [
+        "x * x 的导数你得到的是 a + a。常见的写法是 2a，这里写成 (1 + 1) * a。把目标那一边展开，让它和你得到的一样。",
+        "把 hs 和点 a 交给 der_sq。用 add_mul 把目标里的 (1 + 1) * a 分开，用 one_mul 去掉 1，就是 a + a。",
+        "have h := der_sq hs a, rw [add_mul], rw [one_mul], exact h"
+      ]
+    },
+    "deriv.3": {
+      "name": "变号的函数",
+      "teaches": "如果 g x = -f x，g 的导数是 -m。回到定义来证明",
+      "hints": [
+        "函数变号，斜率也变号。这张卡还没有，所以用定义来证明。把收到的 e 原样交给 f。误差的式子只差一个符号，而绝对值不看符号。",
+        "展开两个定义，intro 两次。把 hf 用到 h 上，然后 obtain、cases、use c、constructor、exact hc、intro 两次。把 h 用到 h2 上，得到 f 的误差的不等式。目标用两次 hg 改写，用 neg_mul 把符号提出来，再用两次 neg_sub_neg 把符号合成一个。用 abs_neg 去掉它，就和 h2 一样。",
+        "rw [der_def], rw [der_def] at hf, intro, intro, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, apply h at h2, rw [hg], rw [hg], rw [neg_mul], rw [neg_sub_neg], rw [neg_sub_neg], rw [abs_neg], exact h2"
+      ]
+    },
+    "deriv.4": {
+      "name": "练习：-x² 的导数",
+      "teaches": "把新卡 der_neg 用在计算里",
+      "hints": [
+        "试试刚做好的卡。g 是 x * x，s 是 -g。",
+        "把 hg 和点 a 交给 der_sq，再把它和 hs 交给 der_neg，就是目标。",
+        "have h := der_sq hg a, have h2 := der_neg h hs, exact h2"
+      ]
+    },
+    "deriv.5": {
+      "name": "练习：重新组合四个减法",
+      "teaches": "a - b - (c - d) = a - c - (b - d)。差的导数要用的等式",
+      "hints": [
+        "要证明差的导数，得把四个减法重新组合。加法的时候是 add_sub_add_comm 做这件事。把减法展开成加法和负号，用那张卡，再合回去。",
+        "用 sub_def 展开 a - b 和 c - d（要选位置）。用 add_sub_add_comm 重新组合，用 neg_sub_neg 把两个负号合成一个，再反向用 sub_def 变回减法。",
+        "rw [sub_def a b], rw [sub_def c d], rw [add_sub_add_comm], rw [neg_sub_neg], rw [← sub_def], rfl"
+      ]
+    },
+    "deriv.6": {
+      "name": "练习：各取一半，减法",
+      "teaches": "如果 abs a 和 abs b 都不超过 e * half * t，那么 abs (a - b) ≤ e * t",
+      "hints": [
+        "把两个误差加起来的卡 abs_add_le_halves 已经有了。减法也一样。b 变号后绝对值不变，所以把 h2 改成关于 -b 的不等式，再交给那张卡。",
+        "对 h2 反向用 abs_neg，变成 abs (-b)。把 h1 和 h2 交给 abs_add_le_halves，再反向用 sub_def 把结果里的 a + -b 合成 a - b。",
+        "rw [← abs_neg] at h2, have h3 := abs_add_le_halves h1 h2, rw [← sub_def] at h3, exact h3"
+      ]
+    },
+    "deriv.7": {
+      "name": "差的导数",
+      "teaches": "如果 f 的导数是 m，g 的导数是 n，那么 f - g 的导数是 m - n",
+      "hints": [
+        "和和的导数是同一条路。把 e 的一半交给 f 和 g，用 exists_lt_both 对齐两个 d。两个误差用上一关的卡合起来。目标里的式子用两次重新组合四个减法的卡，改成 f 的误差减 g 的误差。",
+        "展开三个定义，intro 两次。对 h 用 mul_half_pos，然后把 hf 和 h、hg 和 h 交给 have。两次 obtain，两次 cases，exists_lt_both，obtain，cases，use p，constructor，exact hp，intro 两次。把 h4 用到 h5 上，cases，再用上 h2 和 h3，就得到两个误差的不等式。把两者交给 abs_sub_le_halves。目标用两次 hs、sub_mul、两次 sub_sub_sub_comm 变成同样的形状。第一次 sub_sub_sub_comm 要选 f x - g x - (f a - g a) 这个位置。",
+        "rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, apply mul_half_pos at h, have h2 := hf h, have h3 := hg h, obtain h2, obtain h3, cases hc, cases hd, have h4 := exists_lt_both hc hd, obtain h4, cases hp, use p, constructor, exact hp, intro, intro, apply h4 at h5, cases h5, apply h2 at h5, apply h3 at h6, have h7 := abs_sub_le_halves h5 h6, rw [hs], rw [hs], rw [sub_mul], rw [sub_sub_sub_comm (f x) (g x) (f a) (g a)], rw [sub_sub_sub_comm], exact h7"
+      ]
+    },
+    "deriv.8": {
+      "name": "练习：x² - x 的导数",
+      "teaches": "把新卡 der_sub 用在计算里",
+      "hints": [
+        "g 是 x * x，u 是 x，s 是 g - u。和第一关同一条路，用 der_sub。",
+        "用 der_sq 和 der_id 得到两个导数，把两者和 hs 交给 der_sub。",
+        "have h := der_sq hg a, have h2 := der_id hu a, have h3 := der_sub h h2 hs, exact h3"
+      ]
+    },
+    "deriv.9": {
+      "name": "加上常数，斜率不变",
+      "teaches": "f 加上常数函数，导数和 f 的一样",
+      "hints": [
+        "把图像上下移动，斜率不变。u 是总是给出 c 的函数，s 是 f + u。用“常数函数的导数是 0”那张卡和和的导数。",
+        "把 hu 和点 a 交给 der_const，得到 Der u a 0。把 hf、它和 hs 交给 der_add，得到 Der s a (m + 0)。用 add_zero 整理。",
+        "have h := der_const hu a, have h2 := der_add hf h hs, rw [add_zero] at h2, exact h2"
+      ]
+    },
+    "deriv.10": {
+      "name": "乘以 x 的函数",
+      "teaches": "如果 s x = x * f x，导数是 f a + a * m。把 x 的导数 1 放进乘积的导数",
+      "hints": [
+        "g 是原样给出 x 的函数，s 是 g * f。乘积的导数 der_mul 是前一个的导数乘后一个的值，加上前一个的值乘后一个的导数。g 的导数是 1，在 a 处的值是 a。",
+        "把 hg 和点 a 交给 der_id，再把它、hf 和 hs 交给 der_mul，得到 Der s a (1 * f a + g a * m)。用 one_mul 去掉 1，用 hg 把 g a 改成 a。",
+        "have h := der_id hg a, have h2 := der_mul h hf hs, rw [one_mul] at h2, rw [hg] at h2, exact h2"
+      ]
+    },
+    "deriv.11": {
+      "name": "函数的平方",
+      "teaches": "如果 s x = f x * f x，导数是 (1 + 1) * (f a * m)。里面的函数的导数 m 被乘上去",
+      "hints": [
+        "把函数平方，斜率是 2 f(a) m。里面的 f 的斜率 m 又被乘了一次。这是链式法则的第一个样子。把 f 两次交给乘积的导数。",
+        "把 hf、hf、hs 交给 der_mul，得到 Der s a (m * f a + f a * m)。用 mul_comm 把 m * f a 翻成 f a * m（要选位置）。用 add_mul 和 one_mul 展开目标里的 (1 + 1) * (f a * m)，两边就一样。",
+        "have h := der_mul hf hf hs, rw [mul_comm m (f a)] at h, rw [add_mul], rw [one_mul], exact h"
+      ]
+    },
+    "deriv.12": {
+      "name": "练习：x⁴ 的导数",
+      "teaches": "把函数平方的卡用在 x * x 上",
+      "hints": [
+        "g 是 x * x，s 是 g * g，也就是 x⁴。把 g 的导数交给上一关的卡 der_fsq。",
+        "把 hg 和点 a 交给 der_sq，再把它和 hs 交给 der_fsq。用 hg 把剩下的 g a 改成 a * a，就是目标。",
+        "have h := der_sq hg a, have h2 := der_fsq h hs, rw [hg] at h2, exact h2"
+      ]
+    },
+    "deriv.13": {
+      "name": "三个的乘积",
+      "teaches": "三个函数乘积的导数是三项之和，每一项轮流对其中一个求导",
+      "hints": [
+        "三个函数相乘，就是前两个的乘积 u 再乘第三个 w。用两次乘积的导数。轮流对一个求导的三项加在一起。",
+        "把 hf、hg、hu 交给 der_mul 得到 u 的导数，再把它、hw 和 hs 交给 der_mul。用 add_mul 展开，用 hu 把 u a 改成 f a * g a，就是目标。",
+        "have h := der_mul hf hg hu, have h2 := der_mul h hw hs, rw [add_mul] at h2, rw [hu] at h2, exact h2"
+      ]
+    },
+    "deriv.14": {
+      "name": "练习：x³ 的导数",
+      "teaches": "用两次乘积的导数，证明 x³ 的导数是 (1 + 1 + 1) * (a * a)",
+      "hints": [
+        "g 是 x，u 是 g * g，s 是 u * g。用两次乘积的导数并整理式子，就是 3a²。把得到的和目标两边都展开，对齐成三个 a * a 的和。",
+        "用 der_id 得到 g 的导数 1，用两次 der_mul。在结果里用 hu、hg 把函数的值改成 a，再用 one_mul、两次 mul_one 和 add_mul 做出 a * a + a * a + a * a。目标用两次 add_mul 和 one_mul 变成同样的形状。",
+        "have h := der_id hg a, have h2 := der_mul h h hu, have h3 := der_mul h2 h hs, rw [hu] at h3, rw [hg] at h3, rw [one_mul] at h3, rw [mul_one] at h3, rw [mul_one] at h3, rw [add_mul] at h3, rw [add_mul], rw [add_mul], rw [one_mul], exact h3"
+      ]
+    },
+    "deriv.15": {
+      "name": "导函数",
+      "teaches": "u 是 f 的导函数，由“对每个 x 都有 Der f x (u x)”这个假设来说明。放进点 a，取出那一点的导数",
+      "hints": [
+        "到现在为止处理的是一个点 a 处的导数。在每一点都给出导数的函数是导函数。u 是 f 的导函数，由假设 hf: ∀ x, Der f x (u x) 来说明。把 hf 和点 a 交给 have，就得到那一点的导数 Der f a (u a)。求乘积 f * g 在 a 处的导数。",
+        "把 hf 和 a、hg 和 a 交给 have，取出两个导数。把两者和 hs 交给 der_mul，就是目标。",
+        "have h := hf a, have h2 := hg a, have h3 := der_mul h h2 hs, exact h3"
+      ]
+    },
+    "deriv.16": {
+      "name": "求两次导的乘积",
+      "teaches": "乘积求两次导，中间那一项变成两倍。导函数的导函数用假设来写",
+      "hints": [
+        "u 是 f 的导函数，v 是 u 的导函数。w 是 g 的导函数，z 是 w 的导函数。乘积 f * g 的导函数是 u * g + f * w，它就是 s（p 和 q 的和）。把 s 再求一次导。u * w 出现两次，所以变成两倍。",
+        "用 hu 和 a、hg 和 a 取出导数，和 hp 一起交给 der_mul。再取出 hf 和 a、hw 和 a，和 hq 一起交给 der_mul。把两者和 hs 交给 der_add。反向用 add_assoc 去掉括号，再用把 v a * g a 放在前面的 add_assoc 把两个 u a * w a 合起来。用 add_mul 和 one_mul 展开目标里的 (1 + 1) * (u a * w a)。",
+        "have h := hu a, have h2 := hg a, have h3 := der_mul h h2 hp, have h4 := hf a, have h5 := hw a, have h6 := der_mul h4 h5 hq, have h7 := der_add h3 h6 hs, rw [← add_assoc] at h7, rw [add_assoc (v a * g a) (u a * w a) (u a * w a)] at h7, rw [add_mul], rw [one_mul], exact h7"
+      ]
+    },
+    "deriv.17": {
+      "name": "练习：一半更小",
+      "teaches": "如果 0 < a，那么 a * half < a",
+      "hints": [
+        "为首领关做准备。正数的一半比它自己小。a * half 是正数，所以在 a * half 上加它会变大，而两个一半加起来是 a。",
+        "把 h 交给 mul_half_pos，得到 0 < a * half。把它和数 a * half 交给 add_lt_add_left，用 add_zero、half_add_half 整理，就是目标。",
+        "have h2 := mul_half_pos h, have h3 := add_lt_add_left h2 (a * half), rw [add_zero] at h3, rw [half_add_half] at h3, exact h3"
+      ]
+    },
+    "deriv.18": {
+      "name": "正数可以消去",
+      "teaches": "如果 0 < c 且 a * c ≤ b * c，那么 a ≤ b。消去两边乘着的正数",
+      "hints": [
+        "两边乘着同一个正数时可以把它消去。c 的倒数也是正数，所以两边乘它，不等号不变。乘完以后把 c⁻¹ * c 化成 1。",
+        "把 hc 交给 inv_pos，用 le_of_lt 做出 0 ≤ c⁻¹。用 mul_comm 把 h 的两边翻成 c * a、c * b（要选位置），再交给 mul_le_mul_left。两次反向用 mul_assoc，把 c⁻¹ * c 合起来。把 hc 交给 ne_of_gt，再用上 inv_mul，得到 c⁻¹ * c = 1。用它改写，再用两次 one_mul 去掉 1。",
+        "have h2 := inv_pos hc, apply le_of_lt at h2, rw [mul_comm a c] at h, rw [mul_comm b c] at h, have h3 := mul_le_mul_left h2 h, rw [← mul_assoc] at h3, rw [← mul_assoc] at h3, apply ne_of_gt at hc, apply inv_mul at hc, rw [hc] at h3, rw [one_mul] at h3, rw [one_mul] at h3, exact h3"
+      ]
+    },
+    "deriv.19": {
+      "name": "练习：从同一个数减出的两个",
+      "teaches": "a - b - (a - c) = c - b",
+      "hints": [
+        "把从同一个 a 减出的两个数相减，a 就消失了。用重新组合四个减法的卡把 a 凑到一起。",
+        "用 sub_sub_sub_comm 做出 a - a - (b - c)，用 sub_self 化成 0。用 sub_def 和 zero_add 只留下 -(b - c)，再用 neg_sub 翻过来。",
+        "rw [sub_sub_sub_comm], rw [sub_self], rw [sub_def], rw [zero_add], rw [neg_sub], rfl"
+      ]
+    },
+    "deriv.20": {
+      "name": "首领：导数只有一个",
+      "teaches": "如果 f 在 a 处的导数既是 m 又是 n，那么 m = n。放进离 a 稍远一点的一个点",
+      "hints": [
+        "一个点上不会有两个斜率。只要证明 abs (m - n) 比任何正数 e 都小就够了（eq_of_abs_sub_lt）。把 e 的一半的一半交给两个定义，得到两个 d，求出同时合适的 p。然后放进点 p * half + a，它离 a 有 p * half 远。两个误差相减，f 消失，只剩下 (m - n) * (p * half)。消去正数 p * half，就得到 abs (m - n) ≤ e * half。",
+        "apply eq_of_abs_sub_lt，intro 两次。用两次 mul_half_pos 做出 0 < e * half * half，交给两个定义。两次 obtain，两次 cases，exists_lt_both，obtain，cases。由 hp 做出 0 < p * half 和 p * half < p，把 h6 用到后者上并用 cases 分开。用 le_of_lt 和 abs_of_nonneg 得到 abs (p * half) = p * half。把 add_sub_cancel 和数 p * half、a 交给 have，得到 p * half + a - a = p * half。用这两个等式反向改写 h8，变成 abs (p * half + a - a) < c，把 h4 用上去，再用同样的两个等式整理。h9 和 h5 也一样。把两者交给 abs_sub_le_halves，用 sub_sub_sub_cancel、反向的 sub_mul、abs_mul 和那个等式做出 abs (m - n) * (p * half) ≤ e * half * (p * half)。用 le_of_mul_le_mul_right 消去，再用 mul_half_lt、lt_of_le_of_lt 关闭。",
+        "apply eq_of_abs_sub_lt, intro, intro, have h2 := mul_half_pos h, have h3 := mul_half_pos h2, rw [der_def] at hf, rw [der_def] at hg, have h4 := hf h3, have h5 := hg h3, obtain h4, obtain h5, cases hc, cases hd, have h6 := exists_lt_both hc hd, obtain h6, cases hp, have h7 := mul_half_pos hp, have h8 := mul_half_lt hp, apply h6 at h8, cases h8, have h10 := le_of_lt h7, apply abs_of_nonneg at h10, have h11 := add_sub_cancel (p * half) a, rw [← h10] at h8, rw [← h11] at h8, apply h4 at h8, rw [h11] at h8, rw [h10] at h8, rw [← h10] at h9, rw [← h11] at h9, apply h5 at h9, rw [h11] at h9, rw [h10] at h9, have h12 := abs_sub_le_halves h9 h8, rw [sub_sub_sub_cancel] at h12, rw [← sub_mul] at h12, rw [abs_mul] at h12, rw [h10] at h12, have h13 := le_of_mul_le_mul_right h7 h12, have h14 := mul_half_lt h, have h15 := lt_of_le_of_lt h13 h14, exact h15"
+      ]
+    },
+    "deriv.c1": {
+      "name": "挑战：两个斜率为 0 的函数的乘积",
+      "teaches": "导数为 0 的两个函数的乘积，导数也是 0",
+      "hints": [
+        "两个函数在 a 处的斜率都是 0。证明乘积的斜率也是 0。",
+        "把 hf、hg、hs 交给 der_mul，用 zero_mul、mul_zero、add_zero 化简。",
+        "have h := der_mul hf hg hs, rw [zero_mul] at h, rw [mul_zero] at h, rw [add_zero] at h, exact h"
+      ]
+    },
+    "deriv.c2": {
+      "name": "挑战：分部积分",
+      "teaches": "如果 w 的导数是 m * g a，那么 f * g - w 的导数是 f a * n",
+      "hints": [
+        "分部积分的骨架。对 f * g 求导得到两项。减去一个以其中一项为导数的 w，就只剩另一项。",
+        "用 der_mul 得到 u 的导数，和 hw、hs 一起交给 der_sub。用 add_comm 换顺序，用 add_sub_cancel 消去。",
+        "have h := der_mul hf hg hu, have h2 := der_sub h hw hs, rw [add_comm] at h2, rw [add_sub_cancel] at h2, exact h2"
+      ]
+    },
+    "deriv.c3": {
+      "name": "挑战：平方等于 x 的函数",
+      "teaches": "如果 f x * f x = x，那么 (1 + 1) * (f a * m) = 1。同一个函数的两个导数相等",
+      "hints": [
+        "f 是像平方根那样的函数，平方以后是 x。用两种方式对 s 求导。看成函数的平方是 (1 + 1) * (f a * m)，看成就是 x 的函数是 1。导数只有一个。",
+        "把 hf 和 hs 交给 der_fsq，把 hx 和点 a 交给 der_id。把两者交给 der_unique，就是目标。",
+        "have h := der_fsq hf hs, have h2 := der_id hx a, have h3 := der_unique h h2, exact h3"
+      ]
+    },
+    "deriv.c4": {
+      "name": "挑战：函数的立方",
+      "teaches": "如果 s x = f x * f x * f x，导数是 (1 + 1 + 1) * (f a * f a * m)",
+      "hints": [
+        "u 是 f 的平方，s 是 u * f。用函数平方的卡和乘积的导数，把两项都化成 f a * f a * m 的倍数。",
+        "用 der_fsq 得到 u 的导数，和 hf、hs 一起交给 der_mul。用 hu 展开 u a，用 mul_assoc 和 mul_comm 把第一项化成 (1 + 1) * (f a * f a * m)。用 add_mul 和 one_mul 展开目标，两边就一样。",
+        "have h := der_fsq hf hu, have h2 := der_mul h hf hs, rw [hu] at h2, rw [mul_assoc (1 + 1) (f a * m) (f a)] at h2, rw [mul_assoc (f a) m (f a)] at h2, rw [mul_comm m (f a)] at h2, rw [← mul_assoc (f a) (f a) m] at h2, rw [add_mul], rw [one_mul], exact h2"
+      ]
+    },
+    "wave.1": {
+      "name": "求导后变成对方的一对",
+      "teaches": "s 的导函数是 c，c 的导函数是 -s 的一对。正弦和余弦就是这样的一对",
+      "hints": [
+        "新的世界。函数 s 和 c 是一对。对 s 求导得到 c，对 c 求导得到 -s。正弦和余弦正是这样的一对。这里不问正弦是什么，只看从“是这样的一对”这个假设能推出什么。求 s + c 的导数。",
+        "用 hs 和 a、hc 和 a 取出导数，和 hw 一起交给 der_add。反向用 sub_def 把 c a + -s a 合成 c a - s a。",
+        "have h := hs a, have h2 := hc a, have h3 := der_add h h2 hw, rw [← sub_def] at h3, exact h3"
+      ]
+    },
+    "wave.2": {
+      "name": "回去的路",
+      "teaches": "-c 的导函数是 s。找到了一个求导后是 s 的函数",
+      "hints": [
+        "对 c 求导是 -s。那么对 -c 求导就是 s。这就找到了一个求导后是 s 的函数，这是积分的种子。",
+        "用 hc 和 a 取出导数，和 hw 一起交给 der_neg。用 neg_neg 去掉两个负号。",
+        "have h := hc a, have h2 := der_neg h hw, rw [neg_neg] at h2, exact h2"
+      ]
+    },
+    "wave.3": {
+      "name": "练习：s - c 的导数",
+      "teaches": "把差的导数用在这一对上",
+      "hints": [
+        "对 s - c 求导。被减的那个的导数是 -s a，所以两个负号碰在一起。",
+        "取出两个导数，交给 der_sub。用 sub_def 展开，用 neg_neg 去掉两个负号，就是 c a + s a。",
+        "have h := hs a, have h2 := hc a, have h3 := der_sub h h2 hw, rw [sub_def] at h3, rw [neg_neg] at h3, exact h3"
+      ]
+    },
+    "wave.4": {
+      "name": "s 乘 c",
+      "teaches": "这一对的乘积的导数是 c a * c a - s a * s a",
+      "hints": [
+        "把乘积的导数用在这一对上。对前一个求导，多乘一个 c；对后一个求导，乘上 -s。",
+        "取出两个导数，交给 der_mul。用 mul_neg 把负号提出来，反向用 sub_def 合成减法。",
+        "have h := hs a, have h2 := hc a, have h3 := der_mul h h2 hw, rw [mul_neg] at h3, rw [← sub_def] at h3, exact h3"
+      ]
+    },
+    "wave.5": {
+      "name": "s 的平方",
+      "teaches": "s * s 的导数是 (1 + 1) * (s a * c a)",
+      "hints": [
+        "把函数平方的卡用在 s 上。里面的 s 的导数 c a 被乘上去。",
+        "用 hs 和 a 取出导数，和 hw 一起交给 der_fsq。",
+        "have h := hs a, have h2 := der_fsq h hw, exact h2"
+      ]
+    },
+    "wave.6": {
+      "name": "练习：c 的平方",
+      "teaches": "c * c 的导数是 -((1 + 1) * (c a * s a))",
+      "hints": [
+        "c 的平方也是同一条路。c 的导数是 -s a，所以带一个负号。把负号提到最前面。",
+        "用 hc 和 a 取出导数，交给 der_fsq，再用两次 mul_neg。",
+        "have h := hc a, have h2 := der_fsq h hw, rw [mul_neg] at h2, rw [mul_neg] at h2, exact h2"
+      ]
+    },
+    "wave.7": {
+      "name": "s² + c² 不变",
+      "teaches": "这一对的平方和，导数是 0。这就是正弦和余弦的平方和总是同一个数的原因",
+      "hints": [
+        "把 s 的平方和 c 的平方加起来的函数，处处斜率是 0。这和“正弦的平方加余弦的平方总是 1”是连在一起的事实。把前两关加起来，两项互相抵消。",
+        "取出 s 和 c 的导数，交给 der_fsq，再把两者交给 der_add。用两次 mul_neg 把负号提出来，用 mul_comm 把 c a * s a 翻成 s a * c a，用 add_neg 就变成 0。",
+        "have h := hs a, have h2 := der_fsq h hp, have h3 := hc a, have h4 := der_fsq h3 hq, have h5 := der_add h2 h4 hw, rw [mul_neg] at h5, rw [mul_neg] at h5, rw [mul_comm (c a) (s a)] at h5, rw [add_neg] at h5, exact h5"
+      ]
+    },
+    "wave.8": {
+      "name": "求导后不变的函数",
+      "teaches": "e 的导函数是 e 自己。指数函数就是这样的函数。e * e 的导数是 (1 + 1) * (e a * e a)",
+      "hints": [
+        "函数 e 求导后还是它自己。指数函数正是这样的函数。它增长的速度等于它现在的大小。对 e 的平方求导。",
+        "用 he 和 a 取出导数，和 hw 一起交给 der_fsq。",
+        "have h := he a, have h2 := der_fsq h hw, exact h2"
+      ]
+    },
+    "wave.9": {
+      "name": "x 乘 e",
+      "teaches": "x * e x 的导数是 (1 + a) * e a",
+      "hints": [
+        "把乘以 x 的函数的卡 der_id_mul 用在 e 上。目标是把 e a + a * e a 按 e a 提出来的形状。把目标那一边展开。",
+        "用 he 和 a 取出导数，和 hg、hw 一起交给 der_id_mul。用 add_mul 和 one_mul 展开目标里的 (1 + a) * e a，两边就一样。",
+        "have h := he a, have h2 := der_id_mul h hg hw, rw [add_mul], rw [one_mul], exact h2"
+      ]
+    },
+    "wave.10": {
+      "name": "练习：e 乘 s",
+      "teaches": "e * s 的导数是 e a * (s a + c a)",
+      "hints": [
+        "增长的函数乘上摆动的函数。用乘积的导数，再按 e a 提出来。",
+        "取出两个导数，交给 der_mul，反向用 mul_add 提出来。",
+        "have h := he a, have h2 := hs a, have h3 := der_mul h h2 hw, rw [← mul_add] at h3, exact h3"
+      ]
+    },
+    "wave.11": {
+      "name": "两个不变的函数的和",
+      "teaches": "两个求导后不变的函数，它们的和求导后也不变",
+      "hints": [
+        "f 和 g 求导后都是自己。看看和 s 是不是也这样。这是说，微分方程“导函数就是它自己”的两个解加起来还是解。",
+        "取出两个导数，交给 der_add，得到 Der s a (f a + g a)。反向用 hs 把 f a + g a 合成 s a。",
+        "have h := hf a, have h2 := hg a, have h3 := der_add h h2 hs, rw [← hs] at h3, exact h3"
+      ]
+    },
+    "wave.12": {
+      "name": "练习：解的常数倍",
+      "teaches": "求导后不变的函数的常数倍，求导后也不变",
+      "hints": [
+        "解乘上常数还是解。用常数倍的导数 der_smul。",
+        "用 hf 和 a 取出导数，和 hg 一起交给 der_smul。反向用 hg 把 k * f a 合成 g a。",
+        "have h := hf a, have h2 := der_smul h hg, rw [← hg] at h2, exact h2"
+      ]
+    },
+    "wave.13": {
+      "name": "增长的函数乘衰减的函数",
+      "teaches": "导函数是自己的函数，乘上导函数是自己的相反数的函数，导数是 0",
+      "hints": [
+        "f 求导是它自己，g 求导是它的相反数。一个增长，一个衰减。乘起来斜率是 0。这和“指数函数乘它的倒数总是 1”是连在一起的。",
+        "取出两个导数，交给 der_mul。用 mul_neg 把负号提出来，用 add_neg 就变成 0。",
+        "have h := hf a, have h2 := hg a, have h3 := der_mul h h2 hw, rw [mul_neg] at h3, rw [add_neg] at h3, exact h3"
+      ]
+    },
+    "wave.14": {
+      "name": "乘起来是 1 的两个函数",
+      "teaches": "如果 f x * g x 总是 1，那么 m * g a + f a * n = 0。用“导数只有一个”这张卡",
+      "hints": [
+        "w 是 f * g，而且总是 1。用两种方式对 w 求导。看成乘积是 m * g a + f a * n，看成常数函数是 0。导数只有一个，所以两者相等。",
+        "把 hf、hg、hw 交给 der_mul，把 h1 和点 a 交给 der_const。把两者交给 der_unique，就是目标。",
+        "have h2 := der_mul hf hg hw, have h3 := der_const h1 a, have h4 := der_unique h2 h3, exact h4"
+      ]
+    },
+    "wave.15": {
+      "name": "练习：衰减函数的相反数",
+      "teaches": "g 的导函数是它的相反数时，-g 的导函数是 g",
+      "hints": [
+        "对 g 求导是 -g。n 是 -g。对 n 求导又回到 g。这是说 g 求两次导是 g。",
+        "用 hg 和 a 取出导数，和 hn 一起交给 der_neg，再用 neg_neg 整理。",
+        "have h := hg a, have h2 := der_neg h hn, rw [neg_neg] at h2, exact h2"
+      ]
+    },
+    "wave.16": {
+      "name": "摆动的方程",
+      "teaches": "两个求两次导就变号的函数，加起来也是这样。目标有两个",
+      "hints": [
+        "对 f 求导是 u，对 u 求导是 -f。f 是求两次导就变号的函数。这是摆动的东西遵守的方程。g 和 v 也一样。证明和 s 与 w 也是这样的一对。目标是用“并且”连起来的两个。",
+        "用 constructor 分开。第一个目标在 intro 之后，用 hf 和 x、hg 和 x 取出导数，交给 der_add，再反向用 hw 合起来。第二个目标把 hu 和 x、hv 和 x 交给 der_add，反向用 neg_add_distrib 把负号提到外面，再反向用 hs。",
+        "constructor, intro, have h := hf x, have h2 := hg x, have h3 := der_add h h2 hs, rw [← hw] at h3, exact h3, intro, have h := hu x, have h2 := hv x, have h3 := der_add h h2 hw, rw [← neg_add_distrib] at h3, rw [← hs] at h3, exact h3"
+      ]
+    },
+    "wave.17": {
+      "name": "首领：两个波共同守住的量",
+      "teaches": "对两个求两次导就变号的函数 f、g，f * v - u * g 的导数是 0",
+      "hints": [
+        "f 和 g 遵守同一个摆动的方程。u 和 v 是它们的导函数。f * v - u * g 处处斜率是 0。这是两个波共同守住的量。对两个乘积求导再相减，四项两两抵消。",
+        "把 hf 和 a、hv 和 a 与 hp 一起交给 der_mul，把 hu 和 a、hg 和 a 与 hq 一起交给 der_mul。把两者和 hw 交给 der_sub。用 mul_neg 和 neg_mul 把负号提出来，用把 u a * v a 放在前面的 add_comm 对齐顺序，用 sub_self 就变成 0。",
+        "have h := hf a, have h2 := hv a, have h3 := der_mul h h2 hp, have h4 := hu a, have h5 := hg a, have h6 := der_mul h4 h5 hq, have h7 := der_sub h3 h6 hw, rw [mul_neg] at h7, rw [neg_mul] at h7, rw [add_comm (u a * v a) (-(f a * g a))] at h7, rw [sub_self] at h7, exact h7"
+      ]
+    },
+    "wave.c1": {
+      "name": "挑战：x s + c",
+      "teaches": "x * s x + c x 的导数是 a * c a",
+      "hints": [
+        "x 乘 s 再加 c 的函数。求导时 s a 出现一次，又被消去一次。",
+        "用 hs 和 a 取出导数，和 hg、hp 一起交给 der_id_mul。再取出 hc 和 a，和 hw 一起交给 der_add。用把 s a 放在前面的 add_comm 换顺序，用 add_neg_cancel_right 消去。",
+        "have h := hs a, have h2 := der_id_mul h hg hp, have h3 := hc a, have h4 := der_add h2 h3 hw, rw [add_comm (s a) (a * c a)] at h4, rw [add_neg_cancel_right] at h4, exact h4"
+      ]
+    },
+    "wave.c2": {
+      "name": "挑战：x e - e",
+      "teaches": "x * e x - e x 的导数是 a * e a。求导后是 x * e 的函数",
+      "hints": [
+        "这是找一个求导后是 x * e 的函数的问题。从 x * e 里减去 e 就行。验证一下。",
+        "用 he 和 a 取出导数，和 hg、hp 一起交给 der_id_mul。把它、e 的导数和 hw 交给 der_sub。用 add_comm 换顺序，用 add_sub_cancel 消去。",
+        "have h := he a, have h2 := der_id_mul h hg hp, have h3 := der_sub h2 h hw, rw [add_comm] at h3, rw [add_sub_cancel] at h3, exact h3"
+      ]
+    },
+    "wave.c3": {
+      "name": "挑战：互相变成对方的一对",
+      "teaches": "如果 f 的导函数是 g，g 的导函数是 f，那么 f² - g² 的导数是 0",
+      "hints": [
+        "这一对不带负号地变成对方。双曲函数就是这样的一对。证明平方差不变。",
+        "取出导数，交给 der_fsq，再把两者交给 der_sub。用 mul_comm 把 g a * f a 翻成 f a * g a，用 sub_self 就变成 0。",
+        "have h := hf a, have h2 := der_fsq h hp, have h3 := hg a, have h4 := der_fsq h3 hq, have h5 := der_sub h2 h4 hw, rw [mul_comm (g a) (f a)] at h5, rw [sub_self] at h5, exact h5"
+      ]
+    },
+    "wave.c4": {
+      "name": "挑战：e 的倒数",
+      "teaches": "如果 e x * q x 总是 1，q 的导数是 -q a。e 的倒数是衰减的函数",
+      "hints": [
+        "q 是和 e 相乘得 1 的函数，也就是 e 的倒数。证明对 q 求导得到 -q。由乘积总是 1 得到 e a * q a + e a * n = 0。e a 不是 0，所以可以消去。",
+        "用 he 和 a 取出导数，和 hq、hw 一起交给 der_mul，把 h1 和 a 交给 der_const，再把两者交给 der_unique。反向用 mul_add 合成 e a * (q a + n) = 0。把 a 放进 h1 并用 hw 展开，得到 e a * q a = 1，用 ne_zero_of_mul_eq_one 得到 e a ≠ 0。用 eq_zero_of_mul_eq_zero 得到 q a + n = 0，再用上 eq_neg_of_add_eq_zero。",
+        "have h2 := he a, have h3 := der_mul h2 hq hw, have h4 := der_const h1 a, have h5 := der_unique h3 h4, rw [← mul_add] at h5, have h6 := h1 a, rw [hw] at h6, apply ne_zero_of_mul_eq_one at h6, have h7 := eq_zero_of_mul_eq_zero h6 h5, apply eq_neg_of_add_eq_zero at h7, exact h7"
+      ]
     }
   },
   "cards": {
@@ -9106,63 +9133,6 @@
     "Rng.g_zero": {
       "about": "g 把零向量送到零向量。"
     },
-    "Rng.D_add": {
-      "about": "求导的规则：和的导数等于分别求导再相加。"
-    },
-    "Rng.D_zero": {
-      "about": "始终为 0 的函数求导得 0。"
-    },
-    "Rng.D_neg": {
-      "about": "变号后的函数的导数，是导数变号。"
-    },
-    "Rng.D_sub": {
-      "about": "差的导数等于分别求导再相减。"
-    },
-    "Rng.D_mul": {
-      "about": "求导的规则（乘积法则）：对乘积求导，是前一个求导乘以后一个，加上前一个乘以后一个的导数。反向使用，可以把这种形状的和合成乘积的导数。"
-    },
-    "Rng.D_X": {
-      "about": "求导的规则：函数 X（放入 x 就得到 x 的函数）的导数是 1。"
-    },
-    "Rng.D_X_sq": {
-      "about": "x² 的导数是 2x。2x 写作 X + X。"
-    },
-    "Rng.D_one": {
-      "about": "始终为 1 的函数求导得 0。"
-    },
-    "Rng.D_two_mul": {
-      "about": "两倍的函数的导数是导数的两倍。"
-    },
-    "Rng.D_sq": {
-      "about": "平方的导数：对 p² 求导，得到 2 · p 再乘以 p 的导数。里面那个函数的导数会跟着出来。反向使用，可以把这种形状合成平方的导数。"
-    },
-    "Rng.D_X_mul": {
-      "about": "x 乘以一个函数的导数。"
-    },
-    "Rng.D_of_inv": {
-      "about": "相乘得 1 的两个函数，轮流求导的和是 0。目标是这种形状时用 apply 放上去，就变成“乘积是不是 1”。也可以把假设 p * q = 1 放进 have 把式子取出来。"
-    },
-    "Rng.D_sin": {
-      "about": "求导的规则：sin 的导数是 cos。"
-    },
-    "Rng.D_cos": {
-      "about": "求导的规则：cos 的导数是 -sin。"
-    },
-    "Rng.D_D_sin": {
-      "about": "sin 求导两次得 -sin。"
-    },
-    "Rng.D_D_cos": {
-      "about": "cos 求导两次得 -cos。"
-    },
-    "Rng.D_sin_sq": {
-      "about": "sin² 的导数。"
-    },
-    "Rng.D_cos_sq": {
-      "about": "cos² 的导数。带一个负号。"
-    },
-    "Rng.D_exp": {
-      "about": "求导的规则：exp（指数函数 eˣ）的导数是它自己。"
-    },
     "Rng.P_add": {
       "about": "概率的规则：两个不能同时发生的事件，概率相加。用 apply 放到目标 P (A ∪ B) = P A + P B 上，会剩下\"是否不重叠\"；放到假设 A ∩ B = ∅ 上，这个假设就变成概率的式子。"
     },
@@ -9741,6 +9711,39 @@
     },
     "Rng.der_mul": {
       "about": "乘积的导数：如果 f 的导数是 m，g 的导数是 n，那么 f * g 的导数是 m * g a + f a * n。把两个导数和 s x = f x * g x 交给 have。"
+    },
+    "Rng.der_neg": {
+      "about": "变号的函数的导数：如果 f 的导数是 m，-f 的导数是 -m。把导数和 g x = -f x 交给 have。"
+    },
+    "Rng.sub_sub_sub_comm": {
+      "about": "重新组合四个减法。把 a - b - (c - d) 改成 a - c - (b - d)。"
+    },
+    "Rng.abs_sub_le_halves": {
+      "about": "如果 abs a 和 abs b 都不超过 e * half * t，那么 abs (a - b) ≤ e * t。把各占一半的两个误差相减合起来。"
+    },
+    "Rng.der_sub": {
+      "about": "差的导数：如果 f 的导数是 m，g 的导数是 n，那么 f - g 的导数是 m - n。把两个导数和 s x = f x - g x 交给 have。"
+    },
+    "Rng.der_add_const": {
+      "about": "加上常数函数，导数不变。把导数、u x = c 和 s x = f x + u x 交给 have。"
+    },
+    "Rng.der_id_mul": {
+      "about": "乘以 x 的函数的导数：x * f x 的导数是 f a + a * m。把导数、g x = x 和 s x = g x * f x 交给 have。"
+    },
+    "Rng.der_fsq": {
+      "about": "函数平方的导数：f x * f x 的导数是 (1 + 1) * (f a * m)。把导数和 s x = f x * f x 交给 have。"
+    },
+    "Rng.mul_half_lt": {
+      "about": "正数的一半比它自己小。把 0 < a 交给 have，就得到 a * half < a。"
+    },
+    "Rng.le_of_mul_le_mul_right": {
+      "about": "消去两边乘着的正数。把 0 < c 和 a * c ≤ b * c 交给 have，就得到 a ≤ b。"
+    },
+    "Rng.sub_sub_sub_cancel": {
+      "about": "从同一个数减出的两个数相减，那个数就消失。把 a - b - (a - c) 改成 c - b。"
+    },
+    "Rng.der_unique": {
+      "about": "导数只有一个。把同一个函数在同一点的两个导数交给 have，就得到说它们相等的等式。"
     }
   }
 }

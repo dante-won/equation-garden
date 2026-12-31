@@ -68,11 +68,6 @@ object Tips {
         Concept("linmap", world = "linmap", example = CardExample(before = "f (u + v) = w", tactic = "rw [f_add]", after = "f u + f v = w")),
         Concept("nullspace", stages = setOf("linmap.6")),
         Concept("eigen", stages = setOf("linmap.15")),
-        Concept("derivative", world = "deriv", example = CardExample(before = "D (p * q) = r", tactic = "rw [D_mul]", after = "D p * q + p * D q = r")),
-        Concept("second", stages = setOf("deriv.17", "wave.2")),
-        Concept("trig", world = "wave", example = CardExample(before = "D sin = p", tactic = "rw [D_sin]", after = "cos = p")),
-        Concept("expfn", stages = setOf("wave.8")),
-        Concept("diffeq", stages = setOf("wave.11")),
         Concept("event", world = "event", example = CardExample(before = "A ∩ Ω = B", tactic = "rw [inter_univ]", after = "A = B")),
         Concept("complement", stages = setOf("event.3", "chance.3")),
         Concept("probability", world = "chance", example = CardExample(before = "P Aᶜ = a", tactic = "rw [P_compl]", after = "1 - P A = a")),
@@ -98,6 +93,13 @@ object Tips {
         Concept("compose", stages = setOf("cont.14")),
         Concept("derivative", world = "der"),
         Concept("dermul", stages = setOf("der.14")),
+        // 미적분 나무: 정의를 풀지 않고 받은 미분 카드로 계산한다. 도함수와 "사인을 닮은 짝"은 가정으로만 적혀 있어서 읽는 법을 알려 준다.
+        Concept("calc", world = "deriv"),
+        Concept("dfun", stages = setOf("deriv.15")),
+        Concept("second", stages = setOf("deriv.16")),
+        Concept("trig", world = "wave"),
+        Concept("expfn", stages = setOf("wave.8")),
+        Concept("diffeq", stages = setOf("wave.11")),
     )
 
     /**
