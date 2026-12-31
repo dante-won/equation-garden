@@ -100,6 +100,10 @@ object Tips {
         Concept("trig", world = "wave"),
         Concept("expfn", stages = setOf("wave.8")),
         Concept("diffeq", stages = setOf("wave.11")),
+        // 연쇄 법칙: 증명이 긴 보스가 있는 월드라서 길을 먼저 알려 준다. 역함수와 짝함수는 가정으로만 적혀 있다.
+        Concept("chainrule", world = "chain"),
+        Concept("inverse", stages = setOf("link.6")),
+        Concept("even", stages = setOf("link.8")),
     )
 
     /**

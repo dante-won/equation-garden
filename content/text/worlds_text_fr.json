@@ -163,6 +163,12 @@
     },
     "der": {
       "name": "La dérivée"
+    },
+    "chain": {
+      "name": "La règle de la chaîne"
+    },
+    "link": {
+      "name": "Relier les chaînes"
     }
   },
   "stages": {
@@ -8274,6 +8280,177 @@
         "Sors la dérivée avec he et a et donne-la avec hq et hw à der_mul, donne h1 et a à der_const, puis donne les deux à der_unique. Mets en facteur avec mul_add à l'envers pour avoir e a * (q a + n) = 0. Donne a à h1 et ouvre avec hw pour avoir e a * q a = 1, puis obtiens e a ≠ 0 avec ne_zero_of_mul_eq_one. Obtiens q a + n = 0 avec eq_zero_of_mul_eq_zero et applique eq_neg_of_add_eq_zero.",
         "have h2 := he a, have h3 := der_mul h2 hq hw, have h4 := der_const h1 a, have h5 := der_unique h3 h4, rw [← mul_add] at h5, have h6 := h1 a, rw [hw] at h6, apply ne_zero_of_mul_eq_one at h6, have h7 := eq_zero_of_mul_eq_zero h6 h5, apply eq_neg_of_add_eq_zero at h7, exact h7"
       ]
+    },
+    "chain.1": {
+      "name": "D'abord f, puis g",
+      "teaches": "Trouve la valeur d'une fonction composée. Ouvre s x = g (f x) de l'extérieur vers l'intérieur",
+      "hints": [
+        "Un nouveau monde. Le but est la dérivée d'une fonction composée, la règle de la chaîne. Habitue-toi d'abord à composer. f met au carré, g ajoute c, et s fait f puis g. Montre que s a vaut a * a + c.",
+        "rw avec hs ouvre s a en g (f a). Ouvre le g extérieur avec hg et le f intérieur avec hf. Quand les deux côtés sont identiques, termine avec rfl.",
+        "rw [hs], rw [hg], rw [hf], rfl"
+      ]
+    },
+    "chain.2": {
+      "name": "Exercice : changer l'ordre",
+      "teaches": "Composer dans l'autre ordre donne une autre fonction. Ouvre w x = f (g x)",
+      "hints": [
+        "Les mêmes f et g, composées dans l'autre ordre. Cette fois on ajoute c d'abord, puis on met au carré. Tu obtiens une expression différente de a * a + c du niveau précédent. L'ordre compte quand on compose.",
+        "Ouvre w a en f (g a) avec hw, puis le f extérieur avec hf et le g intérieur avec hg. Termine avec rfl.",
+        "rw [hw], rw [hf], rw [hg], rfl"
+      ]
+    },
+    "chain.3": {
+      "name": "Exercice : couper l'erreur en deux",
+      "teaches": "Montre l'égalité qui coupe l'erreur de la règle de la chaîne en deux morceaux",
+      "hints": [
+        "Une égalité pour la preuve de la règle de la chaîne. p représente g (f x), q représente g (f a), y représente f x, b représente f a et t représente x - a. À gauche, le premier morceau est l'erreur de g et le second est n fois l'erreur de f. Additionne-les : le n * (y - b) du milieu s'annule et il reste l'erreur de la fonction composée.",
+        "Coupe n * (y - b - m * t) avec mul_sub. Alors sub_add_sub annule la partie du milieu. Utilise mul_assoc à l'envers pour regrouper n * (m * t) en n * m * t, puis rfl.",
+        "rw [mul_sub n (y - b) (m * t)], rw [sub_add_sub], rw [← mul_assoc], rfl"
+      ]
+    },
+    "chain.4": {
+      "name": "Exercice : retrouver une erreur divisée",
+      "teaches": "Une erreur donnée après division par abs k + 1 revient quand on multiplie par quelque chose d'au plus abs k + 1 fois plus grand",
+      "hints": [
+        "Tu donneras à g le nombre e divisé par abs k + 1. Alors l'erreur de g est au plus e * (abs k + 1)⁻¹ * w, et w est au plus (abs k + 1) * t. Enchaîne les deux : la division et la multiplication s'annulent, et tu obtiens au plus e * t.",
+        "Obtiens 0 < e * (abs k + 1)⁻¹ avec scale_pos et passe à la forme 0 ≤ avec le_of_lt. Multiplie les deux côtés de hw par ce nombre avec mul_le_mul_left. Regroupe avec mul_assoc à l'envers, puis annule la division et la multiplication avec abs_add_one_pos et inv_mul_cancel_right. Enchaîne avec hu grâce à le_trans.",
+        "have h := scale_pos he k, apply le_of_lt at h, have h2 := mul_le_mul_left h hw, rw [← mul_assoc] at h2, have h3 := abs_add_one_pos k, have h4 := inv_mul_cancel_right h3 e, rw [h4] at h2, have h5 := le_trans hu h2, exact h5"
+      ]
+    },
+    "chain.5": {
+      "name": "Les valeurs ne bougent qu'autant que la pente",
+      "teaches": "Si la dérivée est m, alors près de a on a abs (f x - f a) ≤ (abs m + 1) * abs (x - a)",
+      "hints": [
+        "Si une fonction a une dérivée, l'écart entre ses valeurs ne peut pas dépasser un multiple fixe de l'écart entre les x. Donne 1 à la place de e à la définition : l'erreur est au plus abs (x - a). Ajoute à cela la taille de m * (x - a). Tu t'en serviras dans la règle de la chaîne pour mesurer la taille de f x - f a.",
+        "Ouvre la définition dans hf et donne-lui zero_lt_one. Sors l'intervalle c avec obtain et cases, puis use c, constructor, exact hc. Après intro deux fois, applique h : l'erreur est au plus 1 * abs (x - a). Enlève le 1 avec one_mul et applique abs_le_add_of_sub et abs_mul. Mets le but sous la même forme avec add_mul, one_mul et add_comm.",
+        "rw [der_def] at hf, have h := zero_lt_one, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, apply h at h2, rw [one_mul] at h2, apply abs_le_add_of_sub at h2, rw [abs_mul] at h2, rw [add_mul], rw [one_mul], rw [add_comm], exact h2"
+      ]
+    },
+    "chain.6": {
+      "name": "Exercice : quand la pente est 0",
+      "teaches": "Utilise la carte que tu viens d'obtenir. Si la dérivée est 0, alors abs (f x - f a) ≤ abs (x - a)",
+      "hints": [
+        "Mets la dérivée 0 dans la carte que tu viens d'obtenir. abs 0 + 1 vaut 1, donc l'écart entre les valeurs ne peut pas dépasser l'écart entre les x.",
+        "Donne à have der_bound et hf. Dans la nouvelle hypothèse, transforme abs 0 + 1 en 1 avec abs_zero et zero_add. Décompose-la avec obtain et cases, puis use c, constructor, exact hc, intro deux fois. Applique h, enlève le 1 avec one_mul, et c'est le but.",
+        "have h := der_bound hf, rw [abs_zero] at h, rw [zero_add] at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, apply h at h2, rw [one_mul] at h2, exact h2"
+      ]
+    },
+    "chain.7": {
+      "name": "Boss : la règle de la chaîne",
+      "teaches": "Si la dérivée de f est m et la dérivée de g en f a est n, la dérivée de g (f x) est n * m",
+      "hints": [
+        "La dérivée d'une fonction composée est le produit des deux dérivées. Coupe l'erreur en deux : l'erreur de g, et n fois l'erreur de f. Donne la moitié de e divisée par abs m + 1 à g, et divisée par abs n + 1 à f. Pour mettre f x dans g, il faut que f x soit près de f a, donc tu utilises aussi que f est continue. La taille de f x - f a est tenue sous abs m + 1 fois par la carte obtenue plus tôt. Accorde les trois intervalles d'un coup avec exists_lt_three.",
+        "Obtiens d'abord der_cont et der_bound, puis ouvre les trois définitions. intro deux fois. Fabrique la moitié de e avec mul_half_pos, fabrique avec scale_pos les nombres positifs divisés par m et par n, et donne-les à hg et hf. Obtiens cont_near avec l'intervalle de g. Sors les trois intervalles avec obtain et cases, obtiens r avec exists_lt_three et use r. Prends x, sépare les trois conditions et applique-les aux hypothèses. Amène le côté de g sous la moitié de e avec abs_le_of_scaled et le côté de f avec abs_smul_le, puis réunis-les avec abs_add_le_halves. Joins-les avec chain_split, puis ouvre s dans le but avec hs, et c'est pareil.",
+        "have h := der_cont hf, have h2 := der_bound hf, rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, have h4 := mul_half_pos h3, have h5 := scale_pos h4 m, apply hg at h5, have h6 := scale_pos h4 n, apply hf at h6, obtain h5, cases hc, have h8 := cont_near h hc, obtain h2, obtain h6, obtain h8, cases hd, cases hp, cases hq, have h11 := exists_lt_three hd hp hq, obtain h11, cases hr, use r, constructor, exact hr, intro, intro, apply h11 at h12, cases h12, cases h13, apply h8 at h12, apply h9 at h13, apply h10 at h14, apply h7 at h14, have h15 := abs_le_of_scaled h4 h14 h12, have h16 := abs_nonneg (x - a), have h17 := abs_smul_le h4 h16 h13, have h18 := abs_add_le_halves h15 h17, rw [chain_split] at h18, rw [hs], rw [hs], exact h18"
+      ]
+    },
+    "chain.c1": {
+      "name": "Défi : mettre une fonction au carré",
+      "teaches": "Utilise la règle de la chaîne. La dérivée de f au carré est (f a + f a) * m",
+      "hints": [
+        "s est la fonction qui met au carré la valeur de f. La fonction extérieure g est le carré, donc tu peux obtenir sa dérivée en f a avec der_sq. Mets-la avec hf dans la règle de la chaîne.",
+        "Donne à have der_sq, hg et le point f a. Pour écrire le point, touche le jeton f et mets a. Donne ensuite hf, la nouvelle hypothèse et hs à der_comp.",
+        "have h := der_sq hg (f a), have h2 := der_comp hf h hs, exact h2"
+      ]
+    },
+    "chain.c2": {
+      "name": "Défi : composer trois fois",
+      "teaches": "Utilise la règle de la chaîne deux fois. Composer trois fonctions multiplie trois dérivées",
+      "hints": [
+        "Trois fonctions composées à la suite. w est f puis g, et s est w puis k. Réunis d'abord les deux de l'intérieur avec la règle de la chaîne, puis remets le résultat dans la règle de la chaîne.",
+        "Donne hf, hg, hw à der_comp et tu obtiens Der w a (n * m). Donne cela avec hk et hs à der_comp de nouveau, et c'est le but.",
+        "have h := der_comp hf hg hw, have h2 := der_comp h hk hs, exact h2"
+      ]
+    },
+    "link.1": {
+      "name": "Une fonction où l'on met x²",
+      "teaches": "Si g a pour fonction dérivée u, la dérivée de g où l'on met x * x est u (a * a) * (a + a)",
+      "hints": [
+        "Tu as la règle de la chaîne. Maintenant, sers-t'en. La fonction dérivée de g est u. s est g où l'on a mis x * x. Trouve la dérivée de l'intérieur, et la dérivée de l'extérieur prise en la valeur intérieure f a, puis mets-les dans la règle de la chaîne.",
+        "Donne hf et a à der_sq pour obtenir Der f a (a + a). Donne à have hg et le point f a, et tu obtiens Der g (f a) (u (f a)). Donne les deux avec hs à der_comp, ouvre le f a qui reste avec hf, et c'est le but.",
+        "have h := der_sq hf a, have h2 := hg (f a), have h3 := der_comp h h2 hs, rw [hf] at h3, exact h3"
+      ]
+    },
+    "link.2": {
+      "name": "Exercice : une fonction où l'on met une expression affine",
+      "teaches": "La dérivée de g où l'on met k * x + c est u (k * a + c) * k",
+      "hints": [
+        "L'intérieur est l'expression affine k * x + c. Sa dérivée vaut k partout, donc la dérivée de la composée est la dérivée de l'extérieur fois k.",
+        "Donne hf et a à der_linear. Donne le point f a à hg. Donne les deux avec hs à der_comp et ouvre f a avec hf.",
+        "have h := der_linear hf a, have h2 := hg (f a), have h3 := der_comp h h2 hs, rw [hf] at h3, exact h3"
+      ]
+    },
+    "link.3": {
+      "name": "Une fonction où l'on met -x",
+      "teaches": "La dérivée de g où l'on met -x est -u (-a)",
+      "hints": [
+        "s est g retournée de gauche à droite, g (-x). La dérivée de l'intérieur -x est -1, donc retourner change le signe de la pente, et l'endroit où on la prend passe en -a. v est la fonction x elle-même, et f est celle-ci avec le signe changé.",
+        "Donne hv et a à der_id et obtiens Der f a (-1) avec der_neg. Donne le point f a à hg. Réunis avec der_comp : la dérivée est u (f a) * -1. Range avec mul_neg et mul_one, puis ouvre f a en -a avec hf et hv.",
+        "have h := der_id hv a, have h2 := der_neg h hf, have h3 := hg (f a), have h4 := der_comp h2 h3 hs, rw [mul_neg] at h4, rw [mul_one] at h4, rw [hf] at h4, rw [hv] at h4, exact h4"
+      ]
+    },
+    "link.4": {
+      "name": "Des fonctions égales partout",
+      "teaches": "Si g x = f x pour tout x, g a la même dérivée que f",
+      "hints": [
+        "Deux fonctions qui ont partout la même valeur ont la même dérivée. Cela paraît évident, mais il faut une carte pour transporter une dérivée vers une fonction d'un autre nom. Reviens à la définition et passe le e reçu tel quel à f.",
+        "Ouvre les deux définitions, intro deux fois. Applique hf à h2, sors l'intervalle c avec obtain et cases, puis use c, constructor, exact hc. Après intro deux fois, applique h2 et tu as l'erreur de f. Ouvre g x et g a dans le but avec h, et c'est pareil.",
+        "rw [der_def], rw [der_def] at hf, intro, intro, apply hf at h2, obtain h2, cases hc, use c, constructor, exact hc, intro, intro, apply h2 at h3, rw [h], rw [h], exact h3"
+      ]
+    },
+    "link.5": {
+      "name": "Exercice : une fonction d'un autre nom",
+      "teaches": "Utilise la carte que tu viens d'obtenir. Transporte la dérivée vers g, qui est égale à f",
+      "hints": [
+        "g est partout égale à f, qui vaut x * x. Trouve la dérivée de f, puis transporte-la vers g avec la carte que tu viens d'obtenir.",
+        "Donne hf et a à der_sq. Donne cette hypothèse et hg à der_congr, et c'est le but.",
+        "have h := der_sq hf a, have h2 := der_congr h hg, exact h2"
+      ]
+    },
+    "link.6": {
+      "name": "La pente d'une fonction qui défait",
+      "teaches": "Si g (f x) = x, le produit des deux dérivées est 1. La pente d'une réciproque est l'inverse",
+      "hints": [
+        "g défait f. Faire f puis g donne x lui-même. Par la règle de la chaîne, la dérivée de la composée s est n * m, et vue comme la fonction x elle-même, elle vaut 1. Il n'y a qu'une dérivée, donc les deux sont égales.",
+        "Donne hf, hg, hs à der_comp. Donne h1 et a à der_id. Donne les deux à der_unique et tu as n * m = 1.",
+        "have h2 := der_comp hf hg hs, have h3 := der_id h1 a, have h4 := der_unique h2 h3, exact h4"
+      ]
+    },
+    "link.7": {
+      "name": "Exercice : la fonction qui défait le carré",
+      "teaches": "La dérivée n de la fonction qui défait le carré vérifie n * (a + a) = 1",
+      "hints": [
+        "g est la fonction qui défait le carré, c'est-à-dire la racine carrée. La dérivée du carré est a + a, donc la dérivée de g doit être son inverse. Le même chemin qu'au niveau précédent.",
+        "Donne hf et a à der_sq. Donne cela avec hg et hs à der_comp. Donne h1 et a à der_id, puis donne les deux à der_unique.",
+        "have h2 := der_sq hf a, have h3 := der_comp h2 hg hs, have h4 := der_id h1 a, have h5 := der_unique h3 h4, exact h5"
+      ]
+    },
+    "link.8": {
+      "name": "Boss : une fonction identique à gauche et à droite",
+      "teaches": "Pour une fonction telle que g (-x) = g x, la dérivée en -a est celle en a avec le signe opposé",
+      "hints": [
+        "Une fonction qui reste la même quand on la retourne de gauche à droite s'appelle une fonction paire. x * x en est une. Pour une telle fonction, la pente en a et la pente en -a ne diffèrent que par le signe. s est g (-x), et he dit que g et s sont égales. Dérive s en -a et transporte le résultat vers g. Pour mettre hg dans la règle de la chaîne, il faut écrire son a sous la forme f (-a).",
+        "Donne hv et le point -a à der_id et obtiens Der f (-a) (-1) avec der_neg. Donne à have hf et -a pour obtenir f (-a) = -v (-a), et transforme-la en f (-a) = a avec hv et neg_neg. Utilise-la à l'envers pour changer le a de hg en f (-a). Réunis avec der_comp, transporte vers g avec der_congr, puis range avec mul_neg et mul_one.",
+        "have h := der_id hv (-a), have h2 := der_neg h hf, have h3 := hf (-a), rw [hv] at h3, rw [neg_neg] at h3, rw [← h3] at hg, have h4 := der_comp h2 hg hs, have h5 := der_congr h4 he, rw [mul_neg] at h5, rw [mul_one] at h5, exact h5"
+      ]
+    },
+    "link.c1": {
+      "name": "Défi : une fonction qui change de signe quand on la retourne",
+      "teaches": "Pour une fonction telle que g (-x) = -g x, la dérivée en -a est égale à celle en a",
+      "hints": [
+        "Une fonction qui change de signe quand on la retourne s'appelle une fonction impaire. La fonction x elle-même en est une. La pente d'une telle fonction est la même en a et en -a. Prends le même chemin que pour le boss, mais à la fin transporte vers g avec la carte de la dérivée d'une fonction de signe changé.",
+        "Comme pour le boss, obtiens Der f (-a) (-1), change le a de hg en f (-a) et réunis avec der_comp. Donne cette hypothèse et ho à der_neg : la dérivée de g est -(m * -1). Transforme-la en m avec mul_neg, mul_one et neg_neg.",
+        "have h := der_id hv (-a), have h2 := der_neg h hf, have h3 := hf (-a), rw [hv] at h3, rw [neg_neg] at h3, rw [← h3] at hg, have h4 := der_comp h2 hg hs, have h5 := der_neg h4 ho, rw [mul_neg] at h5, rw [mul_one] at h5, rw [neg_neg] at h5, exact h5"
+      ]
+    },
+    "link.c2": {
+      "name": "Défi : une exponentielle qui décroît",
+      "teaches": "Si e est une fonction qui est sa propre dérivée, la fonction dérivée de q x = e (-x) est -q",
+      "hints": [
+        "e est une fonction qui est sa propre dérivée. q est e où l'on a mis -x. Dériver avec la règle de la chaîne donne e (f a) * -1. Range cela et regroupe e (f a) en q a : la fonction dérivée de q est -q.",
+        "Obtiens Der f a (-1) avec der_id et der_neg. Donne le point f a à he et réunis avec der_comp. Range avec mul_neg et mul_one, puis utilise hq à l'envers pour regrouper e (f a) en q a.",
+        "have h := der_id hv a, have h2 := der_neg h hf, have h3 := he (f a), have h4 := der_comp h2 h3 hq, rw [mul_neg] at h4, rw [mul_one] at h4, rw [← hq] at h4, exact h4"
+      ]
     }
   },
   "cards": {
@@ -9744,6 +9921,21 @@
     },
     "Rng.der_unique": {
       "about": "Il n'y a qu'une dérivée. Donne à have deux dérivées de la même fonction au même point et tu obtiens l'égalité qui dit qu'elles sont égales."
+    },
+    "Rng.chain_split": {
+      "about": "Joint les erreurs de la règle de la chaîne. Transforme p - q - n * (y - b) + n * (y - b - m * t) en p - q - n * m * t."
+    },
+    "Rng.abs_le_of_scaled": {
+      "about": "Si abs u ≤ e * (abs k + 1)⁻¹ * w et w ≤ (abs k + 1) * t, alors abs u ≤ e * t. Donne à have 0 < e et les deux inégalités."
+    },
+    "Rng.der_bound": {
+      "about": "Si la dérivée en a est m, alors près de a on a abs (f x - f a) ≤ (abs m + 1) * abs (x - a). Donne la dérivée à have et tu obtiens l'hypothèse qu'un tel intervalle d existe."
+    },
+    "Rng.der_comp": {
+      "about": "La règle de la chaîne : si la dérivée de f en a est m et la dérivée de g en f a est n, la dérivée de g (f x) est n * m. Donne à have les deux dérivées et s x = g (f x)."
+    },
+    "Rng.der_congr": {
+      "about": "Des fonctions qui ont partout la même valeur ont la même dérivée. Donne à have la dérivée et g x = f x, et tu obtiens Der g a m."
     }
   }
 }

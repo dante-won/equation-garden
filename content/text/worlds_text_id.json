@@ -163,6 +163,12 @@
     },
     "der": {
       "name": "Turunan"
+    },
+    "chain": {
+      "name": "Aturan rantai"
+    },
+    "link": {
+      "name": "Menyambung rantai"
     }
   },
   "stages": {
@@ -8274,6 +8280,177 @@
         "Ambil turunan dengan he dan a dan beri bersama hq dan hw ke der_mul, beri h1 dan a ke der_const, lalu beri keduanya ke der_unique. Faktorkan dengan mul_add secara terbalik menjadi e a * (q a + n) = 0. Beri a ke h1 dan buka dengan hw untuk mendapat e a * q a = 1, lalu dapatkan e a ≠ 0 dengan ne_zero_of_mul_eq_one. Dapatkan q a + n = 0 dengan eq_zero_of_mul_eq_zero dan terapkan eq_neg_of_add_eq_zero.",
         "have h2 := he a, have h3 := der_mul h2 hq hw, have h4 := der_const h1 a, have h5 := der_unique h3 h4, rw [← mul_add] at h5, have h6 := h1 a, rw [hw] at h6, apply ne_zero_of_mul_eq_one at h6, have h7 := eq_zero_of_mul_eq_zero h6 h5, apply eq_neg_of_add_eq_zero at h7, exact h7"
       ]
+    },
+    "chain.1": {
+      "name": "f dulu, lalu g",
+      "teaches": "Cari nilai fungsi komposisi. Buka s x = g (f x) dari luar ke dalam",
+      "hints": [
+        "Dunia baru. Tujuannya turunan fungsi komposisi, yaitu aturan rantai. Biasakan dulu dengan komposisi. f mengkuadratkan, g menambah c, dan s adalah f lalu g. Tunjukkan bahwa s a adalah a * a + c.",
+        "rw dengan hs membuka s a menjadi g (f a). Buka g yang di luar dengan hg dan f yang di dalam dengan hf. Kalau kedua sisi sudah sama, selesaikan dengan rfl.",
+        "rw [hs], rw [hg], rw [hf], rfl"
+      ]
+    },
+    "chain.2": {
+      "name": "Latihan: menukar urutan",
+      "teaches": "Komposisi dengan urutan lain memberi fungsi lain. Buka w x = f (g x)",
+      "hints": [
+        "f dan g yang sama, dikomposisikan dengan urutan sebaliknya. Kali ini c ditambahkan dulu, lalu dikuadratkan. Hasilnya bentuk yang berbeda dari a * a + c di tahap sebelumnya. Dalam komposisi, urutan itu penting.",
+        "Buka w a menjadi f (g a) dengan hw, lalu f yang di luar dengan hf dan g yang di dalam dengan hg. Akhiri dengan rfl.",
+        "rw [hw], rw [hf], rw [hg], rfl"
+      ]
+    },
+    "chain.3": {
+      "name": "Latihan: membelah galat menjadi dua",
+      "teaches": "Tunjukkan persamaan yang membelah galat aturan rantai menjadi dua bagian",
+      "hints": [
+        "Persamaan untuk bukti aturan rantai. p mewakili g (f x), q mewakili g (f a), y mewakili f x, b mewakili f a, dan t mewakili x - a. Di kiri, bagian pertama adalah galat g dan bagian kedua adalah n kali galat f. Jumlahkan keduanya dan n * (y - b) di tengah saling menghapus, tersisa galat fungsi komposisi.",
+        "Pecah n * (y - b - m * t) dengan mul_sub. Lalu sub_add_sub menghapus bagian tengah. Pakai mul_assoc secara terbalik untuk mengelompokkan n * (m * t) menjadi n * m * t, lalu rfl.",
+        "rw [mul_sub n (y - b) (m * t)], rw [sub_add_sub], rw [← mul_assoc], rfl"
+      ]
+    },
+    "chain.4": {
+      "name": "Latihan: mengembalikan galat yang dibagi",
+      "teaches": "Galat yang diberikan setelah dibagi abs k + 1 kembali saat dikali sesuatu yang paling banyak abs k + 1 kalinya",
+      "hints": [
+        "Ke g kamu akan memberi e yang dibagi abs k + 1. Maka galat g paling banyak e * (abs k + 1)⁻¹ * w, dan w paling banyak (abs k + 1) * t. Sambungkan keduanya, pembagian dan perkalian saling menghapus, dan hasilnya paling banyak e * t.",
+        "Dapatkan 0 < e * (abs k + 1)⁻¹ dengan scale_pos dan ubah ke bentuk 0 ≤ dengan le_of_lt. Kalikan kedua sisi hw dengan bilangan itu memakai mul_le_mul_left. Kelompokkan dengan mul_assoc secara terbalik, lalu hapus pembagian dan perkalian dengan abs_add_one_pos dan inv_mul_cancel_right. Sambungkan dengan hu memakai le_trans.",
+        "have h := scale_pos he k, apply le_of_lt at h, have h2 := mul_le_mul_left h hw, rw [← mul_assoc] at h2, have h3 := abs_add_one_pos k, have h4 := inv_mul_cancel_right h3 e, rw [h4] at h2, have h5 := le_trans hu h2, exact h5"
+      ]
+    },
+    "chain.5": {
+      "name": "Nilai fungsi hanya bergeser sebesar kemiringan",
+      "teaches": "Kalau turunannya m, di dekat a berlaku abs (f x - f a) ≤ (abs m + 1) * abs (x - a)",
+      "hints": [
+        "Kalau suatu fungsi punya turunan, selisih nilainya tidak bisa melebihi kelipatan tetap dari selisih x. Beri 1 sebagai pengganti e ke definisi, maka galatnya paling banyak abs (x - a). Tambahkan besar m * (x - a) ke situ. Ini dipakai di aturan rantai untuk mengukur besar f x - f a.",
+        "Buka definisi di hf dan beri zero_lt_one. Ambil kelonggaran c dengan obtain dan cases, lalu use c, constructor, exact hc. Setelah intro dua kali, terapkan h dan galatnya paling banyak 1 * abs (x - a). Hilangkan 1 dengan one_mul lalu terapkan abs_le_add_of_sub dan abs_mul. Bawa tujuan ke bentuk yang sama dengan add_mul, one_mul, dan add_comm.",
+        "rw [der_def] at hf, have h := zero_lt_one, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, apply h at h2, rw [one_mul] at h2, apply abs_le_add_of_sub at h2, rw [abs_mul] at h2, rw [add_mul], rw [one_mul], rw [add_comm], exact h2"
+      ]
+    },
+    "chain.6": {
+      "name": "Latihan: saat kemiringannya 0",
+      "teaches": "Pakai kartu yang baru kamu dapat. Kalau turunannya 0, maka abs (f x - f a) ≤ abs (x - a)",
+      "hints": [
+        "Masukkan turunan 0 ke kartu yang baru kamu dapat. abs 0 + 1 adalah 1, jadi selisih nilai fungsi tidak bisa melebihi selisih x.",
+        "Beri der_bound dan hf ke have. Di asumsi yang baru, ubah abs 0 + 1 menjadi 1 dengan abs_zero dan zero_add. Uraikan dengan obtain dan cases, lalu use c, constructor, exact hc, intro dua kali. Terapkan h, hilangkan 1 dengan one_mul, dan hasilnya sama dengan tujuan.",
+        "have h := der_bound hf, rw [abs_zero] at h, rw [zero_add] at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, apply h at h2, rw [one_mul] at h2, exact h2"
+      ]
+    },
+    "chain.7": {
+      "name": "Bos: aturan rantai",
+      "teaches": "Kalau turunan f adalah m dan turunan g di f a adalah n, turunan g (f x) adalah n * m",
+      "hints": [
+        "Turunan fungsi komposisi adalah hasil kali kedua turunan. Belah galat menjadi dua: galat g, dan n kali galat f. Beri setengah e yang dibagi abs m + 1 ke g, dan yang dibagi abs n + 1 ke f. Agar f x bisa dimasukkan ke g, f x harus dekat dengan f a, jadi kamu juga memakai bahwa f kontinu. Besar f x - f a ditahan paling banyak abs m + 1 kali oleh kartu yang kamu dapat tadi. Cocokkan ketiga kelonggaran sekaligus dengan exists_lt_three.",
+        "Dapatkan dulu der_cont dan der_bound, lalu buka ketiga definisi. intro dua kali. Buat setengah e dengan mul_half_pos, buat bilangan positif yang dibagi m dan dibagi n dengan scale_pos, lalu beri ke hg dan hf. Dapatkan cont_near dengan kelonggaran g. Ambil ketiga kelonggaran dengan obtain dan cases, dapatkan r dengan exists_lt_three, lalu use r. Terima x, pisahkan ketiga syarat, dan terapkan pada asumsi-asumsi. Bawa sisi g ke bawah setengah e dengan abs_le_of_scaled dan sisi f dengan abs_smul_le, lalu gabungkan dengan abs_add_le_halves. Satukan dengan chain_split, lalu buka s di tujuan dengan hs, dan hasilnya sama.",
+        "have h := der_cont hf, have h2 := der_bound hf, rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, have h4 := mul_half_pos h3, have h5 := scale_pos h4 m, apply hg at h5, have h6 := scale_pos h4 n, apply hf at h6, obtain h5, cases hc, have h8 := cont_near h hc, obtain h2, obtain h6, obtain h8, cases hd, cases hp, cases hq, have h11 := exists_lt_three hd hp hq, obtain h11, cases hr, use r, constructor, exact hr, intro, intro, apply h11 at h12, cases h12, cases h13, apply h8 at h12, apply h9 at h13, apply h10 at h14, apply h7 at h14, have h15 := abs_le_of_scaled h4 h14 h12, have h16 := abs_nonneg (x - a), have h17 := abs_smul_le h4 h16 h13, have h18 := abs_add_le_halves h15 h17, rw [chain_split] at h18, rw [hs], rw [hs], exact h18"
+      ]
+    },
+    "chain.c1": {
+      "name": "Tantangan: mengkuadratkan fungsi",
+      "teaches": "Pakai aturan rantai. Turunan f kuadrat adalah (f a + f a) * m",
+      "hints": [
+        "s adalah fungsi yang mengkuadratkan nilai f. Fungsi luar g adalah kuadrat, jadi turunannya di f a bisa didapat dengan der_sq. Masukkan itu bersama hf ke aturan rantai.",
+        "Beri der_sq, hg, dan titik f a ke have. Untuk menulis titiknya, ketuk keping f lalu masukkan a. Lalu beri hf, asumsi yang baru, dan hs ke der_comp.",
+        "have h := der_sq hg (f a), have h2 := der_comp hf h hs, exact h2"
+      ]
+    },
+    "chain.c2": {
+      "name": "Tantangan: komposisi tiga lapis",
+      "teaches": "Pakai aturan rantai dua kali. Komposisi tiga fungsi mengalikan tiga turunan",
+      "hints": [
+        "Tiga fungsi dikomposisikan berurutan. w adalah f lalu g, dan s adalah w lalu k. Satukan dulu dua yang di dalam dengan aturan rantai, lalu masukkan hasilnya ke aturan rantai sekali lagi.",
+        "Beri hf, hg, hw ke der_comp dan kamu mendapat Der w a (n * m). Beri itu bersama hk dan hs ke der_comp lagi, dan hasilnya sama dengan tujuan.",
+        "have h := der_comp hf hg hw, have h2 := der_comp h hk hs, exact h2"
+      ]
+    },
+    "link.1": {
+      "name": "Fungsi yang diisi x²",
+      "teaches": "Kalau fungsi turunan g adalah u, turunan g yang diisi x * x adalah u (a * a) * (a + a)",
+      "hints": [
+        "Kamu sudah punya aturan rantai. Sekarang pakai. Fungsi turunan g adalah u. s adalah g yang diisi x * x. Cari turunan bagian dalam, dan turunan bagian luar yang diambil di nilai dalam f a, lalu masukkan keduanya ke aturan rantai.",
+        "Beri hf dan a ke der_sq untuk mendapat Der f a (a + a). Beri hg dan titik f a ke have, lalu kamu mendapat Der g (f a) (u (f a)). Beri keduanya bersama hs ke der_comp, buka f a yang tersisa dengan hf, dan hasilnya sama dengan tujuan.",
+        "have h := der_sq hf a, have h2 := hg (f a), have h3 := der_comp h h2 hs, rw [hf] at h3, exact h3"
+      ]
+    },
+    "link.2": {
+      "name": "Latihan: fungsi yang diisi bentuk linear",
+      "teaches": "Turunan g yang diisi k * x + c adalah u (k * a + c) * k",
+      "hints": [
+        "Bagian dalamnya bentuk linear k * x + c. Turunannya k di mana pun, jadi turunan komposisinya adalah turunan bagian luar dikali k.",
+        "Beri hf dan a ke der_linear. Beri titik f a ke hg. Beri keduanya bersama hs ke der_comp dan buka f a dengan hf.",
+        "have h := der_linear hf a, have h2 := hg (f a), have h3 := der_comp h h2 hs, rw [hf] at h3, exact h3"
+      ]
+    },
+    "link.3": {
+      "name": "Fungsi yang diisi -x",
+      "teaches": "Turunan g yang diisi -x adalah -u (-a)",
+      "hints": [
+        "s adalah g yang dibalik kiri ke kanan, yaitu g (-x). Turunan bagian dalam -x adalah -1, jadi membalik mengganti tanda kemiringan, dan tempat mengambilnya pindah ke -a. v adalah fungsi x itu sendiri, dan f adalah fungsi itu dengan tanda dibalik.",
+        "Beri hv dan a ke der_id lalu dapatkan Der f a (-1) dengan der_neg. Beri titik f a ke hg. Gabungkan dengan der_comp dan turunannya u (f a) * -1. Rapikan dengan mul_neg dan mul_one, lalu buka f a menjadi -a dengan hf dan hv.",
+        "have h := der_id hv a, have h2 := der_neg h hf, have h3 := hg (f a), have h4 := der_comp h2 h3 hs, rw [mul_neg] at h4, rw [mul_one] at h4, rw [hf] at h4, rw [hv] at h4, exact h4"
+      ]
+    },
+    "link.4": {
+      "name": "Fungsi yang sama di mana pun",
+      "teaches": "Kalau g x = f x untuk setiap x, turunan g sama dengan turunan f",
+      "hints": [
+        "Dua fungsi yang nilainya sama di mana pun punya turunan yang sama. Kelihatannya jelas, tetapi untuk memindahkan turunan ke fungsi dengan nama lain kamu perlu kartu. Kembali ke definisi dan teruskan e yang diterima apa adanya ke f.",
+        "Buka kedua definisi, intro dua kali. Terapkan hf pada h2, ambil kelonggaran c dengan obtain dan cases, lalu use c, constructor, exact hc. Setelah intro dua kali, terapkan h2 dan kamu mendapat galat f. Buka g x dan g a di tujuan dengan h, dan hasilnya sama.",
+        "rw [der_def], rw [der_def] at hf, intro, intro, apply hf at h2, obtain h2, cases hc, use c, constructor, exact hc, intro, intro, apply h2 at h3, rw [h], rw [h], exact h3"
+      ]
+    },
+    "link.5": {
+      "name": "Latihan: fungsi yang hanya beda nama",
+      "teaches": "Pakai kartu yang baru kamu dapat. Pindahkan turunan ke g yang sama dengan f",
+      "hints": [
+        "g sama di mana pun dengan f, yaitu x * x. Cari turunan f lalu pindahkan ke g dengan kartu yang baru kamu dapat.",
+        "Beri hf dan a ke der_sq. Beri asumsi itu dan hg ke der_congr, dan hasilnya sama dengan tujuan.",
+        "have h := der_sq hf a, have h2 := der_congr h hg, exact h2"
+      ]
+    },
+    "link.6": {
+      "name": "Kemiringan fungsi yang membatalkan",
+      "teaches": "Kalau g (f x) = x, hasil kali kedua turunan adalah 1. Kemiringan fungsi invers adalah kebalikannya",
+      "hints": [
+        "g membatalkan f. Melakukan f lalu g memberi x itu sendiri. Menurut aturan rantai turunan komposisi s adalah n * m, dan dilihat sebagai fungsi x itu sendiri turunannya 1. Turunan hanya ada satu, jadi keduanya sama.",
+        "Beri hf, hg, hs ke der_comp. Beri h1 dan a ke der_id. Beri keduanya ke der_unique dan kamu mendapat n * m = 1.",
+        "have h2 := der_comp hf hg hs, have h3 := der_id h1 a, have h4 := der_unique h2 h3, exact h4"
+      ]
+    },
+    "link.7": {
+      "name": "Latihan: fungsi yang membatalkan kuadrat",
+      "teaches": "Turunan n dari fungsi yang membatalkan kuadrat memenuhi n * (a + a) = 1",
+      "hints": [
+        "g adalah fungsi yang membatalkan kuadrat, yaitu akar kuadrat. Turunan kuadrat adalah a + a, jadi turunan g harus kebalikannya. Jalannya sama dengan tahap sebelumnya.",
+        "Beri hf dan a ke der_sq. Beri itu bersama hg dan hs ke der_comp. Beri h1 dan a ke der_id, lalu beri keduanya ke der_unique.",
+        "have h2 := der_sq hf a, have h3 := der_comp h2 hg hs, have h4 := der_id h1 a, have h5 := der_unique h3 h4, exact h5"
+      ]
+    },
+    "link.8": {
+      "name": "Bos: fungsi yang sama di kiri dan kanan",
+      "teaches": "Untuk fungsi dengan g (-x) = g x, turunan di -a adalah turunan di a dengan tanda berlawanan",
+      "hints": [
+        "Fungsi yang tetap sama saat dibalik kiri ke kanan disebut fungsi genap. x * x adalah salah satunya. Pada fungsi seperti itu kemiringan di a dan kemiringan di -a hanya berbeda tanda. s adalah g (-x), dan he menyatakan bahwa g dan s sama. Turunkan s di -a dan pindahkan hasilnya ke g. Agar hg bisa dimasukkan ke aturan rantai, a di dalamnya harus ditulis sebagai f (-a).",
+        "Beri hv dan titik -a ke der_id lalu dapatkan Der f (-a) (-1) dengan der_neg. Beri hf dan -a ke have untuk mendapat f (-a) = -v (-a), lalu ubah menjadi f (-a) = a dengan hv dan neg_neg. Pakai itu secara terbalik untuk mengganti a di hg dengan f (-a). Gabungkan dengan der_comp, pindahkan ke g dengan der_congr, lalu rapikan dengan mul_neg dan mul_one.",
+        "have h := der_id hv (-a), have h2 := der_neg h hf, have h3 := hf (-a), rw [hv] at h3, rw [neg_neg] at h3, rw [← h3] at hg, have h4 := der_comp h2 hg hs, have h5 := der_congr h4 he, rw [mul_neg] at h5, rw [mul_one] at h5, exact h5"
+      ]
+    },
+    "link.c1": {
+      "name": "Tantangan: fungsi yang berganti tanda saat dibalik",
+      "teaches": "Untuk fungsi dengan g (-x) = -g x, turunan di -a sama dengan turunan di a",
+      "hints": [
+        "Fungsi yang berganti tanda saat dibalik disebut fungsi ganjil. Fungsi x itu sendiri adalah salah satunya. Kemiringan fungsi seperti itu sama di a dan di -a. Tempuh jalan yang sama dengan bos, tetapi di akhir pindahkan ke g dengan kartu turunan fungsi yang tandanya dibalik.",
+        "Seperti di bos, dapatkan Der f (-a) (-1), ganti a di hg dengan f (-a), dan gabungkan dengan der_comp. Beri asumsi itu dan ho ke der_neg dan turunan g adalah -(m * -1). Ubah menjadi m dengan mul_neg, mul_one, dan neg_neg.",
+        "have h := der_id hv (-a), have h2 := der_neg h hf, have h3 := hf (-a), rw [hv] at h3, rw [neg_neg] at h3, rw [← h3] at hg, have h4 := der_comp h2 hg hs, have h5 := der_neg h4 ho, rw [mul_neg] at h5, rw [mul_one] at h5, rw [neg_neg] at h5, exact h5"
+      ]
+    },
+    "link.c2": {
+      "name": "Tantangan: eksponensial yang menyusut",
+      "teaches": "Kalau e adalah fungsi yang turunannya dirinya sendiri, fungsi turunan dari q x = e (-x) adalah -q",
+      "hints": [
+        "e adalah fungsi yang turunannya dirinya sendiri. q adalah e yang diisi -x. Menurunkan dengan aturan rantai memberi e (f a) * -1. Rapikan itu dan kelompokkan e (f a) kembali menjadi q a, maka fungsi turunan q adalah -q.",
+        "Dapatkan Der f a (-1) dengan der_id dan der_neg. Beri titik f a ke he dan gabungkan dengan der_comp. Rapikan dengan mul_neg dan mul_one, lalu pakai hq secara terbalik untuk mengelompokkan e (f a) menjadi q a.",
+        "have h := der_id hv a, have h2 := der_neg h hf, have h3 := he (f a), have h4 := der_comp h2 h3 hq, rw [mul_neg] at h4, rw [mul_one] at h4, rw [← hq] at h4, exact h4"
+      ]
     }
   },
   "cards": {
@@ -9744,6 +9921,21 @@
     },
     "Rng.der_unique": {
       "about": "Turunan hanya ada satu. Beri dua turunan dari fungsi yang sama di titik yang sama ke have dan kamu mendapat persamaan bahwa keduanya sama."
+    },
+    "Rng.chain_split": {
+      "about": "Menyatukan galat aturan rantai. Mengubah p - q - n * (y - b) + n * (y - b - m * t) menjadi p - q - n * m * t."
+    },
+    "Rng.abs_le_of_scaled": {
+      "about": "Kalau abs u ≤ e * (abs k + 1)⁻¹ * w dan w ≤ (abs k + 1) * t, maka abs u ≤ e * t. Beri 0 < e dan kedua pertidaksamaan ke have."
+    },
+    "Rng.der_bound": {
+      "about": "Kalau turunan di a adalah m, di dekat a berlaku abs (f x - f a) ≤ (abs m + 1) * abs (x - a). Beri turunan ke have dan kamu mendapat asumsi bahwa kelonggaran d seperti itu ada."
+    },
+    "Rng.der_comp": {
+      "about": "Aturan rantai: kalau turunan f di a adalah m dan turunan g di f a adalah n, turunan g (f x) adalah n * m. Beri kedua turunan dan s x = g (f x) ke have."
+    },
+    "Rng.der_congr": {
+      "about": "Fungsi yang nilainya sama di mana pun punya turunan yang sama. Beri turunan dan g x = f x ke have, lalu kamu mendapat Der g a m."
     }
   }
 }

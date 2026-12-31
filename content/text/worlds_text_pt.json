@@ -163,6 +163,12 @@
     },
     "der": {
       "name": "A derivada"
+    },
+    "chain": {
+      "name": "A regra da cadeia"
+    },
+    "link": {
+      "name": "Ligar cadeias"
     }
   },
   "stages": {
@@ -8274,6 +8280,177 @@
         "Tire a derivada com he e a e dê com hq e hw a der_mul, dê h1 e a a der_const e dê as duas a der_unique. Ponha em evidência com mul_add ao contrário para ter e a * (q a + n) = 0. Dê a a h1 e abra com hw para ter e a * q a = 1, depois obtenha e a ≠ 0 com ne_zero_of_mul_eq_one. Obtenha q a + n = 0 com eq_zero_of_mul_eq_zero e aplique eq_neg_of_add_eq_zero.",
         "have h2 := he a, have h3 := der_mul h2 hq hw, have h4 := der_const h1 a, have h5 := der_unique h3 h4, rw [← mul_add] at h5, have h6 := h1 a, rw [hw] at h6, apply ne_zero_of_mul_eq_one at h6, have h7 := eq_zero_of_mul_eq_zero h6 h5, apply eq_neg_of_add_eq_zero at h7, exact h7"
       ]
+    },
+    "chain.1": {
+      "name": "Primeiro f, depois g",
+      "teaches": "Ache o valor de uma função composta. Abra s x = g (f x) de fora para dentro",
+      "hints": [
+        "Um mundo novo. O objetivo é a derivada de uma função composta, a regra da cadeia. Primeiro acostume-se a compor. f eleva ao quadrado, g soma c, e s faz f e depois g. Mostre que s a é a * a + c.",
+        "rw com hs abre s a em g (f a). Abra a g de fora com hg e a f de dentro com hf. Quando os dois lados forem iguais, termine com rfl.",
+        "rw [hs], rw [hg], rw [hf], rfl"
+      ]
+    },
+    "chain.2": {
+      "name": "Prática: trocar a ordem",
+      "teaches": "Compor na outra ordem dá outra função. Abra w x = f (g x)",
+      "hints": [
+        "As mesmas f e g, compostas na outra ordem. Desta vez primeiro se soma c e depois se eleva ao quadrado. Sai uma expressão diferente de a * a + c da fase anterior. Ao compor, a ordem importa.",
+        "Abra w a em f (g a) com hw, depois a f de fora com hf e a g de dentro com hg. Termine com rfl.",
+        "rw [hw], rw [hf], rw [hg], rfl"
+      ]
+    },
+    "chain.3": {
+      "name": "Prática: partir o erro em dois",
+      "teaches": "Mostre a igualdade que parte o erro da regra da cadeia em dois pedaços",
+      "hints": [
+        "Uma igualdade para a prova da regra da cadeia. p representa g (f x), q representa g (f a), y representa f x, b representa f a e t representa x - a. À esquerda, o primeiro pedaço é o erro de g e o segundo é n vezes o erro de f. Some os dois e o n * (y - b) do meio se cancela, e sobra o erro da função composta.",
+        "Parta n * (y - b - m * t) com mul_sub. Então sub_add_sub cancela a parte do meio. Use mul_assoc ao contrário para agrupar n * (m * t) em n * m * t, e depois rfl.",
+        "rw [mul_sub n (y - b) (m * t)], rw [sub_add_sub], rw [← mul_assoc], rfl"
+      ]
+    },
+    "chain.4": {
+      "name": "Prática: recuperar um erro dividido",
+      "teaches": "Um erro entregue depois de dividir por abs k + 1 volta ao multiplicar por algo no máximo abs k + 1 vezes maior",
+      "hints": [
+        "Para g você vai passar e dividido por abs k + 1. Então o erro de g é no máximo e * (abs k + 1)⁻¹ * w, e w é no máximo (abs k + 1) * t. Encadeie as duas e a divisão e a multiplicação se cancelam: no máximo e * t.",
+        "Obtenha 0 < e * (abs k + 1)⁻¹ com scale_pos e passe para a forma 0 ≤ com le_of_lt. Multiplique os dois lados de hw por esse número com mul_le_mul_left. Agrupe com mul_assoc ao contrário e cancele a divisão e a multiplicação com abs_add_one_pos e inv_mul_cancel_right. Encadeie com hu usando le_trans.",
+        "have h := scale_pos he k, apply le_of_lt at h, have h2 := mul_le_mul_left h hw, rw [← mul_assoc] at h2, have h3 := abs_add_one_pos k, have h4 := inv_mul_cancel_right h3 e, rw [h4] at h2, have h5 := le_trans hu h2, exact h5"
+      ]
+    },
+    "chain.5": {
+      "name": "Os valores só se movem o quanto a inclinação deixa",
+      "teaches": "Se a derivada é m, perto de a vale abs (f x - f a) ≤ (abs m + 1) * abs (x - a)",
+      "hints": [
+        "Se uma função tem derivada, a diferença dos valores dela não pode passar de um múltiplo fixo da diferença de x. Passe 1 no lugar de e para a definição e o erro é no máximo abs (x - a). Some a isso o tamanho de m * (x - a). Você vai usar isso na regra da cadeia para medir o tamanho de f x - f a.",
+        "Abra a definição em hf e passe zero_lt_one. Tire a margem c com obtain e cases, depois use c, constructor, exact hc. Depois de intro duas vezes, aplique h e o erro é no máximo 1 * abs (x - a). Tire o 1 com one_mul e aplique abs_le_add_of_sub e abs_mul. Leve o objetivo à mesma forma com add_mul, one_mul e add_comm.",
+        "rw [der_def] at hf, have h := zero_lt_one, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, apply h at h2, rw [one_mul] at h2, apply abs_le_add_of_sub at h2, rw [abs_mul] at h2, rw [add_mul], rw [one_mul], rw [add_comm], exact h2"
+      ]
+    },
+    "chain.6": {
+      "name": "Prática: quando a inclinação é 0",
+      "teaches": "Use a carta que você acabou de receber. Se a derivada é 0, então abs (f x - f a) ≤ abs (x - a)",
+      "hints": [
+        "Ponha derivada 0 na carta que você acabou de receber. abs 0 + 1 é 1, então a diferença dos valores não pode passar da diferença de x.",
+        "Dê a have der_bound e hf. Na nova hipótese transforme abs 0 + 1 em 1 com abs_zero e zero_add. Desmonte-a com obtain e cases, depois use c, constructor, exact hc, intro duas vezes. Aplique h, tire o 1 com one_mul, e fica igual ao objetivo.",
+        "have h := der_bound hf, rw [abs_zero] at h, rw [zero_add] at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, apply h at h2, rw [one_mul] at h2, exact h2"
+      ]
+    },
+    "chain.7": {
+      "name": "Chefe: a regra da cadeia",
+      "teaches": "Se a derivada de f é m e a derivada de g em f a é n, a derivada de g (f x) é n * m",
+      "hints": [
+        "A derivada de uma função composta é o produto das duas derivadas. Parta o erro em dois: o erro de g, e n vezes o erro de f. Passe a metade de e dividida por abs m + 1 para g, e dividida por abs n + 1 para f. Para pôr f x em g, f x precisa estar perto de f a, então você também usa que f é contínua. O tamanho de f x - f a é mantido abaixo de abs m + 1 vezes pela carta que você recebeu antes. Acerte as três margens de uma vez com exists_lt_three.",
+        "Primeiro obtenha der_cont e der_bound, depois abra as três definições. intro duas vezes. Faça a metade de e com mul_half_pos, faça com scale_pos os números positivos divididos por m e por n, e passe-os para hg e hf. Obtenha cont_near com a margem de g. Tire as três margens com obtain e cases, obtenha r com exists_lt_three e use r. Pegue x, separe as três condições e aplique-as às hipóteses. Leve o lado de g para baixo da metade de e com abs_le_of_scaled e o lado de f com abs_smul_le, e junte-os com abs_add_le_halves. Una-os com chain_split, depois abra s no objetivo com hs, e fica igual.",
+        "have h := der_cont hf, have h2 := der_bound hf, rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, have h4 := mul_half_pos h3, have h5 := scale_pos h4 m, apply hg at h5, have h6 := scale_pos h4 n, apply hf at h6, obtain h5, cases hc, have h8 := cont_near h hc, obtain h2, obtain h6, obtain h8, cases hd, cases hp, cases hq, have h11 := exists_lt_three hd hp hq, obtain h11, cases hr, use r, constructor, exact hr, intro, intro, apply h11 at h12, cases h12, cases h13, apply h8 at h12, apply h9 at h13, apply h10 at h14, apply h7 at h14, have h15 := abs_le_of_scaled h4 h14 h12, have h16 := abs_nonneg (x - a), have h17 := abs_smul_le h4 h16 h13, have h18 := abs_add_le_halves h15 h17, rw [chain_split] at h18, rw [hs], rw [hs], exact h18"
+      ]
+    },
+    "chain.c1": {
+      "name": "Desafio: elevar uma função ao quadrado",
+      "teaches": "Use a regra da cadeia. A derivada de f ao quadrado é (f a + f a) * m",
+      "hints": [
+        "s é a função que eleva ao quadrado o valor de f. A função de fora g é o quadrado, então você consegue a derivada dela em f a com der_sq. Ponha isso junto com hf na regra da cadeia.",
+        "Dê a have der_sq, hg e o ponto f a. Para escrever o ponto, toque na ficha f e ponha a. Depois dê hf, a nova hipótese e hs a der_comp.",
+        "have h := der_sq hg (f a), have h2 := der_comp hf h hs, exact h2"
+      ]
+    },
+    "chain.c2": {
+      "name": "Desafio: compor três vezes",
+      "teaches": "Use a regra da cadeia duas vezes. Ao compor três funções, três derivadas se multiplicam",
+      "hints": [
+        "Três funções compostas em sequência. w é f e depois g, e s é w e depois k. Una primeiro as duas de dentro com a regra da cadeia e ponha o resultado de novo na regra da cadeia.",
+        "Dê hf, hg, hw a der_comp e você obtém Der w a (n * m). Dê isso com hk e hs a der_comp de novo, e fica igual ao objetivo.",
+        "have h := der_comp hf hg hw, have h2 := der_comp h hk hs, exact h2"
+      ]
+    },
+    "link.1": {
+      "name": "Uma função com x² dentro",
+      "teaches": "Se g tem função derivada u, a derivada de g com x * x dentro é u (a * a) * (a + a)",
+      "hints": [
+        "Você tem a regra da cadeia. Agora use. A função derivada de g é u. s é g com x * x dentro. Ache a derivada do que está dentro, e a derivada do que está fora tomada no valor de dentro f a, e ponha as duas na regra da cadeia.",
+        "Dê hf e a a der_sq para obter Der f a (a + a). Dê a have hg e o ponto f a, e você obtém Der g (f a) (u (f a)). Dê as duas com hs a der_comp, abra o f a que sobra com hf, e fica igual ao objetivo.",
+        "have h := der_sq hf a, have h2 := hg (f a), have h3 := der_comp h h2 hs, rw [hf] at h3, exact h3"
+      ]
+    },
+    "link.2": {
+      "name": "Prática: uma função com uma expressão linear dentro",
+      "teaches": "A derivada de g com k * x + c dentro é u (k * a + c) * k",
+      "hints": [
+        "O que está dentro é a expressão linear k * x + c. A derivada dela é k em todo lugar, então a derivada da composta é a derivada do que está fora vezes k.",
+        "Dê hf e a a der_linear. Dê o ponto f a a hg. Dê as duas com hs a der_comp e abra f a com hf.",
+        "have h := der_linear hf a, have h2 := hg (f a), have h3 := der_comp h h2 hs, rw [hf] at h3, exact h3"
+      ]
+    },
+    "link.3": {
+      "name": "Uma função com -x dentro",
+      "teaches": "A derivada de g com -x dentro é -u (-a)",
+      "hints": [
+        "s é g virada da esquerda para a direita, g (-x). A derivada do que está dentro, -x, é -1, então virar troca o sinal da inclinação, e o lugar onde ela é tomada passa para -a. v é a própria função x, e f é essa com o sinal trocado.",
+        "Dê hv e a a der_id e obtenha Der f a (-1) com der_neg. Dê o ponto f a a hg. Junte com der_comp e a derivada é u (f a) * -1. Arrume com mul_neg e mul_one, e abra f a em -a com hf e hv.",
+        "have h := der_id hv a, have h2 := der_neg h hf, have h3 := hg (f a), have h4 := der_comp h2 h3 hs, rw [mul_neg] at h4, rw [mul_one] at h4, rw [hf] at h4, rw [hv] at h4, exact h4"
+      ]
+    },
+    "link.4": {
+      "name": "Funções iguais em todo lugar",
+      "teaches": "Se g x = f x para todo x, g tem a mesma derivada que f",
+      "hints": [
+        "Duas funções com o mesmo valor em todo lugar têm a mesma derivada. Parece óbvio, mas é preciso uma carta para levar uma derivada a uma função com outro nome. Volte à definição e passe o e recebido como está para f.",
+        "Abra as duas definições, intro duas vezes. Aplique hf a h2, tire a margem c com obtain e cases, depois use c, constructor, exact hc. Depois de intro duas vezes, aplique h2 e você tem o erro de f. Abra g x e g a no objetivo com h, e fica igual.",
+        "rw [der_def], rw [der_def] at hf, intro, intro, apply hf at h2, obtain h2, cases hc, use c, constructor, exact hc, intro, intro, apply h2 at h3, rw [h], rw [h], exact h3"
+      ]
+    },
+    "link.5": {
+      "name": "Prática: uma função com outro nome",
+      "teaches": "Use a carta que você acabou de receber. Leve a derivada para g, que é igual a f",
+      "hints": [
+        "g é igual em todo lugar a f, que é x * x. Ache a derivada de f e leve-a para g com a carta que você acabou de receber.",
+        "Dê hf e a a der_sq. Dê essa hipótese e hg a der_congr, e fica igual ao objetivo.",
+        "have h := der_sq hf a, have h2 := der_congr h hg, exact h2"
+      ]
+    },
+    "link.6": {
+      "name": "A inclinação de uma função que desfaz",
+      "teaches": "Se g (f x) = x, o produto das duas derivadas é 1. A inclinação de uma inversa é o recíproco",
+      "hints": [
+        "g desfaz f. Fazer f e depois g dá o próprio x. Pela regra da cadeia a derivada da composta s é n * m, e vista como a própria função x ela é 1. Só existe uma derivada, então as duas são iguais.",
+        "Dê hf, hg, hs a der_comp. Dê h1 e a a der_id. Dê as duas a der_unique e você tem n * m = 1.",
+        "have h2 := der_comp hf hg hs, have h3 := der_id h1 a, have h4 := der_unique h2 h3, exact h4"
+      ]
+    },
+    "link.7": {
+      "name": "Prática: a função que desfaz o quadrado",
+      "teaches": "A derivada n da função que desfaz o quadrado satisfaz n * (a + a) = 1",
+      "hints": [
+        "g é a função que desfaz o quadrado, ou seja, a raiz quadrada. A derivada do quadrado é a + a, então a derivada de g tem de ser o recíproco disso. O mesmo caminho da fase anterior.",
+        "Dê hf e a a der_sq. Dê isso com hg e hs a der_comp. Dê h1 e a a der_id, e dê as duas a der_unique.",
+        "have h2 := der_sq hf a, have h3 := der_comp h2 hg hs, have h4 := der_id h1 a, have h5 := der_unique h3 h4, exact h5"
+      ]
+    },
+    "link.8": {
+      "name": "Chefe: uma função igual à esquerda e à direita",
+      "teaches": "Para uma função com g (-x) = g x, a derivada em -a é a de a com o sinal contrário",
+      "hints": [
+        "Uma função que não muda quando é virada da esquerda para a direita chama-se função par. x * x é uma. Numa função assim a inclinação em a e a inclinação em -a só diferem no sinal. s é g (-x), e he diz que g e s são iguais. Derive s em -a e leve o resultado para g. Para pôr hg na regra da cadeia você precisa escrever o a dela como f (-a).",
+        "Dê hv e o ponto -a a der_id e obtenha Der f (-a) (-1) com der_neg. Dê a have hf e -a para obter f (-a) = -v (-a), e transforme-a em f (-a) = a com hv e neg_neg. Use-a ao contrário para trocar o a de hg por f (-a). Junte com der_comp, leve para g com der_congr e arrume com mul_neg e mul_one.",
+        "have h := der_id hv (-a), have h2 := der_neg h hf, have h3 := hf (-a), rw [hv] at h3, rw [neg_neg] at h3, rw [← h3] at hg, have h4 := der_comp h2 hg hs, have h5 := der_congr h4 he, rw [mul_neg] at h5, rw [mul_one] at h5, exact h5"
+      ]
+    },
+    "link.c1": {
+      "name": "Desafio: uma função que troca de sinal ao ser virada",
+      "teaches": "Para uma função com g (-x) = -g x, a derivada em -a é igual à de a",
+      "hints": [
+        "Uma função que troca de sinal ao ser virada chama-se função ímpar. A própria função x é uma. A inclinação de uma função assim é a mesma em a e em -a. Siga o mesmo caminho do chefe, mas no fim leve para g com a carta da derivada de uma função com o sinal trocado.",
+        "Como no chefe, obtenha Der f (-a) (-1), troque o a de hg por f (-a) e junte com der_comp. Dê essa hipótese e ho a der_neg e a derivada de g é -(m * -1). Transforme-a em m com mul_neg, mul_one e neg_neg.",
+        "have h := der_id hv (-a), have h2 := der_neg h hf, have h3 := hf (-a), rw [hv] at h3, rw [neg_neg] at h3, rw [← h3] at hg, have h4 := der_comp h2 hg hs, have h5 := der_neg h4 ho, rw [mul_neg] at h5, rw [mul_one] at h5, rw [neg_neg] at h5, exact h5"
+      ]
+    },
+    "link.c2": {
+      "name": "Desafio: uma exponencial que decresce",
+      "teaches": "Se e é uma função que é a própria derivada, a função derivada de q x = e (-x) é -q",
+      "hints": [
+        "e é uma função que é a própria derivada. q é e com -x dentro. Derivar com a regra da cadeia dá e (f a) * -1. Arrume isso e agrupe e (f a) de volta em q a, e a função derivada de q é -q.",
+        "Obtenha Der f a (-1) com der_id e der_neg. Dê o ponto f a a he e junte com der_comp. Arrume com mul_neg e mul_one, e depois use hq ao contrário para agrupar e (f a) em q a.",
+        "have h := der_id hv a, have h2 := der_neg h hf, have h3 := he (f a), have h4 := der_comp h2 h3 hq, rw [mul_neg] at h4, rw [mul_one] at h4, rw [← hq] at h4, exact h4"
+      ]
     }
   },
   "cards": {
@@ -9744,6 +9921,21 @@
     },
     "Rng.der_unique": {
       "about": "Só existe uma derivada. Dê a have duas derivadas da mesma função no mesmo ponto e você obtém a igualdade que diz que são iguais."
+    },
+    "Rng.chain_split": {
+      "about": "Une os erros da regra da cadeia. Transforma p - q - n * (y - b) + n * (y - b - m * t) em p - q - n * m * t."
+    },
+    "Rng.abs_le_of_scaled": {
+      "about": "Se abs u ≤ e * (abs k + 1)⁻¹ * w e w ≤ (abs k + 1) * t, então abs u ≤ e * t. Dê a have 0 < e e as duas desigualdades."
+    },
+    "Rng.der_bound": {
+      "about": "Se a derivada em a é m, perto de a vale abs (f x - f a) ≤ (abs m + 1) * abs (x - a). Dê a derivada a have e você obtém a hipótese de que existe uma margem d assim."
+    },
+    "Rng.der_comp": {
+      "about": "A regra da cadeia: se a derivada de f em a é m e a derivada de g em f a é n, a derivada de g (f x) é n * m. Dê a have as duas derivadas e s x = g (f x)."
+    },
+    "Rng.der_congr": {
+      "about": "Funções com o mesmo valor em todo lugar têm a mesma derivada. Dê a have a derivada e g x = f x, e você obtém Der g a m."
     }
   }
 }

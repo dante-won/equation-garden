@@ -163,6 +163,12 @@
     },
     "der": {
       "name": "Defining the Derivative"
+    },
+    "chain": {
+      "name": "The Chain Rule"
+    },
+    "link": {
+      "name": "Linking Chains"
     }
   },
   "stages": {
@@ -8274,6 +8280,177 @@
         "Take out the derivative with he and a and give it with hq and hw to der_mul, give h1 and a to der_const, and give both to der_unique. Group it into e a * (q a + n) = 0 with mul_add backwards. Put a into h1 and open with hw to get e a * q a = 1, and get e a ≠ 0 with ne_zero_of_mul_eq_one. Get q a + n = 0 with eq_zero_of_mul_eq_zero and apply eq_neg_of_add_eq_zero.",
         "have h2 := he a, have h3 := der_mul h2 hq hw, have h4 := der_const h1 a, have h5 := der_unique h3 h4, rw [← mul_add] at h5, have h6 := h1 a, rw [hw] at h6, apply ne_zero_of_mul_eq_one at h6, have h7 := eq_zero_of_mul_eq_zero h6 h5, apply eq_neg_of_add_eq_zero at h7, exact h7"
       ]
+    },
+    "chain.1": {
+      "name": "First f, then g",
+      "teaches": "Find the value of a composite function. Open s x = g (f x) from the outside in",
+      "hints": [
+        "A new world. The goal is the derivative of a composite function, the chain rule. First get used to composing. f squares, g adds c, and s does f and then g. Show that s a is a * a + c.",
+        "rw with hs opens s a into g (f a). Open the outer g with hg and the inner f with hf. When both sides are the same, finish with rfl.",
+        "rw [hs], rw [hg], rw [hf], rfl"
+      ]
+    },
+    "chain.2": {
+      "name": "Practice: swapping the order",
+      "teaches": "Composing in the other order gives a different function. Open w x = f (g x)",
+      "hints": [
+        "The same f and g, composed in the other order. This time c is added first and then the result is squared. You get a different expression from a * a + c in the last stage. Order matters when composing.",
+        "Open w a into f (g a) with hw, then the outer f with hf and the inner g with hg. Finish with rfl.",
+        "rw [hw], rw [hf], rw [hg], rfl"
+      ]
+    },
+    "chain.3": {
+      "name": "Practice: splitting the error in two",
+      "teaches": "Show the equation that splits the error of the chain rule into two pieces",
+      "hints": [
+        "An equation for the proof of the chain rule. p stands for g (f x), q for g (f a), y for f x, b for f a, and t for x - a. On the left, the first piece is the error of g and the second is n times the error of f. Add them and the n * (y - b) in the middle cancels, leaving the error of the composite function.",
+        "Split n * (y - b - m * t) with mul_sub. Then sub_add_sub cancels the middle part. Use mul_assoc backwards to group n * (m * t) into n * m * t, then rfl.",
+        "rw [mul_sub n (y - b) (m * t)], rw [sub_add_sub], rw [← mul_assoc], rfl"
+      ]
+    },
+    "chain.4": {
+      "name": "Practice: undoing a divided error",
+      "teaches": "An error passed after dividing by abs k + 1 comes back when multiplied by something at most abs k + 1 times as big",
+      "hints": [
+        "You will pass e divided by abs k + 1 to g. Then the error of g is at most e * (abs k + 1)⁻¹ * w, and w is at most (abs k + 1) * t. Chain the two and the division and the multiplication cancel, giving at most e * t.",
+        "Get 0 < e * (abs k + 1)⁻¹ with scale_pos and turn it into the 0 ≤ form with le_of_lt. Multiply both sides of hw by that number with mul_le_mul_left. Group with mul_assoc backwards, and cancel the division and the multiplication with abs_add_one_pos and inv_mul_cancel_right. Chain with hu using le_trans.",
+        "have h := scale_pos he k, apply le_of_lt at h, have h2 := mul_le_mul_left h hw, rw [← mul_assoc] at h2, have h3 := abs_add_one_pos k, have h4 := inv_mul_cancel_right h3 e, rw [h4] at h2, have h5 := le_trans hu h2, exact h5"
+      ]
+    },
+    "chain.5": {
+      "name": "Values move only as much as the slope",
+      "teaches": "If the derivative is m, then near a we have abs (f x - f a) ≤ (abs m + 1) * abs (x - a)",
+      "hints": [
+        "If a function has a derivative, the difference of its values cannot exceed a fixed multiple of the difference of x. Pass 1 in place of e to the definition and the error is at most abs (x - a). Add the size of m * (x - a) to that. You will use this in the chain rule to measure the size of f x - f a.",
+        "Open the definition in hf and pass zero_lt_one. Take out the range c with obtain and cases, then use c, constructor, exact hc. After intro twice, apply h and the error is at most 1 * abs (x - a). Remove the 1 with one_mul and apply abs_le_add_of_sub and abs_mul. Bring the goal to the same shape with add_mul, one_mul and add_comm.",
+        "rw [der_def] at hf, have h := zero_lt_one, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, apply h at h2, rw [one_mul] at h2, apply abs_le_add_of_sub at h2, rw [abs_mul] at h2, rw [add_mul], rw [one_mul], rw [add_comm], exact h2"
+      ]
+    },
+    "chain.6": {
+      "name": "Practice: when the slope is 0",
+      "teaches": "Use the card you just got. If the derivative is 0, then abs (f x - f a) ≤ abs (x - a)",
+      "hints": [
+        "Put derivative 0 into the card you just got. abs 0 + 1 is 1, so the difference of the values cannot exceed the difference of x.",
+        "Give der_bound and hf to have. In the new hypothesis turn abs 0 + 1 into 1 with abs_zero and zero_add. Take it apart with obtain and cases, then use c, constructor, exact hc, intro twice. Apply h, remove the 1 with one_mul, and it matches the goal.",
+        "have h := der_bound hf, rw [abs_zero] at h, rw [zero_add] at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, apply h at h2, rw [one_mul] at h2, exact h2"
+      ]
+    },
+    "chain.7": {
+      "name": "Boss: the chain rule",
+      "teaches": "If the derivative of f is m and the derivative of g at f a is n, the derivative of g (f x) is n * m",
+      "hints": [
+        "The derivative of a composite function is the product of the two derivatives. Split the error in two: the error of g, and n times the error of f. Pass half of e divided by abs m + 1 to g, and divided by abs n + 1 to f. To put f x into g, f x must be near f a, so you also use that f is continuous. The size of f x - f a is held to at most abs m + 1 times by the card you got earlier. Match the three ranges at once with exists_lt_three.",
+        "First get der_cont and der_bound, then open the three definitions. intro twice. Make half of e with mul_half_pos, make the positive numbers divided by m and by n with scale_pos, and pass them to hg and hf. Get cont_near with the range of g. Take out the three ranges with obtain and cases, get r with exists_lt_three, and use r. Take x, split the three conditions and apply them to the hypotheses. Bring the g side under half of e with abs_le_of_scaled and the f side with abs_smul_le, and collect them with abs_add_le_halves. Join them with chain_split, then open s in the goal with hs and it matches.",
+        "have h := der_cont hf, have h2 := der_bound hf, rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, have h4 := mul_half_pos h3, have h5 := scale_pos h4 m, apply hg at h5, have h6 := scale_pos h4 n, apply hf at h6, obtain h5, cases hc, have h8 := cont_near h hc, obtain h2, obtain h6, obtain h8, cases hd, cases hp, cases hq, have h11 := exists_lt_three hd hp hq, obtain h11, cases hr, use r, constructor, exact hr, intro, intro, apply h11 at h12, cases h12, cases h13, apply h8 at h12, apply h9 at h13, apply h10 at h14, apply h7 at h14, have h15 := abs_le_of_scaled h4 h14 h12, have h16 := abs_nonneg (x - a), have h17 := abs_smul_le h4 h16 h13, have h18 := abs_add_le_halves h15 h17, rw [chain_split] at h18, rw [hs], rw [hs], exact h18"
+      ]
+    },
+    "chain.c1": {
+      "name": "Challenge: squaring a function",
+      "teaches": "Use the chain rule. The derivative of f squared is (f a + f a) * m",
+      "hints": [
+        "s is the function that squares the value of f. The outer function g is squaring, so you can get its derivative at f a with der_sq. Put that and hf into the chain rule.",
+        "Give der_sq, hg and the point f a to have. To write the point, tap the f chip and put in a. Then give hf, the new hypothesis and hs to der_comp.",
+        "have h := der_sq hg (f a), have h2 := der_comp hf h hs, exact h2"
+      ]
+    },
+    "chain.c2": {
+      "name": "Challenge: composing three times",
+      "teaches": "Use the chain rule twice. Composing three functions multiplies three derivatives",
+      "hints": [
+        "Three functions composed in turn. w is f then g, and s is w then k. Join the inner two with the chain rule first, then put the result into the chain rule again.",
+        "Give hf, hg, hw to der_comp and you get Der w a (n * m). Give that with hk and hs to der_comp again and it matches the goal.",
+        "have h := der_comp hf hg hw, have h2 := der_comp h hk hs, exact h2"
+      ]
+    },
+    "link.1": {
+      "name": "A function with x² put in",
+      "teaches": "If g has derivative function u, the derivative of g with x * x put in is u (a * a) * (a + a)",
+      "hints": [
+        "You have the chain rule. Now use it. The derivative function of g is u. s is g with x * x put in. Find the derivative of the inside, and the derivative of the outside taken at the inner value f a, and put them into the chain rule.",
+        "Give hf and a to der_sq to get Der f a (a + a). Give hg and the point f a to have and you get Der g (f a) (u (f a)). Give both with hs to der_comp, open the remaining f a with hf, and it matches the goal.",
+        "have h := der_sq hf a, have h2 := hg (f a), have h3 := der_comp h h2 hs, rw [hf] at h3, exact h3"
+      ]
+    },
+    "link.2": {
+      "name": "Practice: a function with a linear expression put in",
+      "teaches": "The derivative of g with k * x + c put in is u (k * a + c) * k",
+      "hints": [
+        "The inside is the linear expression k * x + c. Its derivative is k everywhere, so the derivative of the composite is the derivative of the outside times k.",
+        "Give hf and a to der_linear. Give the point f a to hg. Give both with hs to der_comp and open f a with hf.",
+        "have h := der_linear hf a, have h2 := hg (f a), have h3 := der_comp h h2 hs, rw [hf] at h3, exact h3"
+      ]
+    },
+    "link.3": {
+      "name": "A function with -x put in",
+      "teaches": "The derivative of g with -x put in is -u (-a)",
+      "hints": [
+        "s is g flipped left to right, g (-x). The derivative of the inside -x is -1, so flipping changes the sign of the slope, and the place where it is taken moves to -a. v is the function x itself, and f is that with its sign flipped.",
+        "Give hv and a to der_id and get Der f a (-1) with der_neg. Give the point f a to hg. Collect with der_comp and the derivative is u (f a) * -1. Tidy with mul_neg and mul_one, and open f a into -a with hf and hv.",
+        "have h := der_id hv a, have h2 := der_neg h hf, have h3 := hg (f a), have h4 := der_comp h2 h3 hs, rw [mul_neg] at h4, rw [mul_one] at h4, rw [hf] at h4, rw [hv] at h4, exact h4"
+      ]
+    },
+    "link.4": {
+      "name": "Functions equal everywhere",
+      "teaches": "If g x = f x for every x, g has the same derivative as f",
+      "hints": [
+        "Two functions with the same value everywhere have the same derivative. It looks obvious, but you need a card to carry a derivative over to a function with another name. Go back to the definition and pass the e you receive straight to f.",
+        "Open the two definitions and intro twice. Apply hf to h2, take out the range c with obtain and cases, then use c, constructor, exact hc. After intro twice, apply h2 and you get the error of f. Open g x and g a in the goal with h and it matches.",
+        "rw [der_def], rw [der_def] at hf, intro, intro, apply hf at h2, obtain h2, cases hc, use c, constructor, exact hc, intro, intro, apply h2 at h3, rw [h], rw [h], exact h3"
+      ]
+    },
+    "link.5": {
+      "name": "Practice: a function with another name",
+      "teaches": "Use the card you just got. Carry the derivative over to g, which equals f",
+      "hints": [
+        "g equals f, which is x * x, everywhere. Find the derivative of f and carry it over to g with the card you just got.",
+        "Give hf and a to der_sq. Give that hypothesis and hg to der_congr and it matches the goal.",
+        "have h := der_sq hf a, have h2 := der_congr h hg, exact h2"
+      ]
+    },
+    "link.6": {
+      "name": "The slope of a function that undoes",
+      "teaches": "If g (f x) = x, the product of the two derivatives is 1. The slope of an inverse function is the reciprocal",
+      "hints": [
+        "g undoes f. Doing f and then g gives x itself. By the chain rule the derivative of the composite s is n * m, and seen as the function x itself it is 1. There is only one derivative, so the two are equal.",
+        "Give hf, hg, hs to der_comp. Give h1 and a to der_id. Give both to der_unique and you have n * m = 1.",
+        "have h2 := der_comp hf hg hs, have h3 := der_id h1 a, have h4 := der_unique h2 h3, exact h4"
+      ]
+    },
+    "link.7": {
+      "name": "Practice: the function that undoes squaring",
+      "teaches": "The derivative n of the function that undoes squaring satisfies n * (a + a) = 1",
+      "hints": [
+        "g is the function that undoes squaring, that is, the square root. The derivative of squaring is a + a, so the derivative of g must be its reciprocal. The same path as the last stage.",
+        "Give hf and a to der_sq. Give that with hg and hs to der_comp. Give h1 and a to der_id, and give both to der_unique.",
+        "have h2 := der_sq hf a, have h3 := der_comp h2 hg hs, have h4 := der_id h1 a, have h5 := der_unique h3 h4, exact h5"
+      ]
+    },
+    "link.8": {
+      "name": "Boss: a function that is the same left and right",
+      "teaches": "For a function with g (-x) = g x, the derivative at -a is the derivative at a with the opposite sign",
+      "hints": [
+        "A function that stays the same when flipped left to right is called an even function. x * x is one. For such a function the slope at a and the slope at -a differ only in sign. s is g (-x), and he says that g and s are equal. Differentiate s at -a and carry the result over to g. To put hg into the chain rule you must write its a as f (-a).",
+        "Give hv and the point -a to der_id and get Der f (-a) (-1) with der_neg. Give hf and -a to have to get f (-a) = -v (-a), and turn it into f (-a) = a with hv and neg_neg. Use it backwards to change the a in hg into f (-a). Collect with der_comp, carry over to g with der_congr, and tidy with mul_neg and mul_one.",
+        "have h := der_id hv (-a), have h2 := der_neg h hf, have h3 := hf (-a), rw [hv] at h3, rw [neg_neg] at h3, rw [← h3] at hg, have h4 := der_comp h2 hg hs, have h5 := der_congr h4 he, rw [mul_neg] at h5, rw [mul_one] at h5, exact h5"
+      ]
+    },
+    "link.c1": {
+      "name": "Challenge: a function that changes sign when flipped",
+      "teaches": "For a function with g (-x) = -g x, the derivative at -a equals the derivative at a",
+      "hints": [
+        "A function that changes sign when flipped is called an odd function. The function x itself is one. The slope of such a function is the same at a and at -a. Take the same path as the boss, but at the end carry over to g with the card for the derivative of a function with its sign flipped.",
+        "As in the boss, get Der f (-a) (-1), change the a in hg into f (-a), and collect with der_comp. Give that hypothesis and ho to der_neg and the derivative of g is -(m * -1). Turn it into m with mul_neg, mul_one and neg_neg.",
+        "have h := der_id hv (-a), have h2 := der_neg h hf, have h3 := hf (-a), rw [hv] at h3, rw [neg_neg] at h3, rw [← h3] at hg, have h4 := der_comp h2 hg hs, have h5 := der_neg h4 ho, rw [mul_neg] at h5, rw [mul_one] at h5, rw [neg_neg] at h5, exact h5"
+      ]
+    },
+    "link.c2": {
+      "name": "Challenge: a shrinking exponential",
+      "teaches": "If e is a function that is its own derivative, the derivative function of q x = e (-x) is -q",
+      "hints": [
+        "e is a function that is its own derivative. q is e with -x put in. Differentiating with the chain rule gives e (f a) * -1. Tidy it and group e (f a) back into q a, and the derivative function of q is -q.",
+        "Get Der f a (-1) with der_id and der_neg. Give the point f a to he and collect with der_comp. Tidy with mul_neg and mul_one, then use hq backwards to group e (f a) into q a.",
+        "have h := der_id hv a, have h2 := der_neg h hf, have h3 := he (f a), have h4 := der_comp h2 h3 hq, rw [mul_neg] at h4, rw [mul_one] at h4, rw [← hq] at h4, exact h4"
+      ]
     }
   },
   "cards": {
@@ -9744,6 +9921,21 @@
     },
     "Rng.der_unique": {
       "about": "The derivative is unique. Give two derivatives of the same function at the same point to have and you get the equation that says they are equal."
+    },
+    "Rng.chain_split": {
+      "about": "Joins the errors of the chain rule. Turns p - q - n * (y - b) + n * (y - b - m * t) into p - q - n * m * t."
+    },
+    "Rng.abs_le_of_scaled": {
+      "about": "If abs u ≤ e * (abs k + 1)⁻¹ * w and w ≤ (abs k + 1) * t, then abs u ≤ e * t. Give 0 < e and the two inequalities to have."
+    },
+    "Rng.der_bound": {
+      "about": "If the derivative at a is m, then near a we have abs (f x - f a) ≤ (abs m + 1) * abs (x - a). Give the derivative to have and you get a hypothesis that such a range d exists."
+    },
+    "Rng.der_comp": {
+      "about": "The chain rule: if the derivative of f at a is m and the derivative of g at f a is n, the derivative of g (f x) is n * m. Give the two derivatives and s x = g (f x) to have."
+    },
+    "Rng.der_congr": {
+      "about": "Functions with the same value everywhere have the same derivative. Give the derivative and g x = f x to have and you get Der g a m."
     }
   }
 }

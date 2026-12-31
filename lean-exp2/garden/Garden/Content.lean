@@ -33,6 +33,7 @@ public import Garden.World.Prime
 public import Garden.World.Factor
 public import Garden.World.Linear
 public import Garden.World.Calculus
+public import Garden.World.Chain
 public import Garden.World.Linear
 public import Garden.World.Prob
 public import Garden.World.Real
@@ -78,7 +79,8 @@ def worlds : List WorldData :=
     List.cons World.less <| List.cons World.posit <| List.cons World.abs <|
     List.cons World.limit <| List.cons World.limlaw <|
     List.cons World.limmul <| List.cons World.cont <| List.cons World.der <|
-    List.cons World.deriv <| List.cons World.wave List.nil
+    List.cons World.deriv <| List.cons World.wave <|
+    List.cons World.chain <| List.cons World.link List.nil
 
 /-- The trees of the garden, in the order the map shows them. Every world names one of
 them in `tree`. A tree opens when one of its worlds does. -/

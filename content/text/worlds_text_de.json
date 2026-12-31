@@ -163,6 +163,12 @@
     },
     "der": {
       "name": "Die Ableitung"
+    },
+    "chain": {
+      "name": "Die Kettenregel"
+    },
+    "link": {
+      "name": "Ketten knüpfen"
     }
   },
   "stages": {
@@ -8274,6 +8280,177 @@
         "Hol die Ableitung mit he und a und gib sie mit hq und hw an der_mul, gib der_const h1 und a und gib beide an der_unique. Klammere mit mul_add rückwärts zu e a * (q a + n) = 0 aus. Gib h1 die Stelle a und öffne mit hw für e a * q a = 1, dann hol mit ne_zero_of_mul_eq_one e a ≠ 0. Hol mit eq_zero_of_mul_eq_zero q a + n = 0 und wende eq_neg_of_add_eq_zero an.",
         "have h2 := he a, have h3 := der_mul h2 hq hw, have h4 := der_const h1 a, have h5 := der_unique h3 h4, rw [← mul_add] at h5, have h6 := h1 a, rw [hw] at h6, apply ne_zero_of_mul_eq_one at h6, have h7 := eq_zero_of_mul_eq_zero h6 h5, apply eq_neg_of_add_eq_zero at h7, exact h7"
       ]
+    },
+    "chain.1": {
+      "name": "Erst f, dann g",
+      "teaches": "Bestimme den Wert einer verketteten Funktion. Öffne s x = g (f x) von außen nach innen",
+      "hints": [
+        "Eine neue Welt. Das Ziel ist die Ableitung einer verketteten Funktion, die Kettenregel. Gewöhne dich zuerst an das Verketten. f quadriert, g addiert c, und s ist erst f und dann g. Zeige, dass s a gleich a * a + c ist.",
+        "rw mit hs öffnet s a zu g (f a). Öffne das äußere g mit hg und das innere f mit hf. Sind beide Seiten gleich, schließe mit rfl.",
+        "rw [hs], rw [hg], rw [hf], rfl"
+      ]
+    },
+    "chain.2": {
+      "name": "Übung: die Reihenfolge tauschen",
+      "teaches": "In anderer Reihenfolge verkettet entsteht eine andere Funktion. Öffne w x = f (g x)",
+      "hints": [
+        "Dieselben f und g, nur in anderer Reihenfolge verkettet. Diesmal wird zuerst c addiert und dann quadriert. Es entsteht ein anderer Ausdruck als a * a + c im letzten Level. Beim Verketten kommt es auf die Reihenfolge an.",
+        "Öffne w a mit hw zu f (g a), dann das äußere f mit hf und das innere g mit hg. Am Ende rfl.",
+        "rw [hw], rw [hf], rw [hg], rfl"
+      ]
+    },
+    "chain.3": {
+      "name": "Übung: den Fehler in zwei Teile teilen",
+      "teaches": "Zeige die Gleichung, die den Fehler der Kettenregel in zwei Teile teilt",
+      "hints": [
+        "Eine Gleichung für den Beweis der Kettenregel. p steht für g (f x), q für g (f a), y für f x, b für f a und t für x - a. Links ist der erste Teil der Fehler von g und der zweite n mal der Fehler von f. Addiert man sie, hebt sich n * (y - b) in der Mitte auf, und es bleibt der Fehler der verketteten Funktion.",
+        "Teile n * (y - b - m * t) mit mul_sub. Dann hebt sub_add_sub den mittleren Teil auf. Nutze mul_assoc rückwärts, um n * (m * t) zu n * m * t zusammenzufassen, dann rfl.",
+        "rw [mul_sub n (y - b) (m * t)], rw [sub_add_sub], rw [← mul_assoc], rfl"
+      ]
+    },
+    "chain.4": {
+      "name": "Übung: einen geteilten Fehler zurückholen",
+      "teaches": "Ein durch abs k + 1 geteilter Fehler kommt zurück, wenn man mit etwas multipliziert, das höchstens abs k + 1 mal so groß ist",
+      "hints": [
+        "An g gibst du e geteilt durch abs k + 1. Dann ist der Fehler von g höchstens e * (abs k + 1)⁻¹ * w, und w ist höchstens (abs k + 1) * t. Verbinde beides, und Teilen und Multiplizieren heben sich auf: höchstens e * t.",
+        "Hol 0 < e * (abs k + 1)⁻¹ mit scale_pos und mach daraus mit le_of_lt die Form 0 ≤. Multipliziere beide Seiten von hw mit mul_le_mul_left mit dieser Zahl. Fasse mit mul_assoc rückwärts zusammen und hebe Teilen und Multiplizieren mit abs_add_one_pos und inv_mul_cancel_right auf. Verbinde mit hu durch le_trans.",
+        "have h := scale_pos he k, apply le_of_lt at h, have h2 := mul_le_mul_left h hw, rw [← mul_assoc] at h2, have h3 := abs_add_one_pos k, have h4 := inv_mul_cancel_right h3 e, rw [h4] at h2, have h5 := le_trans hu h2, exact h5"
+      ]
+    },
+    "chain.5": {
+      "name": "Werte bewegen sich nur so weit wie die Steigung",
+      "teaches": "Ist die Ableitung m, dann gilt nahe a: abs (f x - f a) ≤ (abs m + 1) * abs (x - a)",
+      "hints": [
+        "Hat eine Funktion eine Ableitung, kann der Unterschied ihrer Werte ein festes Vielfaches des Unterschieds von x nicht übersteigen. Gib der Definition 1 anstelle von e, dann ist der Fehler höchstens abs (x - a). Addiere dazu die Größe von m * (x - a). Das brauchst du in der Kettenregel, um die Größe von f x - f a zu messen.",
+        "Öffne die Definition in hf und gib ihr zero_lt_one. Hol den Bereich c mit obtain und cases heraus, dann use c, constructor, exact hc. Nach zweimal intro wende h an, und der Fehler ist höchstens 1 * abs (x - a). Entferne die 1 mit one_mul und wende abs_le_add_of_sub und abs_mul an. Bring das Ziel mit add_mul, one_mul und add_comm in dieselbe Form.",
+        "rw [der_def] at hf, have h := zero_lt_one, apply hf at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, apply h at h2, rw [one_mul] at h2, apply abs_le_add_of_sub at h2, rw [abs_mul] at h2, rw [add_mul], rw [one_mul], rw [add_comm], exact h2"
+      ]
+    },
+    "chain.6": {
+      "name": "Übung: wenn die Steigung 0 ist",
+      "teaches": "Nutze die Karte, die du gerade bekommen hast. Ist die Ableitung 0, dann ist abs (f x - f a) ≤ abs (x - a)",
+      "hints": [
+        "Setze die Ableitung 0 in die Karte ein, die du gerade bekommen hast. abs 0 + 1 ist 1, also kann der Unterschied der Werte den Unterschied von x nicht übersteigen.",
+        "Gib have der_bound und hf. Mach in der neuen Annahme aus abs 0 + 1 mit abs_zero und zero_add eine 1. Zerlege sie mit obtain und cases, dann use c, constructor, exact hc, zweimal intro. Wende h an, entferne die 1 mit one_mul, und es stimmt mit dem Ziel überein.",
+        "have h := der_bound hf, rw [abs_zero] at h, rw [zero_add] at h, obtain h, cases hc, use c, constructor, exact hc, intro, intro, apply h at h2, rw [one_mul] at h2, exact h2"
+      ]
+    },
+    "chain.7": {
+      "name": "Boss: die Kettenregel",
+      "teaches": "Ist die Ableitung von f gleich m und die Ableitung von g bei f a gleich n, dann ist die Ableitung von g (f x) gleich n * m",
+      "hints": [
+        "Die Ableitung einer verketteten Funktion ist das Produkt der beiden Ableitungen. Teile den Fehler in zwei Teile: den Fehler von g und n mal den Fehler von f. Gib die Hälfte von e geteilt durch abs m + 1 an g und geteilt durch abs n + 1 an f. Damit du f x in g einsetzen kannst, muss f x nahe bei f a liegen, also brauchst du auch, dass f stetig ist. Die Größe von f x - f a hält die Karte von vorhin unter dem (abs m + 1)-Fachen. Bring die drei Bereiche mit exists_lt_three auf einmal zusammen.",
+        "Hol zuerst der_cont und der_bound, dann öffne die drei Definitionen. Zweimal intro. Mach mit mul_half_pos die Hälfte von e, mach mit scale_pos die durch m und durch n geteilten positiven Zahlen und gib sie an hg und hf. Hol cont_near mit dem Bereich von g. Hol die drei Bereiche mit obtain und cases heraus, hol r mit exists_lt_three und use r. Nimm x, trenne die drei Bedingungen und wende sie auf die Annahmen an. Bring die g-Seite mit abs_le_of_scaled und die f-Seite mit abs_smul_le unter die Hälfte von e und füge sie mit abs_add_le_halves zusammen. Verbinde sie mit chain_split, öffne dann s im Ziel mit hs, und es stimmt überein.",
+        "have h := der_cont hf, have h2 := der_bound hf, rw [der_def], rw [der_def] at hf, rw [der_def] at hg, intro, intro, have h4 := mul_half_pos h3, have h5 := scale_pos h4 m, apply hg at h5, have h6 := scale_pos h4 n, apply hf at h6, obtain h5, cases hc, have h8 := cont_near h hc, obtain h2, obtain h6, obtain h8, cases hd, cases hp, cases hq, have h11 := exists_lt_three hd hp hq, obtain h11, cases hr, use r, constructor, exact hr, intro, intro, apply h11 at h12, cases h12, cases h13, apply h8 at h12, apply h9 at h13, apply h10 at h14, apply h7 at h14, have h15 := abs_le_of_scaled h4 h14 h12, have h16 := abs_nonneg (x - a), have h17 := abs_smul_le h4 h16 h13, have h18 := abs_add_le_halves h15 h17, rw [chain_split] at h18, rw [hs], rw [hs], exact h18"
+      ]
+    },
+    "chain.c1": {
+      "name": "Herausforderung: eine Funktion quadrieren",
+      "teaches": "Nutze die Kettenregel. Die Ableitung von f zum Quadrat ist (f a + f a) * m",
+      "hints": [
+        "s ist die Funktion, die den Wert von f quadriert. Die äußere Funktion g ist das Quadrieren, also bekommst du ihre Ableitung bei f a mit der_sq. Gib sie zusammen mit hf in die Kettenregel.",
+        "Gib have der_sq, hg und die Stelle f a. Um die Stelle zu schreiben, tippe den Chip f an und setze a ein. Gib dann hf, die neue Annahme und hs an der_comp.",
+        "have h := der_sq hg (f a), have h2 := der_comp hf h hs, exact h2"
+      ]
+    },
+    "chain.c2": {
+      "name": "Herausforderung: dreifach verkettet",
+      "teaches": "Nutze die Kettenregel zweimal. Bei drei verketteten Funktionen werden drei Ableitungen multipliziert",
+      "hints": [
+        "Drei Funktionen der Reihe nach verkettet. w ist erst f und dann g, s ist erst w und dann k. Verbinde zuerst die inneren zwei mit der Kettenregel und gib das Ergebnis noch einmal in die Kettenregel.",
+        "Gib hf, hg, hw an der_comp, und du bekommst Der w a (n * m). Gib das mit hk und hs noch einmal an der_comp, und es stimmt mit dem Ziel überein.",
+        "have h := der_comp hf hg hw, have h2 := der_comp h hk hs, exact h2"
+      ]
+    },
+    "link.1": {
+      "name": "Eine Funktion mit eingesetztem x²",
+      "teaches": "Hat g die Ableitungsfunktion u, dann ist die Ableitung von g mit eingesetztem x * x gleich u (a * a) * (a + a)",
+      "hints": [
+        "Du hast die Kettenregel. Jetzt benutze sie. Die Ableitungsfunktion von g ist u. s ist g mit eingesetztem x * x. Bestimme die Ableitung des Inneren und die Ableitung des Äußeren beim inneren Wert f a und gib beide in die Kettenregel.",
+        "Gib hf und a an der_sq, um Der f a (a + a) zu bekommen. Gib have hg und die Stelle f a, und du bekommst Der g (f a) (u (f a)). Gib beide mit hs an der_comp, öffne das verbliebene f a mit hf, und es stimmt mit dem Ziel überein.",
+        "have h := der_sq hf a, have h2 := hg (f a), have h3 := der_comp h h2 hs, rw [hf] at h3, exact h3"
+      ]
+    },
+    "link.2": {
+      "name": "Übung: eine Funktion mit eingesetztem linearem Ausdruck",
+      "teaches": "Die Ableitung von g mit eingesetztem k * x + c ist u (k * a + c) * k",
+      "hints": [
+        "Das Innere ist der lineare Ausdruck k * x + c. Seine Ableitung ist überall k, also ist die Ableitung der Verkettung die Ableitung des Äußeren mal k.",
+        "Gib hf und a an der_linear. Gib hg die Stelle f a. Gib beide mit hs an der_comp und öffne f a mit hf.",
+        "have h := der_linear hf a, have h2 := hg (f a), have h3 := der_comp h h2 hs, rw [hf] at h3, exact h3"
+      ]
+    },
+    "link.3": {
+      "name": "Eine Funktion mit eingesetztem -x",
+      "teaches": "Die Ableitung von g mit eingesetztem -x ist -u (-a)",
+      "hints": [
+        "s ist das von links nach rechts gespiegelte g, also g (-x). Die Ableitung des Inneren -x ist -1, also wechselt beim Spiegeln das Vorzeichen der Steigung, und die Stelle, an der sie genommen wird, wandert nach -a. v ist die Funktion x selbst, und f ist sie mit umgekehrtem Vorzeichen.",
+        "Gib hv und a an der_id und hol Der f a (-1) mit der_neg. Gib hg die Stelle f a. Füge mit der_comp zusammen, und die Ableitung ist u (f a) * -1. Räume mit mul_neg und mul_one auf und öffne f a mit hf und hv zu -a.",
+        "have h := der_id hv a, have h2 := der_neg h hf, have h3 := hg (f a), have h4 := der_comp h2 h3 hs, rw [mul_neg] at h4, rw [mul_one] at h4, rw [hf] at h4, rw [hv] at h4, exact h4"
+      ]
+    },
+    "link.4": {
+      "name": "Überall gleiche Funktionen",
+      "teaches": "Ist g x = f x für jedes x, dann hat g dieselbe Ableitung wie f",
+      "hints": [
+        "Zwei Funktionen mit überall gleichem Wert haben dieselbe Ableitung. Das sieht selbstverständlich aus, aber um eine Ableitung auf eine Funktion mit anderem Namen zu übertragen, brauchst du eine Karte. Geh zurück zur Definition und gib das erhaltene e unverändert an f weiter.",
+        "Öffne die zwei Definitionen, zweimal intro. Wende hf auf h2 an, hol den Bereich c mit obtain und cases heraus, dann use c, constructor, exact hc. Nach zweimal intro wende h2 an, und du hast den Fehler von f. Öffne g x und g a im Ziel mit h, und es stimmt überein.",
+        "rw [der_def], rw [der_def] at hf, intro, intro, apply hf at h2, obtain h2, cases hc, use c, constructor, exact hc, intro, intro, apply h2 at h3, rw [h], rw [h], exact h3"
+      ]
+    },
+    "link.5": {
+      "name": "Übung: eine Funktion mit anderem Namen",
+      "teaches": "Nutze die Karte, die du gerade bekommen hast. Übertrage die Ableitung auf g, das gleich f ist",
+      "hints": [
+        "g ist überall gleich f, also x * x. Bestimme die Ableitung von f und übertrage sie mit der Karte von eben auf g.",
+        "Gib hf und a an der_sq. Gib diese Annahme und hg an der_congr, und es stimmt mit dem Ziel überein.",
+        "have h := der_sq hf a, have h2 := der_congr h hg, exact h2"
+      ]
+    },
+    "link.6": {
+      "name": "Die Steigung einer Funktion, die rückgängig macht",
+      "teaches": "Ist g (f x) = x, dann ist das Produkt der beiden Ableitungen 1. Die Steigung einer Umkehrfunktion ist der Kehrwert",
+      "hints": [
+        "g macht f rückgängig. Erst f und dann g ergibt x selbst. Nach der Kettenregel ist die Ableitung der Verkettung s gleich n * m, und als Funktion x selbst gesehen ist sie 1. Es gibt nur eine Ableitung, also sind beide gleich.",
+        "Gib hf, hg, hs an der_comp. Gib h1 und a an der_id. Gib beide an der_unique, und du hast n * m = 1.",
+        "have h2 := der_comp hf hg hs, have h3 := der_id h1 a, have h4 := der_unique h2 h3, exact h4"
+      ]
+    },
+    "link.7": {
+      "name": "Übung: die Funktion, die das Quadrieren rückgängig macht",
+      "teaches": "Die Ableitung n der Funktion, die das Quadrieren rückgängig macht, erfüllt n * (a + a) = 1",
+      "hints": [
+        "g ist die Funktion, die das Quadrieren rückgängig macht, also die Wurzel. Die Ableitung des Quadrierens ist a + a, also muss die Ableitung von g ihr Kehrwert sein. Derselbe Weg wie im letzten Level.",
+        "Gib hf und a an der_sq. Gib das mit hg und hs an der_comp. Gib h1 und a an der_id und gib beide an der_unique.",
+        "have h2 := der_sq hf a, have h3 := der_comp h2 hg hs, have h4 := der_id h1 a, have h5 := der_unique h3 h4, exact h5"
+      ]
+    },
+    "link.8": {
+      "name": "Boss: eine Funktion, die links und rechts gleich ist",
+      "teaches": "Für eine Funktion mit g (-x) = g x hat die Ableitung bei -a das umgekehrte Vorzeichen der Ableitung bei a",
+      "hints": [
+        "Eine Funktion, die beim Spiegeln von links nach rechts gleich bleibt, heißt gerade Funktion. x * x ist so eine. Bei einer solchen Funktion unterscheiden sich die Steigung bei a und die Steigung bei -a nur im Vorzeichen. s ist g (-x), und he sagt, dass g und s gleich sind. Leite s bei -a ab und übertrage das Ergebnis auf g. Um hg in die Kettenregel zu geben, musst du sein a als f (-a) schreiben.",
+        "Gib hv und die Stelle -a an der_id und hol Der f (-a) (-1) mit der_neg. Gib have hf und -a, um f (-a) = -v (-a) zu bekommen, und mach daraus mit hv und neg_neg f (-a) = a. Nutze es rückwärts, um das a in hg zu f (-a) zu machen. Füge mit der_comp zusammen, übertrage mit der_congr auf g und räume mit mul_neg und mul_one auf.",
+        "have h := der_id hv (-a), have h2 := der_neg h hf, have h3 := hf (-a), rw [hv] at h3, rw [neg_neg] at h3, rw [← h3] at hg, have h4 := der_comp h2 hg hs, have h5 := der_congr h4 he, rw [mul_neg] at h5, rw [mul_one] at h5, exact h5"
+      ]
+    },
+    "link.c1": {
+      "name": "Herausforderung: eine Funktion, die beim Spiegeln das Vorzeichen wechselt",
+      "teaches": "Für eine Funktion mit g (-x) = -g x ist die Ableitung bei -a gleich der Ableitung bei a",
+      "hints": [
+        "Eine Funktion, die beim Spiegeln das Vorzeichen wechselt, heißt ungerade Funktion. Die Funktion x selbst ist so eine. Die Steigung einer solchen Funktion ist bei a und bei -a gleich. Geh denselben Weg wie beim Boss, aber übertrage am Ende mit der Karte für die Ableitung einer Funktion mit umgekehrtem Vorzeichen auf g.",
+        "Hol wie beim Boss Der f (-a) (-1), mach das a in hg zu f (-a) und füge mit der_comp zusammen. Gib diese Annahme und ho an der_neg, und die Ableitung von g ist -(m * -1). Mach daraus mit mul_neg, mul_one und neg_neg ein m.",
+        "have h := der_id hv (-a), have h2 := der_neg h hf, have h3 := hf (-a), rw [hv] at h3, rw [neg_neg] at h3, rw [← h3] at hg, have h4 := der_comp h2 hg hs, have h5 := der_neg h4 ho, rw [mul_neg] at h5, rw [mul_one] at h5, rw [neg_neg] at h5, exact h5"
+      ]
+    },
+    "link.c2": {
+      "name": "Herausforderung: eine fallende Exponentialfunktion",
+      "teaches": "Ist e eine Funktion, die ihre eigene Ableitung ist, dann ist die Ableitungsfunktion von q x = e (-x) gleich -q",
+      "hints": [
+        "e ist eine Funktion, die ihre eigene Ableitung ist. q ist e mit eingesetztem -x. Ableiten mit der Kettenregel ergibt e (f a) * -1. Räume das auf und fasse e (f a) wieder zu q a zusammen, dann ist die Ableitungsfunktion von q gleich -q.",
+        "Hol Der f a (-1) mit der_id und der_neg. Gib he die Stelle f a und füge mit der_comp zusammen. Räume mit mul_neg und mul_one auf und nutze dann hq rückwärts, um e (f a) zu q a zusammenzufassen.",
+        "have h := der_id hv a, have h2 := der_neg h hf, have h3 := he (f a), have h4 := der_comp h2 h3 hq, rw [mul_neg] at h4, rw [mul_one] at h4, rw [← hq] at h4, exact h4"
+      ]
     }
   },
   "cards": {
@@ -9744,6 +9921,21 @@
     },
     "Rng.der_unique": {
       "about": "Es gibt nur eine Ableitung. Gib have zwei Ableitungen derselben Funktion an derselben Stelle, und du bekommst die Gleichung, dass sie gleich sind."
+    },
+    "Rng.chain_split": {
+      "about": "Verbindet die Fehler der Kettenregel. Macht aus p - q - n * (y - b) + n * (y - b - m * t) den Ausdruck p - q - n * m * t."
+    },
+    "Rng.abs_le_of_scaled": {
+      "about": "Ist abs u ≤ e * (abs k + 1)⁻¹ * w und w ≤ (abs k + 1) * t, dann ist abs u ≤ e * t. Gib have 0 < e und die beiden Ungleichungen."
+    },
+    "Rng.der_bound": {
+      "about": "Ist die Ableitung bei a gleich m, dann gilt nahe a: abs (f x - f a) ≤ (abs m + 1) * abs (x - a). Gib have die Ableitung, und du bekommst die Annahme, dass es so einen Bereich d gibt."
+    },
+    "Rng.der_comp": {
+      "about": "Die Kettenregel: Ist die Ableitung von f bei a gleich m und die Ableitung von g bei f a gleich n, dann ist die Ableitung von g (f x) gleich n * m. Gib have die beiden Ableitungen und s x = g (f x)."
+    },
+    "Rng.der_congr": {
+      "about": "Funktionen mit überall gleichem Wert haben dieselbe Ableitung. Gib have die Ableitung und g x = f x, und du bekommst Der g a m."
     }
   }
 }
