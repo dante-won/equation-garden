@@ -1,6 +1,6 @@
 # export-content report
 
-contentVersion `f02529dbacf78c94`, Lean 4.33.0
+contentVersion `820a205edeaf542f`, Lean 4.33.0
 
 | stage | name | par | moves in the model proof | cards the proof uses |
 | --- | --- | --- | --- | --- |
@@ -555,7 +555,7 @@ contentVersion `f02529dbacf78c94`, Lean 4.33.0
 | fn.13 | 이은 것이 단사이면 | 6 | 6 |  |
 | fn.14 | 이은 것이 전사이면 | 5 | 5 |  |
 | fn.15 | 두 번 해도 그대로 | 4 | 4 |  |
-| fn.16 | 보스: 짝이 있는 함수 | 13 | 13 |  |
+| fn.16 | 보스: 역함수가 있는 함수 | 13 | 13 |  |
 | fn.c1 | 도전: 한쪽 짝이면 양쪽 짝 | 4 | 4 |  |
 | fn.c2 | 도전: 두 번 해도 그대로인 전사 | 6 | 6 |  |
 | fn.c3 | 도전: 앞이 전사이면 뒤가 단사 | 14 | 14 |  |
@@ -919,7 +919,7 @@ contentVersion `f02529dbacf78c94`, Lean 4.33.0
 | link.3 | -x를 넣은 함수 | 9 | 9 | mul_one, mul_neg, der_comp, der_neg, der_id |
 | link.4 | 어디서나 같은 함수 | 16 | 16 | der_def |
 | link.5 | 연습: 이름만 다른 함수 | 3 | 3 | der_congr, der_sq |
-| link.6 | 되돌리는 함수의 기울기 | 4 | 4 | der_unique, der_comp, der_id |
+| link.6 | 역함수의 기울기 | 4 | 4 | der_unique, der_comp, der_id |
 | link.7 | 연습: 제곱을 되돌리는 함수 | 5 | 5 | der_unique, der_comp, der_sq, der_id |
 | link.8 | 보스: 좌우가 같은 함수 | 11 | 11 | mul_one, mul_neg, der_congr, der_comp, der_neg, der_id, neg_neg |
 | link.c1 | 도전: 뒤집으면 부호가 바뀌는 함수 | 12 | 12 | neg_neg, mul_one, mul_neg, der_neg, der_comp, der_id |
