@@ -1,0 +1,4 @@
+- Tema oscuro: elige Predeterminado del sistema, Claro u Oscuro en "Tema" en Ajustes.
+- La música sigue sonando al girar la pantalla.
+- La mano de un nivel ya no muestra cartas de otros árboles que no se pueden usar allí (vectores, sucesos).
+- El mundo Funciones y el árbol de Cálculo usan ahora el nombre "función inversa" en sus explicaciones.

@@ -1,0 +1,4 @@
+- Dunkles Design: Wähle Systemstandard, Hell oder Dunkel unter "Design" in den Optionen.
+- Die Musik läuft weiter, wenn du den Bildschirm drehst.
+- Die Hand eines Levels zeigt keine Karten anderer Bäume mehr, die dort nicht nutzbar sind (Vektoren, Ereignisse).
+- Die Welt Funktionen und der Baum Analysis verwenden in ihren Erklärungen jetzt den Namen "Umkehrfunktion".

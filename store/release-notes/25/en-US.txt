@@ -1,0 +1,4 @@
+- Dark theme: choose System default, Light or Dark under "Theme" in Settings.
+- The music keeps playing when you rotate the screen.
+- A level's hand no longer shows cards from other trees that cannot be used there (vectors, events).
+- The Functions world and the Calculus tree now use the name "inverse function" in their explanations.
