@@ -499,13 +499,17 @@ object TreeLayout {
      */
     val CALCULUS_PLANNED: List<Slot> get() = listOf(
         Slot("deriv", GameText["world.deriv"], 170f, 452f, emptyList()),
-        Slot("wave", GameText["world.wave"], 170f, 352f, listOf("deriv")),
+        // 물결과 자람은 조금만 올려 건다. 도전 판이 남았을 때의 셋째 줄이 미분 계산 등불에 닿지 않게 하되,
+        // 이름표가 연쇄 법칙의 이름표와 같은 높이에 오지 않게 한다(영어 이름은 둘이 맞닿을 만큼 길다).
+        Slot("wave", GameText["world.wave"], 170f, 346f, listOf("deriv")),
         // 연쇄 법칙은 미분 계산에서 오른쪽으로 난 가지이고, 사슬 잇기는 그 위에 걸린다.
-        Slot("chain", GameText["world.chain"], 262f, 300f, listOf("deriv")),
-        Slot("link", GameText["world.link"], 290f, 206f, listOf("chain")),
+        // 옆 가지의 등불 셋은 세로로 110쯤씩 띄운다. 도전 판이 남으면 이름 아래에 줄이 셋이 되어 아래 등불까지 내려오기 때문이다.
+        Slot("chain", GameText["world.chain"], 272f, 330f, listOf("deriv")),
+        Slot("link", GameText["world.link"], 290f, 226f, listOf("chain")),
         // 삼각함수 묶음: 덧셈정리는 사슬 잇기 위의 가지 끝이고, 삼각함수의 미분은 거기서 우듬지로 건너간다.
-        Slot("angle", GameText["world.angle"], 286f, 110f, listOf("link")),
-        Slot("trig", GameText["world.trig"], 222f, 44f, listOf("angle")),
+        // 삼각함수의 미분은 이름이 길다(영어는 서른 글자). 이름표와 판 수 줄이 덧셈정리의 등불보다 위에서 끝나게 높이를 벌려 둔다.
+        Slot("angle", GameText["world.angle"], 290f, 116f, listOf("link")),
+        Slot("trig", GameText["world.trig"], 190f, 28f, listOf("angle")),
     )
 
     const val PROB: TreeId = "prob"
