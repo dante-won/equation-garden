@@ -114,8 +114,13 @@ fun HandCardView(card: HandCard, modifier: Modifier = Modifier, dim: Boolean = f
         dim = dim,
         ruled = card.kind == HandCardKind.SEED,
         width = GardenDimens.HandCardWidth,
+        // 긴 가정(`∀ e, 0 < e → ∃ d, …`)이 손패 줄을 화면 절반까지 키워 칠판이 사라졌다(미분의 정의 월드).
+        // 손패에서는 앞의 몇 줄만 적는다. 전체는 칠판의 가정 목록과, 길게 눌러 여는 카드 사전에 있다.
+        statementLines = HAND_STATEMENT_LINES,
     )
 }
+
+private const val HAND_STATEMENT_LINES = 5
 
 /** 택틱 줄. 카드가 아니라 동사라서 손패 위 한 줄에 따로 둔다. 길게 누르면 그 택틱의 사전 쪽이 열린다(잠긴 것도). */
 @OptIn(ExperimentalFoundationApi::class)

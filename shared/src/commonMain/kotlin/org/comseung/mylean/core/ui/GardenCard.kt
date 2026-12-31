@@ -43,7 +43,8 @@ fun GardenCard(
     width: Dp = GardenDimens.CardWidth,
     nameSize: TextUnit = GardenDimens.MinText,
     statementSize: TextUnit = GardenDimens.MinText,
-) = GardenCard(kind, origin, name, AnnotatedString(statement), color, modifier, dim, ruled, width, nameSize, statementSize)
+    statementLines: Int = Int.MAX_VALUE,
+) = GardenCard(kind, origin, name, AnnotatedString(statement), color, modifier, dim, ruled, width, nameSize, statementSize, statementLines)
 
 /** 식을 꾸며 적은 카드(올려 적은 지수). 나머지는 위와 같다. */
 @Composable
@@ -59,6 +60,8 @@ fun GardenCard(
     width: Dp = GardenDimens.CardWidth,
     nameSize: TextUnit = GardenDimens.MinText,
     statementSize: TextUnit = GardenDimens.MinText,
+    /** 식을 몇 줄까지 적을지. 넘으면 … 로 끊는다. 손패의 카드는 키가 정해져야 칠판이 눌리지 않는다. */
+    statementLines: Int = Int.MAX_VALUE,
 ) {
     val shape = RoundedCornerShape(12.dp)
     Column(
@@ -114,6 +117,8 @@ fun GardenCard(
             fontWeight = FontWeight.Medium,
             fontSize = statementSize,
             lineHeight = statementSize * 1.3f,
+            maxLines = statementLines,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }
