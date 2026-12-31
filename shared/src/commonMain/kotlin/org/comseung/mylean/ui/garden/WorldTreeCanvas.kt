@@ -14,8 +14,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import kotlinx.coroutines.launch
-import kotlin.math.abs
-import kotlin.math.sign
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -117,6 +115,8 @@ fun WorldTreeCanvas(
         }
         // 나무를 손가락으로 조금 끌 수 있다. 하늘(별, 해, 달)은 제자리에 있고 먼 언덕은 절반만, 나무와 등불은 손가락만큼 움직인다.
         val pan = rememberTreePan()
+        // 낮은 창에서는 나무 꼭대기가 위쪽 막대 뒤로 잘린다. 그만큼은 아래로 더 끌 수 있어야 맨 위 등불까지 볼 수 있다.
+        val hidden = with(density) { topInset.toPx() + PAN_CLEAR.toPx() } - (still.originY + KEEP_ABOVE * still.scale)
         val frame = still.copy(originX = still.originX + pan.value.x, originY = still.originY + pan.value.y)
         val hills = still.copy(originX = still.originX + pan.value.x / 2f, originY = still.originY + pan.value.y / 2f)
         // 둘째 줄을 어디서 나눌지는 그리기 전에 한 번만 정한다(그림은 깜빡임 때문에 프레임마다 다시 그린다).
@@ -128,7 +128,7 @@ fun WorldTreeCanvas(
             }
         }
         val ripple = remember { PickRipple() }
-        Canvas(modifier = Modifier.fillMaxSize().treePan(pan).testTag("garden:tree")) {
+        Canvas(modifier = Modifier.fillMaxSize().treePan(pan, hidden).testTag("garden:tree")) {
             val t = seconds.value
             drawSky(still, sky, t)
             drawHills(hills, sky)
@@ -225,20 +225,23 @@ private class PickRipple {
 private fun rememberTreePan(): Animatable<Offset, AnimationVector2D> = remember { Animatable(Offset.Zero, Offset.VectorConverter) }
 
 @Composable
-private fun Modifier.treePan(pan: Animatable<Offset, AnimationVector2D>): Modifier {
+private fun Modifier.treePan(pan: Animatable<Offset, AnimationVector2D>, hidden: Float = 0f): Modifier {
     val limit = with(LocalDensity.current) { PAN_LIMIT.toPx() }
+    // 아래로는 가려진 꼭대기만큼 더 간다.
+    val down = maxOf(limit, hidden)
     val reduceMotion = rememberReduceMotion()
     val scope = rememberCoroutineScope()
     val still by rememberUpdatedState(reduceMotion)
-    return pointerInput(limit) {
+    return pointerInput(limit, down) {
         val tracker = VelocityTracker()
         // 범위를 넘으면 넘은 만큼의 일부만 따라온다. 아무리 끌어도 범위의 한 배 반에서 멈춘다.
-        fun pulled(from: Float, by: Float): Float {
+        val slack = limit * (PAN_OVER - 1f)
+        fun pulled(from: Float, by: Float, most: Float = limit): Float {
             val to = from + by
-            val over = abs(to) > limit && sign(to) == sign(by)
-            return (if (over) from + by * PAN_RESISTANCE else to).coerceIn(-limit * PAN_OVER, limit * PAN_OVER)
+            val over = (to > most && by > 0f) || (to < -limit && by < 0f)
+            return (if (over) from + by * PAN_RESISTANCE else to).coerceIn(-limit - slack, most + slack)
         }
-        fun inside(v: Offset) = Offset(v.x.coerceIn(-limit, limit), v.y.coerceIn(-limit, limit))
+        fun inside(v: Offset) = Offset(v.x.coerceIn(-limit, limit), v.y.coerceIn(-limit, down))
         // 끄는 동안의 자리는 여기서 바로 센다. 한 프레임에 손가락 움직임이 여러 번 와도 하나도 빠지지 않는다.
         var at = Offset.Zero
         detectDragGestures(
@@ -249,7 +252,7 @@ private fun Modifier.treePan(pan: Animatable<Offset, AnimationVector2D>): Modifi
             onDrag = { change, amount ->
                 tracker.addPosition(change.uptimeMillis, change.position)
                 change.consume()
-                at = Offset(pulled(at.x, amount.x), pulled(at.y, amount.y))
+                at = Offset(pulled(at.x, amount.x), pulled(at.y, amount.y, down))
                 val to = at
                 // 미끄러지거나 돌아가던 중이었으면 여기서 멈추고 손가락을 따른다.
                 scope.launch { pan.snapTo(to) }
@@ -264,7 +267,7 @@ private fun Modifier.treePan(pan: Animatable<Offset, AnimationVector2D>): Modifi
                     }
                     // 범위 안에서 놓았으면 놓은 빠르기로 조금 미끄러진다. 범위의 한 배 반에 닿으면 거기서 멈춘다.
                     if (pan.value == inside(pan.value)) {
-                        pan.updateBounds(Offset(-limit * PAN_OVER, -limit * PAN_OVER), Offset(limit * PAN_OVER, limit * PAN_OVER))
+                        pan.updateBounds(Offset(-limit - slack, -limit - slack), Offset(limit + slack, down + slack))
                         val speed = Offset(velocity.x.coerceIn(-PAN_MAX_SPEED, PAN_MAX_SPEED), velocity.y.coerceIn(-PAN_MAX_SPEED, PAN_MAX_SPEED))
                         pan.animateDecay(speed, exponentialDecay(frictionMultiplier = PAN_FRICTION))
                         pan.updateBounds(null, null)
@@ -278,6 +281,9 @@ private fun Modifier.treePan(pan: Animatable<Offset, AnimationVector2D>): Modifi
 
 /** 나무를 끌 수 있는 범위(위아래, 좌우). */
 private val PAN_LIMIT = 48.dp
+
+/** 끝까지 끌어내렸을 때 맨 위 등불과 위쪽 막대 사이에 남기는 틈. */
+private val PAN_CLEAR = 20.dp
 
 /** 범위를 넘어 끌 때 따라오는 비율, 넘어갈 수 있는 끝(범위의 배수). */
 private const val PAN_RESISTANCE = 0.35f

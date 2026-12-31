@@ -69,7 +69,8 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
+import org.comseung.mylean.ui.isShortWindow
+import org.comseung.mylean.ui.isWideWindow
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.ui.platform.testTag
@@ -536,38 +537,7 @@ private const val ONE_LINE_TACTIC_LIST_FROM = 2
 /** 가로로 넓은 창에서 칠판 칸이 오른쪽 칸보다 넓은 정도. */
 private const val WIDE_BOARD_WEIGHT = 1.15f
 
-/** 칠판과 오른쪽 칸을 나란히 두려면 창의 폭이 적어도 이만큼은 돼야 한다. 그보다 좁으면 두 칸 모두 폰 세로보다 좁아진다. */
-private val SplitMinWidth = 560.dp
-
-/** 창의 높이가 이보다 낮으면 한 줄로 쌓았을 때 칠판에 남는 높이가 거의 없다(조립대부터 손패까지가 500dp 안팎이다). */
-private val StackMinHeight = 600.dp
-
-/** 창의 폭이 이만큼 넓으면 높이가 넉넉해도 나란히 둔다. 한 줄로 쌓으면 칠판과 손패가 옆으로 늘어나기만 한다. */
-private val SplitAlwaysWidth = 840.dp
-
 private val NoFold: () -> Float = { 0f }
-
-/**
- * 칠판을 옆에 따로 둘 만큼 넓은 창인가. 기기의 종류나 돌린 방향은 보지 않고 창의 폭과 높이만 본다.
- * 그래서 눕힌 폰, 태블릿, 펼친 폴더블, 화면을 나눠 쓰는 창이 모두 같은 규칙으로 정해진다.
- * 키보드가 올라와도 창 크기는 바뀌지 않으므로 그동안 배치가 뒤집히지 않는다.
- */
-@Composable
-internal fun isWideWindow(): Boolean {
-    val size = LocalWindowInfo.current.containerSize
-    return with(LocalDensity.current) { splitsBoard(size.width.toDp(), size.height.toDp()) }
-}
-
-/** 창의 높이가 한 줄로 쌓기에 모자란가(눕힌 폰). 이런 창에서는 높이를 아끼는 쪽으로 배치한다. */
-@Composable
-internal fun isShortWindow(): Boolean {
-    val size = LocalWindowInfo.current.containerSize
-    return with(LocalDensity.current) { size.height.toDp() } < StackMinHeight
-}
-
-/** 폭 [width], 높이 [height] 인 창에서 칠판을 옆에 따로 두는가. */
-internal fun splitsBoard(width: Dp, height: Dp): Boolean =
-    width >= SplitMinWidth && (height < StackMinHeight || width >= SplitAlwaysWidth)
 
 /**
  * [fraction] 만큼 아래쪽부터 접는다(0 = 다 보임, 1 = 높이 0). 값은 배치와 그리기 단계에서만 읽으므로,
