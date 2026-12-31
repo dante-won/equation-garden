@@ -504,8 +504,9 @@ object TreeLayout {
         Slot("chain", GameText["world.chain"], 262f, 300f, listOf("deriv")),
         Slot("link", GameText["world.link"], 290f, 206f, listOf("chain")),
         // 삼각함수 묶음: 덧셈정리는 사슬 잇기 위의 가지 끝이고, 삼각함수의 미분은 거기서 우듬지로 건너간다.
-        Slot("angle", GameText["world.angle"], 286f, 110f, listOf("link")),
-        Slot("trig", GameText["world.trig"], 222f, 44f, listOf("angle")),
+        // 삼각함수의 미분은 이름이 길다(영어는 서른 글자). 이름표와 판 수 줄이 덧셈정리의 등불보다 위에서 끝나게 높이를 벌려 둔다.
+        Slot("angle", GameText["world.angle"], 290f, 116f, listOf("link")),
+        Slot("trig", GameText["world.trig"], 190f, 28f, listOf("angle")),
     )
 
     const val PROB: TreeId = "prob"
