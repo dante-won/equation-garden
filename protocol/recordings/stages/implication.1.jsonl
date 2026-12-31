@@ -15,9 +15,7 @@
 {"error":{"kind":"rewrite_no_match","message":"Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a ^ ?n * ?b ^ ?n\nin the target expression\n  a + b = c\n\na b c : MyNat\nh1 : a = b\nh2 : a + b = c\n⊢ a + b = c","pos":4},"id":6,"ok":false,"us":0}
 {"cmd":"runTactic","id":7,"stateId":0,"tactic":"exact h1"}
 {"error":{"kind":"mismatch","message":"Type mismatch\n  h1\nhas type\n  a = b\nbut is expected to have type\n  a + b = c\n\nNote: The following definitions were not unfolded because their definition is not exposed:\n  MyNat.add ↦ 3","pos":0},"id":7,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":8,"stateId":0}
-{"cards":["MyNat.add_comm"],"id":8,"moves":["exact h2"],"ok":true,"us":0}
-{"cmd":"runTactic","id":9,"stateId":0,"tactic":"exact h2"}
-{"done":true,"goals":[],"id":9,"ok":true,"proofOk":true,"stateId":1,"us":0,"uses":["MyNat","Eq","HAdd.hAdd","instHAdd","MyNat.instAdd"]}
-{"cmd":"release","id":10}
-{"id":10,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":8,"stateId":0,"tactic":"exact h2"}
+{"done":true,"goals":[],"id":8,"ok":true,"proofOk":true,"stateId":1,"us":0,"uses":["MyNat","Eq","HAdd.hAdd","instHAdd","MyNat.instAdd"]}
+{"cmd":"release","id":9}
+{"id":9,"ok":true,"states":0,"us":0}

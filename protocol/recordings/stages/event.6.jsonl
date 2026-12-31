@@ -13,17 +13,11 @@
 {"error":{"kind":"unknown_name","message":"Unknown identifier `one_eq_succ_zero`","name":"one_eq_succ_zero","pos":4},"id":5,"ok":false,"us":0}
 {"cmd":"runTactic","id":6,"stateId":0,"tactic":"rw [← inter_empty]"}
 {"error":{"kind":"value_needed","message":"이 카드를 어느 수에 쓸지 정해지지 않았습니다. 카드에 수를 적어 주세요 (예: rw [← mul_zero a])"},"id":6,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":7,"stateId":0}
-{"cards":[],"id":7,"ok":true,"us":0}
-{"cmd":"runTactic","id":8,"stateId":0,"tactic":"rw [← inter_compl Ω]"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["∅","Ω"],"ops":[{"kind":"infix","text":"∩"},{"kind":"infix","text":"∪"},{"kind":"postfix","text":"ᶜ"}],"vars":[]},"hyps":[],"set":[{"count":2,"hyp":"hc","line":"set c := Ωᶜ","name":"c","str":"Ωᶜ","top":true},{"count":1,"hyp":"hc","line":"set c := Ω ∩ Ωᶜ","name":"c","str":"Ω ∩ Ωᶜ","top":false}],"target":"Ωᶜ = Ω ∩ Ωᶜ","tree":{"args":[{"args":[{"args":[],"op":"Ω","path":[0,0],"str":"Ω"}],"op":"ᶜ","path":[0],"str":"Ωᶜ"},{"args":[{"args":[],"op":"Ω","path":[1,0],"str":"Ω"},{"args":[{"args":[],"op":"Ω","path":[1,1,0],"str":"Ω"}],"op":"ᶜ","path":[1,1],"str":"Ωᶜ"}],"op":"∩","path":[1],"str":"Ω ∩ Ωᶜ"}],"op":"=","path":[],"str":"Ωᶜ = Ω ∩ Ωᶜ"}}],"id":8,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":9,"stateId":1}
-{"cards":["Rng.inter_comm","Rng.univ_inter","Rng.inter_compl"],"id":9,"ok":true,"us":0}
-{"cmd":"runTactic","id":10,"stateId":1,"tactic":"rw [univ_inter]"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["∅","Ω"],"ops":[{"kind":"infix","text":"∩"},{"kind":"infix","text":"∪"},{"kind":"postfix","text":"ᶜ"}],"vars":[]},"hyps":[],"set":[{"count":2,"hyp":"hc","line":"set c := Ωᶜ","name":"c","str":"Ωᶜ","top":true}],"target":"Ωᶜ = Ωᶜ","tree":{"args":[{"args":[{"args":[],"op":"Ω","path":[0,0],"str":"Ω"}],"op":"ᶜ","path":[0],"str":"Ωᶜ"},{"args":[{"args":[],"op":"Ω","path":[1,0],"str":"Ω"}],"op":"ᶜ","path":[1],"str":"Ωᶜ"}],"op":"=","path":[],"str":"Ωᶜ = Ωᶜ"}}],"id":10,"ok":true,"stateId":2,"us":0}
-{"cmd":"applicableCards","goal":0,"id":11,"stateId":2}
-{"cards":[],"id":11,"ok":true,"us":0}
-{"cmd":"runTactic","id":12,"stateId":2,"tactic":"rfl"}
-{"done":true,"goals":[],"id":12,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["Eq.mpr","Eq","Rng.Ev","Rng.ecompl","Rng.Ω","EmptyCollection.emptyCollection","Rng.instEmptyEv","Inter.inter","Rng.instInterEv","id","congrArg","Eq.symm","Rng.inter_compl","Rng.univ_inter","Eq.refl"]}
-{"cmd":"release","id":13}
-{"id":13,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":7,"stateId":0,"tactic":"rw [← inter_compl Ω]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["∅","Ω"],"ops":[{"kind":"infix","text":"∩"},{"kind":"infix","text":"∪"},{"kind":"postfix","text":"ᶜ"}],"vars":[]},"hyps":[],"set":[{"count":2,"hyp":"hc","line":"set c := Ωᶜ","name":"c","str":"Ωᶜ","top":true},{"count":1,"hyp":"hc","line":"set c := Ω ∩ Ωᶜ","name":"c","str":"Ω ∩ Ωᶜ","top":false}],"target":"Ωᶜ = Ω ∩ Ωᶜ","tree":{"args":[{"args":[{"args":[],"op":"Ω","path":[0,0],"str":"Ω"}],"op":"ᶜ","path":[0],"str":"Ωᶜ"},{"args":[{"args":[],"op":"Ω","path":[1,0],"str":"Ω"},{"args":[{"args":[],"op":"Ω","path":[1,1,0],"str":"Ω"}],"op":"ᶜ","path":[1,1],"str":"Ωᶜ"}],"op":"∩","path":[1],"str":"Ω ∩ Ωᶜ"}],"op":"=","path":[],"str":"Ωᶜ = Ω ∩ Ωᶜ"}}],"id":7,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":8,"stateId":1,"tactic":"rw [univ_inter]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["∅","Ω"],"ops":[{"kind":"infix","text":"∩"},{"kind":"infix","text":"∪"},{"kind":"postfix","text":"ᶜ"}],"vars":[]},"hyps":[],"set":[{"count":2,"hyp":"hc","line":"set c := Ωᶜ","name":"c","str":"Ωᶜ","top":true}],"target":"Ωᶜ = Ωᶜ","tree":{"args":[{"args":[{"args":[],"op":"Ω","path":[0,0],"str":"Ω"}],"op":"ᶜ","path":[0],"str":"Ωᶜ"},{"args":[{"args":[],"op":"Ω","path":[1,0],"str":"Ω"}],"op":"ᶜ","path":[1],"str":"Ωᶜ"}],"op":"=","path":[],"str":"Ωᶜ = Ωᶜ"}}],"id":8,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":9,"stateId":2,"tactic":"rfl"}
+{"done":true,"goals":[],"id":9,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["Eq.mpr","Eq","Rng.Ev","Rng.ecompl","Rng.Ω","EmptyCollection.emptyCollection","Rng.instEmptyEv","Inter.inter","Rng.instInterEv","id","congrArg","Eq.symm","Rng.inter_compl","Rng.univ_inter","Eq.refl"]}
+{"cmd":"release","id":10}
+{"id":10,"ok":true,"states":0,"us":0}

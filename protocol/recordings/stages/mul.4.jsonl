@@ -13,21 +13,13 @@
 {"error":{"kind":"card_not_owned","message":"`mul_two` 카드를 아직 가지고 있지 않습니다","name":"MyNat.mul_two","pos":4},"id":5,"ok":false,"us":0}
 {"cmd":"runTactic","id":6,"stateId":0,"tactic":"rw [← succ_mul]"}
 {"error":{"kind":"rewrite_no_match","message":"Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a * ?b + ?b\nin the target expression\n  a * 2 = a + a\n\na : MyNat\n⊢ a * 2 = a + a","pos":4},"id":6,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":7,"stateId":0}
-{"cards":["MyNat.two_eq_succ_one"],"id":7,"ok":true,"us":0}
-{"cmd":"runTactic","id":8,"stateId":0,"tactic":"rw [two_eq_succ_one]"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"target":"a * succ 1 = a + a","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"args":[{"lit":"1","path":[0,1,0],"str":"1"}],"op":"succ","path":[0,1],"str":"succ 1"}],"op":"*","path":[0],"str":"a * succ 1"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"path":[1,1],"str":"a","var":"a"}],"op":"+","path":[1],"str":"a + a"}],"op":"=","path":[],"str":"a * succ 1 = a + a"}}],"id":8,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":9,"stateId":1}
-{"cards":["MyNat.one_eq_succ_zero","MyNat.mul_succ"],"id":9,"ok":true,"us":0}
-{"cmd":"runTactic","id":10,"stateId":1,"tactic":"rw [mul_succ]"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"target":"a * 1 + a = a + a","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"a","var":"a"},{"lit":"1","path":[0,0,1],"str":"1"}],"op":"*","path":[0,0],"str":"a * 1"},{"path":[0,1],"str":"a","var":"a"}],"op":"+","path":[0],"str":"a * 1 + a"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"path":[1,1],"str":"a","var":"a"}],"op":"+","path":[1],"str":"a + a"}],"op":"=","path":[],"str":"a * 1 + a = a + a"}}],"id":10,"ok":true,"stateId":2,"us":0}
-{"cmd":"applicableCards","goal":0,"id":11,"stateId":2}
-{"cards":["MyNat.one_eq_succ_zero","MyNat.add_comm","MyNat.mul_one"],"id":11,"ok":true,"us":0}
-{"cmd":"runTactic","id":12,"stateId":2,"tactic":"rw [mul_one]"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"target":"a + a = a + a","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"a","var":"a"}],"op":"+","path":[0],"str":"a + a"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"path":[1,1],"str":"a","var":"a"}],"op":"+","path":[1],"str":"a + a"}],"op":"=","path":[],"str":"a + a = a + a"}}],"id":12,"ok":true,"stateId":3,"us":0}
-{"cmd":"applicableCards","goal":0,"id":13,"stateId":3}
-{"cards":[],"id":13,"ok":true,"us":0}
-{"cmd":"runTactic","id":14,"stateId":3,"tactic":"rfl"}
-{"done":true,"goals":[],"id":14,"ok":true,"proofOk":true,"stateId":4,"us":0,"uses":["MyNat","Eq.mpr","Eq","HMul.hMul","instHMul","MyNat.instMul","OfNat.ofNat","MyNat.instOfNat","HAdd.hAdd","instHAdd","MyNat.instAdd","MyNat.succ","id","congrArg","MyNat.two_eq_succ_one","MyNat.mul_succ","MyNat.mul_one","Eq.refl"]}
-{"cmd":"release","id":15}
-{"id":15,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":7,"stateId":0,"tactic":"rw [two_eq_succ_one]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"target":"a * succ 1 = a + a","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"args":[{"lit":"1","path":[0,1,0],"str":"1"}],"op":"succ","path":[0,1],"str":"succ 1"}],"op":"*","path":[0],"str":"a * succ 1"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"path":[1,1],"str":"a","var":"a"}],"op":"+","path":[1],"str":"a + a"}],"op":"=","path":[],"str":"a * succ 1 = a + a"}}],"id":7,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":8,"stateId":1,"tactic":"rw [mul_succ]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"target":"a * 1 + a = a + a","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"a","var":"a"},{"lit":"1","path":[0,0,1],"str":"1"}],"op":"*","path":[0,0],"str":"a * 1"},{"path":[0,1],"str":"a","var":"a"}],"op":"+","path":[0],"str":"a * 1 + a"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"path":[1,1],"str":"a","var":"a"}],"op":"+","path":[1],"str":"a + a"}],"op":"=","path":[],"str":"a * 1 + a = a + a"}}],"id":8,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":9,"stateId":2,"tactic":"rw [mul_one]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"target":"a + a = a + a","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"a","var":"a"}],"op":"+","path":[0],"str":"a + a"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"path":[1,1],"str":"a","var":"a"}],"op":"+","path":[1],"str":"a + a"}],"op":"=","path":[],"str":"a + a = a + a"}}],"id":9,"ok":true,"stateId":3,"us":0}
+{"cmd":"runTactic","id":10,"stateId":3,"tactic":"rfl"}
+{"done":true,"goals":[],"id":10,"ok":true,"proofOk":true,"stateId":4,"us":0,"uses":["MyNat","Eq.mpr","Eq","HMul.hMul","instHMul","MyNat.instMul","OfNat.ofNat","MyNat.instOfNat","HAdd.hAdd","instHAdd","MyNat.instAdd","MyNat.succ","id","congrArg","MyNat.two_eq_succ_one","MyNat.mul_succ","MyNat.mul_one","Eq.refl"]}
+{"cmd":"release","id":11}
+{"id":11,"ok":true,"states":0,"us":0}

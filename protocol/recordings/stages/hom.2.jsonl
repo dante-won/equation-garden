@@ -17,13 +17,9 @@
 {"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `induction` 를 쓸 수 없습니다","name":"induction","pos":0},"id":7,"ok":false,"us":0}
 {"cmd":"runTactic","id":8,"stateId":0,"tactic":"exact a"}
 {"error":{"kind":"mismatch","message":"Type mismatch\n  a\nhas type\n  Grp.G\nof sort `Type` but is expected to have type\n  a = 1\nof sort `Prop`","pos":0},"id":8,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":9,"stateId":0}
-{"cards":[],"id":9,"moves":["apply inv_inj","apply one_unique at h","rw [mul_eq_one_comm] at h"],"ok":true,"us":0}
-{"cmd":"runTactic","id":10,"stateId":0,"tactic":"apply one_unique at h"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":["a"]},"hyps":[{"name":"a","type":"G"},{"name":"h","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"a = 1"},"type":"a = 1"}],"set":[],"target":"a = 1","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"a = 1"}}],"id":10,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":11,"stateId":1}
-{"cards":[],"id":11,"moves":["exact h","apply h","apply inv_inj"],"ok":true,"us":0}
-{"cmd":"runTactic","id":12,"stateId":1,"tactic":"exact h"}
-{"done":true,"goals":[],"id":12,"ok":true,"proofOk":true,"stateId":2,"us":0,"uses":["Grp.G","Eq","HMul.hMul","instHMul","Grp.instMul","Grp.one_unique"]}
-{"cmd":"release","id":13}
-{"id":13,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":9,"stateId":0,"tactic":"apply one_unique at h"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":["a"]},"hyps":[{"name":"a","type":"G"},{"name":"h","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"a = 1"},"type":"a = 1"}],"set":[],"target":"a = 1","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"a = 1"}}],"id":9,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":10,"stateId":1,"tactic":"exact h"}
+{"done":true,"goals":[],"id":10,"ok":true,"proofOk":true,"stateId":2,"us":0,"uses":["Grp.G","Eq","HMul.hMul","instHMul","Grp.instMul","Grp.one_unique"]}
+{"cmd":"release","id":11}
+{"id":11,"ok":true,"states":0,"us":0}

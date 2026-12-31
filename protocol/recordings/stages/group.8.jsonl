@@ -13,17 +13,11 @@
 {"error":{"kind":"unknown_name","message":"Unknown identifier `one_eq_succ_zero`","name":"one_eq_succ_zero","pos":4},"id":5,"ok":false,"us":0}
 {"cmd":"runTactic","id":6,"stateId":0,"tactic":"rw [← inv_inv]"}
 {"error":{"kind":"rewrite_no_match","message":"Invalid rewrite argument: The pattern to be substituted is a metavariable (`?a`) in this equality\n  ?a = ?a⁻¹⁻¹","pos":4},"id":6,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":7,"stateId":0}
-{"cards":["Grp.inv_unique"],"id":7,"moves":["apply inv_unique"],"ok":true,"us":0}
-{"cmd":"runTactic","id":8,"stateId":0,"tactic":"apply inv_unique"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":[]},"hyps":[],"set":[{"count":1,"hyp":"hc","line":"set c := 1 * 1","name":"c","str":"1 * 1","top":false}],"target":"1 * 1 = 1","tree":{"args":[{"args":[{"lit":"1","path":[0,0],"str":"1"},{"lit":"1","path":[0,1],"str":"1"}],"op":"*","path":[0],"str":"1 * 1"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"1 * 1 = 1"}}],"id":8,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":9,"stateId":1}
-{"cards":["Grp.mul_one","Grp.one_mul"],"id":9,"moves":["apply mul_one","apply one_mul"],"ok":true,"us":0}
-{"cmd":"runTactic","id":10,"stateId":1,"tactic":"rw [one_mul]"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":[]},"hyps":[],"set":[],"target":"1 = 1","tree":{"args":[{"lit":"1","path":[0],"str":"1"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"1 = 1"}}],"id":10,"ok":true,"stateId":2,"us":0}
-{"cmd":"applicableCards","goal":0,"id":11,"stateId":2}
-{"cards":[],"id":11,"ok":true,"us":0}
-{"cmd":"runTactic","id":12,"stateId":2,"tactic":"rfl"}
-{"done":true,"goals":[],"id":12,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["Grp.inv_unique","OfNat.ofNat","Grp.G","Grp.instOfNatOne","Eq.mpr","Eq","HMul.hMul","instHMul","Grp.instMul","id","congrArg","Grp.one_mul","Eq.refl"]}
-{"cmd":"release","id":13}
-{"id":13,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":7,"stateId":0,"tactic":"apply inv_unique"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":[]},"hyps":[],"set":[{"count":1,"hyp":"hc","line":"set c := 1 * 1","name":"c","str":"1 * 1","top":false}],"target":"1 * 1 = 1","tree":{"args":[{"args":[{"lit":"1","path":[0,0],"str":"1"},{"lit":"1","path":[0,1],"str":"1"}],"op":"*","path":[0],"str":"1 * 1"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"1 * 1 = 1"}}],"id":7,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":8,"stateId":1,"tactic":"rw [one_mul]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":[]},"hyps":[],"set":[],"target":"1 = 1","tree":{"args":[{"lit":"1","path":[0],"str":"1"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"1 = 1"}}],"id":8,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":9,"stateId":2,"tactic":"rfl"}
+{"done":true,"goals":[],"id":9,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["Grp.inv_unique","OfNat.ofNat","Grp.G","Grp.instOfNatOne","Eq.mpr","Eq","HMul.hMul","instHMul","Grp.instMul","id","congrArg","Grp.one_mul","Eq.refl"]}
+{"cmd":"release","id":10}
+{"id":10,"ok":true,"states":0,"us":0}

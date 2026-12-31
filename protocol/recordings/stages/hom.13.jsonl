@@ -17,17 +17,11 @@
 {"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `induction` 를 쓸 수 없습니다","name":"induction","pos":0},"id":7,"ok":false,"us":0}
 {"cmd":"runTactic","id":8,"stateId":0,"tactic":"exact a"}
 {"error":{"kind":"mismatch","message":"Type mismatch\n  a\nhas type\n  Grp.G\nof sort `Type` but is expected to have type\n  Grp.f a⁻¹ = a⁻¹\nof sort `Prop`","pos":0},"id":8,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":9,"stateId":0}
-{"cards":["Grp.inv_unique","Grp.ker_inv"],"id":9,"moves":["apply inv_inj"],"ok":true,"us":0}
-{"cmd":"runTactic","id":10,"stateId":0,"tactic":"rw [← map_inv]"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":["a"]},"hyps":[{"name":"a","type":"G"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"}],"op":"f","path":[0],"str":"f a"},{"path":[1],"str":"a","var":"a"}],"op":"=","path":[],"str":"f a = a"},"type":"f a = a"}],"set":[{"count":1,"hyp":"hc","line":"set c := (f a)⁻¹","name":"c","str":"(f a)⁻¹","top":false},{"count":1,"hyp":"hc","line":"set c := a⁻¹","name":"c","str":"a⁻¹","top":false}],"target":"(f a)⁻¹ = a⁻¹","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"a","var":"a"}],"op":"f","path":[0,0],"str":"f a"}],"op":"⁻¹","path":[0],"str":"(f a)⁻¹"},{"args":[{"path":[1,0],"str":"a","var":"a"}],"op":"⁻¹","path":[1],"str":"a⁻¹"}],"op":"=","path":[],"str":"(f a)⁻¹ = a⁻¹"}}],"id":10,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":11,"stateId":1}
-{"cards":["Grp.inv_unique","Grp.map_inv"],"id":11,"moves":["apply inv_unique","apply inv_inj"],"ok":true,"us":0}
-{"cmd":"runTactic","id":12,"stateId":1,"tactic":"rw [h]"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":["a"]},"hyps":[{"name":"a","type":"G"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"}],"op":"f","path":[0],"str":"f a"},{"path":[1],"str":"a","var":"a"}],"op":"=","path":[],"str":"f a = a"},"type":"f a = a"}],"set":[{"count":2,"hyp":"hc","line":"set c := a⁻¹","name":"c","str":"a⁻¹","top":true}],"target":"a⁻¹ = a⁻¹","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"}],"op":"⁻¹","path":[0],"str":"a⁻¹"},{"args":[{"path":[1,0],"str":"a","var":"a"}],"op":"⁻¹","path":[1],"str":"a⁻¹"}],"op":"=","path":[],"str":"a⁻¹ = a⁻¹"}}],"id":12,"ok":true,"stateId":2,"us":0}
-{"cmd":"applicableCards","goal":0,"id":13,"stateId":2}
-{"cards":["Grp.inv_unique"],"id":13,"moves":["apply inv_unique","apply inv_inj"],"ok":true,"us":0}
-{"cmd":"runTactic","id":14,"stateId":2,"tactic":"rfl"}
-{"done":true,"goals":[],"id":14,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["Grp.G","Eq","Grp.f","Eq.mpr","Inv.inv","Grp.instInv","id","congrArg","Eq.symm","Grp.map_inv","Eq.refl"]}
-{"cmd":"release","id":15}
-{"id":15,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":9,"stateId":0,"tactic":"rw [← map_inv]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":["a"]},"hyps":[{"name":"a","type":"G"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"}],"op":"f","path":[0],"str":"f a"},{"path":[1],"str":"a","var":"a"}],"op":"=","path":[],"str":"f a = a"},"type":"f a = a"}],"set":[{"count":1,"hyp":"hc","line":"set c := (f a)⁻¹","name":"c","str":"(f a)⁻¹","top":false},{"count":1,"hyp":"hc","line":"set c := a⁻¹","name":"c","str":"a⁻¹","top":false}],"target":"(f a)⁻¹ = a⁻¹","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"a","var":"a"}],"op":"f","path":[0,0],"str":"f a"}],"op":"⁻¹","path":[0],"str":"(f a)⁻¹"},{"args":[{"path":[1,0],"str":"a","var":"a"}],"op":"⁻¹","path":[1],"str":"a⁻¹"}],"op":"=","path":[],"str":"(f a)⁻¹ = a⁻¹"}}],"id":9,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":10,"stateId":1,"tactic":"rw [h]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":["a"]},"hyps":[{"name":"a","type":"G"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"}],"op":"f","path":[0],"str":"f a"},{"path":[1],"str":"a","var":"a"}],"op":"=","path":[],"str":"f a = a"},"type":"f a = a"}],"set":[{"count":2,"hyp":"hc","line":"set c := a⁻¹","name":"c","str":"a⁻¹","top":true}],"target":"a⁻¹ = a⁻¹","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"}],"op":"⁻¹","path":[0],"str":"a⁻¹"},{"args":[{"path":[1,0],"str":"a","var":"a"}],"op":"⁻¹","path":[1],"str":"a⁻¹"}],"op":"=","path":[],"str":"a⁻¹ = a⁻¹"}}],"id":10,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":11,"stateId":2,"tactic":"rfl"}
+{"done":true,"goals":[],"id":11,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["Grp.G","Eq","Grp.f","Eq.mpr","Inv.inv","Grp.instInv","id","congrArg","Eq.symm","Grp.map_inv","Eq.refl"]}
+{"cmd":"release","id":12}
+{"id":12,"ok":true,"states":0,"us":0}

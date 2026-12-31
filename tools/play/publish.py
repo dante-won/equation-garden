@@ -246,7 +246,7 @@ def main():
     u.set_defaults(run=upload)
     t = sub.add_parser("track")
     t.add_argument("--code", type=int, required=True)
-    t.add_argument("--track", required=True, choices=["internal", "alpha", "beta"])
+    t.add_argument("--track", required=True, choices=["internal", "alpha", "beta", "production"])
     t.add_argument("--name")
     t.add_argument("--notes-dir")
     t.add_argument("--commit", action="store_true")

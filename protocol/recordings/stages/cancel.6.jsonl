@@ -15,17 +15,11 @@
 {"error":{"kind":"rewrite_no_match","message":"Invalid rewrite argument: The pattern to be substituted is a metavariable (`?b`) in this equality\n  ?b = ?a","pos":4},"id":6,"ok":false,"us":0}
 {"cmd":"runTactic","id":7,"stateId":0,"tactic":"exact h"}
 {"error":{"kind":"mismatch","message":"Type mismatch\n  h\nhas type\n  a + b = a\nbut is expected to have type\n  b = 0\n\nNote: The following definitions were not unfolded because their definition is not exposed:\n  MyNat.add ↦ 3","pos":0},"id":7,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":8,"stateId":0}
-{"cards":[],"id":8,"moves":["apply succ_inj","rw [add_comm] at h"],"ok":true,"us":0}
-{"cmd":"runTactic","id":9,"stateId":0,"tactic":"nth_rw 2 [← add_zero a] at h"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"b","var":"b"}],"op":"+","path":[0],"str":"a + b"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"lit":"0","path":[1,1],"str":"0"}],"op":"+","path":[1],"str":"a + 0"}],"op":"=","path":[],"str":"a + b = a + 0"},"type":"a + b = a + 0"}],"set":[{"count":1,"hyp":"hc","line":"set c := a + 0","name":"c","str":"a + 0","top":false},{"count":1,"hyp":"hc","line":"set c := a + b","name":"c","str":"a + b","top":false}],"target":"b = 0","tree":{"args":[{"path":[0],"str":"b","var":"b"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"b = 0"}}],"id":9,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":10,"stateId":1}
-{"cards":[],"id":10,"moves":["apply succ_inj","apply add_left_cancel at h","rw [add_zero] at h","rw [add_comm] at h"],"ok":true,"us":0}
-{"cmd":"runTactic","id":11,"stateId":1,"tactic":"apply add_left_cancel at h"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"h","tree":{"args":[{"path":[0],"str":"b","var":"b"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"b = 0"},"type":"b = 0"}],"set":[],"target":"b = 0","tree":{"args":[{"path":[0],"str":"b","var":"b"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"b = 0"}}],"id":11,"ok":true,"stateId":2,"us":0}
-{"cmd":"applicableCards","goal":0,"id":12,"stateId":2}
-{"cards":[],"id":12,"moves":["exact h","apply h","apply succ_inj"],"ok":true,"us":0}
-{"cmd":"runTactic","id":13,"stateId":2,"tactic":"exact h"}
-{"done":true,"goals":[],"id":13,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["MyNat","Eq","HAdd.hAdd","instHAdd","MyNat.instAdd","MyNat.add_left_cancel","OfNat.ofNat","MyNat.instOfNat","Eq.mp","congrArg","Eq.symm","MyNat.add_zero"]}
-{"cmd":"release","id":14}
-{"id":14,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":8,"stateId":0,"tactic":"nth_rw 2 [← add_zero a] at h"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"b","var":"b"}],"op":"+","path":[0],"str":"a + b"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"lit":"0","path":[1,1],"str":"0"}],"op":"+","path":[1],"str":"a + 0"}],"op":"=","path":[],"str":"a + b = a + 0"},"type":"a + b = a + 0"}],"set":[{"count":1,"hyp":"hc","line":"set c := a + 0","name":"c","str":"a + 0","top":false},{"count":1,"hyp":"hc","line":"set c := a + b","name":"c","str":"a + b","top":false}],"target":"b = 0","tree":{"args":[{"path":[0],"str":"b","var":"b"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"b = 0"}}],"id":8,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":9,"stateId":1,"tactic":"apply add_left_cancel at h"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"h","tree":{"args":[{"path":[0],"str":"b","var":"b"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"b = 0"},"type":"b = 0"}],"set":[],"target":"b = 0","tree":{"args":[{"path":[0],"str":"b","var":"b"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"b = 0"}}],"id":9,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":10,"stateId":2,"tactic":"exact h"}
+{"done":true,"goals":[],"id":10,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["MyNat","Eq","HAdd.hAdd","instHAdd","MyNat.instAdd","MyNat.add_left_cancel","OfNat.ofNat","MyNat.instOfNat","Eq.mp","congrArg","Eq.symm","MyNat.add_zero"]}
+{"cmd":"release","id":11}
+{"id":11,"ok":true,"states":0,"us":0}

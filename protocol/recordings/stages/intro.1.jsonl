@@ -9,9 +9,7 @@
 {"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `decide` 를 쓸 수 없습니다","name":"decide","pos":0},"id":3,"ok":false,"us":0}
 {"cmd":"runTactic","id":4,"stateId":0,"tactic":"induction a"}
 {"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `induction` 를 쓸 수 없습니다","name":"induction","pos":0},"id":4,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":5,"stateId":0}
-{"cards":[],"id":5,"ok":true,"us":0}
-{"cmd":"runTactic","id":6,"stateId":0,"tactic":"rfl"}
-{"done":true,"goals":[],"id":6,"ok":true,"proofOk":true,"stateId":1,"us":0,"uses":["MyNat","Eq.refl","HAdd.hAdd","instHAdd","MyNat.instAdd"]}
-{"cmd":"release","id":7}
-{"id":7,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":5,"stateId":0,"tactic":"rfl"}
+{"done":true,"goals":[],"id":5,"ok":true,"proofOk":true,"stateId":1,"us":0,"uses":["MyNat","Eq.refl","HAdd.hAdd","instHAdd","MyNat.instAdd"]}
+{"cmd":"release","id":6}
+{"id":6,"ok":true,"states":0,"us":0}

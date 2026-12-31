@@ -13,29 +13,17 @@
 {"error":{"kind":"card_not_owned","message":"`mul_zero` 카드를 아직 가지고 있지 않습니다","name":"MyNat.mul_zero","pos":4},"id":5,"ok":false,"us":0}
 {"cmd":"runTactic","id":6,"stateId":0,"tactic":"rw [← sub_right_comm]"}
 {"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"a + b - a - (b + c) = 0","tree":{"args":[{"args":[{"args":[{"args":[{"path":[0,0,0,0],"str":"a","var":"a"},{"path":[0,0,0,1],"str":"b","var":"b"}],"op":"+","path":[0,0,0],"str":"a + b"},{"path":[0,0,1],"str":"a","var":"a"}],"op":"-","path":[0,0],"str":"a + b - a"},{"args":[{"path":[0,1,0],"str":"b","var":"b"},{"path":[0,1,1],"str":"c","var":"c"}],"op":"+","path":[0,1],"str":"b + c"}],"op":"-","path":[0],"str":"a + b - a - (b + c)"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a + b - a - (b + c) = 0"}}],"id":6,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":7,"stateId":0}
-{"cards":["MyNat.add_comm","MyNat.sub_sub","MyNat.sub_right_comm"],"id":7,"ok":true,"us":0}
-{"cmd":"runTactic","id":8,"stateId":0,"tactic":"rw [add_comm b c]"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"a + b - (c + b) - a = 0","tree":{"args":[{"args":[{"args":[{"args":[{"path":[0,0,0,0],"str":"a","var":"a"},{"path":[0,0,0,1],"str":"b","var":"b"}],"op":"+","path":[0,0,0],"str":"a + b"},{"args":[{"path":[0,0,1,0],"str":"c","var":"c"},{"path":[0,0,1,1],"str":"b","var":"b"}],"op":"+","path":[0,0,1],"str":"c + b"}],"op":"-","path":[0,0],"str":"a + b - (c + b)"},{"path":[0,1],"str":"a","var":"a"}],"op":"-","path":[0],"str":"a + b - (c + b) - a"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a + b - (c + b) - a = 0"}}],"id":8,"ok":true,"stateId":2,"us":0}
-{"cmd":"applicableCards","goal":0,"id":9,"stateId":2}
-{"cards":["MyNat.add_comm","MyNat.sub_sub","MyNat.sub_right_comm","MyNat.add_sub_add_right"],"id":9,"ok":true,"us":0}
-{"cmd":"runTactic","id":10,"stateId":2,"tactic":"rw [add_sub_add_right]"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"a - c - a = 0","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"a","var":"a"},{"path":[0,0,1],"str":"c","var":"c"}],"op":"-","path":[0,0],"str":"a - c"},{"path":[0,1],"str":"a","var":"a"}],"op":"-","path":[0],"str":"a - c - a"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a - c - a = 0"}}],"id":10,"ok":true,"stateId":3,"us":0}
-{"cmd":"applicableCards","goal":0,"id":11,"stateId":3}
-{"cards":["MyNat.sub_sub","MyNat.sub_right_comm"],"id":11,"ok":true,"us":0}
-{"cmd":"runTactic","id":12,"stateId":3,"tactic":"rw [sub_right_comm]"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"a - a - c = 0","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"a","var":"a"},{"path":[0,0,1],"str":"a","var":"a"}],"op":"-","path":[0,0],"str":"a - a"},{"path":[0,1],"str":"c","var":"c"}],"op":"-","path":[0],"str":"a - a - c"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a - a - c = 0"}}],"id":12,"ok":true,"stateId":4,"us":0}
-{"cmd":"applicableCards","goal":0,"id":13,"stateId":4}
-{"cards":["MyNat.sub_self","MyNat.sub_sub","MyNat.sub_right_comm"],"id":13,"ok":true,"us":0}
-{"cmd":"runTactic","id":14,"stateId":4,"tactic":"rw [sub_self]"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"0 - c = 0","tree":{"args":[{"args":[{"lit":"0","path":[0,0],"str":"0"},{"path":[0,1],"str":"c","var":"c"}],"op":"-","path":[0],"str":"0 - c"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"0 - c = 0"}}],"id":14,"ok":true,"stateId":5,"us":0}
-{"cmd":"applicableCards","goal":0,"id":15,"stateId":5}
-{"cards":["MyNat.zero_sub"],"id":15,"ok":true,"us":0}
-{"cmd":"runTactic","id":16,"stateId":5,"tactic":"rw [zero_sub]"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"0 = 0","tree":{"args":[{"lit":"0","path":[0],"str":"0"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"0 = 0"}}],"id":16,"ok":true,"stateId":6,"us":0}
-{"cmd":"applicableCards","goal":0,"id":17,"stateId":6}
-{"cards":[],"id":17,"ok":true,"us":0}
-{"cmd":"runTactic","id":18,"stateId":6,"tactic":"rfl"}
-{"done":true,"goals":[],"id":18,"ok":true,"proofOk":true,"stateId":7,"us":0,"uses":["MyNat","Eq.mpr","Eq","HSub.hSub","instHSub","MyNat.instSub","HAdd.hAdd","instHAdd","MyNat.instAdd","OfNat.ofNat","MyNat.instOfNat","id","congrArg","MyNat.add_comm","MyNat.add_sub_add_right","MyNat.sub_right_comm","MyNat.sub_self","MyNat.zero_sub","Eq.refl"]}
-{"cmd":"release","id":19}
-{"id":19,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":7,"stateId":0,"tactic":"rw [add_comm b c]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"a + b - (c + b) - a = 0","tree":{"args":[{"args":[{"args":[{"args":[{"path":[0,0,0,0],"str":"a","var":"a"},{"path":[0,0,0,1],"str":"b","var":"b"}],"op":"+","path":[0,0,0],"str":"a + b"},{"args":[{"path":[0,0,1,0],"str":"c","var":"c"},{"path":[0,0,1,1],"str":"b","var":"b"}],"op":"+","path":[0,0,1],"str":"c + b"}],"op":"-","path":[0,0],"str":"a + b - (c + b)"},{"path":[0,1],"str":"a","var":"a"}],"op":"-","path":[0],"str":"a + b - (c + b) - a"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a + b - (c + b) - a = 0"}}],"id":7,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":8,"stateId":2,"tactic":"rw [add_sub_add_right]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"a - c - a = 0","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"a","var":"a"},{"path":[0,0,1],"str":"c","var":"c"}],"op":"-","path":[0,0],"str":"a - c"},{"path":[0,1],"str":"a","var":"a"}],"op":"-","path":[0],"str":"a - c - a"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a - c - a = 0"}}],"id":8,"ok":true,"stateId":3,"us":0}
+{"cmd":"runTactic","id":9,"stateId":3,"tactic":"rw [sub_right_comm]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"a - a - c = 0","tree":{"args":[{"args":[{"args":[{"path":[0,0,0],"str":"a","var":"a"},{"path":[0,0,1],"str":"a","var":"a"}],"op":"-","path":[0,0],"str":"a - a"},{"path":[0,1],"str":"c","var":"c"}],"op":"-","path":[0],"str":"a - a - c"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a - a - c = 0"}}],"id":9,"ok":true,"stateId":4,"us":0}
+{"cmd":"runTactic","id":10,"stateId":4,"tactic":"rw [sub_self]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"0 - c = 0","tree":{"args":[{"args":[{"lit":"0","path":[0,0],"str":"0"},{"path":[0,1],"str":"c","var":"c"}],"op":"-","path":[0],"str":"0 - c"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"0 - c = 0"}}],"id":10,"ok":true,"stateId":5,"us":0}
+{"cmd":"runTactic","id":11,"stateId":5,"tactic":"rw [zero_sub]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"},{"name":"c","type":"MyNat"}],"target":"0 = 0","tree":{"args":[{"lit":"0","path":[0],"str":"0"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"0 = 0"}}],"id":11,"ok":true,"stateId":6,"us":0}
+{"cmd":"runTactic","id":12,"stateId":6,"tactic":"rfl"}
+{"done":true,"goals":[],"id":12,"ok":true,"proofOk":true,"stateId":7,"us":0,"uses":["MyNat","Eq.mpr","Eq","HSub.hSub","instHSub","MyNat.instSub","HAdd.hAdd","instHAdd","MyNat.instAdd","OfNat.ofNat","MyNat.instOfNat","id","congrArg","MyNat.add_comm","MyNat.add_sub_add_right","MyNat.sub_right_comm","MyNat.sub_self","MyNat.zero_sub","Eq.refl"]}
+{"cmd":"release","id":13}
+{"id":13,"ok":true,"states":0,"us":0}

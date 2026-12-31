@@ -13,13 +13,9 @@
 {"error":{"kind":"card_not_owned","message":"`le_of_dvd_succ` 카드를 아직 가지고 있지 않습니다","name":"MyNat.le_of_dvd_succ","pos":4},"id":5,"ok":false,"us":0}
 {"cmd":"runTactic","id":6,"stateId":0,"tactic":"rw [← eq_zero_or_one_le]"}
 {"error":{"kind":"other","message":"Invalid rewrite argument: Expected an equality or iff proof or definition name, but `MyNat.eq_zero_or_one_le\n  ?a` is a proof of\n  ?a = 0 ∨ 1 ≤ ?a","pos":4},"id":6,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":7,"stateId":0}
-{"cards":[],"id":7,"moves":["apply le_succ_of_le"],"ok":true,"us":0}
-{"cmd":"runTactic","id":8,"stateId":0,"tactic":"apply le_succ_of_le"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"set":[],"target":"a ≤ a","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"path":[1],"str":"a","var":"a"}],"op":"≤","path":[],"str":"a ≤ a"},"witness":{"body":"a + ☐ = a","nums":["0","1","2"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"*"},{"kind":"prefix","text":"succ"}],"tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"☐","var":"☐"}],"op":"+","path":[0],"str":"a + ☐"},{"path":[1],"str":"a","var":"a"}],"op":"=","path":[],"str":"a + ☐ = a"},"var":"☐","vars":["a"]}}],"id":8,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":9,"stateId":1}
-{"cards":[],"id":9,"moves":["apply le_refl"],"ok":true,"us":0}
-{"cmd":"runTactic","id":10,"stateId":1,"tactic":"apply le_refl"}
-{"done":true,"goals":[],"id":10,"ok":true,"proofOk":true,"stateId":2,"us":0,"uses":["MyNat","MyNat.le_succ_of_le","MyNat.le_refl"]}
-{"cmd":"release","id":11}
-{"id":11,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":7,"stateId":0,"tactic":"apply le_succ_of_le"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"set":[],"target":"a ≤ a","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"path":[1],"str":"a","var":"a"}],"op":"≤","path":[],"str":"a ≤ a"},"witness":{"body":"a + ☐ = a","nums":["0","1","2"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"*"},{"kind":"prefix","text":"succ"}],"tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"☐","var":"☐"}],"op":"+","path":[0],"str":"a + ☐"},{"path":[1],"str":"a","var":"a"}],"op":"=","path":[],"str":"a + ☐ = a"},"var":"☐","vars":["a"]}}],"id":7,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":8,"stateId":1,"tactic":"apply le_refl"}
+{"done":true,"goals":[],"id":8,"ok":true,"proofOk":true,"stateId":2,"us":0,"uses":["MyNat","MyNat.le_succ_of_le","MyNat.le_refl"]}
+{"cmd":"release","id":9}
+{"id":9,"ok":true,"states":0,"us":0}

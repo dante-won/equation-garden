@@ -17,17 +17,11 @@
 {"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `induction` 를 쓸 수 없습니다","name":"induction","pos":0},"id":7,"ok":false,"us":0}
 {"cmd":"runTactic","id":8,"stateId":0,"tactic":"exact a"}
 {"error":{"kind":"mismatch","message":"Type mismatch\n  a\nhas type\n  Grp.G\nof sort `Type` but is expected to have type\n  e = 1\nof sort `Prop`","pos":0},"id":8,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":9,"stateId":0}
-{"cards":[],"id":9,"ok":true,"us":0}
-{"cmd":"runTactic","id":10,"stateId":0,"tactic":"nth_rw 2 [← mul_one a] at h"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":["a","e"]},"hyps":[{"name":"a","type":"G"},{"name":"e","type":"G"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"e","var":"e"}],"op":"*","path":[0],"str":"a * e"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"lit":"1","path":[1,1],"str":"1"}],"op":"*","path":[1],"str":"a * 1"}],"op":"=","path":[],"str":"a * e = a * 1"},"type":"a * e = a * 1"}],"set":[{"count":1,"hyp":"hc","line":"set c := a * 1","name":"c","str":"a * 1","top":false},{"count":1,"hyp":"hc","line":"set c := a * e","name":"c","str":"a * e","top":false}],"target":"e = 1","tree":{"args":[{"path":[0],"str":"e","var":"e"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"e = 1"}}],"id":10,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":11,"stateId":1}
-{"cards":[],"id":11,"moves":["apply mul_left_cancel at h","rw [mul_one] at h"],"ok":true,"us":0}
-{"cmd":"runTactic","id":12,"stateId":1,"tactic":"apply mul_left_cancel at h"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":["a","e"]},"hyps":[{"name":"a","type":"G"},{"name":"e","type":"G"},{"name":"h","tree":{"args":[{"path":[0],"str":"e","var":"e"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"e = 1"},"type":"e = 1"}],"set":[],"target":"e = 1","tree":{"args":[{"path":[0],"str":"e","var":"e"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"e = 1"}}],"id":12,"ok":true,"stateId":2,"us":0}
-{"cmd":"applicableCards","goal":0,"id":13,"stateId":2}
-{"cards":[],"id":13,"moves":["exact h","apply h"],"ok":true,"us":0}
-{"cmd":"runTactic","id":14,"stateId":2,"tactic":"exact h"}
-{"done":true,"goals":[],"id":14,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["Grp.G","Eq","HMul.hMul","instHMul","Grp.instMul","Grp.mul_left_cancel","OfNat.ofNat","Grp.instOfNatOne","Eq.mp","congrArg","Eq.symm","Grp.mul_one"]}
-{"cmd":"release","id":15}
-{"id":15,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":9,"stateId":0,"tactic":"nth_rw 2 [← mul_one a] at h"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":["a","e"]},"hyps":[{"name":"a","type":"G"},{"name":"e","type":"G"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"e","var":"e"}],"op":"*","path":[0],"str":"a * e"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"lit":"1","path":[1,1],"str":"1"}],"op":"*","path":[1],"str":"a * 1"}],"op":"=","path":[],"str":"a * e = a * 1"},"type":"a * e = a * 1"}],"set":[{"count":1,"hyp":"hc","line":"set c := a * 1","name":"c","str":"a * 1","top":false},{"count":1,"hyp":"hc","line":"set c := a * e","name":"c","str":"a * e","top":false}],"target":"e = 1","tree":{"args":[{"path":[0],"str":"e","var":"e"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"e = 1"}}],"id":9,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":10,"stateId":1,"tactic":"apply mul_left_cancel at h"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["1"],"ops":[{"kind":"infix","text":"*"},{"kind":"postfix","text":"⁻¹"}],"vars":["a","e"]},"hyps":[{"name":"a","type":"G"},{"name":"e","type":"G"},{"name":"h","tree":{"args":[{"path":[0],"str":"e","var":"e"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"e = 1"},"type":"e = 1"}],"set":[],"target":"e = 1","tree":{"args":[{"path":[0],"str":"e","var":"e"},{"lit":"1","path":[1],"str":"1"}],"op":"=","path":[],"str":"e = 1"}}],"id":10,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":11,"stateId":2,"tactic":"exact h"}
+{"done":true,"goals":[],"id":11,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["Grp.G","Eq","HMul.hMul","instHMul","Grp.instMul","Grp.mul_left_cancel","OfNat.ofNat","Grp.instOfNatOne","Eq.mp","congrArg","Eq.symm","Grp.mul_one"]}
+{"cmd":"release","id":12}
+{"id":12,"ok":true,"states":0,"us":0}

@@ -17,15 +17,11 @@
 {"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"}],"set":[{"count":1,"hyp":"hc","line":"set c := a + 1","name":"c","str":"a + 1","top":false},{"count":1,"hyp":"hc","line":"set c := a + b","name":"c","str":"a + b","top":false}],"target":"a + 1 = a + b","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"lit":"1","path":[0,1],"str":"1"}],"op":"+","path":[0],"str":"a + 1"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"path":[1,1],"str":"b","var":"b"}],"op":"+","path":[1],"str":"a + b"}],"op":"=","path":[],"str":"a + 1 = a + b"}}],"id":7,"ok":true,"us":0}
 {"cmd":"runTactic","id":8,"stateId":0,"tactic":"use 1"}
 {"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"}],"set":[{"count":1,"hyp":"hc","line":"set c := a + 1","name":"c","str":"a + 1","top":false},{"count":1,"hyp":"hc","line":"set c := a + b","name":"c","str":"a + b","top":false}],"target":"a + 1 = a + b","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"lit":"1","path":[0,1],"str":"1"}],"op":"+","path":[0],"str":"a + 1"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"path":[1,1],"str":"b","var":"b"}],"op":"+","path":[1],"str":"a + b"}],"op":"=","path":[],"str":"a + 1 = a + b"}}],"id":8,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":9,"stateId":0}
-{"cards":["MyNat.add_comm"],"id":9,"ok":true,"us":0}
-{"cmd":"runTactic","id":10,"preview":true,"stateId":0,"tactic":"use b"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"}],"set":[{"count":2,"hyp":"hc","line":"set c := a + b","name":"c","str":"a + b","top":true}],"target":"a + b = a + b","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"b","var":"b"}],"op":"+","path":[0],"str":"a + b"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"path":[1,1],"str":"b","var":"b"}],"op":"+","path":[1],"str":"a + b"}],"op":"=","path":[],"str":"a + b = a + b"}}],"id":10,"ok":true,"us":0}
-{"cmd":"runTactic","id":11,"stateId":0,"tactic":"use b"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"}],"set":[{"count":2,"hyp":"hc","line":"set c := a + b","name":"c","str":"a + b","top":true}],"target":"a + b = a + b","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"b","var":"b"}],"op":"+","path":[0],"str":"a + b"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"path":[1,1],"str":"b","var":"b"}],"op":"+","path":[1],"str":"a + b"}],"op":"=","path":[],"str":"a + b = a + b"}}],"id":11,"ok":true,"stateId":2,"us":0}
-{"cmd":"applicableCards","goal":0,"id":12,"stateId":2}
-{"cards":["MyNat.add_comm"],"id":12,"moves":["apply succ_inj"],"ok":true,"us":0}
-{"cmd":"runTactic","id":13,"stateId":2,"tactic":"rfl"}
-{"done":true,"goals":[],"id":13,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["MyNat","Exists.intro","Eq","HAdd.hAdd","instHAdd","MyNat.instAdd","Eq.refl"]}
-{"cmd":"release","id":14}
-{"id":14,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":9,"preview":true,"stateId":0,"tactic":"use b"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"}],"set":[{"count":2,"hyp":"hc","line":"set c := a + b","name":"c","str":"a + b","top":true}],"target":"a + b = a + b","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"b","var":"b"}],"op":"+","path":[0],"str":"a + b"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"path":[1,1],"str":"b","var":"b"}],"op":"+","path":[1],"str":"a + b"}],"op":"=","path":[],"str":"a + b = a + b"}}],"id":9,"ok":true,"us":0}
+{"cmd":"runTactic","id":10,"stateId":0,"tactic":"use b"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"},{"name":"b","type":"MyNat"}],"set":[{"count":2,"hyp":"hc","line":"set c := a + b","name":"c","str":"a + b","top":true}],"target":"a + b = a + b","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"b","var":"b"}],"op":"+","path":[0],"str":"a + b"},{"args":[{"path":[1,0],"str":"a","var":"a"},{"path":[1,1],"str":"b","var":"b"}],"op":"+","path":[1],"str":"a + b"}],"op":"=","path":[],"str":"a + b = a + b"}}],"id":10,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":11,"stateId":2,"tactic":"rfl"}
+{"done":true,"goals":[],"id":11,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["MyNat","Exists.intro","Eq","HAdd.hAdd","instHAdd","MyNat.instAdd","Eq.refl"]}
+{"cmd":"release","id":12}
+{"id":12,"ok":true,"states":0,"us":0}

@@ -15,17 +15,11 @@
 {"error":{"kind":"other","message":"Invalid rewrite argument: Expected an equality or iff proof or definition name, but\n  MyNat.le_of_sub_eq_zero ?a ?b ?h\nis a proof of\n  ?a ≤ ?b","pos":4},"id":6,"ok":false,"us":0}
 {"cmd":"runTactic","id":7,"stateId":0,"tactic":"exact h"}
 {"error":{"kind":"mismatch","message":"Type mismatch\n  h\nhas type\n  a * 2 = 0\nbut is expected to have type\n  a = 0\n\nNote: The following definitions were not unfolded because their definition is not exposed:\n  MyNat.mul ↦ 3","pos":0},"id":7,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":8,"stateId":0}
-{"cards":[],"id":8,"moves":["apply succ_inj","apply le_zero","apply le_antisymm","apply eq_symm","apply eq_symm at h","rw [two_eq_succ_one] at h","rw [mul_two] at h","rw [mul_comm] at h"],"ok":true,"us":0}
-{"cmd":"runTactic","id":9,"stateId":0,"tactic":"rw [mul_two] at h"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["0","1","2"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"*"},{"kind":"prefix","text":"succ"},{"kind":"infix","text":"^"}],"vars":["a"]},"hyps":[{"name":"a","type":"MyNat"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"a","var":"a"}],"op":"+","path":[0],"str":"a + a"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a + a = 0"},"type":"a + a = 0"}],"set":[{"count":1,"hyp":"hc","line":"set c := a + a","name":"c","str":"a + a","top":false}],"target":"a = 0","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a = 0"}}],"id":9,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":10,"stateId":1}
-{"cards":[],"id":10,"moves":["apply succ_inj","apply le_zero","apply le_antisymm","apply eq_symm","apply eq_zero_of_add_eq_zero at h","apply eq_symm at h","rw [add_comm] at h"],"ok":true,"us":0}
-{"cmd":"runTactic","id":11,"stateId":1,"tactic":"apply eq_zero_of_add_eq_zero at h"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["0","1","2"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"*"},{"kind":"prefix","text":"succ"},{"kind":"infix","text":"^"}],"vars":["a"]},"hyps":[{"name":"a","type":"MyNat"},{"name":"h","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a = 0"},"type":"a = 0"}],"set":[],"target":"a = 0","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a = 0"}}],"id":11,"ok":true,"stateId":2,"us":0}
-{"cmd":"applicableCards","goal":0,"id":12,"stateId":2}
-{"cards":[],"id":12,"moves":["exact h","apply h","apply succ_inj","apply le_zero","apply le_antisymm","apply eq_symm","apply eq_symm at h"],"ok":true,"us":0}
-{"cmd":"runTactic","id":13,"stateId":2,"tactic":"exact h"}
-{"done":true,"goals":[],"id":13,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["MyNat","Eq","HMul.hMul","instHMul","MyNat.instMul","OfNat.ofNat","MyNat.instOfNat","MyNat.eq_zero_of_add_eq_zero","Eq.mp","HAdd.hAdd","instHAdd","MyNat.instAdd","congrArg","MyNat.mul_two"]}
-{"cmd":"release","id":14}
-{"id":14,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":8,"stateId":0,"tactic":"rw [mul_two] at h"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["0","1","2"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"*"},{"kind":"prefix","text":"succ"},{"kind":"infix","text":"^"}],"vars":["a"]},"hyps":[{"name":"a","type":"MyNat"},{"name":"h","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"path":[0,1],"str":"a","var":"a"}],"op":"+","path":[0],"str":"a + a"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a + a = 0"},"type":"a + a = 0"}],"set":[{"count":1,"hyp":"hc","line":"set c := a + a","name":"c","str":"a + a","top":false}],"target":"a = 0","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a = 0"}}],"id":8,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":9,"stateId":1,"tactic":"apply eq_zero_of_add_eq_zero at h"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["0","1","2"],"ops":[{"kind":"infix","text":"+"},{"kind":"infix","text":"*"},{"kind":"prefix","text":"succ"},{"kind":"infix","text":"^"}],"vars":["a"]},"hyps":[{"name":"a","type":"MyNat"},{"name":"h","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a = 0"},"type":"a = 0"}],"set":[],"target":"a = 0","tree":{"args":[{"path":[0],"str":"a","var":"a"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a = 0"}}],"id":9,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":10,"stateId":2,"tactic":"exact h"}
+{"done":true,"goals":[],"id":10,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["MyNat","Eq","HMul.hMul","instHMul","MyNat.instMul","OfNat.ofNat","MyNat.instOfNat","MyNat.eq_zero_of_add_eq_zero","Eq.mp","HAdd.hAdd","instHAdd","MyNat.instAdd","congrArg","MyNat.mul_two"]}
+{"cmd":"release","id":11}
+{"id":11,"ok":true,"states":0,"us":0}

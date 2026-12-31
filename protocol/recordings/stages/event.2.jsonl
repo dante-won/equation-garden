@@ -17,17 +17,11 @@
 {"error":{"kind":"tactic_locked","message":"이 스테이지에서는 `induction` 를 쓸 수 없습니다","name":"induction","pos":0},"id":7,"ok":false,"us":0}
 {"cmd":"runTactic","id":8,"stateId":0,"tactic":"exact A"}
 {"error":{"kind":"mismatch","message":"Type mismatch\n  A\nhas type\n  Rng.Ev\nof sort `Type` but is expected to have type\n  ∅ ∪ A = A\nof sort `Prop`","pos":0},"id":8,"ok":false,"us":0}
-{"cmd":"applicableCards","goal":0,"id":9,"stateId":0}
-{"cards":["Rng.union_comm"],"id":9,"ok":true,"us":0}
-{"cmd":"runTactic","id":10,"stateId":0,"tactic":"rw [union_comm]"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["∅","Ω"],"ops":[{"kind":"infix","text":"∩"},{"kind":"infix","text":"∪"},{"kind":"postfix","text":"ᶜ"}],"vars":["A"]},"hyps":[{"name":"A","type":"Ev"}],"set":[{"count":1,"hyp":"hc","line":"set c := A ∪ ∅","name":"c","str":"A ∪ ∅","top":false},{"count":1,"hyp":"hc","line":"set c := ∅","name":"c","str":"∅","top":false}],"target":"A ∪ ∅ = A","tree":{"args":[{"args":[{"path":[0,0],"str":"A","var":"A"},{"args":[],"op":"∅","path":[0,1],"str":"∅"}],"op":"∪","path":[0],"str":"A ∪ ∅"},{"path":[1],"str":"A","var":"A"}],"op":"=","path":[],"str":"A ∪ ∅ = A"}}],"id":10,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":11,"stateId":1}
-{"cards":["Rng.union_comm","Rng.union_empty"],"id":11,"moves":["apply union_empty"],"ok":true,"us":0}
-{"cmd":"runTactic","id":12,"stateId":1,"tactic":"rw [union_empty]"}
-{"done":false,"goals":[{"case":"","chips":{"nums":["∅","Ω"],"ops":[{"kind":"infix","text":"∩"},{"kind":"infix","text":"∪"},{"kind":"postfix","text":"ᶜ"}],"vars":["A"]},"hyps":[{"name":"A","type":"Ev"}],"set":[],"target":"A = A","tree":{"args":[{"path":[0],"str":"A","var":"A"},{"path":[1],"str":"A","var":"A"}],"op":"=","path":[],"str":"A = A"}}],"id":12,"ok":true,"stateId":2,"us":0}
-{"cmd":"applicableCards","goal":0,"id":13,"stateId":2}
-{"cards":[],"id":13,"ok":true,"us":0}
-{"cmd":"runTactic","id":14,"stateId":2,"tactic":"rfl"}
-{"done":true,"goals":[],"id":14,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["Rng.Ev","Eq.mpr","Eq","Union.union","Rng.instUnionEv","EmptyCollection.emptyCollection","Rng.instEmptyEv","id","congrArg","Rng.union_comm","Rng.union_empty","Eq.refl"]}
-{"cmd":"release","id":15}
-{"id":15,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":9,"stateId":0,"tactic":"rw [union_comm]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["∅","Ω"],"ops":[{"kind":"infix","text":"∩"},{"kind":"infix","text":"∪"},{"kind":"postfix","text":"ᶜ"}],"vars":["A"]},"hyps":[{"name":"A","type":"Ev"}],"set":[{"count":1,"hyp":"hc","line":"set c := A ∪ ∅","name":"c","str":"A ∪ ∅","top":false},{"count":1,"hyp":"hc","line":"set c := ∅","name":"c","str":"∅","top":false}],"target":"A ∪ ∅ = A","tree":{"args":[{"args":[{"path":[0,0],"str":"A","var":"A"},{"args":[],"op":"∅","path":[0,1],"str":"∅"}],"op":"∪","path":[0],"str":"A ∪ ∅"},{"path":[1],"str":"A","var":"A"}],"op":"=","path":[],"str":"A ∪ ∅ = A"}}],"id":9,"ok":true,"stateId":1,"us":0}
+{"cmd":"runTactic","id":10,"stateId":1,"tactic":"rw [union_empty]"}
+{"done":false,"goals":[{"case":"","chips":{"nums":["∅","Ω"],"ops":[{"kind":"infix","text":"∩"},{"kind":"infix","text":"∪"},{"kind":"postfix","text":"ᶜ"}],"vars":["A"]},"hyps":[{"name":"A","type":"Ev"}],"set":[],"target":"A = A","tree":{"args":[{"path":[0],"str":"A","var":"A"},{"path":[1],"str":"A","var":"A"}],"op":"=","path":[],"str":"A = A"}}],"id":10,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":11,"stateId":2,"tactic":"rfl"}
+{"done":true,"goals":[],"id":11,"ok":true,"proofOk":true,"stateId":3,"us":0,"uses":["Rng.Ev","Eq.mpr","Eq","Union.union","Rng.instUnionEv","EmptyCollection.emptyCollection","Rng.instEmptyEv","id","congrArg","Rng.union_comm","Rng.union_empty","Eq.refl"]}
+{"cmd":"release","id":12}
+{"id":12,"ok":true,"states":0,"us":0}

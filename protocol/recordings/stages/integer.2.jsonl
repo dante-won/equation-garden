@@ -17,19 +17,13 @@
 {"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"set":[{"count":1,"hyp":"hc","line":"set c := a * 1","name":"c","str":"a * 1","top":false}],"target":"a * 1 = 0","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"lit":"1","path":[0,1],"str":"1"}],"op":"*","path":[0],"str":"a * 1"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a * 1 = 0"}}],"id":7,"ok":true,"us":0}
 {"cmd":"runTactic","id":8,"stateId":0,"tactic":"use 1"}
 {"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"set":[{"count":1,"hyp":"hc","line":"set c := a * 1","name":"c","str":"a * 1","top":false}],"target":"a * 1 = 0","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"lit":"1","path":[0,1],"str":"1"}],"op":"*","path":[0],"str":"a * 1"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a * 1 = 0"}}],"id":8,"ok":true,"stateId":1,"us":0}
-{"cmd":"applicableCards","goal":0,"id":9,"stateId":0}
-{"cards":[],"id":9,"ok":true,"us":0}
-{"cmd":"runTactic","id":10,"preview":true,"stateId":0,"tactic":"use 0"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"set":[{"count":1,"hyp":"hc","line":"set c := a * 0","name":"c","str":"a * 0","top":false}],"target":"a * 0 = 0","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"lit":"0","path":[0,1],"str":"0"}],"op":"*","path":[0],"str":"a * 0"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a * 0 = 0"}}],"id":10,"ok":true,"us":0}
-{"cmd":"runTactic","id":11,"stateId":0,"tactic":"use 0"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"set":[{"count":1,"hyp":"hc","line":"set c := a * 0","name":"c","str":"a * 0","top":false}],"target":"a * 0 = 0","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"lit":"0","path":[0,1],"str":"0"}],"op":"*","path":[0],"str":"a * 0"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a * 0 = 0"}}],"id":11,"ok":true,"stateId":2,"us":0}
-{"cmd":"applicableCards","goal":0,"id":12,"stateId":2}
-{"cards":["MyNat.mul_zero","MyNat.mul_comm"],"id":12,"moves":["apply mul_zero","apply succ_inj","apply le_zero","apply le_antisymm"],"ok":true,"us":0}
-{"cmd":"runTactic","id":13,"stateId":2,"tactic":"rw [mul_zero]"}
-{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"set":[],"target":"0 = 0","tree":{"args":[{"lit":"0","path":[0],"str":"0"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"0 = 0"}}],"id":13,"ok":true,"stateId":3,"us":0}
-{"cmd":"applicableCards","goal":0,"id":14,"stateId":3}
-{"cards":[],"id":14,"moves":["apply succ_inj","apply le_zero","apply le_antisymm"],"ok":true,"us":0}
-{"cmd":"runTactic","id":15,"stateId":3,"tactic":"rfl"}
-{"done":true,"goals":[],"id":15,"ok":true,"proofOk":true,"stateId":4,"us":0,"uses":["MyNat","Exists.intro","Eq","HMul.hMul","instHMul","MyNat.instMul","OfNat.ofNat","MyNat.instOfNat","Eq.mpr","id","congrArg","MyNat.mul_zero","Eq.refl"]}
-{"cmd":"release","id":16}
-{"id":16,"ok":true,"states":0,"us":0}
+{"cmd":"runTactic","id":9,"preview":true,"stateId":0,"tactic":"use 0"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"set":[{"count":1,"hyp":"hc","line":"set c := a * 0","name":"c","str":"a * 0","top":false}],"target":"a * 0 = 0","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"lit":"0","path":[0,1],"str":"0"}],"op":"*","path":[0],"str":"a * 0"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a * 0 = 0"}}],"id":9,"ok":true,"us":0}
+{"cmd":"runTactic","id":10,"stateId":0,"tactic":"use 0"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"set":[{"count":1,"hyp":"hc","line":"set c := a * 0","name":"c","str":"a * 0","top":false}],"target":"a * 0 = 0","tree":{"args":[{"args":[{"path":[0,0],"str":"a","var":"a"},{"lit":"0","path":[0,1],"str":"0"}],"op":"*","path":[0],"str":"a * 0"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"a * 0 = 0"}}],"id":10,"ok":true,"stateId":2,"us":0}
+{"cmd":"runTactic","id":11,"stateId":2,"tactic":"rw [mul_zero]"}
+{"done":false,"goals":[{"case":"","hyps":[{"name":"a","type":"MyNat"}],"set":[],"target":"0 = 0","tree":{"args":[{"lit":"0","path":[0],"str":"0"},{"lit":"0","path":[1],"str":"0"}],"op":"=","path":[],"str":"0 = 0"}}],"id":11,"ok":true,"stateId":3,"us":0}
+{"cmd":"runTactic","id":12,"stateId":3,"tactic":"rfl"}
+{"done":true,"goals":[],"id":12,"ok":true,"proofOk":true,"stateId":4,"us":0,"uses":["MyNat","Exists.intro","Eq","HMul.hMul","instHMul","MyNat.instMul","OfNat.ofNat","MyNat.instOfNat","Eq.mpr","id","congrArg","MyNat.mul_zero","Eq.refl"]}
+{"cmd":"release","id":13}
+{"id":13,"ok":true,"states":0,"us":0}
