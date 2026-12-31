@@ -1,5 +1,10 @@
 package org.comseung.mylean.ui.garden
 
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.ColumnScope
+import org.comseung.mylean.ui.sideSheetWidth
+import org.comseung.mylean.ui.isLowWideWindow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -119,7 +124,9 @@ fun BoardScreen(
         jump = null
     }
 
-    Column(modifier = modifier.fillMaxSize().background(Brush.verticalGradient(listOf(rgb(sky.gradient[0]), floor)))) {
+    // 낮고 넓은 창(눕힌 폰)에서는 미리보기 시트를 표 옆에 세운다. 아래에 붙이면 표가 두 줄만 보인다.
+    val side = isLowWideWindow()
+    val table: @Composable ColumnScope.() -> Unit = {
         Row(
             modifier = Modifier.fillMaxWidth().padding(top = skyInset).height(TopBarHeight).padding(start = 6.dp, end = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -200,7 +207,9 @@ fun BoardScreen(
                 }
             }
         }
-        GardenSheet(behind = floor, modifier = Modifier.testTag("map:sheet")) {
+    }
+    val sheet: @Composable (Modifier) -> Unit = { place ->
+        GardenSheet(behind = floor, modifier = place.testTag("map:sheet"), side = side, topInset = skyInset) {
             if (preview == null) {
                 Text(
                     stringResource(Res.string.board_pick_hint),
@@ -222,6 +231,18 @@ fun BoardScreen(
                     onShowProof = map.lantern(selected)?.stage?.takeIf { it.id in proofs }?.let { stage -> { onShowProof(stage) } },
                 )
             }
+        }
+    }
+    val ground = Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(rgb(sky.gradient[0]), floor)))
+    if (side) {
+        Row(modifier = modifier.then(ground)) {
+            Column(modifier = Modifier.weight(1f).fillMaxHeight(), content = table)
+            sheet(Modifier.width(sideSheetWidth()))
+        }
+    } else {
+        Column(modifier = modifier.then(ground)) {
+            table()
+            sheet(Modifier)
         }
     }
 }

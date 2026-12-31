@@ -1,5 +1,8 @@
 package org.comseung.mylean.ui.garden
 
+import androidx.compose.ui.graphics.Brush
+import org.comseung.mylean.ui.isWideWindow
+import org.comseung.mylean.ui.isShortWindow
 import org.comseung.mylean.ui.sideSheetWidth
 import org.comseung.mylean.ui.isLowWideWindow
 import androidx.compose.foundation.background
@@ -107,6 +110,16 @@ fun GardenScreen(
                 topInset = TopBarHeight + skyInset + if (restricted != null) SwitchRowHeight else 0.dp,
                 flare = flare,
             )
+            // 나무가 창보다 높으면(눕힌 폰, 가로 태블릿) 밀 때 등불과 이름표가 위쪽 칩 줄 밑으로 지나간다.
+            // 칩이 읽히게 하늘 색으로 덮고 아래쪽만 흐리게 푼다(월드 지도의 머리글과 같은 방법).
+            if (isShortWindow() || isWideWindow()) {
+                val top = rgb(sky.gradient[0])
+                Box(
+                    modifier = Modifier.fillMaxWidth()
+                        .height(TopBarHeight + skyInset + (if (restricted != null) SwitchRowHeight else 0.dp) + 16.dp)
+                        .background(Brush.verticalGradient(0f to top, 0.8f to top, 1f to top.copy(alpha = 0f))),
+                )
+            }
             if (restricted != null) {
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(top = skyInset + TopBarHeight - 6.dp).padding(end = 12.dp),

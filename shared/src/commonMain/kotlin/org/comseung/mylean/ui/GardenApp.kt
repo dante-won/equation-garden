@@ -1,5 +1,11 @@
 package org.comseung.mylean.ui
 
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.NavigationRailItemDefaults
+import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRail
 import androidx.savedstate.read
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
@@ -177,6 +183,35 @@ fun GardenApp() {
     // 큰 화면에서는 화면 전체를 키운다. 로딩 화면은 시스템 스플래시와 그림 자리를 맞춰 두었으므로 키우지 않는다.
     ScaledToWindow {
     CompositionLocalProvider(LocalMathView provides mathView) {
+    // 탭: 보통은 아래의 줄, 낮고 넓은 창(눕힌 폰)에서는 왼쪽에 세운 줄. 아래에 두면 창 높이의 1/4 을 쓴다.
+    val tabRail = isLowWideWindow()
+    val tabsShown = destination?.route !in Routes.FULL_SCREEN && content !is ContentStatus.Loading
+    val tabs = Tab.shown(loadedContainer?.progress?.greenhouseOpen == true)
+    val tabSelected: (Tab) -> Boolean = { tab -> destination?.hierarchy?.any { it.route == tab.route } == true }
+    val tabClick: (Tab) -> Unit = { tab ->
+        nav.navigate(tab.route) {
+            // 탭을 오가도 뒤로 가기가 쌓이지 않게 하고, 탭마다 보던 화면을 기억한다.
+            popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+    val tabIcon: @Composable (Tab) -> Unit = { tab ->
+        // 「정돈」을 얻고 아직 열어 보지 않았으면 인벤토리 탭에 점을 찍는다.
+        // 온실이 열리고 아직 들어가 보지 않았을 때도 그 탭에 찍는다.
+        val dot = when (tab) {
+            Tab.INVENTORY -> loadedContainer?.tidyNew == true
+            Tab.GREENHOUSE -> loadedContainer?.greenhouseNew == true
+            else -> false
+        }
+        if (dot) {
+            BadgedBox(badge = { Badge(containerColor = GardenPalette.Sun, modifier = Modifier.testTag("tab-${tab.route}-dot")) }) {
+                Icon(painterResource(tab.icon), contentDescription = null)
+            }
+        } else {
+            Icon(painterResource(tab.icon), contentDescription = null)
+        }
+    }
     Scaffold(
         bottomBar = {
             // 증명 화면은 화면을 다 쓰고, 아래에는 입력줄이 온다. 월드 지도도 아래에 미리보기 시트가 온다.
@@ -184,39 +219,17 @@ fun GardenApp() {
             // 탭 줄은 화면 전환과 같은 길이로 스며들고 빠진다. 빠지는 동안에도 제 자리를 차지하고 있어서,
             // 나가는 화면(정원)이 그 사이에 탭 줄만큼 커졌다가 사라지지 않는다.
             AnimatedVisibility(
-                visible = destination?.route !in Routes.FULL_SCREEN && content !is ContentStatus.Loading,
+                visible = tabsShown && !tabRail,
                 enter = fadeIn(tween(MOTION_MS)),
                 exit = fadeOut(tween(MOTION_MS)),
             ) {
             // 탭 줄은 아이콘과 같은 남보라 밤 색이다. 고른 탭만 민트로 밝히고 알약 모양으로 받친다.
             NavigationBar(containerColor = GardenPalette.Night, tonalElevation = 0.dp) {
-                for (tab in Tab.shown(loadedContainer?.progress?.greenhouseOpen == true)) {
+                for (tab in tabs) {
                     NavigationBarItem(
-                        selected = destination?.hierarchy?.any { it.route == tab.route } == true,
-                        onClick = {
-                            nav.navigate(tab.route) {
-                                // 탭을 오가도 뒤로 가기가 쌓이지 않게 하고, 탭마다 보던 화면을 기억한다.
-                                popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        },
-                        icon = {
-                            // 「정돈」을 얻고 아직 열어 보지 않았으면 인벤토리 탭에 점을 찍는다.
-                            // 온실이 열리고 아직 들어가 보지 않았을 때도 그 탭에 찍는다.
-                            val dot = when (tab) {
-                                Tab.INVENTORY -> loadedContainer?.tidyNew == true
-                                Tab.GREENHOUSE -> loadedContainer?.greenhouseNew == true
-                                else -> false
-                            }
-                            if (dot) {
-                                BadgedBox(badge = { Badge(containerColor = GardenPalette.Sun, modifier = Modifier.testTag("tab-${tab.route}-dot")) }) {
-                                    Icon(painterResource(tab.icon), contentDescription = null)
-                                }
-                            } else {
-                                Icon(painterResource(tab.icon), contentDescription = null)
-                            }
-                        },
+                        selected = tabSelected(tab),
+                        onClick = { tabClick(tab) },
+                        icon = { tabIcon(tab) },
                         label = { Text(stringResource(tab.label)) },
                         modifier = Modifier.testTag("tab-${tab.route}"),
                         colors = NavigationBarItemDefaults.colors(
@@ -234,7 +247,8 @@ fun GardenApp() {
     ) { innerPadding ->
         val direction = LocalLayoutDirection.current
         val sides = PaddingValues(
-            start = innerPadding.calculateStartPadding(direction),
+            // 왼쪽에 세운 탭 줄은 왼쪽 가장자리(카메라 구멍)를 스스로 비킨다.
+            start = if (tabRail && tabsShown) 0.dp else innerPadding.calculateStartPadding(direction),
             end = innerPadding.calculateEndPadding(direction),
         )
         // 아래 여백은 화면마다 따로 준다. 탭이 있는 화면은 탭 줄 위에서 끝나고, 화면을 다 쓰는 곳은 아래 시스템 막대만 비킨다.
@@ -252,6 +266,34 @@ fun GardenApp() {
         // 뒤로 갈 때는 위에 있던 화면이 옅어지며 아래의 화면이 드러난다. 둘을 함께 옅게 하면 중간에 뒤의 밝은 바탕이 비쳐
         // 화면이 허옇게 떴다. 그래서 화면마다 바탕을 빈틈없이 칠해 둔다([screen]).
         val reduceMotion = rememberReduceMotion()
+        Row(modifier = Modifier.fillMaxSize()) {
+        // 세운 탭 줄도 아래의 줄처럼 스며들고 빠지며, 빠지는 동안 제 자리를 차지한다.
+        AnimatedVisibility(
+            visible = tabsShown && tabRail,
+            enter = fadeIn(tween(MOTION_MS)),
+            exit = fadeOut(tween(MOTION_MS)),
+        ) {
+            NavigationRail(containerColor = GardenPalette.Night, modifier = Modifier.fillMaxHeight()) {
+                Spacer(Modifier.weight(1f))
+                for (tab in tabs) {
+                    NavigationRailItem(
+                        selected = tabSelected(tab),
+                        onClick = { tabClick(tab) },
+                        icon = { tabIcon(tab) },
+                        label = { Text(stringResource(tab.label)) },
+                        modifier = Modifier.testTag("tab-${tab.route}"),
+                        colors = NavigationRailItemDefaults.colors(
+                            selectedIconColor = GardenPalette.Mint,
+                            selectedTextColor = Color.White,
+                            indicatorColor = GardenPalette.NightChip,
+                            unselectedIconColor = GardenPalette.OnNightMute,
+                            unselectedTextColor = GardenPalette.OnNightMute,
+                        ),
+                    )
+                }
+                Spacer(Modifier.weight(1f))
+            }
+        }
         NavHost(
             navController = nav,
             startDestination = Tab.GARDEN.route,
@@ -261,7 +303,7 @@ fun GardenApp() {
             popExitTransition = { if (reduceMotion) ExitTransition.None else fadeOut(tween(MOTION_MS)) },
             // 옆 여백만 여기서 준다. 위 여백(상태 표시줄)은 화면마다 다르다: 정원과 월드 지도는
             // 하늘을 화면 맨 위까지 그리고, 나머지 화면은 padded 가 상태 표시줄만큼 내려 준다. 아래 여백도 화면마다 다르다(위의 bottom).
-            modifier = Modifier.padding(sides).consumeWindowInsets(sides),
+            modifier = Modifier.weight(1f).padding(sides).consumeWindowInsets(sides),
         ) {
             composable(Tab.GARDEN.route) {
                 Box(Modifier.screen(bottom, tabs = true)) {
@@ -408,6 +450,7 @@ fun GardenApp() {
                 padded(Routes.DEV_LEAN_CHECK, top, bottom) { LeanCheckScreen() }
                 padded(Routes.DEV_SCRIPTED_ENGINE, top, bottom) { ScriptedEngineScreen() }
             }
+        }
         }
     }
     }
