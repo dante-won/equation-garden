@@ -1,5 +1,9 @@
 package org.comseung.mylean.ui.garden
 
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxHeight
+import org.comseung.mylean.ui.sideSheetWidth
+import org.comseung.mylean.ui.isLowWideWindow
 import org.comseung.mylean.ui.proof.mathText
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -132,8 +136,10 @@ fun WorldMapScreen(
     val preview = map.preview(worlds, selected)
     val floor = rgb(mapFloor(sky))
 
-    Column(modifier = modifier.fillMaxSize()) {
-        Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+    // 낮고 넓은 창(눕힌 폰)에서는 미리보기 시트를 지도 옆에 세운다. 아래에 붙이면 지도에 남는 높이가 얼마 없다.
+    val side = isLowWideWindow()
+    val picture: @Composable (Modifier) -> Unit = { place ->
+        Box(modifier = place) {
             WorldMapCanvas(map, sky, seconds, selected, onSelect = { picked = it }, modifier = Modifier.fillMaxSize(), topInset = TopBarHeight + skyInset)
             // 긴 지도는 머리글 밑으로 밀려 올라간다. 판 이름이 머리글 글자와 겹치지 않게 하늘 색으로 덮고 아래쪽만 흐리게 푼다.
             if (map.height > Scenery.MAP_HEIGHT) {
@@ -182,7 +188,9 @@ fun WorldMapScreen(
                 )
             }
         }
-        GardenSheet(behind = floor, modifier = Modifier.testTag("map:sheet")) {
+    }
+    val sheet: @Composable (Modifier) -> Unit = { place ->
+        GardenSheet(behind = floor, modifier = place.testTag("map:sheet"), side = side, topInset = skyInset) {
             if (preview == null) {
                 Text(stringResource(Res.string.map_no_stages), color = GardenPalette.Mute, fontSize = GardenDimens.MinText)
             } else {
@@ -194,6 +202,17 @@ fun WorldMapScreen(
                     onShowProof = map.lantern(selected)?.stage?.takeIf { it.id in proofs }?.let { stage -> { onShowProof(stage) } },
                 )
             }
+        }
+    }
+    if (side) {
+        Row(modifier = modifier.fillMaxSize()) {
+            picture(Modifier.weight(1f).fillMaxHeight())
+            sheet(Modifier.width(sideSheetWidth()))
+        }
+    } else {
+        Column(modifier = modifier.fillMaxSize()) {
+            picture(Modifier.weight(1f).fillMaxWidth())
+            sheet(Modifier)
         }
     }
 }

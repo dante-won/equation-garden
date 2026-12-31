@@ -1,5 +1,7 @@
 package org.comseung.mylean.ui.garden
 
+import androidx.compose.foundation.layout.Arrangement
+import org.comseung.mylean.ui.isShortWindow
 import org.comseung.mylean.platform.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -76,7 +78,8 @@ fun GameIntro(onDone: () -> Unit, modifier: Modifier = Modifier) {
     ) {
         Column(
             modifier = Modifier
-                .widthIn(max = 340.dp)
+                // 낮은 창(눕힌 폰)에서는 창을 넓혀 글의 줄 수를 줄인다.
+                .widthIn(max = if (isShortWindow()) 560.dp else 340.dp)
                 // 창은 살짝 작았다가 제 크기로 뜬다.
                 .graphicsLayer {
                     val s = 0.94f + 0.06f * appear
@@ -87,16 +90,33 @@ fun GameIntro(onDone: () -> Unit, modifier: Modifier = Modifier) {
                 .background(GardenPalette.Panel)
                 // 쪽마다 글 길이가 달라 창 높이가 다르다. 넘길 때 툭 바뀌지 않고 따라 늘고 준다.
                 .animateContentSize(tween(MOTION_MS))
-                .verticalScroll(rememberScrollState())
-                .padding(start = 22.dp, end = 22.dp, top = 24.dp, bottom = 16.dp),
+                .padding(start = 22.dp, end = 22.dp, top = if (isShortWindow()) 14.dp else 24.dp, bottom = if (isShortWindow()) 8.dp else 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(if (page == 0) "🌱" else "🔎", fontSize = 40.sp)
-            Text(
-                titles[page],
-                color = GardenPalette.Ink, fontSize = 20.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 10.dp).testTag("intro:title").semantics { heading() },
-            )
+            // 창이 낮아 다 들어가지 않으면 글만 밀린다. 쪽 수와 단추는 늘 보인다(전에는 단추가 창 아래로 잘렸다).
+            Column(
+                modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+            // 낮은 창에서는 그림을 제목 옆에 작게 둔다. 위에 따로 두면 본문이 한 줄 반만 보인다.
+            val icon = if (page == 0) "🌱" else "🔎"
+            if (isShortWindow()) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(icon, fontSize = 24.sp)
+                    Text(
+                        titles[page],
+                        color = GardenPalette.Ink, fontSize = 20.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold,
+                        modifier = Modifier.testTag("intro:title").semantics { heading() },
+                    )
+                }
+            } else {
+                Text(icon, fontSize = 40.sp)
+                Text(
+                    titles[page],
+                    color = GardenPalette.Ink, fontSize = 20.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(top = 10.dp).testTag("intro:title").semantics { heading() },
+                )
+            }
             // 낱말 가운데에서 줄이 바뀌지 않게 그린다. 읽어 주는 글은 원문이다.
             val body = bodies[page]
             Text(
@@ -104,6 +124,7 @@ fun GameIntro(onDone: () -> Unit, modifier: Modifier = Modifier) {
                 color = GardenPalette.InkSoft, fontSize = 15.sp, lineHeight = 24.sp,
                 modifier = Modifier.fillMaxWidth().padding(top = 12.dp).clearAndSetSemantics { text = AnnotatedString(body) },
             )
+            }
             Row(
                 modifier = Modifier.fillMaxWidth().padding(top = 18.dp),
                 verticalAlignment = Alignment.CenterVertically,

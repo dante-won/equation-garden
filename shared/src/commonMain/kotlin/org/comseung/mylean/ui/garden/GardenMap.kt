@@ -1,5 +1,7 @@
 package org.comseung.mylean.ui.garden
 
+import org.comseung.mylean.ui.windowDpSize
+import org.comseung.mylean.ui.isShortWindow
 import org.comseung.mylean.platform.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -130,6 +132,19 @@ internal fun foliageOf(tree: TreeId): Foliage = when (tree) {
 /** 정원 지도의 한 줄에 세우는 나무 수. 셋까지는 한 줄이고, 넷은 둘씩 나눈다. */
 internal fun treesPerRow(trees: Int): Int = if (trees == 4) 2 else 3
 
+/**
+ * 폭 [width] 인 창에서 한 줄에 세울 나무 수. 좁은 창(폰)에서는 [treesPerRow] 그대로다.
+ * 넓으면 들어가는 만큼 세우되 줄마다 수가 고르게 나눈다(일곱 그루에 여섯 자리면 6+1 이 아니라 4+3).
+ * [flat] 은 누운 카드(한 장에 260dp)다.
+ */
+internal fun treesPerRow(trees: Int, width: Dp, flat: Boolean): Int {
+    val base = treesPerRow(trees)
+    val fit = ((width - 24.dp) / (if (flat) 260.dp else 172.dp)).toInt()
+    if (fit <= base || trees <= base) return if (flat) minOf(base, maxOf(fit, 1)) else base
+    val rows = (trees + fit - 1) / fit
+    return (trees + rows - 1) / rows
+}
+
 /** 나무 이름을 화면에 적는 꼴: `자연수 나무`. 이름이 비어 있으면(견본 콘텐츠) 정원 제목을 쓴다. */
 @Composable
 internal fun treeTitle(name: String): String =
@@ -218,7 +233,11 @@ fun GardenMap(
                 // 한 줄에 셋까지 세운다. 나무가 넷이면 둘씩 두 줄이고, 그보다 많으면 셋씩 끊는다.
                 // 카드의 높이는 그 줄의 가장 긴 카드에 맞춘다. 이름이 세 줄인 카드("Natural Numbers tree")가 있어도 나무들이 같은 높이에 선다.
                 // 마지막 줄이 덜 차면(일곱 그루의 셋째 줄은 한 그루) 빈 자리를 양옆에 두어 카드가 다른 줄과 같은 폭으로 선다.
-                val perRow = treesPerRow(trees.size)
+                // 창이 넓으면 한 줄에 더 세운다(카드 하나에 172dp). 낮은 창(눕힌 폰)에서는 세운 카드가 창보다 높아
+                // 이름이 화면 밖으로 나가므로, 그림을 왼쪽에 둔 누운 카드로 바꾼다.
+                val window = windowDpSize()
+                val flat = isShortWindow()
+                val perRow = treesPerRow(trees.size, window.width, flat)
                 for (row in trees.chunked(perRow)) {
                     val empty = (perRow - row.size) / 2f
                     Row(
@@ -233,7 +252,8 @@ fun GardenMap(
                                 narrow = perRow >= 3,
                                 sky = sky,
                                 onClick = { onPick(tree.id) },
-                                modifier = Modifier.weight(1f).widthIn(max = 220.dp).fillMaxHeight(),
+                                modifier = Modifier.weight(1f).widthIn(max = if (flat) 320.dp else 220.dp).fillMaxHeight(),
+                                flat = flat,
                             )
                         }
                         if (empty > 0f) Spacer(Modifier.weight(empty))
@@ -247,18 +267,26 @@ fun GardenMap(
 }
 
 @Composable
-private fun TreeCard(tree: TreeSummary, here: Boolean, narrow: Boolean, sky: Sky, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun TreeCard(
+    tree: TreeSummary,
+    here: Boolean,
+    narrow: Boolean,
+    sky: Sky,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    /** 누운 카드: 그림이 왼쪽, 글이 오른쪽. 낮은 창에서 쓴다. */
+    flat: Boolean = false,
+) {
     val shape = RoundedCornerShape(20.dp)
     val title = treeTitle(tree.name)
     val caption = if (tree.open) {
         // 나무가 셋이면 카드가 좁아 "월드 5 / 14 · ★ 59" 가 숫자 하나만 다음 줄로 넘어간다. 가운뎃점에서 두 줄로 나눈다.
         stringResource(Res.string.garden_map_progress, tree.worldsDone, tree.worlds, tree.stars)
-            .let { if (narrow) it.replace(" · ", "\n") else it }
+            .let { if (narrow && !flat) it.replace(" · ", "\n") else it }
     } else {
         tree.lockedReason.ifBlank { stringResource(Res.string.garden_locked) }
     }
-    Column(
-        modifier = modifier
+    val frame = modifier
             .clip(shape)
             // 낮 하늘은 지평선 쪽이 옅어 흰 글이 묻힌다. 카드에 어두운 바탕을 깔아 어느 하늘에서도 글이 읽힌다.
             .background(if (here) Color(0x66102A3A) else Color(0x4D102A3A))
@@ -269,7 +297,23 @@ private fun TreeCard(tree: TreeSummary, here: Boolean, narrow: Boolean, sky: Sky
                 selected = here
             }
             .testTag("garden:tree:${tree.id}")
-            .padding(horizontal = 10.dp, vertical = 12.dp),
+            .padding(horizontal = 10.dp, vertical = 12.dp)
+    if (flat) {
+        Row(modifier = frame, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Canvas(modifier = Modifier.height(84.dp).aspectRatio(MINI_WIDTH / MINI_HEIGHT)) { drawMiniTree(tree, sky) }
+            Column {
+                if (here) Text(stringResource(Res.string.garden_map_here), color = GardenInk.Bright, fontSize = GardenDimens.MinText, fontWeight = FontWeight.Bold, maxLines = 1)
+                Text(title, color = Color.White, fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Bold, style = LocalTextStyle.current.copy(shadow = CardTextShadow))
+                Text(
+                    caption, color = Color.White.copy(alpha = 0.92f), fontSize = GardenDimens.MinText, lineHeight = 18.sp,
+                    style = LocalTextStyle.current.copy(shadow = CardTextShadow), modifier = Modifier.padding(top = 2.dp),
+                )
+            }
+        }
+        return
+    }
+    Column(
+        modifier = frame,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         // 자리는 늘 잡아 둔다. 두 카드의 나무가 같은 높이에 선다.
