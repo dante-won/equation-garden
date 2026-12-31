@@ -1,5 +1,6 @@
 package org.comseung.mylean.ui
 
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Row
@@ -303,7 +304,8 @@ fun GardenApp() {
             popExitTransition = { if (reduceMotion) ExitTransition.None else fadeOut(tween(MOTION_MS)) },
             // 옆 여백만 여기서 준다. 위 여백(상태 표시줄)은 화면마다 다르다: 정원과 월드 지도는
             // 하늘을 화면 맨 위까지 그리고, 나머지 화면은 padded 가 상태 표시줄만큼 내려 준다. 아래 여백도 화면마다 다르다(위의 bottom).
-            modifier = Modifier.weight(1f).padding(sides).consumeWindowInsets(sides),
+            // 정원의 언덕은 끌면 제 자리 밖에도 그려진다. 옆에 세운 탭 줄을 덮지 않게 자른다.
+            modifier = Modifier.weight(1f).clipToBounds().padding(sides).consumeWindowInsets(sides),
         ) {
             composable(Tab.GARDEN.route) {
                 Box(Modifier.screen(bottom, tabs = true)) {
