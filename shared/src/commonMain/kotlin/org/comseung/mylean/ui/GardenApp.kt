@@ -17,6 +17,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBarItemDefaults
 import org.jetbrains.compose.resources.painterResource
 import org.comseung.mylean.core.ui.GardenPalette
+import org.comseung.mylean.core.ui.ThemeChoice
+import org.comseung.mylean.ui.garden.SystemBarIcons
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -171,6 +173,14 @@ fun GardenApp() {
             )
         }
     }
+
+    // 화면 테마: 저장된 선택을 [GardenTheme] 이 보는 곳에 넣는다. 콘텐츠를 읽기 전(로딩 화면)에는 기기의 다크 모드를 따른다.
+    val theme = loadedContainer?.saved?.theme
+    LaunchedEffect(loadedContainer == null, theme) {
+        if (loadedContainer != null) ThemeChoice.current = ThemeChoice.of(theme)
+    }
+    // 상태 표시줄의 아이콘은 바탕과 반대로: 어두운 테마에서는 밝게. 하늘이 보이는 화면은 테마와 상관없이 밝다([LightIconsOnSky]).
+    SystemBarIcons(darkTheme = GardenPalette.isDark)
 
     // 콘텐츠를 읽는 동안에는 로딩 화면이 창 전체를 덮는다. Scaffold 안에 두면 아래 시스템 막대 뒤(와 정원이 아닌 화면에서는
     // 상태 표시줄 뒤)에 밝은 바탕이 띠로 남고, 그림이 시스템 스플래시의 그림과 다른 자리에 온다.
@@ -423,6 +433,7 @@ fun GardenApp() {
                         },
                         math = container?.let { MathSetting(it.saved.mathPretty, it::setMathPretty) },
                         tacticNotes = container?.let { TacticNotesSetting(it.tacticNotesShown, it::setTacticNotes) },
+                        theme = container?.let { ThemeSetting(ThemeChoice.of(it.saved.theme)) { choice -> it.setTheme(choice.key) } },
                     )
                 }
                 padded(Routes.DEV, top, bottom) {

@@ -94,8 +94,8 @@ fun CardSearchField(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(48.dp)
-                .background(Color(0xFFFBFCF8), shape)
-                .border(BorderStroke(1.5.dp, Color(0xFFB9C9B1)), shape)
+                .background(GardenPalette.Field, shape)
+                .border(BorderStroke(1.5.dp, GardenPalette.FieldLine), shape)
                 .padding(start = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -128,13 +128,13 @@ fun CardSearchField(
                     fontWeight = FontWeight.Medium,
                     fontSize = 15.sp,
                 ),
-                cursorBrush = SolidColor(GardenPalette.Tactic),
+                cursorBrush = SolidColor(GardenPalette.TacticInk),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
                 decorationBox = { inner ->
                     Box(contentAlignment = Alignment.CenterStart) {
                         if (field.text.isEmpty()) {
-                            Text(stringResource(Res.string.search_placeholder), color = Color(0xFF6B7C70), fontSize = 14.sp, maxLines = 1)
+                            Text(stringResource(Res.string.search_placeholder), color = GardenPalette.Hint, fontSize = 14.sp, maxLines = 1)
                         }
                         inner()
                     }
@@ -163,7 +163,7 @@ fun CardSearchField(
                     modifier = Modifier
                         .clip(keyShape)
                         .background(GardenPalette.Ground)
-                        .border(BorderStroke(1.dp, Color(0xFFD3DDCC)), keyShape)
+                        .border(BorderStroke(1.dp, GardenPalette.Edge), keyShape)
                         .defaultMinSize(minWidth = GardenDimens.MinTouch, minHeight = GardenDimens.MinTouch)
                         .clickable(role = Role.Button) { set(field.text + key) }
                         .semantics { contentDescription = if (key.trim() == CardSearch.BLANK) blankLabel else formatText(insertLabel, key.trim()) }
@@ -177,7 +177,7 @@ fun CardSearchField(
     }
 }
 
-private val MagnifierInk = Color(0xFF6B7C70)
+private val MagnifierInk: Color get() = GardenPalette.Hint
 
 /** 모양을 칠 때 쓰는 키. 빈칸과 연산자는 앞뒤를 띄워 넣어 읽기 쉽게 한다. */
 private val SHAPE_KEYS = listOf(CardSearch.BLANK, " + ", " * ", " ^ ", " = ", "succ ", "(", ")", "0", "1")

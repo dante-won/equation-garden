@@ -747,13 +747,13 @@ fun MoveLog(log: List<String>, modifier: Modifier = Modifier, maxHeight: Dp = 64
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     "${i + 1}",
-                    color = if (onBoard) GardenPalette.OnDeepMute else Color(0xFF8A9B8F),
+                    color = if (onBoard) GardenPalette.OnDeepMute else GardenPalette.Faint,
                     fontFamily = FontFamily.Monospace,
                     fontSize = GardenDimens.MinText,
                 )
                 Text(
                     line,
-                    color = if (onBoard) GardenPalette.OnDeep else Color(0xFF4F6255),
+                    color = if (onBoard) GardenPalette.OnDeep else GardenPalette.Mute,
                     fontFamily = FontFamily.Monospace,
                     fontWeight = FontWeight.Medium,
                     fontSize = GardenDimens.MinText,

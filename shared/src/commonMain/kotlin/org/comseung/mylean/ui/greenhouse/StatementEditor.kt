@@ -296,7 +296,7 @@ fun StatementEditor(
                 }
             }
             if (problem != null) {
-                Text(problem, modifier = Modifier.testTag(GreenhouseTags.PROBLEM), color = GardenPalette.Error, fontSize = 14.sp, lineHeight = 21.sp)
+                Text(problem, modifier = Modifier.testTag(GreenhouseTags.PROBLEM), color = GardenPalette.ErrorInk, fontSize = 14.sp, lineHeight = 21.sp)
                 // Lean 이 한 말도 작게 붙인다. 직접 입력으로 적는 사람에게는 어디가 틀렸는지 알려 주는 유일한 단서다.
                 val detail = ((checked as? Checked.Answer)?.check as? StatementCheck.Rejected)?.error?.message
                 if (!detail.isNullOrBlank()) {
@@ -313,13 +313,13 @@ fun StatementEditor(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Text(stringResource(Res.string.greenhouse_preview), color = GardenPalette.Custom, fontWeight = FontWeight.Bold, fontSize = GardenDimens.MinText)
+                    Text(stringResource(Res.string.greenhouse_preview), color = GardenPalette.CustomInk, fontWeight = FontWeight.Bold, fontSize = GardenDimens.MinText)
                     GardenCard(
                         kind = stringResource(Res.string.card_kind_custom),
                         origin = Greenhouse.origin(leanText),
                         name = shown.name?.written ?: name,
                         statement = mathText(shown.card?.statement ?: shown.statement),
-                        color = GardenPalette.Custom,
+                        color = GardenPalette.CustomInk,
                         modifier = Modifier.testTag(if (stale) GreenhouseTags.PREVIEW_STALE else GreenhouseTags.PREVIEW),
                         width = 220.dp,
                         nameSize = 16.sp,
@@ -420,7 +420,7 @@ private fun SortPicker(letter: String, sort: Greenhouse.Sort, options: List<Gree
                 .defaultMinSize(minHeight = GardenDimens.MinTouch)
                 .clip(shape)
                 .background(if (sort == Greenhouse.Sort.NAT) GardenPalette.Panel else GreenhouseInk.Wash)
-                .border(1.dp, if (sort == Greenhouse.Sort.NAT) GardenPalette.Line else GardenPalette.Custom, shape)
+                .border(1.dp, if (sort == Greenhouse.Sort.NAT) GardenPalette.Line else GardenPalette.CustomInk, shape)
                 .clickable(role = Role.Button) { open = true }
                 .padding(horizontal = 12.dp)
                 .testTag(GreenhouseTags.sort(letter)),
@@ -428,7 +428,7 @@ private fun SortPicker(letter: String, sort: Greenhouse.Sort, options: List<Gree
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Text(letter, color = GardenPalette.Ink, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 17.sp)
-            Text(sort.label, color = if (sort == Greenhouse.Sort.NAT) GardenPalette.Mute else GardenPalette.Custom, fontWeight = FontWeight.Medium, fontSize = 14.sp)
+            Text(sort.label, color = if (sort == Greenhouse.Sort.NAT) GardenPalette.Mute else GardenPalette.CustomInk, fontWeight = FontWeight.Medium, fontSize = 14.sp)
             Text("▾", color = GardenPalette.Mute, fontSize = 12.sp)
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {

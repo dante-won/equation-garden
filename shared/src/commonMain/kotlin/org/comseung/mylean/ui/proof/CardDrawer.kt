@@ -174,7 +174,7 @@ fun CardDrawerSheet(
                     .testTag(ProofTags.DRAWER_GRIP),
                 contentAlignment = Alignment.Center,
             ) {
-                Box(Modifier.width(36.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(Color(0xFFC3CFBD)))
+                Box(Modifier.width(36.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(GardenPalette.Grip))
             }
             CardSearchField(
                 query = view.query,
@@ -248,7 +248,7 @@ fun FilterChip(label: String, on: Boolean, onClick: () -> Unit, modifier: Modifi
         modifier = modifier
             .clip(shape)
             .background(if (on) GardenPalette.Deep else GardenPalette.Panel)
-            .border(BorderStroke(1.dp, if (on) GardenPalette.Deep else Color(0xFFD3DDCC)), shape)
+            .border(BorderStroke(1.dp, if (on) GardenPalette.Deep else GardenPalette.Edge), shape)
             .defaultMinSize(minWidth = GardenDimens.MinTouch, minHeight = GardenDimens.MinTouch)
             .clickable(role = Role.Tab, onClick = onClick)
             .semantics { selected = on }
@@ -263,7 +263,7 @@ fun FilterChip(label: String, on: Boolean, onClick: () -> Unit, modifier: Modifi
 private fun GroupHeader(group: DrawerGroup, onToggle: () -> Unit) {
     val expandedState = stringResource(if (group.expanded) Res.string.state_expanded else Res.string.state_collapsed)
     Column {
-        Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFFE3EADD)))
+        Box(Modifier.fillMaxWidth().height(1.dp).background(GardenPalette.Rule))
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -325,8 +325,8 @@ private fun CompactCard(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                if (card.kind == HandCardKind.SEED) Text(stringResource(Res.string.card_kind_rule), color = GardenPalette.Seed, fontSize = GardenDimens.MinText, maxLines = 1)
-                if (pinned) Text(stringResource(Res.string.drawer_pinned), color = GardenPalette.Tidy, fontSize = GardenDimens.MinText, maxLines = 1)
+                if (card.kind == HandCardKind.SEED) Text(stringResource(Res.string.card_kind_rule), color = GardenPalette.SeedInk, fontSize = GardenDimens.MinText, maxLines = 1)
+                if (pinned) Text(stringResource(Res.string.drawer_pinned), color = GardenPalette.TidyInk, fontSize = GardenDimens.MinText, maxLines = 1)
             }
             Text(
                 mathText(card.statement),

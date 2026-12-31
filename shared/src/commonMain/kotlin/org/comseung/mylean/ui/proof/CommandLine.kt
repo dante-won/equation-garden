@@ -89,7 +89,7 @@ fun CommandLine(
         }
     }
     Column(modifier = modifier.fillMaxWidth().background(GardenPalette.Panel)) {
-        Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFFD9E3D2)))
+        Box(Modifier.fillMaxWidth().height(1.dp).background(GardenPalette.Edge))
         Row(
             modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 10.dp, end = 10.dp, top = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(5.dp),
@@ -99,8 +99,8 @@ fun CommandLine(
                 Box(
                     modifier = Modifier
                         .clip(shape)
-                        .background(if (key.suggestion) Color(0xFFE7F1E9) else GardenPalette.Ground)
-                        .border(BorderStroke(1.dp, if (key.suggestion) GardenPalette.Leaf else Color(0xFFD3DDCC)), shape)
+                        .background(if (key.suggestion) GardenPalette.LeafSoft else GardenPalette.Ground)
+                        .border(BorderStroke(1.dp, if (key.suggestion) GardenPalette.LeafInk else GardenPalette.Edge), shape)
                         .defaultMinSize(minWidth = GardenDimens.MinTouch, minHeight = GardenDimens.MinTouch)
                         .clickable(role = Role.Button) { actions.insert(key) }
                         .padding(horizontal = 8.dp),
@@ -108,7 +108,7 @@ fun CommandLine(
                 ) {
                     Text(
                         key.label,
-                        color = if (key.suggestion) GardenPalette.Deep else GardenPalette.Ink,
+                        color = if (key.suggestion) GardenPalette.DeepInk else GardenPalette.Ink,
                         fontFamily = FontFamily.Monospace,
                         fontWeight = FontWeight.Medium,
                         fontSize = 14.sp,
@@ -135,8 +135,8 @@ fun CommandLine(
                     .weight(1f)
                     .focusRequester(focusRequester)
                     .height(48.dp)
-                    .background(Color(0xFFFBFCF8), shape)
-                    .border(BorderStroke(1.5.dp, Color(0xFFB9C9B1)), shape)
+                    .background(GardenPalette.Field, shape)
+                    .border(BorderStroke(1.5.dp, GardenPalette.FieldLine), shape)
                     .padding(horizontal = 12.dp)
                     .semantics { contentDescription = inputLabel }
                     .testTag(ProofTags.INPUT),
@@ -147,7 +147,7 @@ fun CommandLine(
                     fontWeight = FontWeight.Medium,
                     fontSize = 16.sp,
                 ),
-                cursorBrush = SolidColor(GardenPalette.Tactic),
+                cursorBrush = SolidColor(GardenPalette.TacticInk),
                 keyboardOptions = KeyboardOptions(
                     capitalization = KeyboardCapitalization.None,
                     autoCorrectEnabled = false,
@@ -159,7 +159,7 @@ fun CommandLine(
                     Box(contentAlignment = Alignment.CenterStart) {
                         if (field.text.isEmpty()) {
                             // 판마다 같은 중립 안내만 둔다. 예시 줄(rw [add_succ])은 정답을 미리 보여 주는 것처럼 읽혔다.
-                            Text(stringResource(Res.string.command_placeholder), color = Color(0xFF9AA79E), fontSize = 16.sp)
+                            Text(stringResource(Res.string.command_placeholder), color = GardenPalette.Faint, fontSize = 16.sp)
                         }
                         inner()
                     }

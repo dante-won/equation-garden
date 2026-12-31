@@ -72,6 +72,8 @@ data class SavedProgress(
     val handCompact: Boolean = false,
     /** 괄호 보기 안내를 봤는지. */
     val bracketsSeen: Boolean = false,
+    /** 화면 테마. 저장된 값 그대로다([SettingKeys.THEME]). */
+    val theme: String? = null,
     /** 칠판의 식을 예쁜 표기로 보기. */
     val mathPretty: Boolean = false,
     /** 온실 탭을 열어 봤는지. */
@@ -97,6 +99,7 @@ data class SavedProgress(
             tidyPointed = store.setting(SettingKeys.TIDY_POINTED) == "true",
             handCompact = store.setting(SettingKeys.HAND_COMPACT) == "true",
             bracketsSeen = store.setting(SettingKeys.BRACKETS_SEEN) == "true",
+            theme = store.setting(SettingKeys.THEME),
             mathPretty = store.setting(SettingKeys.MATH_PRETTY) == "true",
             greenhouseSeen = store.setting(SettingKeys.GREENHOUSE_SEEN) == "true",
             restricted = store.setting(SettingKeys.RESTRICTED_MODE) == "true",
@@ -253,6 +256,11 @@ class GardenContainer(
 
     fun setMusicChoice(key: String?) {
         appScope.launch { store.putSetting(SettingKeys.MUSIC_CHOICE, key) }
+    }
+
+    /** 화면 테마를 고른다. null 은 기기의 다크 모드를 따른다. */
+    fun setTheme(key: String?) {
+        appScope.launch { store.putSetting(SettingKeys.THEME, key) }
     }
 
     fun setSoundOn(on: Boolean) {

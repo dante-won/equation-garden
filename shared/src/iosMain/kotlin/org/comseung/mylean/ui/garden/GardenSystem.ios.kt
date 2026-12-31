@@ -51,9 +51,22 @@ internal actual fun LightIconsOnSky() {
     DisposableEffect(Unit) {
         if (skyScreens++ == 0) StatusBar.light = true
         onDispose {
-            if (--skyScreens == 0) StatusBar.light = false
+            if (--skyScreens == 0) StatusBar.light = appDark
         }
     }
 }
 
 private var skyScreens = 0
+
+/** 앱의 테마가 어두운지. [SystemBarIcons] 가 넣는다. */
+private var appDark = false
+
+@Composable
+internal actual fun SystemBarIcons(darkTheme: Boolean) {
+    DisposableEffect(darkTheme) {
+        appDark = darkTheme
+        // 하늘이 보이는 화면이 떠 있으면 그 화면의 밝은 글자를 그대로 둔다.
+        if (skyScreens == 0) StatusBar.light = darkTheme
+        onDispose { }
+    }
+}

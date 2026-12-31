@@ -10,8 +10,8 @@ import platform.UIKit.addChildViewController
 import platform.UIKit.didMoveToParentViewController
 
 /**
- * 상태 표시줄의 글자색. 앱은 밝은 테마로 고정이라 보통은 어두운 글자이고, 하늘이 보이는 화면에서만 밝은 글자로 바꾼다
- * (안드로이드의 `enableGardenEdgeToEdge` 와 `LightIconsOnSky`).
+ * 상태 표시줄의 글자색. 밝은 테마에서는 어두운 글자이고, 어두운 테마와 하늘이 보이는 화면에서는 밝은 글자다
+ * (안드로이드의 `enableGardenEdgeToEdge`, `SystemBarIcons`, `LightIconsOnSky`).
  */
 object StatusBar {
     private var controller: Host? = null

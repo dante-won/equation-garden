@@ -372,7 +372,7 @@ private fun CoachButton(text: String, tag: String, onClick: () -> Unit) {
     ) {
         Text(
             text,
-            color = GardenPalette.Deep,
+            color = GardenPalette.DeepInk,
             fontWeight = FontWeight.Bold,
             fontSize = 15.sp,
         )

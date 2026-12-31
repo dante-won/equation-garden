@@ -310,7 +310,7 @@ fun TacticListButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
             "⊞",
             modifier = Modifier
                 .background(GardenPalette.Panel, shape)
-                .border(BorderStroke(1.dp, Color(0xFFD3DDCC)), shape)
+                .border(BorderStroke(1.dp, GardenPalette.Edge), shape)
                 .padding(horizontal = 12.dp, vertical = 4.dp),
             color = GardenPalette.InkSoft,
             fontSize = 16.sp,
@@ -395,7 +395,7 @@ fun HandPanel(
             Box(
                 modifier = Modifier
                     .clip(shape)
-                    .border(BorderStroke(1.dp, GardenPalette.Deep), shape)
+                    .border(BorderStroke(1.dp, GardenPalette.DeepInk), shape)
                     .defaultMinSize(minWidth = 52.dp, minHeight = GardenDimens.MinTouch)
                     .clickable(role = Role.Button, onClick = actions::openDrawer)
                     .semantics { contentDescription = openLabel }
@@ -403,7 +403,7 @@ fun HandPanel(
                     .testTag(ProofTags.DRAWER_HANDLE),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(stringResource(Res.string.drawer_total, state.handSize), color = GardenPalette.Deep, fontSize = GardenDimens.MinText, maxLines = 1)
+                Text(stringResource(Res.string.drawer_total, state.handSize), color = GardenPalette.DeepInk, fontSize = GardenDimens.MinText, maxLines = 1)
             }
         }
         for (tab in state.tabs) {
@@ -413,7 +413,7 @@ fun HandPanel(
                 modifier = Modifier
                     .clip(shape)
                     .background(if (on) GardenPalette.Deep else GardenPalette.Panel)
-                    .border(BorderStroke(1.dp, if (on) GardenPalette.Deep else Color(0xFFD3DDCC)), shape)
+                    .border(BorderStroke(1.dp, if (on) GardenPalette.Deep else GardenPalette.Edge), shape)
                     .defaultMinSize(minWidth = 52.dp, minHeight = GardenDimens.MinTouch)
                     .clickable(role = Role.Tab) { actions.selectTab(tab.id) }
                     .semantics { this.selected = on }
@@ -433,7 +433,7 @@ fun HandPanel(
                 else -> stringResource(Res.string.hand_empty_here)
             },
             modifier = Modifier.padding(vertical = 10.dp, horizontal = 2.dp),
-            color = Color(0xFF6B7C70),
+            color = GardenPalette.Hint,
             fontSize = GardenDimens.MinText,
         )
     }
@@ -502,7 +502,7 @@ fun CompactToggle(modifier: Modifier = Modifier, /** 글 없이 그림만 둔다
             (if (view.compact) "▭" else "▤") + if (iconOnly) "" else " $label",
             modifier = Modifier
                 .background(if (view.compact) GardenPalette.Deep else GardenPalette.Panel, shape)
-                .border(BorderStroke(1.dp, if (view.compact) GardenPalette.Deep else Color(0xFFD3DDCC)), shape)
+                .border(BorderStroke(1.dp, if (view.compact) GardenPalette.Deep else GardenPalette.Edge), shape)
                 .padding(horizontal = 12.dp, vertical = 6.dp),
             color = if (view.compact) Color.White else GardenPalette.InkSoft,
             fontSize = GardenDimens.MinText,
@@ -570,7 +570,7 @@ private fun DrawerHandle(state: ProofUiState, onOpen: () -> Unit, modifier: Modi
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Box(Modifier.padding(top = 4.dp, bottom = 4.dp).width(36.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(Color(0xFFC3CFBD)))
+        Box(Modifier.padding(top = 4.dp, bottom = 4.dp).width(36.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(GardenPalette.Grip))
         Row(modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(
                 stringResource(Res.string.drawer_cards),
